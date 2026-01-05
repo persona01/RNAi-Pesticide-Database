@@ -8,8 +8,8 @@
     >
       <q-toolbar>
         <!-- Logo/标题 -->
-        <q-toolbar-title class="text-h6">
-          RNA Pesticide Database
+        <q-toolbar-title class="toolbar-title">
+          <span class="full-title">RNA Pesticide Database</span>
         </q-toolbar-title>
 
         <q-space />
@@ -24,7 +24,7 @@
           />
           <q-btn
             flat
-            label="Search"
+            label="Browse"
             @mouseover="searchMenuOpen = true"
             @mouseleave="handleSearchMouseLeave"
           >
@@ -297,5 +297,45 @@ onBeforeUnmount(() => {
 /* BLAST菜单项黑色文本 */
 .blast-menu-item {
   color: #000 !important;
+}
+
+/* 标题响应式处理 */
+.toolbar-title {
+  font-size: 1.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.full-title {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 在小屏幕上减小字体大小以适应屏幕 */
+@media (max-width: 1200px) {
+  .toolbar-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .toolbar-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .toolbar-title {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .toolbar-title {
+    font-size: 0.8rem;
+  }
 }
 </style>

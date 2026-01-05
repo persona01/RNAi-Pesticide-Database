@@ -25,15 +25,15 @@ export default {
         },
         {
           title: 'MIGS',
-          content: 'Microbe-Induced Gene Silencing employs beneficial microorganisms (e.g., bacteria, fungi) as "biological factories" to produce and deliver dsRNA to pests..'
+          content: 'Microbe-Induced Gene Silencing employs beneficial microorganisms (e.g., bacteria, fungi) as "biological factories" to produce and deliver dsRNA to pests'
         },
         {
           title: 'VIGS',
-          content: 'Virus-Induced Gene Silencing uses modified, non-pathogenic viruses as vectors to deliver dsRNA into host plants..'
+          content: 'Virus-Induced Gene Silencing uses modified, non-pathogenic viruses as vectors to deliver dsRNA into host plants'
         },
         {
           title: 'HIGS',
-          content: 'Host-Induced Gene Silencing leverages transgenic or gene-edited crops to produce pest-targeting dsRNA. .'
+          content: 'Host-Induced Gene Silencing leverages transgenic or gene-edited crops to produce pest-targeting dsRNA'
         }
       ]
     }

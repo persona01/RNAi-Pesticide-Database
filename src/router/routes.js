@@ -18,7 +18,7 @@ import OthersDetail from 'src/pages/Search/OthersDetail.vue'
 const routes = [
   {
     path: '/',
-    component: () => import('layouts/MainLayout.vue'),
+    component: () => import('../layouts/MainLayout.vue'),
     children: [
       {
         path: '/',
@@ -155,7 +155,7 @@ const routes = [
   {
     path: '/:catchAll(.*)*',
     name: 'not-found',
-    component: () => import('src/components/ErrorNotFound.vue'),
+    component: () => import('../components/ErrorNotFound.vue'),
     meta: {
       title: 'Page Not Found',
       showMenu: false,

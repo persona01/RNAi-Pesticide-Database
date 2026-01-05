@@ -7,7 +7,7 @@
       <h2 class="section-title">{{ section.title }}</h2>
       <table class="detail-table">
         <tbody>
-          <tr v-for="field in section.fields" :key="field.key" v-show="shouldShowField(field, record)">
+          <tr v-for="field in section.fields" :key="field.key" >
             <th>{{ field.label }}</th>
             <td>
               <!-- 图片类型 -->
@@ -37,7 +37,7 @@
               <!-- 默认文本 -->
               <template v-else>
                 {{
-                  record[field.key] != null && record[field.key] !== '' ? record[field.key] : '—'
+                  record[field.key] != null && record[field.key] !== '' ? record[field.key] : 'N/A'
                 }}
               </template>
             </td>
@@ -99,20 +99,6 @@ export default defineComponent({
     // 图片加载成功处理
     const handleImageLoad = (event: any) => {
       console.log('图片加载成功:', event.target.src);
-    };
-
-    // 判断字段是否应该显示（解决空值隐藏问题）
-    const shouldShowField = (field: any, record: DataType) => {
-      // 对于图片字段，即使record[field.key]为空也应该显示，因为我们要显示图片
-      if (field.key.includes('Image') || field.key.includes('Structure')) {
-        // 检查是否有图片路径
-        const imagePath = getImagePath(record.ID, field.key);
-        // 如果有图片路径或者有文本内容，则显示该字段
-        return imagePath || (record[field.key] !== null && record[field.key] !== undefined && record[field.key] !== '');
-      }
-      
-      // 对于其他字段，保持原有的空值隐藏逻辑
-      return record[field.key] !== null && record[field.key] !== undefined && record[field.key] !== '';
     };
 
     // 获取图片路径
@@ -219,7 +205,6 @@ export default defineComponent({
       sections,
       goBack,
       getImagePath,
-      shouldShowField,
       handleImageError,
       handleImageLoad
     }

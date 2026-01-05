@@ -49,7 +49,7 @@ export default defineConfig((ctx) => {
     },
 
     devServer: {
-      open: true,
+      open: false,
       port: 8100,
       allowedHosts: ['vscode.lumoxuan.cn'],
     },

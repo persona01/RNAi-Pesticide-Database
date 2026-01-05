@@ -8,8 +8,8 @@
 
       <div class="hero-content-container">
         <div class="hero-title-wrapper">
-          <div class="hero-title-line1">GUARD</div>
-          <div class="hero-title-line2">A RNA Pesticide Database</div>
+          <div class="hero-title-line1">RNA Pesticide Database</div>
+          <div class="hero-title-line2">An Integrated Multi-Strategy RNA Pesticide Database Targeting Agricultural Arthropoda Pests</div>
         </div>
         <div class="hero-button-container">
           <q-btn
@@ -610,11 +610,11 @@ export default {
 .hero-content-container {
   position: absolute;
   top: 40%;
-  right: 300px;
+  right: 200px;
   transform: translateY(-50%);
   z-index: 3;
   text-align: center;
-  max-width: 400px;
+  max-width: 500px;
 }
 
 // Hero标题包装器
@@ -625,7 +625,7 @@ export default {
 
 // Hero标题第一行
 .hero-title-line1 {
-  font-size: 4.5rem;
+  font-size: 2.5rem;
   font-weight: bold;
   color: black;
   margin-bottom: 10px;
@@ -637,13 +637,15 @@ export default {
 
 // Hero标题第二行
 .hero-title-line2 {
-  font-size: 3rem;
+  font-size: 1.5rem;
   font-weight: bold;
   color: black;
   margin-bottom: 30px;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
   line-height: 1.2;
+  word-wrap: break-word;
+  word-break: break-word;
 }
 
 // Hero按钮容器
@@ -777,6 +779,19 @@ export default {
     left: 0;
     max-width: 100%;
     margin-bottom: 20px;
+  }
+  
+  .hero-content-container {
+    right: 100px;
+    max-width: 100%;
+  }
+  
+  .hero-title-line1 {
+    font-size: 2rem;
+  }
+  
+  .hero-title-line2 {
+    font-size: 1.2rem;
   }
 }
 </style>
