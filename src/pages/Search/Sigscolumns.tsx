@@ -267,7 +267,8 @@ export const allColumns: STableColumnsType<DataType> = [
     ellipsis: true,
     resizable: true,
   },
-  { title: 'LC50',
+  {
+    title: 'LC50',
     dataIndex: 'LC50',
     key: 'LC50',
     width: 100,
@@ -381,7 +382,6 @@ export const allColumns: STableColumnsType<DataType> = [
 export const selectedColumns = ref<string[]>([
   'Target Pest',
   'Pest Order',
-  'RNA Sequence',
   'Target Gene',
   'Gene Type',
   'Effect(Phenotypic Level)',

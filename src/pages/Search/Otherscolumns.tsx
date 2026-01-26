@@ -200,14 +200,14 @@ export const allColumns: STableColumnsType<DataType> = [
     ellipsis: true,
     resizable: true,
   },
-   {
+  {
     title: 'Experimental Environment',
     dataIndex: 'Experimental Environment',
     key: 'Experimental Environment',
     width: 120,
     ellipsis: true,
     resizable: true,
-     filter: {
+    filter: {
       type: 'multiple',
       list: [
         { text: 'Laboratory', value: 'Laboratory' },
@@ -244,7 +244,7 @@ export const allColumns: STableColumnsType<DataType> = [
         { text: 'Behavioral Aberration', value: 'Behavioral Aberration' },
         { text: 'Metabolic Disruption', value: 'Metabolic Disruption' },
         { text: 'Physiological Effects', value: 'Physiological Effects' },
-        { text: 'Other', value: 'Other'},
+        { text: 'Other', value: 'Other' },
       ],
       onFilter: (value, record) => value.includes(record['Effect']),
     },
@@ -324,7 +324,6 @@ export const selectedColumns = ref<string[]>([
   'ID',
   'Target Pest',
   'Pest Order',
-  'RNA Sequence',
   'Target Gene',
   'Gene Type',
   'Application methods',

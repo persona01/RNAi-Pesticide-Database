@@ -203,7 +203,7 @@ export const allColumns: STableColumnsType<DataType> = [
       list: [
         { text: 'Laboratory', value: 'Laboratory' },
         { text: 'Field', value: 'Field' },
-        { text: 'Greenhouse', value: 'Greenhouse'},
+        { text: 'Greenhouse', value: 'Greenhouse' },
         { text: 'Other', value: 'Other' },
       ],
       onFilter: (value, record) => value.includes(record['Experimental Environment']),
@@ -236,7 +236,7 @@ export const allColumns: STableColumnsType<DataType> = [
         { text: 'Behavioral Aberration', value: 'Behavioral Aberration' },
         { text: 'Metabolic Disruption', value: 'Metabolic Disruption' },
         { text: 'Physiological Effects', value: 'Physiological Effects' },
-        { text: 'Other', value: 'Other'},
+        { text: 'Other', value: 'Other' },
       ],
       onFilter: (value, record) => value.includes(record['Effect']),
     },
@@ -279,7 +279,6 @@ export const allColumns: STableColumnsType<DataType> = [
 export const selectedColumns = ref<string[]>([
   'Virus',
   'Target Pest',
-  'RNA Sequence',
   'RNA Type',
   'Target Gene',
   'Gene Type'

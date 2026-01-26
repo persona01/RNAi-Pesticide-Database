@@ -132,9 +132,9 @@
       </q-card-section>
 
       <q-card-section>
-        <q-img src="../../../public/picture/Help Tutorial (1).png" alt="Tutotial" class="image-placeholder"/>
-        <q-img src="../../../public/picture/Help Tutorial (2).png" alt="Tutotial" class="image-placeholder"/>
-        <q-img src="../../../public/picture/Help Tutorial (3).png" alt="Tutotial" class="image-placeholder"/>
+        <q-img :src="'/picture/Help Tutorial (1).png'" alt="Tutotial" class="image-placeholder"/>
+        <q-img :src="'/picture/Help Tutorial (2).png'" alt="Tutotial" class="image-placeholder"/>
+        <q-img :src="'/picture/Help Tutorial (3).png'" alt="Tutotial" class="image-placeholder"/>
       </q-card-section>
       <!-- HIGS部分 -->
       <q-card-section>
@@ -198,11 +198,11 @@
         <q-card-section>
         <p>1.How do I search for information based on pest orders?</p>
         <p>Method 1--Users can select “Pest Order” as a filter condition in the dropdown menu next to the search bar, and enter the interested pest information in the search box to search.</p>
-        <q-img src="../../../public/picture/HelpSearch (1).png" alt="Tutotial" class="image-placeholder"/>
+        <q-img :src="'/picture/HelpSearch (1).png'" alt="Tutotial" class="image-placeholder"/>
         <p>Method 2--In addition, users can directly select the specific pest in the dropdown menu located in the "Pest Order" column header within the data table on any subpage to retrieve the relevant information.</p>
         </q-card-section>
-        <q-img src="../../../public/picture/HelpSearch (2).png" alt="Tutotial" class="image-placeholder"/>
-        <q-img src="../../../public/picture/HelpSearch (3).png" alt="Tutotial" class="image-Verticalplaceholder"
+        <q-img :src="'/picture/HelpSearch (2).png'" alt="Tutotial" class="image-placeholder"/>
+        <q-img :src="'/picture/HelpSearch (3).png'" alt="Tutotial" class="image-Verticalplaceholder"
         sizes="max-width=500px"/>
         <q-card-section>
         <p>2. How do I search for information about specific target genes?</p>

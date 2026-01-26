@@ -5,101 +5,83 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watchEffect, nextTick } from 'vue';
-import { useRoute } from 'vue-router';
+import { ref, onMounted, onBeforeUnmount, watch, nextTick, PropType } from 'vue';
 import * as echarts from 'echarts';
 import type { ECharts, EChartsOption } from 'echarts';
-import { useTableData } from 'src/utils/useTableData';
 
-// 定义图表容器的ref
+// Define props
+const props = defineProps({
+  dataSource: {
+    type: Array as PropType<any[]>,
+    required: true,
+    default: () => []
+  }
+});
+
+// Chart container ref
 const chartRef = ref<HTMLDivElement | null>(null);
-// 图表实例
+// Chart instance
 let chartInstance: ECharts | null = null;
-// 路由实例
-const route = useRoute();
-// 重试计数器
+// Retry counter
 let retryCount = 0;
 const maxRetries = 10;
 
-// 根据当前路由确定要加载的CSV文件
-const getCurrentCsvUrl = () => {
-  switch (route.name) {
-    case 'sigs':
-      return '/data/SIGS.csv';
-    case 'higs':
-      return '/data/HIGS.csv';
-    case 'migs':
-      return '/data/MIGS.csv';
-    case 'vigs':
-      return '/data/VIGS.csv';
-    case 'potential-target-genes':
-      return '/data/OTHERS.csv';
-    default:
-      return '/data/SIGS.csv'; // 默认加载SIGS.csv
-  }
-};
-
-// 使用useTableData加载当前页面对应的数据
-const { filteredDataSource: currentData, loadData } = useTableData(getCurrentCsvUrl());
-
-// 初始化图表
+// Initialize chart
 const initChart = async () => {
   if (!chartRef.value) {
     retryCount++;
     if (retryCount < maxRetries) {
-      console.warn(`[ECharts] chartRef not available, retrying... (${retryCount}/${maxRetries})`);
       setTimeout(initChart, 100);
-    } else {
-      console.error('[ECharts] Failed to get chartRef after maximum retries');
     }
     return;
   }
 
-  // 检查容器尺寸
+  // Check container size
   if (chartRef.value.clientWidth === 0 || chartRef.value.clientHeight === 0) {
     retryCount++;
     if (retryCount < maxRetries) {
-      console.warn(`[ECharts] Container has zero width or height, delaying initialization... (${retryCount}/${maxRetries})`);
-      // 延迟一段时间再尝试初始化
       setTimeout(initChart, 200);
-    } else {
-      console.error('[ECharts] Container has zero width or height after maximum retries');
     }
     return;
   }
 
-  // 重置重试计数
+  // Reset retry count
   retryCount = 0;
 
-  // 销毁已存在的实例
+  // Dispose existing instance
   if (chartInstance) {
     chartInstance.dispose();
   }
 
-  // 创建新实例
+  // Create new instance
   chartInstance = echarts.init(chartRef.value);
+  updateChartOption();
+};
 
-  // 处理数据
+const updateChartOption = () => {
+  if (!chartInstance) return;
+
   let heatmapData: any[] = [];
   let xAxisData: string[] = [];
   let yAxisData: string[] = [];
+  
+  const data = props.dataSource;
 
-  if (currentData.value && currentData.value.length > 0) {
-    // 为示例创建一些基于实际数据的热力图数据
-    // 提取Target Pest作为X轴数据
-    const pests = Array.from(new Set(currentData.value.map(item => item['Target Pest'] || 'Unknown')));
-    xAxisData = pests.slice(0, 20); // 限制数量以便显示
+  if (data && data.length > 0) {
+    // Extract Target Pest as X-axis data
+    const pests = Array.from(new Set(data.map(item => item['Target Pest'] || 'Unknown')));
+    xAxisData = pests.slice(0, 20); // Limit quantity
 
-    // Y轴使用Developmental Stage
-    const stages = Array.from(new Set(currentData.value.map(item => item['Pest Developmental Stage'] || 'Unknown')));
+    // Y-axis uses Developmental Stage
+    const stages = Array.from(new Set(data.map(item => item['Pest Developmental Stage'] || 'Unknown')));
     yAxisData = stages.slice(0, 10);
 
-    // 创建热力图数据 [xIndex, yIndex, value]
+    // Create heatmap data [xIndex, yIndex, value]
     heatmapData = [];
     xAxisData.forEach((pest, xIndex) => {
       yAxisData.forEach((stage, yIndex) => {
-        // 计算这个害虫和发育阶段组合的数量
-        const count = currentData.value.filter(item => 
+        // Calculate count for this pest and stage combination
+        const count = data.filter(item => 
           (item['Target Pest'] || 'Unknown') === pest && 
           (item['Pest Developmental Stage'] || 'Unknown') === stage
         ).length;
@@ -110,7 +92,7 @@ const initChart = async () => {
       });
     });
   } else {
-    // 如果没有数据，使用示例数据
+    // Example data if empty
     xAxisData = ['Aphid', 'Beetle', 'Caterpillar', 'Fly', 'Mite'];
     yAxisData = ['Egg', 'Larva', 'Nymph', 'Pupa', 'Adult'];
     heatmapData = [
@@ -122,7 +104,7 @@ const initChart = async () => {
     ];
   }
 
-  // 图表配置
+  // Chart configuration
   const option: EChartsOption = {
     tooltip: {
       position: 'top',
@@ -181,57 +163,46 @@ const initChart = async () => {
     ]
   };
 
-  // 设置图表配置
   chartInstance.setOption(option);
 };
 
-// 响应窗口大小变化
+// Handle resize
 const handleResize = () => {
   if (chartInstance && chartRef.value) {
-    // 检查容器是否仍然有有效尺寸
     if (chartRef.value.clientWidth > 0 && chartRef.value.clientHeight > 0) {
       chartInstance.resize();
     }
   }
 };
 
-// 组件挂载时初始化图表
+// Mounted
 onMounted(() => {
-  // 使用nextTick确保DOM渲染完成后再初始化图表
   nextTick(() => {
     initChart();
   });
-  
   window.addEventListener('resize', handleResize);
-  
-  // 加载初始数据
-  loadData();
 });
 
-// 组件卸载时销毁图表
+// Unmount
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize);
   if (chartInstance) {
     chartInstance.dispose();
     chartInstance = null;
   }
-  // 重置重试计数
   retryCount = 0;
 });
 
-// 监听路由变化，加载对应的数据
-watchEffect(() => {
-  // 当路由变化时，重新获取数据
-  loadData();
-  
-  // 数据变化时重新初始化图表
+// Watch data source change
+watch(() => props.dataSource, () => {
   if (chartInstance) {
-    nextTick(() => {
-      initChart();
-    });
+    updateChartOption();
+  } else {
+    initChart();
   }
-});
+}, { deep: true });
 </script>
+
 
 <style scoped>
 .heatmap-container {

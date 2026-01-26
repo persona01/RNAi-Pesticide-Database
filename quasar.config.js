@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 export default defineConfig((ctx) => {
   return {
-    boot: ['i18n', 'axios'],
+    boot: ['i18n', 'axios', 'echarts'],
 
     css: ['app.scss'],
 

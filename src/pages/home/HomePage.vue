@@ -2,34 +2,114 @@
   <q-page class="home-page">
     <!-- 主视觉区域 -->
     <section class="hero">
-      <div class="card-switch-container">
-        <CardSwitch ref="cardSwitch" />
-      </div>
-
-      <div class="hero-content-container">
-        <div class="hero-title-wrapper">
-          <div class="hero-title-line1">RNA Pesticide Database</div>
-          <div class="hero-title-line2">An Integrated Multi-Strategy RNA Pesticide Database Targeting Agricultural Arthropoda Pests</div>
+    <!-- Left Top Chart -->
+    <div class="hero-chart-container left-top gt-sm">
+      <h3 class="chart-title text-uppercase">Statistics</h3>
+      <div class="chart-row" v-for="item in heroChartData" :key="item.label">
+        <div class="chart-label">{{ item.label }}</div>
+        <div class="chart-bar-area">
+          <div class="chart-bar" :style="{ width: item.width }"></div>
+          <span class="chart-value">{{ item.count }}</span>
         </div>
-        <div class="hero-button-container">
-          <q-btn
-            :label="`Click To View ${currentCardTitle}`"
-            class="hero-button"
-            @click="goToSearchPage"
+      </div>
+    </div>
+
+    <!-- Right Bottom Chart -->
+    <div class="hero-chart-container right-bottom gt-sm">
+       <div class="chart-rows-wrapper">
+          <div class="chart-row reverse" v-for="item in heroChartData" :key="'r-'+item.label">
+            <div class="chart-bar-area reverse">
+              <span class="chart-value">{{ item.count }}</span>
+              <div class="chart-bar" :style="{ width: item.width }"></div>
+            </div>
+            <div class="chart-label text-right">{{ item.label }}</div>
+          </div>
+       </div>
+       <h3 class="chart-title text-right text-uppercase q-mt-md">Distribution</h3>
+    </div>
+
+    <div class="hero-content-container centered-hero-content">
+      <div class="taobao-search-wrapper">
+        <div class="taobao-search-container" :class="{ 'is-hovered': isSearchHovered }">
+          <!-- Left: Column Selector -->
+          <div class="search-type-wrapper">
+            <q-select
+              v-model="selectedColumn"
+              :options="searchColumns"
+              option-label="label"
+              borderless
+              dense
+              options-dense
+              class="search-type-select"
+              popup-content-class="search-type-dropdown"
+              behavior="menu"
+              @update:model-value="() => {}"
+            />
+          </div>
+
+          <!-- Divider -->
+          <div class="search-divider"></div>
+
+          <!-- Middle: Search Input -->
+          <div 
+            class="search-input-wrapper-inner"
+            @mouseenter="isSearchHovered = true"
+            @mouseleave="isSearchHovered = false"
           >
-            <q-icon name="arrow_forward" size="sm" class="q-ml-sm" />
-          </q-btn>
+             <!-- Autocomplete Overlay -->
+             <div class="autocomplete-overlay" v-if="completionSuggestion">
+               <span class="invisible-text">{{ searchKeyword }}</span>
+               <span class="suggestion-text">{{ completionSuggestion.slice(searchKeyword.length) }}</span>
+             </div>
+
+             <q-input
+              v-model="searchKeyword"
+              placeholder="Search..."
+              borderless
+              dense
+              class="search-keyword-input"
+              debounce="300"
+              @keydown.tab.prevent="handleTab"
+              @focus="isSearchHovered = true" 
+              @blur="isSearchHovered = false"
+              @keyup.enter="goToSearchPage"
+            />
+
+            <!-- Custom Dropdown Menu -->
+            <transition name="fade">
+              <div v-show="showDropdown" class="search-dropdown shadow-4">
+                 <div 
+                   v-for="(count, category) in searchCounts" 
+                   :key="category"
+                   class="search-result-row"
+                   @click="selectCategory(category)"
+                 >
+                    <div class="category-tag">{{ category }}</div>
+                    <div class="result-count">{{ count }} results found</div>
+                 </div>
+              </div>
+            </transition>
+          </div>
+
+          <!-- Right: Search Button -->
+          <div class="search-btn-wrapper">
+             <!-- Camera Icon (Optional placeholder) -->
+             <button class="taobao-search-btn" @click="goToSearchPage">View</button>
+          </div>
         </div>
       </div>
+    </div>
+    </section>
 
+    <!-- New Section for Scrolling Cards -->
+    <section class="card-display-section q-py-xl">
       <div class="container">
-        <div class="hero-content q-mx-auto">
-        </div>
+        <CardSwitch ref="cardSwitch" />
       </div>
     </section>
 
     <!-- 物种区域和图表区域 -->
-<section class="species-and-chart q-py-xl bg-white">
+<section class="species-and-chart q-py-xl">
   <div class="container">
     <div class="section-title text-center q-mb-xl">
       <h2 class="text-h4 text-weight-bold" style="margin-bottom: 20px">Pest Species & Distribution</h2>
@@ -142,6 +222,12 @@ import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import PestDistributionChart from '../../components/charts/sunburst.vue';
 import CardSwitch from '../../components/CardSwitch.vue';
+import { useHomeSearch } from './useHomeSearch';
+import { 
+  stats, species, visualizations, publications, industryTrends, 
+  features, footerLinks, tollsLinks, 
+  rnaFeatures, chemicalFeatures, methods, searchColumns, heroChartData 
+} from './home-static-data';
 
 export default {
   name: 'HomePage',
@@ -153,10 +239,19 @@ export default {
     const router = useRouter();
     const pestChart = ref(null);
     const cardSwitch = ref(null);
-    // 添加轮播相关的响应式数据
     const carouselSlide = ref(0);
+    const imageDialogVisible = ref(false);
+    const currentImage = ref('');
+    const imagePath = ref('/picture/rna_pesticide_mechanism.png');
 
-    // 获取当前 CardSwitch 组件显示的卡片标题
+    // Use extracted search logic
+    const { 
+      searchKeyword, selectedColumn, inputOptions, isSearchHovered,
+      completionSuggestion, searchCounts, showDropdown,
+      handleTab, selectCategory 
+    } = useHomeSearch();
+
+    // Logic remaining in component (View-specific)
     const currentCardTitle = computed(() => {
       if (cardSwitch.value && cardSwitch.value.$data) {
         const currentIndex = cardSwitch.value.$data.currentIndex;
@@ -165,347 +260,32 @@ export default {
           return cards[currentIndex].title;
         }
       }
-      return 'SIGS'; // 默认值
+      return 'SIGS';
     });
 
-    // 跳转到对应的搜索页面
     const goToSearchPage = () => {
       const title = currentCardTitle.value;
+      let path = '/sigs';
       switch (title) {
-        case 'SIGS':
-          router.push('/sigs');
-          break;
-        case 'MIGS':
-          router.push('/migs');
-          break;
-        case 'VIGS':
-          router.push('/vigs');
-          break;
-        case 'HIGS':
-          router.push('/higs');
-          break;
-        default:
-          router.push('/sigs');
+        case 'SIGS': path = '/sigs'; break;
+        case 'MIGS': path = '/migs'; break;
+        case 'VIGS': path = '/vigs'; break;
+        case 'HIGS': path = '/higs'; break;
       }
+      router.push(path);
     };
 
-    // 搜索相关数据
-    const searchField = ref('');
-    const searchOptions = ref([
-      { label: 'Pest', value: 'pest' },
-      { label: 'Target Gene', value: 'gene' },
-      { label: 'Plant', value: 'plant' }
-    ]);
-    const searchKeyword = ref('');
-    const searchResults = ref([]);
-    const showAdvanced = ref(false);
-
-    const resultColumns = ref([
-      { name: 'type', label: 'Type', field: 'type', align: 'center' },
-      { name: 'pest', label: 'Pest', field: 'pest', align: 'left' },
-      { name: 'gene', label: 'Target Gene', field: 'gene', align: 'left' },
-      { name: 'plant', label: 'Plant', field: 'plant', align: 'left' }
-    ]);
-
-    const typeColors = ref({
-      SIGS: 'green',
-      HIGS: 'blue',
-      VIGS: 'purple',
-      MIGS: 'orange',
-      OTHER: 'grey'
-    });
-
-    // 统计数据
-    const stats = ref([
-      {
-        icon: 'pest_control',
-        title: 'Pest Species',
-        number: '76',
-        description: 'Covering major agricultural pests'
-      },
-      {
-        icon: 'science',
-        title: 'RNA Pesticides',
-        number: '150+',
-        description: 'Effective RNAi-based pesticides'
-      },
-      {
-        icon: 'description',
-        title: 'Research Papers',
-        number: '2000+',
-        description: 'Related research publications'
-      },
-      {
-        icon: 'local_florist',
-        title: 'Plant Species',
-        number: '40+',
-        description: 'Important crop plants protected'
-      }
-    ]);
-
-    // RNA农药介绍图片路径
-    const imagePath = ref('/picture/rna_pesticide_mechanism.png');
-
-    // 特性对比数据
-    const rnaFeatures = ref([
-      { title: 'Highly Specific' },
-      { title: 'Environmentally Friendly' },
-      { title: 'Target Gene Silencing' }
-    ]);
-
-    const chemicalFeatures = ref([
-      { title: 'Non-specific Toxicity' },
-      { title: 'Environmental Pollution' },
-      { title: 'Broad Spectrum' }
-    ]);
-
-    // 应用方法数据
-    const methods = ref([
-      {
-        title: 'SIGS',
-        subtitle: 'Spray-Induced Gene Silencing',
-        description: 'Direct spray application of dsRNA to plant leaves for pest control.',
-        image: '/picture/sigs_method.png',
-        buttonLabel: 'Learn SIGS',
-        route: '/sigs'
-      },
-      {
-        title: 'HIGS',
-        subtitle: 'Host-Induced Gene Silencing',
-        description: 'Genetic modification of host plants to produce dsRNA targeting pest genes.',
-        image: '/picture/higs_method.png',
-        buttonLabel: 'Learn HIGS',
-        route: '/higs'
-      },
-      {
-        title: 'VIGS',
-        subtitle: 'Virus-Induced Gene Silencing',
-        description: 'Using viral vectors to deliver dsRNA for pest gene silencing.',
-        image: '/picture/vigs_method.png',
-        buttonLabel: 'Learn VIGS',
-        route: '/vigs'
-      }
-    ]);
-
-    // 物种数据
-    const species = ref([
-      {
-        name: 'Lepidoptera',
-        count: '17 species',
-        examples: 'Chilo suppressalis, Helicoverpa armigera, Spodoptera frugiperda...',
-        images: [
-          '/picture/Lepidoptera1.svg',
-          '/picture/Lepidoptera2.svg',
-          '/picture/Lepidoptera3.svg',
-          '/picture/Lepidoptera4.svg'
-        ],
-        currentSlide: 0
-      },
-      {
-        name: 'Coleoptera',
-        count: '15 species',
-        examples: 'Leptinotarsa decemlineata, Diabrotica virgifera...',
-        images: [
-          '/picture/Coleoptera1.svg',
-          '/picture/Coleoptera2.svg',
-          '/picture/Coleoptera3.svg',
-          '/picture/Coleoptera4.svg'
-        ],
-        currentSlide: 0
-      },
-      {
-        name: 'Hemiptera',
-        count: '20 species',
-        examples: 'Bemisia tabaci, Myzus persicae, Aphis gossypii...',
-        images: [
-          '/picture/Hemiptera1.svg',
-          '/picture/Hemiptera2.svg',
-          '/picture/Hemiptera3.svg',
-          '/picture/Hemiptera4.svg'
-        ],
-        currentSlide: 0
-      },
-      {
-        name: 'Thysanoptera',
-        count: '2 species',
-        examples: 'Frankliniella occidentalis, Thrips palmi...',
-        images: [
-          '/picture/Thysanoptera1.svg',
-          '/picture/Thysanoptera2.svg',
-          '/picture/Thysanoptera3.svg',
-          '/picture/Thysanoptera4.svg'
-        ],
-        currentSlide: 0
-      },
-      {
-        name: 'Other',
-        count: '22 species',
-        examples: 'Tetranychus urticae, Drosophila melanogaster...',
-        images: [
-          '/picture/other1.svg',
-          '/picture/other2.svg',
-          '/picture/other3.svg',
-          '/picture/other4.svg'
-        ],
-        currentSlide: 0
-      }
-    ]);
-
-    // 可视化数据
-    const visualizations = ref([
-      {
-        title: 'Pest Distribution',
-        icon: '/picture/pest_distribution.png'
-      },
-      {
-        title: 'Research Trends',
-        icon: '/picture/research_trends.png'
-      },
-      {
-        title: 'Application Methods',
-        icon: '/picture/application_methods.png'
-      }
-    ]);
-
-    const imageDialogVisible = ref(false);
-    const currentImage = ref('');
-
-    // 出版物数据
-    const publications = ref([
-      {
-        pmid: '1',
-        title: 'Advances in RNAi-based pesticides for agricultural pest control',
-        abstract: 'This review summarizes recent progress in the development of RNAi-based pesticides...',
-        date: '2025-01-15',
-        journal: 'Nature Biotechnology',
-        image: '/picture/pub1.jpg',
-        link: '#'
-      },
-      {
-        pmid: '2',
-        title: 'Environmental safety assessment of RNA pesticides',
-        abstract: 'Comprehensive analysis of the environmental impact and safety of RNAi-based pesticides...',
-        date: '2024-11-30',
-        journal: 'Environmental Science & Technology',
-        image: '/picture/pub2.jpg',
-        link: '#'
-      },
-      {
-        pmid: '3',
-        title: 'Delivery systems for RNAi-based pesticides',
-        abstract: 'Novel delivery methods to improve the efficacy and stability of RNA pesticides...',
-        date: '2024-10-22',
-        journal: 'Journal of Agricultural and Food Chemistry',
-        image: '/picture/pub3.jpg',
-        link: '#'
-      }
-    ]);
-
-    // 行业动态数据
-    const industryTrends = ref([
-      {
-        id: '1',
-        title: 'First RNA Pesticide Approved by EPA',
-        description: 'The U.S. Environmental Protection Agency has approved the first RNA-based pesticide...',
-        date: '2025-03-10',
-        source: 'EPA News',
-        image: '/picture/trend1.jpg',
-        link: '#'
-      },
-      {
-        id: '2',
-        title: 'Major Investment in RNA Pesticide Startups',
-        description: 'Several biotech companies have received significant funding for RNA pesticide development...',
-        date: '2025-02-18',
-        source: 'Biotech Investing',
-        image: '/picture/trend2.jpg',
-        link: '#'
-      },
-      {
-        id: '3',
-        title: 'International Symposium on RNA Pesticides',
-        description: 'Leading researchers from around the world gathered to discuss the future of RNA pesticides...',
-        date: '2025-01-25',
-        source: 'Research Conference',
-        image: '/picture/trend3.jpg',
-        link: '#'
-      }
-    ]);
-
-    // 数据库特性
-    const features = ref([
-      {
-        icon: 'database',
-        title: 'Comprehensive Data',
-        description: 'Extensive collection of RNAi-based pesticide information covering various pest species and target genes.'
-      },
-      {
-        icon: 'search',
-        title: 'Powerful Search',
-        description: 'Advanced search functionality to quickly find relevant information on RNA pesticides and research.'
-      },
-      {
-        icon: 'bar_chart',
-        title: 'Data Visualization',
-        description: 'Interactive charts and visualizations to help understand trends and patterns in RNA pesticide research.'
-      },
-      {
-        icon: 'update',
-        title: 'Regular Updates',
-        description: 'Continuously updated with the latest research findings and developments in RNA pesticide technology.'
-      }
-    ]);
-
-    // 页脚链接
-    const footerLinks = [
-      { name: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/' },
-      { name: 'CABI', url: 'https://www.cabi.org/' },
-      { name: 'Web of Science', url: 'https://www.webofscience.com/' },
-      { name: 'NCBI', url: 'https://www.ncbi.nlm.nih.gov/' },
-      { name: 'Agropages', url: 'https://www.agropages.com/' },
-      { name: 'EPA', url: 'https://www.epa.gov/pesticides' }
-    ];
-
-    const tollsLinks = [
-      { name: 'siDirect', url: 'http://sidirect2.rnai.jp/' },
-      { name: 'dsRNAEngineer', url: 'https://dsrna-engineer.cn/' },
-      { name: 'RNAi Designer', url: 'https://rnaidesigner.thermofisher.com/rnaiexpress/setOption.do?designO' },
-      { name: 'DSIR', url: 'http://biodev.extra.cea.fr/DSIR/DSIR.html' },
-      { name: 'dsOMG', url: 'https://dsomg.sysu.edu.cn/home' }
-    ];
-
-    // 方法函数
-    const performSearch = () => {
-      // 搜索功能实现
-      console.log('Performing search:', searchKeyword.value);
-    };
-
-    const clearSearch = () => {
-      searchResults.value = [];
-      searchKeyword.value = '';
-    };
-
-    const onRowClick = (evt, row) => {
-      // 行点击处理
-      console.log('Row clicked:', row);
+    const openImageDialog = (index) => {
+      currentImage.value = visualizations[index].icon;
+      imageDialogVisible.value = true;
     };
 
     const goToMethodPage = (route) => {
       router.push(route);
     };
 
-    const openImageDialog = (index) => {
-      currentImage.value = visualizations.value[index].icon;
-      imageDialogVisible.value = true;
-    };
-
-    const goToPubMedSearch = () => {
-      window.open('https://pubmed.ncbi.nlm.nih.gov/', '_blank');
-    };
-
-    // 页面挂载后确保图表正确显示
-    onMounted(() => {
-      // 延迟一小段时间后重新调整图表大小，确保容器已经正确渲染
+     onMounted(() => {
+      // Re-init chart logic
       setTimeout(() => {
         if (pestChart.value && typeof pestChart.value.reinitChart === 'function') {
           pestChart.value.reinitChart();
@@ -514,41 +294,48 @@ export default {
     });
 
     return {
-      // 响应式数据
+      // Components refs
       cardSwitch,
-      currentCardTitle,
-      carouselSlide,
-      searchField,
-      searchOptions,
-      searchKeyword,
-      searchResults,
-      showAdvanced,
-      resultColumns,
-      typeColors,
+      pestChart,
+            
+      // Static Data
+      searchColumns,
       stats,
-      imagePath,
-      rnaFeatures,
-      chemicalFeatures,
-      methods,
       species,
       visualizations,
-      imageDialogVisible,
-      currentImage,
       publications,
       industryTrends,
       features,
       footerLinks,
       tollsLinks,
-      pestChart,
+      rnaFeatures,
+      chemicalFeatures,
+      methods,
+      imagePath,
+      heroChartData,
+      
+      // Reactive State
+      carouselSlide,
+      imageDialogVisible,
+      currentImage,
+      currentCardTitle,
 
-      // 方法
+      // Search Logic (Composable)
+      searchKeyword,
+      selectedColumn,
+      inputOptions,
+      isSearchHovered,
+      completionSuggestion,
+      searchCounts,
+      showDropdown,
+      handleTab,
+      selectCategory,
+      
+      
+      // Methods
       goToSearchPage,
-      performSearch,
-      clearSearch,
-      onRowClick,
-      goToMethodPage,
       openImageDialog,
-      goToPubMedSearch
+      goToMethodPage
     };
   },
 };
@@ -574,79 +361,311 @@ export default {
   padding: 0 20px;
 }
 
-// 主视觉区域
+
+
+// Hero 主视觉区域
 .hero {
   position: relative;
-  min-height: 550px;
+  height: 100vh; /* Fill the entire viewport height */
+  width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center; /* Center Vertically */
+  justify-content: center; /* Center Horizontally */
   overflow: hidden;
-  padding: 40px 0;
+  padding: 0;
+  
+  /* Background specific to Hero */
+  background-image: url('/picture/HomepageIntroduction_3.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Optional: Keep fixed if parallax is desired, or remove for static */
+}
 
-  // 创建流动背景
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 200%;
-    height: 100%;
-    background-image: url('/picture/home.png');
-    background-size: auto 100%;
-    background-repeat: repeat-x;
-    opacity: 0.4;
-    z-index: 1;
-    animation: flowBackground 60s linear infinite;
+// Hero Charts
+.hero-chart-container {
+  position: absolute;
+  color: white;
+  width: 300px;
+  z-index: 2;
+  font-family: 'Roboto', sans-serif;
+  
+  &.left-top {
+    top: 40px;
+    left: 4%;
   }
+  
+  &.right-bottom {
+    bottom: 40px;
+    right: 4%;
+  }
+}
 
-  .container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
+.chart-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 5px;
+  margin-top: 0;
+  display: inline-block;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  
+  &.reverse {
+     flex-direction: row; /* Flex direction is normal, but content order is swapped manually in HTML or via order */
+     justify-content: flex-end;
+  }
+}
+
+.chart-label {
+  width: 90px;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  
+  &.text-right {
+    text-align: right;
+  }
+}
+
+.chart-bar-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  
+  &.reverse {
+    padding-left: 0;
+    padding-right: 10px;
+    justify-content: flex-end;
+  }
+}
+
+.chart-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+  box-shadow: 0 0 5px rgba(255,255,255,0.2);
+}
+
+.chart-value {
+  margin-left: 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  opacity: 0.9;
+  
+  .reverse & {
+    margin-left: 0;
+    margin-right: 8px;
   }
 }
 
 // Hero内容容器
+// Hero内容容器
 .hero-content-container {
-  position: absolute;
-  top: 40%;
-  right: 200px;
-  transform: translateY(-50%);
+  position: relative;
   z-index: 3;
   text-align: center;
-  max-width: 500px;
+  width: 100%; /* Ensure full width for centering */
+  max-width: 900px; /* Increased slightly to accommodate larger inputs */
 }
 
-// Hero标题包装器
-.hero-title-wrapper {
-  display: inline-block;
-  text-align: center;
+// Search Interface Styles
+.taobao-search-wrapper {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
 }
 
-// Hero标题第一行
-.hero-title-line1 {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: black;
-  margin-bottom: 10px;
-  text-align: center;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+.taobao-search-container {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #FF5000;
+  border-radius: 24px;
+  padding: 2px;
+  position: relative;
+  height: 46px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.search-type-wrapper {
+  width: 140px;
+  padding-left: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.search-type-select {
+  width: 100%;
+  font-size: 14px;
+}
+
+:deep(.search-type-select .q-field__control) {
+  min-height: 36px !important;
+  height: 36px !important;
+}
+
+:deep(.search-type-select .q-field__native) {
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 36px;
+  line-height: 36px;
+  color: #333;
+}
+
+.search-divider {
+  width: 1px;
+  height: 18px;
+  background-color: #e5e5e5;
+  margin: 0 5px;
+}
+
+.search-input-wrapper-inner {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-keyword-input {
+  width: 100%;
+  font-size: 16px;
+}
+
+:deep(.search-keyword-input .q-field__control) {
+  min-height: 40px !important;
+  height: 40px !important;
+}
+
+:deep(.search-keyword-input .q-field__native) {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 10px; // Indent text slightly
+  min-height: 40px;
+  line-height: 40px;
+}
+
+.search-btn-wrapper {
+  display: flex;
+  align-items: center;
+  padding-right: 2px;
+  height: 100%;
+}
+
+.taobao-search-btn {
+  background: linear-gradient(to right, #ff9000 0%, #ff5000 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 0 32px;
+  height: 38px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
   white-space: nowrap;
-  line-height: 1.2;
+  
+  &:hover {
+    background: linear-gradient(to right, #ff9000 20%, #ff5000 100%);
+    box-shadow: 0 2px 6px rgba(255, 80, 0, 0.3);
+  }
 }
 
-// Hero标题第二行
-.hero-title-line2 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: black;
-  margin-bottom: 30px;
-  text-align: center;
-  white-space: normal;
-  line-height: 1.2;
-  word-wrap: break-word;
-  word-break: break-word;
+.camera-icon {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  
+  &:hover {
+    opacity: 0.8;
+  }
 }
+
+// Autocomplete Overlay Styles
+.autocomplete-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  padding-left: 10px; // Match input padding
+  
+  /* Font Matching Exact Definition above */
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  z-index: 2;
+  color: transparent; 
+}
+
+.invisible-text {
+  opacity: 0;
+  white-space: pre;
+  color: transparent;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.suggestion-text {
+  color: #ccc; 
+  font-style: normal;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 48px; /* Below container */
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 100;
+  padding: 8px 0;
+  text-align: left;
+  border: 1px solid #eee;
+}
+
+.search-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background-color: #fff8f5; // Very light orange tint
+  }
+}
+
+.category-tag {
+  padding: 2px 10px;
+  border-radius: 10px;
+  color: #666;
+  font-weight: 500;
+  font-size: 0.85em;
+  background-color: #f5f5f5; 
+}
+
+.result-count {
+  color: #999;
+  font-size: 0.85em;
+}
+
 
 // Hero按钮容器
 .hero-button-container {
@@ -697,7 +716,16 @@ export default {
 
 // 物种和图表区域
 .species-and-chart {
-  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+  /* Transparent to show global background */
+  background: transparent;
+}
+
+.card-display-section {
+  /* Transparent to show global background */
+  background: transparent;
+  min-height: 500px; /* Space for cards */
+  display: flex;
+  align-items: center;
 }
 
 .content-row {

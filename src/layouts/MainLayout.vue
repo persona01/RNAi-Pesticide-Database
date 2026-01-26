@@ -15,7 +15,7 @@
         <q-space />
 
         <!-- 主要导航链接 -->
-        <div class="row q-gutter-x-lg">
+        <div class="row q-gutter-x-lg" style="margin-right: 20px">
           <q-btn
             flat
             label="Home"
@@ -88,19 +88,13 @@
           />
         </div>
 
-        <q-space size="24px" />
 
-        <!-- Download按钮 -->
-        <q-btn
-          flat
-          label="Download"
-          icon="download"
-        />
+
       </q-toolbar>
     </q-header>
 
     <!-- 页面内容容器 -->
-    <q-page-container class="q-mt-xl">
+    <q-page-container>
       <router-view />
     </q-page-container>
   </q-layout>
@@ -234,6 +228,8 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
+
 /* 工具栏隐藏时的动画效果 */
 .q-header {
   transition: transform 0.3s ease-in-out;
@@ -301,6 +297,7 @@ onBeforeUnmount(() => {
 
 /* 标题响应式处理 */
 .toolbar-title {
+  font-family: 'Outfit', sans-serif; /* Applied Outfit font */
   font-size: 1.25rem;
   white-space: nowrap;
   overflow: hidden;
@@ -335,7 +332,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 576px) {
   .toolbar-title {
-    font-size: 0.8rem;
+    font-size: 0.8rem; 
   }
 }
 </style>
