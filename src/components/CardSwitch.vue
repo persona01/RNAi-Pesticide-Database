@@ -1,68 +1,51 @@
 <template>
-  <div class="card-carousel-wrapper">
-    <q-carousel
-      v-model="slide"
-      transition-prev="slide-right"
-      transition-next="slide-left"
-      swipeable
-      animated
-      navigation
-      padding
-      arrows
-      control-color="grey-9"
-      height="450px"
-      class="bg-white shadow-1 rounded-borders mb-xl"
+  <div class="card-grid-wrapper row q-col-gutter-md">
+    <div
+      v-for="(card, index) in cards"
+      :key="index"
+      class="col"
     >
-      <q-carousel-slide
-        v-for="(card, index) in cards"
-        :key="index"
-        :name="index"
-        class="column no-wrap" 
-      >
-        <div class="card-content-wrapper relative-position full-width full-height">
-          <!-- 1. Content: Left Aligned, Grid Pyramid, Larger Font -->
-          <div class="card-content-lines q-mb-md">
-            <div 
-              v-for="(line, lIndex) in getPyramidLines(card.content)" 
-              :key="lIndex"
-              class="text-left"
-              style="font-size: 1.5rem; color: #333; line-height: 1.5; font-weight: 500;"
-            >
-              {{ line }}
-            </div>
+      <div class="method-card bg-grey-1 shadow-3 rounded-borders overflow-hidden column full-height">
+        
+        <!-- 3.1. Picture (留出空白, 与HomePage的species carousel高度150px一致) -->
+        <div class="method-image-placeholder bg-white flex flex-center" style="height: 150px;">
+          <!-- 预留图片位置，暂时用一个图标代替完全空白 -->
+          <q-icon name="image" size="xl" color="grey-3" />
+        </div>
+
+        <!-- Content Area (与 HomePage 类似使用 q-pa-md column flex-center) -->
+        <div class="method-content q-pa-md column flex-center flex-1" style="flex-grow: 1;">
+          
+          <!-- 3.2. Title -->
+          <h3 class="text-h6 q-mb-xs text-center" style="color: #4caf50; margin-top: 0;">{{ card.title }}</h3>
+          
+          <!-- 3.3. Introduction (以较小的字体呈现, text-caption) -->
+          <div class="method-desc text-caption text-center q-mb-md" style="line-height: 1.4; flex-grow: 1; color: #1b5e20;">
+            {{ card.content }}
           </div>
           
-          <!-- 2. Title: Bottom Left (Aligned with Content left padding: 60px) & Moved Up -->
-          <div class="absolute-bottom-left" style="left: 60px; bottom: 60px;">
-             <h2 class="card-title text-h2 text-weight-bolder q-ma-none text-grey-9 text-left">{{ card.title }}</h2>
-          </div>
-             
-          <!-- 3. Button: Bottom Right & Scaled 1.5x -->
-          <div class="absolute-bottom-right q-pa-lg">
-            <q-btn
-              :label="`View ${card.title}`"
-              class="hero-button"
-              style="transform: scale(1.5); transform-origin: bottom right;"
-              @click="goToRoute(card.route)"
-            >
-              <q-icon name="arrow_forward" size="sm" class="q-ml-sm" />
-            </q-btn>
-          </div>
+          <!-- 3.4. Button (原CardSwitch的button样式, 去除scale以适应较窄的列宽) -->
+          <button
+            class="hero-button"
+            @click="goToRoute(card.route)"
+          >
+            View {{ card.title }}
+            <q-icon name="arrow_forward" size="xs" class="q-ml-xs" />
+          </button>
+          
         </div>
-      </q-carousel-slide>
-    </q-carousel>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
-import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 export default {
   name: 'CardSwitch',
   setup() {
     const router = useRouter()
-    const slide = ref(0)
     
     const goToRoute = (path) => {
       router.push(path)
@@ -72,7 +55,13 @@ export default {
       {
         title: 'SIGS',
         content: 'A non-transgenic RNA pesticide technology that delivers double-stranded RNA (dsRNA) directly to target pests via foliar sprays.',
+        // "/sigs" in routes.js
         route: '/sigs'
+      },
+      {
+        title: 'HIGS',
+        content: 'Host-Induced Gene Silencing leverages transgenic or gene-edited crops to produce pest-targeting dsRNA.',
+        route: '/higs'
       },
       {
         title: 'MIGS',
@@ -85,84 +74,63 @@ export default {
         route: '/vigs'
       },
       {
-        title: 'HIGS',
-        content: 'Host-Induced Gene Silencing leverages transgenic or gene-edited crops to produce pest-targeting dsRNA.',
-        route: '/higs'
+        title: 'Others',
+        content: 'Other related RNAi technologies and applications for pest control and agricultural improvements.',
+        // corresponding path to OthersSearchPage in routes.js
+        route: '/potential-target-genes'
       }
     ]
 
-    // Smart Segmentation: Split text into lines of decreasing length
-    const getPyramidLines = (text) => {
-      const words = text.split(' ')
-      const lines = []
-      
-      let maxLineChars = 80 // Start wide
-      let currentLine = []
-      let currentLength = 0
-      
-      words.forEach(word => {
-        if (currentLength + word.length + 1 <= maxLineChars) {
-          currentLine.push(word)
-          currentLength += word.length + 1
-        } else {
-          lines.push(currentLine.join(' '))
-          currentLine = [word]
-          currentLength = word.length
-          maxLineChars = Math.max(20, maxLineChars - 15) // Decrease width
-        }
-      })
-      if (currentLine.length > 0) {
-        lines.push(currentLine.join(' '))
-      }
-      return lines
-    }
-
     return { 
-      slide,
       cards,
-      goToRoute,
-      getPyramidLines
+      goToRoute
     }
   }
 }
 </script>
 
 <style scoped>
-.card-carousel-wrapper {
+.card-grid-wrapper {
   width: 100%;
-  max-width: 100%; 
+  max-width: 100%;
   margin: 0 auto;
 }
 
-.card-content-wrapper {
-  padding: 20px 60px; /* More padding for aesthetics */
+.method-card {
+  transition: all 0.3s ease;
 }
 
-/* Align left */
-.card-content-lines {
+.method-card:hover {
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-5px);
+}
+
+.method-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Key for left alignment */
-  width: 100%;
 }
 
-/* Copied Hero Button Styles */
+/* Original hero-button styles, slightly reduced padding/font to fit the 5-column grid better */
 .hero-button {
-  font-size: 1rem;
-  padding: 10px 20px;
+  font-size: 0.9rem;
+  padding: 8px 16px;
   border-radius: 30px;
   text-transform: none;
   font-weight: bold;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
-  border: 2px solid black;
-  color: black;
+  border: 2px solid #1b5e20;
+  color: #1b5e20;
   background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-button:hover {
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 12px rgba(27, 94, 32, 0.2);
   transform: translateY(-2px);
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(27, 94, 32, 0.05);
 }
 </style>

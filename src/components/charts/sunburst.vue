@@ -7,82 +7,23 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import * as echarts from 'echarts'
-import { useTableData } from '../../utils/useTableData.js'
-import { processCSVData } from '../../utils/processCSVData.js'
+import { fetchPestStats } from '../../api/api.js'
 
-// 存储五个数据文件内容的响应式数组
-const dataFiles = ref([])
-// 响应式数据：害虫统计数据（格式：[{name: '害虫A', value: 数量}, ...]）
+// 响应式数据：害虫统计数据
 const pestData = ref([])
 
 // 图表实例
 const chartRef = ref(null)
 let chartInstance = null
 
-// 加载所有数据文件
+// 从后端 API 加载统计数据
 const loadDataFiles = async () => {
-  const files = ['SIGS', 'MIGS', 'HIGS', 'VIGS', 'OTHERS']
-  const loadedData = []
-  
-  for (const fileName of files) {
-    try {
-      const { loadData, filteredDataSource } = useTableData(`data/${fileName}.csv`, (data) => 
-        processCSVData(data, ['Target Pest'])
-      )
-      
-      await loadData()
-      
-      loadedData.push({
-        fileName,
-        data: filteredDataSource.value
-      })
-    } catch (error) {
-      console.error(`Error loading ${fileName}.csv:`, error)
-    }
+  try {
+    const result = await fetchPestStats()
+    pestData.value = result.data || []
+  } catch (error) {
+    console.error('Error loading pest stats:', error)
   }
-  
-  dataFiles.value = loadedData
-  
-  // 处理所有数据，提取害虫信息并统计
-  processPestData(loadedData)
-}
-
-// 处理害虫数据
-const processPestData = (filesData) => {
-  // 合并所有 Target Pest 字段内容
-  const allPests = filesData.flatMap(file => {
-    if (file.data && Array.isArray(file.data)) {
-      return file.data.flatMap(row => {
-        const pest = row['Target Pest']
-        // 处理可能的数组或字符串形式
-        if (Array.isArray(pest)) {
-          return pest.filter(p => p)
-        } else if (typeof pest === 'string') {
-          // 如果是逗号分隔的字符串，分割它
-          return pest.split(',').map(p => p.trim()).filter(p => p)
-        }
-        return pest ? [pest] : []
-      })
-    }
-    return []
-  })
-  
-  // 计算每种害虫出现次数
-  const counts = allPests.reduce((acc, pest) => {
-    if (pest) {
-      acc[pest] = (acc[pest] || 0) + 1
-    }
-    return acc
-  }, {})
-  
-  // 转换为图表所需格式，按数量排序，并只取前20个
-  pestData.value = Object.entries(counts)
-    .map(([name, value]) => ({ 
-      name, 
-      value 
-    }))
-    .sort((a, b) => b.value - a.value) // 按数量降序排序
-    .slice(0, 20) // 只取前20个最常见的害虫
 }
 
 // 防抖函数
@@ -107,99 +48,138 @@ const handleResize = debounce(() => {
 
 // 初始化图表
 const initChart = () => {
-  // 确保 DOM 已经渲染
-  if (!chartRef.value) {
-    console.warn('[ECharts] Chart container not found')
-    return
-  }
+  if (!chartRef.value) return;
+  if (chartRef.value.clientWidth === 0 || chartRef.value.clientHeight === 0) return;
   
-  // 确保容器有宽度和高度
-  if (chartRef.value.clientWidth === 0 || chartRef.value.clientHeight === 0) {
-    console.warn('[ECharts] Chart container has zero width or height')
-    return
-  }
+  if (chartInstance) echarts.dispose(chartInstance);
+  chartInstance = echarts.init(chartRef.value);
+
+  // 对数据进行排序，确保颜色梯度与占比对应（从低到高）
+  const sortedData = [...pestData.value].sort((a, b) => a.value - b.value);
+  if (sortedData.length === 0) return;
+
+  // 动态生成色彩：从紫（占比低）到红（占比高）
+  const colorCount = sortedData.length;
+  const colorPalette = sortedData.map((item, index) => {
+    const ratio = index / (colorCount - 1 || 1);
+    const hue = 280 - (ratio * 280);
+    return `hsl(${hue}, 70%, 65%)`;
+  });
+
+  // 设置等差数列高度
+  // 基准值和步长，确保视觉上错落有致
+  const baseHeight = 20;
+  const step = 4;
+  const maxValue = baseHeight + colorCount * step + 5;
   
-  if (chartInstance) echarts.dispose(chartInstance)
-  chartInstance = echarts.init(chartRef.value)
-
-  // 定义颜色调色板
-  const colorPalette = [
-    '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de',
-    '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc', '#516b91',
-    '#57935a', '#a5545a', '#8a5a99', '#c77a4d', '#7e9aa9'
-  ];
-
-  // 图表配置
+  // 动态生成透明图层
+  const pieSeriesList = sortedData.map((d, i) => {
+    const currentVal = baseHeight + i * step; // 当前这根柱子的高度值
+    // 精确计算该柱子在极坐标画布上达到外圈的百分比
+    const radiusPct = 15 + (currentVal / maxValue) * (80 - 15);
+    
+    return {
+      type: 'pie',
+      silent: true,
+      radius: ['15%', `${radiusPct}%`], // 外圈半径正好卡在当前这根柱子的顶部
+      clockwise: false,
+      startAngle: 90,
+      data: sortedData.map((item, index) => ({
+        value: 1, // 确保角度均分对齐
+        name: item.name,
+        realValue: item.value,
+        itemStyle: { color: 'transparent' },
+        labelLine: {
+          show: index === i, // 只有索引对上的那条数据才显示连线，确保只引出一条线
+          lineStyle: { color: colorPalette[index] },
+          smooth: 0.2,
+          length: 15,
+          length2: 10
+        },
+        label: {
+          show: index === i, // 只有索引对上的那条数据才显示文字
+          position: 'outside',
+          color: '#333',
+          formatter: `{b|${item.name}}`,
+          rich: {
+            b: { fontSize: 12, color: '#333', fontWeight: 'bold' },
+          }
+        }
+      }))
+    };
+  });
+  
   const option = {
-    color: colorPalette,
+    // 极坐标系设置
+    angleAxis: {
+      type: 'category',
+      data: sortedData.map(d => d.name),
+      startAngle: 90,
+      clockwise: false, // 逆时针排列
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { show: false }
+    },
+    radiusAxis: {
+      type: 'value',
+      show: false,
+      max: maxValue
+    },
+    polar: {
+      radius: ['15%', '80%']
+    },
     tooltip: {
       trigger: 'item',
-      formatter: '{a} <br/>{b}: {c} ({d}%)'
+      formatter: (params) => {
+        const index = params.dataIndex;
+        const item = sortedData && sortedData[index];
+        if (!item) return params.name || '';
+        return `Pest Order Diversity<br/><b>${item.name}</b>: ${item.value} species`;
+      }
     },
     series: [
       {
-        name: 'Target Pest Distribution',
-        type: 'pie',
-        radius: ['20%', '70%'],
-        roseType: 'radius',
-        avoidLabelOverlap: false,
-        itemStyle: {
-          borderRadius: 2,
-          borderColor: '#fff',
-          borderWidth: 1
-        },
-        label: {
-          show: true,
-          position: 'outside',
-          formatter: '{b|{b}: }{c|{c}} {per|{d}%}',
-          rich: {
-            b: {
-              fontSize: 12,
-              color: '#333',
-              fontWeight: 'bold'
-            },
-            c: {
-              fontSize: 12,
-              color: '#666'
-            },
-            per: {
-              fontSize: 10,
-              color: '#999'
-            }
+        // 核心视觉层：使用极坐标柱状图实现等宽等差扇形
+        type: 'bar',
+        name: 'Pest Order Diversity',
+        coordinateSystem: 'polar',
+        data: sortedData.map((d, i) => ({
+          value: baseHeight + i * step, // 高度为等差数列
+          name: d.name,
+          itemStyle: {
+            color: colorPalette[i],
+            borderRadius: 8,
+            borderColor: '#fff',
+            borderWidth: 2
           }
-        },
-        labelLine: {
-          show: true,
-          smooth: 0.2,
-          length: 10,
-          length2: 15
-        },
-        data: pestData.value
-      }
+        })),
+        barCategoryGap: '0%', // 固定宽度（扇形）
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowColor: 'rgba(0,0,0,0.3)'
+          }
+        }
+      },
+      ...pieSeriesList 
     ]
-  }
+  };
 
-  chartInstance.setOption(option)
+  chartInstance.setOption(option);
 }
 
 // 监听数据变化，动态更新图表
-watch(pestData, (newData) => {
-  if (chartInstance) {
-    chartInstance.setOption({
-      series: [{ data: newData }]
-    })
-  }
-}, { deep: true })
+watch(pestData, () => {
+  initChart();
+}, { deep: true });
 
 // 组件挂载时初始化图表
 onMounted(async () => {
-  // 延迟一段时间确保 DOM 已经渲染
   setTimeout(async () => {
     await nextTick()
     initChart()
-    loadDataFiles() // 加载数据文件
+    loadDataFiles()
     
-    // 窗口大小变化时重绘
     window.addEventListener('resize', handleResize)
   }, 100)
 })
@@ -212,14 +192,13 @@ onUnmounted(() => {
   }
 })
 
-// 暴露数据更新接口，供父组件传入统计结果
+// 暴露数据更新接口
 defineExpose({
   updatePestData: (newData) => {
     pestData.value = newData
   },
-  loadDataFiles, // 暴露数据加载方法
-  resize: handleResize, // 暴露重绘方法
-  // 添加一个方法用于在组件显示时重新初始化图表
+  loadDataFiles,
+  resize: handleResize,
   reinitChart: () => {
     setTimeout(() => {
       initChart()

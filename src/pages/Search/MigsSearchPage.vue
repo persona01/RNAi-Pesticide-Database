@@ -1,16 +1,11 @@
 <template>
   <BaseSearchPage
     page-title="Data Search"
-    data-source-path="data/MIGS.csv"
+    table-name="migs"
     :columns="allColumns"
     :default-selected-columns="selectedColumns"
     detail-route-name="migs-detail"
     export-file-name="migs-data.csv"
-    :csv-process-keys="[
-      'Codon for readthrough',
-      'Noncanonical charged amino acids',
-      'Readthrough mechanism',
-    ]"
   />
 </template>
 

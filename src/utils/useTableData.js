@@ -1,98 +1,133 @@
-import { ref, computed } from 'vue'
-import Papa from 'papaparse'
+import { ref, computed, watch } from 'vue'
+import { fetchTableData, fuzzySearch } from '../api/api.js'
 
 /**
- * @template T
- * @param {string} csvUrl
- * @param {(rows: any[]) => T[]} [transformer]
- * @returns {{
- *   searchText: import('vue').Ref<string>,
- *   searchColumn: import('vue').Ref<string>,
- *   filteredDataSource: import('vue').Ref<T[]>,
- *   loadData: () => Promise<void>,
- *   isLoading: import('vue').Ref<boolean>,
- *   error: import('vue').Ref<any>
- * }}
+ * 通用表格数据 composable - API 版本
+ * 从后端 API 获取数据，支持搜索和模糊搜索 (RapidFuzz)
+ *
+ * @param {string} tableName - 表名 (如 'sigs', 'higs', 'migs', 'vigs', 'others')
  */
-export function useTableData(csvUrl, transformer) {
+export function useTableData(tableName) {
   const allData = ref([])
   const searchText = ref('')
   const searchColumn = ref('')
   const isLoading = ref(false)
   const error = ref(null)
+  const fuzzyMatchedIds = ref(null) // null = 不使用模糊过滤; Set = 使用模糊过滤
+
+  // 防抖定时器
+  let fuzzyTimer = null
 
   const loadData = async () => {
     isLoading.value = true
     error.value = null
     try {
-      const response = await fetch(csvUrl)
-      const csvText = await response.text()
-
-      // 用来统计每个"干净"列头出现次数
-      const headerCount = {}
-
-      Papa.parse(csvText, {
-        header: true,
-        delimiter: ',',
-        skipEmptyLines: true,
-        dynamicTyping: true,
-
-        // 在这里清理 BOM、trim 并检测重复
-        transformHeader(rawHeader) {
-          const clean = rawHeader.replace(/^\uFEFF/, '').trim()
-          headerCount[clean] = (headerCount[clean] || 0) + 1
-          // 只在重复次数超过2次时才显示警告，减少控制台输出
-          if (headerCount[clean] > 2) {
-            console.warn(`[useTableData] 重复列头 "${clean}" 第 ${headerCount[clean]} 次出现`)
-          }
-          return clean
-        },
-
-        complete: (results) => {
-          // 只在开发环境中打印列头信息，减少生产环境的控制台输出
-          if (process.env.NODE_ENV === 'development') {
-            console.log('[useTableData] 最终列头：', results.meta.fields)
-          }
-
-          // 原始解析结果
-          let rows = results.data
-          // 如果提供了 transformer 函数，则对 rows 进行二次加工
-          if (typeof transformer === 'function') {
-            rows = transformer(rows)
-          }
-          // 添加唯一 key 并存储
-          allData.value = rows.map((item, index) => ({
-            key: index.toString(),
-            ...item,
-          }))
-          isLoading.value = false
-        },
-        error(err) {
-          error.value = err
-          isLoading.value = false
-        },
+      // 从 API 获取全部数据 (per_page=0 表示不分页)
+      const result = await fetchTableData(tableName, {
+        page: 1,
+        perPage: 0,
+        q: '',
+        column: '',
       })
+
+      // 添加唯一 key (使用 row_id) 保持与旧版兼容
+      allData.value = result.data.map((item) => ({
+        key: String(item.row_id),
+        ...item,
+      }))
     } catch (err) {
       error.value = err
+      console.error(`[useTableData] Error loading ${tableName}:`, err)
+    } finally {
       isLoading.value = false
     }
   }
 
-  const filteredDataSource = computed(() => {
-    if (!searchText.value) return allData.value
-    return allData.value.filter((item) => {
+  // 当 searchText 变化时，先尝试本地 includes 过滤
+  // 如果本地过滤结果为 0，则调用后端 fuzzy-search 获取 matched_ids
+  watch(searchText, (val) => {
+    if (fuzzyTimer) clearTimeout(fuzzyTimer)
+
+    if (!val) {
+      fuzzyMatchedIds.value = null
+      return
+    }
+
+    // 先检查本地 includes 是否有结果
+    const needle = val.toLowerCase()
+    const localResults = allData.value.filter((item) => {
       if (searchColumn.value && item[searchColumn.value] != null) {
-        return item[searchColumn.value]
-          .toString()
-          .toLowerCase()
-          .includes(searchText.value.toLowerCase())
+        return item[searchColumn.value].toString().toLowerCase().includes(needle)
       }
       return Object.keys(item).some(
         (key) =>
           item[key] != null &&
-          item[key].toString().toLowerCase().includes(searchText.value.toLowerCase()),
+          item[key].toString().toLowerCase().includes(needle),
       )
     })
+
+    if (localResults.length > 0) {
+      // 本地有结果，不需要 fuzzy
+      fuzzyMatchedIds.value = null
+      return
+    }
+
+    // 本地无结果，启用 fuzzy 搜索 (防抖 400ms)
+    fuzzyTimer = setTimeout(async () => {
+      try {
+        const result = await fuzzySearch(val, {
+          table: tableName,
+          column: searchColumn.value || '',
+          threshold: 60,
+        })
+        if (result.matched_ids && result.matched_ids[tableName]) {
+          fuzzyMatchedIds.value = new Set(
+            result.matched_ids[tableName].map(String)
+          )
+        } else {
+          fuzzyMatchedIds.value = new Set() // 空结果
+        }
+      } catch (err) {
+        console.error('[useTableData] Fuzzy search error:', err)
+        fuzzyMatchedIds.value = null
+      }
+    }, 400)
+  })
+
+  const filteredDataSource = computed(() => {
+    if (!searchText.value) return allData.value
+
+    const needle = searchText.value.toLowerCase()
+
+    // 先尝试本地 includes 过滤
+    const localResults = allData.value.filter((item) => {
+      if (searchColumn.value && item[searchColumn.value] != null) {
+        return item[searchColumn.value]
+          .toString()
+          .toLowerCase()
+          .includes(needle)
+      }
+      return Object.keys(item).some(
+        (key) =>
+          item[key] != null &&
+          item[key].toString().toLowerCase().includes(needle),
+      )
+    })
+
+    // 如果本地有结果，直接返回
+    if (localResults.length > 0) {
+      return localResults
+    }
+
+    // 如果有 fuzzy matched IDs，使用它们过滤
+    if (fuzzyMatchedIds.value && fuzzyMatchedIds.value.size > 0) {
+      return allData.value.filter((item) =>
+        fuzzyMatchedIds.value.has(String(item.row_id))
+      )
+    }
+
+    // 什么都没有
+    return []
   })
 
   return {

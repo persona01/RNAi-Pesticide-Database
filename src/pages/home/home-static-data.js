@@ -257,7 +257,8 @@ export const searchColumns = [
     { label: 'Pest Order', value: 'Pest Order' },
     { label: 'Target Gene', value: 'Target Gene' },
     { label: 'Gene Type', value: 'Gene Type' },
-    { label: 'PMID', value: 'PMID' }
+    { label: 'PMID', value: 'PMID' },
+    { label: 'Reference', value: 'Reference' }
 ];
 
 // Hero区域图表数据

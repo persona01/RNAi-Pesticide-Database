@@ -1,40 +1,31 @@
 <template>
   <div class="site--main">
     <!-- 表格和搜索部分 -->
-    <div class="container">
-      <div class="q-pa-md row items-start q-gutter-md">
-        <q-card class="card" flat>
-          <!-- 标题 -->
+    <div class="search-page-container">
+      <div>
+        <q-card class="card q-mb-md">
+          <!-- Title -->
           <q-card-section>
-            <div class="text-h4 text-blue q-ma-sm">{{ pageTitle }}</div>
+            <div class="custom-title-container">
+              <div class="custom-title-pill">
+                {{ pageTitle }}
+              </div>
+              <div class="custom-title-line"></div>
+            </div>
           </q-card-section>
 
-          <q-separator style="margin-bottom: 40px;" />
-
           <!-- 顶部工具栏 -->
-          <q-card-section>
+          <q-card-section class="q-px-none">
             <div class="top-controls">
-              <!-- Search Section Wrapper -->
               <div class="search-section-wrapper" ref="searchWrapperRef">
                   <div class="row items-center search-container">
-                     <q-input
+                     <input
+                       type="text"
                        v-model="searchText"
                        :placeholder="searchPlaceholder"
-                       rounded
-                       outlined
-                       dense
-                       class="full-width search-phase-input"
-                       bg-color="white"
+                       class="custom-square-input"
                        @keyup.enter="saveSearch(null)"
-                     >
-                       <template v-slot:append>
-                         <q-icon
-                           name="search"
-                           class="cursor-pointer"
-                           @click="saveSearch(null)"
-                         />
-                       </template>
-                     </q-input>
+                     />
                   </div>
                   <!-- History -->
                   <div class="history-container-compact row q-gutter-xs" style="margin-top: 15px;">
@@ -95,9 +86,9 @@
             </div>
           </q-card-section>
           <!-- 表格正文 -->
-          <q-card-section>
+          <q-card-section class="q-pa-none">
             <div class="custom-tag-styles table-drawer-wrapper">
-               <div class="table-container-inner" :class="{ 'drawer-visible': isDrawerOpen }">
+                <div class="table-container-inner">
                   <s-table-provider :hover="true" :locale="locale">
                     <s-table
                       :columns="displayedColumns"
@@ -109,7 +100,6 @@
                       :loading="loading"
                       :pagination="pagination"
                       class="fixedTable"
-                      :custom-row="customRow"
                       @change="onTableChange"
                     >
                       <template #bodyCell="{ column, record }">
@@ -166,6 +156,21 @@
                             {{ record[column.dataIndex || column.key] }}
                           </a>
                         </template>
+                        <template v-else-if="column.key === 'Reference'">
+                          <a
+                            v-if="record.DOI"
+                            :href="record.DOI.trim().startsWith('http') ? record.DOI.trim() : 'https://doi.org/' + record.DOI.trim()"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="pmid-link"
+                            @click.stop
+                          >
+                            {{ record[column.dataIndex || column.key] }}
+                          </a>
+                          <template v-else>
+                            {{ record[column.dataIndex || column.key] }}
+                          </template>
+                        </template>
                         <template v-else>
                           {{ record[column.dataIndex || column.key] }}
                         </template>
@@ -173,48 +178,37 @@
                     </s-table>
                   </s-table-provider>
                   
-                  <!-- Download Trigger Button -->
-                   <div class="download-trigger-container">
-                      <q-btn flat round color="black" icon="download" @click="toggleDrawer">
-                         <q-tooltip>Download Data</q-tooltip>
+                   <!-- Export Button -->
+                   <div class="absolute-bottom-left q-pa-md pointer-events-none" style="z-index: 10; bottom: 0px; left: 0px;">
+                      <q-btn
+                        flat
+                        round
+                        color="black"
+                        icon="download"
+                        class="pointer-events-auto"
+                        @mouseover="exportMenuOpen = true"
+                        @mouseleave="handleExportMouseLeave"
+                      >
+                         <q-menu
+                          v-model="exportMenuOpen"
+                          auto-close
+                          transition-show="jump-down"
+                          @mouseenter="handleMenuMouseEnter"
+                          @mouseleave="handleMenuMouseLeave"
+                          anchor="bottom middle"
+                          self="top middle"
+                        >
+                          <q-list style="min-width: 100px">
+                            <q-item clickable @click="handleExportData('xlsx')">
+                              <q-item-section>XLSX</q-item-section>
+                            </q-item>
+                            <q-item clickable @click="handleExportData('csv')">
+                              <q-item-section>CSV</q-item-section>
+                            </q-item>
+                          </q-list>
+                        </q-menu>
                       </q-btn>
                    </div>
-               </div>
-               
-               <!-- Download Drawer -->
-               <div 
-                 class="download-drawer" 
-                 :class="{ 'open': isDrawerOpen }"
-                 :style="{ height: drawerTotalHeight ? drawerTotalHeight + 'px' : 'auto' }"
-               >
-                  <!-- Section 1: Header -->
-                  <div class="drawer-header">
-                     <span class="drawer-title">Download List</span>
-                     <q-checkbox 
-                       :model-value="downloadList.length > 0 && downloadList.length >= transformedData.length"
-                       @update:model-value="(val) => toggleSelectAll(transformedData, val)"
-                       dense
-                       label="All"
-                       class="drawer-checkbox"
-                     />
-                  </div>
-
-                  <!-- Section 2: Body -->
-                  <div class="drawer-body">
-                     <div v-if="downloadList.length === 0" class="text-grey text-center q-pa-md">
-                        No items selected
-                     </div>
-                     <div v-for="item in downloadList" :key="item.key" class="drawer-item">
-                        <span>{{ item.ID }}</span>
-                        <q-btn flat round icon="close" size="sm" color="grey" @click="removeFromDownload(item)" />
-                     </div>
-                  </div>
-
-                  <!-- Section 3: Footer -->
-                  <div class="drawer-footer" :style="{ height: drawerFooterHeight + 'px', minHeight: drawerFooterHeight + 'px' }">
-                     <q-btn flat class="reset-btn" label="Reset" @click="resetList" />
-                     <q-btn unelevated class="download-btn" label="Download" @click="() => handleDownload()" />
-                  </div>
                </div>
                
               <vue-easy-lightbox
@@ -229,9 +223,14 @@
         </q-card>
 
         <!-- 热力图组件 -->
-        <q-card class="card heatmap-card" flat>
+        <q-card class="card heatmap-card">
           <q-card-section>
-            <div class="text-h4 text-blue q-ma-sm">Heatmap Visualization</div>
+            <div class="custom-title-container">
+              <div class="custom-title-pill">
+                Heatmap Visualization
+              </div>
+              <div class="custom-title-line"></div>
+            </div>
           </q-card-section>
           <q-card-section class="heatmap-container">
             <Heatmap :data-source="filteredDataSource" />
@@ -243,11 +242,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted, onBeforeUnmount, PropType } from 'vue'
+import { defineComponent, ref, watch, onMounted, onBeforeUnmount, PropType } from 'vue'
 import { ElSelect, ElOption } from 'element-plus'
 import { useTableData } from '../../utils/useTableData.js'
 import VueEasyLightbox from 'vue-easy-lightbox'
-import { processCSVData } from '../../utils/processCSVData.js'
 import { pagination } from '../../utils/table'
 import { useRouter, useRoute } from 'vue-router'
 import { clearCache } from '../../utils/cacheManager.js'
@@ -257,9 +255,10 @@ import en from '@shene/table/dist/locale/en'
 // Composables
 import { useSearchHistory } from './composables/useSearchHistory'
 import { useColumnManager } from './composables/useColumnManager'
-import { useTableResize } from './composables/useTableResize' // fixed
+import { useTableResize } from './composables/useTableResize'
 import { useAdvancedFiltering } from './composables/useAdvancedFiltering'
 import { useDataDownload } from './composables/useDataDownload'
+
 
 type DataType = { [key: string]: any }
 
@@ -268,12 +267,11 @@ export default defineComponent({
   components: { ElSelect, ElOption, VueEasyLightbox, Heatmap },
   props: {
     pageTitle: { type: String, required: true },
-    dataSourcePath: { type: String, required: true },
+    tableName: { type: String, required: true },
     columns: { type: Array as PropType<any[]>, required: true },
     defaultSelectedColumns: { type: Array as PropType<string[]>, default: () => [] },
     detailRouteName: { type: String, required: true },
     exportFileName: { type: String, default: 'data.csv' },
-    csvProcessKeys: { type: Array as PropType<string[]>, default: () => [] },
   },
   setup(props) {
     const locale = ref(en)
@@ -292,9 +290,7 @@ export default defineComponent({
       searchColumn,
       loadData,
       isLoading: loading,
-    } = useTableData<DataType>(props.dataSourcePath, (data) =>
-      processCSVData(data, props.csvProcessKeys)
-    )
+    } = useTableData(props.tableName)
 
     // 2. Search History Logic
     const {
@@ -332,72 +328,9 @@ export default defineComponent({
     const { displayedColumns } = useTableResize(nonEmptyColumns, internalSelectedColumns)
 
     // 6. Data Download Logic
-    const {
-      isDrawerOpen,
-      downloadList,
-      toggleDrawer,
-      addToDownload,
-      removeFromDownload,
-      resetList,
-      toggleSelectAll,
-      handleDownload
-    } = useDataDownload()
+    const { handleExport } = useDataDownload()
 
-    // Layout Sync Logic - MOVED UP
-    const drawerHeaderHeight = ref(50)
-    const drawerFooterHeight = ref(60)
-    const drawerTotalHeight = ref(0)
-    let layoutObserver: ResizeObserver | null = null
 
-    const initLayoutSync = () => {
-        const checkElements = () => {
-            // Target specific 'th' for more accurate height
-            const headerEl = document.querySelector('.fixedTable .s-table-thead th') || document.querySelector('.fixedTable thead th')
-            const footerEl = document.querySelector('.fixedTable .s-table-pagination') || document.querySelector('.ant-pagination')
-            // Use .fixedTable (the actual table) instead of .table-container-inner (which expands with drawer)
-            const tableEl = document.querySelector('.fixedTable')
-            
-            if (headerEl && footerEl && tableEl) {
-                // Initial set
-                const borderCorrection = 1
-                drawerHeaderHeight.value = headerEl.getBoundingClientRect().height + borderCorrection
-                drawerFooterHeight.value = footerEl.getBoundingClientRect().height + borderCorrection
-                drawerTotalHeight.value = tableEl.getBoundingClientRect().height
-
-                // Observe elements
-                layoutObserver = new ResizeObserver((entries) => {
-                    for (const entry of entries) {
-                        const target = entry.target as HTMLElement;
-                        if (target === headerEl || target.closest('.s-table-thead')) {
-                            drawerHeaderHeight.value = entry.contentRect.height + borderCorrection
-                        } else if (target === footerEl || target.closest('.s-table-pagination')) {
-                             drawerFooterHeight.value = entry.contentRect.height + borderCorrection
-                        } else if (target === tableEl) {
-                             drawerTotalHeight.value = entry.contentRect.height
-                        }
-                    }
-                })
-                layoutObserver.observe(headerEl)
-                layoutObserver.observe(footerEl)
-                layoutObserver.observe(tableEl)
-            } else {
-                setTimeout(checkElements, 500)
-            }
-        }
-        setTimeout(checkElements, 200)
-    }
-    
-    // Custom Row for Hover Effect & Click
-    const customRow = (record) => {
-      return {
-        class: 'download-hover-row',
-        onClick: () => {
-           if (isDrawerOpen.value) {
-             addToDownload(record)
-           }
-        }
-      }
-    }
 
     // Event Handlers
     const onTableChange = (pagination, filters, sorter) => {
@@ -431,17 +364,63 @@ export default defineComponent({
       if (route.query.search) {
         searchText.value = String(route.query.search)
       }
-      
-      // Init Layout Sync
-      initLayoutSync()
+
+      // 同步搜索词到 URL
+      watch(searchText, (newVal) => {
+        const currentQuerySearch = route.query.search ? String(route.query.search) : ''
+        const newSearch = newVal ? String(newVal) : ''
+        
+        if (currentQuerySearch !== newSearch) {
+          router.replace({ 
+            query: { ...route.query, search: newSearch || undefined } 
+          }).catch(err => {
+             if (err.name !== 'NavigationDuplicated') console.warn(err)
+          })
+        }
+      })
     })
 
     onBeforeUnmount(() => {
       clearCache()
-      if (layoutObserver) {
-          layoutObserver.disconnect()
-      }
+
     })
+
+    // Export Menu Logic
+    const exportMenuOpen = ref(false)
+    const isMouseOverMenu = ref(false)
+    const isMouseOverButton = ref(false)
+    const menuCloseTimer = ref<any>(null)
+
+    const handleExportMouseLeave = () => {
+      isMouseOverButton.value = false
+      if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
+      menuCloseTimer.value = setTimeout(() => {
+        if (!isMouseOverMenu.value) {
+          exportMenuOpen.value = false
+        }
+      }, 300)
+    }
+
+    const handleMenuMouseEnter = () => {
+      isMouseOverMenu.value = true
+      if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
+    }
+
+    const handleMenuMouseLeave = () => {
+      isMouseOverMenu.value = false
+      if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
+      menuCloseTimer.value = setTimeout(() => {
+        exportMenuOpen.value = false
+      }, 300)
+    }
+
+    const handleExportData = async (format: 'csv' | 'xlsx' = 'csv') => {
+        const fileName = props.exportFileName 
+          ? props.exportFileName.replace(/\.(csv|xlsx)$/, '') 
+          : 'data'
+          
+        await handleExport(filteredDataSource.value, { format, fileName })
+    }
 
     return {
       // Data
@@ -488,22 +467,13 @@ export default defineComponent({
       lightboxKey,
       showLightbox,
       hideLightbox,
-      
-      // Download
-      isDrawerOpen,
-      downloadList,
-      toggleDrawer,
-      resetList,
-      toggleSelectAll,
-      handleDownload,
-      customRow,
-      addToDownload,
-      removeFromDownload,
-      
-      // Layout Sync
-      drawerHeaderHeight,
-      drawerFooterHeight,
-      drawerTotalHeight
+
+      // Export
+      handleExportData,
+      exportMenuOpen,
+      handleExportMouseLeave,
+      handleMenuMouseEnter,
+      handleMenuMouseLeave
     }
   },
 })
@@ -511,7 +481,7 @@ export default defineComponent({
 
 <style>
 .site--main {
-  padding: 20px;
+  padding: 30px;
 }
 
 .top-controls {
@@ -607,7 +577,6 @@ export default defineComponent({
   padding-left: 0;
 }
 
-.size-controls,
 .column-controls {
   display: flex;
   align-items: center;
@@ -617,31 +586,33 @@ export default defineComponent({
   margin-left: 10px;
 }
 
-.column-select :deep(.el-input__wrapper) {
-  padding-top: 4px;
-  padding-bottom: 4px;
-  min-height: 40px;
+.column-select :deep(.el-select__wrapper) {
+  min-height: 50px !important;
+  height: 50px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
 }
 
 .column-select :deep(.el-input__inner) {
-  font-size: 16px !important; 
+  font-size: 14px !important; 
   height: 40px !important;
   line-height: 40px !important;
   color: #606266;
 }
 
 .column-select :deep(.el-select__tags-text) {
-  font-size: 16px !important;
+  font-size: 14px !important;
 }
 
 .column-select :deep(.el-tag) {
-  height: 32px;
-  line-height: 30px;
-  font-size: 14px;
+  height: 28px;
+  line-height: 26px;
+  font-size: 12px;
 }
 
 .column-select :deep(.el-select__placeholder) {
-  font-size: 16px !important;
+  font-size: 14px !important;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -650,12 +621,12 @@ export default defineComponent({
   border-radius: 16px;
   width: 100%;
   overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
   background: white;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.container {
+.search-page-container {
   max-width: 100%;
   width: 100%;
   margin: 0 auto;
@@ -663,10 +634,14 @@ export default defineComponent({
 
 .fixedTable {
   width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .fixedTable :deep(.s-table) {
   width: 100%;
+  flex: 1;
 }
 
 .fixedTable :deep(.s-table-content) {
@@ -692,7 +667,7 @@ export default defineComponent({
   font-weight: 600;
   font-size: 14px;
   transition: all 0.3s ease;
-  color: #3680ee;
+  color: #1b5e20;
 }
 
 .detail-btn :deep(.q-btn__content::before) {
@@ -758,162 +733,96 @@ export default defineComponent({
   transform: translateX(0);
 }
 
-/* Table Layout & Drawer */
-.table-drawer-wrapper {
-  display: flex !important;
-  position: relative !important;
-  width: 100% !important;
-  overflow: hidden !important;
-  align-items: stretch !important;
+
+
+
+
+/* Custom Scrollbar Styles for Table */
+.fixedTable :deep(.s-table-body::-webkit-scrollbar) {
+  width: 10px;
+  height: 10px;
 }
 
-.table-container-inner {
-  flex: 1 !important;
-  min-width: 0 !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  position: relative !important;
+.fixedTable :deep(.s-table-body::-webkit-scrollbar-track) {
+  background: transparent;
 }
 
-.download-drawer {
-  width: 0;
-  background: white;
-  border-left: 1px solid #e0e0e0;
-  display: flex;
-  flex-direction: column;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: -2px 0 8px rgba(0,0,0,0.05);
-  overflow: hidden;
+.fixedTable :deep(.s-table-body::-webkit-scrollbar-thumb) {
+  background-color: #c1c1c1;
+  border-radius: 6px;
+  background-clip: content-box;
+  border: 4px solid transparent;
 }
 
-.download-drawer.open {
-  width: 250px;
+.fixedTable :deep(.s-table-body::-webkit-scrollbar-thumb:hover) {
+  background-color: #a8a8a8;
+  border: 0;
 }
 
-/* Drawer Sections */
-.drawer-header {
-  height: 50px; 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  border-bottom: 1px solid #eee;
-  background: #f8f9fa;
+/* Filter Dropdown Scrollbar Fix */
+.table-container-inner .s-table__filter-dropdown-content {
+  max-height: 300px;
+  overflow-y: auto !important;
 }
 
-.drawer-title {
-  font-weight: 600;
-  font-size: 16px;
-  color: #333;
+.table-container-inner .s-table__filter-group {
+  overflow-y: visible !important;
 }
 
-.drawer-body {
-  flex: 1;
-  height: 0; /* Critical: forces flex item to respect container height instead of content height */
-  overflow-y: auto;
-}
-
-.drawer-item {
+/* Custom Pill Title Styles */
+.custom-title-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 16px;
-  border-bottom: 1px solid #f5f5f5;
-  font-size: 14px;
-}
-
-.drawer-item:hover {
-  background-color: #f0f7ff;
-}
-
-.drawer-footer {
-  padding: 8px 16px; /* Reduced padding for better alignment */
-  border-top: 1px solid #eee;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: white;
-  /* margin-top: auto; Removed as we control layout via JS heights */
-  min-height: 50px; /* target standard row height */
-}
-
-.reset-btn {
-  flex: 1;
-  color: #1976D2;
-  background: white;
-  border: 1px solid #1976D2;
-}
-
-.download-btn {
-  flex: 1;
-  background: #1976D2;
-  color: white;
-}
-
-/* Trigger Button */
-.download-trigger-container {
-  position: absolute;
-  bottom: 14px;
-  left: 20px;
-  z-index: 5;
-}
-
-/* Hover Row Styles - Only active when drawer is visible */
-.table-container.drawer-visible :deep(.s-table-tbody > tr) {
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.table-container.drawer-visible :deep(.s-table-tbody > tr:hover > td) {
-  background-color: #fafafa !important;
-  border-top: 1px solid #ccc;
-  border-bottom: 1px solid #ccc;
-}
-
-.table-container.drawer-visible :deep(.s-table-tbody > tr:hover > td:first-child) {
-  border-left: 1px solid #ccc;
-}
-
-.table-container.drawer-visible :deep(.s-table-tbody > tr:hover > td:last-child) {
-  border-right: 1px solid #ccc;
-  position: relative;
-}
-
-.table-container.drawer-visible :deep(.s-table-tbody > tr:hover > td:last-child::after) {
-  content: '>>';
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #666;
-  font-weight: bold;
-  font-size: 16px;
-  z-index: 10;
-  pointer-events: none; /* prevent blocking clicks */
-}
-
-/* Pagination Adjustments */
-:deep(.s-table-pagination), 
-:deep(.ant-pagination) { 
-  justify-content: flex-start !important;
-  padding-left: 60px !important;
+  margin: 10px 0 20px 0;
   width: 100%;
-  display: flex;
 }
 
-:deep(.s-table-pagination-options),
-:deep(.ant-pagination-options) {
-  order: -1 !important;
-  margin-left: 0 !important;
-  margin-right: 16px !important;
+.custom-title-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 200px;
+  padding: 8px 50px; /* Text width + 100px (50px each side) */  border-radius: 50px;
+  border: 2px solid #e8f5e9; 
+  color: #4caf50;          
+  background-color: #ffffff;
+  font-weight: bold;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.1); /* Green shadow */
+  z-index: 2;
+  white-space: nowrap;
 }
 
-.fixedTable {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+.custom-title-line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: #e8f5e9; /* Light Green line */
+  z-index: 1;
+  margin-left: -2px; 
 }
 
-.fixedTable :deep(.s-table) {
-  flex: 1;
+/* Custom Square Search Input */
+.custom-square-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px; /* Minimal border radius for clean rectangle */
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s ease;
+  background-color: white;
 }
+
+.custom-square-input::placeholder {
+  color: #bfbfbf;
+}
+
+.custom-square-input:focus {
+  border-color: #1b5e20;
+  box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.1);
+}
+
 </style>

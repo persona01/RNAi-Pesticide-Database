@@ -237,7 +237,7 @@ export default {
   }
 }
 </script>
-<style>
+<style scoped>
 * {
   margin: 0;
   padding: 0;
@@ -245,18 +245,16 @@ export default {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-:root {
-  --primary: #1976d2;
-  --primary-dark: #0d47a1;
+.about-page {
+  --primary: #2e7d32;
+  --primary-dark: #1b5e20;
   --secondary: #f5f7fa;
-  --accent: #4fc3f7;
+  --accent: #81c784;
   --text: #333;
   --light-text: #555;
   --border: #e0e0e0;
   --card-bg: #ffffff;
-}
-
-.about-page {
+  
   background-color: #f9fbfd;
   color: var(--text);
   line-height: 1.6;
@@ -467,7 +465,7 @@ export default {
 }
 
 .contact-icon {
-  background-color: #e3f2fd;
+  background-color: #e8f5e9;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -530,7 +528,7 @@ export default {
 .feature-icon {
   width: 60px;
   height: 60px;
-  background-color: #e3f2fd;
+  background-color: #e8f5e9;
   border-radius: 50%;
   display: flex;
   align-items: center;

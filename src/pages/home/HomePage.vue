@@ -78,15 +78,26 @@
             <!-- Custom Dropdown Menu -->
             <transition name="fade">
               <div v-show="showDropdown" class="search-dropdown shadow-4">
-                 <div 
-                   v-for="(count, category) in searchCounts" 
-                   :key="category"
-                   class="search-result-row"
-                   @click="selectCategory(category)"
-                 >
-                    <div class="category-tag">{{ category }}</div>
-                    <div class="result-count">{{ count }} results found</div>
+                 <!-- Fuzzy Suggestion Tags -->
+                 <div v-if="topSuggestions.length" class="fuzzy-suggestions-bar">
+                   <span class="fuzzy-label">Did you mean:</span>
+                   <span
+                     v-for="(s, i) in topSuggestions"
+                     :key="i"
+                     class="fuzzy-tag"
+                     @mousedown.prevent="fillSuggestion(s)"
+                   >{{ s }}</span>
                  </div>
+                  <template v-for="(count, category) in searchCounts" :key="category">
+                    <div 
+                      v-if="count > 0"
+                      class="search-result-row"
+                      @mousedown.prevent="selectCategory(category)"
+                    >
+                       <div class="category-tag">{{ category }}</div>
+                       <div class="result-count">{{ count }} results found</div>
+                    </div>
+                  </template>
               </div>
             </transition>
           </div>
@@ -112,7 +123,7 @@
 <section class="species-and-chart q-py-xl">
   <div class="container">
     <div class="section-title text-center q-mb-xl">
-      <h2 class="text-h4 text-weight-bold" style="margin-bottom: 20px">Pest Species & Distribution</h2>
+      <h2 class="text-h4 text-weight-bold" style="margin-bottom: 20px; color: #1b5e20;">Pest Species & Distribution</h2>
       <p style="margin-bottom: 30px" class="text-grey">Database covers diverse agricultural pests with RNAi solutions</p>
     </div>
 
@@ -151,21 +162,45 @@
           </q-carousel>
 
           <div class="species-content q-pa-md column flex-center">
-            <h3 class="text-h6 text-primary q-mb-xs">{{ specie.name }}</h3>
-            <div class="species-count text-accent text-weight-bold q-mb-xs">
+            <h3 class="text-h6 q-mb-xs" style="color: #4caf50;">{{ specie.name }}</h3>
+            <div class="species-count text-weight-bold q-mb-xs" style="color: #1b5e20;">
               {{ specie.count }}
             </div>
-            <div class="species-name text-italic text-dark text-caption">{{ specie.examples }}</div>
+            <div class="species-name text-italic text-caption" style="color: #2e7d32;">{{ specie.examples }}</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 害虫分布图表 - 单独一行 -->
+    <!-- 害虫分布图表与分布图 -->
+    <div class="row q-col-gutter-lg q-mb-xl">
+      <div class="col-12 col-md-6">
+        <div class="chart-container" style="width: 100%;">
+          <PestDistributionChart ref="pestChart" />
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="chart-container flex flex-center" style="overflow: hidden; width: 100%;">
+          <img 
+            src="/picture/PestDistribution.svg" 
+            alt="Pest Distribution Map" 
+            class="clickable-chart"
+            style="max-width: 100%; max-height: 750px; transform: scale(1.5); transform-origin: center; cursor: pointer;" 
+            @click="openLightbox('/picture/PestDistribution.svg')"
+          />
+        </div>
+      </div>
+    </div>
+    
+    <!-- 全局关系桑基图 -->
     <div class="row">
       <div class="col-12">
-        <div class="chart-container">
-          <PestDistributionChart />
+        <div class="section-title text-center q-mb-lg">
+          <h2 class="text-h4 text-weight-bold" style="margin-bottom: 20px; color: #1b5e20;">Data Relationship Flow</h2>
+          <p class="text-grey">Explore correlations across specific properties via interactive sankey</p>
+        </div>
+        <div class="chart-container" style="height: auto; min-height: 600px;">
+          <PestSankeyChart />
         </div>
       </div>
     </div>
@@ -214,6 +249,23 @@
         </div>
       </div>
     </footer>
+    
+    <!-- Custom Pure Lightbox Overlay -->
+    <transition name="fade">
+      <div v-if="lightboxVisible" class="pure-lightbox" @click="lightboxVisible = false">
+        <q-btn
+          icon="close"
+          flat
+          round
+          dense
+          class="fixed-top-right q-ma-md"
+          style="z-index: 10000; color: #1b5e20;"
+          size="lg"
+          @click="lightboxVisible = false"
+        />
+        <img :src="lightboxImage" class="pure-lightbox-img" @click.stop />
+      </div>
+    </transition>
   </q-page>
 </template>
 
@@ -221,10 +273,12 @@
 import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import PestDistributionChart from '../../components/charts/sunburst.vue';
+import PestSankeyChart from '../../components/charts/sankey.vue';
 import CardSwitch from '../../components/CardSwitch.vue';
 import { useHomeSearch } from './useHomeSearch';
+import { fetchPestStats } from '../../api/api.js';
 import { 
-  stats, species, visualizations, publications, industryTrends, 
+  stats, species as staticSpecies, visualizations, publications, industryTrends, 
   features, footerLinks, tollsLinks, 
   rnaFeatures, chemicalFeatures, methods, searchColumns, heroChartData 
 } from './home-static-data';
@@ -233,6 +287,7 @@ export default {
   name: 'HomePage',
   components: {
     PestDistributionChart,
+    PestSankeyChart,
     CardSwitch
   },
   setup() {
@@ -244,6 +299,14 @@ export default {
     const currentImage = ref('');
     const imagePath = ref('/picture/rna_pesticide_mechanism.png');
 
+    // Lightbox for PestDistribution.svg
+    const lightboxVisible = ref(false);
+    const lightboxImage = ref('');
+    const openLightbox = (url) => {
+      lightboxImage.value = url;
+      lightboxVisible.value = true;
+    };
+
     // Use extracted search logic
     const { 
       searchKeyword, selectedColumn, inputOptions, isSearchHovered,
@@ -251,26 +314,25 @@ export default {
       handleTab, selectCategory 
     } = useHomeSearch();
 
-    // Logic remaining in component (View-specific)
-    const currentCardTitle = computed(() => {
-      if (cardSwitch.value && cardSwitch.value.$data) {
-        const currentIndex = cardSwitch.value.$data.currentIndex;
-        const cards = cardSwitch.value.$data.cards;
-        if (cards && cards[currentIndex]) {
-          return cards[currentIndex].title;
-        }
-      }
-      return 'SIGS';
+    // Top 3 fuzzy suggestions for the dropdown
+    const topSuggestions = computed(() => {
+      return (inputOptions.value || []).slice(0, 3);
     });
 
+    const fillSuggestion = (value) => {
+      searchKeyword.value = value;
+    };
+
+    // Logic remaining in component (View-specific)
+    // CardSwitch is now static, so we can just use a default route or handle search locally
+    const currentCardTitle = ref('SIGS');
+
     const goToSearchPage = () => {
-      const title = currentCardTitle.value;
-      let path = '/sigs';
-      switch (title) {
-        case 'SIGS': path = '/sigs'; break;
-        case 'MIGS': path = '/migs'; break;
-        case 'VIGS': path = '/vigs'; break;
-        case 'HIGS': path = '/higs'; break;
+      // For the search input on the hero section
+      let path = '/potential-target-genes'; // default fallback
+      if (searchKeyword.value) {
+          // You might want to handle global search here instead
+          path = `/potential-target-genes?q=${searchKeyword.value}`;
       }
       router.push(path);
     };
@@ -284,7 +346,46 @@ export default {
       router.push(route);
     };
 
+    const species = ref(staticSpecies.map(s => ({ ...s })));
+
+    const loadSpeciesStats = async () => {
+      try {
+        const res = await fetchPestStats();
+        if (res && res.data) {
+          const apiData = res.data; // Array<{name: string, value: number}>
+          
+          let otherCount = 0;
+          const targetOrders = ['Lepidoptera', 'Coleoptera', 'Hemiptera', 'Thysanoptera'];
+          
+          // Map counts to our categories
+          species.value.forEach(s => {
+            const match = apiData.find(d => d.name === s.name);
+            if (match) {
+              s.count = `${match.value} species`;
+            } else if (s.name !== 'Other') {
+              s.count = '0 species';
+            }
+          });
+
+          // Calculate "Other"
+          apiData.forEach(d => {
+            if (!targetOrders.includes(d.name)) {
+              otherCount += d.value;
+            }
+          });
+          
+          const otherItem = species.value.find(s => s.name === 'Other');
+          if (otherItem) {
+            otherItem.count = `${otherCount} species`;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load species stats:', err);
+      }
+    };
+
      onMounted(() => {
+      loadSpeciesStats();
       // Re-init chart logic
       setTimeout(() => {
         if (pestChart.value && typeof pestChart.value.reinitChart === 'function') {
@@ -330,12 +431,17 @@ export default {
       showDropdown,
       handleTab,
       selectCategory,
+      topSuggestions,
+      fillSuggestion,
       
       
       // Methods
       goToSearchPage,
       openImageDialog,
-      goToMethodPage
+      openLightbox,
+      goToMethodPage,
+      lightboxVisible,
+      lightboxImage
     };
   },
 };
@@ -490,7 +596,7 @@ export default {
   display: flex;
   align-items: center;
   background: white;
-  border: 2px solid #FF5000;
+  border: 1px solid #ddd;
   border-radius: 24px;
   padding: 2px;
   position: relative;
@@ -507,7 +613,7 @@ export default {
 
 .search-type-select {
   width: 100%;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 :deep(.search-type-select .q-field__control) {
@@ -520,7 +626,8 @@ export default {
   padding-bottom: 0;
   min-height: 36px;
   line-height: 36px;
-  color: #333;
+  color: #1b5e20;
+  font-weight: 600;
 }
 
 .search-divider {
@@ -564,7 +671,7 @@ export default {
 }
 
 .taobao-search-btn {
-  background: linear-gradient(to right, #ff9000 0%, #ff5000 100%);
+  background: #1b5e20;
   color: white;
   border: none;
   border-radius: 20px;
@@ -577,8 +684,8 @@ export default {
   white-space: nowrap;
   
   &:hover {
-    background: linear-gradient(to right, #ff9000 20%, #ff5000 100%);
-    box-shadow: 0 2px 6px rgba(255, 80, 0, 0.3);
+    background: #2e7d32;
+    box-shadow: 0 2px 6px rgba(46, 125, 50, 0.3);
   }
 }
 
@@ -627,7 +734,7 @@ export default {
 
 .search-dropdown {
   position: absolute;
-  top: 48px; /* Below container */
+  top: calc(100% - 1px); /* Match bottom of container with slight overlap */
   left: 0;
   width: 100%;
   background: white;
@@ -637,6 +744,53 @@ export default {
   padding: 8px 0;
   text-align: left;
   border: 1px solid #eee;
+  margin-top: 3px; /* Add visual gap */
+
+  /* Bridge pseudo-element to prevent hover loss in the gap */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: transparent;
+  }
+}
+
+// Fuzzy Suggestion Tags
+.fuzzy-suggestions-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+
+.fuzzy-label {
+  font-size: 0.8em;
+  color: #999;
+  white-space: nowrap;
+}
+
+.fuzzy-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  background-color: #2e7d32;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #1b5e20;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(27, 94, 32, 0.3);
+  }
 }
 
 .search-result-row {
@@ -654,11 +808,11 @@ export default {
 
 .category-tag {
   padding: 2px 10px;
-  border-radius: 10px;
-  color: #666;
-  font-weight: 500;
+  border-radius: 0;
+  color: white;
+  font-weight: bold;
   font-size: 0.85em;
-  background-color: #f5f5f5; 
+  background-color: #1b5e20; 
 }
 
 .result-count {
@@ -682,8 +836,8 @@ export default {
   font-weight: bold;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
-  border: 2px solid black; /* 黑边框 */
-  color: black; /* 黑字 */
+  border: 2px solid #1b5e20; /* Dark Green border */
+  color: #1b5e20; /* Dark Green text */
   background: transparent; /* 无填充色 */
 
   &:hover {
@@ -800,14 +954,6 @@ export default {
   .species-content {
     padding: 10px !important;
   }
-
-  .card-switch-container {
-    position: relative;
-    top: 0;
-    left: 0;
-    max-width: 100%;
-    margin-bottom: 20px;
-  }
   
   .hero-content-container {
     right: 100px;
@@ -821,5 +967,31 @@ export default {
   .hero-title-line2 {
     font-size: 1.2rem;
   }
+}
+
+/* Custom Pure Lightbox Overlay */
+.pure-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #ffffff;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pure-lightbox-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.clickable-chart:hover {
+  filter: brightness(0.9);
+  transition: filter 0.3s;
 }
 </style>

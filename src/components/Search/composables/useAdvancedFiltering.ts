@@ -66,12 +66,13 @@ export function useAdvancedFiltering(sortedDataSource, searchText, searchColumn,
 
     // Cell Tags Helper
     const getCellTags = (value) => {
-        if (!value || value === 'N/A') return []
+        if (value === null || value === undefined || value === '') return []
         return String(value).split(',').map(t => t.trim()).filter(t => t)
     }
 
     // Tag Color Helper
     const getTagColor = (colKey, tag, columnColorMap) => {
+        if (tag === 'N/A') return '#9e9e9e' // N/A 专用灰色
         const map = columnColorMap.value || columnColorMap
         const colorMap = map[colKey]
         if (colorMap && colorMap[tag]) {

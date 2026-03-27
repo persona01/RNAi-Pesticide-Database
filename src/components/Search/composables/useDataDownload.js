@@ -1,92 +1,55 @@
-import { ref, computed } from 'vue';
-import * as XLSX from 'xlsx';
-
+/**
+ * Utility composable for exporting data to CSV or XLSX formats.
+ * Handles data cleaning (removing 'key' field) and dynamic library loading.
+ */
 export function useDataDownload() {
-    // State
-    const isDrawerOpen = ref(false);
-    const downloadList = ref([]); // Array of record objects
-
-    // Computed
-    const isAllSelected = (currentDataSource) => {
-        if (!currentDataSource || currentDataSource.length === 0) return false;
-        // Check if all items in current source are in download list
-        return currentDataSource.every(item =>
-            downloadList.value.some(d => d.key === item.key)
-        );
-    };
-
-    // Actions
-    const toggleDrawer = () => {
-        isDrawerOpen.value = !isDrawerOpen.value;
-    };
-
-    const openDrawer = () => {
-        isDrawerOpen.value = true;
-    };
-
-    const closeDrawer = () => {
-        isDrawerOpen.value = false;
-    };
-
-    const addToDownload = (record) => {
-        if (!downloadList.value.some(item => item.key === record.key)) {
-            downloadList.value.push(record);
+    /**
+     * Core export handler
+     * @param {Array} dataSource - The array of objects to export
+     * @param {Object} options - Export options
+     * @param {'csv' | 'xlsx'} options.format - File format
+     * @param {string} options.fileName - Base file name (without extension)
+     */
+    const handleExport = async (dataSource, { format = 'csv', fileName = 'data' } = {}) => {
+        if (!dataSource || dataSource.length === 0) {
+            console.warn('No data available for export');
+            return;
         }
-        openDrawer();
-    };
 
-    const removeFromDownload = (record) => {
-        const index = downloadList.value.findIndex(item => item.key === record.key);
-        if (index > -1) {
-            downloadList.value.splice(index, 1);
-        }
-    };
+        // 1. Clean data: Remove 'key' field and provide a shallow copy to avoid mutating original source
+        const cleanData = dataSource.map(({ key, ...rest }) => rest);
 
-    const resetList = () => {
-        downloadList.value = [];
-    };
+        if (format === 'xlsx') {
+            // Dynamic import to keep bundle size small
+            const XLSX = await import('xlsx').then(m => m.default || m);
 
-    const toggleSelectAll = (currentDataSource, isSelected) => {
-        if (isSelected) {
-            // Add all from current source that aren't already in list
-            currentDataSource.forEach(item => {
-                if (!downloadList.value.some(d => d.key === item.key)) {
-                    downloadList.value.push(item);
-                }
-            });
+            const worksheet = XLSX.utils.json_to_sheet(cleanData);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Data');
+
+            XLSX.writeFile(workbook, `${fileName}.xlsx`);
         } else {
-            // Remove all elements belonging to currentDataSource from the list?
-            // Or just remove them? The requirement says "Add all", usually unchecking "All" removes them.
-            // But let's assume it removes those that are in the current view.
-            const keysToRemove = new Set(currentDataSource.map(item => item.key));
-            downloadList.value = downloadList.value.filter(item => !keysToRemove.has(item.key));
+            // Default to CSV using papaparse
+            const Papa = (await import('papaparse')).default;
+            const csv = Papa.unparse(cleanData);
+
+            // Add BOM for Excel UTF-8 compatibility
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${fileName}.csv`;
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            URL.revokeObjectURL(url);
         }
-    };
-
-    const handleDownload = (fileName = 'data.xlsx') => {
-        if (downloadList.value.length === 0) return;
-
-        // Create worksheet
-        const ws = XLSX.utils.json_to_sheet(downloadList.value);
-
-        // Create workbook
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Data");
-
-        // Generate export
-        XLSX.writeFile(wb, fileName);
     };
 
     return {
-        isDrawerOpen,
-        downloadList,
-        toggleDrawer,
-        openDrawer,
-        closeDrawer,
-        addToDownload,
-        removeFromDownload,
-        resetList,
-        toggleSelectAll,
-        handleDownload
+        handleExport
     };
 }

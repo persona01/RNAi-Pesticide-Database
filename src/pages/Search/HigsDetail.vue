@@ -1,15 +1,10 @@
 <template>
   <BaseDetailPage
     title="HIGS Record Details"
-    data-source-path="/data/HIGS.csv"
+    table-name="higs"
     :sections="sections"
     back-route="/higs"
     image-type-prefix="HIGS"
-    :csv-process-keys="[
-      'Codon for readthrough',
-      'Noncanonical charged amino acids',
-      'Readthrough mechanism',
-    ]"
   />
 </template>
 
@@ -29,7 +24,8 @@ export default defineComponent({
         fields: [
           { key: 'ID', label: 'ID' },
           { key: 'Transgenic Plant', label: 'Plant Name' },
-          { key: 'Transgenic Site', label: 'Transgenic Site' },
+          { key: 'Plant Taxonomy ID', label: 'Plant Taxonomy ID' },
+          { key: 'Transgenic  Site', label: 'Transgenic Site' },
           { key: 'Transformation Method', label: 'Transformation Method' },
           { key: 'Expression System', label: 'Expression System' },
         ],
@@ -39,15 +35,18 @@ export default defineComponent({
         fields: [
           { key: 'Vector', label: 'Vector' },
           { key: 'Target Pest', label: 'Pest Name' },
-          { key: 'Target Pest Order', label: 'Pest Order' },
+          { key: 'Pest Taxonomy ID', label: 'Pest Taxonomy ID' },
+          { key: 'Pest Order', label: 'Pest Order' },
           { key: 'Pest Developmental Stage', label: 'Developmental Stage' },
         ],
       },
       {
         title: 'RNA Pesticide',
         fields: [
-          { key: 'RNA Length (nt)', label: 'RNA Length (nt)' },
+          { key: 'RNA Length', label: 'RNA Length (nt)' },
           { key: 'RNA Sequence', label: 'RNA Sequence' },
+          { key: 'mRNA Sequence', label: 'mRNA Sequence' },
+          { key: 'GC Content', label: 'GC Content' },
           { key: 'RNA Type', label: 'RNA Type' },
           { key: 'RNA Production Method', label: 'Production Method' },
         ],
@@ -57,48 +56,44 @@ export default defineComponent({
         fields: [
           { key: 'Target Gene', label: 'Gene Name' },
           { key: 'Gene Type', label: 'Gene Type' },
-          { key: 'Gene ID', label: 'Gene ID' },
+          { key: 'Gene Function', label: 'Gene Function' },
+          { key: 'Accession', label: 'Accession / Gene ID' },
         ],
       },
       {
         title: 'RNA prediction',
         fields: [
-          { key: 'MFE Secondary Structure', label: 'MFE Secondary Structure' },
           {
-            key: 'MFE Secondary Structure Image',
-            label: 'MFE Secondary Structure Image',
+            key: 'Secondary Structure',
+            label: 'Secondary Structure',
           },
           {
-            key: 'Centroid Secondary Structure',
-            label: 'Centroid Secondary Structure',
-          },
-          {
-            key: 'Centroid Secondary Structure Image',
-            label: 'Centroid Secondary Structure Image',
+            key: 'Structure Image',
+            label: 'Gene Name',
           },
         ],
       },
       {
         title: 'RNAi Effect',
         fields: [
-          { key: 'Time to Onset', label: 'Time to Onset' },
-          { key: 'Effect', label: 'Observed Effect' },
+          { key: 'Experimental Environment', label: 'Experimental Environment' },
+          { key: 'Time Post-Application', label: 'Time Post-Application' },
+          { key: 'Duration', label: 'Duration' },
+          { key: 'Phenotype', label: 'Observed Effect (Phenotype)' },
           {
-            key: 'Efficiency（Low：＜40%；Medium：40%-80%；High：＞80%）',
+            key: 'RNAi Efficiency on Phenotype',
             label: 'Efficiency',
           },
-          { key: 'Experimental Result', label: 'Experimental Result' },
+          { key: 'Phenotypic Result', label: 'Phenotypic Result' },
+          { key: 'Knockdown Efficiency', label: 'Knockdown Efficiency' },
+          { key: 'Relative mRNA Level', label: 'Relative mRNA Level' },
         ],
       },
       {
         title: 'Other',
         fields: [
-          {
-            key: 'Reference PMID',
-            label: 'PubMed ID',
-            type: 'link',
-            prefix: 'https://pubmed.ncbi.nlm.nih.gov/',
-          },
+          { key: 'Notes', label: 'Notes' },
+          { key: 'Reference', label: 'Reference' },
         ],
       },
     ]

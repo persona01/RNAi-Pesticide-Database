@@ -23,6 +23,9 @@ importers:
       element-plus:
         specifier: ^2.10.1
         version: 2.10.2(vue@3.5.17(typescript@5.8.3))
+      fornac:
+        specifier: ^1.1.8
+        version: 1.1.8
       papaparse:
         specifier: ^5.5.3
         version: 5.5.3
@@ -1109,6 +1112,9 @@ packages:
   csstype@3.1.3:
     resolution: {integrity: sha512-M1uQkMl8rQK/szD0LNhtqxIPLpimGm8sOBwU7lLnCpSbTyY3yeU1Vc7l4KT5zT4s/yOxHH5O7tIuuLOCnLADRw==}
 
+  d3@3.5.17:
+    resolution: {integrity: sha512-yFk/2idb8OHPKkbAL8QaOaqENNoMhIaSHZerk3oQsECwkObkCpJyjYwCe+OHiq6UEdhe1m8ZGARRRO3ljFjlKg==}
+
   dayjs@1.11.13:
     resolution: {integrity: sha512-oaMBel6gjolK862uaPQOVTA7q3TZhuSvuMQAAglQDOWYO9A91IrAOUJEyKVlqJlHE0vq5p5UXxzdPfMH/x6xNg==}
 
@@ -1439,6 +1445,10 @@ packages:
     resolution: {integrity: sha512-qsITQPfmvMOSAdeyZ+12I1c+CKSstAFAwu+97zrnWAbIr5u8wfsExUzCesVLC8NgHuRUqNN4Zy6UPWUTRGslcA==}
     engines: {node: '>= 6'}
 
+  fornac@1.1.8:
+    resolution: {integrity: sha512-HxAOYhZf4o7bykoNE9VLxlA8N8WREJxS0g9SualzVNhcZTk3fdJ/CzB9ELjYwGvxN1gDelyYN3iwihWbAKNBYA==}
+    engines: {node: '>=0.12.0'}
+
   forwarded@0.2.0:
     resolution: {integrity: sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==}
     engines: {node: '>= 0.6'}
@@ -1656,6 +1666,10 @@ packages:
 
   jackspeak@3.4.3:
     resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
+
+  jquery@2.2.4:
+    resolution: {integrity: sha512-lBHj60ezci2u1v2FqnZIraShGgEXq35qCzMv4lITyHGppTnA13rwR0MgwyNJh9TnDs3aXUvd1xjAotfraMHX/Q==}
+    deprecated: This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes.
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -3757,6 +3771,8 @@ snapshots:
 
   csstype@3.1.3: {}
 
+  d3@3.5.17: {}
+
   dayjs@1.11.13: {}
 
   debug@2.6.9:
@@ -4148,6 +4164,11 @@ snapshots:
       hasown: 2.0.2
       mime-types: 2.1.35
 
+  fornac@1.1.8:
+    dependencies:
+      d3: 3.5.17
+      jquery: 2.2.4
+
   forwarded@0.2.0: {}
 
   frac@1.1.2: {}
@@ -4343,6 +4364,8 @@ snapshots:
       '@isaacs/cliui': 8.0.2
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
+
+  jquery@2.2.4: {}
 
   js-tokens@4.0.0: {}
 

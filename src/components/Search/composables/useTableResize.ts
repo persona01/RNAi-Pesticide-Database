@@ -64,6 +64,22 @@ export function useTableResize(nonEmptyColumns, internalSelectedColumns) {
             }
         }
 
+        // Inject getPopupContainer into filter configs so dropdown renders
+        // inside .table-container-inner (enabling CSS overrides for scrollbar)
+        cols = cols.map((col) => {
+            if (col.filter) {
+                return {
+                    ...col,
+                    filter: {
+                        ...col.filter,
+                        getPopupContainer: (trigger: HTMLElement) =>
+                            trigger.closest('.table-container-inner') || document.body,
+                    },
+                }
+            }
+            return col
+        })
+
         // Add Action Column
         const actionColumn = {
             title: '',
@@ -75,6 +91,7 @@ export function useTableResize(nonEmptyColumns, internalSelectedColumns) {
 
         return [actionColumn, ...cols]
     })
+
 
     return {
         tableContainerWidth,

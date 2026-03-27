@@ -1,6 +1,6 @@
 import { ref, computed, watch, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import Papa from 'papaparse';
+import { globalSearch } from '../../api/api.js';
 import { searchColumns } from './home-static-data';
 
 export function useHomeSearch() {
@@ -13,76 +13,51 @@ export function useHomeSearch() {
     const isSearchHovered = ref(false);
     const isLoading = ref(false);
 
-    // Data Store
-    const allData = ref({
-        SIGS: [],
-        HIGS: [],
-        MIGS: [],
-        VIGS: [],
-        OTHERS: []
-    });
+    // 搜索结果计数 (从 API 返回)
+    const searchCountsData = ref({});
 
-    // 2. Data Loading
-    const loadAllData = async () => {
+    // 防抖定时器
+    let searchTimer = null;
+
+    // 2. 搜索逻辑 (调用后端 API — 后端已内置 RapidFuzz 模糊兜底)
+    const doSearch = async (keyword) => {
+        if (!keyword) {
+            searchCountsData.value = {};
+            inputOptions.value = [];
+            return;
+        }
+
         isLoading.value = true;
-        const files = [
-            { key: 'SIGS', path: '/data/SIGS.csv' },
-            { key: 'HIGS', path: '/data/HIGS.csv' },
-            { key: 'MIGS', path: '/data/MIGS.csv' },
-            { key: 'VIGS', path: '/data/VIGS.csv' },
-            { key: 'OTHERS', path: '/data/OTHERS.csv' }
-        ];
-
         try {
-            const promises = files.map(file => fetch(file.path).then(res => res.text()));
-            const results = await Promise.all(promises);
+            const columnValue = selectedColumn.value.value === 'all'
+                ? ''
+                : selectedColumn.value.value;
 
-            results.forEach((csvText, index) => {
-                Papa.parse(csvText, {
-                    header: true,
-                    skipEmptyLines: true,
-                    complete: (results) => {
-                        allData.value[files[index].key] = results.data.map(item => ({
-                            ...item,
-                            category: files[index].key
-                        }));
-                    }
-                });
-            });
+            const result = await globalSearch(keyword, columnValue);
+            searchCountsData.value = result.counts || {};
+            inputOptions.value = result.suggestions || [];
         } catch (error) {
-            console.error('Error loading data:', error);
+            console.error('Search error:', error);
+            searchCountsData.value = {};
+            inputOptions.value = [];
         } finally {
             isLoading.value = false;
         }
     };
 
-    onMounted(() => {
-        loadAllData();
-    });
-
-    // 3. Autocomplete Logic (Watch)
+    // 3. 防抖搜索 (keyword 变化时)
     watch(searchKeyword, (val) => {
+        if (searchTimer) clearTimeout(searchTimer);
+
         if (!val) {
+            searchCountsData.value = {};
             inputOptions.value = [];
             return;
         }
 
-        const needle = val.toLowerCase();
-        const suggestions = new Set();
-        const searchFields = selectedColumn.value.value === 'all'
-            ? ['Target Pest', 'Pest Order', 'Target Gene', 'Gene Type', 'PMID']
-            : [selectedColumn.value.value];
-
-        Object.values(allData.value).flat().forEach(row => {
-            searchFields.forEach(field => {
-                if (row[field] && String(row[field]).toLowerCase().includes(needle)) {
-                    suggestions.add(String(row[field]));
-                }
-            });
-        });
-
-        // Limit suggestions to top 10
-        inputOptions.value = Array.from(suggestions).slice(0, 10);
+        searchTimer = setTimeout(() => {
+            doSearch(val);
+        }, 300);
     });
 
     // 4. Computed Properties
@@ -91,32 +66,14 @@ export function useHomeSearch() {
         if (!val || inputOptions.value.length === 0) return '';
 
         const firstMatch = inputOptions.value[0];
-        // If input matches start of suggestion
         if (firstMatch.toLowerCase().startsWith(val.toLowerCase()) && val.length < firstMatch.length) {
-            // Return full suggestion with original casing
             return val + firstMatch.slice(val.length);
         }
         return '';
     });
 
     const searchCounts = computed(() => {
-        if (!searchKeyword.value) return {};
-
-        const counts = {};
-        const needle = searchKeyword.value.toLowerCase();
-        const searchFields = selectedColumn.value.value === 'all'
-            ? ['Target Pest', 'Pest Order', 'Target Gene', 'Gene Type', 'PMID']
-            : [selectedColumn.value.value];
-
-        Object.entries(allData.value).forEach(([key, rows]) => {
-            const count = rows.filter(row => {
-                return searchFields.some(field =>
-                    row[field] && String(row[field]).toLowerCase().includes(needle)
-                );
-            }).length;
-            counts[key] = count;
-        });
-        return counts;
+        return searchCountsData.value;
     });
 
     const hasSearchResults = computed(() => {
@@ -136,18 +93,33 @@ export function useHomeSearch() {
     };
 
     const selectCategory = (category) => {
-        let routeName = 'sigs';
-        switch (category) {
-            case 'SIGS': routeName = 'sigs'; break;
-            case 'HIGS': routeName = 'higs'; break;
-            case 'MIGS': routeName = 'migs'; break;
-            case 'VIGS': routeName = 'vigs'; break;
-            case 'OTHERS': routeName = 'potential-target-genes'; break;
+        const cat = category.toLowerCase().trim();
+        let routeName = '';
+
+        if (cat === 'sigs') {
+            routeName = 'sigs';
+        } else if (cat === 'higs') {
+            routeName = 'higs';
+        } else if (cat === 'migs') {
+            routeName = 'migs';
+        } else if (cat === 'vigs') {
+            routeName = 'vigs';
+        } else if (cat === 'others' || cat === 'potential-target-genes') {
+            routeName = 'potential-target-genes';
         }
-        router.push({
-            name: routeName,
-            query: { search: searchKeyword.value }
-        });
+
+        if (routeName) {
+            router.push({
+                name: routeName,
+                query: { search: searchKeyword.value }
+            });
+        } else {
+            // Fallback to Others or just do nothing if unknown
+            router.push({
+                path: '/potential-target-genes',
+                query: { q: searchKeyword.value }
+            });
+        }
     };
 
     return {
@@ -162,3 +134,4 @@ export function useHomeSearch() {
         selectCategory
     };
 }
+

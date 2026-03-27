@@ -73,6 +73,12 @@
                 <q-item clickable to="/blast" class="blast-menu-item">
                   <q-item-section>BLAST</q-item-section>
                 </q-item>
+                <q-item clickable to="/document" class="blast-menu-item">
+                  <q-item-section>Document</q-item-section>
+                </q-item>
+                <q-item clickable to="/assistant" class="blast-menu-item">
+                  <q-item-section>Assistant</q-item-section>
+                </q-item>
               </q-list>
             </q-menu>
           </q-btn>
@@ -86,6 +92,11 @@
             label="About"
             to="/about"
           />
+          <q-btn
+            flat
+            label="Download"
+            to="/download"
+          />
         </div>
 
 
@@ -97,11 +108,15 @@
     <q-page-container>
       <router-view />
     </q-page-container>
+    
+    <!-- Chat Widget AI Assistant -->
+    <ChatWidget />
   </q-layout>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import ChatWidget from 'src/components/AIassistant/ChatWidget.vue'
 
 // 控制工具栏可见性的响应式变量
 const toolbarVisible = ref(true)
@@ -215,6 +230,8 @@ onMounted(() => {
   window.addEventListener('scroll', handleScroll)
 })
 
+
+
 // 组件卸载前移除滚动事件监听器
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
@@ -256,7 +273,7 @@ onBeforeUnmount(() => {
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, #8A2BE2, #4169E1);
+  background: linear-gradient(90deg, #2e7d32, #4caf50);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.3s ease-in-out;
@@ -279,7 +296,7 @@ onBeforeUnmount(() => {
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, #8A2BE2, #4169E1);
+  background: linear-gradient(90deg, #2e7d32, #4caf50);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.3s ease-in-out;

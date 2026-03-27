@@ -1,0 +1,52 @@
+{
+  "base_fields": {
+    "target_pest": {"db_column": "Target Pest", "type": "string"},
+    "pest_order": {"db_column": "Pest Order", "type": "string"},
+    "pest_developmental_stage": {"db_column": "Pest Developmental Stage", "type": "string", "enums": ["Egg", "Larva/Nymph", "Pupa", "Adult"]},
+    "pest_taxonomy_id": {"db_column": "Pest Taxonomy ID", "type": "string"},
+    "target_gene": {"db_column": "Target Gene", "type": "string", "required": true},
+    "gene_type": {"db_column": "Gene Type", "type": "string"},
+    "gene_function": {"db_column": "Gene Function", "type": "string"},
+    "rna_type": {"db_column": "RNA Type", "type": "string", "enums": ["dsRNA", "siRNA", "hpRNA", "miRNA"]},
+    "rna_sequence": {"db_column": "RNA Sequence", "type": "string"},
+    "rna_length": {"db_column": "RNA Length", "type": "integer"},
+    "gc_content": {"db_column": "GC Content", "type": "string"},
+    "knockdown_efficiency": {"db_column": "Knockdown Efficiency", "type": "string", "enums": ["High", "Medium", "Low"]},
+    "phenotype": {"db_column": "Phenotype", "type": "string"},
+    "phenotypic_result": {"db_column": "Phenotypic Result", "type": "string"},
+    "rnai_efficiency_on_phenotype": {"db_column": "RNAi Efficiency on Phenotype", "type": "string"},
+    "reference": {"db_column": "Reference", "type": "string"},
+    "doi": {"db_column": "DOI", "type": "string"},
+    "notes": {"db_column": "Notes", "type": "string"},
+    "experimental_environment": {"db_column": "Experimental Environment", "type": "string"},
+    "application_method": {"db_column": "Application Method", "type": "string"},
+    "duration": {"db_column": "Duration", "type": "string"},
+    "accession": {"db_column": "Accession", "type": "string"},
+    "relative_mrna_level": {"db_column": "Relative mRNA Level", "type": "string"}
+  },
+  "specific_fields": {
+    "sigs": {
+      "delivery_material": {"db_column": "Delivery Material", "type": "string"},
+      "feeding_material": {"db_column": "Feeding Material", "type": "string"},
+      "dosage": {"db_column": "Dosage", "type": "string"},
+      "lc50": {"db_column": "LC50", "type": "string"}
+    },
+    "higs": {
+      "transgenic_plant": {"db_column": "Transgenic Plant", "type": "string"},
+      "transformation_method": {"db_column": "Transformation Method", "type": "string"},
+      "expression_system": {"db_column": "Expression System", "type": "string"},
+      "vector": {"db_column": "Vector", "type": "string"},
+      "transgenic_site": {"db_column": "Transgenic Site", "type": "string"}
+    },
+    "migs": {
+      "microbe": {"db_column": "Microbe", "type": "string"},
+      "microbe_category": {"db_column": "Microbe Category", "type": "string"},
+      "vector": {"db_column": "Vector", "type": "string"},
+      "yield": {"db_column": "Yield", "type": "string"}
+    },
+    "vigs": {
+      "virus": {"db_column": "Virus", "type": "string"},
+      "vector": {"db_column": "Vector", "type": "string"}
+    }
+  }
+}

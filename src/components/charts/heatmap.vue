@@ -1,15 +1,31 @@
 <template>
-  <div class="heatmap-container">
-    <div ref="chartRef" class="chart-wrapper"></div>
+  <div class="heatmap-outer relative-position">
+    <!-- Back Button for Drilldown -->
+    <transition name="q-transition--fade">
+      <div v-if="viewMode === 'pest'" class="absolute-top-left q-pa-sm z-top" style="top: 10px; left: 10px;">
+        <q-btn
+          flat
+          dense
+          icon="arrow_back"
+          text-color="green-10"
+          :label="`Back to Orders (Viewing: ${selectedOrder})`"
+          class="text-weight-bold bg-white"
+          style="border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"
+          @click="resetView"
+        />
+      </div>
+    </transition>
+    
+    <div class="chart-content">
+      <div ref="chartRef" class="chart-wrapper"></div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch, nextTick, PropType } from 'vue';
+import { ref, onMounted, onBeforeUnmount, watch, PropType } from 'vue';
 import * as echarts from 'echarts';
-import type { ECharts, EChartsOption } from 'echarts';
 
-// Define props
 const props = defineProps({
   dataSource: {
     type: Array as PropType<any[]>,
@@ -18,201 +34,200 @@ const props = defineProps({
   }
 });
 
-// Chart container ref
-const chartRef = ref<HTMLDivElement | null>(null);
-// Chart instance
-let chartInstance: ECharts | null = null;
-// Retry counter
-let retryCount = 0;
-const maxRetries = 10;
+const CORE_TYPES = [
+  'Nervous system', 'Metabolism', 'Signaling pathway', 'Transporter', 
+  'Central dogma', 'Structure', 'Metamorphosis', 'Proteasome', 'RNAi degradation',
+  'RNAi', 'Stress response', 'Cellular function', 'Immunity', 'Sensory organ',
+  'Reproduction', 'Morphology', 'Digestion', 'Cuticle', 'Other'
+];
 
-// Initialize chart
-const initChart = async () => {
-  if (!chartRef.value) {
-    retryCount++;
-    if (retryCount < maxRetries) {
-      setTimeout(initChart, 100);
-    }
-    return;
+const normalizeGeneType = (val: string): string => {
+  if (!val) return 'Other';
+  let s = String(val).replace(/[[\]'"]/g, '').trim();
+  const lowerS = s.toLowerCase();
+  
+  // Cleanly bucket known core types first
+  for (const core of CORE_TYPES) {
+    if (lowerS.includes(core.toLowerCase())) return core;
   }
-
-  // Check container size
-  if (chartRef.value.clientWidth === 0 || chartRef.value.clientHeight === 0) {
-    retryCount++;
-    if (retryCount < maxRetries) {
-      setTimeout(initChart, 200);
-    }
-    return;
-  }
-
-  // Reset retry count
-  retryCount = 0;
-
-  // Dispose existing instance
-  if (chartInstance) {
-    chartInstance.dispose();
-  }
-
-  // Create new instance
-  chartInstance = echarts.init(chartRef.value);
-  updateChartOption();
+  
+  // For unknown strings, grab the first main chunk before descriptions start
+  const match = s.match(/^([^(;:-]+)/);
+  if (match && match[1]) s = match[1].trim();
+  
+  // Cap at 25 characters
+  if (s.length > 25 || s.length < 2) return 'Other';
+  return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
-const updateChartOption = () => {
-  if (!chartInstance) return;
+// -- Drilldown State --
+const viewMode = ref<'order' | 'pest'>('order');
+const selectedOrder = ref<string | null>(null);
+let currentYData: string[] = [];
 
-  let heatmapData: any[] = [];
-  let xAxisData: string[] = [];
-  let yAxisData: string[] = [];
-  
-  const data = props.dataSource;
+const resetView = () => {
+  viewMode.value = 'order';
+  selectedOrder.value = null;
+  updateChart();
+};
 
-  if (data && data.length > 0) {
-    // Extract Target Pest as X-axis data
-    const pests = Array.from(new Set(data.map(item => item['Target Pest'] || 'Unknown')));
-    xAxisData = pests.slice(0, 20); // Limit quantity
+const chartRef = ref<HTMLDivElement | null>(null);
+let chart: echarts.ECharts | null = null;
 
-    // Y-axis uses Developmental Stage
-    const stages = Array.from(new Set(data.map(item => item['Pest Developmental Stage'] || 'Unknown')));
-    yAxisData = stages.slice(0, 10);
+const updateChart = () => {
+  if (!chart || !props.dataSource.length) return;
 
-    // Create heatmap data [xIndex, yIndex, value]
-    heatmapData = [];
-    xAxisData.forEach((pest, xIndex) => {
-      yAxisData.forEach((stage, yIndex) => {
-        // Calculate count for this pest and stage combination
-        const count = data.filter(item => 
-          (item['Target Pest'] || 'Unknown') === pest && 
-          (item['Pest Developmental Stage'] || 'Unknown') === stage
-        ).length;
-        
-        if (count > 0) {
-          heatmapData.push([xIndex, yIndex, count]);
-        }
-      });
-    });
-  } else {
-    // Example data if empty
-    xAxisData = ['Aphid', 'Beetle', 'Caterpillar', 'Fly', 'Mite'];
-    yAxisData = ['Egg', 'Larva', 'Nymph', 'Pupa', 'Adult'];
-    heatmapData = [
-      [0, 0, 5], [0, 1, 7], [0, 2, 6], [0, 3, 2], [0, 4, 1],
-      [1, 0, 2], [1, 1, 6], [1, 2, 3], [1, 3, 4], [1, 4, 8],
-      [2, 0, 1], [2, 1, 4], [2, 2, 7], [2, 3, 5], [2, 4, 3],
-      [3, 0, 3], [3, 1, 2], [3, 2, 8], [3, 3, 6], [3, 4, 4],
-      [4, 0, 4], [4, 1, 1], [4, 2, 5], [4, 3, 7], [4, 4, 2]
-    ];
+  // 1. Base filter and normalization
+  let validData = props.dataSource
+    .filter(d => d['Gene Type'] && d['Target Pest'] && d['Pest Order'])
+    .map(d => ({
+      ...d,
+      normalizedGeneType: normalizeGeneType(d['Gene Type'])
+    }));
+
+  // 2. Apply drill-down filter if in 'pest' mode
+  if (viewMode.value === 'pest' && selectedOrder.value) {
+    validData = validData.filter(d => d['Pest Order'] === selectedOrder.value);
   }
 
-  // Chart configuration
-  const option: EChartsOption = {
+  // 3. Extract Categories
+  const xData = Array.from(new Set(validData.map(d => d.normalizedGeneType))).sort();
+  
+  // Y-axis uses 'Pest Order' by default, or 'Target Pest' if drilled down
+  const yField = viewMode.value === 'order' ? 'Pest Order' : 'Target Pest';
+  currentYData = Array.from(new Set(validData.map(d => d[yField]))).sort();
+
+  // 4. Pre-compute counts using a Map
+  const countMap = new Map<string, number>();
+  validData.forEach(d => {
+    const key = `${d.normalizedGeneType}||${d[yField]}`;
+    countMap.set(key, (countMap.get(key) || 0) + 1);
+  });
+
+  // 5. Build ECharts series data
+  const seriesData: [number, number, number][] = [];
+  xData.forEach((x, xi) => {
+    currentYData.forEach((y, yi) => {
+      const count = countMap.get(`${x}||${y}`) || 0;
+      if (count > 0) {
+        seriesData.push([xi, yi, count]);
+      } else {
+        seriesData.push([xi, yi, 0]); // Fill 0s for empty cells to render light-gray background
+      }
+    });
+  });
+
+  // 6. Set Option
+  chart.setOption({
     tooltip: {
       position: 'top',
-      formatter: function (params: any) {
-        return `${xAxisData[params.value[0]]}<br/>${yAxisData[params.value[1]]}<br/>Count: ${params.value[2]}`;
-      }
+      formatter: (p: any) => `<b>${currentYData[p.value[1]]}</b><br/>${xData[p.value[0]]}: ${p.value[2]}`
     },
-    grid: {
-      height: '50%',
-      top: '10%',
-      left: '15%',
-      right: '10%'
+    grid: { 
+      top: viewMode.value === 'pest' ? 65 : 40, 
+      bottom: 140, 
+      left: 170, 
+      right: 30 
     },
     xAxis: {
       type: 'category',
-      data: xAxisData,
-      splitArea: {
-        show: true
-      },
-      axisLabel: {
-        rotate: 45,
-        fontSize: 10
-      }
+      data: xData,
+      axisLabel: { rotate: 45, interval: 0, fontSize: 12 }
     },
     yAxis: {
       type: 'category',
-      data: yAxisData,
-      splitArea: {
-        show: true
-      }
+      data: currentYData,
+      axisLabel: { interval: 0, fontSize: 12 }
     },
     visualMap: {
+      show: false,
       min: 0,
-      max: Math.max(...heatmapData.map(item => item[2]), 1),
-      calculable: true,
-      orient: 'horizontal',
-      left: 'center',
-      bottom: '15%'
+      max: Math.max(...seriesData.map(d => d[2]), 1),
+      inRange: {
+        color: ['#f5f5f5', '#c8e6c9', '#2e7d32']
+      }
     },
-    series: [
-      {
-        name: 'Pest-Stage Distribution',
-        type: 'heatmap',
-        data: heatmapData,
-        label: {
-          show: true,
-          formatter: '{c}'
-        },
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
+    series: [{
+      type: 'heatmap',
+      data: seriesData,
+      label: { show: false },
+      itemStyle: {
+        borderColor: '#fff',
+        borderWidth: 1
+      },
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 6,
+          shadowColor: 'rgba(0, 0, 0, 0.15)'
         }
       }
-    ]
-  };
-
-  chartInstance.setOption(option);
+    }]
+  }, true); // use true to avoid merging with previous un-normalized options
 };
 
-// Handle resize
-const handleResize = () => {
-  if (chartInstance && chartRef.value) {
-    if (chartRef.value.clientWidth > 0 && chartRef.value.clientHeight > 0) {
-      chartInstance.resize();
+const init = () => {
+  if (!chartRef.value || chartRef.value.clientWidth === 0 || chartRef.value.clientHeight === 0) {
+    setTimeout(init, 200);
+    return;
+  }
+  chart = echarts.init(chartRef.value);
+  
+  // Attach interactive click listener
+  chart.on('click', (params: any) => {
+    if (viewMode.value === 'order' && params.componentType === 'series') {
+      const yIndex = params.value[1]; // yAxis is at [1] in heatmap data arrays
+      const clickedOrder = currentYData[yIndex];
+      
+      if (clickedOrder) {
+        selectedOrder.value = clickedOrder;
+        viewMode.value = 'pest';
+        updateChart();
+      }
     }
-  }
+  });
+
+  updateChart();
 };
 
-// Mounted
+let resizeHandler: (() => void) | null = null;
+
 onMounted(() => {
-  nextTick(() => {
-    initChart();
-  });
-  window.addEventListener('resize', handleResize);
+  init();
+  resizeHandler = () => chart?.resize();
+  window.addEventListener('resize', resizeHandler);
 });
 
-// Unmount
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', handleResize);
-  if (chartInstance) {
-    chartInstance.dispose();
-    chartInstance = null;
-  }
-  retryCount = 0;
+  if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+  chart?.dispose();
+  chart = null;
 });
 
-// Watch data source change
-watch(() => props.dataSource, () => {
-  if (chartInstance) {
-    updateChartOption();
-  } else {
-    initChart();
-  }
-}, { deep: true });
+watch(() => props.dataSource, updateChart, { deep: true });
 </script>
 
-
 <style scoped>
-.heatmap-container {
+.heatmap-outer {
   width: 100%;
-  height: 100%;
-  min-height: 500px;
+  min-height: 550px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-content {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  transition: all 0.3s ease;
 }
 
 .chart-wrapper {
   width: 100%;
-  height: 100%;
+  height: 550px;
+  min-height: 550px;
 }
 </style>

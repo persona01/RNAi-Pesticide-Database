@@ -1,16 +1,11 @@
 <template>
   <BaseSearchPage
     page-title="Data"
-    data-source-path="data/HIGS.csv"
+    table-name="higs"
     :columns="allColumns"
     :default-selected-columns="selectedColumns"
     detail-route-name="higs-detail"
     export-file-name="higs-data.csv"
-    :csv-process-keys="[
-      'Codon for readthrough',
-      'Noncanonical charged amino acids',
-      'Readthrough mechanism',
-    ]"
   />
 </template>
 

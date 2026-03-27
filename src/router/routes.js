@@ -8,12 +8,15 @@ import VigsSearchPage from 'src/pages/Search/VigsSearchPage.vue'
 import OthersSearchPage from 'src/pages/Search/OthersSearchPage.vue'
 import AboutPage from 'src/pages/About/AboutPage.vue'
 import HelpPage from 'src/pages/Help/HelpPage.vue'
-import BlastSearch from 'src/pages/BlastSearch/BlastSearch.vue'
+import BlastSearch from 'src/pages/Tools/BlastSearch.vue'
 import MigsDetail from 'src/pages/Search/MigsDetail.vue'
 import VigsDetail from 'src/pages/Search/VigsDetail.vue'
 import HigsDetail from 'src/pages/Search/HigsDetail.vue'
 import SigsDetail from 'src/pages/Search/SigsDetail.vue'
 import OthersDetail from 'src/pages/Search/OthersDetail.vue'
+import DocumentExtractionPage from 'src/pages/Tools/DocumentExtractionPage.vue'
+import AssistantPage from 'src/pages/Tools/AssistantPage.vue'
+import DownloadPage from 'src/pages/download/DownloadPage.vue'
 
 const routes = [
   {
@@ -145,6 +148,36 @@ const routes = [
         component: BlastSearch,
         meta: {
           title: 'Blast',
+          showMenu: true,
+        },
+      },
+      // Document Extraction page
+      {
+        path: 'document',
+        name: 'document-extraction',
+        component: DocumentExtractionPage,
+        meta: {
+          title: 'Document Extraction',
+          showMenu: true,
+        },
+      },
+      // Assistant page
+      {
+        path: 'assistant',
+        name: 'assistant',
+        component: AssistantPage,
+        meta: {
+          title: 'AI Assistant',
+          showMenu: true,
+        },
+      },
+      // Download page
+      {
+        path: 'download',
+        name: 'download',
+        component: DownloadPage,
+        meta: {
+          title: 'Download',
           showMenu: true,
         },
       },

@@ -10,10 +10,8 @@ export default defineConfig((ctx) => {
     css: ['app.scss'],
 
     extras: [
-      'roboto-font',
       'material-icons',
 
-      'roboto-font', // optional, you are not bound to it
       'material-icons', // optional, you are not bound to it
       'mdi-v6',
     ],
@@ -52,11 +50,28 @@ export default defineConfig((ctx) => {
       open: false,
       port: 8100,
       allowedHosts: ['vscode.lumoxuan.cn'],
+      proxy: {
+        '/api': {
+          target: 'http://localhost:5000',
+          changeOrigin: true,
+        },
+      },
     },
 
     // ▼▼▼ 这里是关键修改 ▼▼▼
     framework: {
-      config: {},
+      config: {
+        brand: {
+          primary: '#2e7d32',
+          secondary: '#26A69A',
+          accent: '#9C27B0',
+          dark: '#1D1D1D',
+          positive: '#21BA45',
+          negative: '#C10015',
+          info: '#31CCEC',
+          warning: '#F2C037'
+        }
+      },
       plugins: [
         'Notify', // 用于显示通知
         'Dialog', // 用于对话框

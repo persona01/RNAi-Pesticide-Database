@@ -1,16 +1,11 @@
 <template>
   <BaseSearchPage
     page-title="Data"
-    data-source-path="data/SIGS.csv"
+    table-name="sigs"
     :columns="allColumns"
     :default-selected-columns="selectedColumns"
     detail-route-name="sigs-detail"
     export-file-name="sigs-data.csv"
-    :csv-process-keys="[
-      'Codon for readthrough',
-      'Noncanonical charged amino acids',
-      'Readthrough mechanism',
-    ]"
   />
 </template>
 

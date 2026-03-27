@@ -11,7 +11,7 @@
           <textarea
             v-model="querySequence"
             class="sequence-input"
-            placeholder="Enter nucleotide or amino acid sequence (e.g., ATGCGT..."
+            placeholder="Enter sequence (e.g., ATGCGT). If empty, ATGCGT will be used by default."
             rows="6"
           ></textarea>
         </div>
@@ -121,19 +121,46 @@
             <tr>
               <th>Database</th>
               <th>Sequence ID</th>
-              <th>Sequence</th>
+              <th>Score</th>
               <th>Identity (%)</th>
               <th>E-value</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(result, index) in blastResults" :key="index">
-              <td>{{ result.database }}</td>
-              <td>{{ result.id }}</td>
-              <td class="sequence-cell">{{ result.sequence }}</td>
-              <td>{{ result.identity }}</td>
-              <td>{{ result.evalue }}</td>
-            </tr>
+            <template v-for="(result, index) in blastResults" :key="index">
+              <tr>
+                <td>{{ result.database }}</td>
+                <td>
+                  <span class="id-link" @click="goToDetail(result)">{{ result.id }}</span>
+                </td>
+                <td>{{ result.score }}</td>
+                <td>{{ result.identity }}%</td>
+                <td>{{ result.evalue }}</td>
+                <td>
+                  <button @click="toggleExpand(index)" class="detail-btn">
+                    {{ expandedIndex === index ? 'Hide' : 'Alignment' }}
+                  </button>
+                </td>
+              </tr>
+              <!-- 展开对比对详情 -->
+              <tr v-if="expandedIndex === index" class="alignment-row">
+                <td colspan="6">
+                  <div class="alignment-details">
+                    <div class="stats-row">
+                      <span>Matches: {{ result.matches }}</span>
+                      <span>Gaps: {{ result.gaps }}</span>
+                      <span>Length: {{ result.alignment_length }}</span>
+                    </div>
+                    <div class="alignment-viz">
+                      <pre>Query  {{ String(result.query_start).padEnd(4) }}  {{ result.query_align }}  {{ result.query_end }}</pre>
+                      <pre>             {{ result.midline }}</pre>
+                      <pre>Sbjct  {{ String(result.subject_start).padEnd(4) }}  {{ result.subject_align }}  {{ result.subject_end }}</pre>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </template>
           </tbody>
         </table>
       </div>
@@ -153,7 +180,10 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
-import Papa from 'papaparse';
+import { useRouter } from 'vue-router';
+import { runBlastn } from '../api/api';
+
+const router = useRouter();
 
 // 响应式状态管理
 const querySequence = ref(''); // 查询序列
@@ -163,19 +193,56 @@ const gapOpenPenalty = ref(-2); // 缺口开放惩罚
 const gapExtendPenalty = ref(-1); // 缺口延伸惩罚
 const resultsCount = ref(5); // 结果数量
 const databases = reactive([
+  { label: 'All', value: 'all' },
   { label: 'SIGS', value: 'sigs' },
   { label: 'MIGS', value: 'migs' },
   { label: 'HIGS', value: 'higs' },
   { label: 'VIGS', value: 'vigs' },
   { label: 'Others', value: 'others' }
 ]); // 数据库列表 (使用项目中的五个数据源)
-const selectedDatabases = ref<string[]>([]); // 选中的数据库
+const selectedDatabases = ref<string[]>(['all']); // 选中的数据库，默认选中All
 const blastResults = ref([]); // BLAST搜索结果
 const isLoading = ref(false); // 加载状态
 const error = ref(''); // 错误信息
+const expandedIndex = ref<number | null>(null); // 展开的详情索引
+
+// 切换详情展示
+const toggleExpand = (index: number) => {
+  if (expandedIndex.value === index) {
+    expandedIndex.value = null;
+  } else {
+    expandedIndex.value = index;
+  }
+};
+
+// 跳转到详情页
+const goToDetail = (result: any) => {
+  const table = result.database.toLowerCase();
+  const routeName = `${table}-detail`;
+  router.push({
+    name: routeName,
+    params: { key: result.row_id }
+  });
+};
 
 // 切换数据库选择状态
 const toggleDatabase = (dbValue: string) => {
+  // 如果选择的是 All
+  if (dbValue === 'all') {
+    if (!selectedDatabases.value.includes('all')) {
+      selectedDatabases.value = ['all']; // 只保留 All
+    } else {
+      selectedDatabases.value = []; // 取消选择 All
+    }
+    return;
+  }
+
+  // 如果选择的是具体数据库，先取消 All 的选中状态
+  const allIndex = selectedDatabases.value.indexOf('all');
+  if (allIndex > -1) {
+    selectedDatabases.value.splice(allIndex, 1);
+  }
+
   const index = selectedDatabases.value.indexOf(dbValue);
   if (index > -1) {
     selectedDatabases.value.splice(index, 1); // 取消选择
@@ -192,51 +259,14 @@ const resetParams = () => {
   gapOpenPenalty.value = -2;
   gapExtendPenalty.value = -1;
   resultsCount.value = 5;
-  selectedDatabases.value = [];
-};
-
-// 简单的序列比对算法（用于演示）
-const simpleSequenceAlignment = (query: string, subject: string) => {
-  // 这里实现一个简单的序列比对算法
-  // 实际应用中可以使用更复杂的算法或集成NCBI BLAST
-  
-  // 简单的匹配计算
-  let matches = 0;
-  const minLength = Math.min(query.length, subject.length);
-  
-  for (let i = 0; i < minLength; i++) {
-    if (query[i] === subject[i]) {
-      matches++;
-    }
-  }
-  
-  const identity = (matches / minLength) * 100;
-  // 简化的E-value计算（仅用于演示）
-  const evalue = Math.pow(10, -identity / 10);
-  
-  return {
-    identity: identity.toFixed(2),
-    evalue: evalue.toExponential(2)
-  };
-};
-
-// 从CSV数据中提取RNA序列
-const extractRNASequences = (data: any[], dbName: string) => {
-  return data
-    .filter(item => item['RNA Sequence'] && item['RNA Sequence'].trim() !== '')
-    .map((item, index) => ({
-      id: item['ID'] || `${dbName}-${index}`,
-      sequence: item['RNA Sequence'],
-      database: dbName
-    }));
+  selectedDatabases.value = ['all'];
 };
 
 // 运行BLAST搜索
 const runBlastSearch = async () => {
   // 验证输入
   if (!querySequence.value.trim()) {
-    error.value = 'Please enter a query sequence';
-    return;
+    querySequence.value = 'ATGCGT';
   }
   
   if (selectedDatabases.value.length === 0) {
@@ -247,68 +277,29 @@ const runBlastSearch = async () => {
   error.value = '';
   isLoading.value = true;
   blastResults.value = [];
+  expandedIndex.value = null;
 
   try {
-    // 存储所有序列数据
-    const allSequences = [];
-    
-    // 从选定的数据库加载数据
-    for (const db of selectedDatabases.value) {
-      let fileName = '';
-      switch (db) {
-        case 'sigs':
-          fileName = 'SIGS.csv';
-          break;
-        case 'migs':
-          fileName = 'MIGS.csv';
-          break;
-        case 'higs':
-          fileName = 'HIGS.csv';
-          break;
-        case 'vigs':
-          fileName = 'VIGS.csv';
-          break;
-        case 'others':
-          fileName = 'OTHERS.csv';
-          break;
-      }
-
-      // 加载CSV文件
-      const response = await fetch(`/data/${fileName}`);
-      const csvText = await response.text();
-      
-      // 解析CSV数据
-      const parsedData = await new Promise((resolve, reject) => {
-        Papa.parse(csvText, {
-          header: true,
-          skipEmptyLines: true,
-          complete: (results) => resolve(results.data),
-          error: (error) => reject(error)
-        });
-      });
-      
-      // 提取RNA序列
-      const sequences = extractRNASequences(parsedData as any[], db);
-      allSequences.push(...sequences);
+    // 处理发送给后端的数据库列表 (如果包含'all'则替换为所有表)
+    let dbsToSearch = selectedDatabases.value;
+    if (dbsToSearch.includes('all')) {
+      dbsToSearch = ['sigs', 'migs', 'higs', 'vigs', 'others'];
     }
 
-    // 对每个序列执行比对
-    const results = [];
-    for (const sequence of allSequences) {
-      const alignment = simpleSequenceAlignment(querySequence.value, sequence.sequence);
-      results.push({
-        ...sequence,
-        identity: alignment.identity,
-        evalue: alignment.evalue
-      });
-    }
+    const response = await runBlastn({
+      querySequence: querySequence.value,
+      selectedDatabases: dbsToSearch,
+      matchScore: matchScore.value,
+      mismatchPenalty: mismatchPenalty.value,
+      gapOpenPenalty: gapOpenPenalty.value,
+      gapExtendPenalty: gapExtendPenalty.value,
+      resultsCount: resultsCount.value
+    });
 
-    // 按E-value排序并限制结果数量
-    results.sort((a, b) => parseFloat(a.evalue) - parseFloat(b.evalue));
-    blastResults.value = results.slice(0, resultsCount.value);
+    blastResults.value = response.data || [];
   } catch (err) {
     console.error('BLAST搜索错误:', err);
-    error.value = 'Error occurred during BLAST search: ' + (err as Error).message;
+    error.value = 'Error occurred during BLAST search: ' + ((err as any).response?.data?.error || (err as Error).message || String(err));
   } finally {
     isLoading.value = false;
   }
@@ -374,7 +365,6 @@ const runBlastSearch = async () => {
   border: 1px solid rgba(46, 125, 50, 0.3);
   border-radius: 8px;
   resize: vertical;
-  font-family: monospace;
   font-size: 14px;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.7);
@@ -424,7 +414,6 @@ const runBlastSearch = async () => {
   border-radius: 3px;
   background: linear-gradient(90deg, #a5d6a7 0%, #4caf50 50%, #2e7d32 100%);
   outline: none;
-  -webkit-appearance: none;
 }
 
 .param-slider::-webkit-slider-thumb {
@@ -648,9 +637,72 @@ const runBlastSearch = async () => {
 }
 
 .sequence-cell {
-  font-family: monospace;
-  max-width: 300px;
+  max-width: 250px;
   word-break: break-all;
+}
+
+.id-link {
+  color: #2e7d32;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.id-link:hover {
+  color: #1b5e20;
+}
+
+.detail-btn {
+  padding: 4px 12px;
+  background: #e8f5e9;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  color: #2e7d32;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.detail-btn:hover {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.alignment-row {
+  background-color: #fafafa !important;
+}
+
+.alignment-details {
+  padding: 16px;
+  border: 1px dashed #ccc;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.stats-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #333;
+  font-size: 13px;
+}
+
+.alignment-viz {
+  background: #fff;
+  color: #2e7d32;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.alignment-viz pre {
+  margin: 0;
+  line-height: 1.2;
+  white-space: pre;
 }
 
 .loading,
