@@ -1,6 +1,6 @@
-<template>
+﻿<template>
   <div class="site--main">
-    <!-- 表格和搜索部分 -->
+    
     <div class="search-page-container">
       <div>
         <q-card class="card q-mb-md">
@@ -14,17 +14,18 @@
             </div>
           </q-card-section>
 
-          <!-- 顶部工具栏 -->
+          
           <q-card-section class="q-px-none">
             <div class="top-controls">
               <div class="search-section-wrapper" ref="searchWrapperRef">
                   <div class="row items-center search-container">
                      <input
                        type="text"
-                       v-model="searchText"
+                       :value="searchText"
+                       @input="handleInput"
                        :placeholder="searchPlaceholder"
                        class="custom-square-input"
-                       @keyup.enter="saveSearch(null)"
+                       @keyup.enter="handleEnter"
                      />
                   </div>
                   <!-- History -->
@@ -85,24 +86,52 @@
               </div>
             </div>
           </q-card-section>
-          <!-- 表格正文 -->
+          
           <q-card-section class="q-pa-none">
-            <div class="custom-tag-styles table-drawer-wrapper">
+                <div class="custom-tag-styles table-drawer-wrapper">
                 <div class="table-container-inner">
-                  <s-table-provider :hover="true" :locale="locale">
-                    <s-table
-                      :columns="displayedColumns"
-                      :data-source="transformedData"
-                      :row-key="(record) => record.key"
-                      :stripe="true"
-                      :show-sorter-tooltip="true"
-                      :size="tableSize"
-                      :loading="loading"
-                      :pagination="pagination"
-                      class="fixedTable"
-                      @change="onTableChange"
-                    >
-                      <template #bodyCell="{ column, record }">
+                  <SearchTableAdapter
+                    class="fixedTable"
+                    :columns="displayedColumns"
+                    :rows="transformedData"
+                    :loading="loading"
+                    :pagination="pagination"
+                    :filters="activeFilters"
+                    :sort-by="sortBy"
+                    :sort-order="sortOrder"
+                    @change="onTableChange"
+                  >
+                    <template #bottom-left>
+                      <q-btn
+                        flat
+                        round
+                        color="black"
+                        icon="download"
+                        class="table-bottom-download-btn"
+                        @mouseover="exportMenuOpen = true"
+                        @mouseleave="handleExportMouseLeave"
+                      >
+                         <q-menu
+                          v-model="exportMenuOpen"
+                          auto-close
+                          transition-show="jump-down"
+                          @mouseenter="handleMenuMouseEnter"
+                          @mouseleave="handleMenuMouseLeave"
+                          anchor="bottom middle"
+                          self="top middle"
+                        >
+                          <q-list style="min-width: 100px">
+                            <q-item clickable @click="handleExportData('xlsx')">
+                              <q-item-section>XLSX</q-item-section>
+                            </q-item>
+                            <q-item clickable @click="handleExportData('csv')">
+                              <q-item-section>CSV</q-item-section>
+                            </q-item>
+                          </q-list>
+                        </q-menu>
+                      </q-btn>
+                    </template>
+                    <template #body-cell="{ column, record }">
                         <template v-if="column.key === 'action'">
                           <q-btn
                             flat
@@ -174,41 +203,8 @@
                         <template v-else>
                           {{ record[column.dataIndex || column.key] }}
                         </template>
-                      </template>
-                    </s-table>
-                  </s-table-provider>
-                  
-                   <!-- Export Button -->
-                   <div class="absolute-bottom-left q-pa-md pointer-events-none" style="z-index: 10; bottom: 0px; left: 0px;">
-                      <q-btn
-                        flat
-                        round
-                        color="black"
-                        icon="download"
-                        class="pointer-events-auto"
-                        @mouseover="exportMenuOpen = true"
-                        @mouseleave="handleExportMouseLeave"
-                      >
-                         <q-menu
-                          v-model="exportMenuOpen"
-                          auto-close
-                          transition-show="jump-down"
-                          @mouseenter="handleMenuMouseEnter"
-                          @mouseleave="handleMenuMouseLeave"
-                          anchor="bottom middle"
-                          self="top middle"
-                        >
-                          <q-list style="min-width: 100px">
-                            <q-item clickable @click="handleExportData('xlsx')">
-                              <q-item-section>XLSX</q-item-section>
-                            </q-item>
-                            <q-item clickable @click="handleExportData('csv')">
-                              <q-item-section>CSV</q-item-section>
-                            </q-item>
-                          </q-list>
-                        </q-menu>
-                      </q-btn>
-                   </div>
+                    </template>
+                  </SearchTableAdapter>
                </div>
                
               <vue-easy-lightbox
@@ -218,22 +214,58 @@
                 :index="0"
                 @hide="hideLightbox"
               />
+
+              <q-dialog v-model="debugReportOpen">
+                <q-card class="debug-report-card">
+                  <q-card-section class="row items-center q-pb-none">
+                    <div class="text-h6">Debug Report</div>
+                    <q-space />
+                    <q-btn icon="close" flat round dense v-close-popup />
+                  </q-card-section>
+                  <q-card-section>
+                    <pre class="debug-report-pre">{{ debugReportText }}</pre>
+                  </q-card-section>
+                </q-card>
+              </q-dialog>
             </div>
           </q-card-section>
         </q-card>
 
-        <!-- 热力图组件 -->
+        
+        <div ref="chartTriggerRef" class="chart-trigger-sentinel"></div>
+
         <q-card class="card heatmap-card">
           <q-card-section>
             <div class="custom-title-container">
               <div class="custom-title-pill">
-                Heatmap Visualization
+                RNA Type vs Pest Order
               </div>
               <div class="custom-title-line"></div>
             </div>
           </q-card-section>
           <q-card-section class="heatmap-container">
-            <Heatmap :data-source="filteredDataSource" />
+            <AsyncHeatmap v-if="showCharts" :data-source="heatmapData" />
+            <div v-else class="chart-placeholder">
+              Scroll to load chart data
+            </div>
+          </q-card-section>
+        </q-card>
+
+        <!-- GC Content and RNA Length vs Knockdown Efficiency Heatmap -->
+        <q-card class="card heatmap-card q-mt-md">
+          <q-card-section>
+            <div class="custom-title-container">
+              <div class="custom-title-pill">
+                GC Content and RNA Length vs Knockdown Efficiency
+              </div>
+              <div class="custom-title-line"></div>
+            </div>
+          </q-card-section>
+          <q-card-section class="heatmap-container" style="height: 500px; min-height: 500px;">
+            <AsyncHeatmapGCLen v-if="showCharts" :data-source="heatmapData" />
+            <div v-else class="chart-placeholder">
+              Scroll to load chart data
+            </div>
           </q-card-section>
         </q-card>
       </div>
@@ -242,64 +274,221 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch, onMounted, onBeforeUnmount, PropType } from 'vue'
+import { defineAsyncComponent, defineComponent, ref, watch, onMounted, onBeforeUnmount, computed, nextTick } from 'vue'
 import { ElSelect, ElOption } from 'element-plus'
+import 'element-plus/es/components/select/style/css'
+import 'element-plus/es/components/option/style/css'
+import '../../boot/search.css'
 import { useTableData } from '../../utils/useTableData.js'
 import VueEasyLightbox from 'vue-easy-lightbox'
-import { pagination } from '../../utils/table'
 import { useRouter, useRoute } from 'vue-router'
 import { clearCache } from '../../utils/cacheManager.js'
-import Heatmap from '../../components/charts/heatmap.vue'
-import en from '@shene/table/dist/locale/en'
+import { fetchTableSchema, fetchTableFacets } from '../../api/api.js'
+import { loadStaticFacetLists } from './staticFacetOptions'
+import { normalizeSearchText } from './searchText'
+import SearchTableAdapter from './SearchTableAdapter.vue'
 
 // Composables
-import { useSearchHistory } from './composables/useSearchHistory'
-import { useColumnManager } from './composables/useColumnManager'
-import { useTableResize } from './composables/useTableResize'
-import { useAdvancedFiltering } from './composables/useAdvancedFiltering'
-import { useDataDownload } from './composables/useDataDownload'
+import { useSearchHistory } from './useSearchHistory'
+import { useColumnManager } from './useColumnManager'
+import { useTableResize } from './useTableResize'
+import { sortData } from '../../utils/sort.js'
+import type { FilterOption, SearchColumn } from './searchTableTypes'
+
+const AsyncHeatmap = defineAsyncComponent(() => import('../../components/charts/heatmap_type.vue'))
+const AsyncHeatmapGCLen = defineAsyncComponent(() => import('../../components/charts/HeatmapGCLen.vue'))
 
 
-type DataType = { [key: string]: any }
+type DataType = Record<string, unknown> & {
+  key?: string
+  row_id?: string | number
+}
 
 export default defineComponent({
   name: 'BaseSearchPage',
-  components: { ElSelect, ElOption, VueEasyLightbox, Heatmap },
+  components: { ElSelect, ElOption, SearchTableAdapter, VueEasyLightbox, AsyncHeatmap, AsyncHeatmapGCLen },
   props: {
     pageTitle: { type: String, required: true },
     tableName: { type: String, required: true },
-    columns: { type: Array as PropType<any[]>, required: true },
-    defaultSelectedColumns: { type: Array as PropType<string[]>, default: () => [] },
     detailRouteName: { type: String, required: true },
     exportFileName: { type: String, default: 'data.csv' },
+    showDebugBall: { type: Boolean, default: true },
   },
   setup(props) {
-    const locale = ref(en)
-    const tableSize = ref('default')
-    const sortedDataSource = ref<DataType[]>([])
     const visible = ref(false)
+    const chartTriggerRef = ref<HTMLElement | null>(null)
+    const showCharts = ref(false)
     const lightboxImgs = ref<string[]>([])
     const lightboxKey = ref(0)
+    const debugReportOpen = ref(false)
+    const hasCompletedInitialLoad = ref(false)
+    const projectedTableFields = ref<string[]>([])
     const router = useRouter()
     const route = useRoute()
+    const cloneFilterList = (list: FilterOption[] | unknown) => Array.isArray(list)
+      ? list.map(item => ({ ...item }))
+      : list
+    const cloneColumn = (col: SearchColumn): SearchColumn => ({
+      ...col,
+      filter: col?.filter
+        ? {
+            ...col.filter,
+            list: cloneFilterList(col.filter.list),
+          }
+        : col.filter,
+    })
+    const cloneColumns = (columns: SearchColumn[] | undefined) => (columns || []).map(cloneColumn)
+
+    const buildFallbackSearchColumns = (schemaColumns: string[]) => schemaColumns.map((key) => ({
+      key,
+      title: key,
+      dataIndex: key,
+      width: key === 'Reference' ? 250 : (key.length > 24 ? 150 : 120),
+      ellipsis: key !== 'RNA Length',
+      resizable: true,
+    }))
+
+    const effectiveColumns = ref<SearchColumn[]>([])
+    const effectiveDefaultSelectedColumns = ref<string[]>([])
+
+    const syncColumnsFromSchema = async () => {
+      try {
+        const schema = await fetchTableSchema(props.tableName)
+        const schemaColumns = Array.isArray(schema?.columns) ? schema.columns : []
+        const searchColumns = Array.isArray(schema?.search_columns) && schema.search_columns.length
+          ? schema.search_columns
+          : buildFallbackSearchColumns(schemaColumns)
+        const defaultSelectedColumns = Array.isArray(schema?.default_selected_columns) && schema.default_selected_columns.length
+          ? schema.default_selected_columns
+          : searchColumns.map((col: SearchColumn) => col.key)
+
+        effectiveColumns.value = cloneColumns(searchColumns as SearchColumn[])
+        effectiveDefaultSelectedColumns.value = defaultSelectedColumns.filter((key: string) =>
+          searchColumns.some((col: SearchColumn) => col.key === key)
+        )
+      } catch (error) {
+        console.warn(`[BaseSearchPage] Failed to load schema for ${props.tableName}:`, error)
+        effectiveColumns.value = []
+        effectiveDefaultSelectedColumns.value = []
+      }
+    }
+
+    const syncFacetListsFromBackend = async () => {
+      const staticFacetMap = await loadStaticFacetLists(props.tableName)
+      const staticFacetColumns = new Set(Object.keys(staticFacetMap))
+
+      const facetColumns = effectiveColumns.value
+        .filter((col) => col?.filter && ['single', 'multiple'].includes(col.filter.type || 'multiple'))
+        .map(col => col.key)
+
+      const dynamicFacetColumns = facetColumns.filter((key) => !staticFacetColumns.has(key))
+      let facetMap = {}
+
+      if (dynamicFacetColumns.length) {
+        try {
+          const response = await fetchTableFacets(props.tableName, dynamicFacetColumns)
+          facetMap = response?.data || {}
+        } catch (error) {
+          console.warn(`[BaseSearchPage] Failed to load dynamic facets for ${props.tableName}:`, error)
+        }
+      }
+
+      effectiveColumns.value = effectiveColumns.value.map((col) => {
+        if (!col?.filter || !['single', 'multiple'].includes(col.filter.type || 'multiple')) {
+          return cloneColumn(col)
+        }
+
+        const staticList = staticFacetMap[col.key] || []
+        const dynamicList = (facetMap[col.key] || [])
+          .map((item) => ({
+            text: String(item.value),
+            value: String(item.value),
+          }))
+
+        return {
+          ...cloneColumn(col),
+          filter: {
+            ...col.filter,
+            list: staticList.length ? staticList : dynamicList,
+          },
+        }
+      })
+    }
 
     // 1. Load basic table data
+    const lockedSearchColumnsRef = ref<string[]>([])
+
     const {
       searchText,
-      filteredDataSource: originalFilteredDataSource,
       searchColumn,
+      activeFilters,
+      pagination,
+      lastPerPage,
+      sortBy,
+      sortOrder,
+      normalizeFilters,
+      filteredDataSource: originalFilteredDataSource,
+      heatmapData,
       loadData,
+      loadTableData,
+      loadHeatmapData,
       isLoading: loading,
-    } = useTableData(props.tableName)
+      isChartLoading,
+    } = useTableData(props.tableName, projectedTableFields, lockedSearchColumnsRef)
+
+    const sortedDataSource = ref<DataType[]>([])
+
+    let searchTimer = null
+    let chartObserver: IntersectionObserver | null = null
+
+    const loadVisibleCharts = async () => {
+      if (showCharts.value) {
+        return
+      }
+      showCharts.value = true
+      await loadHeatmapData()
+    }
+
+    const refreshResults = async () => {
+      await loadTableData()
+      if (showCharts.value) {
+        await loadHeatmapData()
+      }
+    }
+
+    const handleInput = (e) => {
+      searchText.value = e.target.value
+      if (searchTimer) clearTimeout(searchTimer)
+      searchTimer = setTimeout(() => {
+        searchText.value = normalizeSearchText(searchText.value)
+        pagination.value.page = 1
+        refreshResults()
+      }, 500)
+    }
+
+    const handleEnter = () => {
+      searchText.value = normalizeSearchText(searchText.value)
+      saveSearch(null)
+      if (searchTimer) clearTimeout(searchTimer)
+      pagination.value.page = 1
+      refreshResults()
+    }
 
     // 2. Search History Logic
     const {
       searchHistory,
       searchWrapperRef,
-      saveSearch,
+      saveSearch: saveSearchHistory,
       removeSearchHistory,
       getHistoryColor
     } = useSearchHistory(searchText)
+
+    const saveSearch = (text?: string | null) => {
+      if (typeof text === 'string') {
+        return saveSearchHistory(normalizeSearchText(text))
+      }
+      return saveSearchHistory(text)
+    }
 
     // 3. Column Management Logic
     const {
@@ -310,34 +499,149 @@ export default defineComponent({
       dynamicSelectorWidth,
       toggleLock,
       handleColumnChange
-    } = useColumnManager(props, originalFilteredDataSource)
+    } = useColumnManager(
+      {
+        columns: effectiveColumns,
+        defaultSelectedColumns: effectiveDefaultSelectedColumns,
+      },
+      originalFilteredDataSource
+    )
 
-    // 4. Advanced Filtering & Sorting Logic
-    const {
-      filteredDataSource,
-      transformedData,
-      handleSort,
-      getCellTags,
-      getTagColor,
-      generateColumnColorMap
-    } = useAdvancedFiltering(sortedDataSource, searchText, searchColumn, lockedSearchColumns, loading)
+    const buildRequestedTableFields = (selectedKeys: string[], columns: SearchColumn[]) => {
+      const selectedKeySet = new Set((selectedKeys.length ? selectedKeys : columns.map(col => col.key))
+        .filter(key => key !== '__ALL__'))
+      const columnMap = new Map(columns.map(col => [col.key, col]))
+      const requested = new Set<string>(['row_id'])
 
-    const columnColorMap = generateColumnColorMap(props.columns)
+      selectedKeySet.forEach((key) => {
+        const column = columnMap.get(key)
+        if (!column) {
+          return
+        }
+
+        const dataKey = column.dataIndex || column.key
+        if (dataKey && dataKey !== 'row_id') {
+          requested.add(dataKey)
+        }
+
+        if (column.key === 'Reference') {
+          requested.add('DOI')
+        }
+      })
+
+      return Array.from(requested)
+    }
+
+    watch(
+      [internalSelectedColumns, effectiveColumns],
+      () => {
+        projectedTableFields.value = buildRequestedTableFields(
+          internalSelectedColumns.value,
+          effectiveColumns.value
+        )
+      },
+      { immediate: true, deep: true }
+    )
+
+    // Sync lockedSearchColumns to the ref watched by useTableData
+    watch(lockedSearchColumns, (val) => {
+      lockedSearchColumnsRef.value = val ?? []
+    }, { immediate: true })
+
+    // 4. Tags, Colors, Sorting (inline — no local search filtering)
+    const getCellTags = (value: unknown): string[] => {
+      if (value === null || value === undefined || value === '') return []
+      return String(value).split(',').map(t => t.trim()).filter(t => t)
+    }
+    const getTagColor = (colKey: string, tag: string, map: Record<string, Record<string, string>>) => {
+      if (tag === 'N/A') return '#9e9e9e'
+      const cmap = map[colKey]
+      return (cmap && cmap[tag]) ? cmap[tag] : '#757575'
+    }
+    const colorPalette = ['#EF5350','#EC407A','#AB47BC','#7E57C2','#5C6BC0','#42A5F5',
+      '#039BE5','#00ACC1','#00897B','#43A047','#7CB342','#C0CA33','#FDD835','#FFB300',
+      '#FB8C00','#6D4C41','#546E7A','#757575']
+    const generateColumnColorMap = (cols: SearchColumn[]) => {
+      const map: Record<string, Record<string, string>> = {}
+      cols.forEach(col => {
+        if (col.filter?.list && Array.isArray(col.filter.list)) {
+          const vmap: Record<string, string> = {}
+          col.filter.list.forEach((item, i) => { vmap[item.value] = colorPalette[i % colorPalette.length] })
+          map[col.key] = vmap
+        }
+      })
+      return map
+    }
+    const handleSort = (sorter: unknown, dataRef: { value: DataType[] }) => {
+      loading.value = true
+      setTimeout(() => {
+        dataRef.value = sortData(dataRef.value, sorter)
+        loading.value = false
+      }, 300)
+    }
+    const transformedData = computed(() => originalFilteredDataSource.value as DataType[])
+
+    watch(projectedTableFields, () => {
+      if (!hasCompletedInitialLoad.value) {
+        return
+      }
+      loadTableData()
+    }, { deep: true })
+
+    const columnColorMap = computed(() => generateColumnColorMap(effectiveColumns.value))
+    const debugRowNodeCount = ref<number | null>(null)
+    const debugDomSnapshot = ref<Record<string, unknown> | null>(null)
+    const debugLayoutMetrics = ref<Record<string, unknown> | null>(null)
+    const debugReportPayload = computed(() => ({
+      dataLength: transformedData.value.length,
+      per_page: lastPerPage.value,
+      rowsPerPage: pagination.value.rowsPerPage,
+      rowsNumber: pagination.value.rowsNumber,
+      rowNodeCount: debugRowNodeCount.value,
+      domSnapshot: debugDomSnapshot.value,
+      layoutMetrics: debugLayoutMetrics.value,
+    }))
+    const debugReportText = computed(() => JSON.stringify(debugReportPayload.value, null, 2))
 
     // 5. Table Resize & Dynamic Column Widths
     const { displayedColumns } = useTableResize(nonEmptyColumns, internalSelectedColumns)
 
-    // 6. Data Download Logic
-    const { handleExport } = useDataDownload()
-
-
-
     // Event Handlers
-    const onTableChange = (pagination, filters, sorter) => {
-      handleSort(sorter, originalFilteredDataSource)
+    const onTableChange = (pag, filters, sorter) => {
+      const nextFilters = normalizeFilters(filters || {})
+      const currentFilters = normalizeFilters(activeFilters.value)
+      const filtersChanged = JSON.stringify(nextFilters) !== JSON.stringify(currentFilters)
+
+      if (pag) {
+        pagination.value.page = pag.page
+        pagination.value.rowsPerPage = pag.rowsPerPage
+        pagination.value.rowsNumber = pag.rowsNumber ?? pagination.value.rowsNumber
+      }
+
+      activeFilters.value = nextFilters
+
+      const nextSortBy = sorter && sorter.columnKey ? sorter.columnKey : ''
+      const nextSortOrder = sorter && sorter.columnKey
+        ? (sorter.order === 'descend' ? 'desc' : (sorter.order === 'ascend' ? 'asc' : ''))
+        : ''
+      const sortChanged = nextSortBy !== sortBy.value || nextSortOrder !== sortOrder.value
+
+      sortBy.value = nextSortBy
+      sortOrder.value = nextSortOrder
+
+      if (filtersChanged || sortChanged) {
+        pagination.value.page = 1
+      }
+
+      if (filtersChanged) {
+        refreshResults()
+      } else {
+        loadTableData()
+      }
+
     }
 
-    const openDetail = (record: any) => {
+    const openDetail = (record: DataType) => {
       const routeData = router.resolve({
         name: props.detailRouteName,
         params: { key: record.key },
@@ -352,29 +656,116 @@ export default defineComponent({
       visible.value = true
     }
     const hideLightbox = () => visible.value = false
+    const openDebugReport = async () => {
+      debugReportOpen.value = true
+      await nextTick()
+      await new Promise((resolve) => setTimeout(resolve, 300))
+
+      const tableRoot = document.querySelector('.fixedTable')
+      const bodyContainer = tableRoot?.querySelector('.q-table__container') ?? null
+      const body = tableRoot?.querySelector('.q-table__middle') ?? null
+      const fallbackBody = tableRoot?.querySelector('[class*="body"]') ?? null
+
+      const countRows = (root: ParentNode | null, selector: string) =>
+        root ? root.querySelectorAll(selector).length : 0
+
+      const snapshot = {
+        tableRootClass: tableRoot instanceof HTMLElement ? tableRoot.className : null,
+        bodyContainerClass: bodyContainer instanceof HTMLElement ? bodyContainer.className : null,
+        bodyClass: body instanceof HTMLElement ? body.className : null,
+        fallbackBodyClass: fallbackBody instanceof HTMLElement ? fallbackBody.className : null,
+        rowCounts: {
+          rootRoleRow: countRows(tableRoot, '[role="row"]'),
+          rootRowClass: countRows(tableRoot, 'tbody tr'),
+          bodyRoleRow: countRows(body, '[role="row"]'),
+          bodyRowClass: countRows(body, 'tbody tr'),
+          bodyContainerRoleRow: countRows(bodyContainer, '[role="row"]'),
+          bodyContainerRowClass: countRows(bodyContainer, 'tbody tr'),
+          fallbackRoleRow: countRows(fallbackBody, '[role="row"]'),
+          fallbackRowClass: countRows(fallbackBody, 'tbody tr'),
+        }
+      }
+
+      const bodyElement = body instanceof HTMLElement ? body : null
+      const rowElements = bodyElement
+        ? Array.from(bodyElement.querySelectorAll('tbody tr'))
+        : []
+      const row11 = rowElements.length >= 11 ? rowElements[10] as HTMLElement : null
+      const bodyRect = bodyElement?.getBoundingClientRect() ?? null
+      const row11Rect = row11?.getBoundingClientRect() ?? null
+
+      const layoutMetrics = {
+        bodyClientHeight: bodyElement?.clientHeight ?? null,
+        bodyScrollHeight: bodyElement?.scrollHeight ?? null,
+        bodyScrollTop: bodyElement?.scrollTop ?? null,
+        row11Top: bodyRect && row11Rect ? row11Rect.top - bodyRect.top : null,
+      }
+
+      debugDomSnapshot.value = snapshot
+      debugLayoutMetrics.value = layoutMetrics
+      debugRowNodeCount.value = Math.max(
+        snapshot.rowCounts.rootRoleRow,
+        snapshot.rowCounts.rootRowClass,
+        snapshot.rowCounts.bodyRoleRow,
+        snapshot.rowCounts.bodyRowClass,
+        snapshot.rowCounts.bodyContainerRoleRow,
+        snapshot.rowCounts.bodyContainerRowClass,
+        snapshot.rowCounts.fallbackRoleRow,
+        snapshot.rowCounts.fallbackRowClass,
+      )
+    }
 
     // Layout Sync Logic
 
 
     // Lifecycle
     onMounted(async () => {
-      await loadData()
-      sortedDataSource.value = originalFilteredDataSource.value
-      
+      await syncColumnsFromSchema()
+      await syncFacetListsFromBackend()
+
       if (route.query.search) {
-        searchText.value = String(route.query.search)
+        searchText.value = normalizeSearchText(String(route.query.search))
+        pagination.value.page = 1
+      }
+      if (route.query.column) {
+        const column = String(route.query.column)
+        searchColumn.value = column
+        if (!internalSelectedColumns.value.includes(column)) {
+          internalSelectedColumns.value = [column, ...internalSelectedColumns.value]
+        }
+        if (!lockedSearchColumns.value.includes(column)) {
+          lockedSearchColumns.value = [column]
+        }
       }
 
-      // 同步搜索词到 URL
-      watch(searchText, (newVal) => {
+      await loadTableData()
+      hasCompletedInitialLoad.value = true
+
+      chartObserver = new IntersectionObserver((entries) => {
+        const isVisible = entries.some(entry => entry.isIntersecting)
+        if (isVisible) {
+          loadVisibleCharts()
+          chartObserver?.disconnect()
+          chartObserver = null
+        }
+      }, { rootMargin: '120px 0px' })
+
+      if (chartTriggerRef.value) {
+        chartObserver.observe(chartTriggerRef.value)
+      }
+
+      // Sync search state to URL
+      watch([searchText, searchColumn], ([newVal, newColumnVal]) => {
         const currentQuerySearch = route.query.search ? String(route.query.search) : ''
-        const newSearch = newVal ? String(newVal) : ''
-        
-        if (currentQuerySearch !== newSearch) {
-          router.replace({ 
-            query: { ...route.query, search: newSearch || undefined } 
+        const newSearch = newVal ? normalizeSearchText(String(newVal)) : ''
+        const currentQueryColumn = route.query.column ? String(route.query.column) : ''
+        const newColumn = newColumnVal ? String(newColumnVal) : ''
+
+        if (currentQuerySearch !== newSearch || currentQueryColumn !== newColumn) {
+          router.replace({
+            query: { ...route.query, search: newSearch || undefined, column: newColumn || undefined }
           }).catch(err => {
-             if (err.name !== 'NavigationDuplicated') console.warn(err)
+            if (err.name !== 'NavigationDuplicated') console.warn(err)
           })
         }
       })
@@ -382,6 +773,7 @@ export default defineComponent({
 
     onBeforeUnmount(() => {
       clearCache()
+      chartObserver?.disconnect()
 
     })
 
@@ -389,7 +781,7 @@ export default defineComponent({
     const exportMenuOpen = ref(false)
     const isMouseOverMenu = ref(false)
     const isMouseOverButton = ref(false)
-    const menuCloseTimer = ref<any>(null)
+    const menuCloseTimer = ref<ReturnType<typeof setTimeout> | null>(null)
 
     const handleExportMouseLeave = () => {
       isMouseOverButton.value = false
@@ -415,26 +807,34 @@ export default defineComponent({
     }
 
     const handleExportData = async (format: 'csv' | 'xlsx' = 'csv') => {
-        const fileName = props.exportFileName 
-          ? props.exportFileName.replace(/\.(csv|xlsx)$/, '') 
-          : 'data'
-          
-        await handleExport(filteredDataSource.value, { format, fileName })
+        const { downloadTableData } = await import('../../api/api.js')
+        
+        await downloadTableData(props.tableName, format, {
+          q: normalizeSearchText(searchText.value),
+          column: searchColumn.value === '__ALL__' ? '' : searchColumn.value,
+          sortBy: sortBy.value,
+          sortOrder: sortOrder.value,
+          filters: activeFilters.value,
+        })
     }
 
     return {
       // Data
       searchText,
       searchColumn,
-      locale,
+      activeFilters,
+      sortBy,
+      sortOrder,
       loading,
-      tableSize,
       pagination,
       columnColorMap,
       
-      // Filtered/Transformed
-      filteredDataSource,
+      // Data
       transformedData,
+      heatmapData,
+      isChartLoading,
+      chartTriggerRef,
+      showCharts,
       
       // Columns
       nonEmptyColumns,
@@ -467,6 +867,13 @@ export default defineComponent({
       lightboxKey,
       showLightbox,
       hideLightbox,
+      openDebugReport,
+      debugReportOpen,
+      debugReportText,
+
+      // Search Events
+      handleInput,
+      handleEnter,
 
       // Export
       handleExportData,
@@ -626,41 +1033,92 @@ export default defineComponent({
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+.debug-ball {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.debug-report-card {
+  width: min(900px, calc(100vw - 48px));
+  max-width: 900px;
+}
+
+.debug-report-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 70vh;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 12px;
+}
+
 .search-page-container {
   max-width: 100%;
   width: 100%;
   margin: 0 auto;
 }
 
+.table-container-inner {
+  min-width: 0;
+}
+
 .fixedTable {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.fixedTable :deep(.q-table__container) {
+  width: 100%;
+  flex: 1;
   height: 100%;
   display: flex;
   flex-direction: column;
 }
 
-.fixedTable :deep(.s-table) {
-  width: 100%;
+.fixedTable :deep(.q-table__middle) {
   flex: 1;
-}
-
-.fixedTable :deep(.s-table-content) {
-  overflow-x: auto;
-}
-
-.fixedTable :deep(.s-table-body) {
+  overflow: auto;
   min-width: 100%;
   width: 100%;
 }
 
-.fixedTable :deep(.s-table-thead > tr > th),
-.fixedTable :deep(.s-table-tbody > tr > td) {
+.fixedTable :deep(table) {
+  min-width: 100%;
+}
+
+.fixedTable :deep(th),
+.fixedTable :deep(td) {
   word-wrap: break-word;
 }
 
 .heatmap-card .heatmap-container {
-  height: 500px;
-  min-height: 500px;
+  height: 550px;
+  min-height: 550px;
+}
+
+.chart-trigger-sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.chart-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 220px;
+  border: 1px dashed #c7d2c7;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8fbf8 0%, #f3f7f2 100%);
+  color: #5f6b63;
+  font-size: 0.95rem;
 }
 
 .detail-btn {
@@ -738,35 +1196,25 @@ export default defineComponent({
 
 
 /* Custom Scrollbar Styles for Table */
-.fixedTable :deep(.s-table-body::-webkit-scrollbar) {
+.fixedTable :deep(.q-table__middle::-webkit-scrollbar) {
   width: 10px;
   height: 10px;
 }
 
-.fixedTable :deep(.s-table-body::-webkit-scrollbar-track) {
+.fixedTable :deep(.q-table__middle::-webkit-scrollbar-track) {
   background: transparent;
 }
 
-.fixedTable :deep(.s-table-body::-webkit-scrollbar-thumb) {
+.fixedTable :deep(.q-table__middle::-webkit-scrollbar-thumb) {
   background-color: #c1c1c1;
   border-radius: 6px;
   background-clip: content-box;
   border: 4px solid transparent;
 }
 
-.fixedTable :deep(.s-table-body::-webkit-scrollbar-thumb:hover) {
+.fixedTable :deep(.q-table__middle::-webkit-scrollbar-thumb:hover) {
   background-color: #a8a8a8;
   border: 0;
-}
-
-/* Filter Dropdown Scrollbar Fix */
-.table-container-inner .s-table__filter-dropdown-content {
-  max-height: 300px;
-  overflow-y: auto !important;
-}
-
-.table-container-inner .s-table__filter-group {
-  overflow-y: visible !important;
 }
 
 /* Custom Pill Title Styles */
@@ -826,3 +1274,5 @@ export default defineComponent({
 }
 
 </style>
+
+

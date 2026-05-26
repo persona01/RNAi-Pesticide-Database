@@ -3,9 +3,9 @@
     <h1 class="page-title">BLAST Search Tool</h1>
 
     <div class="search-card">
-      <!-- 左侧查询区域 -->
+      
       <div class="query-section">
-        <!-- 查询序列输入 -->
+        
         <div class="input-group">
           <label class="input-label">Query Sequence:</label>
           <textarea
@@ -16,9 +16,24 @@
           ></textarea>
         </div>
 
-        <!-- 参数设置区域 -->
+        <div class="input-group">
+          <label class="input-label">Compare Against:</label>
+          <div class="target-buttons">
+            <button
+              v-for="option in sequenceTargets"
+              :key="option.value"
+              type="button"
+              @click="sequenceTarget = option.value"
+              :class="['target-btn', sequenceTarget === option.value ? 'target-selected' : '']"
+            >
+              {{ option.label }}
+            </button>
+          </div>
+        </div>
+
+        
         <div class="params-grid">
-          <!-- 匹配得分 -->
+          
           <div class="param-item">
             <label class="param-label">
               Match Score: {{ matchScore }}
@@ -33,7 +48,7 @@
             >
           </div>
 
-          <!-- 错配惩罚 -->
+          
           <div class="param-item">
             <label class="param-label">
               Mismatch Penalty: {{ mismatchPenalty }}
@@ -48,7 +63,7 @@
             >
           </div>
 
-          <!-- 缺口开放惩罚 -->
+          
           <div class="param-item">
             <label class="param-label">
               Gap Open Penalty: {{ gapOpenPenalty }}
@@ -63,7 +78,7 @@
             >
           </div>
 
-          <!-- 缺口延伸惩罚 -->
+          
           <div class="param-item">
             <label class="param-label">
               Gap Extend Penalty: {{ gapExtendPenalty }}
@@ -79,7 +94,7 @@
           </div>
         </div>
 
-        <!-- 结果数量设置 -->
+        
         <div class="results-control">
           <label class="results-label">Results Count:</label>
           <input
@@ -93,7 +108,7 @@
         </div>
       </div>
 
-      <!-- 右侧数据库选择 -->
+      
       <div class="database-section">
         <h3 class="database-title">Databases:</h3>
         <div class="database-buttons">
@@ -109,10 +124,10 @@
       </div>
     </div>
 
-    <!-- 运行搜索按钮 -->
+    
     <button @click="runBlastSearch" class="search-btn">Run BLAST Search</button>
 
-    <!-- 结果展示区域 -->
+    
     <div v-if="blastResults.length > 0" class="results-section">
       <h2>BLAST Results</h2>
       <div class="results-table-container">
@@ -121,6 +136,7 @@
             <tr>
               <th>Database</th>
               <th>Sequence ID</th>
+              <th>Matched Field</th>
               <th>Score</th>
               <th>Identity (%)</th>
               <th>E-value</th>
@@ -134,6 +150,7 @@
                 <td>
                   <span class="id-link" @click="goToDetail(result)">{{ result.id }}</span>
                 </td>
+                <td>{{ formatSequenceField(result.sequence_field) }}</td>
                 <td>{{ result.score }}</td>
                 <td>{{ result.identity }}%</td>
                 <td>{{ result.evalue }}</td>
@@ -143,9 +160,9 @@
                   </button>
                 </td>
               </tr>
-              <!-- 展开对比对详情 -->
+              
               <tr v-if="expandedIndex === index" class="alignment-row">
-                <td colspan="6">
+                <td colspan="7">
                   <div class="alignment-details">
                     <div class="stats-row">
                       <span>Matches: {{ result.matches }}</span>
@@ -166,12 +183,12 @@
       </div>
     </div>
 
-    <!-- 加载状态 -->
+    
     <div v-if="isLoading" class="loading">
       <p>Loading and processing data...</p>
     </div>
 
-    <!-- 错误信息 -->
+    
     <div v-if="error" class="error">
       <p>Error: {{ error }}</p>
     </div>
@@ -185,13 +202,18 @@ import { runBlastn } from '../api/api';
 
 const router = useRouter();
 
-// 响应式状态管理
-const querySequence = ref(''); // 查询序列
-const matchScore = ref(2); // 匹配得分
-const mismatchPenalty = ref(-0.5); // 错配惩罚
-const gapOpenPenalty = ref(-2); // 缺口开放惩罚
-const gapExtendPenalty = ref(-1); // 缺口延伸惩罚
-const resultsCount = ref(5); // 结果数量
+const querySequence = ref(''); // Query sequence
+const matchScore = ref(2); // Match score
+const mismatchPenalty = ref(-0.5); // Mismatch penalty
+const gapOpenPenalty = ref(-2); // Gap open penalty
+const gapExtendPenalty = ref(-1); // Gap extension penalty
+const resultsCount = ref(5); // Number of results
+const sequenceTarget = ref('rna_pesticide');
+const sequenceTargets = [
+  { label: 'RNA Pesticide Sequence', value: 'rna_pesticide' },
+  { label: 'Target mRNA Sequence', value: 'target_mrna' },
+  { label: 'Both', value: 'both' },
+];
 const databases = reactive([
   { label: 'All', value: 'all' },
   { label: 'SIGS', value: 'sigs' },
@@ -199,14 +221,13 @@ const databases = reactive([
   { label: 'HIGS', value: 'higs' },
   { label: 'VIGS', value: 'vigs' },
   { label: 'Others', value: 'others' }
-]); // 数据库列表 (使用项目中的五个数据源)
-const selectedDatabases = ref<string[]>(['all']); // 选中的数据库，默认选中All
-const blastResults = ref([]); // BLAST搜索结果
-const isLoading = ref(false); // 加载状态
-const error = ref(''); // 错误信息
-const expandedIndex = ref<number | null>(null); // 展开的详情索引
+]); // Database list (the five data sources in this project)
+const selectedDatabases = ref<string[]>(['all']); // Selected databases, defaults to All
+const blastResults = ref([]); // Database list (the five data sources in this project)
+const isLoading = ref(false); // Loading state
+const error = ref(''); // Error message
+const expandedIndex = ref<number | null>(null); // Expanded detail index
 
-// 切换详情展示
 const toggleExpand = (index: number) => {
   if (expandedIndex.value === index) {
     expandedIndex.value = null;
@@ -215,7 +236,13 @@ const toggleExpand = (index: number) => {
   }
 };
 
-// 跳转到详情页
+const formatSequenceField = (field: string) => {
+  if (field === 'Target mRNA Sequence' || field === 'mRNA Sequence' || field === 'mRNA  Sequence') {
+    return 'Target mRNA Sequence';
+  }
+  return 'RNA Pesticide Sequence';
+};
+
 const goToDetail = (result: any) => {
   const table = result.database.toLowerCase();
   const routeName = `${table}-detail`;
@@ -225,19 +252,17 @@ const goToDetail = (result: any) => {
   });
 };
 
-// 切换数据库选择状态
 const toggleDatabase = (dbValue: string) => {
-  // 如果选择的是 All
+
   if (dbValue === 'all') {
     if (!selectedDatabases.value.includes('all')) {
-      selectedDatabases.value = ['all']; // 只保留 All
+      selectedDatabases.value = ['all']; // Keep All selected only
     } else {
-      selectedDatabases.value = []; // 取消选择 All
+      selectedDatabases.value = []; // Deselect All
     }
     return;
   }
 
-  // 如果选择的是具体数据库，先取消 All 的选中状态
   const allIndex = selectedDatabases.value.indexOf('all');
   if (allIndex > -1) {
     selectedDatabases.value.splice(allIndex, 1);
@@ -245,13 +270,12 @@ const toggleDatabase = (dbValue: string) => {
 
   const index = selectedDatabases.value.indexOf(dbValue);
   if (index > -1) {
-    selectedDatabases.value.splice(index, 1); // 取消选择
+    selectedDatabases.value.splice(index, 1); // Deselect
   } else {
-    selectedDatabases.value.push(dbValue); // 选中
+    selectedDatabases.value.push(dbValue); // Select
   }
 };
 
-// 重置参数到默认值
 const resetParams = () => {
   querySequence.value = '';
   matchScore.value = 2;
@@ -259,12 +283,12 @@ const resetParams = () => {
   gapOpenPenalty.value = -2;
   gapExtendPenalty.value = -1;
   resultsCount.value = 5;
+  sequenceTarget.value = 'rna_pesticide';
   selectedDatabases.value = ['all'];
 };
 
-// 运行BLAST搜索
 const runBlastSearch = async () => {
-  // 验证输入
+
   if (!querySequence.value.trim()) {
     querySequence.value = 'ATGCGT';
   }
@@ -280,7 +304,7 @@ const runBlastSearch = async () => {
   expandedIndex.value = null;
 
   try {
-    // 处理发送给后端的数据库列表 (如果包含'all'则替换为所有表)
+
     let dbsToSearch = selectedDatabases.value;
     if (dbsToSearch.includes('all')) {
       dbsToSearch = ['sigs', 'migs', 'higs', 'vigs', 'others'];
@@ -293,7 +317,8 @@ const runBlastSearch = async () => {
       mismatchPenalty: mismatchPenalty.value,
       gapOpenPenalty: gapOpenPenalty.value,
       gapExtendPenalty: gapExtendPenalty.value,
-      resultsCount: resultsCount.value
+      resultsCount: resultsCount.value,
+      sequenceTarget: sequenceTarget.value,
     });
 
     blastResults.value = response.data || [];
@@ -340,7 +365,7 @@ const runBlastSearch = async () => {
   backdrop-filter: blur(4px);
 }
 
-/* 查询区域样式 */
+
 .query-section {
   display: flex;
   flex-direction: column;
@@ -398,6 +423,36 @@ const runBlastSearch = async () => {
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   border-color: rgba(46, 125, 50, 0.3);
+}
+
+.target-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.target-btn {
+  padding: 10px 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(46, 125, 50, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.target-btn:hover {
+  background: rgba(232, 245, 233, 0.9);
+  border-color: rgba(46, 125, 50, 0.5);
+}
+
+.target-selected {
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: #fff;
+  border-color: rgba(46, 125, 50, 0.5);
 }
 
 .param-label {
@@ -506,7 +561,7 @@ const runBlastSearch = async () => {
   transform: translateY(-1px);
 }
 
-/* 数据库选择区域样式 */
+
 .database-section {
   display: flex;
   flex-direction: column;
@@ -562,7 +617,7 @@ const runBlastSearch = async () => {
   transform: translateY(-1px);
 }
 
-/* 搜索按钮样式 */
+
 .search-btn {
   display: block;
   margin: 0 auto;
@@ -589,7 +644,7 @@ const runBlastSearch = async () => {
   box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
 }
 
-/* 结果展示区域 */
+
 .results-section {
   margin-top: 32px;
   background: rgba(255, 255, 255, 0.85);
@@ -726,7 +781,7 @@ const runBlastSearch = async () => {
   border: 1px solid rgba(198, 40, 40, 0.2);
 }
 
-/* 响应式适配 */
+
 @media (max-width: 768px) {
   .blast-container {
     padding: 16px;

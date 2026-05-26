@@ -6,6 +6,31 @@ from services.sequence_service import smith_waterman
 
 sequence_bp = Blueprint('sequence', __name__)
 
+SEQUENCE_COLUMN_CANDIDATES = {
+    "rna_pesticide": (
+        "RNA Pesticide sequence",
+        "RNA Pesticide Sequence",
+        "RNA Sequence",
+        "dsRNA Sequence",
+    ),
+    "target_mrna": (
+        "Target mRNA Sequence",
+        "mRNA Sequence",
+        "mRNA  Sequence",
+    ),
+}
+VALID_SEQUENCE_TARGETS = {"rna_pesticide", "target_mrna", "both"}
+
+
+def _normalize_sequence(value):
+    return ''.join(str(value or '').split()).upper()
+
+
+def _candidate_targets(target):
+    if target == "both":
+        return ("rna_pesticide", "target_mrna")
+    return (target,)
+
 @sequence_bp.route('/blastn', methods=['POST'])
 def run_blastn():
     """使用 Smith-Waterman 局部比对算法进行序列搜索"""
@@ -17,9 +42,16 @@ def run_blastn():
     gap_open = data.get('gapOpenPenalty', -2)
     gap_extend = data.get('gapExtendPenalty', -1)
     results_count = data.get('resultsCount', 5)
+    sequence_target = str(data.get('sequenceTarget', 'rna_pesticide')).strip().lower()
 
     if not query or not databases:
         return jsonify({'error': 'Missing query sequence or databases'}), 400
+    if sequence_target not in VALID_SEQUENCE_TARGETS:
+        return jsonify({'error': 'Invalid sequence target'}), 400
+
+    normalized_query = _normalize_sequence(query)
+    if not normalized_query:
+        return jsonify({'error': 'Query sequence is empty after normalization'}), 400
 
     conn = get_db()
     try:
@@ -30,66 +62,72 @@ def run_blastn():
 
             cursor = conn.execute(f'PRAGMA table_info({table})')
             columns = [row['name'] for row in cursor.fetchall()]
-
-            seq_col = 'RNA Sequence' if 'RNA Sequence' in columns else None
             id_col = 'ID' if 'ID' in columns else 'row_id'
-
-            if not seq_col:
-                continue
-
-            cursor = conn.execute(
-                f'SELECT row_id, "{id_col}" as seq_id, "{seq_col}" as sequence FROM {table} WHERE "{seq_col}" IS NOT NULL AND "{seq_col}" != ""'
-            )
-
-            def iter_rows(c):
-                while True:
-                    _rows = c.fetchmany(1000)
-                    if not _rows: break
-                    for _r in _rows: yield _r
-
-            for row in iter_rows(cursor):
-                subject = str(row['sequence']).strip()
-                if not subject:
+            for target_key in _candidate_targets(sequence_target):
+                seq_col = next(
+                    (column for column in SEQUENCE_COLUMN_CANDIDATES[target_key] if column in columns),
+                    None,
+                )
+                if not seq_col:
                     continue
 
-                (score, aln_q, aln_s, midline,
-                 q_start, q_end, s_start, s_end) = smith_waterman(
-                    query, subject,
-                    match_score=match_score,
-                    mismatch_penalty=mismatch_penalty,
-                    gap_open=gap_open,
-                    gap_extend=gap_extend
+                cursor = conn.execute(
+                    f'SELECT row_id, "{id_col}" as seq_id, "{seq_col}" as sequence FROM {table} WHERE "{seq_col}" IS NOT NULL AND "{seq_col}" != ""'
                 )
 
-                if score <= 0:
-                    continue
+                def iter_rows(c):
+                    while True:
+                        _rows = c.fetchmany(1000)
+                        if not _rows:
+                            break
+                        for _r in _rows:
+                            yield _r
 
-                aln_len = len(aln_q)
-                matches = midline.count('|')
-                gaps = aln_q.count('-') + aln_s.count('-')
-                identity = (matches / aln_len * 100) if aln_len > 0 else 0
+                for row in iter_rows(cursor):
+                    subject = _normalize_sequence(row['sequence'])
+                    if not subject:
+                        continue
 
-                evalue = len(query) * len(subject) * math.pow(2, -score)
+                    (score, aln_q, aln_s, midline,
+                     q_start, q_end, s_start, s_end) = smith_waterman(
+                        normalized_query, subject,
+                        match_score=match_score,
+                        mismatch_penalty=mismatch_penalty,
+                        gap_open=gap_open,
+                        gap_extend=gap_extend
+                    )
 
-                results.append({
-                    'row_id': row['row_id'],
-                    'id': row['seq_id'],
-                    'sequence': subject,
-                    'database': table,
-                    'score': round(score, 1),
-                    'identity': round(identity, 2),
-                    'alignment_length': aln_len,
-                    'matches': matches,
-                    'gaps': gaps,
-                    'query_start': q_start + 1,
-                    'query_end': q_end,
-                    'subject_start': s_start + 1,
-                    'subject_end': s_end,
-                    'query_align': aln_q,
-                    'subject_align': aln_s,
-                    'midline': midline,
-                    'evalue': f"{evalue:.2e}"
-                })
+                    if score <= 0:
+                        continue
+
+                    aln_len = len(aln_q)
+                    matches = midline.count('|')
+                    gaps = aln_q.count('-') + aln_s.count('-')
+                    identity = (matches / aln_len * 100) if aln_len > 0 else 0
+
+                    evalue = len(normalized_query) * len(subject) * math.pow(2, -score)
+
+                    results.append({
+                        'row_id': row['row_id'],
+                        'id': row['seq_id'],
+                        'sequence': subject,
+                        'sequence_field': seq_col,
+                        'sequence_target': target_key,
+                        'database': table,
+                        'score': round(score, 1),
+                        'identity': round(identity, 2),
+                        'alignment_length': aln_len,
+                        'matches': matches,
+                        'gaps': gaps,
+                        'query_start': q_start + 1,
+                        'query_end': q_end,
+                        'subject_start': s_start + 1,
+                        'subject_end': s_end,
+                        'query_align': aln_q,
+                        'subject_align': aln_s,
+                        'midline': midline,
+                        'evalue': f"{evalue:.2e}"
+                    })
 
         results.sort(key=lambda x: x['score'], reverse=True)
 

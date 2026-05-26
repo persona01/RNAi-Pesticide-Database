@@ -44,14 +44,34 @@
           </div>
 
           <div class="bubble">
-            <template v-for="(part, pIdx) in (msg.parts || parseMessageContent(msg.content))" :key="pIdx">
-              <div v-if="part.type === 'text'" v-html="formatMessage(part.content)"></div>
+            <div v-if="msg.error" class="assistant-error-card">
+              <div class="assistant-error-text">{{ msg.content || ERROR_MESSAGE }}</div>
+              <q-btn
+                dense
+                unelevated
+                color="primary"
+                icon="refresh"
+                label="Retry"
+                class="assistant-error-retry"
+                @click="retryAssistantQuery(msg.retryQuery || '')"
+              />
+            </div>
+
+            <MarkdownAnswer v-else-if="msg.markdown" :content="msg.markdown" />
+
+            <template v-else v-for="(part, pIdx) in (msg.parts || parseMessageContent(msg.content))" :key="pIdx">
+              <div v-if="part.type === 'text'" class="plain-answer-text">{{ part.content }}</div>
 
               <div v-else-if="part.type === 'sql'" class="sql-block q-mt-sm">
-                <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption" style="overflow-x: auto; margin: 0; margin-bottom: 8px;">
-                  <code>{{ part.content }}</code>
-                </pre>
-
+                <details class="sql-code-toggle q-mb-sm">
+                  <summary class="text-caption text-weight-bold text-grey-8 cursor-pointer">
+                    <q-icon name="code" size="16px" class="q-mr-xs" />
+                    SQL query
+                  </summary>
+                  <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption q-mt-sm sql-code-pre" style="overflow-x: auto; margin: 0;">
+                    <code>{{ part.content }}</code>
+                  </pre>
+                </details>
                 <div v-if="part.loading" class="row items-center q-gutter-x-sm text-grey-7 q-pa-sm">
                   <q-spinner size="20px" />
                   <span>Executing database query...</span>
@@ -131,7 +151,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick, markRaw } from 'vue'
 import { useRouter } from 'vue-router'
-import { sendAiChatMessage, executeAiSql } from 'src/api/api.js'
+import { sendAiChatMessage } from 'src/api/api.js'
+import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
+
+const ERROR_MESSAGE = 'Sorry, the model channel is temporarily unavailable. Please try again later.'
 
 type SqlResult = {
   columns: string[];
@@ -147,9 +170,19 @@ interface Message {
   role: 'user' | 'assistant';
   content: string;
   parts?: MessagePart[];
+  markdown?: string;
+  error?: boolean;
+  retryQuery?: string;
 }
 
-const isOpen = ref(false)
+const props = defineProps({
+  initialOpen: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const isOpen = ref(props.initialOpen)
 const newMessage = ref('')
 const isLoading = ref(false)
 const chatScrollContainer = ref<HTMLElement | null>(null)
@@ -231,8 +264,6 @@ const handleResize = () => {
 onMounted(() => window.addEventListener('resize', handleResize))
 onUnmounted(() => window.removeEventListener('resize', handleResize))
 
-const formatMessage = (text: string) => text.replace(/\n/g, '<br>')
-
 const parseMessageContent = (content: string): MessagePart[] => {
   if (!content) return []
   const parts: MessagePart[] = []
@@ -272,33 +303,19 @@ const parseMessageContent = (content: string): MessagePart[] => {
   return parts
 }
 
-const executeSqlParts = async (parts: MessagePart[]) => {
-  for (const part of parts) {
-    if (part.type !== 'sql') continue
-    part.loading = true
-    part.error = null
-    part.data = null
-    await scrollToBottom()
-    try {
-      const result = await executeAiSql(part.content)
-      part.data = markRaw(result)
-    } catch (e: any) {
-      part.error = 'Failed to execute query: ' + (e?.response?.data?.error || e?.message || 'Unknown error')
-    } finally {
-      part.loading = false
-      await scrollToBottom()
-    }
-  }
-}
-
-const openRoutingIntents = (intents: Array<{ route: string; search: string }>) => {
+const openRoutingIntents = (intents: Array<{ route: string; search: string; column?: string | null }>) => {
   intents.forEach((intent) => {
-    let route = intent.route
-    if (route === 'others' || route === 'potential-target') {
-      route = 'potential-target-genes'
-    }
-    const url = `/${route}?search=${encodeURIComponent(intent.search)}`
-    window.open(url, '_blank')
+    const route = intent.route === 'others' || intent.route === 'potential-target'
+      ? 'potential-target-genes'
+      : intent.route
+    const resolved = router.resolve({
+      path: `/${route}`,
+      query: {
+        search: intent.search,
+        column: intent.column || undefined
+      }
+    })
+    window.open(resolved.href, '_blank')
   })
 }
 
@@ -307,6 +324,12 @@ const scrollToBottom = async () => {
   if (chatScrollContainer.value) {
     chatScrollContainer.value.scrollTop = chatScrollContainer.value.scrollHeight
   }
+}
+
+const retryAssistantQuery = async (query: string) => {
+  if (!query || isLoading.value) return
+  newMessage.value = query
+  await sendMessage()
 }
 
 const sendMessage = async () => {
@@ -328,20 +351,23 @@ const sendMessage = async () => {
     }
 
     const content = response.content || response.choices[0].message.content
-    const parts = buildAssistantParts(response, content)
+    const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
+    const parts = markdown ? [] : buildAssistantParts(response, content)
     messages.value.push({
       role: 'assistant',
       content,
-      parts
+      parts,
+      markdown: markdown || undefined,
     })
 
     await scrollToBottom()
-    await executeSqlParts(parts)
   } catch (error) {
     console.error('AI Chat Error:', error)
     messages.value.push({
       role: 'assistant',
-      content: 'Sorry, I encountered an error. Please make sure the backend is running and the API key is configured.'
+      content: ERROR_MESSAGE,
+      error: true,
+      retryQuery: text,
     })
   } finally {
     isLoading.value = false
@@ -355,15 +381,13 @@ const buildAssistantParts = (response: any, content: string): MessagePart[] => {
     if (content) {
       parts.push({ type: 'text', content })
     }
-    if (response.sql_query) {
-      parts.push({
-        type: 'sql',
-        content: response.sql_query,
-        loading: false,
-        error: null,
-        data: markRaw(response.sql_result)
-      })
-    }
+    parts.push({
+      type: 'sql',
+      content: response.sql_query || '',
+      loading: false,
+      error: null,
+      data: markRaw(response.sql_result)
+    })
     return parts
   }
 
@@ -372,15 +396,13 @@ const buildAssistantParts = (response: any, content: string): MessagePart[] => {
     if (content) {
       parts.push({ type: 'text', content })
     }
-    if (response.sql_query) {
-      parts.push({
-        type: 'sql',
-        content: response.sql_query,
-        loading: false,
-        data: null,
-        error: response.sql_error || 'SQL execution failed'
-      })
-    }
+    parts.push({
+      type: 'sql',
+      content: response.sql_query || '',
+      loading: false,
+      data: null,
+      error: response.sql_error || 'SQL execution failed'
+    })
     return parts
   }
 
@@ -588,6 +610,27 @@ const buildAssistantParts = (response: any, content: string): MessagePart[] => {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
+.assistant-error-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #f2c7c7;
+  background: linear-gradient(180deg, #fff7f7 0%, #fffdfd 100%);
+}
+
+.assistant-error-text {
+  color: #7f1d1d;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.assistant-error-retry {
+  flex-shrink: 0;
+}
+
 .message-row.ai .bubble {
   background-color: white;
   color: #2c4a1b;
@@ -597,6 +640,11 @@ const buildAssistantParts = (response: any, content: string): MessagePart[] => {
 .message-row.user .bubble {
   background-color: #5a9638;
   color: white;
+}
+
+.plain-answer-text {
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .loading-bubble {

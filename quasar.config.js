@@ -11,8 +11,6 @@ export default defineConfig((ctx) => {
 
     extras: [
       'material-icons',
-
-      'material-icons', // optional, you are not bound to it
       'mdi-v6',
     ],
 
@@ -22,7 +20,15 @@ export default defineConfig((ctx) => {
         node: 'node20',
       },
 
-      vueRouterMode: 'history', // available values: 'hash', 'history'
+      chunkSizeWarningLimit: 500,
+      viteVuePluginOptions: {
+        template: {
+          compilerOptions: {
+            whitespace: 'condense',
+          },
+        },
+      },
+      vueRouterMode: 'hash', // available values: 'hash', 'history'
 
       vitePlugins: [
         [
