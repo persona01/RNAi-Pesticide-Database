@@ -13,12 +13,11 @@
     "dev": "quasar dev",
     "build": "quasar build",
     "postinstall": "quasar prepare",
-    "backend:init": "python backend/import_csv.py",
-    "backend:start": "python backend/app.py"
+    "backend:start": "python backend/app.py",
+    "lighthouse": "lighthouse http://localhost:9000 --view"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
-    "@shene/table": "^1.0.0-alpha.24",
     "axios": "^1.2.1",
     "echarts": "^5.6.0",
     "element-plus": "^2.10.1",
@@ -46,6 +45,7 @@
     "eslint": "^9.14.0",
     "eslint-plugin-vue": "^9.30.0",
     "globals": "^15.12.0",
+    "pdfjs-dist": "^5.6.205",
     "postcss": "^8.4.14",
     "prettier": "^3.3.3",
     "typescript": "^5.8.0",

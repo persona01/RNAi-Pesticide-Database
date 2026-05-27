@@ -7,24 +7,29 @@
     >
       <div class="method-card bg-grey-1 shadow-3 rounded-borders overflow-hidden column full-height">
         
-        <!-- 3.1. Picture (留出空白, 与HomePage的species carousel高度150px一致) -->
-        <div class="method-image-placeholder bg-white flex flex-center" style="height: 150px;">
-          <!-- 预留图片位置，暂时用一个图标代替完全空白 -->
-          <q-icon name="image" size="xl" color="grey-3" />
+        
+        <div class="method-image-placeholder bg-white flex flex-center" style="height: 180px; overflow: hidden;">
+          <img
+            :src="card.img"
+            :alt="card.title"
+            class="method-img"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
-        <!-- Content Area (与 HomePage 类似使用 q-pa-md column flex-center) -->
+        
         <div class="method-content q-pa-md column flex-center flex-1" style="flex-grow: 1;">
           
           <!-- 3.2. Title -->
           <h3 class="text-h6 q-mb-xs text-center" style="color: #4caf50; margin-top: 0;">{{ card.title }}</h3>
           
-          <!-- 3.3. Introduction (以较小的字体呈现, text-caption) -->
+          
           <div class="method-desc text-caption text-center q-mb-md" style="line-height: 1.4; flex-grow: 1; color: #1b5e20;">
             {{ card.content }}
           </div>
           
-          <!-- 3.4. Button (原CardSwitch的button样式, 去除scale以适应较窄的列宽) -->
+          
           <button
             class="hero-button"
             @click="goToRoute(card.route)"
@@ -41,11 +46,13 @@
 
 <script>
 import { useRouter } from 'vue-router'
+import { onMounted, nextTick } from 'vue'
 
 export default {
   name: 'CardSwitch',
   setup() {
     const router = useRouter()
+    const start = typeof performance !== 'undefined' ? performance.now() : Date.now()
     
     const goToRoute = (path) => {
       router.push(path)
@@ -54,32 +61,42 @@ export default {
     const cards = [
       {
         title: 'SIGS',
+        img: '/picture/Introduction_SIGS.png',
         content: 'A non-transgenic RNA pesticide technology that delivers double-stranded RNA (dsRNA) directly to target pests via foliar sprays.',
-        // "/sigs" in routes.js
         route: '/sigs'
       },
       {
         title: 'HIGS',
+        img: '/picture/Introduction_HIGS.png',
         content: 'Host-Induced Gene Silencing leverages transgenic or gene-edited crops to produce pest-targeting dsRNA.',
         route: '/higs'
       },
       {
         title: 'MIGS',
+        img: '/picture/Introduction_MIGS.png',
         content: 'Microbe-Induced Gene Silencing employs beneficial microorganisms (e.g., bacteria, fungi) as "biological factories".',
         route: '/migs'
       },
       {
         title: 'VIGS',
+        img: '/picture/Introduction_VIGS.png',
         content: 'Virus-Induced Gene Silencing uses modified, non-pathogenic viruses as vectors to deliver dsRNA into host plants.',
         route: '/vigs'
       },
       {
         title: 'Others',
+        img: '/picture/Introduction_OTHERS.png',
         content: 'Other related RNAi technologies and applications for pest control and agricultural improvements.',
-        // corresponding path to OthersSearchPage in routes.js
         route: '/potential-target-genes'
       }
     ]
+
+    onMounted(() => {
+      nextTick(() => {
+        const end = typeof performance !== 'undefined' ? performance.now() : Date.now()
+        console.log(`[CardSwitch][perf] card section rendered: ${(end - start).toFixed(1)}ms`)
+      })
+    })
 
     return { 
       cards,
@@ -132,5 +149,16 @@ export default {
   box-shadow: 0 6px 12px rgba(27, 94, 32, 0.2);
   transform: translateY(-2px);
   background: rgba(27, 94, 32, 0.05);
+}
+.method-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  transition: transform 0.5s ease;
+}
+
+.method-card:hover .method-img {
+  transform: scale(1.1);
 }
 </style>

@@ -13,13 +13,10 @@ export function useHomeSearch() {
     const isSearchHovered = ref(false);
     const isLoading = ref(false);
 
-    // 搜索结果计数 (从 API 返回)
     const searchCountsData = ref({});
 
-    // 防抖定时器
     let searchTimer = null;
 
-    // 2. 搜索逻辑 (调用后端 API — 后端已内置 RapidFuzz 模糊兜底)
     const doSearch = async (keyword) => {
         if (!keyword) {
             searchCountsData.value = {};
@@ -45,7 +42,6 @@ export function useHomeSearch() {
         }
     };
 
-    // 3. 防抖搜索 (keyword 变化时)
     watch(searchKeyword, (val) => {
         if (searchTimer) clearTimeout(searchTimer);
 
@@ -81,7 +77,8 @@ export function useHomeSearch() {
     });
 
     const showDropdown = computed(() => {
-        return hasSearchResults.value && isSearchHovered.value;
+        const hasInput = !!searchKeyword.value.trim();
+        return hasSearchResults.value && (isSearchHovered.value || hasInput);
     });
 
     // 5. Methods
@@ -111,13 +108,13 @@ export function useHomeSearch() {
         if (routeName) {
             router.push({
                 name: routeName,
-                query: { search: searchKeyword.value }
+                query: { search: searchKeyword.value.trim() }
             });
         } else {
             // Fallback to Others or just do nothing if unknown
             router.push({
                 path: '/potential-target-genes',
-                query: { q: searchKeyword.value }
+                query: { search: searchKeyword.value.trim() }
             });
         }
     };

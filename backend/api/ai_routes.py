@@ -6,14 +6,11 @@ from concurrent.futures.thread import ThreadPoolExecutor
 
 from flask import Blueprint, jsonify, request
 
-from auth.service import get_current_user, require_auth
 from config import (
-    AI_ALLOW_ANONYMOUS,
     AI_CHAT_MAX_REQUESTS_PER_DAY,
     AI_CHAT_MAX_REQUESTS_PER_WINDOW,
     AI_CHAT_RATE_LIMIT_WINDOW_SECONDS,
     AI_CHAT_TIMEOUT_SECONDS,
-    AI_REQUIRE_AUTH,
     AI_SQL_ALLOW_DIRECT_EXECUTION,
     APP_ENV,
 )
@@ -21,7 +18,7 @@ from services.request_limiter import RATE_LIMITER
 from services.ai_service import get_ai_response
 
 ai_bp = Blueprint("ai", __name__)
-AI_SQL_ENABLED = os.getenv("AI_SQL_ENABLED", "false").strip().lower() == "true"
+AI_SQL_ENABLED = os.getenv("AI_SQL_ENABLED", "true").strip().lower() == "true"
 AI_SQL_MAX_ROWS = int(os.getenv("AI_SQL_MAX_ROWS", "200"))
 AI_EXECUTOR = ThreadPoolExecutor(max_workers=4)
 
@@ -31,22 +28,6 @@ def _client_ip() -> str:
     if forwarded_for:
         return forwarded_for.split(",")[0].strip()
     return request.remote_addr or "unknown"
-
-
-def _request_actor():
-    user = get_current_user()
-    if user:
-        return user, f"user:{user['id']}"
-    return None, f"ip:{_client_ip()}"
-
-
-def _enforce_ai_access():
-    user, actor_key = _request_actor()
-    if AI_REQUIRE_AUTH and user is None:
-        return None, None, (jsonify({"error": "Authentication required"}), 401)
-    if user is None and not AI_ALLOW_ANONYMOUS:
-        return None, None, (jsonify({"error": "Anonymous AI access is disabled"}), 403)
-    return user, actor_key, None
 
 
 def _apply_rate_limit(actor_key: str):
@@ -77,10 +58,7 @@ def _apply_rate_limit(actor_key: str):
 
 @ai_bp.route("/ai/chat", methods=["POST"])
 def ai_chat():
-    _user, actor_key, access_error = _enforce_ai_access()
-    if access_error:
-        return access_error
-
+    actor_key = f"ip:{_client_ip()}"
     rate_limit_error = _apply_rate_limit(actor_key)
     if rate_limit_error:
         return rate_limit_error
@@ -91,7 +69,7 @@ def ai_chat():
         return jsonify({"error": "No messages provided"}), 400
 
     try:
-        future = AI_EXECUTOR.submit(get_ai_response, messages)
+        future = AI_EXECUTOR.submit(get_ai_response, messages, actor_key)
         result = future.result(timeout=AI_CHAT_TIMEOUT_SECONDS)
         if result.get("sql_result") and not AI_SQL_ENABLED:
             result["mode"] = "chat_only"
@@ -113,9 +91,6 @@ def ai_chat():
 def execute_sql():
     if not AI_SQL_ENABLED or APP_ENV == "production" or not AI_SQL_ALLOW_DIRECT_EXECUTION:
         return jsonify({"error": "SQL query mode is temporarily disabled."}), 503
-    _, auth_error = require_auth()
-    if auth_error:
-        return auth_error
 
     query = ((request.json or {}).get("query", "") or "").strip()
     if not query:

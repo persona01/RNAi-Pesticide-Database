@@ -1,22 +1,24 @@
 // src/router/routes.js
+// Route-level code splitting: load pages on demand so the initial bundle stays small
 
-import HomePage from 'src/pages/home/HomePage.vue'
-import SigsSearchPage from 'src/pages/Search/SigsSearchPage.vue'
-import HigsSearchPage from 'src/pages/Search/HigsSearchPage.vue'
-import MigsSearchPage from 'src/pages/Search/MigsSearchPage.vue'
-import VigsSearchPage from 'src/pages/Search/VigsSearchPage.vue'
-import OthersSearchPage from 'src/pages/Search/OthersSearchPage.vue'
-import AboutPage from 'src/pages/About/AboutPage.vue'
-import HelpPage from 'src/pages/Help/HelpPage.vue'
-import BlastSearch from 'src/pages/Tools/BlastSearch.vue'
-import MigsDetail from 'src/pages/Search/MigsDetail.vue'
-import VigsDetail from 'src/pages/Search/VigsDetail.vue'
-import HigsDetail from 'src/pages/Search/HigsDetail.vue'
-import SigsDetail from 'src/pages/Search/SigsDetail.vue'
-import OthersDetail from 'src/pages/Search/OthersDetail.vue'
-import DocumentExtractionPage from 'src/pages/Tools/DocumentExtractionPage.vue'
-import AssistantPage from 'src/pages/Tools/AssistantPage.vue'
-import DownloadPage from 'src/pages/download/DownloadPage.vue'
+const HomePage = () => import('src/pages/home/HomePage.vue')
+const HistoryPage = () => import('src/pages/home/History.vue')
+const SigsSearchPage = () => import('src/pages/Search/SigsSearchPage.vue')
+const HigsSearchPage = () => import('src/pages/Search/HigsSearchPage.vue')
+const MigsSearchPage = () => import('src/pages/Search/MigsSearchPage.vue')
+const VigsSearchPage = () => import('src/pages/Search/VigsSearchPage.vue')
+const OthersSearchPage = () => import('src/pages/Search/OthersSearchPage.vue')
+const AboutPage = () => import('src/pages/About/AboutPage.vue')
+const HelpPage = () => import('src/pages/Help/HelpPage.vue')
+const BlastSearch = () => import('src/pages/Tools/BlastSearch.vue')
+const MigsDetail = () => import('src/pages/Search/MigsDetail.vue')
+const VigsDetail = () => import('src/pages/Search/VigsDetail.vue')
+const HigsDetail = () => import('src/pages/Search/HigsDetail.vue')
+const SigsDetail = () => import('src/pages/Search/SigsDetail.vue')
+const OthersDetail = () => import('src/pages/Search/OthersDetail.vue')
+const DocumentExtractionPage = () => import('src/pages/Tools/DocumentExtractionPage.vue')
+const AssistantPage = () => import('src/pages/Tools/AssistantPage.vue')
+const DownloadPage = () => import('src/pages/download/DownloadPage.vue')
 
 const routes = [
   {
@@ -31,7 +33,15 @@ const routes = [
           showMenu: true,
         },
       },
-
+      {
+        path: 'history',
+        name: 'history',
+        component: HistoryPage,
+        meta: {
+          title: 'History',
+          showMenu: true,
+        },
+      },
 
       // SIGS page
       {
@@ -84,7 +94,7 @@ const routes = [
         meta: { title: 'MIGS Detail', showMenu: false },
       },
 
-      //VIGS Page
+      // VIGS page
       {
         path: 'vigs',
         name: 'vigs',
@@ -118,7 +128,7 @@ const routes = [
         meta: { title: 'Others Detail', showMenu: false },
       },
 
-      // Potential Target Genes page
+      // About page
       {
         path: 'about',
         name: 'about',
@@ -129,7 +139,7 @@ const routes = [
         },
       },
 
-      // Potential Target Genes page
+      // Help page
       {
         path: 'help',
         name: 'help',
@@ -140,8 +150,7 @@ const routes = [
         },
       },
 
-
-      // Blast fuction
+      // BLAST function
       {
         path: 'blast',
         name: 'blast',
@@ -151,13 +160,13 @@ const routes = [
           showMenu: true,
         },
       },
-      // Document Extraction page
+      // Reference Extraction page
       {
-        path: 'document',
-        name: 'document-extraction',
+        path: 'reference-extraction',
+        name: 'reference-extraction',
         component: DocumentExtractionPage,
         meta: {
-          title: 'Document Extraction',
+          title: 'Reference Extraction',
           showMenu: true,
         },
       },

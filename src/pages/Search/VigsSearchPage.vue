@@ -1,9 +1,7 @@
 <template>
   <BaseSearchPage
-    page-title="Data"
+    page-title="VIGS Data"
     table-name="vigs"
-    :columns="allColumns"
-    :default-selected-columns="selectedColumns"
     detail-route-name="vigs-detail"
     export-file-name="vigs-data.csv"
   />
@@ -12,19 +10,11 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import BaseSearchPage from '../../components/Search/BaseSearchPage.vue'
-// 注意：VIGS 的列定义文件名为 Vigscolumn.tsx (单数 column)
-import { allColumns, selectedColumns } from './Vigscolumn' 
 
 export default defineComponent({
   name: 'VIGS',
   components: {
     BaseSearchPage,
-  },
-  setup() {
-    return {
-      allColumns,
-      selectedColumns,
-    }
   },
 })
 </script>

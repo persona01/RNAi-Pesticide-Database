@@ -57,10 +57,9 @@ const renderChart = () => {
   }
 
   const option = {
-    // 支持鼠标滚轮缩放、拖拽平移
+
     roam: true,
-    
-    // Tooltip: 鼠标悬浮显示节点名称
+
     tooltip: {
         trigger: 'item',
         triggerOn: 'mousemove',
@@ -76,26 +75,21 @@ const renderChart = () => {
         {
             type: 'tree',
             data: [treeData.value],
-            
-            // 1. 布局定位 (radial)
+
             layout: 'radial',
-            
-            // 核心要求 1：关闭节点折叠功能
+
             expandAndCollapse: false,
 
-            // 核心要求 2：内圈约15%、外圈约90% 
-            // 在 ECharts radial 布局中，它取决于 top/bottom/left/right 边距来限制图表外圈极度。
+
             // 100% - (5%*2) = 90%
             top: '5%',
             bottom: '5%',
             left: '5%',
             right: '5%',
-            
-            // 样式要求 1：隐藏所有节点图标 (无小圆点)
+
             symbol: 'emptyCircle',
             symbolSize: 0, 
 
-            // 连线为1px黑色实线（radial 布局使用默认曲线，不支持 polyline）
             lineStyle: {
                 color: '#000000',
                 width: 1,
@@ -103,19 +97,18 @@ const renderChart = () => {
                 type: 'solid'
             },
 
-            // 样式要求 2：中间节点不显示标签，仅叶子节点显示标签
             label: {
-                show: false // 中间的不显示
+                show: false // Hide intermediate nodes
             },
             leaves: {
                 label: {
-                    show: true,              // 仅让末端点显示标签
-                    position: 'right',       // 统一在末端向外(右)发散
+                    show: true, // Show labels only for leaf nodes
+                    position: 'right', // Spread labels outward to the right
                     verticalAlign: 'middle',
-                    align: 'left',           // 靠左对齐文本
-                    fontSize: 10,            // 10号字体
-                    color: '#000000',        // 黑色
-                    distance: 10             // 文本与连线端点的间距
+                    align: 'left', // Align text to the left
+                    fontSize: 10, // Use a 10px font size
+                    color: '#000000', // Black text
+                    distance: 10 // Gap between the text and the link endpoint
                 }
             }
         }
@@ -126,7 +119,7 @@ const renderChart = () => {
 }
 
 // --- Lifecycle ---
-// 防抖函数用于 Resize
+
 const debounce = (func, wait) => {
   let timeout
   return function executedFunction(...args) {
@@ -159,7 +152,6 @@ onUnmounted(() => {
   if (chartInstance) echarts.dispose(chartInstance)
 })
 
-// 暴露 API 给父组件
 defineExpose({
   resize: handleResize,
   reinitChart: () => {
@@ -177,7 +169,7 @@ defineExpose({
 .radial-tree-container {
   width: 100%;
   height: 100%;
-  min-height: 800px; /* Tree 最好留有充分的高度 */
+  min-height: 800px; 
   display: flex;
   position: relative;
 }

@@ -2,6 +2,15 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+
+def _normalize_deepseek_base(base_url: str) -> str:
+    base = (base_url or "").strip().rstrip("/")
+    if not base:
+        return "https://api.deepseek.com/v1"
+    if base.endswith("/v1"):
+        return base
+    return f"{base}/v1"
+
 # Transitional offline sources retained only for migration and diagnostics.
 MIGRATION_SOURCE_SQLITE_PATH = os.getenv(
     'MIGRATION_SOURCE_SQLITE_PATH',
@@ -45,19 +54,15 @@ AI_READER_ERROR_REPORT_DIR = os.path.join(BASE_DIR, 'error_reports', 'ai_reader'
 DOWNSTREAM_REFERENCE_MAX_UPLOAD_MB = int(os.getenv('DOWNSTREAM_REFERENCE_MAX_UPLOAD_MB', '100'))
 DOWNSTREAM_REFERENCE_MAX_PAGES = int(os.getenv('DOWNSTREAM_REFERENCE_MAX_PAGES', '120'))
 DOWNSTREAM_REFERENCE_TASK_TIMEOUT_SECONDS = int(os.getenv('DOWNSTREAM_REFERENCE_TASK_TIMEOUT_SECONDS', '1800'))
-AI_REQUIRE_AUTH = os.getenv('AI_REQUIRE_AUTH', 'true' if APP_ENV == 'production' else 'false').strip().lower() == 'true'
-AI_ALLOW_ANONYMOUS = os.getenv('AI_ALLOW_ANONYMOUS', 'true' if APP_ENV != 'production' else 'false').strip().lower() == 'true'
 AI_CHAT_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv('AI_CHAT_RATE_LIMIT_WINDOW_SECONDS', '60'))
 AI_CHAT_MAX_REQUESTS_PER_WINDOW = int(os.getenv('AI_CHAT_MAX_REQUESTS_PER_WINDOW', '8'))
 AI_CHAT_MAX_REQUESTS_PER_DAY = int(os.getenv('AI_CHAT_MAX_REQUESTS_PER_DAY', '100'))
 AI_CHAT_TIMEOUT_SECONDS = int(os.getenv('AI_CHAT_TIMEOUT_SECONDS', '60'))
 AI_SQL_ALLOW_DIRECT_EXECUTION = os.getenv('AI_SQL_ALLOW_DIRECT_EXECUTION', 'false').strip().lower() == 'true'
-DOWNSTREAM_REFERENCE_REQUIRE_AUTH = os.getenv('DOWNSTREAM_REFERENCE_REQUIRE_AUTH', 'true' if APP_ENV == 'production' else 'false').strip().lower() == 'true'
-DOWNSTREAM_REFERENCE_ALLOW_ANONYMOUS = os.getenv('DOWNSTREAM_REFERENCE_ALLOW_ANONYMOUS', 'true' if APP_ENV != 'production' else 'false').strip().lower() == 'true'
 DOWNSTREAM_REFERENCE_MAX_REQUESTS_PER_DAY = int(os.getenv('DOWNSTREAM_REFERENCE_MAX_REQUESTS_PER_DAY', '5'))
 DOWNSTREAM_REFERENCE_MAX_CONCURRENT_TASKS = int(os.getenv('DOWNSTREAM_REFERENCE_MAX_CONCURRENT_TASKS', '2'))
 DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY', os.getenv('OPENAI_API_KEY', ''))
-DEEPSEEK_API_BASE = os.getenv('DEEPSEEK_API_BASE', 'https://api.deepseek.com')
+DEEPSEEK_API_BASE = _normalize_deepseek_base(os.getenv('DEEPSEEK_API_BASE', 'https://api.deepseek.com/v1'))
 DEEPSEEK_MODEL = os.getenv('DEEPSEEK_MODEL', 'deepseek-v4-flash')
 
 VALID_TABLES = {'sigs', 'higs', 'migs', 'vigs', 'others'}

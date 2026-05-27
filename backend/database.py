@@ -1,43 +1,253 @@
-import sqlite3
+"""PostgreSQL access layer with compatibility helpers for existing API routes."""
+
+from __future__ import annotations
+
 import functools
-from config import DB_PATH
+import html
+import re
+from collections.abc import Mapping
+from typing import Any, Iterable
 
-def get_db():
-    """获取数据库连接"""
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row  # 使查询结果可按列名访问
-    return conn
+import psycopg
+from psycopg.rows import tuple_row
 
-def rows_to_dicts(rows):
-    """将 sqlite3.Row 列表转换为字典列表"""
-    return [dict(row) for row in rows]
+from config import (
+    POSTGRES_DB,
+    POSTGRES_DSN,
+    POSTGRES_HOST,
+    POSTGRES_PASSWORD,
+    POSTGRES_PORT,
+    POSTGRES_USER,
+    VALID_TABLES,
+)
 
-# --- 全局模糊搜索缓存 ---
-# 使用 lru_cache 限制缓存大小，防止内存泄漏 (最多缓存128个列组合)
+RNA_SEQUENCE_COLUMN = "RNA Pesticide sequence"
+HTML_TAG_RE = re.compile(r"<[^>]+>")
+PRAGMA_TABLE_INFO_RE = re.compile(
+    r'^\s*PRAGMA\s+table_info\(\s*"?([A-Za-z_][A-Za-z0-9_]*)"?\s*\)\s*;?\s*$',
+    re.IGNORECASE,
+)
+
+
+class CompatRow(Mapping):
+    """Row wrapper supporting both sqlite-style indexes and mapping access."""
+
+    def __init__(self, columns: list[str], values: Iterable[Any]):
+        self._columns = columns
+        self._values = tuple(values)
+        self._mapping = dict(zip(columns, self._values))
+
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return self._values[key]
+        return self._mapping[key]
+
+    def __iter__(self):
+        return iter(self._columns)
+
+    def __len__(self):
+        return len(self._columns)
+
+    def keys(self):
+        return self._mapping.keys()
+
+
+class CompatCursor:
+    def __init__(self, cursor=None, rows: list[CompatRow] | None = None, description=None):
+        self._cursor = cursor
+        self._rows = rows
+        self._offset = 0
+        self.description = description if description is not None else getattr(cursor, "description", None)
+
+    def _wrap(self, raw):
+        if raw is None:
+            return None
+        columns = [item.name for item in self.description]
+        return CompatRow(columns, raw)
+
+    def fetchone(self):
+        if self._rows is not None:
+            if self._offset >= len(self._rows):
+                return None
+            row = self._rows[self._offset]
+            self._offset += 1
+            return row
+        return self._wrap(self._cursor.fetchone())
+
+    def fetchall(self):
+        if self._rows is not None:
+            rows = self._rows[self._offset:]
+            self._offset = len(self._rows)
+            return rows
+        return [self._wrap(row) for row in self._cursor.fetchall()]
+
+    def fetchmany(self, size=1):
+        if self._rows is not None:
+            rows = self._rows[self._offset:self._offset + size]
+            self._offset += len(rows)
+            return rows
+        return [self._wrap(row) for row in self._cursor.fetchmany(size)]
+
+
+class DatabaseConnection:
+    def __init__(self):
+        kwargs = {
+            "dbname": POSTGRES_DB,
+            "user": POSTGRES_USER,
+            "password": POSTGRES_PASSWORD,
+            "host": POSTGRES_HOST,
+            "port": POSTGRES_PORT,
+            "connect_timeout": 10,
+        }
+        connect_kwargs = {"row_factory": tuple_row, **kwargs}
+        self._conn = psycopg.connect(POSTGRES_DSN, **connect_kwargs) if POSTGRES_DSN else psycopg.connect(**connect_kwargs)
+
+    def execute(self, query: str, params: Iterable[Any] | None = None):
+        pragma = PRAGMA_TABLE_INFO_RE.match(query)
+        if pragma:
+            return self._table_info_cursor(pragma.group(1))
+
+        sql = _translate_sql(query)
+        cursor = self._conn.cursor()
+        cursor.execute(sql, tuple(params or ()))
+        return CompatCursor(cursor)
+
+    def cursor(self):
+        return self._conn.cursor()
+
+    def commit(self):
+        self._conn.commit()
+
+    def rollback(self):
+        self._conn.rollback()
+
+    def close(self):
+        self._conn.close()
+
+    def _table_info_cursor(self, table: str):
+        cursor = self._conn.cursor()
+        cursor.execute(
+            """
+            SELECT ordinal_position - 1 AS cid, column_name AS name,
+                   data_type AS type, CASE WHEN is_nullable = 'NO' THEN 1 ELSE 0 END AS notnull,
+                   column_default AS dflt_value, 0 AS pk
+            FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = %s
+            ORDER BY ordinal_position
+            """,
+            (table,),
+        )
+        columns = ["cid", "name", "type", "notnull", "dflt_value", "pk"]
+        rows = [CompatRow(columns, row) for row in cursor.fetchall()]
+        cursor.close()
+        return CompatCursor(rows=rows, description=[])
+
+
+def _translate_sql(query: str) -> str:
+    sql = query.replace(" COLLATE NOCASE", "")
+    sql = sql.replace('""', "''")
+    sql = re.sub(r"\?", "%s", sql)
+    sql = re.sub(
+        r"INTEGER\s+PRIMARY\s+KEY\s+AUTOINCREMENT",
+        "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+        sql,
+        flags=re.IGNORECASE,
+    )
+    return sql
+
+
+def normalize_reference_text(value):
+    if value is None or not isinstance(value, str):
+        return value
+    normalized = html.unescape(value)
+    normalized = HTML_TAG_RE.sub("", normalized)
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def normalize_api_record(record):
+    if not isinstance(record, dict):
+        return record
+    normalized = dict(record)
+    if "Reference" in normalized:
+        normalized["Reference"] = normalize_reference_text(normalized["Reference"])
+    return normalized
+
+
+def get_pooled_db() -> DatabaseConnection:
+    return DatabaseConnection()
+
+
+def get_db() -> DatabaseConnection:
+    return get_pooled_db()
+
+
 @functools.lru_cache(maxsize=128)
-def _get_fuzzy_cache_data(table, field):
-    """内部函数，不绑定 conn 以支持 lru_cache hash"""
+def _get_table_columns(table: str) -> tuple[str, ...]:
     conn = get_db()
     try:
         rows = conn.execute(
-            f'SELECT row_id, "{field}" FROM {table} WHERE "{field}" IS NOT NULL AND "{field}" != ""'
+            """
+            SELECT column_name
+            FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = %s
+            ORDER BY ordinal_position
+            """,
+            (table,),
         ).fetchall()
-        
-        unique_vals_map = {}
+        return tuple(row["column_name"] for row in rows)
+    finally:
+        conn.close()
+
+
+def get_table_columns(conn: DatabaseConnection | None = None, table: str | None = None):
+    if table:
+        if conn is None:
+            return list(_get_table_columns(table))
+        rows = conn.execute(
+            """
+            SELECT column_name
+            FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = %s
+            ORDER BY ordinal_position
+            """,
+            (table,),
+        ).fetchall()
+        return [row["column_name"] for row in rows]
+    if conn is None:
+        return {name: list(_get_table_columns(name)) for name in sorted(VALID_TABLES)}
+    return {name: get_table_columns(conn, name) for name in sorted(VALID_TABLES)}
+
+
+def rows_to_dicts(rows):
+    result = []
+    for row in rows:
+        row_dict = normalize_api_record(dict(row))
+        for key, value in row_dict.items():
+            if value is None or value == "":
+                row_dict[key] = "N/A"
+        result.append(row_dict)
+    return result
+
+
+@functools.lru_cache(maxsize=128)
+def _get_fuzzy_cache_data(table, field):
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            f'SELECT row_id, "{field}" FROM {table} WHERE "{field}" IS NOT NULL AND "{field}" != %s',
+            ("",),
+        ).fetchall()
+        unique_vals_map: dict[str, list[Any]] = {}
         for row in rows:
-            row_id = row[0]
-            val = str(row[1])
-            if val not in unique_vals_map:
-                unique_vals_map[val] = []
-            unique_vals_map[val].append(row_id)
-            
+            value = str(row[1])
+            unique_vals_map.setdefault(value, []).append(row[0])
         return {
-            'unique_vals': list(unique_vals_map.keys()),
-            'val_to_ids': unique_vals_map
+            "unique_vals": list(unique_vals_map.keys()),
+            "val_to_ids": unique_vals_map,
         }
     finally:
         conn.close()
 
+
 def get_fuzzy_cache(conn, table, field):
-    """获取表字段的唯一值列表和 ID 映射缓存，避免频繁查库"""
     return _get_fuzzy_cache_data(table, field)

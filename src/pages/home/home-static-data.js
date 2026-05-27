@@ -1,4 +1,4 @@
-// 统计数据
+
 export const stats = [
     {
         icon: 'pest_control',
@@ -26,7 +26,6 @@ export const stats = [
     }
 ];
 
-// 特性对比数据
 export const rnaFeatures = [
     { title: 'Highly Specific' },
     { title: 'Environmentally Friendly' },
@@ -39,7 +38,6 @@ export const chemicalFeatures = [
     { title: 'Broad Spectrum' }
 ];
 
-// 应用方法数据
 export const methods = [
     {
         title: 'SIGS',
@@ -67,7 +65,6 @@ export const methods = [
     }
 ];
 
-// 物种数据
 export const species = [
     {
         name: 'Lepidoptera',
@@ -131,7 +128,6 @@ export const species = [
     }
 ];
 
-// 可视化数据
 export const visualizations = [
     {
         title: 'Pest Distribution',
@@ -147,7 +143,6 @@ export const visualizations = [
     }
 ];
 
-// 出版物数据
 export const publications = [
     {
         pmid: '1',
@@ -178,7 +173,6 @@ export const publications = [
     }
 ];
 
-// 行业动态数据
 export const industryTrends = [
     {
         id: '1',
@@ -209,7 +203,6 @@ export const industryTrends = [
     }
 ];
 
-// 数据库特性
 export const features = [
     {
         icon: 'database',
@@ -233,12 +226,10 @@ export const features = [
     }
 ];
 
-// 页脚链接
 export const footerLinks = [
-    { name: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/' },
+    { name: 'i-Beetle', url: 'https://ibeetle-base.uni-goettingen.de/' },
     { name: 'CABI', url: 'https://www.cabi.org/' },
-    { name: 'Web of Science', url: 'https://www.webofscience.com/' },
-    { name: 'NCBI', url: 'https://www.ncbi.nlm.nih.gov/' },
+    { name: 'DRSC/TRiP', url: 'https://fgr.hms.harvard.edu/' },
     { name: 'Agropages', url: 'https://www.agropages.com/' },
     { name: 'EPA', url: 'https://www.epa.gov/pesticides' }
 ];
@@ -261,10 +252,3 @@ export const searchColumns = [
     { label: 'Reference', value: 'Reference' }
 ];
 
-// Hero区域图表数据
-export const heroChartData = [
-    { label: 'Target Pest', count: 76, width: '65%' },
-    { label: 'Pest Order', count: 12, width: '35%' },
-    { label: 'Target Gene', count: 450, width: '85%' },
-    { label: 'Gene Type', count: 8, width: '25%' }
-];

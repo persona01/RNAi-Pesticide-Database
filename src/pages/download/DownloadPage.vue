@@ -44,7 +44,10 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useQuasar } from 'quasar'
 import { downloadTableData } from 'src/api/api.js'
+
+const $q = useQuasar()
 
 const datasets = ref([
   { name: 'SIGS' },
@@ -70,6 +73,11 @@ const downloadFile = async (datasetName, format) => {
   try {
     await downloadTableData(tableName, format)
   } catch (err) {
+    const errorText = err?.response?.data?.error || err?.message || 'Download failed'
+    $q.notify({
+      type: 'negative',
+      message: errorText,
+    })
     console.error('Download failed:', err)
   }
 }

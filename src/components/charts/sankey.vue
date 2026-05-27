@@ -40,6 +40,12 @@ import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import * as echarts from 'echarts'
 import { fetchSankeyStats } from '../../api/api.js'
 
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
+const logPerf = (label, startTime) => {
+  const duration = now() - startTime
+  console.log(`[SankeyChart][perf] ${label}: ${duration.toFixed(1)}ms`)
+}
+
 // --- State ---
 const chartRef = ref(null)
 let chartInstance = null
@@ -80,9 +86,11 @@ const toggleField = (val) => {
 
 // --- Data Fetching ---
 const fetchData = async () => {
+  const start = now()
   if (selectedFields.value.length < 2) {
     sankeyData.value = { nodes: [], links: [] }
     renderChart()
+    logPerf('fetch skipped because fewer than 2 fields selected', start)
     return
   }
 
@@ -90,9 +98,11 @@ const fetchData = async () => {
   try {
     const rawData = await fetchSankeyStats(selectedFields.value)
     sankeyData.value = rawData
+    logPerf('data request finished', start)
   } catch (err) {
     console.error("Failed fetching sankey:", err)
     sankeyData.value = { nodes: [], links: [] }
+    logPerf('data request failed', start)
   } finally {
     loading.value = false
     renderChart()
@@ -101,11 +111,13 @@ const fetchData = async () => {
 
 // --- Chart Rendering ---
 const renderChart = () => {
+  const start = now()
   if (!chartRef.value) return
   if (!chartInstance) chartInstance = echarts.init(chartRef.value)
 
   if (!sankeyData.value.nodes.length) {
     chartInstance.clear()
+    logPerf('chart cleared without data', start)
     return
   }
 
@@ -129,7 +141,10 @@ const renderChart = () => {
         type: 'sankey',
         data: sankeyData.value.nodes,
         links: sankeyData.value.links,
-        layoutIterations: 32,
+        // Minimize automatic re-layout so backend ordering is preserved as much as possible.
+        layoutIterations: 0,
+        nodeAlign: 'left',
+        draggable: false,
         nodeWidth: 20,
         nodeGap: 16,
         left: '5%',
@@ -162,16 +177,21 @@ const renderChart = () => {
   }
 
   chartInstance.setOption(option, true)
+  logPerf('chart rendered', start)
 }
 
 // --- Lifecycle ---
 const handleResize = () => chartInstance && chartInstance.resize()
 
 onMounted(() => {
+  const start = now()
   setTimeout(() => {
     fetchData()
   }, 200)
   window.addEventListener('resize', handleResize)
+  nextTick(() => {
+    logPerf('component mounted', start)
+  })
 })
 
 onUnmounted(() => {

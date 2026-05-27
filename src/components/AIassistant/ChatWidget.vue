@@ -350,7 +350,7 @@ const sendMessage = async () => {
       throw new Error('Invalid response from server')
     }
 
-    const content = response.content || response.choices[0].message.content
+    const content = response.content || response.answer || response.text || response.choices[0].message.content
     const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
     const parts = markdown ? [] : buildAssistantParts(response, content)
     messages.value.push({
@@ -365,7 +365,7 @@ const sendMessage = async () => {
     console.error('AI Chat Error:', error)
     messages.value.push({
       role: 'assistant',
-      content: ERROR_MESSAGE,
+      content: error?.response?.data?.error || ERROR_MESSAGE,
       error: true,
       retryQuery: text,
     })

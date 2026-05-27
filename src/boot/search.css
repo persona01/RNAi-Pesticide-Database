@@ -1,7 +1,7 @@
 .search-box {
   display: flex;
   justify-content: flex-start;
-  align-items: center; /* 垂直居中对齐 */
+  align-items: center; 
 }
 
 .size-controls {
@@ -14,41 +14,41 @@
   font-size: 16px;
   border: 2px solid #007cf07d;
   border-radius: 25px;
-  width: 70%; /* 设置初始宽度 */
-  margin:auto;
-  transition: all 0.4s ease-in-out; /* 平滑过渡效果 */
+  width: 70%; 
+  margin: auto;
+  transition: all 0.4s ease-in-out; 
 }
 
 .search-input:focus {
-  width: 72%; /* 聚焦时扩展宽度 */
+  width: 72%; 
   outline: none;
   border-color: #0056b3;
 }
 
 .search-column-select {
-  margin-left: 10px; /* 与搜索框之间的间距 */
-  width: 150px; /* 设置选择框的宽度 */
+  margin-left: 10px; 
+  width: 150px; 
 }
 
 @media (max-width: 768px) {
   .top-controls {
     display: flex;
-    flex-direction: column; /* 在小屏幕上改为垂直布局 */
-    gap: 10px; /* 减小间隙以适应垂直布局 */
+    flex-direction: column; 
+    gap: 10px; 
   }
 
   .search-box,
   .size-controls {
-    justify-content: center; /* 在小屏幕上使内容居中 */
-    width: 100%; /* 在小屏幕上占据全宽 */
+    justify-content: center; 
+    width: 100%; 
   }
 
   .search-input {
-    width: 70%; /* 在移动设备上初始更小的宽度 */
-    margin-bottom: 20px; /* 增加底部外边距 */
+    width: 70%; 
+    margin-bottom: 20px; 
   }
 
   .search-input:focus {
-    width: 90%; /* 在移动设备上聚焦时较小的扩展 */
+    width: 90%; 
   }
 }

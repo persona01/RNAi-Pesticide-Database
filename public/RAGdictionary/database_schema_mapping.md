@@ -38,7 +38,7 @@
 * `RNA Length` (RNA 长度): 序列长度，单位为 bp。
 * `GC Content` (GC 含量): 序列中鸟嘌呤和胞嘧啶占总碱基的百分比。
 * `RNA Production Method` (RNA 制备方法): 如 In vitro synthesis (体外合成), In vivo expression (体内表达)。
-* `RNA Sequence` / `mRNA Sequence` / `dsRNA Sequence`: 实验使用的核心分子序列。
+* `RNA Pesticide sequence` / `mRNA Sequence`: ????????????
 * `MFE Secondary Structure` (二级结构最低自由能): RNA 结构稳定性的核心指标,这是系综中具有最低自由能的单一结构。
 * `Centroid Secondary Structure`: 质心二级结构信息,系综中与其他所有可能结构在碱基配对距离上最接近的那个结构.Centroid 结构包含了系综中最普遍、最常出现的那些碱基对
 
@@ -81,6 +81,5 @@
 * `Virus` (病毒名称) & `Vector` (病毒载体构建): 如 TRV (烟草脆裂病毒)。
 
 ### 共享条件 (Shared Conditions)
-* `Application Method` (施用方法): Migs, Vigs, SIGS, Others 中常现的操作方式，如 Root drench (灌根), Spray (喷雾), Injection (注射), Feeding (喂食)。
 * `Experimental Environment` (实验环境): 如 Laboratory (实验室), Field (田间), Greenhouse (温室)。
 * `Duration` / `Time Post-Application` (观察/干预周期): 评估从操作到起效时间跨度的指标。

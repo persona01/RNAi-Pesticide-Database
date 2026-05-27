@@ -16,14 +16,11 @@ from backend_operator.downstream_reference_db import (
     get_submission_for_requester,
 )
 from backend_operator.error_report import write_error_report
-from auth.service import get_current_user
 from config import (
-    DOWNSTREAM_REFERENCE_ALLOW_ANONYMOUS,
     DOWNSTREAM_REFERENCE_MAX_CONCURRENT_TASKS,
     DOWNSTREAM_REFERENCE_MAX_PAGES,
     DOWNSTREAM_REFERENCE_MAX_REQUESTS_PER_DAY,
     DOWNSTREAM_REFERENCE_MAX_UPLOAD_MB,
-    DOWNSTREAM_REFERENCE_REQUIRE_AUTH,
     DOWNSTREAM_REFERENCE_UPLOAD_DIR,
 )
 
@@ -46,19 +43,6 @@ def _require_session_id():
     if not session_id:
         return None, (jsonify({"error": "Missing downstream reference session id"}), 400)
     return session_id, None
-
-
-def _get_request_user():
-    return get_current_user()
-
-
-def _enforce_access(session_id: str):
-    user = _get_request_user()
-    if DOWNSTREAM_REFERENCE_REQUIRE_AUTH and user is None:
-        return None, (jsonify({"error": "Authentication required"}), 401)
-    if user is None and not DOWNSTREAM_REFERENCE_ALLOW_ANONYMOUS:
-        return None, (jsonify({"error": "Anonymous uploads are disabled"}), 403)
-    return user, None
 
 
 def _row_to_task_payload(row):
@@ -108,9 +92,6 @@ def queue_pdf_extraction():
     session_id, error_response = _require_session_id()
     if error_response:
         return error_response
-    user, access_error = _enforce_access(session_id)
-    if access_error:
-        return access_error
 
     if 'file' not in request.files:
         return jsonify({"error": "No file part in the request"}), 400
@@ -125,10 +106,9 @@ def queue_pdf_extraction():
     if request.content_length and request.content_length > MAX_UPLOAD_BYTES:
         return jsonify({"error": f"File too large. Maximum allowed size is {DOWNSTREAM_REFERENCE_MAX_UPLOAD_MB} MB."}), 413
 
-    requester_user_id = int(user["id"]) if user else None
     recent_submission_count = count_recent_submissions(
         session_id=session_id,
-        user_id=requester_user_id,
+        user_id=None,
     )
     if recent_submission_count >= DOWNSTREAM_REFERENCE_MAX_REQUESTS_PER_DAY:
         return jsonify({
@@ -138,7 +118,7 @@ def queue_pdf_extraction():
 
     active_submission_count = count_active_submissions(
         session_id=session_id,
-        user_id=requester_user_id,
+        user_id=None,
     )
     if active_submission_count >= DOWNSTREAM_REFERENCE_MAX_CONCURRENT_TASKS:
         return jsonify({
@@ -174,7 +154,7 @@ def queue_pdf_extraction():
         file_sha256 = sha256_hash.hexdigest()
 
         submission_id = create_submission(
-            user_id=requester_user_id,
+            user_id=None,
             session_id=session_id,
             source_file=filename,
             category='',
@@ -215,11 +195,8 @@ def get_task_status(task_id):
     session_id, error_response = _require_session_id()
     if error_response:
         return error_response
-    user, access_error = _enforce_access(session_id)
-    if access_error:
-        return access_error
 
-    row = get_submission_for_requester(task_id, session_id, int(user["id"]) if user else None)
+    row = get_submission_for_requester(task_id, session_id, None)
     if row is None:
         return jsonify({"error": "Task not found"}), 404
 
@@ -231,11 +208,8 @@ def cancel_task(task_id):
     session_id, error_response = _require_session_id()
     if error_response:
         return error_response
-    user, access_error = _enforce_access(session_id)
-    if access_error:
-        return access_error
 
-    row = cancel_submission(task_id, session_id, int(user["id"]) if user else None)
+    row = cancel_submission(task_id, session_id, None)
     if row is None:
         return jsonify({"error": "Task not found"}), 404
     return jsonify(_row_to_task_payload(row))

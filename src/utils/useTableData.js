@@ -1,40 +1,82 @@
-import { ref, computed, watch } from 'vue'
-import { fetchTableData, fuzzySearch } from '../api/api.js'
+import { ref, shallowRef, computed, unref } from 'vue'
+import { fetchTableData, fetchHeatmapLight } from '../api/api.js'
 
-/**
- * 通用表格数据 composable - API 版本
- * 从后端 API 获取数据，支持搜索和模糊搜索 (RapidFuzz)
- *
- * @param {string} tableName - 表名 (如 'sigs', 'higs', 'migs', 'vigs', 'others')
- */
-export function useTableData(tableName) {
-  const allData = ref([])
+
+export function useTableData(tableName, requestedFieldsSource = null, lockedSearchColumnsSource = null) {
+  const tableData = shallowRef([])
+  const heatmapData = shallowRef({})
+
   const searchText = ref('')
   const searchColumn = ref('')
+  const activeFilters = ref({})
+
+  const sortBy = ref('')
+  const sortOrder = ref('')
+
+  const pagination = ref({
+    page: 1,
+    rowsPerPage: 20,
+    rowsNumber: 0
+  })
+  const lastPerPage = ref(null)
+
   const isLoading = ref(false)
+  const isChartLoading = ref(false)
   const error = ref(null)
-  const fuzzyMatchedIds = ref(null) // null = 不使用模糊过滤; Set = 使用模糊过滤
 
-  // 防抖定时器
-  let fuzzyTimer = null
+  const normalizeFilters = (filters) => {
+    const normalized = {}
+    Object.entries(filters || {}).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        const cleaned = value
+          .filter(item => item !== null && item !== undefined && item !== '')
+          .map(item => String(item))
+        if (cleaned.length) {
+          normalized[key] = cleaned
+        }
+      }
+    })
+    return normalized
+  }
 
-  const loadData = async () => {
+  const getRequestedFields = () => {
+    const rawFields = unref(requestedFieldsSource)
+    if (!Array.isArray(rawFields)) {
+      return []
+    }
+    return [...new Set(rawFields.map(field => String(field).trim()).filter(Boolean))]
+  }
+
+  const loadTableData = async () => {
     isLoading.value = true
     error.value = null
     try {
-      // 从 API 获取全部数据 (per_page=0 表示不分页)
+      const q = searchText.value
+      const col = searchColumn.value === '__ALL__' ? '' : searchColumn.value
+      const lsc = unref(lockedSearchColumnsSource)
+      const searchCols = Array.isArray(lsc) ? lsc : []
+
       const result = await fetchTableData(tableName, {
-        page: 1,
-        perPage: 0,
-        q: '',
-        column: '',
+        page: pagination.value.page,
+        perPage: pagination.value.rowsPerPage,
+        q: q,
+        column: col,
+        searchColumns: searchCols,
+        sortBy: sortBy.value,
+        sortOrder: sortOrder.value,
+        filters: normalizeFilters(activeFilters.value),
+        fields: getRequestedFields(),
       })
 
-      // 添加唯一 key (使用 row_id) 保持与旧版兼容
-      allData.value = result.data.map((item) => ({
+      tableData.value = result.data.map((item) => ({
         key: String(item.row_id),
         ...item,
       }))
+
+      pagination.value.rowsNumber = result.total || 0
+      pagination.value.page = result.page || 1
+      pagination.value.rowsPerPage = result.per_page ?? pagination.value.rowsPerPage
+      lastPerPage.value = result.per_page ?? pagination.value.rowsPerPage
     } catch (err) {
       error.value = err
       console.error(`[useTableData] Error loading ${tableName}:`, err)
@@ -43,99 +85,50 @@ export function useTableData(tableName) {
     }
   }
 
-  // 当 searchText 变化时，先尝试本地 includes 过滤
-  // 如果本地过滤结果为 0，则调用后端 fuzzy-search 获取 matched_ids
-  watch(searchText, (val) => {
-    if (fuzzyTimer) clearTimeout(fuzzyTimer)
+  const loadHeatmapData = async () => {
+    isChartLoading.value = true
+    try {
+      const q = searchText.value
+      const col = searchColumn.value === '__ALL__' ? '' : searchColumn.value
+      const lsc = unref(lockedSearchColumnsSource)
+      const searchCols = Array.isArray(lsc) ? lsc : []
 
-    if (!val) {
-      fuzzyMatchedIds.value = null
-      return
+      const result = await fetchHeatmapLight(tableName, {
+        q: q,
+        column: col,
+        searchColumns: searchCols,
+        filters: normalizeFilters(activeFilters.value),
+      })
+      heatmapData.value = result || {}
+    } catch (err) {
+      console.error(`[useTableData] Error loading heatmap ${tableName}:`, err)
+    } finally {
+      isChartLoading.value = false
     }
+  }
 
-    // 先检查本地 includes 是否有结果
-    const needle = val.toLowerCase()
-    const localResults = allData.value.filter((item) => {
-      if (searchColumn.value && item[searchColumn.value] != null) {
-        return item[searchColumn.value].toString().toLowerCase().includes(needle)
-      }
-      return Object.keys(item).some(
-        (key) =>
-          item[key] != null &&
-          item[key].toString().toLowerCase().includes(needle),
-      )
-    })
+  const loadData = async () => {
+    await Promise.all([loadTableData(), loadHeatmapData()])
+  }
 
-    if (localResults.length > 0) {
-      // 本地有结果，不需要 fuzzy
-      fuzzyMatchedIds.value = null
-      return
-    }
-
-    // 本地无结果，启用 fuzzy 搜索 (防抖 400ms)
-    fuzzyTimer = setTimeout(async () => {
-      try {
-        const result = await fuzzySearch(val, {
-          table: tableName,
-          column: searchColumn.value || '',
-          threshold: 60,
-        })
-        if (result.matched_ids && result.matched_ids[tableName]) {
-          fuzzyMatchedIds.value = new Set(
-            result.matched_ids[tableName].map(String)
-          )
-        } else {
-          fuzzyMatchedIds.value = new Set() // 空结果
-        }
-      } catch (err) {
-        console.error('[useTableData] Fuzzy search error:', err)
-        fuzzyMatchedIds.value = null
-      }
-    }, 400)
-  })
-
-  const filteredDataSource = computed(() => {
-    if (!searchText.value) return allData.value
-
-    const needle = searchText.value.toLowerCase()
-
-    // 先尝试本地 includes 过滤
-    const localResults = allData.value.filter((item) => {
-      if (searchColumn.value && item[searchColumn.value] != null) {
-        return item[searchColumn.value]
-          .toString()
-          .toLowerCase()
-          .includes(needle)
-      }
-      return Object.keys(item).some(
-        (key) =>
-          item[key] != null &&
-          item[key].toString().toLowerCase().includes(needle),
-      )
-    })
-
-    // 如果本地有结果，直接返回
-    if (localResults.length > 0) {
-      return localResults
-    }
-
-    // 如果有 fuzzy matched IDs，使用它们过滤
-    if (fuzzyMatchedIds.value && fuzzyMatchedIds.value.size > 0) {
-      return allData.value.filter((item) =>
-        fuzzyMatchedIds.value.has(String(item.row_id))
-      )
-    }
-
-    // 什么都没有
-    return []
-  })
+  const filteredDataSource = computed(() => tableData.value)
 
   return {
     searchText,
     searchColumn,
-    filteredDataSource,
+    activeFilters,
+    pagination,
+    lastPerPage,
+    sortBy,
+    sortOrder,
+    filteredDataSource, // Only the current page data is exposed
+    heatmapData, // Data set used for charts
     loadData,
+    loadTableData,
+    loadHeatmapData,
     isLoading,
+    isChartLoading,
     error,
+    normalizeFilters,
   }
 }

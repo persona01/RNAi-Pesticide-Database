@@ -348,7 +348,7 @@ const retryAssistantQuery = async (sessionId, query) => {
 }
 
 const buildAssistantMessage = (response) => {
-  const content = response?.content || response?.choices?.[0]?.message?.content || ''
+  const content = response?.content || response?.answer || response?.text || response?.choices?.[0]?.message?.content || ''
   const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
   const parts = []
 
@@ -439,7 +439,7 @@ const handleSearch = async () => {
   } catch (error) {
     appendMessageToSession(sessionId, {
       role: 'assistant',
-      content: ERROR_MESSAGE,
+      content: error?.response?.data?.error || ERROR_MESSAGE,
       error: true,
       retryQuery: query,
     })

@@ -1,5 +1,8 @@
 <template>
   <div class="pest-chart-container">
+    <q-inner-loading :showing="loading">
+      <q-spinner-gears size="50px" color="primary" />
+    </q-inner-loading>
     <div ref="chartRef" class="chart-wrapper"></div>
   </div>
 </template>
@@ -7,26 +10,48 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import * as echarts from 'echarts'
-import { fetchPestStats } from '../../api/api.js'
 
-// 响应式数据：害虫统计数据
-const pestData = ref([])
+const props = defineProps({
+  data: {
+    type: Array,
+    default: () => [],
+  },
+  clockwise: {
+    type: Boolean,
+    default: false,
+  },
+  dataLoader: {
+    type: Function,
+    default: null,
+  },
+  perfLabel: {
+    type: String,
+    default: 'SunburstChart',
+  },
+})
 
-// 图表实例
-const chartRef = ref(null)
-let chartInstance = null
-
-// 从后端 API 加载统计数据
-const loadDataFiles = async () => {
-  try {
-    const result = await fetchPestStats()
-    pestData.value = result.data || []
-  } catch (error) {
-    console.error('Error loading pest stats:', error)
-  }
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
+const logPerf = (label, startTime) => {
+  const duration = now() - startTime
+  console.log(`[SunburstChart][perf] ${label}: ${duration.toFixed(1)}ms`)
 }
 
-// 防抖函数
+let pestData = []
+
+const chartRef = ref(null)
+const loading = ref(false)
+let chartInstance = null
+let isMounted = false
+
+const syncData = () => {
+  pestData = Array.isArray(props.data) ? props.data : []
+}
+
+const syncLoadedData = (payload) => {
+  const rows = Array.isArray(payload) ? payload : payload?.data
+  pestData = Array.isArray(rows) ? rows : []
+}
+
 const debounce = (func, wait) => {
   let timeout
   return function executedFunction(...args) {
@@ -39,26 +64,27 @@ const debounce = (func, wait) => {
   }
 }
 
-// 监听窗口大小变化，重绘图表（使用防抖）
 const handleResize = debounce(() => {
   if (chartInstance) {
     chartInstance.resize()
   }
 }, 300)
 
-// 初始化图表
 const initChart = () => {
+  const start = now()
   if (!chartRef.value) return;
   if (chartRef.value.clientWidth === 0 || chartRef.value.clientHeight === 0) return;
   
   if (chartInstance) echarts.dispose(chartInstance);
   chartInstance = echarts.init(chartRef.value);
 
-  // 对数据进行排序，确保颜色梯度与占比对应（从低到高）
-  const sortedData = [...pestData.value].sort((a, b) => a.value - b.value);
-  if (sortedData.length === 0) return;
+  const sortedData = [...pestData].sort((a, b) => a.value - b.value);
+  if (sortedData.length === 0) {
+    chartInstance.clear()
+    logPerf('chart skipped because data is empty', start)
+    return;
+  }
 
-  // 动态生成色彩：从紫（占比低）到红（占比高）
   const colorCount = sortedData.length;
   const colorPalette = sortedData.map((item, index) => {
     const ratio = index / (colorCount - 1 || 1);
@@ -66,38 +92,36 @@ const initChart = () => {
     return `hsl(${hue}, 70%, 65%)`;
   });
 
-  // 设置等差数列高度
-  // 基准值和步长，确保视觉上错落有致
+
   const baseHeight = 20;
   const step = 4;
   const maxValue = baseHeight + colorCount * step + 5;
-  
-  // 动态生成透明图层
+
   const pieSeriesList = sortedData.map((d, i) => {
-    const currentVal = baseHeight + i * step; // 当前这根柱子的高度值
-    // 精确计算该柱子在极坐标画布上达到外圈的百分比
+    const currentVal = baseHeight + i * step; // Height value for the current bar
+
     const radiusPct = 15 + (currentVal / maxValue) * (80 - 15);
     
     return {
       type: 'pie',
       silent: true,
-      radius: ['15%', `${radiusPct}%`], // 外圈半径正好卡在当前这根柱子的顶部
-      clockwise: false,
+      radius: ['15%', `${radiusPct}%`], // Outer radius positioned at the top of the current bar
+      clockwise: props.clockwise,
       startAngle: 90,
       data: sortedData.map((item, index) => ({
-        value: 1, // 确保角度均分对齐
+        value: 1, // Keep angles evenly aligned
         name: item.name,
         realValue: item.value,
         itemStyle: { color: 'transparent' },
         labelLine: {
-          show: index === i, // 只有索引对上的那条数据才显示连线，确保只引出一条线
+          show: index === i, // Only the matching slice shows the connector line
           lineStyle: { color: colorPalette[index] },
           smooth: 0.2,
           length: 15,
           length2: 10
         },
         label: {
-          show: index === i, // 只有索引对上的那条数据才显示文字
+          show: index === i, // Only the matching slice shows the label
           position: 'outside',
           color: '#333',
           formatter: `{b|${item.name}}`,
@@ -110,12 +134,12 @@ const initChart = () => {
   });
   
   const option = {
-    // 极坐标系设置
+
     angleAxis: {
       type: 'category',
       data: sortedData.map(d => d.name),
       startAngle: 90,
-      clockwise: false, // 逆时针排列
+      clockwise: props.clockwise,
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: { show: false }
@@ -139,12 +163,12 @@ const initChart = () => {
     },
     series: [
       {
-        // 核心视觉层：使用极坐标柱状图实现等宽等差扇形
+
         type: 'bar',
         name: 'Pest Order Diversity',
         coordinateSystem: 'polar',
         data: sortedData.map((d, i) => ({
-          value: baseHeight + i * step, // 高度为等差数列
+          value: baseHeight + i * step, // Height follows an arithmetic progression
           name: d.name,
           itemStyle: {
             color: colorPalette[i],
@@ -153,7 +177,7 @@ const initChart = () => {
             borderWidth: 2
           }
         })),
-        barCategoryGap: '0%', // 固定宽度（扇形）
+        barCategoryGap: '0%', // Fixed width for the fan-like bars
         emphasis: {
           itemStyle: {
             shadowBlur: 10,
@@ -166,38 +190,70 @@ const initChart = () => {
   };
 
   chartInstance.setOption(option);
+  logPerf('chart rendered', start)
 }
 
-// 监听数据变化，动态更新图表
-watch(pestData, () => {
+const refreshFromProps = async () => {
+  await nextTick()
+  syncData()
   initChart();
-}, { deep: true });
+}
 
-// 组件挂载时初始化图表
-onMounted(async () => {
-  setTimeout(async () => {
+const refreshFromLoader = async () => {
+  if (!props.dataLoader) {
+    return refreshFromProps()
+  }
+
+  const start = now()
+  loading.value = true
+  try {
+    const payload = await props.dataLoader()
+    if (!isMounted) return
+    syncLoadedData(payload)
     await nextTick()
     initChart()
-    loadDataFiles()
+    logPerf(`${props.perfLabel} data loaded`, start)
+  } catch (err) {
+    console.error(`[${props.perfLabel}] Failed to load chart data:`, err)
+    pestData = []
+    initChart()
+    logPerf(`${props.perfLabel} data failed`, start)
+  } finally {
+    if (isMounted) {
+      loading.value = false
+    }
+  }
+}
+
+onMounted(async () => {
+  isMounted = true
+  const start = now()
+  setTimeout(async () => {
+    await nextTick()
+    refreshFromLoader()
     
     window.addEventListener('resize', handleResize)
   }, 100)
+  nextTick(() => {
+    logPerf('component mounted', start)
+  })
 })
 
-// 组件卸载时清理事件监听器
+watch(() => props.data, () => {
+  if (!props.dataLoader) {
+    refreshFromProps()
+  }
+})
+
 onUnmounted(() => {
+  isMounted = false
   window.removeEventListener('resize', handleResize)
   if (chartInstance) {
     echarts.dispose(chartInstance)
   }
 })
 
-// 暴露数据更新接口
 defineExpose({
-  updatePestData: (newData) => {
-    pestData.value = newData
-  },
-  loadDataFiles,
   resize: handleResize,
   reinitChart: () => {
     setTimeout(() => {

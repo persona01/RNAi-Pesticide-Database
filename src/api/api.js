@@ -4,10 +4,10 @@ import axios from 'axios'
 export const api = axios.create({
     baseURL: '/api',
     timeout: 15000,
-    withCredentials: true,
 })
 
 const DOWNLOAD_TIMEOUT = 120000
+const HEATMAP_TIMEOUT = 60000
 
 export async function fetchTableData(table, { page = 1, perPage = 20, q = '', column = '', searchColumns = [], sortBy = '', sortOrder = '', filters = {}, fields = [] } = {}) {
     const res = await api.get(`/${table}`, {
@@ -41,6 +41,7 @@ export async function fetchTableFacets(table, columns = []) {
 
 export async function fetchHeatmapLight(table, { q = '', column = '', searchColumns = [], filters = {} } = {}) {
     const res = await api.get(`/${table}/heatmap_light`, {
+        timeout: HEATMAP_TIMEOUT,
         params: {
             q,
             column,
@@ -152,27 +153,6 @@ export async function downloadTableData(table, format, { q = '', column = '', so
     window.URL.revokeObjectURL(url)
 }
 
-export async function fetchAuthState() {
-    const res = await api.get('/auth/me')
-    return res.data
-}
-
-export async function registerUser({ email, password }) {
-    const res = await api.post('/auth/register', { email, password })
-    return res.data
-}
-
-export async function loginWithPassword({ email, password }) {
-    const res = await api.post('/auth/login', { email, password })
-    return res.data
-}
-
-export async function logoutAuth() {
-    const res = await api.post('/auth/logout')
-    return res.data
-}
-
-
 export async function sendAiChatMessage(messages) {
 
     const res = await api.post('/ai/chat', { messages }, { timeout: 60000 })
@@ -184,4 +164,3 @@ export async function highlightSequence(rna_seq, mrna_seq) {
     const res = await api.post('/highlight_sequence', { rna_seq, mrna_seq })
     return res.data
 }
-

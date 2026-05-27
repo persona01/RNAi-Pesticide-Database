@@ -37,3 +37,16 @@ description: 自动执行权限与数据操作规范
 - **数据同步**：涉及将 AI 提取结果大规模写入生产数据库的行为。
 
 // 准则：除数据库增删改查外的开发指令均可 SafeToAutoRun；涉及数据的操作需先展示代码。
+
+
+# Failure Handling Notes
+
+When a change or command fails, treat the failure as a tool or environment issue first, not as a code bug.
+
+- `apply_patch` may fail with `windows sandbox: setup refresh failed`; retry with a smaller patch or switch to a minimal direct text edit.
+- PowerShell may block `profile.ps1` or `npm.ps1`; prefer `cmd /c ...` for build, git, and npm commands when script execution is blocked.
+- If `npm run build` fails in PowerShell with execution-policy errors, rerun through `cmd /c npm run build`.
+- If a command is wrapped in PowerShell and variables are being mangled, move the whole command to `cmd /c` or use a small Python one-liner.
+- Prefer editing the smallest possible block first; do not rewrite unrelated sections when a one-line change is enough.
+- Verify the exact target block before replacing text; if a patch misses, inspect the file snippet and retry with the exact current content.
+- After a successful fix, confirm the result with a narrow readback command instead of re-running the whole workflow.

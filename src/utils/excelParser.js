@@ -1,4 +1,4 @@
-// 文件路径：src/utils/excelParser.js
+
 import * as XLSX from 'xlsx'
 
 export function parseExcel(file) {

@@ -1,11 +1,11 @@
 <template>
   <q-page class="home-page">
-    <!-- 主视觉区域 -->
+    
     <section class="hero">
     <!-- Left Top Chart -->
-    <div class="hero-chart-container left-top gt-sm">
+      <div class="hero-chart-container left-top gt-sm">
       <h3 class="chart-title text-uppercase">Statistics</h3>
-      <div class="chart-row" v-for="item in heroChartData" :key="item.label">
+      <div class="chart-row" v-for="item in leftTopChartData" :key="item.label">
         <div class="chart-label">{{ item.label }}</div>
         <div class="chart-bar-area">
           <div class="chart-bar" :style="{ width: item.width }"></div>
@@ -17,7 +17,7 @@
     <!-- Right Bottom Chart -->
     <div class="hero-chart-container right-bottom gt-sm">
        <div class="chart-rows-wrapper">
-          <div class="chart-row reverse" v-for="item in heroChartData" :key="'r-'+item.label">
+          <div class="chart-row reverse" v-for="item in rightBottomChartData" :key="'r-'+item.label">
             <div class="chart-bar-area reverse">
               <span class="chart-value">{{ item.count }}</span>
               <div class="chart-bar" :style="{ width: item.width }"></div>
@@ -119,23 +119,21 @@
       </div>
     </section>
 
-    <!-- 物种区域和图表区域 -->
-<section class="species-and-chart q-py-xl">
+    
+    <section class="species-and-chart q-py-xl" ref="speciesSectionRef">
   <div class="container">
     <div class="section-title text-center q-mb-xl">
       <h2 class="text-h4 text-weight-bold" style="margin-bottom: 20px; color: #1b5e20;">Pest Species & Distribution</h2>
       <p style="margin-bottom: 30px" class="text-grey">Database covers diverse agricultural pests with RNAi solutions</p>
     </div>
 
-    <!-- 物种卡片网格 - 一行显示 -->
-    <div class="species-grid row q-col-gutter-md q-mb-lg">
+    <div v-if="speciesSectionReady" class="species-grid row q-col-gutter-md q-mb-lg">
       <div
-        v-for="(specie, index) in species"
+        v-for="specie in species"
         :key="specie.name"
         class="col"
       >
         <div class="species-card bg-grey-1 shadow-3 rounded-borders overflow-hidden column">
-          <!-- 物种图片轮播 -->
           <q-carousel
             v-model="specie.currentSlide"
             animated
@@ -157,6 +155,8 @@
                 :src="img"
                 :alt="`${specie.name} image ${imgIndex + 1}`"
                 class="species-svg"
+                loading="lazy"
+                decoding="async"
               />
             </q-carousel-slide>
           </q-carousel>
@@ -171,43 +171,68 @@
         </div>
       </div>
     </div>
+    <div
+      v-else
+      class="species-loading-placeholder flex flex-center q-mb-lg"
+    >
+      <div class="text-center text-grey-6">
+        <q-spinner-gears size="42px" color="primary" />
+        <div class="q-mt-md">Loading pest species section...</div>
+      </div>
+    </div>
 
-    <!-- 害虫分布图表与分布图 -->
+    
     <div class="row q-col-gutter-lg q-mb-xl">
       <div class="col-12 col-md-6">
         <div class="chart-container" style="width: 100%;">
-          <PestDistributionChart ref="pestChart" />
+          <template v-if="distributionChartReady">
+            <PestDistributionChart
+              :data-loader="fetchPestStats"
+              perf-label="PestDistributionChart"
+            />
+          </template>
+          <div v-else class="flex flex-center full-width full-height text-grey-6">
+            Loading distribution chart...
+          </div>
         </div>
       </div>
       <div class="col-12 col-md-6">
-        <div class="chart-container flex flex-center" style="overflow: hidden; width: 100%;">
-          <img 
-            src="/picture/PestDistribution.svg" 
-            alt="Pest Distribution Map" 
-            class="clickable-chart"
-            style="max-width: 100%; max-height: 750px; transform: scale(1.5); transform-origin: center; cursor: pointer;" 
-            @click="openLightbox('/picture/PestDistribution.svg')"
-          />
+        <div class="chart-container" style="width: 100%;">
+          <template v-if="distributionChartReady">
+            <GeneDistributionChart
+              :data-loader="fetchGeneStats"
+              :clockwise="true"
+              perf-label="GeneDistributionChart"
+            />
+          </template>
+          <div v-else class="flex flex-center full-width full-height text-grey-6">
+            Loading gene distribution chart...
+          </div>
         </div>
       </div>
     </div>
     
-    <!-- 全局关系桑基图 -->
+    
     <div class="row">
       <div class="col-12">
         <div class="section-title text-center q-mb-lg">
           <h2 class="text-h4 text-weight-bold" style="margin-bottom: 20px; color: #1b5e20;">Data Relationship Flow</h2>
           <p class="text-grey">Explore correlations across specific properties via interactive sankey</p>
         </div>
-        <div class="chart-container" style="height: auto; min-height: 600px;">
-          <PestSankeyChart />
+        <div class="chart-container" style="height: auto; min-height: 600px;" ref="sankeySectionRef">
+          <template v-if="sankeyChartReady">
+            <PestSankeyChart />
+          </template>
+          <div v-else class="flex flex-center full-width full-height text-grey-6" style="min-height: 600px;">
+            Loading relationship chart...
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-    <!-- 页脚 -->
+    
     <footer class="bg-dark text-white q-pt-xl q-pb-lg">
       <div class="container">
         <div class="footer-content row q-col-gutter-xl q-mb-lg">
@@ -270,34 +295,86 @@
 </template>
 
 <script>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed, defineAsyncComponent, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
-import PestDistributionChart from '../../components/charts/sunburst.vue';
-import PestSankeyChart from '../../components/charts/sankey.vue';
 import CardSwitch from '../../components/CardSwitch.vue';
 import { useHomeSearch } from './useHomeSearch';
-import { fetchPestStats } from '../../api/api.js';
+import { fetchHomeStats, fetchPestStats, fetchGeneStats } from '../../api/api.js';
 import { 
   stats, species as staticSpecies, visualizations, publications, industryTrends, 
   features, footerLinks, tollsLinks, 
-  rnaFeatures, chemicalFeatures, methods, searchColumns, heroChartData 
+  rnaFeatures, chemicalFeatures, methods, searchColumns
 } from './home-static-data';
+
+const createTimedAsyncComponent = (name, loader) =>
+  defineAsyncComponent(async () => {
+    const start = now();
+    console.log(`[HomePage][perf] ${name} chunk load started`);
+    try {
+      const component = await loader();
+      logPerf(`${name} chunk loaded`, start);
+      return component;
+    } catch (error) {
+      logPerf(`${name} chunk failed`, start);
+      throw error;
+    }
+  });
+
+const PestDistributionChart = createTimedAsyncComponent(
+  'PestDistributionChart',
+  () => import('../../components/charts/sunburst.vue'),
+);
+const GeneDistributionChart = createTimedAsyncComponent(
+  'GeneDistributionChart',
+  () => import('../../components/charts/sunburst.vue'),
+);
+const PestSankeyChart = createTimedAsyncComponent(
+  'PestSankeyChart',
+  () => import('../../components/charts/sankey.vue'),
+);
+
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const logPerf = (label, startTime) => {
+  const duration = now() - startTime;
+  console.log(`[HomePage][perf] ${label}: ${duration.toFixed(1)}ms`);
+};
 
 export default {
   name: 'HomePage',
   components: {
     PestDistributionChart,
+    GeneDistributionChart,
     PestSankeyChart,
     CardSwitch
   },
   setup() {
     const router = useRouter();
-    const pestChart = ref(null);
     const cardSwitch = ref(null);
     const carouselSlide = ref(0);
     const imageDialogVisible = ref(false);
     const currentImage = ref('');
     const imagePath = ref('/picture/rna_pesticide_mechanism.png');
+    const speciesSectionRef = ref(null);
+    const speciesSectionReady = ref(false);
+    const sankeySectionRef = ref(null);
+    const distributionChartReady = ref(false);
+    const sankeyChartReady = ref(false);
+    const sectionObservers = [];
+    const pageStart = now();
+    const leftTopChartData = ref([
+      { label: 'Target Pest', count: 0, width: '20%' },
+      { label: 'Pest Order', count: 0, width: '20%' },
+      { label: 'Target Gene', count: 0, width: '20%' },
+      { label: 'Entry', count: 0, width: '20%' },
+      { label: 'Reference', count: 0, width: '20%' }
+    ]);
+    const rightBottomChartData = ref([
+      { label: 'SIGS', count: 0, width: '20%' },
+      { label: 'HIGS', count: 0, width: '20%' },
+      { label: 'MIGS', count: 0, width: '20%' },
+      { label: 'VIGS', count: 0, width: '20%' },
+      { label: 'Others', count: 0, width: '20%' }
+    ]);
 
     // Lightbox for PestDistribution.svg
     const lightboxVisible = ref(false);
@@ -327,12 +404,93 @@ export default {
     // CardSwitch is now static, so we can just use a default route or handle search locally
     const currentCardTitle = ref('SIGS');
 
+    const chartWidthFromCount = (count, maxCount) => {
+      if (!maxCount || maxCount <= 0) return '20%';
+      const minWidth = 20;
+      const maxWidth = 85;
+      const ratio = Math.max(0, Math.min(count / maxCount, 1));
+      return `${Math.round(minWidth + ratio * (maxWidth - minWidth))}%`;
+    };
+
+    const applyHomeStats = (payload) => {
+      if (!payload) return;
+
+      if (Array.isArray(payload.leftTopChartData) && payload.leftTopChartData.length) {
+        leftTopChartData.value = payload.leftTopChartData.map((item) => ({
+          ...item,
+          width: item.width || '20%',
+        }));
+      }
+
+      if (Array.isArray(payload.rightBottomChartData) && payload.rightBottomChartData.length) {
+        rightBottomChartData.value = payload.rightBottomChartData.map((item) => ({
+          ...item,
+          width: item.width || '20%',
+        }));
+      }
+
+      if (Array.isArray(payload.speciesData) && payload.speciesData.length) {
+        const speciesCounts = new Map(payload.speciesData.map((item) => [item.name, item.value]));
+        species.value = staticSpecies.map((item) => {
+          const matched = speciesCounts.get(item.name);
+          if (typeof matched === 'number') {
+            return { ...item, count: `${matched} species` };
+          }
+
+          if (item.name !== 'Other') {
+            return { ...item, count: '0 species' };
+          }
+
+          const otherCount = payload.speciesData
+            .filter((entry) => !['Lepidoptera', 'Coleoptera', 'Hemiptera', 'Thysanoptera'].includes(entry.name))
+            .reduce((sum, entry) => sum + Number(entry.value || 0), 0);
+          return { ...item, count: `${otherCount} species` };
+        });
+      }
+    };
+
+    const loadHomeStats = async () => {
+      const start = now();
+      console.log('[HomePage][perf] homepage stats request started');
+      try {
+        const data = await fetchHomeStats();
+        applyHomeStats(data);
+        logPerf('homepage stats request finished', start);
+      } catch (err) {
+        console.error('Failed to load homepage stats:', err);
+        logPerf('homepage stats request failed', start);
+      }
+    };
+
+    const observeOnce = (targetRef, readyRef) => {
+      if (!targetRef.value) return;
+
+      if (typeof IntersectionObserver === 'undefined') {
+        readyRef.value = true;
+        console.log('[HomePage][perf] IntersectionObserver unavailable, chart activated immediately');
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          readyRef.value = true;
+          console.log('[HomePage][perf] lazy section became visible and is now rendering');
+          observer.disconnect();
+        }
+      }, {
+        rootMargin: '200px 0px',
+      });
+
+      observer.observe(targetRef.value);
+      sectionObservers.push(observer);
+    };
+
     const goToSearchPage = () => {
       // For the search input on the hero section
       let path = '/potential-target-genes'; // default fallback
       if (searchKeyword.value) {
           // You might want to handle global search here instead
-          path = `/potential-target-genes?q=${searchKeyword.value}`;
+          path = `/potential-target-genes?search=${encodeURIComponent(searchKeyword.value.trim())}`;
       }
       router.push(path);
     };
@@ -348,56 +506,33 @@ export default {
 
     const species = ref(staticSpecies.map(s => ({ ...s })));
 
-    const loadSpeciesStats = async () => {
-      try {
-        const res = await fetchPestStats();
-        if (res && res.data) {
-          const apiData = res.data; // Array<{name: string, value: number}>
-          
-          let otherCount = 0;
-          const targetOrders = ['Lepidoptera', 'Coleoptera', 'Hemiptera', 'Thysanoptera'];
-          
-          // Map counts to our categories
-          species.value.forEach(s => {
-            const match = apiData.find(d => d.name === s.name);
-            if (match) {
-              s.count = `${match.value} species`;
-            } else if (s.name !== 'Other') {
-              s.count = '0 species';
-            }
-          });
+    onMounted(() => {
+      console.log('[HomePage][perf] home page mounted');
+      loadHomeStats();
+      observeOnce(speciesSectionRef, speciesSectionReady);
+      observeOnce(speciesSectionRef, distributionChartReady);
+      observeOnce(sankeySectionRef, sankeyChartReady);
 
-          // Calculate "Other"
-          apiData.forEach(d => {
-            if (!targetOrders.includes(d.name)) {
-              otherCount += d.value;
-            }
-          });
-          
-          const otherItem = species.value.find(s => s.name === 'Other');
-          if (otherItem) {
-            otherItem.count = `${otherCount} species`;
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load species stats:', err);
-      }
-    };
+      nextTick(() => {
+        requestAnimationFrame(() => {
+          logPerf('initial render and first paint callback', pageStart);
+        });
+      });
+    });
 
-     onMounted(() => {
-      loadSpeciesStats();
-      // Re-init chart logic
-      setTimeout(() => {
-        if (pestChart.value && typeof pestChart.value.reinitChart === 'function') {
-          pestChart.value.reinitChart();
-        }
-      }, 500);
+    onBeforeUnmount(() => {
+      sectionObservers.forEach((observer) => observer.disconnect());
+      sectionObservers.length = 0;
     });
 
     return {
       // Components refs
       cardSwitch,
-      pestChart,
+      speciesSectionRef,
+      speciesSectionReady,
+      sankeySectionRef,
+      distributionChartReady,
+      sankeyChartReady,
             
       // Static Data
       searchColumns,
@@ -413,7 +548,10 @@ export default {
       chemicalFeatures,
       methods,
       imagePath,
-      heroChartData,
+      leftTopChartData,
+      rightBottomChartData,
+      fetchPestStats,
+      fetchGeneStats,
       
       // Reactive State
       carouselSlide,
@@ -448,7 +586,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-// 定义CSS变量
+
 :root {
   --primary: #3596b7;
   --secondary: #4c8e95;
@@ -459,7 +597,6 @@ export default {
   --light-gray: #f8f9fa;
 }
 
-// 通用样式
 .container {
   width: 100%;
   max-width: 1300px;
@@ -467,9 +604,6 @@ export default {
   padding: 0 20px;
 }
 
-
-
-// Hero 主视觉区域
 .hero {
   position: relative;
   height: 100vh; /* Fill the entire viewport height */
@@ -575,8 +709,7 @@ export default {
   }
 }
 
-// Hero内容容器
-// Hero内容容器
+
 .hero-content-container {
   position: relative;
   z-index: 3;
@@ -820,34 +953,30 @@ export default {
   font-size: 0.85em;
 }
 
-
-// Hero按钮容器
 .hero-button-container {
   display: flex;
   justify-content: flex-end;
 }
 
-// Hero按钮
 .hero-button {
   font-size: 1.2rem;
   padding: 12px 24px;
   border-radius: 30px;
-  text-transform: none; /* 不转换为大写 */
+  text-transform: none; 
   font-weight: bold;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
   border: 2px solid #1b5e20; /* Dark Green border */
   color: #1b5e20; /* Dark Green text */
-  background: transparent; /* 无填充色 */
+  background: transparent; 
 
   &:hover {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
     transform: translateY(-2px);
-    background: rgba(0, 0, 0, 0.05); /* 悬停时轻微的背景色 */
+    background: rgba(0, 0, 0, 0.05); 
   }
 }
 
-// CardSwitch 容器
 .card-switch-container {
   position: absolute;
   top: 40%;
@@ -858,7 +987,6 @@ export default {
   z-index: 3;
 }
 
-// 背景流动动画 - 从左向右循环移动，实现首尾相接效果
 @keyframes flowBackground {
   0% {
     transform: translateX(-50%);
@@ -868,7 +996,6 @@ export default {
   }
 }
 
-// 物种和图表区域
 .species-and-chart {
   /* Transparent to show global background */
   background: transparent;
@@ -886,10 +1013,16 @@ export default {
   align-items: stretch;
 }
 
-// 物种网格
 .species-grid {
   display: flex;
   flex-wrap: nowrap;
+}
+
+.species-loading-placeholder {
+  min-height: 420px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .species-card {
@@ -923,7 +1056,6 @@ export default {
   object-fit: contain;
 }
 
-// 图表容器
 .chart-container {
   height: 500px;
   background: white;
@@ -934,7 +1066,6 @@ export default {
   margin-bottom: 30px;
 }
 
-// 响应式设计
 @media (max-width: 768px) {
   .species-grid {
     flex-wrap: wrap;

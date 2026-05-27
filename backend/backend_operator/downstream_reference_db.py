@@ -217,7 +217,7 @@ def cancel_submission(task_id: int, session_id: str, user_id: int | None) -> dic
             return row_dict
 
         if row_dict["status"] in ("queued", "retrying"):
-            conn.execute(
+            updated = conn.execute(
                 """
                 UPDATE downstream_reference_submissions
                 SET status = 'cancelled',
@@ -227,24 +227,28 @@ def cancel_submission(task_id: int, session_id: str, user_id: int | None) -> dic
                     error_code = 'cancelled',
                     error_message = 'Task cancelled by user before processing started.',
                     updated_at = NOW()
-                WHERE id = %s
+                WHERE id = %s AND status IN ('queued', 'retrying')
+                RETURNING id
                 """,
                 (task_id,),
-            )
-            log_submission(conn, task_id, "cancel", "user", "Task cancelled before processing started.")
+            ).fetchone()
+            if updated is not None:
+                log_submission(conn, task_id, "cancel", "user", "Task cancelled before processing started.")
         else:
-            conn.execute(
+            updated = conn.execute(
                 """
                 UPDATE downstream_reference_submissions
                 SET stage = 'cancelling',
                     error_code = 'cancel_requested',
                     error_message = 'Cancellation requested by user.',
                     updated_at = NOW()
-                WHERE id = %s
+                WHERE id = %s AND status = 'processing'
+                RETURNING id
                 """,
                 (task_id,),
-            )
-            log_submission(conn, task_id, "cancel_request", "user", "Cancellation requested while task was processing.")
+            ).fetchone()
+            if updated is not None:
+                log_submission(conn, task_id, "cancel_request", "user", "Cancellation requested while task was processing.")
 
         updated_row = conn.execute(
             "SELECT * FROM downstream_reference_submissions WHERE id = %s",
@@ -318,7 +322,8 @@ def count_active_submissions(*, session_id: str, user_id: int | None) -> int:
 def claim_next_submission() -> dict[str, Any] | None:
     conn = get_downstream_reference_db()
     try:
-        conn.execute("BEGIN")
+        # psycopg opens a transaction implicitly on first statement, so the
+        # explicit BEGIN is unnecessary and only triggers transaction warnings.
         row = conn.execute(
             """
             SELECT *

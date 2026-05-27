@@ -58,7 +58,7 @@ export default defineConfig((ctx) => {
       allowedHosts: ['vscode.lumoxuan.cn'],
       proxy: {
         '/api': {
-          target: 'http://localhost:5000',
+          target: 'http://localhost:5001',
           changeOrigin: true,
         },
       },

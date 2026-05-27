@@ -180,15 +180,15 @@ FROM sigs WHERE "Experimental Environment" LIKE '%Field%';
 **Q**: Others 表中通过注射 (Injection) 方式施用的实验有多少条？  
 **SQL**:
 ```sql
-SELECT COUNT(*) FROM others WHERE "Application Method" = 'Injection';
+SELECT COUNT(*) FROM sigs WHERE "Delivery Material" = 'Injection';
 ```
 
 **Q**: Others 表中各施用方法的记录数量分布是怎样的？  
 **SQL**:
 ```sql
-SELECT "Application Method", COUNT(*) AS cnt
-FROM others WHERE "Application Method" IS NOT NULL AND "Application Method" != ''
-GROUP BY "Application Method" ORDER BY cnt DESC;
+SELECT "Delivery Material", COUNT(*) AS cnt
+FROM sigs WHERE "Delivery Material" IS NOT NULL AND "Delivery Material" != ''
+GROUP BY "Delivery Material" ORDER BY cnt DESC;
 ```
 
 ---

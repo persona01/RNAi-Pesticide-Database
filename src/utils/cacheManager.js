@@ -1,13 +1,7 @@
-/**
- * 缓存管理工具
- * 用于在页面切换时清理缓存以提升运行速度
- */
 
-// 存储定时器引用以便清理
 const timeouts = new Set();
 const intervals = new Set();
 
-// 重写 setTimeout 和 setInterval 以便管理
 const originalSetTimeout = window.setTimeout;
 const originalClearTimeout = window.clearTimeout;
 const originalSetInterval = window.setInterval;
@@ -35,7 +29,6 @@ window.clearInterval = function(intervalId) {
   intervals.delete(intervalId);
 };
 
-// 提供清理所有定时器的方法
 window.clearAllTimeouts = function() {
   timeouts.forEach(id => originalClearTimeout(id));
   timeouts.clear();
@@ -44,14 +37,11 @@ window.clearAllTimeouts = function() {
   intervals.clear();
 };
 
-/**
- * 清理缓存和释放内存
- */
+
 export function clearCache() {
-  // 清理定时器
+
   window.clearAllTimeouts();
-  
-  // 触发垃圾回收（如果可用）
+
   if (window.gc) {
     try {
       window.gc();
@@ -61,12 +51,9 @@ export function clearCache() {
   }
 }
 
-/**
- * 为组件提供缓存清理功能
- * @param {import('vue').ComponentPublicInstance} component 
- */
+
 export function setupComponentCacheManagement(component) {
-  // 在组件卸载时清理缓存
+
   const originalBeforeUnmount = component.beforeUnmount;
   component.beforeUnmount = function(...args) {
     clearCache();

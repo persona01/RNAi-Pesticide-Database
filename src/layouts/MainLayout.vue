@@ -1,31 +1,30 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <!-- 顶部导航栏：包含所有主要导航项 -->
+    
     <q-header
       elevated
       class="bg-white text-dark fixed-top"
       :class="{ 'toolbar-hidden': !toolbarVisible }"
     >
       <q-toolbar>
-        <!-- Logo/标题 -->
+        
         <q-toolbar-title class="toolbar-title">
           <span class="full-title">RNA Pesticide Database</span>
         </q-toolbar-title>
 
         <q-space />
 
-        <!-- 主要导航链接 -->
+        
         <div class="row q-gutter-x-lg" style="margin-right: 20px">
           <q-btn
             flat
             label="Home"
             to="/"
-            exact
           />
           <q-btn
             flat
             label="Browse"
-            @mouseover="searchMenuOpen = true"
+            @mouseenter="handleSearchMouseEnter"
             @mouseleave="handleSearchMouseLeave"
           >
             <q-icon name="arrow_drop_down" size="sm" class="q-ml-xs" />
@@ -57,8 +56,8 @@
           </q-btn>
           <q-btn
             flat
-            label="Tool"
-            @mouseover="toolMenuOpen = true"
+            label="AI"
+            @mouseenter="handleToolMouseEnter"
             @mouseleave="handleToolMouseLeave"
           >
             <q-icon name="arrow_drop_down" size="sm" class="q-ml-xs" />
@@ -70,18 +69,25 @@
               @mouseleave="handleToolMenuMouseLeave"
             >
               <q-list style="min-width: 100px">
-                <q-item clickable to="/blast" class="blast-menu-item">
-                  <q-item-section>BLAST</q-item-section>
-                </q-item>
-                <q-item clickable to="/document" class="blast-menu-item">
-                  <q-item-section>Document</q-item-section>
+                <q-item clickable to="/reference-extraction" class="blast-menu-item">
+                  <q-item-section>AI Reader</q-item-section>
                 </q-item>
                 <q-item clickable to="/assistant" class="blast-menu-item">
-                  <q-item-section>Assistant</q-item-section>
+                  <q-item-section>AI assistant</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
           </q-btn>
+          <q-btn
+            flat
+            label="BLAST"
+            to="/blast"
+          />
+          <q-btn
+            flat
+            label="Timeline"
+            to="/history"
+          />
           <q-btn
             flat
             label="Help"
@@ -104,48 +110,64 @@
       </q-toolbar>
     </q-header>
 
-    <!-- 页面内容容器 -->
-    <q-page-container>
-      <router-view />
-    </q-page-container>
+    <div class="page-shell">
+      <q-page-container>
+        <router-view />
+      </q-page-container>
+    </div>
     
     <!-- Chat Widget AI Assistant -->
-    <ChatWidget />
+    <button
+      v-if="!chatWidgetRequested"
+      class="chat-launcher"
+      type="button"
+      @click="openChatWidget"
+      aria-label="Open AI Assistant"
+    >
+      <q-icon name="smart_toy" size="24px" />
+    </button>
+    <ChatWidget
+      v-else
+      :initial-open="true"
+    />
   </q-layout>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import ChatWidget from 'src/components/AIassistant/ChatWidget.vue'
+import { ref, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
 
-// 控制工具栏可见性的响应式变量
+const ChatWidget = defineAsyncComponent(() => import('src/components/AIassistant/ChatWidget.vue'))
+
 const toolbarVisible = ref(true)
-// 记录上次滚动位置
+const chatWidgetRequested = ref(false)
+
 const lastScrollPosition = ref(0)
-// 控制Search菜单显示的响应式变量
+
 const searchMenuOpen = ref(false)
-// 控制Tool菜单显示的响应式变量
+
 const toolMenuOpen = ref(false)
-// 控制鼠标是否在菜单区域的变量
+
+const homeMenuOpen = ref(false)
+
+const isMouseOverHomeMenu = ref(false)
+const isMouseOverHomeButton = ref(false)
 const isMouseOverMenu = ref(false)
 const isMouseOverButton = ref(false)
 const isMouseOverToolMenu = ref(false)
 const isMouseOverToolButton = ref(false)
+const homeMenuCloseTimer = ref(null)
 const menuCloseTimer = ref(null)
 const toolMenuCloseTimer = ref(null)
 
-// 滚动事件处理函数
 const handleScroll = () => {
   const currentScrollPosition = window.scrollY || document.documentElement.scrollTop
 
-  // 当滚动位置接近顶部时始终显示工具栏
   if (currentScrollPosition < 50) {
     toolbarVisible.value = true
     lastScrollPosition.value = currentScrollPosition
     return
   }
 
-  // 向下滚动时隐藏工具栏，向上滚动时显示工具栏
   if (currentScrollPosition > lastScrollPosition.value) {
     toolbarVisible.value = false
   } else {
@@ -155,13 +177,50 @@ const handleScroll = () => {
   lastScrollPosition.value = currentScrollPosition
 }
 
-// 处理Search按钮的鼠标移出事件
+const openChatWidget = () => {
+  chatWidgetRequested.value = true
+}
+
+const handleHomeMouseEnter = () => {
+  isMouseOverHomeButton.value = true
+  homeMenuOpen.value = true
+  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
+}
+
+const handleHomeMouseLeave = () => {
+  isMouseOverHomeButton.value = false
+  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
+  homeMenuCloseTimer.value = setTimeout(() => {
+    if (!isMouseOverHomeMenu.value && !isMouseOverHomeButton.value) {
+      homeMenuOpen.value = false
+    }
+  }, 300)
+}
+
+const handleHomeMenuMouseEnter = () => {
+  isMouseOverHomeMenu.value = true
+  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
+}
+
+const handleHomeMenuMouseLeave = () => {
+  isMouseOverHomeMenu.value = false
+  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
+  homeMenuCloseTimer.value = setTimeout(() => {
+    if (!isMouseOverHomeMenu.value && !isMouseOverHomeButton.value) {
+      homeMenuOpen.value = false
+    }
+  }, 300)
+}
+
+const handleSearchMouseEnter = () => {
+  isMouseOverButton.value = true
+  searchMenuOpen.value = true
+  if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
+}
+
 const handleSearchMouseLeave = () => {
   isMouseOverButton.value = false
-  // 设置一个短暂的延迟以允许鼠标移动到菜单上
-  if (menuCloseTimer.value) {
-    clearTimeout(menuCloseTimer.value)
-  }
+  if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
   menuCloseTimer.value = setTimeout(() => {
     if (!isMouseOverMenu.value && !isMouseOverButton.value) {
       searchMenuOpen.value = false
@@ -169,20 +228,14 @@ const handleSearchMouseLeave = () => {
   }, 300)
 }
 
-// 处理菜单的鼠标进入事件
 const handleMenuMouseEnter = () => {
   isMouseOverMenu.value = true
-  if (menuCloseTimer.value) {
-    clearTimeout(menuCloseTimer.value)
-  }
+  if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
 }
 
-// 处理菜单的鼠标移出事件
 const handleMenuMouseLeave = () => {
   isMouseOverMenu.value = false
-  if (menuCloseTimer.value) {
-    clearTimeout(menuCloseTimer.value)
-  }
+  if (menuCloseTimer.value) clearTimeout(menuCloseTimer.value)
   menuCloseTimer.value = setTimeout(() => {
     if (!isMouseOverMenu.value && !isMouseOverButton.value) {
       searchMenuOpen.value = false
@@ -190,13 +243,15 @@ const handleMenuMouseLeave = () => {
   }, 300)
 }
 
-// 处理Tool按钮的鼠标移出事件
+const handleToolMouseEnter = () => {
+  isMouseOverToolButton.value = true
+  toolMenuOpen.value = true
+  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
+}
+
 const handleToolMouseLeave = () => {
   isMouseOverToolButton.value = false
-  // 设置一个短暂的延迟以允许鼠标移动到菜单上
-  if (toolMenuCloseTimer.value) {
-    clearTimeout(toolMenuCloseTimer.value)
-  }
+  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
   toolMenuCloseTimer.value = setTimeout(() => {
     if (!isMouseOverToolMenu.value && !isMouseOverToolButton.value) {
       toolMenuOpen.value = false
@@ -204,20 +259,14 @@ const handleToolMouseLeave = () => {
   }, 300)
 }
 
-// 处理Tool菜单的鼠标进入事件
 const handleToolMenuMouseEnter = () => {
   isMouseOverToolMenu.value = true
-  if (toolMenuCloseTimer.value) {
-    clearTimeout(toolMenuCloseTimer.value)
-  }
+  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
 }
 
-// 处理Tool菜单的鼠标移出事件
 const handleToolMenuMouseLeave = () => {
   isMouseOverToolMenu.value = false
-  if (toolMenuCloseTimer.value) {
-    clearTimeout(toolMenuCloseTimer.value)
-  }
+  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
   toolMenuCloseTimer.value = setTimeout(() => {
     if (!isMouseOverToolMenu.value && !isMouseOverToolButton.value) {
       toolMenuOpen.value = false
@@ -225,16 +274,15 @@ const handleToolMenuMouseLeave = () => {
   }, 300)
 }
 
-// 组件挂载时添加滚动事件监听器
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
 })
 
-
-
-// 组件卸载前移除滚动事件监听器
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
+  if (homeMenuCloseTimer.value) {
+    clearTimeout(homeMenuCloseTimer.value)
+  }
   if (menuCloseTimer.value) {
     clearTimeout(menuCloseTimer.value)
   }
@@ -245,9 +293,30 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
 
-/* 工具栏隐藏时的动画效果 */
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/Outfit-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/Outfit-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/Outfit-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 .q-header {
   transition: transform 0.3s ease-in-out;
 }
@@ -256,12 +325,46 @@ onBeforeUnmount(() => {
   transform: translateY(-100%);
 }
 
-/* 为页面内容添加上边距，避免被工具栏遮挡 */
+
 .q-page-container {
   transition: margin-top 0.3s ease-in-out;
 }
 
-/* 导航按钮悬停效果 */
+.page-shell {
+  position: relative;
+}
+
+.chat-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, #a2d149, #4a7c2c);
+  color: white;
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.15),
+    inset 0 -5px 15px rgba(0, 0, 0, 0.2),
+    inset 0 5px 10px rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-launcher:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.18),
+    inset 0 -5px 15px rgba(0, 0, 0, 0.2),
+    inset 0 5px 10px rgba(255, 255, 255, 0.45);
+}
+
+
 .row .q-btn {
   position: relative;
 }
@@ -284,7 +387,7 @@ onBeforeUnmount(() => {
   transform-origin: left;
 }
 
-/* 下拉菜单项悬停效果 */
+
 .q-item {
   position: relative;
 }
@@ -307,12 +410,12 @@ onBeforeUnmount(() => {
   transform-origin: left;
 }
 
-/* BLAST菜单项黑色文本 */
+
 .blast-menu-item {
   color: #000 !important;
 }
 
-/* 标题响应式处理 */
+
 .toolbar-title {
   font-family: 'Outfit', sans-serif; /* Applied Outfit font */
   font-size: 1.25rem;
@@ -326,9 +429,10 @@ onBeforeUnmount(() => {
 .full-title {
   display: inline-block;
   white-space: nowrap;
+  font-weight: bold;
 }
 
-/* 在小屏幕上减小字体大小以适应屏幕 */
+
 @media (max-width: 1200px) {
   .toolbar-title {
     font-size: 1.1rem;

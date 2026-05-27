@@ -721,7 +721,6 @@ export default defineComponent({
     // Lifecycle
     onMounted(async () => {
       await syncColumnsFromSchema()
-      await syncFacetListsFromBackend()
 
       if (route.query.search) {
         searchText.value = normalizeSearchText(String(route.query.search))
@@ -738,7 +737,12 @@ export default defineComponent({
         }
       }
 
+      await nextTick()
+
       await loadTableData()
+      window.setTimeout(() => {
+        void syncFacetListsFromBackend()
+      }, 0)
       hasCompletedInitialLoad.value = true
 
       chartObserver = new IntersectionObserver((entries) => {

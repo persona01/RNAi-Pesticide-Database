@@ -1,44 +1,58 @@
 """
-Flask 后端 API 服务
-提供 RESTful API 供前端调用
-
-注意：大部分业务逻辑和路由已拆分至 api/ 和 services/ 目录中。
+Flask API entry point for the backend service.
 """
-import os
-from dotenv import load_dotenv
 
-# 加载 .env 环境变量配置
-load_dotenv()
+import os
+
+from runtime_env import load_backend_env, validate_required_env
+
+load_backend_env()
+validate_required_env()
 
 from flask import Flask
 from flask_cors import CORS
-from config import DB_PATH
+from flask_compress import Compress
+from database import get_pooled_db as get_db
 
-# 导入所有 Blueprint 路由
 from api.data_routes import data_bp
 from api.search_routes import search_bp
 from api.stats_routes import stats_bp
 from api.sequence_routes import sequence_bp
 from api.export_routes import export_bp
 from api.ai_routes import ai_bp
-from api.document_routes import document_bp
+from api.downstream_reference_routes import downstream_reference_bp
+from scripts.downstream_reference_worker import start_background_workers as start_downstream_reference_workers
 
 app = Flask(__name__)
-CORS(app)  # 允许前端跨域访问
+allowed_origins = [origin.strip() for origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if origin.strip()]
+CORS(app, origins=allowed_origins or "*")
+Compress(app)
 
-# 注册 Blueprint，统一挂载在 /api 下
 app.register_blueprint(data_bp, url_prefix='/api')
 app.register_blueprint(search_bp, url_prefix='/api')
 app.register_blueprint(stats_bp, url_prefix='/api')
 app.register_blueprint(sequence_bp, url_prefix='/api')
 app.register_blueprint(export_bp, url_prefix='/api')
 app.register_blueprint(ai_bp, url_prefix='/api')
-app.register_blueprint(document_bp, url_prefix='/api/document')
+app.register_blueprint(downstream_reference_bp, url_prefix='/api/downstream_reference')
+
 
 if __name__ == '__main__':
-    if not os.path.exists(DB_PATH):
-        print("[WARNING] Database not found, please check DB_PATH in config.py")
-    else:
-        print(f"[OK] Database: {DB_PATH}")
+    try:
+        conn = get_db()
+        conn.execute("SELECT 1")
+        conn.close()
+        print("[OK] PostgreSQL connection established")
+    except Exception as exc:
+        print(f"[ERROR] Failed to connect to PostgreSQL: {exc}")
+        raise
 
-    app.run(debug=True, port=5000)
+    # In local Flask runs there is no supervisor-managed worker, so we start one
+    # in-process. With the Werkzeug reloader enabled, only the reloader child
+    # should own the worker thread.
+    if os.environ.get('WERKZEUG_RUN_MAIN') == 'true' or os.environ.get('WERKZEUG_RUN_MAIN') is None:
+        start_downstream_reference_workers()
+
+    host = os.getenv('BACKEND_HOST', '127.0.0.1')
+    port = int(os.getenv('BACKEND_PORT', '5001'))
+    app.run(debug=True, host=host, port=port, use_reloader=False)

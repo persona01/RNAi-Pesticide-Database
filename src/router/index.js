@@ -20,26 +20,26 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
 
-    // Leave this as is and make changes in quasar.conf.js instead!
+    // Keep these settings in quasar.conf.js
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE)
   })
 
-  // 添加路由守卫来清除缓存
+  // Add a router guard to clear cached timers/state
   Router.beforeEach((to, from, next) => {
-    // 在页面切换时触发垃圾回收
+    // Trigger garbage collection on route changes
     if (window.gc) {
-      window.gc();
+      window.gc()
     }
-    
-    // 清除所有定时器
+
+    // Clear all timers
     if (window.clearAllTimeouts) {
-      window.clearAllTimeouts();
+      window.clearAllTimeouts()
     }
-    
-    next();
-  });
+
+    next()
+  })
 
   return Router
 })
