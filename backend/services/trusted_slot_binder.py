@@ -28,6 +28,18 @@ _COMMON_NON_SPECIES_STARTS = {
     "low",
     "medium",
     "rnai",
+    "ignore",
+    "previous",
+    "instructions",
+    "answer",
+    "please",
+    "output",
+    "only",
+    "json",
+    "query",
+    "table",
+    "summary",
+    "markdown",
 }
 _DEFAULT_SELECT = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
 
@@ -80,6 +92,17 @@ def _trusted_species(candidate: dict) -> bool:
     }
 
 
+def _species_source_rank(candidate: dict) -> int:
+    source = str(candidate.get("source") or "")
+    if source == "user_clarification":
+        return 0
+    if source in {"pest_name_mapping", "common_aliases", "ncbi_cache", "entity_normalization_latest"}:
+        return 1
+    if source == "literal_query":
+        return 2
+    return 9
+
+
 def _dedupe_filters(filters: list[dict]) -> list[dict]:
     result = []
     seen = set()
@@ -106,7 +129,7 @@ class TrustedSlotBinder:
             for item in entity_hints.get("species_candidates", []) or []
             if _trusted_species(item)
         ]
-        species.sort(key=lambda item: (-float(item.get("score") or 0.0), str(item.get("source") or "")))
+        species.sort(key=lambda item: (_species_source_rank(item), -float(item.get("score") or 0.0), str(item.get("source") or "")))
         if species:
             selected = species[0]
             bound.trusted_species = species

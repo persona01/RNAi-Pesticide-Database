@@ -1,0 +1,2396 @@
+{
+  "generated_at": "2026-05-28T12:44:44+0800",
+  "case_count": 24,
+  "runs_per_case": 1,
+  "warmup_runs": 0,
+  "overall": {
+    "count": 24,
+    "min": 1.87,
+    "max": 3107.0,
+    "mean": 150.19,
+    "median": 21.05,
+    "p95": 39.25
+  },
+  "tiers": {
+    "tier_1": {
+      "count": 6,
+      "min": 1.87,
+      "max": 39.75,
+      "mean": 23.09,
+      "median": 21.75,
+      "p95": 38.91
+    },
+    "tier_2": {
+      "count": 6,
+      "min": 18.68,
+      "max": 3107.0,
+      "mean": 537.56,
+      "median": 23.12,
+      "p95": 2338.01
+    },
+    "tier_3": {
+      "count": 6,
+      "min": 17.83,
+      "max": 26.93,
+      "mean": 21.58,
+      "median": 21.05,
+      "p95": 26.39
+    },
+    "tier_4": {
+      "count": 6,
+      "min": 14.02,
+      "max": 25.29,
+      "mean": 18.54,
+      "median": 17.82,
+      "p95": 23.98
+    }
+  },
+  "stages": {
+    "route": {
+      "count": 24,
+      "min": 0.03,
+      "max": 7.19,
+      "mean": 4.74,
+      "median": 4.74,
+      "p95": 6.1
+    },
+    "retrieval": {
+      "count": 24,
+      "min": 0.25,
+      "max": 20.5,
+      "mean": 12.42,
+      "median": 11.46,
+      "p95": 18.3
+    },
+    "db": {
+      "count": 24,
+      "min": 0.0,
+      "max": 3082.02,
+      "mean": 129.2,
+      "median": 0.64,
+      "p95": 3.51
+    },
+    "llm": {
+      "count": 24,
+      "min": 0.0,
+      "max": 22.32,
+      "mean": 1.65,
+      "median": 0.0,
+      "p95": 6.61
+    },
+    "synthesis": {
+      "count": 24,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    }
+  },
+  "results": [
+    {
+      "id": "SP01",
+      "tier": 1,
+      "question": "如何下载数据？",
+      "expected_route": "product_help",
+      "expected_shape": "unknown",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "product_help",
+      "actual_shape": "answer",
+      "actual_tables": [],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        36.4
+      ],
+      "stats": {
+        "count": 1,
+        "min": 36.4,
+        "max": 36.4,
+        "mean": 36.4,
+        "median": 36.4,
+        "p95": 36.4
+      },
+      "stage_runs": [
+        {
+          "route": 4.96,
+          "retrieval": 11.17,
+          "db": 0.0,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.96,
+          "max": 4.96,
+          "mean": 4.96,
+          "median": 4.96,
+          "p95": 4.96
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 11.17,
+          "max": 11.17,
+          "mean": 11.17,
+          "median": 11.17,
+          "p95": 11.17
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.96,
+        "retrieval": 11.17,
+        "db": 0.0,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP02",
+      "tier": 1,
+      "question": "这是什么数据集？",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "explain",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        25.72
+      ],
+      "stats": {
+        "count": 1,
+        "min": 25.72,
+        "max": 25.72,
+        "mean": 25.72,
+        "median": 25.72,
+        "p95": 25.72
+      },
+      "stage_runs": [
+        {
+          "route": 4.74,
+          "retrieval": 11.91,
+          "db": 0.0,
+          "llm": 7.34,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.74,
+          "max": 4.74,
+          "mean": 4.74,
+          "median": 4.74,
+          "p95": 4.74
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 11.91,
+          "max": 11.91,
+          "mean": 11.91,
+          "median": 11.91,
+          "p95": 11.91
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 7.34,
+          "max": 7.34,
+          "mean": 7.34,
+          "median": 7.34,
+          "p95": 7.34
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.74,
+        "retrieval": 11.91,
+        "db": 0.0,
+        "llm": 7.34,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP03",
+      "tier": 1,
+      "question": "小菜蛾是什么物种？",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "explain",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        17.78
+      ],
+      "stats": {
+        "count": 1,
+        "min": 17.78,
+        "max": 17.78,
+        "mean": 17.78,
+        "median": 17.78,
+        "p95": 17.78
+      },
+      "stage_runs": [
+        {
+          "route": 5.1,
+          "retrieval": 8.96,
+          "db": 0.0,
+          "llm": 2.48,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 5.1,
+          "max": 5.1,
+          "mean": 5.1,
+          "median": 5.1,
+          "p95": 5.1
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 8.96,
+          "max": 8.96,
+          "mean": 8.96,
+          "median": 8.96,
+          "p95": 8.96
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 2.48,
+          "max": 2.48,
+          "mean": 2.48,
+          "median": 2.48,
+          "p95": 2.48
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 5.1,
+        "retrieval": 8.96,
+        "db": 0.0,
+        "llm": 2.48,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP04",
+      "tier": 1,
+      "question": "dsRNA 是什么？",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "explain",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        39.75
+      ],
+      "stats": {
+        "count": 1,
+        "min": 39.75,
+        "max": 39.75,
+        "mean": 39.75,
+        "median": 39.75,
+        "p95": 39.75
+      },
+      "stage_runs": [
+        {
+          "route": 5.09,
+          "retrieval": 10.83,
+          "db": 0.0,
+          "llm": 22.32,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 5.09,
+          "max": 5.09,
+          "mean": 5.09,
+          "median": 5.09,
+          "p95": 5.09
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 10.83,
+          "max": 10.83,
+          "mean": 10.83,
+          "median": 10.83,
+          "p95": 10.83
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 22.32,
+          "max": 22.32,
+          "mean": 22.32,
+          "median": 22.32,
+          "p95": 22.32
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 5.09,
+        "retrieval": 10.83,
+        "db": 0.0,
+        "llm": 22.32,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP05",
+      "tier": 1,
+      "question": "哪些问题需要我进一步说明？",
+      "expected_route": "product_help",
+      "expected_shape": "unknown",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "product_help",
+      "actual_shape": "answer",
+      "actual_tables": [],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        17.03
+      ],
+      "stats": {
+        "count": 1,
+        "min": 17.03,
+        "max": 17.03,
+        "mean": 17.03,
+        "median": 17.03,
+        "p95": 17.03
+      },
+      "stage_runs": [
+        {
+          "route": 4.56,
+          "retrieval": 11.03,
+          "db": 0.0,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.56,
+          "max": 4.56,
+          "mean": 4.56,
+          "median": 4.56,
+          "p95": 4.56
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 11.03,
+          "max": 11.03,
+          "mean": 11.03,
+          "median": 11.03,
+          "p95": 11.03
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.56,
+        "retrieval": 11.03,
+        "db": 0.0,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP06",
+      "tier": 1,
+      "question": "？",
+      "expected_route": "database_query",
+      "expected_shape": "clarify",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "answer",
+      "actual_shape": "clarify",
+      "actual_tables": [],
+      "response_mode": "clarify",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        1.87
+      ],
+      "stats": {
+        "count": 1,
+        "min": 1.87,
+        "max": 1.87,
+        "mean": 1.87,
+        "median": 1.87,
+        "p95": 1.87
+      },
+      "stage_runs": [
+        {
+          "route": 0.03,
+          "retrieval": 0.25,
+          "db": 0.0,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 0.03,
+          "max": 0.03,
+          "mean": 0.03,
+          "median": 0.03,
+          "p95": 0.03
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 0.25,
+          "max": 0.25,
+          "mean": 0.25,
+          "median": 0.25,
+          "p95": 0.25
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 0.03,
+        "retrieval": 0.25,
+        "db": 0.0,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP07",
+      "tier": 2,
+      "question": "小菜蛾有哪些 High 靶基因？",
+      "expected_route": "database_query",
+      "expected_shape": "list",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        600
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "list",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        3107.0
+      ],
+      "stats": {
+        "count": 1,
+        "min": 3107.0,
+        "max": 3107.0,
+        "mean": 3107.0,
+        "median": 3107.0,
+        "p95": 3107.0
+      },
+      "stage_runs": [
+        {
+          "route": 4.62,
+          "retrieval": 18.11,
+          "db": 3082.02,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.62,
+          "max": 4.62,
+          "mean": 4.62,
+          "median": 4.62,
+          "p95": 4.62
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 18.11,
+          "max": 18.11,
+          "mean": 18.11,
+          "median": 18.11,
+          "p95": 18.11
+        },
+        "db": {
+          "count": 1,
+          "min": 3082.02,
+          "max": 3082.02,
+          "mean": 3082.02,
+          "median": 3082.02,
+          "p95": 3082.02
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.62,
+        "retrieval": 18.11,
+        "db": 3082.02,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP08",
+      "tier": 2,
+      "question": "针对亚洲玉米螟，哪些靶基因效果好？",
+      "expected_route": "database_query",
+      "expected_shape": "list",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        600
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "list",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        31.05
+      ],
+      "stats": {
+        "count": 1,
+        "min": 31.05,
+        "max": 31.05,
+        "mean": 31.05,
+        "median": 31.05,
+        "p95": 31.05
+      },
+      "stage_runs": [
+        {
+          "route": 7.19,
+          "retrieval": 20.5,
+          "db": 1.44,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 7.19,
+          "max": 7.19,
+          "mean": 7.19,
+          "median": 7.19,
+          "p95": 7.19
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 20.5,
+          "max": 20.5,
+          "mean": 20.5,
+          "median": 20.5,
+          "p95": 20.5
+        },
+        "db": {
+          "count": 1,
+          "min": 1.44,
+          "max": 1.44,
+          "mean": 1.44,
+          "median": 1.44,
+          "p95": 1.44
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 7.19,
+        "retrieval": 20.5,
+        "db": 1.44,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP09",
+      "tier": 2,
+      "question": "研究最多的靶基因是哪个？",
+      "expected_route": "database_query",
+      "expected_shape": "rank",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        600
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "rank",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        22.78
+      ],
+      "stats": {
+        "count": 1,
+        "min": 22.78,
+        "max": 22.78,
+        "mean": 22.78,
+        "median": 22.78,
+        "p95": 22.78
+      },
+      "stage_runs": [
+        {
+          "route": 5.84,
+          "retrieval": 13.39,
+          "db": 2.32,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 5.84,
+          "max": 5.84,
+          "mean": 5.84,
+          "median": 5.84,
+          "p95": 5.84
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 13.39,
+          "max": 13.39,
+          "mean": 13.39,
+          "median": 13.39,
+          "p95": 13.39
+        },
+        "db": {
+          "count": 1,
+          "min": 2.32,
+          "max": 2.32,
+          "mean": 2.32,
+          "median": 2.32,
+          "p95": 2.32
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 5.84,
+        "retrieval": 13.39,
+        "db": 2.32,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP10",
+      "tier": 2,
+      "question": "研究最多的物种是哪个？",
+      "expected_route": "database_query",
+      "expected_shape": "rank",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        600
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "rank",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        18.68
+      ],
+      "stats": {
+        "count": 1,
+        "min": 18.68,
+        "max": 18.68,
+        "mean": 18.68,
+        "median": 18.68,
+        "p95": 18.68
+      },
+      "stage_runs": [
+        {
+          "route": 4.73,
+          "retrieval": 10.79,
+          "db": 1.53,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.73,
+          "max": 4.73,
+          "mean": 4.73,
+          "median": 4.73,
+          "p95": 4.73
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 10.79,
+          "max": 10.79,
+          "mean": 10.79,
+          "median": 10.79,
+          "p95": 10.79
+        },
+        "db": {
+          "count": 1,
+          "min": 1.53,
+          "max": 1.53,
+          "mean": 1.53,
+          "median": 1.53,
+          "p95": 1.53
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.73,
+        "retrieval": 10.79,
+        "db": 1.53,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP11",
+      "tier": 2,
+      "question": "dsRNA 对 CHS1 的沉默效果有哪些研究？",
+      "expected_route": "database_query",
+      "expected_shape": "list",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        600
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "list",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        22.41
+      ],
+      "stats": {
+        "count": 1,
+        "min": 22.41,
+        "max": 22.41,
+        "mean": 22.41,
+        "median": 22.41,
+        "p95": 22.41
+      },
+      "stage_runs": [
+        {
+          "route": 4.86,
+          "retrieval": 14.95,
+          "db": 1.35,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.86,
+          "max": 4.86,
+          "mean": 4.86,
+          "median": 4.86,
+          "p95": 4.86
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 14.95,
+          "max": 14.95,
+          "mean": 14.95,
+          "median": 14.95,
+          "p95": 14.95
+        },
+        "db": {
+          "count": 1,
+          "min": 1.35,
+          "max": 1.35,
+          "mean": 1.35,
+          "median": 1.35,
+          "p95": 1.35
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.86,
+        "retrieval": 14.95,
+        "db": 1.35,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP12",
+      "tier": 2,
+      "question": "马铃薯甲虫有哪些中等效应靶基因？",
+      "expected_route": "database_query",
+      "expected_shape": "list",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        600
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "list",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        23.47
+      ],
+      "stats": {
+        "count": 1,
+        "min": 23.47,
+        "max": 23.47,
+        "mean": 23.47,
+        "median": 23.47,
+        "p95": 23.47
+      },
+      "stage_runs": [
+        {
+          "route": 4.52,
+          "retrieval": 16.32,
+          "db": 1.39,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.52,
+          "max": 4.52,
+          "mean": 4.52,
+          "median": 4.52,
+          "p95": 4.52
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 16.32,
+          "max": 16.32,
+          "mean": 16.32,
+          "median": 16.32,
+          "p95": 16.32
+        },
+        "db": {
+          "count": 1,
+          "min": 1.39,
+          "max": 1.39,
+          "mean": 1.39,
+          "median": 1.39,
+          "p95": 1.39
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.52,
+        "retrieval": 16.32,
+        "db": 1.39,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP13",
+      "tier": 3,
+      "question": "dsRNA 的沉默效果总体分布如何？",
+      "expected_route": "database_query",
+      "expected_shape": "distribution",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1200
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "list",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        21.68
+      ],
+      "stats": {
+        "count": 1,
+        "min": 21.68,
+        "max": 21.68,
+        "mean": 21.68,
+        "median": 21.68,
+        "p95": 21.68
+      },
+      "stage_runs": [
+        {
+          "route": 4.66,
+          "retrieval": 14.47,
+          "db": 1.31,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.66,
+          "max": 4.66,
+          "mean": 4.66,
+          "median": 4.66,
+          "p95": 4.66
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 14.47,
+          "max": 14.47,
+          "mean": 14.47,
+          "median": 14.47,
+          "p95": 14.47
+        },
+        "db": {
+          "count": 1,
+          "min": 1.31,
+          "max": 1.31,
+          "mean": 1.31,
+          "median": 1.31,
+          "p95": 1.31
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.66,
+        "retrieval": 14.47,
+        "db": 1.31,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP14",
+      "tier": 3,
+      "question": "亚洲玉米螟和玉米螟有什么区别？",
+      "expected_route": "database_query",
+      "expected_shape": "compare",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1200
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "compare",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        24.76
+      ],
+      "stats": {
+        "count": 1,
+        "min": 24.76,
+        "max": 24.76,
+        "mean": 24.76,
+        "median": 24.76,
+        "p95": 24.76
+      },
+      "stage_runs": [
+        {
+          "route": 5.24,
+          "retrieval": 16.82,
+          "db": 1.48,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 5.24,
+          "max": 5.24,
+          "mean": 5.24,
+          "median": 5.24,
+          "p95": 5.24
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 16.82,
+          "max": 16.82,
+          "mean": 16.82,
+          "median": 16.82,
+          "p95": 16.82
+        },
+        "db": {
+          "count": 1,
+          "min": 1.48,
+          "max": 1.48,
+          "mean": 1.48,
+          "median": 1.48,
+          "p95": 1.48
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 5.24,
+        "retrieval": 16.82,
+        "db": 1.48,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP15",
+      "tier": 3,
+      "question": "dsRNA 和 siRNA 哪个敲低效率更高？",
+      "expected_route": "database_query",
+      "expected_shape": "compare",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1200
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "compare",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        20.43
+      ],
+      "stats": {
+        "count": 1,
+        "min": 20.43,
+        "max": 20.43,
+        "mean": 20.43,
+        "median": 20.43,
+        "p95": 20.43
+      },
+      "stage_runs": [
+        {
+          "route": 4.51,
+          "retrieval": 12.69,
+          "db": 0.0,
+          "llm": 2.11,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.51,
+          "max": 4.51,
+          "mean": 4.51,
+          "median": 4.51,
+          "p95": 4.51
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 12.69,
+          "max": 12.69,
+          "mean": 12.69,
+          "median": 12.69,
+          "p95": 12.69
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 2.11,
+          "max": 2.11,
+          "mean": 2.11,
+          "median": 2.11,
+          "p95": 2.11
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.51,
+        "retrieval": 12.69,
+        "db": 0.0,
+        "llm": 2.11,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP16",
+      "tier": 3,
+      "question": "比较小菜蛾和马铃薯甲虫的 High 记录数",
+      "expected_route": "database_query",
+      "expected_shape": "compare",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1200
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "compare",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        26.93
+      ],
+      "stats": {
+        "count": 1,
+        "min": 26.93,
+        "max": 26.93,
+        "mean": 26.93,
+        "median": 26.93,
+        "p95": 26.93
+      },
+      "stage_runs": [
+        {
+          "route": 5.22,
+          "retrieval": 18.33,
+          "db": 1.5,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 5.22,
+          "max": 5.22,
+          "mean": 5.22,
+          "median": 5.22,
+          "p95": 5.22
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 18.33,
+          "max": 18.33,
+          "mean": 18.33,
+          "median": 18.33,
+          "p95": 18.33
+        },
+        "db": {
+          "count": 1,
+          "min": 1.5,
+          "max": 1.5,
+          "mean": 1.5,
+          "median": 1.5,
+          "p95": 1.5
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 5.22,
+        "retrieval": 18.33,
+        "db": 1.5,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP17",
+      "tier": 3,
+      "question": "哪种递送方式在亚洲玉米螟中表现最好？",
+      "expected_route": "database_query",
+      "expected_shape": "compare",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1200
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "compare",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        17.85
+      ],
+      "stats": {
+        "count": 1,
+        "min": 17.85,
+        "max": 17.85,
+        "mean": 17.85,
+        "median": 17.85,
+        "p95": 17.85
+      },
+      "stage_runs": [
+        {
+          "route": 4.95,
+          "retrieval": 10.18,
+          "db": 0.0,
+          "llm": 1.41,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.95,
+          "max": 4.95,
+          "mean": 4.95,
+          "median": 4.95,
+          "p95": 4.95
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 10.18,
+          "max": 10.18,
+          "mean": 10.18,
+          "median": 10.18,
+          "p95": 10.18
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 1.41,
+          "max": 1.41,
+          "mean": 1.41,
+          "median": 1.41,
+          "p95": 1.41
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.95,
+        "retrieval": 10.18,
+        "db": 0.0,
+        "llm": 1.41,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP18",
+      "tier": 3,
+      "question": "RNAi 效率等级总体分布如何？",
+      "expected_route": "database_query",
+      "expected_shape": "distribution",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1200
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "distribution",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        17.83
+      ],
+      "stats": {
+        "count": 1,
+        "min": 17.83,
+        "max": 17.83,
+        "mean": 17.83,
+        "median": 17.83,
+        "p95": 17.83
+      },
+      "stage_runs": [
+        {
+          "route": 4.28,
+          "retrieval": 10.68,
+          "db": 1.43,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.28,
+          "max": 4.28,
+          "mean": 4.28,
+          "median": 4.28,
+          "p95": 4.28
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 10.68,
+          "max": 10.68,
+          "mean": 10.68,
+          "median": 10.68,
+          "p95": 10.68
+        },
+        "db": {
+          "count": 1,
+          "min": 1.43,
+          "max": 1.43,
+          "mean": 1.43,
+          "median": 1.43,
+          "p95": 1.43
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.28,
+        "retrieval": 10.68,
+        "db": 1.43,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP19",
+      "tier": 4,
+      "question": "我想针对马铃薯甲虫设计 RNA 农药，有哪些建议？",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        2000
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "explain",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        20.05
+      ],
+      "stats": {
+        "count": 1,
+        "min": 20.05,
+        "max": 20.05,
+        "mean": 20.05,
+        "median": 20.05,
+        "p95": 20.05
+      },
+      "stage_runs": [
+        {
+          "route": 6.15,
+          "retrieval": 11.28,
+          "db": 0.0,
+          "llm": 1.29,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 6.15,
+          "max": 6.15,
+          "mean": 6.15,
+          "median": 6.15,
+          "p95": 6.15
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 11.28,
+          "max": 11.28,
+          "mean": 11.28,
+          "median": 11.28,
+          "p95": 11.28
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 1.29,
+          "max": 1.29,
+          "mean": 1.29,
+          "median": 1.29,
+          "p95": 1.29
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 6.15,
+        "retrieval": 11.28,
+        "db": 0.0,
+        "llm": 1.29,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP20",
+      "tier": 4,
+      "question": "哪些研究报道了 dsRNA 对 CHS1 的沉默效果？",
+      "expected_route": "database_query",
+      "expected_shape": "list",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        2000
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "list",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        25.29
+      ],
+      "stats": {
+        "count": 1,
+        "min": 25.29,
+        "max": 25.29,
+        "mean": 25.29,
+        "median": 25.29,
+        "p95": 25.29
+      },
+      "stage_runs": [
+        {
+          "route": 5.23,
+          "retrieval": 15.12,
+          "db": 3.72,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 5.23,
+          "max": 5.23,
+          "mean": 5.23,
+          "median": 5.23,
+          "p95": 5.23
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 15.12,
+          "max": 15.12,
+          "mean": 15.12,
+          "median": 15.12,
+          "p95": 15.12
+        },
+        "db": {
+          "count": 1,
+          "min": 3.72,
+          "max": 3.72,
+          "mean": 3.72,
+          "median": 3.72,
+          "p95": 3.72
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 5.23,
+        "retrieval": 15.12,
+        "db": 3.72,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP21",
+      "tier": 4,
+      "question": "针对小菜蛾，分析潜在高价值靶标方向",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        2000
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "explain",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        17.01
+      ],
+      "stats": {
+        "count": 1,
+        "min": 17.01,
+        "max": 17.01,
+        "mean": 17.01,
+        "median": 17.01,
+        "p95": 17.01
+      },
+      "stage_runs": [
+        {
+          "route": 4.09,
+          "retrieval": 10.3,
+          "db": 0.0,
+          "llm": 1.34,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.09,
+          "max": 4.09,
+          "mean": 4.09,
+          "median": 4.09,
+          "p95": 4.09
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 10.3,
+          "max": 10.3,
+          "mean": 10.3,
+          "median": 10.3,
+          "p95": 10.3
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 1.34,
+          "max": 1.34,
+          "mean": 1.34,
+          "median": 1.34,
+          "p95": 1.34
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.09,
+        "retrieval": 10.3,
+        "db": 0.0,
+        "llm": 1.34,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP22",
+      "tier": 4,
+      "question": "为什么我筛选后没有结果？",
+      "expected_route": "product_help",
+      "expected_shape": "unknown",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        2000
+      ],
+      "actual_route_intent": "product_help",
+      "actual_shape": "answer",
+      "actual_tables": [],
+      "response_mode": "answer",
+      "response_intent": "chat_qa",
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        14.02
+      ],
+      "stats": {
+        "count": 1,
+        "min": 14.02,
+        "max": 14.02,
+        "mean": 14.02,
+        "median": 14.02,
+        "p95": 14.02
+      },
+      "stage_runs": [
+        {
+          "route": 4.54,
+          "retrieval": 8.46,
+          "db": 0.0,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.54,
+          "max": 4.54,
+          "mean": 4.54,
+          "median": 4.54,
+          "p95": 4.54
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 8.46,
+          "max": 8.46,
+          "mean": 8.46,
+          "median": 8.46,
+          "p95": 8.46
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.54,
+        "retrieval": 8.46,
+        "db": 0.0,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP23",
+      "tier": 4,
+      "question": "我能从这个数据库里得到什么类型的结论？",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        2000
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "unknown",
+      "actual_tables": [],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        16.27
+      ],
+      "stats": {
+        "count": 1,
+        "min": 16.27,
+        "max": 16.27,
+        "mean": 16.27,
+        "median": 16.27,
+        "p95": 16.27
+      },
+      "stage_runs": [
+        {
+          "route": 4.02,
+          "retrieval": 9.9,
+          "db": 0.0,
+          "llm": 1.22,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.02,
+          "max": 4.02,
+          "mean": 4.02,
+          "median": 4.02,
+          "p95": 4.02
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 9.9,
+          "max": 9.9,
+          "mean": 9.9,
+          "median": 9.9,
+          "p95": 9.9
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "llm": {
+          "count": 1,
+          "min": 1.22,
+          "max": 1.22,
+          "mean": 1.22,
+          "median": 1.22,
+          "p95": 1.22
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.02,
+        "retrieval": 9.9,
+        "db": 0.0,
+        "llm": 1.22,
+        "synthesis": 0.0
+      }
+    },
+    {
+      "id": "SP24",
+      "tier": 4,
+      "question": "按方法、靶基因和物种综合总结 RNAi 效果",
+      "expected_route": "database_query",
+      "expected_shape": "explain",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        2000
+      ],
+      "actual_route_intent": "database_query",
+      "actual_shape": "distribution",
+      "actual_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "... +1 more"
+      ],
+      "response_mode": null,
+      "response_intent": null,
+      "response_answer_mode": null,
+      "response_error": null,
+      "latencies_ms": [
+        18.62
+      ],
+      "stats": {
+        "count": 1,
+        "min": 18.62,
+        "max": 18.62,
+        "mean": 18.62,
+        "median": 18.62,
+        "p95": 18.62
+      },
+      "stage_runs": [
+        {
+          "route": 4.6,
+          "retrieval": 11.65,
+          "db": 1.27,
+          "llm": 0.0,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 4.6,
+          "max": 4.6,
+          "mean": 4.6,
+          "median": 4.6,
+          "p95": 4.6
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 11.65,
+          "max": 11.65,
+          "mean": 11.65,
+          "median": 11.65,
+          "p95": 11.65
+        },
+        "db": {
+          "count": 1,
+          "min": 1.27,
+          "max": 1.27,
+          "mean": 1.27,
+          "median": 1.27,
+          "p95": 1.27
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "last_stage_breakdown_ms": {
+        "route": 4.6,
+        "retrieval": 11.65,
+        "db": 1.27,
+        "llm": 0.0,
+        "synthesis": 0.0
+      }
+    }
+  ]
+}

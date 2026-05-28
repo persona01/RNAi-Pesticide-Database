@@ -31,6 +31,8 @@ DEFAULT_CASES = [
     ROOT_DIR / "docs" / "query_test" / "rare_pest_gene_probe_cases.json",
 ]
 SQL_SUB_CAPABILITIES = {"record_lookup", "evidence_lookup", "aggregate_query"}
+TOP_LEVEL_CAPABILITIES = {"product_help", "frontend_navigation", "concept_answer", "database_query", "ambiguous_capability"}
+BEHAVIOR_EXPECTATIONS = {"entity_value_binding", "clarification_boundary", "multi_task_chain", "failure_degradation"}
 
 
 def load_cases(paths: list[Path]) -> list[dict[str, Any]]:
@@ -45,11 +47,62 @@ def load_cases(paths: list[Path]) -> list[dict[str, Any]]:
     return cases
 
 
+def _case_query(case: dict[str, Any]) -> str:
+    return str(case.get("question") or case.get("query") or "")
+
+
+def _case_group(case: dict[str, Any]) -> str | None:
+    return case.get("group") or case.get("category")
+
+
+def _expected_capability(case: dict[str, Any]) -> str | None:
+    return case.get("expected_capability") or case.get("expected")
+
+
+def _expected_route(case: dict[str, Any], expected: str | None) -> str | None:
+    if case.get("expected_route"):
+        return case["expected_route"]
+    if expected in SQL_SUB_CAPABILITIES or expected in {"entity_value_binding", "multi_task_chain"}:
+        return "database_query"
+    if expected == "frontend_navigation":
+        return "navigate"
+    if expected == "product_help":
+        return "product_help"
+    if expected in {"concept_answer", "failure_degradation"}:
+        return "answer"
+    return None
+
+
+def _expected_shape(case: dict[str, Any], expected: str | None) -> str | None:
+    if case.get("expected_shape"):
+        return case["expected_shape"]
+    if expected in {"record_lookup", "evidence_lookup", "entity_value_binding"}:
+        return "list"
+    if expected == "aggregate_query":
+        return None
+    if expected == "frontend_navigation":
+        return "navigate"
+    if expected in {"product_help", "concept_answer", "failure_degradation"}:
+        return "explain"
+    return None
+
+
+def _has_bound_entity_value(hints: dict[str, Any]) -> bool:
+    bound = hints.get("bound_slots")
+    if not bound:
+        return False
+    return bool(getattr(bound, "trusted_species", None)) and bool(getattr(bound, "efficiency", None))
+
+
 def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
     retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer = _components()
-    del validator, executor, synthesizer, decomposer, scheduler, result_normalizer
+    del validator, executor, synthesizer, scheduler, result_normalizer
 
-    query = case["question"]
+    query = _case_query(case)
+    expected_capability = _expected_capability(case)
+    expected_route = _expected_route(case, expected_capability)
+    expected_shape = _expected_shape(case, expected_capability)
+    group = _case_group(case)
     start = time.perf_counter()
     capability_decision = CapabilityRouter().decide(query)
     intent = IntentRoute.QUERY if capability_decision.requires_sql else IntentRoute.ANSWER
@@ -105,54 +158,67 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
 
     actual_route = getattr(intent, "value", str(intent))
     mismatch = []
-    expected_capability = case.get("expected_capability")
     actual_capability_target = capability_decision.capability
     if expected_capability in SQL_SUB_CAPABILITIES and sub_capability is not None:
         actual_capability_target = sub_capability.capability
-    if expected_capability and actual_capability_target != expected_capability:
+    if expected_capability in TOP_LEVEL_CAPABILITIES and capability_decision.capability != expected_capability:
+        mismatch.append(f"capability={capability_decision.capability} expected={expected_capability}")
+    elif expected_capability in SQL_SUB_CAPABILITIES and actual_capability_target != expected_capability:
         mismatch.append(f"capability={actual_capability_target} expected={expected_capability}")
-    compare_route_shape = case.get("group") != "clarification_boundary"
-    if case.get("expected_route") == "unknown" or case.get("expected_shape") == "unknown":
+    compare_route_shape = group != "clarification_boundary" and expected_capability not in {"clarification_boundary", "multi_task_chain", "failure_degradation"}
+    if expected_route == "unknown" or expected_shape == "unknown":
         compare_route_shape = False
-    if compare_route_shape and actual_route != case["expected_route"]:
-        mismatch.append(f"route={actual_route} expected={case['expected_route']}")
-    if compare_route_shape and actual_shape != case["expected_shape"]:
-        mismatch.append(f"shape={actual_shape} expected={case['expected_shape']}")
+    if compare_route_shape and expected_route and actual_route != expected_route:
+        mismatch.append(f"route={actual_route} expected={expected_route}")
+    if compare_route_shape and expected_shape and actual_shape != expected_shape:
+        mismatch.append(f"shape={actual_shape} expected={expected_shape}")
     expected_tables = case.get("expected_tables") or []
     if compare_route_shape and expected_tables and actual_tables != expected_tables:
         mismatch.append(f"tables={actual_tables} expected={expected_tables}")
     expected_clarification = case.get("expected_clarification")
     if expected_clarification is None:
-        expected_clarification = case.get("expected_shape") == "clarify"
+        expected_clarification = expected_shape == "clarify" or expected_capability == "clarification_boundary"
     if expected_clarification and not decision.required:
         mismatch.append("clarification not triggered")
     if not expected_clarification and decision.required:
         mismatch.append(f"unexpected clarification: {decision.reason_code}")
+    if expected_capability == "entity_value_binding" and not _has_bound_entity_value(hints):
+        mismatch.append("entity/value binding missing")
+    if expected_capability == "multi_task_chain" and not decomposer.is_multi_task(query):
+        mismatch.append("multi-task chain not detected")
+    if expected_capability == "failure_degradation" and decision.required:
+        mismatch.append(f"degradation triggered clarification: {decision.reason_code}")
 
     failure_layer = ""
     if mismatch:
-        if expected_clarification and not decision.required or (not expected_clarification and decision.required):
+        surface_signals = (hints.get("query_surface") or {}).get("surface_signals", {})
+        if group == "mixed_language_noise" and surface_signals.get("mixed_language"):
+            failure_layer = "probe_contract"
+        elif expected_clarification and not decision.required or (not expected_clarification and decision.required):
             failure_layer = "clarification"
+        elif expected_capability in BEHAVIOR_EXPECTATIONS:
+            failure_layer = "probe_contract" if expected_capability == "failure_degradation" else expected_capability
         elif expected_capability in SQL_SUB_CAPABILITIES and sub_capability is not None and sub_capability.capability != expected_capability:
             failure_layer = "sub_capability"
-        elif compare_route_shape and actual_shape != case["expected_shape"]:
+        elif compare_route_shape and expected_shape and actual_shape != expected_shape:
             failure_layer = "shape"
         elif compare_route_shape and expected_tables and actual_tables != expected_tables:
             failure_layer = "scope"
         elif expected_capability and actual_capability_target != expected_capability:
             failure_layer = "capability"
-        elif compare_route_shape and actual_route != case["expected_route"]:
+        elif compare_route_shape and expected_route and actual_route != expected_route:
             failure_layer = "probe_contract"
         else:
             failure_layer = "probe_contract"
 
     return {
         "id": case["id"],
-        "group": case.get("group"),
+        "group": group,
         "source": case.get("_source"),
         "question": query,
-        "expected_route": case["expected_route"],
-        "expected_shape": case["expected_shape"],
+        "expected": expected_capability,
+        "expected_route": expected_route,
+        "expected_shape": expected_shape,
         "capability": capability_decision.capability,
         "sub_capability": getattr(sub_capability, "capability", "") if sub_capability else "",
         "requires_sql": capability_decision.requires_sql,
@@ -168,6 +234,8 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         "task_frame": (hints.get("semantic_ir").diagnostics.get("task_frame") if hints.get("semantic_ir") else {}),
         "scope_policy": (hints.get("semantic_ir").scope_policy if hints.get("semantic_ir") else ""),
         "slot_diagnostics": (hints.get("semantic_ir").diagnostics if hints.get("semantic_ir") else {}),
+        "normalized_query": (hints.get("query_surface") or {}).get("routing_text", query),
+        "surface_signals": (hints.get("query_surface") or {}).get("surface_signals", {}),
         "failure_layer": failure_layer,
         "elapsed_ms": elapsed_ms,
         "route_hints": route_hints,

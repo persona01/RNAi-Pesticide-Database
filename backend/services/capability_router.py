@@ -18,6 +18,7 @@ from .lexical_rules import (
     METHOD_SCOPE_TERMS,
     contains_any,
 )
+from .query_surface import normalize_query_surface
 
 
 @dataclass
@@ -208,8 +209,8 @@ def _has_record_language(query: str) -> bool:
     lowered = str(query or "").lower()
     return any(
         _has_word(lowered, token)
-        for token in ("show", "list", "find", "search", "retrieve", "records", "record", "data")
-    ) or any(token in lowered for token in ("\u5217\u51fa", "\u663e\u793a", "\u67e5\u627e", "\u8bb0\u5f55", "\u6570\u636e"))
+        for token in ("show", "list", "find", "search", "retrieve", "records", "record", "data", "candidates")
+    ) or any(token in lowered for token in ("\u5217\u51fa", "\u663e\u793a", "\u67e5\u627e", "\u8bb0\u5f55", "\u6570\u636e", "展示", "研究结果", "灞曠ず", "鐮旂┒缁撴灉"))
 
 
 def _has_navigation_language(query: str) -> bool:
@@ -235,6 +236,7 @@ def _has_concept_language(query: str) -> bool:
             "explain",
             "define",
             "definition",
+            "summarize",
         )
     ) or any(token in q for token in ("\u533a\u522b", "\u4ec0\u4e48\u662f", "\u5b9a\u4e49", "\u89e3\u91ca"))
 
@@ -374,38 +376,42 @@ class CapabilityRouter:
         result. Patterns are evidence for database planning after this boundary.
         """
         hints = hints or {}
-        tables = _explicit_tables(query) or list(hints.get("table_hints") or [])
-        lowered = str(query or "").lower()
-        concept = _has_concept_language(query) and _has_domain_concept(query)
+        surface = normalize_query_surface(query)
+        routing_query = surface.routing_text
+        tables = _explicit_tables(routing_query) or list(hints.get("table_hints") or [])
+        lowered = str(routing_query or "").lower()
+        concept = _has_concept_language(routing_query) and _has_domain_concept(routing_query)
         data_action = (
-            _has_record_language(query)
-            or _has_aggregate_language(query)
-            or _has_evidence_language(query)
-            or _has_evidence_lookup_language(query)
-            or _has_data_analysis_language(query)
-            or _has_data_validation_language(query)
+            bool(surface.surface_signals.get("record_surface"))
+            or _has_record_language(routing_query)
+            or _has_aggregate_language(routing_query)
+            or _has_evidence_language(routing_query)
+            or _has_evidence_lookup_language(routing_query)
+            or _has_data_analysis_language(routing_query)
+            or _has_data_validation_language(routing_query)
             or ("pull up" in lowered and ("data" in lowered or "record" in lowered))
         )
+        evidence = [{"type": "query_surface", **surface.to_metadata()}] if surface.diagnostics.get("removed_wrappers") or any(surface.surface_signals.values()) else []
 
-        if _has_navigation_language(query):
-            return CapabilityDecision("frontend_navigation", 0.86, "frontend navigation request", False, tables)
+        if _has_navigation_language(routing_query):
+            return CapabilityDecision("frontend_navigation", 0.86, "frontend navigation request", False, tables, evidence)
 
-        if _has_product_help_language(query):
-            return CapabilityDecision("product_help", 0.95, "product help language", False, tables)
+        if _has_product_help_language(routing_query):
+            return CapabilityDecision("product_help", 0.95, "product help language", False, tables, evidence)
 
         if concept and not data_action:
-            return CapabilityDecision("concept_answer", 0.92, "conceptual RNAi method/domain question", False, tables)
+            return CapabilityDecision("concept_answer", 0.92, "conceptual RNAi method/domain question", False, tables, evidence)
 
         if data_action:
-            return CapabilityDecision("database_query", 0.86, "explicit database action", True, tables)
+            return CapabilityDecision("database_query", 0.86, "explicit database action", True, tables, evidence)
 
         if concept:
-            return CapabilityDecision("concept_answer", 0.78, "conceptual domain question", False, tables)
+            return CapabilityDecision("concept_answer", 0.78, "conceptual domain question", False, tables, evidence)
 
         if tables:
-            return CapabilityDecision("ambiguous_capability", 0.45, "method/table mention without action", False, tables)
+            return CapabilityDecision("ambiguous_capability", 0.45, "method/table mention without action", False, tables, evidence)
 
-        return CapabilityDecision("concept_answer", 0.5, "fallback answer capability", False, tables)
+        return CapabilityDecision("concept_answer", 0.5, "fallback answer capability", False, tables, evidence)
 
     def route(self, query: str, hints: dict | None = None) -> CapabilityResult:
         """Compatibility route for database sub-capabilities.
@@ -414,31 +420,33 @@ class CapabilityRouter:
         existing skeleton-builder behavior after database_query has been chosen.
         """
         hints = hints or {}
-        tables = _explicit_tables(query) or list(hints.get("table_hints") or [])
-        lowered = str(query or "").lower()
+        surface = normalize_query_surface(query)
+        routing_query = surface.routing_text
+        tables = _explicit_tables(routing_query) or list(hints.get("table_hints") or [])
+        lowered = str(routing_query or "").lower()
 
-        if _has_navigation_language(query):
+        if _has_navigation_language(routing_query):
             return CapabilityResult("frontend_navigation", 0.86, "frontend navigation request", tables)
 
-        if _has_product_help_language(query):
+        if _has_product_help_language(routing_query):
             return CapabilityResult("product_help", 0.95, "product help language", tables)
 
-        if _has_concept_language(query) and _has_domain_concept(query) and not _has_sql_data_action(query):
+        if _has_concept_language(routing_query) and _has_domain_concept(routing_query) and not _has_sql_data_action(routing_query):
             return CapabilityResult("concept_answer", 0.9, "conceptual method question", tables)
 
-        if _has_aggregate_language(query) or _has_data_validation_language(query) or _has_data_analysis_language(query):
+        if _has_aggregate_language(routing_query) or _has_data_validation_language(routing_query) or _has_data_analysis_language(routing_query):
             return CapabilityResult("aggregate_query", 0.92, "database analytical request", tables)
 
-        if _has_evidence_lookup_language(query) or _has_evidence_language(query):
+        if _has_evidence_lookup_language(routing_query) or _has_evidence_language(routing_query):
             return CapabilityResult("evidence_lookup", 0.92, "evidence language with method or target", tables)
 
-        if _has_concept_language(query) and _has_method_name(query) and not _has_record_language(query):
+        if _has_concept_language(routing_query) and _has_method_name(routing_query) and not _has_record_language(routing_query):
             return CapabilityResult("concept_answer", 0.9, "conceptual method question", tables)
 
-        if _has_record_language(query) or ("pull up" in lowered and ("data" in lowered or "record" in lowered)):
+        if surface.surface_signals.get("record_surface") or _has_record_language(routing_query) or ("pull up" in lowered and ("data" in lowered or "record" in lowered)):
             return CapabilityResult("record_lookup", 0.9, "record lookup request", tables)
 
-        if _has_navigation_language(query) and not _has_record_language(query):
+        if _has_navigation_language(routing_query) and not _has_record_language(routing_query):
             return CapabilityResult("frontend_navigation", 0.86, "frontend navigation request", tables)
 
         if tables:

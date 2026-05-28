@@ -4,9 +4,10 @@ from typing import Any, Dict, List, Optional
 
 from config import DOWNSTREAM_REFERENCE_MAX_PAGES
 from services.downstream_reference_aggregator import (
-    build_page_chunks,
+    build_evidence_windows,
     merge_extracted_records,
     render_chunk_text,
+    select_classification_pages,
 )
 from services.downstream_reference_database import normalize_extracted_record
 from services.downstream_reference_llm import DeepSeekV4FlashLLM
@@ -193,9 +194,7 @@ class DownstreamReferenceProcessor:
 
         if stage_callback:
             stage_callback("classifying", 40)
-        classification_text = "\n\n".join(
-            [f"--- Page {page['page_num']} ---\n{page.get('content') or ''}" for page in pages[:5]]
-        )
+        classification_text = render_chunk_text(select_classification_pages(text_pages, max_pages=8))
         classification = self.classify(
             classification_text,
             request_label="downstream_reference:classify",
@@ -212,7 +211,7 @@ class DownstreamReferenceProcessor:
             }
 
         category = classification["category"]
-        chunks = build_page_chunks(text_pages, chunk_size=4, overlap=1)
+        chunks = build_evidence_windows(text_pages, category=category)
         if not chunks:
             chunks = [text_pages]
 

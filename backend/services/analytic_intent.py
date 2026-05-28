@@ -105,6 +105,21 @@ _GENERIC_TARGET_CUES = (
     "the insect",
     "the species",
 )
+_LATIN_BINOMIAL_IN_QUERY_RE = re.compile(r"\b[A-Z][a-z]{2,}\s+[a-z][a-z-]{2,}\b")
+_NON_SPECIES_LITERAL_STARTS = {
+    "can",
+    "show",
+    "open",
+    "list",
+    "find",
+    "high",
+    "low",
+    "medium",
+    "rnai",
+    "target",
+    "please",
+    "table",
+}
 
 
 def _compact(text: str | None) -> str:
@@ -127,6 +142,14 @@ def _looks_like_gene_candidate(candidate: dict) -> bool:
     return bool(re.search(r"\d", name)) or (name.isupper() and len(name) >= 3)
 
 
+def _has_latin_species_literal(query: str) -> bool:
+    for match in _LATIN_BINOMIAL_IN_QUERY_RE.finditer(str(query or "")):
+        first = match.group(0).split()[0].lower()
+        if first not in _NON_SPECIES_LITERAL_STARTS:
+            return True
+    return False
+
+
 def _is_direct_table_browse(query: str, shape: str, hints: dict | None = None) -> bool:
     if shape != "list":
         return False
@@ -138,7 +161,7 @@ def _is_direct_table_browse(query: str, shape: str, hints: dict | None = None) -
     ) or any(
         float(item.get("score") or 0.0) >= 0.95 or _looks_like_gene_candidate(item)
         for item in list(hints.get("gene_candidates") or [])
-    )
+    ) or _has_latin_species_literal(query)
     if not has_entities:
         return False
     lowered = str(query or "").lower()
@@ -186,7 +209,7 @@ class AnalyticIntentResolver:
         species_candidates = list(entity_hints.get("species_candidates") or [])
         valid_entities = bool(entity_hints.get("resolved_entities")) or any(
             str(item.get("source") or "") != "literal_query" for item in species_candidates
-        ) or any(float(item.get("score") or 0.0) >= 0.95 for item in list(hints.get("gene_candidates") or []))
+        ) or any(float(item.get("score") or 0.0) >= 0.95 for item in list(hints.get("gene_candidates") or [])) or _has_latin_species_literal(query)
 
         if capability_name == "evidence_lookup":
             tables = list(DEFAULT_RESEARCH_TABLES)

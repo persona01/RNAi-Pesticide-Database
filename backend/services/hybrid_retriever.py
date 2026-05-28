@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from enum import Enum
 from functools import lru_cache
 from pathlib import Path
@@ -16,6 +17,7 @@ from .ai_indexes.shared import (
     get_shared_value_index,
 )
 from .capability_router import CapabilityRouter
+from .query_surface import normalize_query_surface
 
 
 class IntentRoute(str, Enum):
@@ -66,6 +68,18 @@ _PRODUCT_HELP_TERMS = (
     "\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
     "\u54ea\u4e9b\u95ee\u9898\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
 )
+
+
+def _alias_matches_query(query: str, alias: str) -> bool:
+    alias_norm = normalize_text(alias)
+    if not alias_norm:
+        return False
+    query_norm = normalize_text(query)
+    if not query_norm:
+        return False
+    if len(alias_norm) <= 3 or "/" in alias_norm:
+        return bool(re.search(rf"(?<![a-z0-9]){re.escape(alias_norm)}(?![a-z0-9])", query_norm))
+    return alias_norm in query_norm
 
 
 
@@ -138,17 +152,21 @@ class HybridRetriever:
         }
 
     def extract_hints(self, query: str, include_patterns: bool = True):
-        lowered = query.lower()
+        surface = normalize_query_surface(query)
+        hint_query = surface.hint_text
+        lowered = hint_query.lower()
         table_hints = [table for table in ("sigs", "higs", "migs", "vigs", "others") if table in lowered]
-        schema_matches = self.schema_index.search(query, top_k=12)
-        entity_hints = self.entity_index.extract_hints(query)
-        gene_candidates = self.gene_index.search(query, top_k=8)
-        pattern_candidates = self.query_pattern_index.search(query, top_k=5) if include_patterns else []
+        schema_matches = self.schema_index.search(hint_query, top_k=12)
+        entity_hints = self.entity_index.extract_hints(hint_query)
+        gene_candidates = self.gene_index.search(hint_query, top_k=8)
+        pattern_candidates = self.query_pattern_index.search(hint_query, top_k=5) if include_patterns else []
         value_mappings = []
 
-        for candidate in self.value_index.search(query, top_k=12):
+        for candidate in self.value_index.search(hint_query, top_k=12):
             column = candidate["column"]
             if column == "*":
+                continue
+            if not _alias_matches_query(hint_query, str(candidate.get("matched_alias") or candidate.get("canonical_value") or "")):
                 continue
             value_mappings.append({"column": column, "value": candidate["canonical_value"], "matched_alias": candidate.get("matched_alias")})
 
@@ -163,6 +181,7 @@ class HybridRetriever:
             "gene_candidates": gene_candidates,
             "pattern_candidates": pattern_candidates,
             "value_mappings": value_mappings,
+            "query_surface": surface.to_metadata(),
         }
 
     def retrieve(self, query: str, intent: IntentRoute, hints: dict):
