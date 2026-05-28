@@ -1,0 +1,146 @@
+[
+  {
+    "id": "CL01",
+    "group": "multi_constraint",
+    "question": "在小菜蛾和亚洲玉米螟中，哪些靶基因同时满足 High 且属于 cuticle 相关？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "multiple constraints must be preserved together"
+  },
+  {
+    "id": "CL02",
+    "group": "negative_filter",
+    "question": "在小菜蛾里，排除 CHS1 后，哪些靶基因的沉默效果最好？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "negative filter should not be dropped"
+  },
+  {
+    "id": "CL03",
+    "group": "rank_with_constraint",
+    "question": "只看 feeding 递送的 High 记录，研究最多的是哪个物种？",
+    "expected_route": "database_query",
+    "expected_shape": "rank",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rank must respect delivery-method constraint"
+  },
+  {
+    "id": "CL04",
+    "group": "compare_methods",
+    "question": "dsRNA 和 siRNA 在同一靶基因上的敲低效率差异如何？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "method comparison must not collapse into generic effect summary"
+  },
+  {
+    "id": "CL05",
+    "group": "compare_species_delivery",
+    "question": "在 Plutella xylostella 和 Ostrinia furnacalis 里，哪种递送方式的 High 记录更多？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "compare across species and delivery method"
+  },
+  {
+    "id": "CL06",
+    "group": "filtered_list",
+    "question": "既有 phenotype 又有 High 记录的靶基因有哪些？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "multi-field filter with result listing"
+  },
+  {
+    "id": "CL07",
+    "group": "distribution",
+    "question": "按 gene type 统计，小菜蛾的 RNAi 效果分布如何？",
+    "expected_route": "database_query",
+    "expected_shape": "distribution",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "distribution should not become a simple list"
+  },
+  {
+    "id": "CL08",
+    "group": "exclusion_evidence",
+    "question": "只看非 CHS1 靶基因，哪些研究报道了沉默效果？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "evidence lookup with exclusion constraint"
+  },
+  {
+    "id": "CL09",
+    "group": "rank_followup",
+    "question": "研究最多的物种里，哪些靶基因属于 metabolism 类？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "follow-up should keep the ranked scope and not flatten it"
+  },
+  {
+    "id": "CL10",
+    "group": "compare_multi_gene",
+    "question": "比较 ABCH1、CYP6BG1 和 Pxwhite 的效果强弱。",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "three-way comparison"
+  },
+  {
+    "id": "CL11",
+    "group": "species_specific_filter",
+    "question": "在亚洲玉米螟中，哪些靶基因同时满足 High 且 application method = Feeding？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "species and application method must both hold"
+  },
+  {
+    "id": "CL12",
+    "group": "rank_filtered",
+    "question": "只统计 knockdown efficiency 为 High 且 gene function 为 cuticle 的记录，哪个物种排名第一？",
+    "expected_route": "database_query",
+    "expected_shape": "rank",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rank with two filters"
+  },
+  {
+    "id": "CL13",
+    "group": "compare_species_detail",
+    "question": "针对 Pentalonia nigronervosa，比较 CHS1 与其它靶基因的效果。",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "species-specific comparison across targets"
+  },
+  {
+    "id": "CL14",
+    "group": "distribution_by_delivery",
+    "question": "统计不同 delivery material 下 High 记录的数量分布。",
+    "expected_route": "database_query",
+    "expected_shape": "distribution",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "delivery-material distribution"
+  },
+  {
+    "id": "CL15",
+    "group": "lethality_filter",
+    "question": "只保留直接 lethality、排除 growth inhibition，哪些靶基因还剩下？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "phenotype constraint must be preserved"
+  },
+  {
+    "id": "CL16",
+    "group": "meta_explain",
+    "question": "解释为什么 dsRNA 的总体沉默效果分布，不等于 dsRNA + CHS1 的证据列表。",
+    "expected_route": "database_query",
+    "expected_shape": "explain",
+    "expected_tables": [],
+    "risk": "meta explanation should not degrade into a list"
+  }
+]

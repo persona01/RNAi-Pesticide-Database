@@ -265,7 +265,7 @@ const pollTaskStatus = async (generation = pollGeneration.value) => {
       const stage = task.stage ? ` - ${task.stage}` : ''
       statusMessage.value = `Task #${task.task_id} is ${task.status}${stage}${progress}`
     }
-  } catch (_error) {
+  } catch {
     if (generation !== pollGeneration.value) {
       return
     }

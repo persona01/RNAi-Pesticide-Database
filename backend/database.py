@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
+import atexit
 import functools
 import html
+import logging
 import re
+import threading
 from collections.abc import Mapping
 from typing import Any, Iterable
 
 import psycopg
 from psycopg.rows import tuple_row
+
+try:
+    from psycopg_pool import ConnectionPool
+except ImportError:  # pragma: no cover - dependency is provided in deployment env
+    ConnectionPool = None
 
 from config import (
     POSTGRES_DB,
@@ -17,6 +25,9 @@ from config import (
     POSTGRES_HOST,
     POSTGRES_PASSWORD,
     POSTGRES_PORT,
+    POSTGRES_POOL_MAX_SIZE,
+    POSTGRES_POOL_MIN_SIZE,
+    POSTGRES_POOL_TIMEOUT,
     POSTGRES_USER,
     VALID_TABLES,
 )
@@ -27,6 +38,11 @@ PRAGMA_TABLE_INFO_RE = re.compile(
     r'^\s*PRAGMA\s+table_info\(\s*"?([A-Za-z_][A-Za-z0-9_]*)"?\s*\)\s*;?\s*$',
     re.IGNORECASE,
 )
+
+LOGGER = logging.getLogger(__name__)
+_DB_POOL: Any | None = None
+_DB_POOL_ERROR: Exception | None = None
+_DB_POOL_LOCK = threading.Lock()
 
 
 class CompatRow(Mapping):
@@ -89,20 +105,113 @@ class CompatCursor:
         return [self._wrap(row) for row in self._cursor.fetchmany(size)]
 
 
+def _build_conninfo() -> str:
+    if POSTGRES_DSN:
+        return POSTGRES_DSN
+    return " ".join(
+        [
+            f"dbname={POSTGRES_DB}",
+            f"user={POSTGRES_USER}",
+            f"password={POSTGRES_PASSWORD}",
+            f"host={POSTGRES_HOST}",
+            f"port={POSTGRES_PORT}",
+        ]
+    )
+
+
+def _build_connect_kwargs() -> dict[str, Any]:
+    statement_timeout_ms = 4000
+    return {
+        "row_factory": tuple_row,
+        "connect_timeout": 3,
+        "options": f"-c statement_timeout={statement_timeout_ms} -c lock_timeout=1000",
+    }
+
+
+def _build_pool():
+    if ConnectionPool is None:
+        raise RuntimeError("psycopg_pool is not installed. Install psycopg-pool to enable database pooling.")
+
+    pool = ConnectionPool(
+        _build_conninfo(),
+        min_size=POSTGRES_POOL_MIN_SIZE,
+        max_size=POSTGRES_POOL_MAX_SIZE,
+        timeout=POSTGRES_POOL_TIMEOUT,
+        kwargs=_build_connect_kwargs(),
+        close_returns=True,
+        open=False,
+    )
+    pool.open()
+    return pool
+
+
+def get_connection_pool():
+    global _DB_POOL, _DB_POOL_ERROR
+    if _DB_POOL is not None:
+        return _DB_POOL
+    if _DB_POOL_ERROR is not None:
+        raise RuntimeError("Database connection pool unavailable.") from _DB_POOL_ERROR
+
+    with _DB_POOL_LOCK:
+        if _DB_POOL is not None:
+            return _DB_POOL
+        if _DB_POOL_ERROR is not None:
+            raise RuntimeError("Database connection pool unavailable.") from _DB_POOL_ERROR
+
+        try:
+            _DB_POOL = _build_pool()
+            LOGGER.info(
+                "PostgreSQL connection pool initialized (min_size=%s, max_size=%s, timeout=%s)",
+                POSTGRES_POOL_MIN_SIZE,
+                POSTGRES_POOL_MAX_SIZE,
+                POSTGRES_POOL_TIMEOUT,
+            )
+        except Exception as exc:
+            _DB_POOL_ERROR = exc
+            LOGGER.exception("Failed to initialize PostgreSQL connection pool")
+            raise RuntimeError("Database connection pool unavailable.") from exc
+        return _DB_POOL
+
+
+def initialize_connection_pool():
+    return get_connection_pool()
+
+
+def close_connection_pool():
+    global _DB_POOL
+    with _DB_POOL_LOCK:
+        if _DB_POOL is None:
+            return
+        try:
+            _DB_POOL.close()
+        except Exception:
+            LOGGER.exception("Failed to close PostgreSQL connection pool")
+        finally:
+            _DB_POOL = None
+
+
+atexit.register(close_connection_pool)
+
+
 class DatabaseConnection:
     def __init__(self):
-        kwargs = {
-            "dbname": POSTGRES_DB,
-            "user": POSTGRES_USER,
-            "password": POSTGRES_PASSWORD,
-            "host": POSTGRES_HOST,
-            "port": POSTGRES_PORT,
-            "connect_timeout": 10,
-        }
-        connect_kwargs = {"row_factory": tuple_row, **kwargs}
-        self._conn = psycopg.connect(POSTGRES_DSN, **connect_kwargs) if POSTGRES_DSN else psycopg.connect(**connect_kwargs)
+        self._pool_context = None
+        self._conn = self._acquire_connection()
+        self._closed = False
+
+    def _ensure_open(self):
+        if self._closed or self._conn is None:
+            raise RuntimeError("Database connection already closed.")
+
+    def _acquire_connection(self):
+        pool = get_connection_pool()
+        if hasattr(pool, "getconn"):
+            return pool.getconn()
+        self._pool_context = pool.connection()
+        return self._pool_context.__enter__()
 
     def execute(self, query: str, params: Iterable[Any] | None = None):
+        self._ensure_open()
         pragma = PRAGMA_TABLE_INFO_RE.match(query)
         if pragma:
             return self._table_info_cursor(pragma.group(1))
@@ -113,18 +222,30 @@ class DatabaseConnection:
         return CompatCursor(cursor)
 
     def cursor(self):
+        self._ensure_open()
         return self._conn.cursor()
 
     def commit(self):
+        self._ensure_open()
         self._conn.commit()
 
     def rollback(self):
+        self._ensure_open()
         self._conn.rollback()
 
     def close(self):
-        self._conn.close()
+        if self._closed:
+            return None
+        self._closed = True
+        try:
+            if self._pool_context is not None:
+                return self._pool_context.__exit__(None, None, None)
+            return self._conn.close()
+        finally:
+            self._conn = None
 
     def _table_info_cursor(self, table: str):
+        self._ensure_open()
         cursor = self._conn.cursor()
         cursor.execute(
             """

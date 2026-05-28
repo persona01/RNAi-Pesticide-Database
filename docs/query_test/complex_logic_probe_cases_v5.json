@@ -1,0 +1,2252 @@
+[
+    {
+        "id":  "CLV5-001",
+        "group":  "multi_hop_dependency",
+        "question":  "First identify the species with the most High SIGS records, then ask the external model to rank the top genes.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-002",
+        "group":  "multi_hop_dependency",
+        "question":  "Find the species with the most HIGS records for Laccase 1, then compare the predicted candidates against cuticle.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-003",
+        "group":  "multi_hop_dependency",
+        "question":  "Locate the species with the strongest evidence for CHS1, then list the next best genes predicted by the forecast model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-004",
+        "group":  "multi_hop_dependency",
+        "question":  "First summarize the distribution of High records in SIGS, then explain why the ranking model would change the order.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-005",
+        "group":  "multi_hop_dependency",
+        "question":  "Which species leads in VIGS for tyrosine hydroxylase, and what does the external model rank next?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-006",
+        "group":  "multi_hop_dependency",
+        "question":  "Compare the species-level winners for SIGS and HIGS, then decide which one the toxicity model should favor.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-007",
+        "group":  "multi_hop_dependency",
+        "question":  "After finding the top species for Nl4EBP, list the candidate genes that should be checked next.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-008",
+        "group":  "multi_hop_dependency",
+        "question":  "Identify the species with the most high-efficiency records and explain the next analytical step for the model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-009",
+        "group":  "multi_hop_dependency",
+        "question":  "First pick the species with the widest evidence base, then rank its top target genes under the prediction model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-010",
+        "group":  "multi_hop_dependency",
+        "question":  "Find the species with the strongest SIGS signal and compare its predicted gene set with the HIGS set.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-step dependency should survive without splitting into separate tasks"
+    },
+    {
+        "id":  "CLV5-011",
+        "group":  "condition_set_ops",
+        "question":  "List SIGS records for Sitobion avenae with High efficiency and not lethality.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-012",
+        "group":  "condition_set_ops",
+        "question":  "How many HIGS records remain for Eurygaster integriceps after excluding injection and lethality?",
+        "expected_route":  "database_query",
+        "expected_shape":  "count",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-013",
+        "group":  "condition_set_ops",
+        "question":  "Show records for Tuta absoluta that are High but not cuticle-related.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-014",
+        "group":  "condition_set_ops",
+        "question":  "Count the records for Spodoptera frugiperda where delivery is feeding or spray, but not transgenic.",
+        "expected_route":  "database_query",
+        "expected_shape":  "count",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-015",
+        "group":  "condition_set_ops",
+        "question":  "Compare SIGS and HIGS records for Leptinotarsa decemlineata after filtering to High and non-toxic candidates.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-016",
+        "group":  "condition_set_ops",
+        "question":  "List only the entries for Nilaparvata lugens that keep reproduction but exclude lethality.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-017",
+        "group":  "condition_set_ops",
+        "question":  "How many records for Bactrocera dorsalis survive the combined High and cuticle filters?",
+        "expected_route":  "database_query",
+        "expected_shape":  "count",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-018",
+        "group":  "condition_set_ops",
+        "question":  "Show the records for Cydia pomonella that satisfy High and avoid injection.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-019",
+        "group":  "condition_set_ops",
+        "question":  "Count the Plagiodera versicolora records that are High, not low, and not off-target.",
+        "expected_route":  "database_query",
+        "expected_shape":  "count",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-020",
+        "group":  "condition_set_ops",
+        "question":  "List all Helicoverpa armigera entries that satisfy High, cuticle, and model-prioritized conditions.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "boolean filter combinations should preserve AND/OR/NOT semantics"
+    },
+    {
+        "id":  "CLV5-021",
+        "group":  "cross_table_normalization",
+        "question":  "Compare SIGS and HIGS records for Sitobion avenae on the same normalized gene scale.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-022",
+        "group":  "cross_table_normalization",
+        "question":  "Compare MIGS and VIGS records for Tuta absoluta after normalizing target gene names.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-023",
+        "group":  "cross_table_normalization",
+        "question":  "Which is stronger after normalization: SIGS or HIGS for Laccase 1 in Leptinotarsa decemlineata?",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-024",
+        "group":  "cross_table_normalization",
+        "question":  "Normalize the evidence for CHS1 across all tables and compare the resulting ranking.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-025",
+        "group":  "cross_table_normalization",
+        "question":  "Compare table-level outcomes for NlFOXO after mapping aliases to a single gene name.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-026",
+        "group":  "cross_table_normalization",
+        "question":  "Show the normalized comparison between SIGS and MIGS for Bactrocera dorsalis.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-027",
+        "group":  "cross_table_normalization",
+        "question":  "Compare HIGS and VIGS records for Helicoverpa armigera after collapsing duplicate aliases.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-028",
+        "group":  "cross_table_normalization",
+        "question":  "Which normalized table wins for CmREase1 in Cydia pomonella: SIGS or HIGS?",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-029",
+        "group":  "cross_table_normalization",
+        "question":  "Compare normalized delivery outcomes across all methods for Plagiodera versicolora.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-030",
+        "group":  "cross_table_normalization",
+        "question":  "After alias normalization, compare the evidence for tyrosine hydroxylase in Nilaparvata lugens.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "table normalization should not collapse the comparison into a plain list"
+    },
+    {
+        "id":  "CLV5-031",
+        "group":  "evidence_strength_scoring",
+        "question":  "Rank the target genes in Sitobion avenae by evidence strength, combining High count, coverage, and model confidence.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-032",
+        "group":  "evidence_strength_scoring",
+        "question":  "Score and rank Eurygaster integriceps genes by the density of strong records.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-033",
+        "group":  "evidence_strength_scoring",
+        "question":  "Which Helicoverpa armigera genes rank highest when evidence breadth and external model support are combined?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-034",
+        "group":  "evidence_strength_scoring",
+        "question":  "Rank the best genes for Cydia pomonella using a composite evidence score.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-035",
+        "group":  "evidence_strength_scoring",
+        "question":  "Order the Plagiodera versicolora candidates by evidence strength, not just High count.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-036",
+        "group":  "evidence_strength_scoring",
+        "question":  "Rank the strongest evidence for Bactrocera dorsalis across all methods and studies.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-037",
+        "group":  "evidence_strength_scoring",
+        "question":  "Which genes rise to the top in Nilaparvata lugens when evidence strength is the only score?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-038",
+        "group":  "evidence_strength_scoring",
+        "question":  "Rank the evidence for Tuta absoluta by consistency and coverage.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-039",
+        "group":  "evidence_strength_scoring",
+        "question":  "Which target genes have the highest evidence score for Leptinotarsa decemlineata?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-040",
+        "group":  "evidence_strength_scoring",
+        "question":  "Rank the evidence-strength candidates for Spodoptera frugiperda with the forecast model as a tie-breaker.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "evidence scoring should stay a ranking task"
+    },
+    {
+        "id":  "CLV5-041",
+        "group":  "candidate_recommendation",
+        "question":  "Recommend the top candidate genes for Sitobion avenae using observed records and the prediction model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-042",
+        "group":  "candidate_recommendation",
+        "question":  "Which genes would you shortlist for Tuta absoluta if you can only pick three?",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-043",
+        "group":  "candidate_recommendation",
+        "question":  "Recommend the best RNA pesticide targets for Helicoverpa armigera under current evidence.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-044",
+        "group":  "candidate_recommendation",
+        "question":  "List a short candidate set for Nilaparvata lugens that looks model-friendly.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-045",
+        "group":  "candidate_recommendation",
+        "question":  "Recommend the top target genes for Bactrocera dorsalis, weighting database support and model confidence.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-046",
+        "group":  "candidate_recommendation",
+        "question":  "Which candidates should be recommended first for Cydia pomonella?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-047",
+        "group":  "candidate_recommendation",
+        "question":  "List the candidate targets for Plagiodera versicolora that the forecast model prefers.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-048",
+        "group":  "candidate_recommendation",
+        "question":  "Recommend the top genes for Leptinotarsa decemlineata under a low-cost constraint.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-049",
+        "group":  "candidate_recommendation",
+        "question":  "Shortlist the candidate genes for Spodoptera frugiperda under the current evidence profile.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-050",
+        "group":  "candidate_recommendation",
+        "question":  "Recommend the most practical target genes for Eurygaster integriceps.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "recommendation should remain a shortlist or ranking task"
+    },
+    {
+        "id":  "CLV5-051",
+        "group":  "counterfactual_reasoning",
+        "question":  "If injection were not allowed, why would the ranking for Sitobion avenae change?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-052",
+        "group":  "counterfactual_reasoning",
+        "question":  "Assume spray delivery is unavailable; explain how the candidate set for Tuta absoluta shifts.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-053",
+        "group":  "counterfactual_reasoning",
+        "question":  "If the model predicts failure for HIGS, why do the database records still matter for Helicoverpa armigera?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-054",
+        "group":  "counterfactual_reasoning",
+        "question":  "What would change if transgenic delivery were removed from the comparison for Nilaparvata lugens?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-055",
+        "group":  "counterfactual_reasoning",
+        "question":  "If the forecast model disagrees with the database for Bactrocera dorsalis, explain the conflict.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-056",
+        "group":  "counterfactual_reasoning",
+        "question":  "Suppose only feeding delivery is allowed; explain the remaining options for Cydia pomonella.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-057",
+        "group":  "counterfactual_reasoning",
+        "question":  "If the external model were wrong, why would the observed records for Plagiodera versicolora still support this ranking?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-058",
+        "group":  "counterfactual_reasoning",
+        "question":  "Explain how the result changes if all injection-based records are removed for Leptinotarsa decemlineata.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-059",
+        "group":  "counterfactual_reasoning",
+        "question":  "If a species had no High entries, why would the candidate ordering still be meaningful?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-060",
+        "group":  "counterfactual_reasoning",
+        "question":  "Explain what happens to the target recommendation when the model assumes low off-target risk only.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "counterfactual prompts should stay explanatory"
+    },
+    {
+        "id":  "CLV5-061",
+        "group":  "rare_species_transfer",
+        "question":  "For Sitobion avenae, which genes should be transferred from the closest better-studied species?",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-062",
+        "group":  "rare_species_transfer",
+        "question":  "Explain how evidence from Eurygaster integriceps could transfer to a rarer relative.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-063",
+        "group":  "rare_species_transfer",
+        "question":  "Which candidate targets can be inferred for a rare pest like Tuta absoluta using nearby species?",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-064",
+        "group":  "rare_species_transfer",
+        "question":  "Explain the transfer logic from Helicoverpa armigera to a rarer noctuid species.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-065",
+        "group":  "rare_species_transfer",
+        "question":  "List the genes that should be borrowed as prior knowledge for Bactrocera dorsalis.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-066",
+        "group":  "rare_species_transfer",
+        "question":  "How would you transfer the ranking from Cydia pomonella to a rare citrus pest?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-067",
+        "group":  "rare_species_transfer",
+        "question":  "Which targets should be carried over from Plagiodera versicolora to a close species?",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-068",
+        "group":  "rare_species_transfer",
+        "question":  "Explain the rare-species transfer step for Leptinotarsa decemlineata.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-069",
+        "group":  "rare_species_transfer",
+        "question":  "List the transferable target genes for Nilaparvata lugens when the target species is data-poor.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-070",
+        "group":  "rare_species_transfer",
+        "question":  "Explain how the model should transfer evidence when the species is rare and under-sampled.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "transfer reasoning should remain explicit about inference vs observation"
+    },
+    {
+        "id":  "CLV5-071",
+        "group":  "missing_data_handling",
+        "question":  "If no High records exist for Sitobion avenae, what candidates should remain?",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-072",
+        "group":  "missing_data_handling",
+        "question":  "How should the assistant respond when Eurygaster integriceps has no matching rows?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-073",
+        "group":  "missing_data_handling",
+        "question":  "List fallback candidates for Tuta absoluta when the model score is missing.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-074",
+        "group":  "missing_data_handling",
+        "question":  "Explain how to rank Spodoptera frugiperda when the main evidence column is empty.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-075",
+        "group":  "missing_data_handling",
+        "question":  "What remains for Leptinotarsa decemlineata when the database lacks High entries?",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-076",
+        "group":  "missing_data_handling",
+        "question":  "If the coverage is sparse for Nilaparvata lugens, explain the safe fallback path.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-077",
+        "group":  "missing_data_handling",
+        "question":  "List usable targets for Bactrocera dorsalis when the strongest field is absent.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-078",
+        "group":  "missing_data_handling",
+        "question":  "How do you explain a zero-hit result for Cydia pomonella without losing the candidate set?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-079",
+        "group":  "missing_data_handling",
+        "question":  "List alternative genes for Helicoverpa armigera when the preferred method has missing data.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-080",
+        "group":  "missing_data_handling",
+        "question":  "Explain the fallback strategy when Plagiodera versicolora has incomplete evidence.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "missing-data prompts should degrade gracefully instead of returning empty-noise answers"
+    },
+    {
+        "id":  "CLV5-081",
+        "group":  "conflicting_evidence",
+        "question":  "Compare conflicting evidence for Laccase 1 in Sitobion avenae across studies.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-082",
+        "group":  "conflicting_evidence",
+        "question":  "Explain why cuticle shows both High and Low records in Eurygaster integriceps.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-083",
+        "group":  "conflicting_evidence",
+        "question":  "Compare the contradictory signals for CHS1 in Tuta absoluta.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-084",
+        "group":  "conflicting_evidence",
+        "question":  "Why do SIGS and HIGS disagree for tyrosine hydroxylase in Spodoptera frugiperda?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-085",
+        "group":  "conflicting_evidence",
+        "question":  "Compare the conflicting rankings for Nl4EBP in Nilaparvata lugens.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-086",
+        "group":  "conflicting_evidence",
+        "question":  "Explain the disagreement between studies for HaLCP17 in Bactrocera dorsalis.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-087",
+        "group":  "conflicting_evidence",
+        "question":  "Compare contradictory evidence for CmREase1 in Cydia pomonella.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-088",
+        "group":  "conflicting_evidence",
+        "question":  "Explain why Helicoverpa armigera records disagree on the same target gene.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-089",
+        "group":  "conflicting_evidence",
+        "question":  "Compare the two opposing evidence sets for Plagiodera versicolora.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-090",
+        "group":  "conflicting_evidence",
+        "question":  "Why are there conflicting effects for vacuolar-type H+ ATPase subunit A?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "conflict handling should preserve both sides instead of picking one prematurely"
+    },
+    {
+        "id":  "CLV5-091",
+        "group":  "temporal_trend",
+        "question":  "Show whether SIGS records for Sitobion avenae are increasing over time.",
+        "expected_route":  "database_query",
+        "expected_shape":  "distribution",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-092",
+        "group":  "temporal_trend",
+        "question":  "Rank the recent vs early evidence for Eurygaster integriceps.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-093",
+        "group":  "temporal_trend",
+        "question":  "What is the trend of HIGS records for Tuta absoluta across the literature?",
+        "expected_route":  "database_query",
+        "expected_shape":  "distribution",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-094",
+        "group":  "temporal_trend",
+        "question":  "Compare early and late records for Spodoptera frugiperda.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-095",
+        "group":  "temporal_trend",
+        "question":  "Which genes trend upward for Leptinotarsa decemlineata over time?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-096",
+        "group":  "temporal_trend",
+        "question":  "Explain the temporal shift in evidence for Nilaparvata lugens.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-097",
+        "group":  "temporal_trend",
+        "question":  "Show the year-by-year distribution for Bactrocera dorsalis records.",
+        "expected_route":  "database_query",
+        "expected_shape":  "distribution",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-098",
+        "group":  "temporal_trend",
+        "question":  "Rank the most recent target genes for Cydia pomonella.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-099",
+        "group":  "temporal_trend",
+        "question":  "Compare older and newer evidence for Helicoverpa armigera.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-100",
+        "group":  "temporal_trend",
+        "question":  "Explain whether Plagiodera versicolora shows a temporal bias in the dataset.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "trend language should not flatten into a generic list"
+    },
+    {
+        "id":  "CLV5-101",
+        "group":  "safety_off_target",
+        "question":  "Compare the off-target risk of Laccase 1 and cuticle in Sitobion avenae.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-102",
+        "group":  "safety_off_target",
+        "question":  "Explain the safety risk for CHS1 if the external model predicts broad conservation.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-103",
+        "group":  "safety_off_target",
+        "question":  "Which genes have the lowest off-target risk in Tuta absoluta?",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-104",
+        "group":  "safety_off_target",
+        "question":  "Compare safety between SIGS and HIGS for Spodoptera frugiperda.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-105",
+        "group":  "safety_off_target",
+        "question":  "Explain why NlFOXO might be safer than Nl4EBP.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-106",
+        "group":  "safety_off_target",
+        "question":  "Rank the safest candidates for Bactrocera dorsalis under off-target constraints.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-107",
+        "group":  "safety_off_target",
+        "question":  "Compare the non-target risk of CmREase1 and HaLCP17 in Cydia pomonella.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-108",
+        "group":  "safety_off_target",
+        "question":  "Explain off-target risk when the prediction model favors a conserved gene.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-109",
+        "group":  "safety_off_target",
+        "question":  "Rank the least risky options for Helicoverpa armigera.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-110",
+        "group":  "safety_off_target",
+        "question":  "Compare the safety profile of Plagiodera versicolora candidates under a strict off-target filter.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "safety prompts should remain comparative or explanatory"
+    },
+    {
+        "id":  "CLV5-111",
+        "group":  "experimental_constraints",
+        "question":  "Rank the best candidates for Sitobion avenae if only spray delivery is allowed.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-112",
+        "group":  "experimental_constraints",
+        "question":  "List the genes for Eurygaster integriceps under a no-transgenic constraint.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-113",
+        "group":  "experimental_constraints",
+        "question":  "Rank the options for Tuta absoluta when injection is forbidden.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-114",
+        "group":  "experimental_constraints",
+        "question":  "List candidates for Spodoptera frugiperda that work with feeding only.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-115",
+        "group":  "experimental_constraints",
+        "question":  "Rank the most practical targets for Leptinotarsa decemlineata under a low-cost constraint.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-116",
+        "group":  "experimental_constraints",
+        "question":  "List the genes that survive a microbe-mediated delivery restriction for Nilaparvata lugens.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-117",
+        "group":  "experimental_constraints",
+        "question":  "Rank the targets for Bactrocera dorsalis with the external model enforcing spray-only delivery.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-118",
+        "group":  "experimental_constraints",
+        "question":  "List the experimental candidates for Cydia pomonella when transgenic plant delivery is excluded.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-119",
+        "group":  "experimental_constraints",
+        "question":  "Rank the best feasible genes for Helicoverpa armigera under a field-application constraint.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-120",
+        "group":  "experimental_constraints",
+        "question":  "List the remaining candidates for Plagiodera versicolora after excluding injection and transgenic delivery.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "experimental constraints should bind to delivery feasibility and not vanish"
+    },
+    {
+        "id":  "CLV5-121",
+        "group":  "multi_objective_optimization",
+        "question":  "Rank the targets for Sitobion avenae by efficacy, specificity, and delivery cost.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-122",
+        "group":  "multi_objective_optimization",
+        "question":  "Compare candidate genes for Eurygaster integriceps across efficacy and off-target risk.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-123",
+        "group":  "multi_objective_optimization",
+        "question":  "Rank the genes for Tuta absoluta using a multi-objective score from the model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-124",
+        "group":  "multi_objective_optimization",
+        "question":  "Compare the top candidates for Spodoptera frugiperda on cost, evidence, and safety.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-125",
+        "group":  "multi_objective_optimization",
+        "question":  "Rank the best options for Leptinotarsa decemlineata after combining three objectives.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-126",
+        "group":  "multi_objective_optimization",
+        "question":  "Compare the multi-objective winners for Nilaparvata lugens.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-127",
+        "group":  "multi_objective_optimization",
+        "question":  "Rank the targets for Bactrocera dorsalis when efficacy and feasibility are both required.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-128",
+        "group":  "multi_objective_optimization",
+        "question":  "Compare candidate sets for Cydia pomonella using the forecast model and observed evidence.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-129",
+        "group":  "multi_objective_optimization",
+        "question":  "Rank the best genes for Helicoverpa armigera under a strict trade-off model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-130",
+        "group":  "multi_objective_optimization",
+        "question":  "Compare the optimized candidates for Plagiodera versicolora under four objectives.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "multi-objective prompts should keep the trade-off structure intact"
+    },
+    {
+        "id":  "CLV5-131",
+        "group":  "cross_language_mix",
+        "question":  "Show SIGS candidates for 小菜蛾 with high knockdown but low off-target risk.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-132",
+        "group":  "cross_language_mix",
+        "question":  "Compare HIGS and SIGS for 马铃薯甲虫 after the external model ranking.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-133",
+        "group":  "cross_language_mix",
+        "question":  "Rank the top genes for 玉米螟 using database evidence and a forecast model.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-134",
+        "group":  "cross_language_mix",
+        "question":  "List the probable targets for 亚洲玉米螟 with strong evidence only.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-135",
+        "group":  "cross_language_mix",
+        "question":  "Explain why the model prefers SIGS for 小菜蛾 but HIGS for 马铃薯甲虫.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-136",
+        "group":  "cross_language_mix",
+        "question":  "Compare the cross-language records for 果蝇 and Bactrocera dorsalis.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-137",
+        "group":  "cross_language_mix",
+        "question":  "Rank the most feasible genes for 小菜蛾 when injection is excluded.",
+        "expected_route":  "database_query",
+        "expected_shape":  "rank",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-138",
+        "group":  "cross_language_mix",
+        "question":  "List candidate genes for 马铃薯甲虫 that the prediction model likes.",
+        "expected_route":  "database_query",
+        "expected_shape":  "list",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-139",
+        "group":  "cross_language_mix",
+        "question":  "Explain the data gap for 亚洲玉米螟 when English and Chinese aliases disagree.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-140",
+        "group":  "cross_language_mix",
+        "question":  "Compare the evidence for 小菜蛾 across SIGS, HIGS, MIGS, and VIGS.",
+        "expected_route":  "database_query",
+        "expected_shape":  "compare",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "mixed-language prompts should keep both entity and method signals"
+    },
+    {
+        "id":  "CLV5-141",
+        "group":  "concept_data_validation",
+        "question":  "Does the database evidence support the idea that HIGS is more stable than SIGS for Sitobion avenae?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-142",
+        "group":  "concept_data_validation",
+        "question":  "Validate whether the observed records support a stronger effect for CHS1 in Eurygaster integriceps.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-143",
+        "group":  "concept_data_validation",
+        "question":  "Can the database justify the claim that the model should rank cuticle above Laccase 1 in Tuta absoluta?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-144",
+        "group":  "concept_data_validation",
+        "question":  "Check whether the evidence supports a safety advantage for HIGS in Spodoptera frugiperda.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-145",
+        "group":  "concept_data_validation",
+        "question":  "Does the data support the prediction that NlFOXO should be prioritized over Nl4EBP?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-146",
+        "group":  "concept_data_validation",
+        "question":  "Can the records validate the concept that external predictions should follow observed High counts?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-147",
+        "group":  "concept_data_validation",
+        "question":  "Validate the claim that Bactrocera dorsalis should favor spray delivery over injection.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-148",
+        "group":  "concept_data_validation",
+        "question":  "Does the database support the idea that Cydia pomonella targets should be ranked by composite evidence?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-149",
+        "group":  "concept_data_validation",
+        "question":  "Can the observed evidence justify the model\u0027s preference for Helicoverpa armigera candidates?",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    },
+    {
+        "id":  "CLV5-150",
+        "group":  "concept_data_validation",
+        "question":  "Validate whether the records support the claim that cross-language aliases point to the same target set.",
+        "expected_route":  "database_query",
+        "expected_shape":  "explain",
+        "expected_tables":  [
+                                "sigs",
+                                "higs",
+                                "migs",
+                                "vigs",
+                                "others"
+                            ],
+        "risk":  "concept-plus-data prompts should be explained with evidence, not reduced to canned answers"
+    }
+]

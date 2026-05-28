@@ -1,4 +1,4 @@
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { globalSearch } from '../../api/api.js';
 import { searchColumns } from './home-static-data';

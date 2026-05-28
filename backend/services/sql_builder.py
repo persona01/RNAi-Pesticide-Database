@@ -4,8 +4,13 @@ from __future__ import annotations
 
 from copy import deepcopy
 
+from .ai_indexes.schema_index import SchemaIndex
+
 
 class SqlBuilder:
+    def __init__(self, schema_index=None):
+        self.schema_index = schema_index or SchemaIndex()
+
     def build(self, plan: dict):
         tables = list(plan["tables"])
         columns = list(plan.get("select", []))
@@ -30,6 +35,8 @@ class SqlBuilder:
 
     def _build_flat_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):
         select_items = self._build_select_items(columns, aggregates)
+        if not select_items and len(tables) > 1:
+            select_items = self._default_multi_table_columns(tables)
         if not select_items:
             select_items = ["*"]
 
@@ -52,6 +59,31 @@ class SqlBuilder:
                 for item in order_by
             )
         return sql
+
+    def _default_multi_table_columns(self, tables: list[str]) -> list[str]:
+        """Choose a stable shared projection when UNIONing heterogeneous tables."""
+        if not tables:
+            return []
+        common = set(self.schema_index.columns_for_table(tables[0]))
+        for table in tables[1:]:
+            common &= set(self.schema_index.columns_for_table(table))
+        if not common:
+            return []
+
+        preferred_order = [
+            "ID",
+            "Target Pest",
+            "Target Gene",
+            "RNA Type",
+            "Knockdown Efficiency",
+            "RNAi Efficiency on Phenotype",
+            "Phenotype",
+            "Phenotypic Result",
+            "Reference",
+        ]
+        ordered = [column for column in preferred_order if column in common]
+        ordered.extend(column for column in self.schema_index.columns_for_table(tables[0]) if column in common and column not in ordered)
+        return [f'"{column}"' for column in ordered]
 
     def _build_wrapped_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):
         source_columns = self._source_columns(columns, aggregates, group_by, filters)

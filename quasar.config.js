@@ -9,10 +9,7 @@ export default defineConfig((ctx) => {
 
     css: ['app.scss'],
 
-    extras: [
-      'material-icons',
-      'mdi-v6',
-    ],
+    extras: ['material-icons', 'mdi-v6'],
 
     build: {
       target: {
@@ -38,7 +35,6 @@ export default defineConfig((ctx) => {
             include: [fileURLToPath(new URL('./src/i18n', import.meta.url))],
           },
         ],
-
         [
           'vite-plugin-checker',
           {
@@ -64,7 +60,7 @@ export default defineConfig((ctx) => {
       },
     },
 
-    // ▼▼▼ 这里是关键修改 ▼▼▼
+    // Framework settings.
     framework: {
       config: {
         brand: {
@@ -75,18 +71,18 @@ export default defineConfig((ctx) => {
           positive: '#21BA45',
           negative: '#C10015',
           info: '#31CCEC',
-          warning: '#F2C037'
-        }
+          warning: '#F2C037',
+        },
       },
       plugins: [
-        'Notify', // 用于显示通知
-        'Dialog', // 用于对话框
-        'Loading', // 用于加载状态
-        'LocalStorage', // 可选
-        'SessionStorage', // 可选
+        'Notify', // For user notifications.
+        'Dialog', // For modal dialogs.
+        'Loading', // For loading state overlays.
+        'LocalStorage', // Persist lightweight client state.
+        'SessionStorage', // Persist session-scoped client state.
       ],
     },
-    // ▲▲▲ 关键修改结束 ▲▲▲
+    // End framework settings.
 
     animations: [],
 

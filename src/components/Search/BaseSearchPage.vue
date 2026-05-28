@@ -292,7 +292,6 @@ import SearchTableAdapter from './SearchTableAdapter.vue'
 import { useSearchHistory } from './useSearchHistory'
 import { useColumnManager } from './useColumnManager'
 import { useTableResize } from './useTableResize'
-import { sortData } from '../../utils/sort.js'
 import type { FilterOption, SearchColumn } from './searchTableTypes'
 
 const AsyncHeatmap = defineAsyncComponent(() => import('../../components/charts/heatmap_type.vue'))
@@ -429,14 +428,11 @@ export default defineComponent({
       normalizeFilters,
       filteredDataSource: originalFilteredDataSource,
       heatmapData,
-      loadData,
       loadTableData,
       loadHeatmapData,
       isLoading: loading,
       isChartLoading,
     } = useTableData(props.tableName, projectedTableFields, lockedSearchColumnsRef)
-
-    const sortedDataSource = ref<DataType[]>([])
 
     let searchTimer = null
     let chartObserver: IntersectionObserver | null = null
@@ -572,13 +568,6 @@ export default defineComponent({
       })
       return map
     }
-    const handleSort = (sorter: unknown, dataRef: { value: DataType[] }) => {
-      loading.value = true
-      setTimeout(() => {
-        dataRef.value = sortData(dataRef.value, sorter)
-        loading.value = false
-      }, 300)
-    }
     const transformedData = computed(() => originalFilteredDataSource.value as DataType[])
 
     watch(projectedTableFields, () => {
@@ -666,7 +655,7 @@ export default defineComponent({
       const body = tableRoot?.querySelector('.q-table__middle') ?? null
       const fallbackBody = tableRoot?.querySelector('[class*="body"]') ?? null
 
-      const countRows = (root: ParentNode | null, selector: string) =>
+      const countRows = (root: Element | null, selector: string) =>
         root ? root.querySelectorAll(selector).length : 0
 
       const snapshot = {

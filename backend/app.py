@@ -12,7 +12,7 @@ validate_required_env()
 from flask import Flask
 from flask_cors import CORS
 from flask_compress import Compress
-from database import get_pooled_db as get_db
+from database import get_db, initialize_connection_pool
 
 from api.data_routes import data_bp
 from api.search_routes import search_bp
@@ -39,6 +39,7 @@ app.register_blueprint(downstream_reference_bp, url_prefix='/api/downstream_refe
 
 if __name__ == '__main__':
     try:
+        initialize_connection_pool()
         conn = get_db()
         conn.execute("SELECT 1")
         conn.close()

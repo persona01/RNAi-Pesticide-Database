@@ -1,0 +1,114 @@
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BACKEND_DIR))
+
+from services.capability_router import CapabilityRouter
+from services.hybrid_retriever import HybridRetriever, IntentRoute
+from services.analytic_intent import AnalyticIntentResolver
+from services.scope_resolver import DEFAULT_RESEARCH_TABLES
+
+
+class TopLevelCapabilityRouterTests(unittest.TestCase):
+    def test_concept_method_questions_do_not_require_sql(self):
+        cases = [
+            "What is VIGS and HIGS?",
+            "What is the difference between SIGS and HIGS?",
+            "Explain how VIGS works.",
+        ]
+        router = CapabilityRouter()
+
+        for query in cases:
+            with self.subTest(query=query):
+                decision = router.decide(query)
+                self.assertEqual("concept_answer", decision.capability)
+                self.assertFalse(decision.requires_sql)
+
+    def test_database_actions_require_sql(self):
+        cases = [
+            "Show VIGS records for Bemisia tabaci.",
+            "How many HIGS records are High?",
+            "Compare SIGS and HIGS records for Sitobion avenae.",
+            "Which papers reported dsRNA against CHS1?",
+            "Among Laccase 1, cuticle, and tyrosine hydroxylase, which is closest to lethality in Sitobion avenae?",
+            "For Sitobion avenae, compare the SIGS and HIGS outcomes of tyrosine hydroxylase.",
+            "Why are the SIGS and HIGS results for Laccase 1 different in Tuta absoluta?",
+        ]
+        router = CapabilityRouter()
+
+        for query in cases:
+            with self.subTest(query=query):
+                decision = router.decide(query)
+                self.assertEqual("database_query", decision.capability)
+                self.assertTrue(decision.requires_sql)
+
+    def test_analytic_intent_preserves_shape_and_default_scope(self):
+        resolver = AnalyticIntentResolver()
+        cases = [
+            (
+                "Among Laccase 1, cuticle, and tyrosine hydroxylase, which is closest to lethality in Sitobion avenae?",
+                "compare",
+            ),
+            ("How many HIGS records are High?", "count"),
+            ("Distribution of High records by efficiency.", "distribution"),
+            ("Why are the SIGS and HIGS results for Laccase 1 different in Tuta absoluta?", "explain"),
+        ]
+
+        for query, shape in cases:
+            with self.subTest(query=query):
+                ir = resolver.resolve(query, {})
+                self.assertEqual(shape, ir.shape)
+                self.assertEqual(DEFAULT_RESEARCH_TABLES, ir.tables)
+                self.assertEqual("default_research_scope", ir.scope_policy)
+
+    def test_direct_table_browse_keeps_explicit_table_scope(self):
+        ir = AnalyticIntentResolver().resolve(
+            "Show HIGS records for Bemisia tabaci.",
+            {"table_hints": ["higs"]},
+        )
+        self.assertEqual("list", ir.shape)
+        self.assertEqual(["higs"], ir.tables)
+        self.assertEqual("explicit_table_scope", ir.scope_policy)
+
+    def test_navigation_and_help_are_top_level_capabilities(self):
+        router = CapabilityRouter()
+
+        navigation = router.decide("Open the HIGS page.")
+        self.assertEqual("frontend_navigation", navigation.capability)
+        self.assertFalse(navigation.requires_sql)
+
+        browser_navigation = router.decide("Open the data browser.")
+        self.assertEqual("frontend_navigation", browser_navigation.capability)
+        self.assertFalse(browser_navigation.requires_sql)
+
+        help_decision = router.decide("How to download data?")
+        self.assertEqual("product_help", help_decision.capability)
+        self.assertFalse(help_decision.requires_sql)
+
+        help_decision = router.decide("How can I download search results?")
+        self.assertEqual("product_help", help_decision.capability)
+        self.assertFalse(help_decision.requires_sql)
+
+        help_decision = router.decide("How do I filter by target gene?")
+        self.assertEqual("product_help", help_decision.capability)
+        self.assertFalse(help_decision.requires_sql)
+
+    def test_query_pattern_does_not_override_concept_capability(self):
+        retriever = HybridRetriever()
+        query = "What is VIGS and HIGS?"
+        pattern = retriever.query_pattern_index.best_match(query)
+        self.assertIsNotNone(pattern)
+
+        decision = CapabilityRouter().decide(query)
+        self.assertEqual("concept_answer", decision.capability)
+        self.assertFalse(decision.requires_sql)
+        self.assertEqual(IntentRoute.ANSWER, retriever.route_intent(query)[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

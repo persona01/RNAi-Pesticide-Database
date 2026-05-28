@@ -1,7 +1,18 @@
+"""Session-based clarification state with sub-task support."""
+
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+
+
+@dataclass
+class SlotProvenance:
+    """Tracks how a clarification slot was resolved."""
+    slot: str
+    value: str
+    source: str = "user_clarification"
+    score: float = 1.0
 
 
 @dataclass
@@ -9,14 +20,25 @@ class PendingClarification:
     session_key: str
     original_query: str
     ambiguous_slot: str
-    candidate_plan: dict
     candidates: list[dict]
     created_at: str
     expires_at: str
     status: str = "open"
+    # Multi-task support
+    subquestion_id: str | None = None
+    pending_slot: str | None = None
+    continuation_context: dict = field(default_factory=dict)
+    resolved_slots: list[SlotProvenance] = field(default_factory=list)
+    slot_provenance: dict[str, SlotProvenance] = field(default_factory=dict)
 
 
 class PendingClarificationStore:
+    """In-memory clarification store with sub-task support.
+
+    Only one open clarification per session at a time (same as before).
+    Extended to support sub-task-level slot resolution.
+    """
+
     def __init__(self, ttl_seconds: int = 900):
         self.ttl_seconds = ttl_seconds
         self._items: dict[str, PendingClarification] = {}
@@ -47,18 +69,22 @@ class PendingClarificationStore:
         *,
         original_query: str,
         ambiguous_slot: str,
-        candidate_plan: dict,
         candidates: list[dict],
+        subquestion_id: str | None = None,
+        pending_slot: str | None = None,
+        continuation_context: dict | None = None,
     ) -> PendingClarification:
         now = self._now()
         item = PendingClarification(
             session_key=session_key,
             original_query=original_query,
             ambiguous_slot=ambiguous_slot,
-            candidate_plan=candidate_plan,
             candidates=candidates,
             created_at=now.isoformat(),
             expires_at=(now + timedelta(seconds=self.ttl_seconds)).isoformat(),
+            subquestion_id=subquestion_id,
+            pending_slot=pending_slot or ambiguous_slot,
+            continuation_context=dict(continuation_context or {}),
         )
         self._items[session_key] = item
         return item
@@ -70,5 +96,23 @@ class PendingClarificationStore:
         item.status = "resolved"
         return item
 
-    def clear(self, session_key: str) -> None:
+    def resolve_with_value(
+        self,
+        session_key: str,
+        slot: str,
+        value: str,
+        source: str = "user_clarification",
+        score: float = 1.0,
+    ) -> PendingClarification | None:
+        """Resolve a specific slot with provenance tracking."""
+        item = self._items.get(session_key)
+        if not item:
+            return None
+        provenance = SlotProvenance(slot=slot, value=value, source=source, score=score)
+        item.resolved_slots.append(provenance)
+        item.slot_provenance[slot] = provenance
+        item.status = "resolved"
+        return item
+
+    def clear(self, session_key: str):
         self._items.pop(session_key, None)

@@ -1,4 +1,8 @@
-"""Hybrid RAG pipeline endpoints."""
+"""Hybrid RAG pipeline endpoints.
+
+Supports multi-task response protocol where a single POST /ai/chat may
+return unified results from multiple sub-questions.
+"""
 
 import os
 from concurrent.futures import TimeoutError
@@ -71,11 +75,18 @@ def ai_chat():
     try:
         future = AI_EXECUTOR.submit(get_ai_response, messages, actor_key)
         result = future.result(timeout=AI_CHAT_TIMEOUT_SECONDS)
+
+        # Sanitize: strip SQL details when SQL mode is disabled
         if result.get("sql_result") and not AI_SQL_ENABLED:
             result["mode"] = "chat_only"
             result["sql_error"] = "SQL query mode is temporarily disabled."
             for key in ("sql_query", "sql_result", "data", "metadata"):
                 result.pop(key, None)
+
+        # Multi-task metadata in response
+        if result.get("metadata", {}).get("multi_task"):
+            result["multi_task"] = True
+
         return jsonify(result)
     except TimeoutError:
         return jsonify({
@@ -100,13 +111,17 @@ def execute_sql():
         from services.plan_validator import PlanValidator
         from services.tool_executor import ToolExecutor
 
-        valid, error = PlanValidator().validate_sql_string(query)
+        validator = PlanValidator()
+        valid, reason = validator.validate_sql_string(query)
         if not valid:
-            return jsonify({"error": error}), 400
+            return jsonify({"error": reason}), 422
+
         result = ToolExecutor().execute_raw_sql(query)
-        if len(result.rows) > AI_SQL_MAX_ROWS:
-            result.rows = result.rows[:AI_SQL_MAX_ROWS]
-            result.warnings.append(f"Result truncated to {AI_SQL_MAX_ROWS} rows.")
-        return jsonify({"columns": result.columns, "rows": result.rows, "warnings": result.warnings})
+        return jsonify({
+            "columns": result.columns,
+            "rows": result.rows,
+            "row_count": result.row_count,
+            "warnings": result.warnings,
+        })
     except Exception as exc:
-        return jsonify({"error": str(exc)}), 400
+        return jsonify({"error": str(exc)}), 500

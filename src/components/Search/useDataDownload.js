@@ -16,8 +16,12 @@ export function useDataDownload() {
             return;
         }
 
-        // 1. Clean data: Remove 'key' field and provide a shallow copy to avoid mutating original source
-        const cleanData = dataSource.map(({ key, ...rest }) => rest);
+        // 1. Clean data: Remove the internal `key` field and keep the source immutable.
+        const cleanData = dataSource.map((item) => {
+            const cleanItem = { ...item };
+            delete cleanItem.key;
+            return cleanItem;
+        });
 
         if (format === 'xlsx') {
             // Dynamic import to keep bundle size small

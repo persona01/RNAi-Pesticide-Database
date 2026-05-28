@@ -1,4 +1,8 @@
-"""Validation boundary for LLM-produced structured plans and raw SQL."""
+"""Validation boundary for LLM-produced structured plans and raw SQL.
+
+Enforces that skeleton-locked fields are not overwritten by the LLM planner.
+Validates canonicalization of entities, values, columns, and aggregations.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +10,7 @@ import re
 
 from config import VALID_TABLES
 from .ai_indexes import EntityIndex, SchemaIndex, ValueIndex
+from .ai_indexes.shared import get_shared_entity_index, get_shared_schema_index, get_shared_value_index
 
 
 class ValidationError(ValueError):
@@ -13,7 +18,7 @@ class ValidationError(ValueError):
 
 
 class PlanValidator:
-    OPERATORS = {"=", "!=", ">", "<", ">=", "<=", "LIKE", "IN", "IS", "IS NOT", "BETWEEN"}
+    OPERATORS = {"=", "!=", ">", "<", ">=", "<=", "LIKE", "NOT LIKE", "IN", "IS", "IS NOT", "BETWEEN"}
     AGGREGATIONS = {"COUNT", "SUM", "AVG", "MIN", "MAX"}
     TOOLS = {"sql_query", "open_table", "answer", "clarify"}
     TOOL_ALIASES = {
@@ -21,15 +26,42 @@ class PlanValidator:
         "navigate": "open_table",
     }
 
-    def __init__(self):
-        self.schema_index = SchemaIndex()
-        self.entity_index = EntityIndex()
-        self.value_index = ValueIndex(schema_index=self.schema_index)
+    # Efficiency-related columns that must NOT be used with numeric aggregations
+    CATEGORICAL_EFFICIENCY_COLUMNS = {
+        "Knockdown Efficiency",
+        "RNAi Efficiency on Phenotype",
+    }
 
-    def validate_and_fix_plan(self, plan: dict) -> dict:
+    def __init__(
+        self,
+        schema_index: SchemaIndex | None = None,
+        entity_index: EntityIndex | None = None,
+        value_index: ValueIndex | None = None,
+    ):
+        self.schema_index = schema_index or get_shared_schema_index()
+        self.entity_index = entity_index or get_shared_entity_index()
+        self.value_index = value_index or get_shared_value_index()
+
+    def validate_and_fix_plan(self, plan: dict, skeleton_locked_fields: set | None = None) -> dict:
+        """Validate and fix a plan dict.
+
+        Args:
+            plan: The plan dict from LLM or skeleton builder.
+            skeleton_locked_fields: Set of field names that must NOT be
+                overwritten (e.g. {"operation", "tables", "aggregations"}).
+        """
         if not isinstance(plan, dict):
             raise ValidationError("Planner response is not an object.")
         fixed = dict(plan)
+
+        # Preserve skeleton-locked fields
+        skeleton_locked = skeleton_locked_fields or set()
+        original_tool = fixed.get("tool")
+        original_tables = list(fixed.get("tables") or [])
+        original_aggregations = list(fixed.get("aggregations") or [])
+        original_select = list(fixed.get("select") or [])
+        original_group_by = list(fixed.get("group_by") or [])
+
         tool = (fixed.get("tool") or fixed.get("task_type") or "").strip()
         tool = self.TOOL_ALIASES.get(tool, tool)
         if tool:
@@ -43,6 +75,16 @@ class PlanValidator:
         fixed["group_by"] = list(fixed.get("group_by") or [])
         fixed["order_by"] = list(fixed.get("order_by") or [])
         fixed["limit"] = min(max(int(fixed.get("limit") or 50), 1), 200)
+
+        # Restore skeleton-locked fields
+        if "tables" in skeleton_locked and original_tables:
+            fixed["tables"] = original_tables
+        if "aggregations" in skeleton_locked and original_aggregations:
+            fixed["aggregations"] = original_aggregations
+        if "select" in skeleton_locked and original_select:
+            fixed["select"] = original_select
+        if "group_by" in skeleton_locked and original_group_by:
+            fixed["group_by"] = original_group_by
 
         if fixed.get("tool") == "sql_query" and fixed.get("tables"):
             fixed = self._canonicalize_sql_plan(fixed)
@@ -187,6 +229,8 @@ class PlanValidator:
         tool = plan.get("tool") or plan.get("task_type")
         if tool not in self.TOOLS:
             raise ValidationError(f"Unsupported tool: {tool}")
+        if tool == "answer" and plan.get("tables") and (plan.get("metadata") or {}).get("capability") == "concept_answer":
+            raise ValidationError("Concept answer plans must not carry SQL tables.")
         if tool != "sql_query":
             return True, []
 
@@ -203,9 +247,15 @@ class PlanValidator:
                 raise ValidationError(f"Unknown filter column: {condition.get('column')}")
             if str(condition.get("operator", "=")).upper() not in self.OPERATORS:
                 raise ValidationError("Unsupported filter operator.")
-            if condition.get("operator") in {"=", "!=", "LIKE"} and condition.get("column") in {"Knockdown Efficiency", "RNAi Efficiency on Phenotype"}:
-                if str(condition.get("value")) not in {"High", "Medium", "Low", "N/A"}:
-                    raise ValidationError("Efficiency fields must use canonical values.")
+            if condition.get("operator") in {"=", "!=", "LIKE"} and condition.get("column") in self.CATEGORICAL_EFFICIENCY_COLUMNS:
+                canonical_values = {"High", "Medium", "Low", "N/A"}
+                raw_value = condition.get("value")
+                if isinstance(raw_value, list):
+                    if not all(str(v) in canonical_values for v in raw_value):
+                        raise ValidationError(f"Efficiency field '{condition.get('column')}' must use canonical values: {sorted(canonical_values)}")
+                elif str(raw_value) not in canonical_values:
+                    raise ValidationError(f"Efficiency field '{condition.get('column')}' must use canonical values: {sorted(canonical_values)}")
+        self._validate_semantic_filters(plan)
         for aggregation in plan.get("aggregations", []):
             if str(aggregation.get("function", "")).upper() not in self.AGGREGATIONS:
                 raise ValidationError("Unsupported aggregation.")
@@ -213,11 +263,37 @@ class PlanValidator:
             if column and column != "*" and column not in permitted:
                 raise ValidationError(f"Unknown aggregation column: {column}")
             function = str(aggregation.get("function", "")).upper()
+            # Block numeric aggregations on categorical efficiency columns
             if function in {"AVG", "SUM", "MIN", "MAX"}:
+                if column in self.CATEGORICAL_EFFICIENCY_COLUMNS:
+                    raise ValidationError(
+                        f"Aggregation {function} is not allowed on categorical field '{column}'. "
+                        "Use COUNT or filter by canonical values (High, Medium, Low, N/A) instead."
+                    )
                 resolved = self.schema_index.get_field(column, table=tables[0] if len(tables) == 1 else None)
                 if not resolved or resolved.data_type != "integer":
                     raise ValidationError(f"Aggregation {function} requires a numeric column.")
         return True, []
+
+    def _validate_semantic_filters(self, plan: dict) -> None:
+        metadata = plan.get("metadata") or {}
+        bound_slots = metadata.get("bound_slots") or {}
+        trusted_species = {
+            item.get("canonical_name")
+            for item in bound_slots.get("species", [])
+            if isinstance(item, dict) and item.get("canonical_name")
+        }
+        efficiency_filters = [
+            condition
+            for condition in plan.get("filters", [])
+            if condition.get("column") in self.CATEGORICAL_EFFICIENCY_COLUMNS
+        ]
+        if len({condition.get("column") for condition in efficiency_filters}) > 1:
+            raise ValidationError("A single efficiency value must not bind multiple efficiency columns.")
+        for condition in plan.get("filters", []):
+            if condition.get("column") == "Target Pest" and trusted_species:
+                if condition.get("value") not in trusted_species:
+                    raise ValidationError("Target Pest filter is not backed by a trusted species slot.")
 
     def validate_sql_string(self, query: str):
         normalized = query.strip().rstrip(";")

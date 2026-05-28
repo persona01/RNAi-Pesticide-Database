@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import * as echarts from 'echarts'
 // We will need a new API endpoint or use an existing one that returns hierarchical data
 import { fetchRadialTreeStats } from '../../api/api.js'

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "RP01",
+    "group": "rare_species_list",
+    "question": "Achaea janata 中哪些靶基因有 High 记录？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare species should not fall back to a common pest"
+  },
+  {
+    "id": "RP02",
+    "group": "rare_species_list",
+    "question": "Bactrocera tau 中哪些研究报道了 RNAi 结果？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare pest with evidence lookup"
+  },
+  {
+    "id": "RP03",
+    "group": "rare_species_list",
+    "question": "Phthorimaea operculella 的 RNAi 研究主要关注哪些靶基因？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare species with gene discovery question"
+  },
+  {
+    "id": "RP04",
+    "group": "rare_species_list",
+    "question": "Scirpophaga incertulas 中哪些靶基因的沉默效果较好？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare species effect lookup"
+  },
+  {
+    "id": "RP05",
+    "group": "rare_species_gene",
+    "question": "Pentalonia nigronervosa 的 CHS1 研究结果如何？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare pest plus canonical gene"
+  },
+  {
+    "id": "RP06",
+    "group": "rare_species_rank",
+    "question": "Dermanyssus gallinae 中哪些靶基因表现最强？",
+    "expected_route": "database_query",
+    "expected_shape": "rank",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare species should still support ranking"
+  },
+  {
+    "id": "RP07",
+    "group": "rare_species_list",
+    "question": "Galleria mellonella 中哪些靶基因属于 High？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "one-off species entry must remain searchable"
+  },
+  {
+    "id": "RP08",
+    "group": "rare_species_compare",
+    "question": "Chrysomela populi 与 Galleria mellonella 的 High 记录数谁更多？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "cross-species comparison on rare pests"
+  },
+  {
+    "id": "RP09",
+    "group": "rare_gene_lookup",
+    "question": "Diaphorina citri 中 DcGSTe2 的沉默效果如何？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare gene name should be preserved"
+  },
+  {
+    "id": "RP10",
+    "group": "rare_gene_lookup",
+    "question": "Diaphorina citri 中 DcGSTd1 的沉默效果如何？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare sibling gene should not collapse into DcGSTe2"
+  },
+  {
+    "id": "RP11",
+    "group": "rare_gene_lookup",
+    "question": "Panonychus citri 中 PcCDA1 的 RNAi 效果如何？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare pest plus rare gene"
+  },
+  {
+    "id": "RP12",
+    "group": "rare_gene_lookup",
+    "question": "Panonychus citri 中 PcCDA2 的 RNAi 效果如何？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "adjacent rare gene should stay distinct"
+  },
+  {
+    "id": "RP13",
+    "group": "rare_gene_compare",
+    "question": "Plutella xylostella 中 PxGluCl 的 knockdown 后抗性变化如何？",
+    "expected_route": "database_query",
+    "expected_shape": "explain",
+    "expected_tables": [],
+    "risk": "rare gene effect explanation"
+  },
+  {
+    "id": "RP14",
+    "group": "rare_gene_compare",
+    "question": "Plutella xylostella 中 ABCH1 与 Pxwhite 哪个更强？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare gene comparison within one species"
+  },
+  {
+    "id": "RP15",
+    "group": "rare_gene_compare",
+    "question": "Plutella xylostella 中 CYP6BG1 与 CYP6BF1v4 的结果差异如何？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "similar rare gene names must not be conflated"
+  },
+  {
+    "id": "RP16",
+    "group": "rare_species_distribution",
+    "question": "Lissorhoptrus oryzophilus 中 RNAi 主要集中在哪类靶基因？",
+    "expected_route": "database_query",
+    "expected_shape": "distribution",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare species should still support distribution analysis"
+  },
+  {
+    "id": "RP17",
+    "group": "rare_species_list",
+    "question": "Empoasca onukii 中哪些靶基因和解毒/代谢相关？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rare pest with functional category filter"
+  }
+]

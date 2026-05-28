@@ -2,7 +2,7 @@
   <q-page class="home-page">
     
     <section class="hero">
-    <!-- Left Top Chart -->
+    <!-- 左上统计条 -->
       <div class="hero-chart-container left-top gt-sm">
       <h3 class="chart-title text-uppercase">Statistics</h3>
       <div class="chart-row" v-for="item in leftTopChartData" :key="item.label">
@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <!-- Right Bottom Chart -->
+    <!-- 右下分布条 -->
     <div class="hero-chart-container right-bottom gt-sm">
        <div class="chart-rows-wrapper">
           <div class="chart-row reverse" v-for="item in rightBottomChartData" :key="'r-'+item.label">
@@ -31,7 +31,7 @@
     <div class="hero-content-container centered-hero-content">
       <div class="taobao-search-wrapper">
         <div class="taobao-search-container" :class="{ 'is-hovered': isSearchHovered }">
-          <!-- Left: Column Selector -->
+          <!-- 左侧栏目选择 -->
           <div class="search-type-wrapper">
             <q-select
               v-model="selectedColumn"
@@ -47,16 +47,16 @@
             />
           </div>
 
-          <!-- Divider -->
+          <!-- 分隔线 -->
           <div class="search-divider"></div>
 
-          <!-- Middle: Search Input -->
+          <!-- 中间搜索框 -->
           <div 
             class="search-input-wrapper-inner"
             @mouseenter="isSearchHovered = true"
             @mouseleave="isSearchHovered = false"
           >
-             <!-- Autocomplete Overlay -->
+             <!-- 自动补全提示层 -->
              <div class="autocomplete-overlay" v-if="completionSuggestion">
                <span class="invisible-text">{{ searchKeyword }}</span>
                <span class="suggestion-text">{{ completionSuggestion.slice(searchKeyword.length) }}</span>
@@ -75,10 +75,10 @@
               @keyup.enter="goToSearchPage"
             />
 
-            <!-- Custom Dropdown Menu -->
+            <!-- 搜索下拉面板 -->
             <transition name="fade">
               <div v-show="showDropdown" class="search-dropdown shadow-4">
-                 <!-- Fuzzy Suggestion Tags -->
+                 <!-- 模糊建议标签 -->
                  <div v-if="topSuggestions.length" class="fuzzy-suggestions-bar">
                    <span class="fuzzy-label">Did you mean:</span>
                    <span
@@ -102,9 +102,8 @@
             </transition>
           </div>
 
-          <!-- Right: Search Button -->
+          <!-- 右侧搜索按钮 -->
           <div class="search-btn-wrapper">
-             <!-- Camera Icon (Optional placeholder) -->
              <button class="taobao-search-btn" @click="goToSearchPage">View</button>
           </div>
         </div>
@@ -112,7 +111,7 @@
     </div>
     </section>
 
-    <!-- New Section for Scrolling Cards -->
+    <!-- 方法介绍卡片区 -->
     <section class="card-display-section q-py-xl">
       <div class="container">
         <CardSwitch ref="cardSwitch" />
@@ -300,10 +299,18 @@ import { useRouter } from 'vue-router';
 import CardSwitch from '../../components/CardSwitch.vue';
 import { useHomeSearch } from './useHomeSearch';
 import { fetchHomeStats, fetchPestStats, fetchGeneStats } from '../../api/api.js';
-import { 
-  stats, species as staticSpecies, visualizations, publications, industryTrends, 
-  features, footerLinks, tollsLinks, 
-  rnaFeatures, chemicalFeatures, methods, searchColumns
+import {
+  stats,
+  species as staticSpecies,
+  publications,
+  industryTrends,
+  features,
+  footerLinks,
+  tollsLinks,
+  rnaFeatures,
+  chemicalFeatures,
+  methods,
+  searchColumns,
 } from './home-static-data';
 
 const createTimedAsyncComponent = (name, loader) =>
@@ -350,10 +357,6 @@ export default {
   setup() {
     const router = useRouter();
     const cardSwitch = ref(null);
-    const carouselSlide = ref(0);
-    const imageDialogVisible = ref(false);
-    const currentImage = ref('');
-    const imagePath = ref('/picture/rna_pesticide_mechanism.png');
     const speciesSectionRef = ref(null);
     const speciesSectionReady = ref(false);
     const sankeySectionRef = ref(null);
@@ -376,22 +379,18 @@ export default {
       { label: 'Others', count: 0, width: '20%' }
     ]);
 
-    // Lightbox for PestDistribution.svg
+    // 轻量图预览
     const lightboxVisible = ref(false);
     const lightboxImage = ref('');
-    const openLightbox = (url) => {
-      lightboxImage.value = url;
-      lightboxVisible.value = true;
-    };
 
-    // Use extracted search logic
+    // 复用首页搜索逻辑
     const { 
       searchKeyword, selectedColumn, inputOptions, isSearchHovered,
       completionSuggestion, searchCounts, showDropdown,
       handleTab, selectCategory 
     } = useHomeSearch();
 
-    // Top 3 fuzzy suggestions for the dropdown
+    // 下拉面板仅展示前三条建议
     const topSuggestions = computed(() => {
       return (inputOptions.value || []).slice(0, 3);
     });
@@ -400,17 +399,7 @@ export default {
       searchKeyword.value = value;
     };
 
-    // Logic remaining in component (View-specific)
-    // CardSwitch is now static, so we can just use a default route or handle search locally
-    const currentCardTitle = ref('SIGS');
-
-    const chartWidthFromCount = (count, maxCount) => {
-      if (!maxCount || maxCount <= 0) return '20%';
-      const minWidth = 20;
-      const maxWidth = 85;
-      const ratio = Math.max(0, Math.min(count / maxCount, 1));
-      return `${Math.round(minWidth + ratio * (maxWidth - minWidth))}%`;
-    };
+    // 仅保留视图层相关状态
 
     const applyHomeStats = (payload) => {
       if (!payload) return;
@@ -495,15 +484,6 @@ export default {
       router.push(path);
     };
 
-    const openImageDialog = (index) => {
-      currentImage.value = visualizations[index].icon;
-      imageDialogVisible.value = true;
-    };
-
-    const goToMethodPage = (route) => {
-      router.push(route);
-    };
-
     const species = ref(staticSpecies.map(s => ({ ...s })));
 
     onMounted(() => {
@@ -526,7 +506,7 @@ export default {
     });
 
     return {
-      // Components refs
+      // 组件引用
       cardSwitch,
       speciesSectionRef,
       speciesSectionReady,
@@ -534,11 +514,10 @@ export default {
       distributionChartReady,
       sankeyChartReady,
             
-      // Static Data
+      // 静态数据
       searchColumns,
       stats,
       species,
-      visualizations,
       publications,
       industryTrends,
       features,
@@ -547,19 +526,14 @@ export default {
       rnaFeatures,
       chemicalFeatures,
       methods,
-      imagePath,
       leftTopChartData,
       rightBottomChartData,
       fetchPestStats,
       fetchGeneStats,
       
-      // Reactive State
-      carouselSlide,
-      imageDialogVisible,
-      currentImage,
-      currentCardTitle,
+      // 响应式状态
 
-      // Search Logic (Composable)
+      // 搜索逻辑
       searchKeyword,
       selectedColumn,
       inputOptions,
@@ -573,11 +547,8 @@ export default {
       fillSuggestion,
       
       
-      // Methods
+      // 方法
       goToSearchPage,
-      openImageDialog,
-      openLightbox,
-      goToMethodPage,
       lightboxVisible,
       lightboxImage
     };
@@ -587,7 +558,7 @@ export default {
 
 <style lang="scss" scoped>
 
-:root {
+:global(:root) {
   --primary: #3596b7;
   --secondary: #4c8e95;
   --accent: #d68c45;

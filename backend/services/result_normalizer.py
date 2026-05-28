@@ -1,9 +1,16 @@
-"""Normalize executed results before sending them to an answer model."""
+"""Normalize executed results before sending them to an answer model.
+
+Supports multi-sub-task result normalization with per-subtask metadata.
+"""
 
 
 class ResultNormalizer:
     def normalize(self, question: str, plan: dict, tool_result) -> dict:
+        """Normalize a single task result."""
         rows = tool_result.rows
+        limit = plan.get("limit")
+        task_type = str(plan.get("task_type", "")).lower()
+        truncated = bool(limit) and task_type not in {"count"} and tool_result.row_count >= int(limit)
         return {
             "question": question,
             "task_type": plan.get("task_type", ""),
@@ -14,12 +21,81 @@ class ResultNormalizer:
             "aggregations": plan.get("aggregations", []),
             "group_by": plan.get("group_by", []),
             "order_by": plan.get("order_by", []),
-            "limit": plan.get("limit"),
+            "limit": limit,
             "columns": tool_result.columns,
             "rows": rows,
             "sample_rows": rows[:10],
             "row_count": tool_result.row_count,
             "empty_result": not rows,
-            "truncated": False,
+            "truncated": truncated,
             "warnings": tool_result.warnings,
+            "subquestion_id": getattr(tool_result, "subquestion_id", None),
+            "subquestion_index": getattr(tool_result, "subquestion_index", None),
+        }
+
+    def normalize_multi(self, results: list[dict]) -> dict:
+        """Normalize multiple sub-task results for unified summarization.
+
+        Each result dict should contain:
+          - question: str
+          - plan: dict
+          - tool_result: ToolResult
+          - status: str ("success" | "failed")
+          - error: str | None
+        """
+        sub_results = []
+        all_rows = []
+        all_columns = []
+        total_row_count = 0
+        any_failed = False
+        any_grounded = False
+
+        for i, item in enumerate(results):
+            status = item.get("status", "success")
+            error = item.get("error")
+            question = item.get("question", f"Sub-question {i + 1}")
+            plan = item.get("plan", {})
+            tool_result = item.get("tool_result")
+
+            if status == "postprocess":
+                sub_results.append({
+                    "question": question,
+                    "sub_index": i,
+                    "status": "postprocess",
+                    "instruction": "Analyze this question using the preceding grounded sub-results only.",
+                    "row_count": 0,
+                    "empty_result": True,
+                })
+            elif status == "success" and tool_result:
+                normalized = self.normalize(question, plan, tool_result)
+                normalized["sub_index"] = i
+                sub_results.append(normalized)
+                all_rows.extend(normalized["rows"])
+                if not all_columns and normalized["columns"]:
+                    all_columns = list(normalized["columns"])
+                total_row_count += normalized["row_count"]
+                any_grounded = True
+            else:
+                sub_results.append({
+                    "question": question,
+                    "sub_index": i,
+                    "status": "failed",
+                    "error": error or "Unknown error",
+                    "row_count": 0,
+                    "empty_result": True,
+                })
+                any_failed = True
+
+        return {
+            "multi_task": True,
+            "subtask_count": len(results),
+            "success_count": sum(1 for r in sub_results if r.get("status") not in {"failed", "postprocess"}),
+            "failed_count": sum(1 for r in sub_results if r.get("status") == "failed"),
+            "sub_results": sub_results,
+            "columns": all_columns,
+            "rows": all_rows,
+            "sample_rows": all_rows[:10],
+            "row_count": total_row_count,
+            "any_grounded": any_grounded,
+            "any_failed": any_failed,
         }

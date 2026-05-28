@@ -7,7 +7,7 @@ from database import get_db
 
 stats_bp = Blueprint('stats', __name__)
 
-# 全局内存缓存，用于避免每次访问首页都去扫描全库聚合图表数据
+# Global in-memory cache to avoid recomputing homepage aggregates on every request.
 STATS_CACHE = {}
 
 
@@ -17,6 +17,7 @@ def _empty_home_stats():
         'rightBottomChartData': [],
         'speciesData': [],
     }
+
 
 def _split_cell_values(value, split=True):
     if value is None:
@@ -148,6 +149,7 @@ def _sankey_value_sort_key(field, value):
 
     return (3, value.lower())
 
+
 def _collect_home_stats():
     if 'home' in STATS_CACHE:
         return STATS_CACHE['home']
@@ -259,12 +261,13 @@ def _collect_home_stats():
     finally:
         conn.close()
 
+
 @stats_bp.route('/stats/pests', methods=['GET'])
 def pest_stats():
     """获取 Pest Order 统计数据"""
     if 'pests' in STATS_CACHE:
         return jsonify({'data': STATS_CACHE['pests']})
-        
+
     conn = get_db()
     try:
         order_to_species = {}
@@ -285,7 +288,7 @@ def pest_stats():
             for row in rows:
                 orders = [o.strip() for o in str(row[0]).split(',')]
                 pests = [p.strip() for p in str(row[1]).split(',')]
-                
+
                 for o in orders:
                     if not o or ';' in o:
                         continue
@@ -299,7 +302,7 @@ def pest_stats():
             {'name': name, 'value': len(species_set)}
             for name, species_set in order_to_species.items()
         ]
-        
+
         result.sort(key=lambda x: x['value'], reverse=True)
         final_result = result[:20]
         STATS_CACHE['pests'] = final_result
@@ -307,6 +310,7 @@ def pest_stats():
         return jsonify({'data': final_result})
     finally:
         conn.close()
+
 
 @stats_bp.route('/stats/genes', methods=['GET'])
 def gene_stats():
@@ -357,6 +361,7 @@ def gene_stats():
     finally:
         conn.close()
 
+
 @stats_bp.route('/stats/home', methods=['GET'])
 def home_stats():
     """Home page aggregated statistics in a single response."""
@@ -366,16 +371,17 @@ def home_stats():
         current_app.logger.exception('Failed to collect homepage stats: %s', exc)
         return jsonify(_empty_home_stats())
 
+
 @stats_bp.route('/stats/radial-tree', methods=['GET'])
 def radial_tree_stats():
     """获取 Target Pest 的系统发育树层级数据"""
     if 'radial_tree' in STATS_CACHE:
         return jsonify(STATS_CACHE['radial_tree'])
-        
+
     conn = get_db()
     try:
         hierarchy = {}
-        
+
         for table in VALID_TABLES:
             cursor = conn.execute(f'PRAGMA table_info({table})')
             columns = [row['name'] for row in cursor.fetchall()]
@@ -392,30 +398,32 @@ def radial_tree_stats():
             for row in rows:
                 orders = [o.strip() for o in str(row[0]).split(',')]
                 pests = [p.strip() for p in str(row[1]).split(',')]
-                
+
                 for o in orders:
-                    if not o: continue
+                    if not o:
+                        continue
                     if o not in hierarchy:
                         hierarchy[o] = {}
-                        
+
                     for p in pests:
-                        if not p: continue
+                        if not p:
+                            continue
                         hierarchy[o][p] = hierarchy[o].get(p, 0) + 1
 
         tree_children = []
         for order_name, species_dict in hierarchy.items():
-            if order_name.lower() in ['unknown', 'other']: 
+            if order_name.lower() in ['unknown', 'other']:
                 continue
-                
+
             order_children = []
             for species_name, count in species_dict.items():
                 order_children.append({
                     'name': species_name,
                     'value': count
                 })
-            
+
             order_children.sort(key=lambda x: x['value'], reverse=True)
-            
+
             tree_children.append({
                 'name': order_name,
                 'children': order_children
@@ -433,17 +441,18 @@ def radial_tree_stats():
     finally:
         conn.close()
 
+
 @stats_bp.route('/stats/sankey', methods=['GET'])
 def sankey_stats():
     """获取桑基图统计数据"""
     fields_str = request.args.get('fields', '')
     if not fields_str:
         return jsonify({'nodes': [], 'links': []})
-        
+
     fields_list = [f.strip() for f in fields_str.split(',') if f.strip()]
     if len(fields_list) < 2:
         return jsonify({'nodes': [], 'links': []})
-        
+
     cache_key = f"sankey_v2_{fields_str}"
     if cache_key in STATS_CACHE:
         return jsonify(STATS_CACHE[cache_key])

@@ -49,7 +49,7 @@ const renderPage = async (page) => {
   if (currentRenderTask) {
     try {
       await currentRenderTask.cancel()
-    } catch (e) {
+    } catch {
       // Ignored cancellation exception
     }
   }

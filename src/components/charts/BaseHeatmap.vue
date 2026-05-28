@@ -32,7 +32,7 @@ const props = defineProps({
     default: ''
   },
   tooltipFormatter: {
-    type: Function as PropType<(params: any) => string>,
+    type: Function as PropType<Function>,
     default: null
   },
   height: {
@@ -154,8 +154,8 @@ const init = () => {
   }
   chart = echarts.init(chartRef.value);
   
-  chart.on('click', (params: any) => {
-    emit('click-cell', params);
+  chart.on('click', (event: any) => {
+    emit('click-cell', event);
   });
 
   renderChart();

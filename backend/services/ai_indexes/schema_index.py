@@ -106,19 +106,19 @@ class SchemaIndex:
         return json.loads(self.registry_path.read_text(encoding="utf-8"))
 
     def _load_table_columns(self) -> dict[str, list[str]]:
-        try:
-            table_columns = get_table_columns()
-            if isinstance(table_columns, dict) and table_columns:
-                return table_columns
-        except Exception:
-            pass
-
         template_columns: dict[str, list[str]] = {}
         try:
             for table, columns in _SEARCH_COLUMN_TEMPLATES.items():
                 template_columns[table] = unique_sorted([str(column.get("key", "")).strip() for column in columns if str(column.get("key", "")).strip()])
             if template_columns:
                 return template_columns
+        except Exception:
+            pass
+
+        try:
+            table_columns = get_table_columns()
+            if isinstance(table_columns, dict) and table_columns:
+                return table_columns
         except Exception:
             pass
 

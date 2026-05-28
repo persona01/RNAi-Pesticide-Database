@@ -147,15 +147,10 @@ const searchMenuOpen = ref(false)
 
 const toolMenuOpen = ref(false)
 
-const homeMenuOpen = ref(false)
-
-const isMouseOverHomeMenu = ref(false)
-const isMouseOverHomeButton = ref(false)
 const isMouseOverMenu = ref(false)
 const isMouseOverButton = ref(false)
 const isMouseOverToolMenu = ref(false)
 const isMouseOverToolButton = ref(false)
-const homeMenuCloseTimer = ref(null)
 const menuCloseTimer = ref(null)
 const toolMenuCloseTimer = ref(null)
 
@@ -179,37 +174,6 @@ const handleScroll = () => {
 
 const openChatWidget = () => {
   chatWidgetRequested.value = true
-}
-
-const handleHomeMouseEnter = () => {
-  isMouseOverHomeButton.value = true
-  homeMenuOpen.value = true
-  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
-}
-
-const handleHomeMouseLeave = () => {
-  isMouseOverHomeButton.value = false
-  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
-  homeMenuCloseTimer.value = setTimeout(() => {
-    if (!isMouseOverHomeMenu.value && !isMouseOverHomeButton.value) {
-      homeMenuOpen.value = false
-    }
-  }, 300)
-}
-
-const handleHomeMenuMouseEnter = () => {
-  isMouseOverHomeMenu.value = true
-  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
-}
-
-const handleHomeMenuMouseLeave = () => {
-  isMouseOverHomeMenu.value = false
-  if (homeMenuCloseTimer.value) clearTimeout(homeMenuCloseTimer.value)
-  homeMenuCloseTimer.value = setTimeout(() => {
-    if (!isMouseOverHomeMenu.value && !isMouseOverHomeButton.value) {
-      homeMenuOpen.value = false
-    }
-  }, 300)
 }
 
 const handleSearchMouseEnter = () => {
@@ -280,9 +244,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
-  if (homeMenuCloseTimer.value) {
-    clearTimeout(homeMenuCloseTimer.value)
-  }
   if (menuCloseTimer.value) {
     clearTimeout(menuCloseTimer.value)
   }

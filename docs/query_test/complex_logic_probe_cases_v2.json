@@ -1,0 +1,110 @@
+[
+  {
+    "id": "CLV2-01",
+    "group": "multi_constraint_compare",
+    "question": "在 Sitobion avenae 里，Laccase 1 与同类 cuticle 基因相比，哪一类的 High 记录更多？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "compare should not degrade into list"
+  },
+  {
+    "id": "CLV2-02",
+    "group": "negative_filter_list",
+    "question": "在 Eurygaster integriceps 里，只保留非 lethality 的记录后，还有哪些靶基因？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "negative phenotype filter must survive"
+  },
+  {
+    "id": "CLV2-03",
+    "group": "rank_with_method",
+    "question": "只看 Tuta absoluta 的 injection 记录，按 High 记录数排前三的基因是哪几个？",
+    "expected_route": "database_query",
+    "expected_shape": "rank",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rank should keep both method and top-N intent"
+  },
+  {
+    "id": "CLV2-04",
+    "group": "compare_delivery",
+    "question": "在 Spodoptera frugiperda 里，feeding 和 injection 两种递送方式的抑制效果谁更强？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "method comparison should stay compare"
+  },
+  {
+    "id": "CLV2-05",
+    "group": "distribution_by_field",
+    "question": "Leptinotarsa decemlineata 的 High 记录，按 delivery material 分布是什么样？",
+    "expected_route": "database_query",
+    "expected_shape": "distribution",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "distribution should not be turned into list"
+  },
+  {
+    "id": "CLV2-06",
+    "group": "gene_pair_compare",
+    "question": "Nilaparvata lugens 中，NlFOXO 和 Nl4EBP 哪个对表型变化更明显？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "gene pair comparison across a shared species"
+  },
+  {
+    "id": "CLV2-07",
+    "group": "explain_mechanism",
+    "question": "为什么 Bactrocera dorsalis 里 tyrosine hydroxylase 的沉默结果主要体现为 cuticle 和 lethality 变化？",
+    "expected_route": "database_query",
+    "expected_shape": "explain",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "mechanistic explanation should not collapse into list"
+  },
+  {
+    "id": "CLV2-08",
+    "group": "rank_gene_family",
+    "question": "在 Cydia pomonella 里，把 RNAi machinery 相关基因按抑制强度排序，最靠前的是哪些？",
+    "expected_route": "database_query",
+    "expected_shape": "rank",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "rank over gene-family filter"
+  },
+  {
+    "id": "CLV2-09",
+    "group": "compare_three_way",
+    "question": "Tribolium castaneum 的 TcABCG-XC、TcABCG-9B 和 TcABCG-4F，哪一个更接近高效抑制？",
+    "expected_route": "database_query",
+    "expected_shape": "compare",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "three-way comparison with named genes"
+  },
+  {
+    "id": "CLV2-10",
+    "group": "distribution_by_gene_type",
+    "question": "在 Helicoverpa armigera 里，按 gene function 统计 High 记录的分布是怎样的？",
+    "expected_route": "database_query",
+    "expected_shape": "distribution",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "distribution by gene function must stay aggregation-shaped"
+  },
+  {
+    "id": "CLV2-11",
+    "group": "followup_rank",
+    "question": "如果只看 Sogatella furcifera 里能产生 lethality 的记录，哪些基因排在前面？",
+    "expected_route": "database_query",
+    "expected_shape": "rank",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "follow-up ranking should not flatten into a generic list"
+  },
+  {
+    "id": "CLV2-12",
+    "group": "multi_constraint_list",
+    "question": "在 Plagiodera versicolora 里，只保留 tyrosine hydroxylase 相关且 phenotype 为 High 的记录，还剩哪些条目？",
+    "expected_route": "database_query",
+    "expected_shape": "list",
+    "expected_tables": ["sigs", "higs", "migs", "vigs", "others"],
+    "risk": "multi-constraint list with explicit phenotype filter"
+  }
+]

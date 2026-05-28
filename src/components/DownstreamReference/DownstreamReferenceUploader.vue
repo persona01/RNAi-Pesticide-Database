@@ -127,7 +127,7 @@ const onUploaded = (info) => {
     } else {
       emit('extraction-error', response?.details || response?.error || 'Server did not return a task id.')
     }
-  } catch (e) {
+  } catch {
     emit('extraction-error', info?.xhr?.responseText || 'Failed to parse server response.')
   }
 }
@@ -139,8 +139,8 @@ const onFailed = (info) => {
   try {
     const parsed = xhr?.responseText ? JSON.parse(xhr.responseText) : null
     errorMessage = parsed?.details || parsed?.error || parsed?.message || errorMessage
-  } catch (e) {
-    console.warn('Failed to parse downstream reference upload error response', e)
+  } catch (error) {
+    console.warn('Failed to parse downstream reference upload error response', error)
   }
 
   emit('extraction-error', errorMessage)

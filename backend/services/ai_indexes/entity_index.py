@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
+import re
 
 from database import get_db
 
@@ -37,6 +39,19 @@ _COMMON_SPECIES_ALIASES = {
     "Spodoptera exigua": ["beet armyworm", "甜菜夜蛾"],
     "Spodoptera litura": ["oriental armyworm", "斜纹夜蛾"],
     "Nilaparvata lugens": ["brown planthopper", "褐飞虱"],
+}
+
+_LITERAL_SPECIES_RE = re.compile(r"\b([A-Z][a-z]{2,}\s+[a-z][a-z-]{2,})\b")
+_NON_SPECIES_LITERAL_STARTS = {
+    "can",
+    "show",
+    "how",
+    "what",
+    "which",
+    "open",
+    "pull",
+    "high",
+    "rnai",
 }
 
 
@@ -84,6 +99,14 @@ def _load_ncbi_cache(path: Path) -> dict[str, dict]:
     if isinstance(data, dict):
         return data
     return {}
+
+
+def _is_valid_literal_species(value: str) -> bool:
+    text = str(value or "").strip()
+    if not _LITERAL_SPECIES_RE.fullmatch(text):
+        return False
+    first = text.split()[0].lower()
+    return first not in _NON_SPECIES_LITERAL_STARTS
 
 
 class EntityIndex:
@@ -146,6 +169,8 @@ class EntityIndex:
         self._load_runtime_normalization()
 
     def _load_runtime_normalization(self):
+        if os.environ.get("ENTITY_INDEX_REFRESH_FROM_DB", "").strip().lower() not in {"1", "true", "yes"}:
+            return
         conn = None
         try:
             conn = get_db()
@@ -258,6 +283,25 @@ class EntityIndex:
         lowered = normalize_text(query)
         entity_candidates = self.search(query, top_k=8)
         species_candidates = [item for item in entity_candidates if item["entity_type"] == "species"]
+        seen_species = {normalize_text(item["canonical_name"]) for item in species_candidates}
+        for match in _LITERAL_SPECIES_RE.findall(query or ""):
+            canonical = str(match).strip()
+            canonical_norm = normalize_text(canonical)
+            if not canonical or canonical_norm in seen_species or not _is_valid_literal_species(canonical):
+                continue
+            species_candidates.append(
+                {
+                    "entity_type": "species",
+                    "canonical_name": canonical,
+                    "aliases": [canonical],
+                    "taxonomy_id": None,
+                    "source": "literal_query",
+                    "score": 0.97,
+                    "matched_alias": canonical,
+                }
+            )
+            seen_species.add(canonical_norm)
+        species_candidates.sort(key=lambda item: (-float(item.get("score", 0.0)), item.get("canonical_name", "")))
         order_candidates = []
         for canonical, aliases in _ORDER_ALIASES.items():
             terms = unique_sorted([canonical, *aliases])
