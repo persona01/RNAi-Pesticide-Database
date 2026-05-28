@@ -80,7 +80,7 @@ def ai_chat():
         if result.get("sql_result") and not AI_SQL_ENABLED:
             result["mode"] = "chat_only"
             result["sql_error"] = "SQL query mode is temporarily disabled."
-            for key in ("sql_query", "sql_result", "data", "metadata"):
+            for key in ("sql_query", "sql_result", "data", "metadata", "searchable_focus"):
                 result.pop(key, None)
 
         # Multi-task metadata in response

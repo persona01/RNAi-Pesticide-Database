@@ -636,6 +636,23 @@ class AnalyticIntentResolver:
         ir.output_mode = "table"
 
     def _fill_constraints(self, ir: SemanticQueryIR, query: str, hints: dict) -> None:
+        def add_constraint(name: str, column: str, value, source: str = "rule", role: str = "constraint", operator: str = "=") -> None:
+            if not column or value in (None, ""):
+                return
+            if any(item.get("column") == column and item.get("operator", "=") == operator and str(item.get("value")) == str(value) for item in ir.constraints):
+                return
+            ir.slots.append(SemanticSlot(name, role, column, value, operator=operator, source=source))
+            ir.constraints.append({"column": column, "operator": operator, "value": value})
+
+        bound_slots = hints.get("bound_slots")
+        for item in list(getattr(bound_slots, "filters", None) or []):
+            if not isinstance(item, dict):
+                continue
+            column = item.get("column")
+            value = item.get("value")
+            operator = item.get("operator", "=")
+            add_constraint(str(column or "slot"), column, value, source="trusted_slot_binder", operator=operator)
+
         entity_hints = hints.get("entity_hints") or {}
         species = entity_hints.get("species_candidates") or []
         trusted_species = [
@@ -648,15 +665,13 @@ class AnalyticIntentResolver:
                 key=lambda item: (-float(item.get("score") or 0.0), -len(str(item.get("matched_alias") or ""))),
             )[0]
             value = chosen.get("canonical_name")
-            ir.slots.append(SemanticSlot("species", "entity", "Target Pest", value, source="entity_index"))
-            ir.constraints.append({"column": "Target Pest", "operator": "=", "value": value})
+            add_constraint("species", "Target Pest", value, source="entity_index", role="entity")
 
         for mapping in hints.get("value_mappings") or []:
             column = mapping.get("column")
             value = mapping.get("value")
             if column in {"Knockdown Efficiency", "RNAi Efficiency on Phenotype"} and value in {"High", "Medium", "Low", "N/A"}:
-                ir.slots.append(SemanticSlot("efficiency", "constraint", column, value, source="value_index"))
-                ir.constraints.append({"column": column, "operator": "=", "value": value})
+                add_constraint("efficiency", column, value, source="value_index")
                 break
 
         lowered = str(query or "").lower()

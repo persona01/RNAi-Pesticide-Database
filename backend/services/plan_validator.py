@@ -278,6 +278,19 @@ class PlanValidator:
     def _validate_semantic_filters(self, plan: dict) -> None:
         metadata = plan.get("metadata") or {}
         bound_slots = metadata.get("bound_slots") or {}
+        slot_records = [
+            item
+            for item in bound_slots.get("slots", [])
+            if isinstance(item, dict) and item.get("column")
+        ]
+        slot_keys = {
+            (
+                item.get("column"),
+                str(item.get("operator", "=")).upper(),
+                str(item.get("value")),
+            )
+            for item in slot_records
+        }
         trusted_species = {
             item.get("canonical_name")
             for item in bound_slots.get("species", [])
@@ -291,9 +304,24 @@ class PlanValidator:
         if len({condition.get("column") for condition in efficiency_filters}) > 1:
             raise ValidationError("A single efficiency value must not bind multiple efficiency columns.")
         for condition in plan.get("filters", []):
+            if slot_records:
+                key = (
+                    condition.get("column"),
+                    str(condition.get("operator", "=")).upper(),
+                    str(condition.get("value")),
+                )
+                if key not in slot_keys:
+                    raise ValidationError("SQL filter is not backed by a trusted bound slot.")
             if condition.get("column") == "Target Pest" and trusted_species:
                 if condition.get("value") not in trusted_species:
                     raise ValidationError("Target Pest filter is not backed by a trusted species slot.")
+            if condition.get("column") == "Target Gene" and slot_records:
+                matching = [
+                    item for item in slot_records
+                    if item.get("column") == "Target Gene" and str(item.get("value")) == str(condition.get("value"))
+                ]
+                if not matching:
+                    raise ValidationError("Target Gene filter is not backed by a trusted gene slot.")
 
     def validate_sql_string(self, query: str):
         normalized = query.strip().rstrip(";")

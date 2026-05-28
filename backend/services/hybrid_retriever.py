@@ -18,6 +18,7 @@ from .ai_indexes.shared import (
 )
 from .capability_router import CapabilityRouter
 from .query_surface import normalize_query_surface
+from .trusted_slot_binder import IndexCandidate
 
 
 class IntentRoute(str, Enum):
@@ -174,6 +175,16 @@ class HybridRetriever:
             if canonical.lower() in lowered and not any(item["value"] == canonical for item in value_mappings):
                 value_mappings.append({"column": "Knockdown Efficiency", "value": canonical})
 
+        index_candidates = []
+        for item in schema_matches:
+            index_candidates.append(IndexCandidate("schema_index", str(item.get("matched_alias") or item.get("column") or ""), matched_field=item.get("column"), table_scope=[item.get("table")] if item.get("table") and item.get("table") != "*" else [], raw_score=float(item.get("score") or 0.0)).__dict__)
+        for item in entity_hints.get("species_candidates", []) or []:
+            index_candidates.append(IndexCandidate("entity_index", str(item.get("matched_alias") or item.get("canonical_name") or ""), candidate_value=item.get("canonical_name"), raw_score=float(item.get("score") or 0.0), provenance={"entity_type": item.get("entity_type"), "source": item.get("source")}).__dict__)
+        for item in gene_candidates:
+            index_candidates.append(IndexCandidate("gene_index", str(item.get("matched_alias") or item.get("canonical_name") or ""), matched_field="Target Gene", candidate_value=item.get("canonical_name"), table_scope=list(item.get("table_scope") or []), raw_score=float(item.get("score") or 0.0)).__dict__)
+        for item in value_mappings:
+            index_candidates.append(IndexCandidate("value_index", str(item.get("matched_alias") or item.get("value") or ""), matched_field=item.get("column"), candidate_value=item.get("value"), raw_score=float(item.get("score") or 0.9)).__dict__)
+
         return {
             "table_hints": table_hints,
             "schema_matches": schema_matches,
@@ -181,6 +192,7 @@ class HybridRetriever:
             "gene_candidates": gene_candidates,
             "pattern_candidates": pattern_candidates,
             "value_mappings": value_mappings,
+            "index_candidates": index_candidates,
             "query_surface": surface.to_metadata(),
         }
 

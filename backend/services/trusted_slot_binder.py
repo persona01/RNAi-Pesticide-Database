@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from .ai_indexes.shared import get_shared_schema_index
+
 
 _LATIN_SPECIES_RE = re.compile(r"^[A-Z][a-z]{2,}\s+[a-z][a-z-]{2,}$")
 _COMMON_NON_SPECIES_STARTS = {
@@ -40,14 +42,101 @@ _COMMON_NON_SPECIES_STARTS = {
     "table",
     "summary",
     "markdown",
+    "pesticide",
+}
+_COMMON_NON_SPECIES_SECONDS = {
+    "and",
+    "are",
+    "with",
+    "using",
+    "from",
+    "show",
+    "showing",
+    "sequence",
+    "structure",
+    "method",
+    "efficiency",
+    "records",
+    "data",
+    "level",
+    "mentions",
+    "mentioning",
+    "matching",
+    "matches",
+    "mention",
+    "match",
+    "present",
+    "available",
+    "reported",
+    "control",
+    "title",
+    "notes",
+    "reference",
+    "doi",
+    "mortality",
+    "paper",
+    "study",
+    "lab",
+    "laboratory",
+    "feeding",
+    "result",
 }
 _DEFAULT_SELECT = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
+_EFFICIENCY_COLUMNS = {"Knockdown Efficiency", "RNAi Efficiency on Phenotype"}
+_FIELD_VALUE_STOP_RE = re.compile(
+    r"\s*(?:,\s*(?:and\s+)?[A-Z][^,.;=]{1,80}?\s*(?:=|\b(?:is|are|mentions|contains)\b)|\s+and\s+[A-Z][^,.;=]{1,80}?\s*(?:=|\b(?:is|are|mentions|contains)\b)|[.;]|$)",
+    re.IGNORECASE,
+)
+_PRESENCE_TERMS_RE = re.compile(r"\b(?:present|available|reported|provided|not\s+null)\b", re.IGNORECASE)
+_MENTION_TERMS_RE = re.compile(r"^\s*(?:mentions?|mentioning|contains?|containing|matching|matches)\s+", re.IGNORECASE)
+_VALUE_OPERATOR_RE = re.compile(r"^\s*(?:=|:|is|are|with|matches?|matching|showing)\s+", re.IGNORECASE)
+
+
+@dataclass
+class IndexCandidate:
+    source_index: str
+    matched_text: str
+    matched_field: str | None = None
+    candidate_value: str | None = None
+    table_scope: list[str] = field(default_factory=list)
+    raw_score: float = 1.0
+    provenance: dict = field(default_factory=dict)
+
+
+@dataclass
+class BoundSlot:
+    column: str
+    value: str
+    operator: str = "="
+    role: str = "constraint"
+    source: str = "value_index"
+    confidence: float = 1.0
+    slot_type: str = "field"
+    table_scope: list[str] = field(default_factory=list)
+    conflict_status: str = "accepted"
+
+    def to_filter(self) -> dict:
+        return {"column": self.column, "operator": self.operator, "value": self.value}
+
+    def to_metadata(self) -> dict:
+        return {
+            "column": self.column,
+            "value": self.value,
+            "operator": self.operator,
+            "role": self.role,
+            "source": self.source,
+            "confidence": self.confidence,
+            "slot_type": self.slot_type,
+            "table_scope": list(self.table_scope),
+            "conflict_status": self.conflict_status,
+        }
 
 
 @dataclass
 class BoundSlots:
     tables: list[str] = field(default_factory=list)
     filters: list[dict] = field(default_factory=list)
+    slots: list[BoundSlot] = field(default_factory=list)
     trusted_species: list[dict] = field(default_factory=list)
     efficiency: dict | None = None
     target_gene: dict | None = None
@@ -58,6 +147,7 @@ class BoundSlots:
         return {
             "tables": list(self.tables),
             "filters": list(self.filters),
+            "slots": [slot.to_metadata() for slot in self.slots],
             "species": [
                 {
                     "canonical_name": item.get("canonical_name"),
@@ -75,8 +165,10 @@ def _valid_literal_species(candidate: dict) -> bool:
     name = str(candidate.get("canonical_name") or "").strip()
     if not _LATIN_SPECIES_RE.match(name):
         return False
-    first = name.split()[0].lower()
-    return first not in _COMMON_NON_SPECIES_STARTS
+    parts = name.split()
+    first = parts[0].lower()
+    second = parts[1].lower() if len(parts) > 1 else ""
+    return first not in _COMMON_NON_SPECIES_STARTS and second not in _COMMON_NON_SPECIES_SECONDS
 
 
 def _trusted_species(candidate: dict) -> bool:
@@ -115,8 +207,44 @@ def _dedupe_filters(filters: list[dict]) -> list[dict]:
     return result
 
 
+def _regex_for_alias(alias: str) -> str:
+    escaped = re.escape(str(alias or "").strip())
+    return escaped.replace(r"\ ", r"\s+")
+
+
+def _clean_extracted_value(value: str) -> str:
+    value = str(value or "").strip()
+    value = re.sub(r"^\s*(?:the|a|an)\s+", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"\s+(?:records?|experiments?|studies?)$", "", value, flags=re.IGNORECASE)
+    return value.strip(" ,.;")
+
+
+def _slot_type_for_column(column: str, data_type: str | None = None, enums: list[str] | None = None) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", "", column.lower())
+    if column == "Target Pest":
+        return "species"
+    if column == "Target Gene":
+        return "gene"
+    if column in _EFFICIENCY_COLUMNS or enums:
+        return "enum"
+    if "taxonomyid" in cleaned:
+        return "taxonomy_id"
+    if "accession" in cleaned or cleaned == "id":
+        return "accession"
+    if "sequence" in cleaned:
+        return "sequence"
+    if "structure" in cleaned:
+        return "structure"
+    if data_type == "integer" or cleaned in {"rnalength", "gccontent"}:
+        return "numeric"
+    return "free_text"
+
+
 class TrustedSlotBinder:
     """Convert untrusted hints into typed SQL-safe slots."""
+
+    def __init__(self, schema_index=None):
+        self.schema_index = schema_index or get_shared_schema_index()
 
     def bind(self, query: str, hints: dict | None = None, capability=None) -> BoundSlots:
         hints = hints or {}
@@ -133,47 +261,270 @@ class TrustedSlotBinder:
         if species:
             selected = species[0]
             bound.trusted_species = species
-            bound.filters.append({"column": "Target Pest", "operator": "=", "value": selected.get("canonical_name")})
+            self._append_slot(bound, BoundSlot("Target Pest", selected.get("canonical_name"), role="entity", source=selected.get("source") or "entity_index", confidence=float(selected.get("score") or 1.0), slot_type="species"))
             bound.provenance.append({"slot": "Target Pest", "source": selected.get("source"), "value": selected.get("canonical_name")})
 
-        efficiency = self._bind_efficiency(hints)
+        self._bind_schema_backed_slots(bound, query, hints)
+        self._bind_context_value_slots(bound, query)
+        self._remove_field_value_species_pollution(bound)
+        self._bind_value_slots(bound, hints)
+        efficiency = self._selected_efficiency(bound)
         if efficiency:
             bound.efficiency = efficiency
-            bound.filters.append({"column": efficiency["column"], "operator": "=", "value": efficiency["value"]})
-            bound.provenance.append({"slot": efficiency["column"], "source": "value_index", "value": efficiency["value"]})
 
         gene = self._bind_target_gene(hints)
         if gene:
             bound.target_gene = gene
-            bound.filters.append({"column": "Target Gene", "operator": "=", "value": gene["value"]})
+            self._append_slot(bound, BoundSlot("Target Gene", gene["value"], role="entity", source=gene.get("source") or "gene_index", confidence=float(gene.get("score") or 1.0), slot_type="gene"))
             bound.provenance.append({"slot": "Target Gene", "source": gene.get("source"), "value": gene["value"]})
 
         bound.filters = _dedupe_filters(bound.filters)
         return bound
 
-    @staticmethod
-    def _bind_efficiency(hints: dict) -> dict | None:
+    def _append_slot(self, bound: BoundSlots, slot: BoundSlot) -> None:
+        if not slot.column or (slot.value in (None, "") and slot.operator not in {"IS", "IS NOT"}):
+            return
+        tables = bound.tables or [None]
+        if not any(self.schema_index.get_field(slot.column, table=table) for table in tables):
+            return
+        if not bound.tables and slot.table_scope:
+            bound.tables = list(slot.table_scope)
+        if slot.column in _EFFICIENCY_COLUMNS:
+            if slot.source == "value_index" and any(
+                item.source == "schema_field_pattern"
+                and item.column not in _EFFICIENCY_COLUMNS
+                and str(item.value).lower() == str(slot.value).lower()
+                for item in bound.slots
+            ):
+                return
+            existing_efficiency = [item for item in bound.slots if item.column in _EFFICIENCY_COLUMNS]
+            if existing_efficiency:
+                if slot.source != "schema_field_pattern":
+                    return
+                bound.slots = [item for item in bound.slots if item.column not in _EFFICIENCY_COLUMNS]
+                bound.filters = [item for item in bound.filters if item.get("column") not in _EFFICIENCY_COLUMNS]
+        elif str(slot.value).lower() in {"high", "medium", "low", "n/a", "na"} and slot.source == "schema_field_pattern":
+            bound.slots = [
+                item
+                for item in bound.slots
+                if not (item.column in _EFFICIENCY_COLUMNS and item.source == "value_index")
+            ]
+            bound.filters = [
+                item
+                for item in bound.filters
+                if not (item.get("column") in _EFFICIENCY_COLUMNS)
+            ]
+        if any(item.column == slot.column and str(item.value) == str(slot.value) for item in bound.slots):
+            return
+        bound.slots.append(slot)
+        bound.filters.append(slot.to_filter())
+        bound.provenance.append({"slot": slot.column, "source": slot.source, "value": slot.value})
+
+    def _bind_value_slots(self, bound: BoundSlots, hints: dict) -> None:
         mappings = hints.get("value_mappings") or []
         canonical_order = {"High": 0, "Medium": 1, "Low": 2, "N/A": 3}
         candidates = [
             item
             for item in mappings
-            if item.get("value") in canonical_order and item.get("column") in {"Knockdown Efficiency", "RNAi Efficiency on Phenotype"}
+            if item.get("column") and item.get("value")
         ]
-        if not candidates:
-            return None
         candidates.sort(
             key=lambda item: (
                 0 if item.get("column") == "Knockdown Efficiency" else 1,
                 canonical_order.get(item.get("value"), 99),
+                str(item.get("column") or ""),
             )
         )
-        chosen = candidates[0]
-        return {
-            "column": chosen["column"],
-            "value": chosen["value"],
-            "matched_alias": chosen.get("matched_alias"),
-        }
+        seen_efficiency = False
+        for item in candidates:
+            column = item.get("column")
+            value = item.get("value")
+            if column in _EFFICIENCY_COLUMNS:
+                if value not in canonical_order or seen_efficiency:
+                    continue
+                seen_efficiency = True
+            self._append_slot(
+                bound,
+                BoundSlot(
+                    column=column,
+                    value=value,
+                    role="constraint",
+                    source="value_index",
+                    confidence=float(item.get("score") or 0.9),
+                    slot_type=_slot_type_for_column(column),
+                ),
+            )
+
+    def _bind_schema_backed_slots(self, bound: BoundSlots, query: str, hints: dict) -> None:
+        """Bind explicit field/value expressions using schema as the source of truth.
+
+        This is the generic field-slot layer for v8-style probes. Indexes may
+        still provide candidates, but only this boundary emits SQL-ready slots.
+        """
+        del hints
+        query_text = str(query or "")
+        if not query_text.strip():
+            return
+
+        fields = []
+        scoped_tables = bound.tables or [None]
+        seen = set()
+        for table in scoped_tables:
+            for field in self.schema_index.fields_for_table(table) if table else self.schema_index.fields:
+                key = (field.table, field.column)
+                if key in seen:
+                    continue
+                seen.add(key)
+                fields.append(field)
+
+        alias_records = []
+        for field in fields:
+            aliases = [field.column, *list(field.aliases or [])]
+            for alias in aliases:
+                alias = str(alias or "").strip()
+                if len(alias) < 2:
+                    continue
+                if alias.lower() in {"high efficiency", "efficiency"} and field.column in _EFFICIENCY_COLUMNS:
+                    continue
+                alias_records.append((len(alias), alias, field))
+        alias_records.sort(key=lambda item: (-item[0], item[2].column))
+
+        occupied: list[tuple[int, int, str]] = []
+        for _, alias, field in alias_records:
+            pattern = re.compile(rf"(?<![A-Za-z0-9]){_regex_for_alias(alias)}(?![A-Za-z0-9])", re.IGNORECASE)
+            for match in pattern.finditer(query_text):
+                if any(start <= match.start() < end for start, end, _column in occupied):
+                    continue
+                slot = self._slot_from_field_match(query_text, match, field, fields)
+                if not slot:
+                    continue
+                self._append_slot(bound, slot)
+                occupied.append((match.start(), match.end(), field.column))
+
+    def _slot_from_field_match(self, query: str, match: re.Match, field, all_fields) -> BoundSlot | None:
+        after = query[match.end():]
+        window = after[:160]
+        slot_type = _slot_type_for_column(field.column, field.data_type, field.enums)
+        table_scope = [] if field.table == "*" else [field.table]
+
+        mention_match = _MENTION_TERMS_RE.match(window)
+        if mention_match:
+            value = self._read_value(window[mention_match.end():], field.column, all_fields)
+            if value:
+                return BoundSlot(
+                    field.column,
+                    f"%{value}%",
+                    operator="LIKE",
+                    source="schema_field_pattern",
+                    confidence=0.96,
+                    slot_type=slot_type,
+                    table_scope=table_scope,
+                )
+
+        trimmed = window.lstrip()
+        if trimmed.startswith((",", "and ")):
+            return BoundSlot(
+                field.column,
+                None,
+                operator="IS NOT",
+                source="schema_field_pattern",
+                confidence=0.94,
+                slot_type=slot_type,
+                table_scope=table_scope,
+            )
+
+        value_match = _VALUE_OPERATOR_RE.match(window)
+        if value_match:
+            value = self._read_value(window[value_match.end():], field.column, all_fields)
+            if _PRESENCE_TERMS_RE.fullmatch(value.strip()):
+                return BoundSlot(
+                    field.column,
+                    None,
+                    operator="IS NOT",
+                    source="schema_field_pattern",
+                    confidence=0.95,
+                    slot_type=slot_type,
+                    table_scope=table_scope,
+                )
+            value = self._canonicalize_schema_value(field, value)
+            if value not in (None, ""):
+                return BoundSlot(
+                    field.column,
+                    value,
+                    operator="=",
+                    source="schema_field_pattern",
+                    confidence=0.97,
+                    slot_type=slot_type,
+                    table_scope=table_scope,
+                )
+
+        value = self._read_value(window, field.column, all_fields)
+        presence_window = value[:100]
+        if _PRESENCE_TERMS_RE.search(presence_window):
+            return BoundSlot(
+                field.column,
+                None,
+                operator="IS NOT",
+                source="schema_field_pattern",
+                confidence=0.95,
+                slot_type=slot_type,
+                table_scope=table_scope,
+            )
+        return None
+
+    def _bind_context_value_slots(self, bound: BoundSlots, query: str) -> None:
+        """Bind compact field-value idioms that omit the field name."""
+        patterns = [
+            ("Experimental Environment", r"\bfrom\s+(Laboratory|Greenhouse|Field)\b", "free_text"),
+            ("Application Method", r"\busing\s+(Feeding|Injection|Spray|Spraying|Immersion|Soaking)\b", "free_text"),
+            ("Relative mRNA Level", r"\b(?:indicates?|showing|shows?)\s+(reduc(?:ed|tion)|decreas(?:ed|e)|down-?regulat(?:ed|ion))\b", "free_text"),
+        ]
+        for column, pattern, slot_type in patterns:
+            if any(slot.column == column for slot in bound.slots):
+                continue
+            match = re.search(pattern, query, re.IGNORECASE)
+            if not match:
+                continue
+            value = match.group(1)
+            if column == "Relative mRNA Level":
+                value = "reduced" if value.lower().startswith(("reduc", "decreas", "down")) else value
+            self._append_slot(
+                bound,
+                BoundSlot(
+                    column,
+                    value,
+                    source="schema_context_pattern",
+                    confidence=0.9,
+                    slot_type=slot_type,
+                ),
+            )
+
+    @staticmethod
+    def _canonicalize_schema_value(field, value: str):
+        value = _clean_extracted_value(value)
+        if not value:
+            return value
+        enums = list(getattr(field, "enums", None) or [])
+        if enums:
+            value_norm = re.sub(r"\s+", "", value.lower())
+            for enum in enums:
+                enum_norm = re.sub(r"\s+", "", str(enum).lower())
+                if value_norm == enum_norm or value_norm in enum_norm or enum_norm in value_norm:
+                    return enum
+        if field.column == "RNAi Efficiency on Phenotype" and value.lower() in {"high", "medium", "low", "n/a", "na"}:
+            return "N/A" if value.lower() in {"n/a", "na"} else value.capitalize()
+        return value
+
+    @staticmethod
+    def _selected_efficiency(bound: BoundSlots) -> dict | None:
+        for slot in bound.slots:
+            if slot.column in _EFFICIENCY_COLUMNS:
+                return {
+                    "column": slot.column,
+                    "value": slot.value,
+                    "matched_alias": None,
+                }
+        return None
 
     @staticmethod
     def _bind_target_gene(hints: dict) -> dict | None:
@@ -190,3 +541,65 @@ class TrustedSlotBinder:
                     "score": item.get("score"),
                 }
         return None
+
+    @staticmethod
+    def _remove_field_value_species_pollution(bound: BoundSlots) -> None:
+        species_values = {
+            str(slot.value)
+            for slot in bound.slots
+            if slot.column == "Target Pest" and slot.source == "literal_query"
+        }
+        if not species_values:
+            return
+        non_species_values = {
+            str(slot.value)
+            for slot in bound.slots
+            if slot.column != "Target Pest" and slot.value not in (None, "")
+        }
+        polluted = {
+            species
+            for species in species_values
+            for value in non_species_values
+            if species and value and (species in value or value in species)
+        }
+        if not polluted:
+            return
+        bound.slots = [
+            slot
+            for slot in bound.slots
+            if not (slot.column == "Target Pest" and str(slot.value) in polluted)
+        ]
+        bound.filters = [
+            item
+            for item in bound.filters
+            if not (item.get("column") == "Target Pest" and str(item.get("value")) in polluted)
+        ]
+        bound.trusted_species = [
+            item
+            for item in bound.trusted_species
+            if str(item.get("canonical_name")) not in polluted
+        ]
+
+    @staticmethod
+    def _read_value(text: str, current_column: str, all_fields) -> str:
+        stop = _next_field_boundary(text, current_column, all_fields)
+        raw = text[:stop] if stop is not None else text
+        return _clean_extracted_value(raw)
+
+
+def _next_field_boundary(text: str, current_column: str, all_fields) -> int | None:
+    text_norm = str(text or "")
+    boundary = None
+    for field in all_fields:
+        if getattr(field, "column", None) == current_column:
+            continue
+        aliases = [getattr(field, "column", "")] + list(getattr(field, "aliases", []) or [])
+        for alias in aliases:
+            alias = str(alias or "").strip()
+            if len(alias) < 2:
+                continue
+            pattern = re.compile(rf"(?<![A-Za-z0-9]){_regex_for_alias(alias)}(?![A-Za-z0-9])", re.IGNORECASE)
+            match = pattern.search(text_norm)
+            if match and (boundary is None or match.start() < boundary):
+                boundary = match.start()
+    return boundary

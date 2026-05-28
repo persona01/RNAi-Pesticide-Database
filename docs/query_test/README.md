@@ -33,6 +33,8 @@ This directory groups all AI assistant probe sets used for regression, latency, 
 - `database_connection_pool_speed_probe_cases.json`
 - `ai_assistant_pressure_probe_plan_v7.md`
 - `ai_assistant_pressure_probe_cases_v7.json`
+- `ai_assistant_slot_coverage_plan_v8.md`
+- `ai_assistant_slot_coverage_cases_v8.json`
 
 ## Usage notes
 

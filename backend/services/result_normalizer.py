@@ -3,20 +3,27 @@
 Supports multi-sub-task result normalization with per-subtask metadata.
 """
 
+from .searchable_focus import SearchableFocusBuilder
+
 
 class ResultNormalizer:
+    def __init__(self):
+        self._focus_builder = SearchableFocusBuilder()
+
     def normalize(self, question: str, plan: dict, tool_result) -> dict:
         """Normalize a single task result."""
         rows = tool_result.rows
         limit = plan.get("limit")
         task_type = str(plan.get("task_type", "")).lower()
         truncated = bool(limit) and task_type not in {"count"} and tool_result.row_count >= int(limit)
+        searchable_focus = self._focus_builder.build(plan)
         return {
             "question": question,
             "task_type": plan.get("task_type", ""),
             "tool": tool_result.tool,
             "tables": plan.get("tables", []),
             "filters": plan.get("filters", []),
+            "searchable_focus": searchable_focus,
             "select": plan.get("select", []),
             "aggregations": plan.get("aggregations", []),
             "group_by": plan.get("group_by", []),

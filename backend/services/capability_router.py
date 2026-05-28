@@ -103,8 +103,6 @@ _DATA_ANALYSIS_TERMS = (
     "closest to",
     "outcome",
     "outcomes",
-    "result",
-    "results",
     "different in",
     "mechanistic difference",
     "affects phenotype",
@@ -112,6 +110,10 @@ _DATA_ANALYSIS_TERMS = (
     "alias normalization",
     "evidence score",
     "evidence strength",
+    "summarize",
+    "summary",
+    "analyze",
+    "analyse",
     "recommend",
     "recommended",
     "candidate",
@@ -302,6 +304,26 @@ def _has_entity_query_language(query: str) -> bool:
 
 def _has_evidence_lookup_language(query: str) -> bool:
     lowered = str(query or "").lower()
+    if any(term in lowered for term in ("reference", "doi", "notes")):
+        return any(
+            term in lowered
+            for term in (
+                "paper",
+                "papers",
+                "study",
+                "studies",
+                "report",
+                "reports",
+                "reported",
+                "mention",
+                "mentions",
+                "matching",
+                "matches",
+                "present",
+                "available",
+                "control",
+            )
+        )
     if not any(term in lowered for term in ("paper", "papers", "study", "studies", "report", "reports", "reported", "mention", "mentions", "literature", "evidence")):
         return False
     if any(
@@ -341,8 +363,8 @@ def _has_aggregate_language(query: str) -> bool:
     q = _compact(query)
     return any(
         token in lowered
-        for token in ("how many", "count", "most", "least", "rank", "top", "distribution", "breakdown", "distributed", "distribute")
-    ) or any(token in q for token in ("\u591a\u5c11", "\u7edf\u8ba1", "\u6700\u591a", "\u6392\u540d", "\u5206\u5e03"))
+        for token in ("how many", "count", "most", "least", "rank", "top", "distribution", "breakdown", "distributed", "distribute", "summarize", "summary", "aggregate", "overview")
+    ) or any(token in q for token in ("\u591a\u5c11", "\u7edf\u8ba1", "\u603b\u7ed3", "\u6700\u591a", "\u6392\u540d", "\u5206\u5e03", "\u6982\u89c8"))
 
 
 def _has_evidence_language(query: str) -> bool:

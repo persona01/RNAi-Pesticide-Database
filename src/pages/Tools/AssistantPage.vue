@@ -160,6 +160,24 @@
                     />
                   </div>
                 </template>
+
+                <div v-if="msg.aiNavigation?.length" class="answer-card ai-browser-card">
+                  <div class="card-header">
+                    <span class="card-title">Open results in browser</span>
+                  </div>
+                  <div class="ai-browser-action-list">
+                    <q-btn
+                      v-for="item in msg.aiNavigation"
+                      :key="item.table"
+                      size="sm"
+                      unelevated
+                      color="primary"
+                      icon="open_in_new"
+                      :label="`Open ${item.table.toUpperCase()} browser`"
+                      @click="openAiContextTable(item.table, msg.searchableFocus || [])"
+                    />
+                  </div>
+                </div>
               </div>
             </article>
           </template>
@@ -340,6 +358,26 @@ const parseMessageContent = (content) => {
   return parts
 }
 
+const normalizeSearchableFocus = (items) => {
+  if (!Array.isArray(items)) return []
+  return items
+    .filter((item) => item && typeof item === 'object' && typeof item.value === 'string' && item.value.trim())
+    .map((item) => ({
+      label: item.label || (item.column ? `${item.column} · ${item.value}` : item.value),
+      value: item.value,
+      column: item.column || null,
+      operator: item.operator || '=',
+      source: item.source || 'validated_plan_filter',
+    }))
+}
+
+const buildAiNavigation = (response, focus) => {
+  const tables = response?.metadata?.tables
+  if (!focus.length || !Array.isArray(tables)) return []
+  return [...new Set(tables.map((table) => String(table || '').trim()).filter(Boolean))]
+    .map((table) => ({ table }))
+}
+
 const retryAssistantQuery = async (sessionId, query) => {
   if (!query || isSearching.value) return
   activeSessionId.value = sessionId
@@ -351,6 +389,8 @@ const buildAssistantMessage = (response) => {
   const content = response?.content || response?.answer || response?.text || response?.choices?.[0]?.message?.content || ''
   const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
   const parts = []
+  const searchableFocus = normalizeSearchableFocus(response?.searchable_focus)
+  const aiNavigation = buildAiNavigation(response, searchableFocus)
 
   if (markdown) {
     return {
@@ -358,6 +398,8 @@ const buildAssistantMessage = (response) => {
       content,
       markdown,
       parts,
+      searchableFocus,
+      aiNavigation,
     }
   }
 
@@ -391,6 +433,8 @@ const buildAssistantMessage = (response) => {
     role: 'assistant',
     content,
     parts,
+    searchableFocus,
+    aiNavigation,
   }
 }
 
@@ -413,6 +457,27 @@ const openRoutingIntents = (intents) => {
     })
     window.open(resolved.href, '_blank')
   })
+}
+
+const openAiContextTable = (table, focus) => {
+  const route = normalizeRoute(table)
+  const contextKey = `ai-context-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  const first = focus[0]
+  window.sessionStorage.setItem(contextKey, JSON.stringify({
+    table,
+    searchable_focus: focus,
+    created_at: Date.now(),
+  }))
+  const resolved = router.resolve({
+    path: `/${route}`,
+    query: {
+      aiNav: '1',
+      aiContext: contextKey,
+      search: first?.value || undefined,
+      column: first?.column || undefined,
+    },
+  })
+  window.open(resolved.href, '_blank')
 }
 
 const handleSearch = async () => {
@@ -851,6 +916,18 @@ const handleSearch = async () => {
 .intent-card {
   background: #fbfdfb;
   border-color: rgba(27, 94, 32, 0.16);
+}
+
+.ai-browser-card {
+  background: #f8fcf6;
+  border-color: rgba(27, 94, 32, 0.18);
+}
+
+.ai-browser-action-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 .intent-list {

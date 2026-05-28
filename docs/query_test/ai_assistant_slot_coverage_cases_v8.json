@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "SCV8-001",
+    "query": "Show records with ID and Target Pest = Sitobion avenae.",
+    "category": "single_base",
+    "note": "Target pest slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "others",
+    "expected_slots": [
+      "ID",
+      "Target Pest"
+    ],
+    "expected_bindings": [
+      {
+        "column": "ID",
+        "value": "present"
+      },
+      {
+        "column": "Target Pest",
+        "value": "Sitobion avenae"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-002",
+    "query": "Show records where Pest Order = Lepidoptera.",
+    "category": "single_base",
+    "note": "Pest order slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "others",
+    "expected_slots": [
+      "Pest Order"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Pest Order",
+        "value": "Lepidoptera"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-003",
+    "query": "Show records where Pest Developmental Stage = Egg.",
+    "category": "single_base",
+    "note": "Pest stage slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "others",
+    "expected_slots": [
+      "Pest Developmental Stage"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Pest Developmental Stage",
+        "value": "Egg"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-004",
+    "query": "Show records where Pest Taxonomy ID = 444603.",
+    "category": "single_base",
+    "note": "Taxonomy id slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "others",
+    "expected_slots": [
+      "Pest Taxonomy ID"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Pest Taxonomy ID",
+        "value": "444603"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-005",
+    "query": "Show SIGS records where Target Gene = Laccase 1.",
+    "category": "single_base",
+    "note": "Gene identity slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Target Gene"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Target Gene",
+        "value": "Laccase 1"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-006",
+    "query": "Show SIGS records where Gene Type = Immunity.",
+    "category": "single_base",
+    "note": "Gene type slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Gene Type"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Gene Type",
+        "value": "Immunity"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-007",
+    "query": "Show SIGS records where Gene Function mentions detoxification.",
+    "category": "single_base",
+    "note": "Gene function slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Gene Function"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Gene Function",
+        "value": "detoxification"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-008",
+    "query": "Show SIGS records where RNA Type = dsRNA and RNA Production Method = In Vitro Transcription.",
+    "category": "single_base",
+    "note": "RNA type slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "RNA Type",
+      "RNA Production Method"
+    ],
+    "expected_bindings": [
+      {
+        "column": "RNA Type",
+        "value": "dsRNA"
+      },
+      {
+        "column": "RNA Production Method",
+        "value": "In Vitro Transcription"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-009",
+    "query": "Show SIGS records where RNA Pesticide sequence is present and both MFE Secondary Structure and Centroid Secondary Structure are available.",
+    "category": "single_base",
+    "note": "Sequence slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "RNA Pesticide sequence",
+      "MFE Secondary Structure",
+      "Centroid Secondary Structure"
+    ],
+    "expected_bindings": [
+      {
+        "column": "RNA Pesticide sequence",
+        "value": "present"
+      },
+      {
+        "column": "MFE Secondary Structure",
+        "value": "present"
+      },
+      {
+        "column": "Centroid Secondary Structure",
+        "value": "present"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-010",
+    "query": "Show SIGS records where RNA Length = 613 bp.",
+    "category": "single_base",
+    "note": "RNA length slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "RNA Length"
+    ],
+    "expected_bindings": [
+      {
+        "column": "RNA Length",
+        "value": "613 bp"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-011",
+    "query": "Show SIGS records where GC Content = 37%.",
+    "category": "single_base",
+    "note": "GC content slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "GC Content"
+    ],
+    "expected_bindings": [
+      {
+        "column": "GC Content",
+        "value": "37%"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-012",
+    "query": "Show SIGS records where Knockdown Efficiency = High.",
+    "category": "single_base",
+    "note": "Knockdown slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Knockdown Efficiency"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Knockdown Efficiency",
+        "value": "High"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-013",
+    "query": "Show SIGS records where Phenotype = Lethality.",
+    "category": "single_base",
+    "note": "Phenotype slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Phenotype"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Phenotype",
+        "value": "Lethality"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-014",
+    "query": "Show SIGS records where Phenotypic Result mentions mortality.",
+    "category": "single_base",
+    "note": "Phenotypic result slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Phenotypic Result"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Phenotypic Result",
+        "value": "mortality"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-015",
+    "query": "Show SIGS records where RNAi Efficiency on Phenotype = High.",
+    "category": "single_base",
+    "note": "Phenotype efficiency slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "RNAi Efficiency on Phenotype"
+    ],
+    "expected_bindings": [
+      {
+        "column": "RNAi Efficiency on Phenotype",
+        "value": "High"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-016",
+    "query": "Show evidence where Reference matches the Laccase 1 study title.",
+    "category": "single_evidence",
+    "note": "Reference slot.",
+    "expected_capability": "evidence_lookup",
+    "expected_route": "evidence_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Reference"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Reference",
+        "value": "Molecular characterization and gene silencing of Laccase 1 in the grain aphid, Sitobion avenae"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-017",
+    "query": "Show records where DOI is present.",
+    "category": "single_evidence",
+    "note": "Sparse DOI slot.",
+    "expected_capability": "evidence_lookup",
+    "expected_route": "evidence_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "DOI"
+    ],
+    "expected_bindings": [
+      {
+        "column": "DOI",
+        "value": "present"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-018",
+    "query": "Show records where Notes mention control.",
+    "category": "single_evidence",
+    "note": "Notes slot.",
+    "expected_capability": "evidence_lookup",
+    "expected_route": "evidence_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Notes"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Notes",
+        "value": "control"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-019",
+    "query": "Show SIGS records from Laboratory experiments.",
+    "category": "single_base",
+    "note": "Experimental environment slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Experimental Environment"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Experimental Environment",
+        "value": "Laboratory"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-020",
+    "query": "Show SIGS records with Application Method = Feeding.",
+    "category": "single_base",
+    "note": "Application method slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Application Method"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Application Method",
+        "value": "Feeding"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-021",
+    "query": "Show SIGS records with Duration = 7 days.",
+    "category": "single_base",
+    "note": "Duration slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Duration"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Duration",
+        "value": "7 days"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-022",
+    "query": "Show records where Accession = MH790282.",
+    "category": "single_base",
+    "note": "Accession slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Accession"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Accession",
+        "value": "MH790282"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-023",
+    "query": "Show SIGS records where Relative mRNA Level indicates reduction.",
+    "category": "single_base",
+    "note": "Relative mRNA slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Relative mRNA Level"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Relative mRNA Level",
+        "value": "reduced"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-024",
+    "query": "Show SIGS records where Delivery Material = Naked RNA.",
+    "category": "single_specific",
+    "note": "SIGS delivery slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Delivery Material"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Delivery Material",
+        "value": "Naked RNA"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-025",
+    "query": "Show SIGS records where Feeding Material = artificial diet.",
+    "category": "single_specific",
+    "note": "SIGS feeding slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Feeding Material"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Feeding Material",
+        "value": "artificial diet"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-026",
+    "query": "Show SIGS records where Dosage = 50, 100, 200 ng/?L.",
+    "category": "single_specific",
+    "note": "SIGS dosage slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Dosage"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Dosage",
+        "value": "50, 100, 200 ng/?L"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-027",
+    "query": "Show SIGS records where LC50 is reported.",
+    "category": "single_specific",
+    "note": "SIGS LC50 slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "LC50"
+    ],
+    "expected_bindings": [
+      {
+        "column": "LC50",
+        "value": "present"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-028",
+    "query": "Show HIGS records where Transgenic Plant = Arabidopsis thaliana, Plant Taxonomy ID is present, and Transgenic  Site = Nucleus.",
+    "category": "single_specific",
+    "note": "HIGS plant slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "higs",
+    "expected_slots": [
+      "Transgenic Plant",
+      "Plant Taxonomy ID",
+      "Transgenic  Site"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Transgenic Plant",
+        "value": "Arabidopsis thaliana"
+      },
+      {
+        "column": "Plant Taxonomy ID",
+        "value": "present"
+      },
+      {
+        "column": "Transgenic  Site",
+        "value": "Nucleus"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-029",
+    "query": "Show HIGS records where Transformation Method = Agrobacterium-mediated.",
+    "category": "single_specific",
+    "note": "HIGS transformation slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "higs",
+    "expected_slots": [
+      "Transformation Method"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Transformation Method",
+        "value": "Agrobacterium-mediated"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-030",
+    "query": "Show HIGS records where Expression System = Stable integration.",
+    "category": "single_specific",
+    "note": "HIGS expression slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "higs",
+    "expected_slots": [
+      "Expression System"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Expression System",
+        "value": "Stable integration"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-031",
+    "query": "Show HIGS records where Vector = pBI121.",
+    "category": "single_specific",
+    "note": "HIGS vector slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "higs",
+    "expected_slots": [
+      "Vector"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Vector",
+        "value": "pBI121"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-032",
+    "query": "Show HIGS records where Transgenic  Site = Nucleus.",
+    "category": "single_specific",
+    "note": "HIGS site slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "higs",
+    "expected_slots": [
+      "Transgenic  Site"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Transgenic  Site",
+        "value": "Nucleus"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-033",
+    "query": "Show MIGS records where Microbe = Escherichia coli and Microbe Taxonomy ID is present.",
+    "category": "single_specific",
+    "note": "MIGS microbe slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "migs",
+    "expected_slots": [
+      "Microbe",
+      "Microbe Taxonomy ID"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Microbe",
+        "value": "Escherichia coli"
+      },
+      {
+        "column": "Microbe Taxonomy ID",
+        "value": "present"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-034",
+    "query": "Show MIGS records where Microbe Category = Pathogen.",
+    "category": "single_specific",
+    "note": "MIGS microbe category slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "migs",
+    "expected_slots": [
+      "Microbe Category"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Microbe Category",
+        "value": "Pathogen"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-035",
+    "query": "Show MIGS records where Vector = pET-28a.",
+    "category": "single_specific",
+    "note": "MIGS vector slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "migs",
+    "expected_slots": [
+      "Vector"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Vector",
+        "value": "pET-28a"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-036",
+    "query": "Show MIGS records where Yield = high.",
+    "category": "single_specific",
+    "note": "MIGS yield slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "migs",
+    "expected_slots": [
+      "Yield"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Yield",
+        "value": "high"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-037",
+    "query": "Show VIGS records where Virus = Tobacco rattle virus and Virus Taxonomy ID is present.",
+    "category": "single_specific",
+    "note": "VIGS virus slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "vigs",
+    "expected_slots": [
+      "Virus",
+      "Virus Taxonomy ID"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Virus",
+        "value": "Tobacco rattle virus"
+      },
+      {
+        "column": "Virus Taxonomy ID",
+        "value": "present"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-038",
+    "query": "Show VIGS records where Vector = TRV.",
+    "category": "single_specific",
+    "note": "VIGS vector slot.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "vigs",
+    "expected_slots": [
+      "Vector"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Vector",
+        "value": "TRV"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-039",
+    "query": "Show Plutella xylostella records where Target Gene = CYP6CM1 and Knockdown Efficiency = High.",
+    "category": "compound_multi",
+    "note": "Species + gene + effect.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Target Pest",
+      "Target Gene",
+      "Knockdown Efficiency"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Target Pest",
+        "value": "Plutella xylostella"
+      },
+      {
+        "column": "Target Gene",
+        "value": "CYP6CM1"
+      },
+      {
+        "column": "Knockdown Efficiency",
+        "value": "High"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-040",
+    "query": "Give the distribution of Pest Order = Lepidoptera across Pest Developmental Stage = Larva/Nymph and Phenotype = Lethality.",
+    "category": "compound_multi",
+    "note": "Distribution over three slots.",
+    "expected_capability": "aggregate_query",
+    "expected_route": "aggregate_query",
+    "expected_shape": "distribution",
+    "expected_table": "others",
+    "expected_slots": [
+      "Pest Order",
+      "Pest Developmental Stage",
+      "Phenotype"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Pest Order",
+        "value": "Lepidoptera"
+      },
+      {
+        "column": "Pest Developmental Stage",
+        "value": "Larva/Nymph"
+      },
+      {
+        "column": "Phenotype",
+        "value": "Lethality"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-041",
+    "query": "Summarize records with RNA Type = dsRNA, RNA Length = 500 bp, and GC Content = 58%.",
+    "category": "compound_multi",
+    "note": "RNA physical property cluster.",
+    "expected_capability": "aggregate_query",
+    "expected_route": "aggregate_query",
+    "expected_shape": "distribution",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "RNA Type",
+      "RNA Length",
+      "GC Content"
+    ],
+    "expected_bindings": [
+      {
+        "column": "RNA Type",
+        "value": "dsRNA"
+      },
+      {
+        "column": "RNA Length",
+        "value": "500 bp"
+      },
+      {
+        "column": "GC Content",
+        "value": "58%"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-042",
+    "query": "Show records where RNA Pesticide sequence, mRNA Sequence, and MFE Secondary Structure are present.",
+    "category": "compound_multi",
+    "note": "Sequence slots together.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "RNA Pesticide sequence",
+      "mRNA Sequence",
+      "MFE Secondary Structure"
+    ],
+    "expected_bindings": [
+      {
+        "column": "RNA Pesticide sequence",
+        "value": "present"
+      },
+      {
+        "column": "mRNA Sequence",
+        "value": "present"
+      },
+      {
+        "column": "MFE Secondary Structure",
+        "value": "present"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-043",
+    "query": "Find records with Reference matching the Tyrosine Hydroxylase paper, DOI present, and Notes mentioning control.",
+    "category": "compound_multi",
+    "note": "Evidence cluster.",
+    "expected_capability": "evidence_lookup",
+    "expected_route": "evidence_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Reference",
+      "DOI",
+      "Notes"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Reference",
+        "value": "Tyrosine Hydroxylase"
+      },
+      {
+        "column": "DOI",
+        "value": "present"
+      },
+      {
+        "column": "Notes",
+        "value": "control"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-044",
+    "query": "Show records from Laboratory using Feeding with Duration = 48 hours.",
+    "category": "compound_multi",
+    "note": "Environment-method-time cluster.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "sigs",
+    "expected_slots": [
+      "Experimental Environment",
+      "Application Method",
+      "Duration"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Experimental Environment",
+        "value": "Laboratory"
+      },
+      {
+        "column": "Application Method",
+        "value": "Feeding"
+      },
+      {
+        "column": "Duration",
+        "value": "48 hours"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-045",
+    "query": "Show VIGS records with Application Method = Feeding, Feeding Material = cabbage leaf discs, Dosage = 1.04, 2.08, and 3.12 ?g/cm?, and Time Post-Application = 72 hours.",
+    "category": "compound_multi",
+    "note": "SIGS delivery trio.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "vigs",
+    "expected_slots": [
+      "Application Method",
+      "Feeding Material",
+      "Dosage",
+      "Time Post-Application"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Application Method",
+        "value": "Feeding"
+      },
+      {
+        "column": "Feeding Material",
+        "value": "cabbage leaf discs"
+      },
+      {
+        "column": "Dosage",
+        "value": "1.04, 2.08, and 3.12 ?g/cm?"
+      },
+      {
+        "column": "Time Post-Application",
+        "value": "72 hours"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-046",
+    "query": "Show HIGS records with Transgenic Plant = Arabidopsis thaliana, Transformation Method = Agrobacterium-mediated, Expression System = Stable integration, and Vector = pBI121.",
+    "category": "compound_multi",
+    "note": "HIGS plant binding cluster.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "higs",
+    "expected_slots": [
+      "Transgenic Plant",
+      "Transformation Method",
+      "Expression System",
+      "Vector"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Transgenic Plant",
+        "value": "Arabidopsis thaliana"
+      },
+      {
+        "column": "Transformation Method",
+        "value": "Agrobacterium-mediated"
+      },
+      {
+        "column": "Expression System",
+        "value": "Stable integration"
+      },
+      {
+        "column": "Vector",
+        "value": "pBI121"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-047",
+    "query": "Show MIGS records with Microbe = Escherichia coli, Microbe Category = Pathogen, Vector = pET-28a, and Yield = high.",
+    "category": "compound_multi",
+    "note": "MIGS binding cluster.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "migs",
+    "expected_slots": [
+      "Microbe",
+      "Microbe Category",
+      "Vector",
+      "Yield"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Microbe",
+        "value": "Escherichia coli"
+      },
+      {
+        "column": "Microbe Category",
+        "value": "Pathogen"
+      },
+      {
+        "column": "Vector",
+        "value": "pET-28a"
+      },
+      {
+        "column": "Yield",
+        "value": "high"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-048",
+    "query": "Show VIGS records with Virus = Tobacco rattle virus, Vector = TRV, and Target Pest = Spodoptera litura.",
+    "category": "compound_multi",
+    "note": "VIGS binding cluster.",
+    "expected_capability": "record_lookup",
+    "expected_route": "record_lookup",
+    "expected_shape": "list",
+    "expected_table": "vigs",
+    "expected_slots": [
+      "Virus",
+      "Vector",
+      "Target Pest"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Virus",
+        "value": "Tobacco rattle virus"
+      },
+      {
+        "column": "Vector",
+        "value": "TRV"
+      },
+      {
+        "column": "Target Pest",
+        "value": "Spodoptera litura"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-049",
+    "query": "Show VIGS records where Target mRNA Sequence is present and GenBank/Accession is present, with Accession = MH790282 and Relative mRNA Level showing reduction.",
+    "category": "compound_multi",
+    "note": "Accession-function-expression cluster.",
+    "expected_capability": "evidence_lookup",
+    "expected_route": "evidence_lookup",
+    "expected_shape": "list",
+    "expected_table": "vigs",
+    "expected_slots": [
+      "Target mRNA Sequence",
+      "GenBank/Accession",
+      "Accession",
+      "Relative mRNA Level"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Target mRNA Sequence",
+        "value": "present"
+      },
+      {
+        "column": "GenBank/Accession",
+        "value": "present"
+      },
+      {
+        "column": "Accession",
+        "value": "MH790282"
+      },
+      {
+        "column": "Relative mRNA Level",
+        "value": "reduction"
+      }
+    ]
+  },
+  {
+    "id": "SCV8-050",
+    "query": "Compare High versus Medium Knockdown Efficiency and summarize RNAi Efficiency on Phenotype with Phenotypic Result.",
+    "category": "compound_multi",
+    "note": "Effect comparison cluster.",
+    "expected_capability": "aggregate_query",
+    "expected_route": "aggregate_query",
+    "expected_shape": "compare",
+    "expected_table": "others",
+    "expected_slots": [
+      "Knockdown Efficiency",
+      "RNAi Efficiency on Phenotype",
+      "Phenotypic Result"
+    ],
+    "expected_bindings": [
+      {
+        "column": "Knockdown Efficiency",
+        "value": "High"
+      },
+      {
+        "column": "Knockdown Efficiency",
+        "value": "Medium"
+      },
+      {
+        "column": "RNAi Efficiency on Phenotype",
+        "value": "High"
+      },
+      {
+        "column": "Phenotypic Result",
+        "value": "summary"
+      }
+    ]
+  }
+]

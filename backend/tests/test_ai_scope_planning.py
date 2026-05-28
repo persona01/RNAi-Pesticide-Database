@@ -18,6 +18,7 @@ from services.rarity_gate import RarityGate
 from services.plan_validator import ValidationError
 from services.plan_skeleton_builder import PlanSkeleton, PlanSkeletonBuilder
 from services.response_synthesizer import ResponseSynthesizer
+from services.searchable_focus import SearchableFocusBuilder
 from services.query_shape_resolver import Operation, QueryShapeResolver
 from services.hybrid_retriever import HybridRetriever
 from services.plan_validator import PlanValidator
@@ -129,6 +130,56 @@ class ScopePlanningTests(unittest.TestCase):
         fixed = PlanValidator().validate_and_fix_plan(plan)
         with self.assertRaisesRegex(ValidationError, "multiple efficiency columns"):
             PlanValidator().validate(fixed)
+
+    def test_trusted_slot_binder_accepts_schema_backed_value_slots(self):
+        capability, bound_slots, plan, _ = self._typed_plan("Show HIGS records with dsRNA.")
+        self.assertEqual("record_lookup", capability.capability)
+        self.assertIn({"column": "RNA Type", "operator": "=", "value": "dsRNA"}, bound_slots.filters)
+        self.assertIn({"column": "RNA Type", "operator": "=", "value": "dsRNA"}, plan["filters"])
+
+        capability, bound_slots, plan, _ = self._typed_plan("Show SIGS records for larva.")
+        self.assertEqual("record_lookup", capability.capability)
+        self.assertIn({"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"}, bound_slots.filters)
+        self.assertIn({"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"}, plan["filters"])
+
+    def test_searchable_focus_prefers_primary_lookup_objects(self):
+        focus = SearchableFocusBuilder().build({
+            "tool": "sql_query",
+            "filters": [
+                {"column": "Target Pest", "operator": "=", "value": "Plutella xylostella"},
+                {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
+            ],
+        })
+        self.assertEqual(
+            [{
+                "label": "Target Pest · Plutella xylostella",
+                "value": "Plutella xylostella",
+                "column": "Target Pest",
+                "operator": "=",
+                "source": "validated_plan_filter",
+            }],
+            focus,
+        )
+
+    def test_searchable_focus_uses_secondary_when_no_primary_object(self):
+        focus = SearchableFocusBuilder().build({
+            "tool": "sql_query",
+            "filters": [
+                {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
+            ],
+        })
+        self.assertEqual("Knockdown Efficiency", focus[0]["column"])
+        self.assertEqual("High", focus[0]["value"])
+
+    def test_searchable_focus_expands_in_and_skips_negative_filters(self):
+        focus = SearchableFocusBuilder().build({
+            "tool": "sql_query",
+            "filters": [
+                {"column": "Target Pest", "operator": "IN", "value": ["Spodoptera exigua", "Plutella xylostella"]},
+                {"column": "Knockdown Efficiency", "operator": "!=", "value": "High"},
+            ],
+        })
+        self.assertEqual(["Spodoptera exigua", "Plutella xylostella"], [item["value"] for item in focus])
 
     def test_pest_rnai_query_uses_cross_method_scope(self):
         resolution = ScopeResolver().resolve(

@@ -117,6 +117,25 @@
                 </div>
               </div>
             </template>
+
+            <div v-if="msg.aiNavigation?.length" class="ai-browser-actions q-mt-sm">
+              <div class="ai-browser-actions-title">
+                <q-icon name="travel_explore" size="16px" class="q-mr-xs" />
+                Open results in browser
+              </div>
+              <div class="ai-browser-actions-list">
+                <q-btn
+                  v-for="item in msg.aiNavigation"
+                  :key="item.table"
+                  size="sm"
+                  unelevated
+                  color="primary"
+                  icon="open_in_new"
+                  :label="`Open ${item.table.toUpperCase()} browser`"
+                  @click="openAiContextTable(item.table, msg.searchableFocus || [])"
+                />
+              </div>
+            </div>
           </div>
 
           <div v-if="msg.role === 'user'" class="avatar user-avatar">
@@ -161,16 +180,30 @@ type SqlResult = {
   rows: Record<string, unknown>[];
 }
 
+type SearchableFocus = {
+  label: string;
+  value: string;
+  column?: string | null;
+  operator?: string;
+  source?: string;
+}
+
 type MessagePart =
   | { type: 'text'; content: string }
   | { type: 'json'; content: string; intents: Array<{ route: string; search: string }> }
   | { type: 'sql'; content: string; loading?: boolean; data?: SqlResult | null; error?: string | null }
+
+type AiNavigation = {
+  table: string;
+}
 
 interface Message {
   role: 'user' | 'assistant';
   content: string;
   parts?: MessagePart[];
   markdown?: string;
+  searchableFocus?: SearchableFocus[];
+  aiNavigation?: AiNavigation[];
   error?: boolean;
   retryQuery?: string;
 }
@@ -305,9 +338,7 @@ const parseMessageContent = (content: string): MessagePart[] => {
 
 const openRoutingIntents = (intents: Array<{ route: string; search: string; column?: string | null }>) => {
   intents.forEach((intent) => {
-    const route = intent.route === 'others' || intent.route === 'potential-target'
-      ? 'potential-target-genes'
-      : intent.route
+    const route = normalizeRoute(intent.route)
     const resolved = router.resolve({
       path: `/${route}`,
       query: {
@@ -317,6 +348,58 @@ const openRoutingIntents = (intents: Array<{ route: string; search: string; colu
     })
     window.open(resolved.href, '_blank')
   })
+}
+
+const normalizeRoute = (route: string) => {
+  if (route === 'others' || route === 'potential-target') {
+    return 'potential-target-genes'
+  }
+  return route
+}
+
+const normalizeSearchableFocus = (items: unknown): SearchableFocus[] => {
+  if (!Array.isArray(items)) return []
+  return items
+    .filter((item): item is SearchableFocus => {
+      if (!item || typeof item !== 'object') return false
+      const value = (item as SearchableFocus).value
+      return typeof value === 'string' && value.trim().length > 0
+    })
+    .map((item) => ({
+      label: item.label || (item.column ? `${item.column} · ${item.value}` : item.value),
+      value: item.value,
+      column: item.column || null,
+      operator: item.operator || '=',
+      source: item.source || 'validated_plan_filter',
+    }))
+}
+
+const buildAiNavigation = (response: any, focus: SearchableFocus[]): AiNavigation[] => {
+  const tables = response?.metadata?.tables
+  if (!focus.length || !Array.isArray(tables)) return []
+  return [...new Set(tables.map((table: unknown) => String(table || '').trim()).filter(Boolean))]
+    .map((table) => ({ table }))
+}
+
+const openAiContextTable = (table: string, focus: SearchableFocus[]) => {
+  const route = normalizeRoute(table)
+  const contextKey = `ai-context-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  const first = focus[0]
+  window.sessionStorage.setItem(contextKey, JSON.stringify({
+    table,
+    searchable_focus: focus,
+    created_at: Date.now(),
+  }))
+  const resolved = router.resolve({
+    path: `/${route}`,
+    query: {
+      aiNav: '1',
+      aiContext: contextKey,
+      search: first?.value || undefined,
+      column: first?.column || undefined,
+    },
+  })
+  window.open(resolved.href, '_blank')
 }
 
 const scrollToBottom = async () => {
@@ -353,11 +436,14 @@ const sendMessage = async () => {
     const content = response.content || response.answer || response.text || response.choices[0].message.content
     const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
     const parts = markdown ? [] : buildAssistantParts(response, content)
+    const searchableFocus = normalizeSearchableFocus(response?.searchable_focus)
     messages.value.push({
       role: 'assistant',
       content,
       parts,
       markdown: markdown || undefined,
+      searchableFocus,
+      aiNavigation: buildAiNavigation(response, searchableFocus),
     })
 
     await scrollToBottom()
@@ -689,5 +775,27 @@ const buildAssistantParts = (response: any, content: string): MessagePart[] => {
 .send-btn:hover {
   background-color: #4a7c2c;
   transform: translateY(-1px);
+}
+
+.ai-browser-actions {
+  border: 1px solid #dcebd4;
+  border-radius: 12px;
+  background: #f8fcf6;
+  padding: 10px;
+}
+
+.ai-browser-actions-title {
+  display: flex;
+  align-items: center;
+  color: #315f23;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.ai-browser-actions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 </style>

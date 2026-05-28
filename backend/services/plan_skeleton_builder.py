@@ -161,10 +161,10 @@ class PlanSkeletonBuilder:
     def build(self, query: str, hints: dict | None = None) -> PlanSkeleton:
         """Build a skeleton from query and retrieval hints."""
         hints = hints or {}
-        if hints.get("semantic_ir"):
-            return self._fill_from_semantic_ir(hints["semantic_ir"], hints)
         if hints.get("capability_result"):
             return self._fill_from_capability(query, hints)
+        if hints.get("semantic_ir"):
+            return self._fill_from_semantic_ir(hints["semantic_ir"], hints)
         shape = self.shape_resolver.resolve(query, hints)
         return self._fill_from_shape(query, shape, hints)
 
@@ -202,7 +202,7 @@ class PlanSkeletonBuilder:
             )
 
         if capability_name in {"record_lookup", "evidence_lookup"}:
-            if capability_name == "evidence_lookup":
+            if capability_name == "evidence_lookup" and not tables:
                 tables = list(DEFAULT_RESEARCH_TABLES)
             if not tables:
                 scope = self.resolve_scope(query, hints)
@@ -223,6 +223,8 @@ class PlanSkeletonBuilder:
             shape = self.shape_resolver.resolve(query, hints)
             skeleton = self._fill_from_shape(query, shape, hints)
             skeleton.filters = filters or skeleton.filters
+            if tables:
+                skeleton.tables = tables
             skeleton.metadata = metadata
             return skeleton
 

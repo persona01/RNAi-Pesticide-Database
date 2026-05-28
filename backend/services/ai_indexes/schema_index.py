@@ -35,15 +35,15 @@ def _alias_variants(name: str) -> list[str]:
     if cleaned in {"genbankaccession", "accession"}:
         variants.update({"genbank accession", "genbank", "accession"})
     if cleaned in {"rnapestcidesequence", "rnapsequence", "rnapesticidesequence"}:
-        variants.update({"rna pesticide sequence", "rna sequence", "sequence"})
+        variants.update({"rna pesticide sequence", "rna sequence"})
     if cleaned in {"targetmrnasequence", "mrnasequence"}:
         variants.update({"target mrna sequence", "mrna sequence"})
     if cleaned == "applicationmethod":
-        variants.update({"application method", "application"})
+        variants.update({"application method"})
     if cleaned == "deliverymaterial":
-        variants.update({"delivery material", "delivery"})
+        variants.update({"delivery material"})
     if cleaned == "feedingmaterial":
-        variants.update({"feeding material", "feeding"})
+        variants.update({"feeding material"})
     if cleaned == "transformationmethod":
         variants.update({"transformation method", "transformation"})
     if cleaned == "knockdownefficiency":

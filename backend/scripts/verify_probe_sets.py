@@ -103,6 +103,7 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
     expected_route = _expected_route(case, expected_capability)
     expected_shape = _expected_shape(case, expected_capability)
     group = _case_group(case)
+    is_slot_coverage = str(case.get("id", "")).startswith("SCV8-") or "slot_coverage" in str(case.get("_source", ""))
     start = time.perf_counter()
     capability_decision = CapabilityRouter().decide(query)
     intent = IntentRoute.QUERY if capability_decision.requires_sql else IntentRoute.ANSWER
@@ -123,6 +124,9 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
     }
     context = retriever.retrieve(query, intent, hints)
     sub_capability = None
+    bound_slots = None
+    actual_slot_records: list[dict[str, Any]] = []
+    actual_slots: list[str] = []
     if capability_decision.requires_sql:
         sub_capability = CapabilityRouter().route(query, hints)
         route_hints["sub_capability"] = {
@@ -132,6 +136,8 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
             "tables": list(sub_capability.tables or []),
         }
         bound_slots = TrustedSlotBinder().bind(query, hints, sub_capability)
+        actual_slot_records = [slot.to_metadata() for slot in getattr(bound_slots, "slots", [])]
+        actual_slots = [item.get("column") for item in actual_slot_records if item.get("column")]
         hints["capability_result"] = sub_capability
         hints["bound_slots"] = bound_slots
         if bound_slots.trusted_species:
@@ -166,6 +172,8 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
     elif expected_capability in SQL_SUB_CAPABILITIES and actual_capability_target != expected_capability:
         mismatch.append(f"capability={actual_capability_target} expected={expected_capability}")
     compare_route_shape = group != "clarification_boundary" and expected_capability not in {"clarification_boundary", "multi_task_chain", "failure_degradation"}
+    if is_slot_coverage:
+        compare_route_shape = False
     if expected_route == "unknown" or expected_shape == "unknown":
         compare_route_shape = False
     if compare_route_shape and expected_route and actual_route != expected_route:
@@ -184,6 +192,26 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         mismatch.append(f"unexpected clarification: {decision.reason_code}")
     if expected_capability == "entity_value_binding" and not _has_bound_entity_value(hints):
         mismatch.append("entity/value binding missing")
+    if is_slot_coverage:
+        if expected_shape and actual_shape != expected_shape:
+            mismatch.append(f"shape={actual_shape} expected={expected_shape}")
+        expected_slots = list(case.get("expected_slots") or [])
+        missing_slots = [slot for slot in expected_slots if slot not in actual_slots]
+        if missing_slots:
+            mismatch.append("missing_slots=" + ",".join(missing_slots))
+        for binding in case.get("expected_bindings") or []:
+            column = binding.get("column")
+            value = str(binding.get("value"))
+            matches = [
+                item for item in actual_slot_records
+                if item.get("column") == column
+            ]
+            if value == "present":
+                ok_binding = any(str(item.get("operator", "")).upper() == "IS NOT" for item in matches)
+            else:
+                ok_binding = any(value.lower() in str(item.get("value", "")).lower() for item in matches)
+            if not ok_binding:
+                mismatch.append(f"binding_missing={column}={value}")
     if expected_capability == "multi_task_chain" and not decomposer.is_multi_task(query):
         mismatch.append("multi-task chain not detected")
     if expected_capability == "failure_degradation" and decision.required:
@@ -226,6 +254,8 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         "actual_route": actual_route,
         "actual_shape": actual_shape,
         "actual_tables": actual_tables,
+        "actual_slots": actual_slots,
+        "actual_slot_records": actual_slot_records,
         "clarify_required": decision.required,
         "clarify_reason": decision.reason_code,
         "scope_reason": scope_reason,

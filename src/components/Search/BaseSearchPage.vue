@@ -85,6 +85,42 @@
                 </el-select>
               </div>
             </div>
+
+            <div v-if="aiContextVisible && aiContextChips.length" class="ai-context-panel">
+              <div class="ai-context-header">
+                <div>
+                  <div class="ai-context-eyebrow">AI context</div>
+                  <div class="ai-context-title">Searchable focus from the assistant answer</div>
+                </div>
+                <q-btn
+                  flat
+                  dense
+                  round
+                  icon="close"
+                  color="grey-7"
+                  @click="closeAiContext"
+                />
+              </div>
+              <div class="ai-context-chip-wrap" :class="{ collapsed: aiContextCollapsed }">
+                <button
+                  v-for="chip in aiContextChips"
+                  :key="`${chip.column || ''}-${chip.value}`"
+                  class="ai-context-chip"
+                  type="button"
+                  @click="applyAiContextChip(chip)"
+                >
+                  {{ chip.label || chip.value }}
+                </button>
+              </div>
+              <button
+                v-if="aiContextChips.length > 4"
+                type="button"
+                class="ai-context-toggle"
+                @click="aiContextCollapsed = !aiContextCollapsed"
+              >
+                {{ aiContextCollapsed ? `+${aiContextChips.length - 4} more` : 'Show less' }}
+              </button>
+            </div>
           </q-card-section>
           
           <q-card-section class="q-pa-none">
@@ -303,6 +339,14 @@ type DataType = Record<string, unknown> & {
   row_id?: string | number
 }
 
+type AiContextChip = {
+  label?: string
+  value: string
+  column?: string | null
+  operator?: string
+  source?: string
+}
+
 export default defineComponent({
   name: 'BaseSearchPage',
   components: { ElSelect, ElOption, SearchTableAdapter, VueEasyLightbox, AsyncHeatmap, AsyncHeatmapGCLen },
@@ -324,6 +368,9 @@ export default defineComponent({
     const projectedTableFields = ref<string[]>([])
     const router = useRouter()
     const route = useRoute()
+    const aiContextVisible = ref(false)
+    const aiContextCollapsed = ref(true)
+    const aiContextChips = ref<AiContextChip[]>([])
     const cloneFilterList = (list: FilterOption[] | unknown) => Array.isArray(list)
       ? list.map(item => ({ ...item }))
       : list
@@ -450,6 +497,87 @@ export default defineComponent({
       if (showCharts.value) {
         await loadHeatmapData()
       }
+    }
+
+    const normalizeAiContextChips = (items: unknown): AiContextChip[] => {
+      if (!Array.isArray(items)) {
+        return []
+      }
+      return items
+        .filter((item): item is AiContextChip => {
+          if (!item || typeof item !== 'object') return false
+          const value = (item as AiContextChip).value
+          return typeof value === 'string' && value.trim().length > 0
+        })
+        .map((item) => ({
+          label: item.label || (item.column ? `${item.column} · ${item.value}` : item.value),
+          value: item.value,
+          column: item.column || null,
+          operator: item.operator || '=',
+          source: item.source || 'validated_plan_filter',
+        }))
+    }
+
+    const loadAiContextFromRoute = () => {
+      if (route.query.aiNav !== '1') {
+        return
+      }
+      const contextKey = route.query.aiContext ? String(route.query.aiContext) : ''
+      if (!contextKey) {
+        return
+      }
+      try {
+        const raw = window.sessionStorage.getItem(contextKey)
+        if (!raw) {
+          return
+        }
+        const payload = JSON.parse(raw)
+        const chips = normalizeAiContextChips(payload?.searchable_focus)
+        if (!chips.length) {
+          return
+        }
+        aiContextChips.value = chips
+        aiContextVisible.value = true
+        aiContextCollapsed.value = true
+      } catch (error) {
+        console.warn('[BaseSearchPage] Failed to load AI context:', error)
+      }
+    }
+
+    const applyAiContextChip = async (chip: AiContextChip) => {
+      searchText.value = normalizeSearchText(chip.value)
+      pagination.value.page = 1
+      activeFilters.value = {}
+      if (chip.column) {
+        searchColumn.value = chip.column
+        if (!internalSelectedColumns.value.includes(chip.column)) {
+          internalSelectedColumns.value = [chip.column, ...internalSelectedColumns.value]
+        }
+        lockedSearchColumns.value = [chip.column]
+      } else {
+        searchColumn.value = ''
+        lockedSearchColumns.value = []
+      }
+      saveSearch(chip.value)
+      await refreshResults()
+    }
+
+    const closeAiContext = () => {
+      const contextKey = route.query.aiContext ? String(route.query.aiContext) : ''
+      if (contextKey) {
+        window.sessionStorage.removeItem(contextKey)
+      }
+      aiContextVisible.value = false
+      aiContextChips.value = []
+      router.replace({
+        query: {
+          ...route.query,
+          aiNav: undefined,
+          aiContext: undefined,
+        },
+      }).catch(err => {
+        if (err.name !== 'NavigationDuplicated') console.warn(err)
+      })
     }
 
     const handleInput = (e) => {
@@ -710,6 +838,7 @@ export default defineComponent({
     // Lifecycle
     onMounted(async () => {
       await syncColumnsFromSchema()
+      loadAiContextFromRoute()
 
       if (route.query.search) {
         searchText.value = normalizeSearchText(String(route.query.search))
@@ -873,7 +1002,14 @@ export default defineComponent({
       exportMenuOpen,
       handleExportMouseLeave,
       handleMenuMouseEnter,
-      handleMenuMouseLeave
+      handleMenuMouseLeave,
+
+      // AI context
+      aiContextVisible,
+      aiContextCollapsed,
+      aiContextChips,
+      applyAiContextChip,
+      closeAiContext
     }
   },
 })
@@ -896,6 +1032,84 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+.ai-context-panel {
+  margin: 18px 24px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(27, 94, 32, 0.16);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(248, 252, 246, 0.98), rgba(255, 255, 255, 0.98)),
+    radial-gradient(circle at top left, rgba(162, 209, 73, 0.16), transparent 40%);
+}
+
+.ai-context-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.ai-context-eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.ai-context-title {
+  color: #4b5563;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.ai-context-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.ai-context-chip-wrap.collapsed {
+  max-height: 74px;
+}
+
+.ai-context-chip {
+  border: 1px solid rgba(27, 94, 32, 0.22);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b5e20;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: min(100%, 360px);
+  overflow: hidden;
+  padding: 7px 12px;
+  text-overflow: ellipsis;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.ai-context-chip:hover {
+  background: #edf7ea;
+  border-color: rgba(27, 94, 32, 0.42);
+  transform: translateY(-1px);
+}
+
+.ai-context-toggle {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  color: #2e7d32;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0;
 }
 
 /* History Styles */

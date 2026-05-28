@@ -7,16 +7,19 @@ import json
 
 from .answer_summarizer import AnswerSummarizer
 from .result_normalizer import ResultNormalizer
+from .searchable_focus import SearchableFocusBuilder
 
 
 class ResponseSynthesizer:
     def __init__(self):
         self._normalizer = ResultNormalizer()
         self._summarizer = AnswerSummarizer()
+        self._focus_builder = SearchableFocusBuilder()
 
     def synthesize(self, plan: dict, tool_result, original_query: str = ""):
         if tool_result.tool == "sql_query":
             normalized = self._normalizer.normalize(original_query, plan, tool_result)
+            searchable_focus = self._focus_builder.build(plan)
             task_type = str(plan.get("task_type", "")).lower()
             if task_type in {"list", "rank", "distribution", "compare", "lookup"}:
                 summary = self._summarizer.summarize_structured(normalized)
@@ -31,9 +34,11 @@ class ResponseSynthesizer:
                 "sql_query": tool_result.extra.get("generated_sql", ""),
                 "sql_result": tool_result.to_dict(),
                 "data": {"columns": tool_result.columns, "rows": tool_result.rows},
+                "searchable_focus": searchable_focus,
                 "metadata": {
                     "row_count": tool_result.row_count,
                     "tables": plan.get("tables", []),
+                    "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
                     "summarizer_error": summary["summarizer_error"],
                 },
@@ -95,6 +100,7 @@ class ResponseSynthesizer:
         # If only one sub-result succeeded, return it directly
         success_results = [r for r in sub_results if r.get("status") != "failed"]
         if len(success_results) == 1 and len(sub_results) == 1:
+            searchable_focus = self._merge_searchable_focus(sub_results)
             summary = self._summarizer.summarize(success_results[0])
             return {
                 "intent": "answer",
@@ -102,6 +108,7 @@ class ResponseSynthesizer:
                 "answer": summary["answer"],
                 "content": summary["answer"],
                 "markdown": summary["markdown"],
+                "searchable_focus": searchable_focus,
                 "data": {
                     "columns": success_results[0].get("columns", []),
                     "rows": success_results[0].get("rows", []),
@@ -110,6 +117,8 @@ class ResponseSynthesizer:
                     "row_count": success_results[0].get("row_count", 0),
                     "multi_task": True,
                     "subtask_count": len(sub_results),
+                    "tables": success_results[0].get("tables", []),
+                    "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
                 },
                 "sources": [],
@@ -117,6 +126,7 @@ class ResponseSynthesizer:
 
         # Unified multi-task summarization
         try:
+            searchable_focus = self._merge_searchable_focus(sub_results)
             summary = self._summarizer.summarize_multi(multi_result)
             return {
                 "intent": "answer",
@@ -124,6 +134,7 @@ class ResponseSynthesizer:
                 "answer": summary["answer"],
                 "content": summary["answer"],
                 "markdown": summary["markdown"],
+                "searchable_focus": searchable_focus,
                 "data": {
                     "columns": multi_result.get("columns", []),
                     "rows": multi_result.get("rows", []),
@@ -134,6 +145,8 @@ class ResponseSynthesizer:
                     "subtask_count": multi_result.get("subtask_count", 0),
                     "success_count": multi_result.get("success_count", 0),
                     "failed_count": multi_result.get("failed_count", 0),
+                    "tables": self._merge_tables(sub_results),
+                    "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
                     "summarizer_error": summary["summarizer_error"],
                 },
@@ -142,6 +155,33 @@ class ResponseSynthesizer:
         except Exception:
             # Fallback: return all sub-results as markdown
             return self._fallback_multi_markdown(sub_results)
+
+    def _merge_searchable_focus(self, sub_results: list[dict]) -> list[dict]:
+        merged: list[dict] = []
+        seen: set[tuple[str, str]] = set()
+        for result in sub_results:
+            focus_items = result.get("searchable_focus")
+            if focus_items is None:
+                focus_items = self._focus_builder.build(result)
+            if not isinstance(focus_items, list):
+                continue
+            for item in focus_items:
+                if not isinstance(item, dict):
+                    continue
+                key = (str(item.get("column") or ""), str(item.get("value") or ""))
+                if key in seen:
+                    continue
+                seen.add(key)
+                merged.append(item)
+        return merged
+
+    def _merge_tables(self, sub_results: list[dict]) -> list[str]:
+        tables: list[str] = []
+        for result in sub_results:
+            for table in result.get("tables", []) or []:
+                if table not in tables:
+                    tables.append(table)
+        return tables
 
     def _fallback_multi_markdown(self, sub_results: list[dict]) -> dict:
         """Generate a simple markdown fallback for multi-task results."""
