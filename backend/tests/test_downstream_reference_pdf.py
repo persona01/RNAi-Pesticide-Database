@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import sys
 import unittest
@@ -9,7 +9,7 @@ from unittest.mock import patch
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
-from services.downstream_reference_pdf import DownstreamReferencePdfParser
+from services.ai_article_search_pdf import AIArticleSearchPdfParser
 
 
 class _Rect:
@@ -48,14 +48,14 @@ class _FakeDoc:
         self.closed = True
 
 
-class DownstreamReferencePdfParserTests(unittest.TestCase):
+class AIArticleSearchPdfParserTests(unittest.TestCase):
     def test_text_page_extracts_text_once_and_skips_ocr(self):
         page = _FakePage("Abstract\nRNAi text")
         doc = _FakeDoc([page])
-        parser = DownstreamReferencePdfParser()
+        parser = AIArticleSearchPdfParser()
 
-        with patch("services.downstream_reference_pdf.os.path.exists", return_value=True), \
-             patch("services.downstream_reference_pdf.fitz.open", return_value=doc), \
+        with patch("services.ai_article_search_pdf.os.path.exists", return_value=True), \
+             patch("services.ai_article_search_pdf.fitz.open", return_value=doc), \
              patch.object(parser, "_ocr_page", return_value="OCR text") as ocr:
             pages = parser.parse_pdf("paper.pdf")
 
@@ -69,10 +69,10 @@ class DownstreamReferencePdfParserTests(unittest.TestCase):
     def test_scanned_page_triggers_ocr(self):
         page = _FakePage("")
         doc = _FakeDoc([page])
-        parser = DownstreamReferencePdfParser()
+        parser = AIArticleSearchPdfParser()
 
-        with patch("services.downstream_reference_pdf.os.path.exists", return_value=True), \
-             patch("services.downstream_reference_pdf.fitz.open", return_value=doc), \
+        with patch("services.ai_article_search_pdf.os.path.exists", return_value=True), \
+             patch("services.ai_article_search_pdf.fitz.open", return_value=doc), \
              patch.object(parser, "_ocr_page", return_value="OCR-only target gene") as ocr:
             pages = parser.parse_pdf("paper.pdf")
 
@@ -84,10 +84,10 @@ class DownstreamReferencePdfParserTests(unittest.TestCase):
         large_image = (0, 0, 400, 400)
         page = _FakePage("Fig. 1", images=[large_image])
         doc = _FakeDoc([page])
-        parser = DownstreamReferencePdfParser()
+        parser = AIArticleSearchPdfParser()
 
-        with patch("services.downstream_reference_pdf.os.path.exists", return_value=True), \
-             patch("services.downstream_reference_pdf.fitz.open", return_value=doc), \
+        with patch("services.ai_article_search_pdf.os.path.exists", return_value=True), \
+             patch("services.ai_article_search_pdf.fitz.open", return_value=doc), \
              patch.object(parser, "_ocr_page", return_value="mortality 80% dsRNA") as ocr:
             pages = parser.parse_pdf("paper.pdf")
 
@@ -101,3 +101,4 @@ class DownstreamReferencePdfParserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

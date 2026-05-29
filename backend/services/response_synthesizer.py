@@ -16,6 +16,19 @@ class ResponseSynthesizer:
         self._summarizer = AnswerSummarizer()
         self._focus_builder = SearchableFocusBuilder()
 
+    @staticmethod
+    def _display_limit(row_count: int) -> int:
+        if row_count <= 4:
+            return row_count
+        return min(10, row_count)
+
+    @staticmethod
+    def _query_answer_mode(plan: dict) -> str:
+        task_type = str(plan.get("task_type", "")).lower()
+        if task_type in {"list", "rank", "distribution", "compare", "lookup", "count"}:
+            return "sql_result"
+        return "sql_result"
+
     def synthesize(self, plan: dict, tool_result, original_query: str = ""):
         if tool_result.tool == "sql_query":
             normalized = self._normalizer.normalize(original_query, plan, tool_result)
@@ -25,6 +38,8 @@ class ResponseSynthesizer:
                 summary = self._summarizer.summarize_structured(normalized)
             else:
                 summary = self._summarizer.summarize(normalized)
+            row_count = tool_result.row_count
+            query_limit = normalized.get("query_limit")
             return {
                 "intent": "answer",
                 "mode": "answer",
@@ -36,7 +51,11 @@ class ResponseSynthesizer:
                 "data": {"columns": tool_result.columns, "rows": tool_result.rows},
                 "searchable_focus": searchable_focus,
                 "metadata": {
-                    "row_count": tool_result.row_count,
+                    "row_count": row_count,
+                    "display_limit": self._display_limit(row_count),
+                    "query_limit": query_limit,
+                    "truncated": bool(normalized.get("truncated")),
+                    "answer_mode": self._query_answer_mode(plan),
                     "tables": plan.get("tables", []),
                     "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
@@ -60,6 +79,7 @@ class ResponseSynthesizer:
                 "content": text,
                 "markdown": text,
                 "sources": tool_result.extra.get("domain_concepts", []),
+                "metadata": {"answer_mode": "concept_answer"},
             }
         message = tool_result.extra.get("message", "请补充必要信息后继续。")
         return {
@@ -102,6 +122,7 @@ class ResponseSynthesizer:
         if len(success_results) == 1 and len(sub_results) == 1:
             searchable_focus = self._merge_searchable_focus(sub_results)
             summary = self._summarizer.summarize(success_results[0])
+            row_count = success_results[0].get("row_count", 0)
             return {
                 "intent": "answer",
                 "mode": "answer",
@@ -114,7 +135,11 @@ class ResponseSynthesizer:
                     "rows": success_results[0].get("rows", []),
                 },
                 "metadata": {
-                    "row_count": success_results[0].get("row_count", 0),
+                    "row_count": row_count,
+                    "display_limit": self._display_limit(row_count),
+                    "query_limit": success_results[0].get("query_limit"),
+                    "truncated": bool(success_results[0].get("truncated")),
+                    "answer_mode": "sql_result",
                     "multi_task": True,
                     "subtask_count": len(sub_results),
                     "tables": success_results[0].get("tables", []),
@@ -128,6 +153,7 @@ class ResponseSynthesizer:
         try:
             searchable_focus = self._merge_searchable_focus(sub_results)
             summary = self._summarizer.summarize_multi(multi_result)
+            row_count = multi_result.get("row_count", 0)
             return {
                 "intent": "answer",
                 "mode": "answer",
@@ -140,7 +166,11 @@ class ResponseSynthesizer:
                     "rows": multi_result.get("rows", []),
                 },
                 "metadata": {
-                    "row_count": multi_result.get("row_count", 0),
+                    "row_count": row_count,
+                    "display_limit": self._display_limit(row_count),
+                    "query_limit": multi_result.get("query_limit"),
+                    "truncated": False,
+                    "answer_mode": "multi_sql_result",
                     "multi_task": True,
                     "subtask_count": multi_result.get("subtask_count", 0),
                     "success_count": multi_result.get("success_count", 0),

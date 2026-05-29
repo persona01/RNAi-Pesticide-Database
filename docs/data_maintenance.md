@@ -1,14 +1,13 @@
 # RNAi Data Maintenance Guide
 
-This guide documents the supported PostgreSQL-era maintenance workflow for the RNAi backend. Legacy SQLite maintenance scripts have been removed and must not be used.
+This guide documents the supported PostgreSQL-era maintenance workflow for the RNAi backend.
 
 ## Scope
 
 Use this guide for:
 
 - PostgreSQL backups before a maintenance change
-- One-time migration from the legacy SQLite source into PostgreSQL
-- PostgreSQL-side verification after migration or manual data maintenance
+- PostgreSQL-side verification after manual data maintenance
 - Reviewed SQL patching for routine data corrections
 
 Do not use this guide to overwrite production with a local `.db` file. The online runtime database is PostgreSQL.
@@ -33,30 +32,7 @@ If you need a compressed custom-format backup:
 docker exec rnai-postgres pg_dump -U postgres -Fc rnai_prod > rnai_prod_backup.dump
 ```
 
-## 3. One-Time Migration From Legacy SQLite
-
-Use the retained migration script only when you intentionally need to copy from the legacy SQLite source into PostgreSQL:
-
-```powershell
-C:\Users\Administrator\.conda\envs\rnai\python.exe backend\scripts\migrate_rnai_sqlite_to_postgres.py --truncate-target
-```
-
-Notes:
-
-- The script creates missing PostgreSQL tables but does not drop them.
-- `--truncate-target` is destructive for the target tables and should only be used after a backup.
-
-## 4. Verify PostgreSQL After Migration
-
-Run the retained verification script after migration or after a large reviewed patch:
-
-```powershell
-C:\Users\Administrator\.conda\envs\rnai\python.exe backend\scripts\verify_rnai_postgres_migration.py
-```
-
-This script compares the retained SQLite migration source with PostgreSQL counts, samples, constraints, and indexes.
-
-## 5. Apply Reviewed PostgreSQL Patches
+## 3. Apply Reviewed PostgreSQL Patches
 
 Routine maintenance is now SQL-first. Prepare a reviewed SQL patch and execute it directly against PostgreSQL inside a transaction.
 
@@ -73,7 +49,7 @@ Recommended practice:
 - Apply explicit `INSERT`, `UPDATE`, or `DELETE` statements
 - Re-run verification and API smoke checks after the patch
 
-## 6. Apply Retained Schema Migrations
+## 4. Apply Retained Schema Migrations
 
 When a retained PostgreSQL schema migration is needed, apply it explicitly:
 
@@ -81,7 +57,7 @@ When a retained PostgreSQL schema migration is needed, apply it explicitly:
 docker exec -i rnai-postgres psql -U postgres -d rnai_prod < backend/migrations/001_entity_normalization.sql
 ```
 
-## 7. Validate The Running Application
+## 5. Validate The Running Application
 
 After a migration or reviewed patch, confirm the backend still serves expected routes:
 
@@ -96,13 +72,8 @@ Recommended smoke checks:
 - `GET /api/download/all`
 - `POST /api/ai/chat`
 
-## 8. Deprecated Workflows
+## 6. Deprecated Workflows
 
-The following SQLite-era workflows are no longer supported:
+The runtime database is PostgreSQL only. Do not restore, mount, or operate the production service against local `.db` files.
 
-- Importing CSV data directly into `rnai.db`
-- Running DOI, taxonomy, order, or null-normalization maintenance against SQLite
-- Rebuilding the runtime database from local `.db` files
-- Verifying production by replacing the online database file
-
-If those workflows are still needed in the future, implement new PostgreSQL-native commands first and document them here before operational use.
+If a future cutover requires a one-time offline source import, document a new PostgreSQL-native migration flow before operational use.

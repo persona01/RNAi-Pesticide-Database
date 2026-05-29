@@ -13,9 +13,9 @@ class ResultNormalizer:
     def normalize(self, question: str, plan: dict, tool_result) -> dict:
         """Normalize a single task result."""
         rows = tool_result.rows
-        limit = plan.get("limit")
+        query_limit = plan.get("limit")
         task_type = str(plan.get("task_type", "")).lower()
-        truncated = bool(limit) and task_type not in {"count"} and tool_result.row_count >= int(limit)
+        truncated = bool(query_limit) and task_type not in {"count"} and tool_result.row_count >= int(query_limit)
         searchable_focus = self._focus_builder.build(plan)
         return {
             "question": question,
@@ -28,7 +28,8 @@ class ResultNormalizer:
             "aggregations": plan.get("aggregations", []),
             "group_by": plan.get("group_by", []),
             "order_by": plan.get("order_by", []),
-            "limit": limit,
+            "limit": query_limit,
+            "query_limit": query_limit,
             "columns": tool_result.columns,
             "rows": rows,
             "sample_rows": rows[:10],
@@ -103,6 +104,7 @@ class ResultNormalizer:
             "rows": all_rows,
             "sample_rows": all_rows[:10],
             "row_count": total_row_count,
+            "query_limit": None,
             "any_grounded": any_grounded,
             "any_failed": any_failed,
         }

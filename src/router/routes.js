@@ -160,14 +160,22 @@ const routes = [
           showMenu: true,
         },
       },
-      // Reference Extraction page
+      // AI_article_search page
       {
-        path: 'reference-extraction',
-        name: 'reference-extraction',
+        path: 'AI_article_search',
+        name: 'AI_article_search',
         component: DocumentExtractionPage,
         meta: {
-          title: 'Reference Extraction',
+          title: 'AI_article_search',
           showMenu: true,
+        },
+      },
+      {
+        path: 'reference-extraction',
+        redirect: '/AI_article_search',
+        meta: {
+          title: 'AI_article_search',
+          showMenu: false,
         },
       },
       // Assistant page

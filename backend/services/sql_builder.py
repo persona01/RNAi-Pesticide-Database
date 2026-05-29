@@ -29,8 +29,10 @@ class SqlBuilder:
         else:
             sql = self._build_flat_query(tables, columns, aggregates, group_by, order_by, filters, distinct, params)
 
-        sql += " LIMIT %s"
-        params.append(plan.get("limit", 50))
+        limit = plan.get("limit")
+        if limit is not None:
+            sql += " LIMIT %s"
+            params.append(limit)
         return sql, params
 
     def _build_flat_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):

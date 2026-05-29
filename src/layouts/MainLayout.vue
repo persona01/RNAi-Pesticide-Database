@@ -69,8 +69,8 @@
               @mouseleave="handleToolMenuMouseLeave"
             >
               <q-list style="min-width: 100px">
-                <q-item clickable to="/reference-extraction" class="blast-menu-item">
-                  <q-item-section>AI Reader</q-item-section>
+                <q-item clickable to="/AI_article_search" class="blast-menu-item">
+                  <q-item-section>AI_article_search</q-item-section>
                 </q-item>
                 <q-item clickable to="/assistant" class="blast-menu-item">
                   <q-item-section>AI assistant</q-item-section>

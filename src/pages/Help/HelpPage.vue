@@ -1,324 +1,628 @@
 <template>
-  <div class="q-pa-md">
-    <q-drawer show-if-above side="left" bordered class="bg-grey-1" width="280">
-      <q-card flat bordered class="q-pa-sm">
-        <q-card-section>
-          <h4>Contents</h4>
-          <q-list bordered separator>
-            <q-expansion-item expand-icon="keyboard_arrow_down" label="1. Introduction" dense header-class="text-h6">
-              <q-item clickable v-ripple @click="scrollTo('introduction')"><q-item-section>1. Introduction</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('about')"><q-item-section>1.1 About RNA Pesticide Database</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('processing')"><q-item-section>1.2 Data processing</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('cite')"><q-item-section>1.3 How to cite</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('contact')"><q-item-section>1.4 Contact us</q-item-section></q-item>
-            </q-expansion-item>
+  <q-page class="help-page">
+    <section class="help-hero">
+      <div>
+        <div class="eyebrow">Help Center</div>
+        <h1>Use the RNAi pesticide database with confidence</h1>
+        <p>
+          This guide explains the live database modules, search workflow, export tools,
+          BLAST search, AI Assistant, and AI_article_search. It is written for researchers who
+          need to move quickly from a biological question to traceable database evidence.
+        </p>
+      </div>
+      <div class="support-card">
+        <q-icon name="support_agent" size="34px" />
+        <h2>Need data support?</h2>
+        <p>
+          Send data corrections, new RNA pesticide records, or collaboration requests to
+          the database team.
+        </p>
+        <a href="mailto:fengf53@mail2.sysu.edu.cn">fengf53@mail2.sysu.edu.cn</a>
+      </div>
+    </section>
 
-            <q-expansion-item expand-icon="keyboard_arrow_down" label="2. User Tutorial" dense header-class="text-h6">
-              <q-item clickable v-ripple @click="scrollTo('tutorial')"><q-item-section>2. User Tutorial</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('sigs')"><q-item-section>2.1 SIGS</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('higs')"><q-item-section>2.2 HIGS</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('migs')"><q-item-section>2.3 MIGS</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('vigs')"><q-item-section>2.4 VIGS</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('others')"><q-item-section>2.5 Others</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('resources')"><q-item-section>2.6 Related Resources</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('search')"><q-item-section>2.7 Search</q-item-section></q-item>
-              <q-item clickable v-ripple @click="scrollTo('faq')"><q-item-section>2.8 FAQ</q-item-section></q-item>
-            </q-expansion-item>
+    <main class="help-shell">
+      <aside class="toc-panel">
+        <div class="toc-title">Contents</div>
+        <button
+          v-for="item in tocItems"
+          :key="item.id"
+          class="toc-link"
+          type="button"
+          @click="scrollTo(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      </aside>
 
-            <q-expansion-item expand-icon="keyboard_arrow_down" label="3. Updates and News" dense header-class="text-h6">
-              <q-item clickable v-ripple @click="scrollTo('news')"><q-item-section>3. Updates and News</q-item-section></q-item>
+      <div class="help-content">
+        <section id="start" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="rocket_launch" size="26px" />
+            <div>
+              <div class="eyebrow">Start Here</div>
+              <h2>Choose the right entry point</h2>
+            </div>
+          </div>
+          <div class="workflow-grid">
+            <article v-for="entry in entryPoints" :key="entry.title" class="workflow-card">
+              <q-icon :name="entry.icon" size="24px" />
+              <h3>{{ entry.title }}</h3>
+              <p>{{ entry.description }}</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="browse" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="table_view" size="26px" />
+            <div>
+              <div class="eyebrow">Browse</div>
+              <h2>Work with the data tables</h2>
+            </div>
+          </div>
+          <ol class="step-list">
+            <li v-for="step in browseSteps" :key="step.title">
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="search" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="manage_search" size="26px" />
+            <div>
+              <div class="eyebrow">Search</div>
+              <h2>Find records by biological or experimental fields</h2>
+            </div>
+          </div>
+          <div class="content-card">
+            <p>
+              Use the search input for broad keyword retrieval, then narrow results with
+              locked columns and table filters. Common searches include pest order,
+              target pest, target gene, gene type, RNA type, application method, dosage,
+              phenotype, knockdown efficiency, PMID, DOI, or reference title.
+            </p>
+            <div class="example-grid">
+              <div v-for="example in searchExamples" :key="example.query" class="example-item">
+                <div class="example-label">{{ example.label }}</div>
+                <div class="example-query">{{ example.query }}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="modules" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="account_tree" size="26px" />
+            <div>
+              <div class="eyebrow">Modules</div>
+              <h2>Understand each database section</h2>
+            </div>
+          </div>
+          <div class="module-guide-grid">
+            <article v-for="module in modules" :key="module.title" class="module-guide-card">
+              <h3>{{ module.title }}</h3>
+              <p class="module-subtitle">{{ module.subtitle }}</p>
+              <p>{{ module.help }}</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="tools" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="construction" size="26px" />
+            <div>
+              <div class="eyebrow">Tools</div>
+              <h2>Use BLAST, AI Assistant, AI_article_search, and export</h2>
+            </div>
+          </div>
+          <div class="tool-list">
+            <article v-for="tool in tools" :key="tool.title" class="tool-item">
+              <div class="tool-icon">
+                <q-icon :name="tool.icon" size="22px" />
+              </div>
+              <div>
+                <h3>{{ tool.title }}</h3>
+                <p>{{ tool.description }}</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="quality" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="fact_check" size="26px" />
+            <div>
+              <div class="eyebrow">Interpretation</div>
+              <h2>Read results carefully</h2>
+            </div>
+          </div>
+          <div class="content-card">
+            <ul class="plain-list">
+              <li>Check the source reference before treating a record as experimental evidence.</li>
+              <li>Compare knockdown efficiency together with phenotype, duration, RNA length, GC content, and application method.</li>
+              <li>Use the detail page when a row contains long sequence, DOI, reference, or note fields that are truncated in the table.</li>
+              <li>When the AI Assistant opens filtered browser results, treat them as navigation support and verify the table rows directly.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="faq" class="guide-section">
+          <div class="section-heading">
+            <q-icon name="quiz" size="26px" />
+            <div>
+              <div class="eyebrow">FAQ</div>
+              <h2>Common questions</h2>
+            </div>
+          </div>
+          <q-list bordered separator class="faq-list">
+            <q-expansion-item v-for="item in faqs" :key="item.question" :label="item.question">
+              <div class="faq-answer">{{ item.answer }}</div>
             </q-expansion-item>
           </q-list>
-        </q-card-section>
-      </q-card>
-    </q-drawer>
+        </section>
 
-    <q-card flat bordered class="my-card text-left">
-      <q-card-section>
-        <div id="introduction"></div>
-        <h4>1. Introduction</h4>
-        <p>This section provides a brief introduction to RNA Pesticide Database, including what data it contains, how to cite it, and how to contact us.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="about"></div>
-        <h5>1.1 About RNA Pesticide Database</h5>
-        <p>This database focuses on the application of RNA interference (RNAi) in agricultural pest control and is a comprehensive RNA pesticide database.</p>
-        <p>The database is organized into five sections: SIGS, HIGS, MIGS, VIGS, and Others.</p>
-      </q-card-section>
-
-      <q-card-section ref="processingSectionRef">
-        <div id="processing"></div>
-        <h5>1.2 Data processing</h5>
-        <div v-if="processingReady">
-          <img src="/picture/workflow.svg" alt="Data processing workflow" class="image-placeholder" loading="lazy" decoding="async" />
-        </div>
-        <div v-else class="image-loading-placeholder flex flex-center">
-          <q-spinner-gears size="32px" color="primary" />
-        </div>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="cite"></div>
-        <h5>1.3 How to cite the RNA pesticide database</h5>
-        <p>The article is being submitted.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="contact"></div>
-        <h5>1.4 How to contact us</h5>
-        <p>For any inquiries or concerns regarding RNA Pesticide Database, please reach us at <em>fengf53@mail2.sysu.edu.cn</em>.</p>
-      </q-card-section>
-    </q-card>
-
-    <q-card flat bordered class="my-card text-left">
-      <q-card-section>
-        <div id="tutorial"></div>
-        <h4>2. User Tutorial</h4>
-        <p>This section explains how to navigate and search the database. Screenshots are loaded lazily when this block becomes visible.</p>
-      </q-card-section>
-
-      <q-card-section ref="tutorialSectionRef">
-        <template v-if="tutorialReady">
-          <img src="/picture/Help Tutorial (1).png" alt="Tutorial" class="image-placeholder" loading="lazy" decoding="async" />
-          <img src="/picture/Help Tutorial (2).png" alt="Tutorial" class="image-placeholder" loading="lazy" decoding="async" />
-          <img src="/picture/Help Tutorial (3).png" alt="Tutorial" class="image-placeholder" loading="lazy" decoding="async" />
-        </template>
-        <div v-else class="image-loading-placeholder flex flex-center">
-          <q-spinner-gears size="32px" color="primary" />
-        </div>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="sigs"></div>
-        <h5>2.1 SIGS (Spray-induced gene silencing)</h5>
-        <p>SIGS directly delivers RNA-based pesticides onto plant surfaces.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="higs"></div>
-        <h5>2.2 HIGS (Host-induced gene silencing)</h5>
-        <p>HIGS transfers dsRNA into host plants to express pest-targeting dsRNA.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="migs"></div>
-        <h5>2.3 MIGS (Microbial-induced gene silencing)</h5>
-        <p>MIGS uses engineered microorganisms as RNA delivery systems.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="vigs"></div>
-        <h5>2.4 VIGS (Virus-induced gene silencing)</h5>
-        <p>VIGS is based on engineered viral vectors for RNA delivery.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="others"></div>
-        <h5>2.5 Others application methods</h5>
-        <p>Other application methods include injection, feeding, and soaking.</p>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="resources"></div>
-        <h5>2.6 Related Resources</h5>
-        <p>Users can find recent and classic papers in related resources sections on the main pages.</p>
-      </q-card-section>
-
-      <q-card-section ref="searchSectionRef">
-        <div id="search"></div>
-        <h5>2.7 Search</h5>
-        <div class="text-subtitle2">Users can search for required data through different filters.</div>
-        <q-card-section>
-          <p>1. How do I search for information based on pest orders?</p>
-          <p>Method 1: Select Pest Order from the dropdown next to the search bar and enter the target pest.</p>
-          <template v-if="searchReady">
-            <img src="/picture/HelpSearch (1).png" alt="Tutorial" class="image-placeholder" loading="lazy" decoding="async" />
-          </template>
-          <p>Method 2: Use the Pest Order column header filter in the data table on any subpage.</p>
-        </q-card-section>
-        <template v-if="searchReady">
-          <img src="/picture/HelpSearch (2).png" alt="Tutorial" class="image-placeholder" loading="lazy" decoding="async" />
-          <img src="/picture/HelpSearch (3).png" alt="Tutorial" class="image-Verticalplaceholder" loading="lazy" decoding="async" />
-        </template>
-        <div v-else class="image-loading-placeholder flex flex-center">
-          <q-spinner-gears size="32px" color="primary" />
-        </div>
-        <q-card-section>
-          <p>2. How do I search for information about specific target genes?</p>
-          <p>Select Target Gene in the search filter and enter the gene name.</p>
-        </q-card-section>
-        <q-card-section>
-          <p>3. How to select efficient RNAi data?</p>
-          <p>Select Efficiency and use "High" as the query value.</p>
-        </q-card-section>
-      </q-card-section>
-
-      <q-card-section>
-        <div id="faq"></div>
-        <h5>2.8 FAQ</h5>
-        <p>1. How can I submit new RNA pesticide data? We welcome submissions by email.</p>
-        <p>2. How often is the database updated? The database is updated monthly and major findings are added as soon as possible.</p>
-        <p>3. Can I export specific data? Yes, use the Download button to export search results.</p>
-      </q-card-section>
-    </q-card>
-
-    <q-card flat bordered class="my-card text-left">
-      <q-card-section>
-        <div id="news"></div>
-        <h4>3. Updates and News</h4>
-        <p>2025-4-9: Started to build RNA pesticide database and collect RNAi articles related to agricultural pests.</p>
-        <p>2025-4-23: Completed SIGS data collation and initial construction of the webpage framework.</p>
-        <p>2025-5-7: Completed HIGS data collation and construction of the HOME page.</p>
-        <p>2025-5-21: Integrate MIGS and VIGS datasets and establish a standardized data format.</p>
-        <p>2025-6-4: Completed OTHERS data collation and construction of the ABOUT page.</p>
-        <p>2025-6-18: Added Search and Download functions, and designed illustrations such as statistical data and schematic diagrams.</p>
-        <p>2025-6-30: The website interface optimization has been completed and the RNA pesticide database is launched.</p>
-      </q-card-section>
-    </q-card>
-  </div>
+        <section id="images" class="guide-section image-request-section">
+          <div class="section-heading">
+            <q-icon name="image" size="26px" />
+            <div>
+              <div class="eyebrow">Image Requests</div>
+              <h2>Recommended visuals for the next step</h2>
+            </div>
+          </div>
+          <ul class="plain-list">
+            <li v-for="request in imageRequests" :key="request">{{ request }}</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </q-page>
 </template>
 
-<script>
-import { defineComponent, ref, onMounted, onBeforeUnmount } from 'vue'
+<script setup>
+const tocItems = [
+  { id: 'start', label: 'Start here' },
+  { id: 'browse', label: 'Browse tables' },
+  { id: 'search', label: 'Search workflow' },
+  { id: 'modules', label: 'Database modules' },
+  { id: 'tools', label: 'Tools and export' },
+  { id: 'quality', label: 'Interpret results' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'images', label: 'Image requests' },
+]
 
-export default defineComponent({
-  name: 'RNAPesticideHelpPage',
-  setup() {
-    const processingSectionRef = ref(null)
-    const tutorialSectionRef = ref(null)
-    const searchSectionRef = ref(null)
-    const processingReady = ref(false)
-    const tutorialReady = ref(false)
-    const searchReady = ref(false)
-    const observers = []
-
-    const observeOnce = (targetRef, readyRef) => {
-      if (!targetRef.value) return
-
-      if (typeof IntersectionObserver === 'undefined') {
-        readyRef.value = true
-        return
-      }
-
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          readyRef.value = true
-          observer.disconnect()
-        }
-      }, { rootMargin: '200px 0px' })
-
-      observer.observe(targetRef.value)
-      observers.push(observer)
-    }
-
-    const scrollTo = (id) => {
-      const el = document.getElementById(id)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-
-    onMounted(() => {
-      observeOnce(processingSectionRef, processingReady)
-      observeOnce(tutorialSectionRef, tutorialReady)
-      observeOnce(searchSectionRef, searchReady)
-    })
-
-    onBeforeUnmount(() => {
-      observers.forEach((observer) => observer.disconnect())
-      observers.length = 0
-    })
-
-    return {
-      processingSectionRef,
-      tutorialSectionRef,
-      searchSectionRef,
-      processingReady,
-      tutorialReady,
-      searchReady,
-      scrollTo,
-    }
+const entryPoints = [
+  {
+    title: 'Browse by RNAi method',
+    icon: 'view_list',
+    description: 'Open SIGS, HIGS, MIGS, VIGS, or Potential Target Genes when you already know the experimental delivery route.',
   },
-})
+  {
+    title: 'Search by biological entity',
+    icon: 'search',
+    description: 'Search a pest, pest order, target gene, gene type, or reference term, then refine with column filters.',
+  },
+  {
+    title: 'Ask the AI Assistant',
+    icon: 'smart_toy',
+    description: 'Use natural language for cross-table questions, then open the suggested filtered result pages for verification.',
+  },
+  {
+    title: 'Analyze a paper',
+    icon: 'article',
+    description: 'Upload a PDF to AI_article_search when you want structured article evidence extraction from literature.',
+  },
+]
+
+const browseSteps = [
+  {
+    title: 'Open a data module',
+    description: 'Use the navigation menu to open SIGS, HIGS, MIGS, VIGS, or Potential Target Genes. Each module uses the same table interaction pattern.',
+  },
+  {
+    title: 'Select visible columns',
+    description: 'Use the column selector to show only the fields needed for your review. Lock a column when you want search terms to apply to that field.',
+  },
+  {
+    title: 'Filter and sort rows',
+    description: 'Use table header filters for controlled fields such as pest order, RNA type, knockdown efficiency, and other available facets.',
+  },
+  {
+    title: 'Open details',
+    description: 'Click Detail to inspect full row context, including sequence content, references, DOI links, and long notes.',
+  },
+]
+
+const searchExamples = [
+  { label: 'Pest order', query: 'Lepidoptera' },
+  { label: 'Target pest', query: 'Spodoptera frugiperda' },
+  { label: 'Target gene', query: 'V-ATPase' },
+  { label: 'Efficiency', query: 'High' },
+  { label: 'Reference', query: 'PMID or DOI' },
+  { label: 'Method', query: 'feeding, injection, spray, soaking' },
+]
+
+const modules = [
+  {
+    title: 'SIGS',
+    subtitle: 'Spray-Induced Gene Silencing',
+    help: 'Use this section for externally applied RNA pesticides. Pay attention to delivery material, dosage, feeding material, LC50, and reported efficacy.',
+  },
+  {
+    title: 'HIGS',
+    subtitle: 'Host-Induced Gene Silencing',
+    help: 'Use this section for transgenic plant-mediated RNAi. Compare transgenic plant, transformation method, expression system, vector, and target gene.',
+  },
+  {
+    title: 'MIGS',
+    subtitle: 'Microbe-Induced Gene Silencing',
+    help: 'Use this section for microorganism-based RNA delivery. Review microbe category, vector, yield, target pest, and phenotype outcome together.',
+  },
+  {
+    title: 'VIGS',
+    subtitle: 'Virus-Induced Gene Silencing',
+    help: 'Use this section for viral-vector RNA delivery records. Focus on virus, vector, pest host, target gene, and silencing phenotype.',
+  },
+  {
+    title: 'Potential Target Genes',
+    subtitle: 'Other RNAi application methods',
+    help: 'Use this section for injection, soaking, feeding, and additional experimental routes that help identify or validate candidate genes.',
+  },
+]
+
+const tools = [
+  {
+    title: 'BLAST Search',
+    icon: 'saved_search',
+    description: 'Paste a sequence to search for similar candidate genes and support homology screening before target validation.',
+  },
+  {
+    title: 'AI Assistant',
+    icon: 'smart_toy',
+    description: 'Ask questions about the database in natural language. The assistant can return structured answers and open relevant filtered table views.',
+  },
+  {
+    title: 'AI_article_search',
+    icon: 'plagiarism',
+    description: 'Upload an RNAi-related paper to extract structured article evidence and review the extracted rows.',
+  },
+  {
+    title: 'Download',
+    icon: 'download',
+    description: 'Export filtered table results as CSV or XLSX so records can be reused in local analysis and reporting workflows.',
+  },
+]
+
+const faqs = [
+  {
+    question: 'Can I export a subset of records?',
+    answer: 'Yes. Search, filter, and sort the table first, then use the download control to export the current result set as CSV or XLSX.',
+  },
+  {
+    question: 'How should I search for a target gene?',
+    answer: 'Search the gene name directly, or lock the Target Gene column before searching when you want to avoid matches from unrelated fields.',
+  },
+  {
+    question: 'Can the AI Assistant replace manual verification?',
+    answer: 'No. Use it to accelerate navigation and summarize database evidence, then verify the underlying rows, references, and detail pages.',
+  },
+  {
+    question: 'How can I submit new data or corrections?',
+    answer: 'Email the database team with the paper reference, proposed structured fields, and any notes about sequence, method, or phenotype evidence.',
+  },
+]
+
+const imageRequests = [
+  'A compact screenshot sequence showing: open data module, lock/search a column, apply table filters, open detail, and export results.',
+  'A BLAST workflow visual showing sequence input, similarity search, candidate review, and link back to database records.',
+  'An AI Assistant workflow visual showing a natural-language question, structured answer, and filtered table navigation.',
+  'An AI_article_search workflow visual showing PDF upload, parsing status, extracted article evidence table, and optional PDF preview.',
+]
+
+const scrollTo = (id) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 </script>
 
 <style scoped>
-.my-card {
-  margin-top: 20px;
-  margin-bottom: 20px;
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.help-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8faf7 0%, #f3f6f2 100%);
+  color: #111827;
 }
 
+.help-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 52px 32px 28px;
+}
+
+.eyebrow {
+  color: #2e7d32;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
 h2,
 h3,
-h4,
-h5 {
-  color: #086ed4;
-  margin-bottom: 20px;
-  margin-left: 30px;
-  margin-right: 30px;
-}
-
-h3 {
-  border-bottom: 2px solid #889aa8;
-  padding-bottom: 10px;
-}
-
 p {
-  margin-left: 30px;
-  margin-right: 30px;
-  font-size: 16px;
-  line-height: 1.6;
+  margin: 0;
 }
 
-em {
-  font-style: italic;
-  color: #086ed4;
+h1 {
+  max-width: 820px;
+  margin-top: 10px;
+  color: #111827;
+  font-size: clamp(2.1rem, 3.7vw, 3.8rem);
+  line-height: 1.08;
 }
 
-.image-placeholder {
-  max-width: 90%;
+.help-hero p {
+  max-width: 760px;
+  margin-top: 18px;
+  color: #4b5563;
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.support-card,
+.toc-panel,
+.guide-section,
+.workflow-card,
+.module-guide-card,
+.tool-item,
+.content-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 34px rgba(17, 24, 39, 0.06);
+}
+
+.support-card {
+  align-self: stretch;
+  padding: 24px;
+}
+
+.support-card .q-icon {
+  color: #1b5e20;
+}
+
+.support-card h2 {
+  margin-top: 14px;
+  font-size: 1.2rem;
+}
+
+.support-card a {
+  display: inline-block;
+  margin-top: 14px;
+  color: #1b5e20;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 32px 56px;
+}
+
+.toc-panel {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  padding: 16px;
+}
+
+.toc-title {
+  margin-bottom: 10px;
+  color: #111827;
+  font-weight: 800;
+}
+
+.toc-link {
   display: block;
-  margin: 20px auto;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.image-Verticalplaceholder {
-  max-width: 50%;
-  display: block;
-  margin: 20px auto;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.image-loading-placeholder {
-  min-height: 240px;
-  margin: 20px auto;
-  border: 1px dashed #d8e3f0;
-  border-radius: 4px;
-  background: #f8fbff;
-}
-
-.text-left {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4b5563;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.94rem;
   text-align: left;
 }
 
-@media (max-width: 768px) {
-  .my-card {
-    width: 95%;
+.toc-link:hover {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.help-content {
+  display: grid;
+  gap: 22px;
+}
+
+.guide-section {
+  scroll-margin-top: 24px;
+  padding: 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: #1b5e20;
+}
+
+.section-heading h2 {
+  margin-top: 4px;
+  color: #111827;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+}
+
+.workflow-grid,
+.module-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.workflow-card,
+.module-guide-card,
+.content-card {
+  padding: 20px;
+}
+
+.workflow-card .q-icon {
+  color: #1b5e20;
+  margin-bottom: 12px;
+}
+
+.workflow-card h3,
+.module-guide-card h3,
+.tool-item h3,
+.step-list h3 {
+  color: #111827;
+  font-size: 1.03rem;
+}
+
+.workflow-card p,
+.module-guide-card p,
+.tool-item p,
+.content-card p,
+.step-list p,
+.faq-answer {
+  margin-top: 8px;
+  color: #4b5563;
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+.step-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.step-list li {
+  padding-left: 6px;
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.example-item {
+  border: 1px solid #dceadd;
+  border-radius: 8px;
+  background: #f8fbf8;
+  padding: 12px;
+}
+
+.example-label {
+  color: #6b7280;
+  font-size: 0.82rem;
+}
+
+.example-query {
+  margin-top: 4px;
+  color: #1b5e20;
+  font-weight: 800;
+}
+
+.module-subtitle {
+  color: #2e7d32 !important;
+  font-weight: 700;
+}
+
+.tool-list {
+  display: grid;
+  gap: 12px;
+}
+
+.tool-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+}
+
+.tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #4b5563;
+  line-height: 1.85;
+}
+
+.faq-list {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.faq-answer {
+  padding: 0 16px 18px;
+}
+
+.image-request-section {
+  background: #fbfdfb;
+}
+
+@media (max-width: 1024px) {
+  .help-hero,
+  .help-shell {
+    grid-template-columns: 1fr;
   }
 
-  h2,
-  h3,
-  h4,
-  p {
-    margin-left: 15px;
-    margin-right: 15px;
+  .toc-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .help-hero,
+  .help-shell {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .workflow-grid,
+  .module-guide-grid,
+  .example-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-item {
+    flex-direction: column;
   }
 }
 </style>

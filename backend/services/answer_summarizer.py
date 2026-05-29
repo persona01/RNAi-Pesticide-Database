@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from typing import Callable, Optional
 
 import requests
@@ -92,24 +93,70 @@ class AnswerSummarizer:
         count = data.get("row_count", 0)
         rows = data.get("rows", []) or []
         columns = data.get("columns", []) or []
-        task_type = str(data.get("task_type", "")).lower()
-        limit = data.get("limit")
         if not count:
             return "No matching records were found."
+        display_limit = self._display_limit(count)
         lines = ["## Query result", "", f"Found **{count}** record(s)."]
-        if limit and count >= int(limit):
-            lines.append(f"Showing up to **{limit}** rows from the current query.")
-        if task_type:
-            lines.append(f"Query type: `{task_type}`.")
+
+        if count > 4:
+            lines.append(f"Showing **{display_limit}** representative row(s).")
+
         if columns and rows:
-            display_rows = rows if len(rows) <= 50 else rows[:50]
-            lines.extend(["", "| " + " | ".join(columns) + " |", "| " + " | ".join(["---"] * len(columns)) + " |"] )
+            display_rows = rows if count <= 4 else rows[:display_limit]
+            lines.extend(["", "| " + " | ".join(columns) + " |", "| " + " | ".join(["---"] * len(columns)) + " |"])
             for row in display_rows:
                 lines.append("| " + " | ".join(str(row.get(column, "")).replace("|", "\\|") for column in columns) + " |")
             if len(rows) > len(display_rows):
                 lines.append("")
                 lines.append(f"Showing {len(display_rows)} of {len(rows)} returned rows.")
+
+        if count > 4:
+            summary = self._result_summary(rows, columns)
+            if summary:
+                lines.extend(["", "## Summary", ""] + summary)
         return "\n".join(lines)
+
+    def _display_limit(self, count: int) -> int:
+        if count <= 4:
+            return count
+        return min(10, count)
+
+    def _result_summary(self, rows: list[dict], columns: list[str]) -> list[str]:
+        if not rows or not columns:
+            return ["- The returned rows are too sparse to summarise reliably."]
+
+        ignored_columns = {
+            "id",
+            "reference",
+            "doi",
+            "accession",
+            "pubmed id",
+            "pubmedid",
+            "pmid",
+            "sequence",
+            "structure",
+            "url",
+        }
+        summary_lines: list[str] = []
+        for column in columns:
+            normalized_column = str(column or "").strip().lower()
+            if not normalized_column or normalized_column in ignored_columns:
+                continue
+            values = [str(row.get(column, "")).strip() for row in rows]
+            values = [value for value in values if value]
+            if len(values) < 2:
+                continue
+            counts = Counter(values)
+            top_value, top_count = counts.most_common(1)[0]
+            if top_count <= 1:
+                continue
+            summary_lines.append(f"- `{column}` is dominated by **{top_value}** ({top_count}/{len(rows)} rows).")
+            if len(summary_lines) >= 3:
+                break
+
+        if not summary_lines:
+            summary_lines.append(f"- The returned {len(rows)} rows do not show a strong repeated pattern in the visible columns.")
+        return summary_lines
     def _generate_markdown(self, normalized_result: dict):
         prompt = json.dumps(normalized_result, ensure_ascii=False, indent=2)
         response = self._llm_call(
@@ -192,7 +239,7 @@ class AnswerSummarizer:
             return "No matching records were found."
         lines = [f"## Query result", "", f"Found **{count}** record(s)."]
         columns = data.get("columns", [])
-        rows = data.get("rows", [])[:8]
+        rows = data.get("rows", [])[:10]
         if columns and rows:
             lines.extend(
                 [

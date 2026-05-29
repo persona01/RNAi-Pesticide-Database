@@ -83,8 +83,9 @@ class PlanSkeleton:
             "aggregations": list(self.aggregations),
             "group_by": list(self.group_by),
             "order_by": list(self.order_by),
-            "limit": self.limit if self.limit is not None else 50,
         }
+        if self.limit is not None:
+            plan["limit"] = self.limit
         if self.metadata:
             plan["metadata"] = dict(self.metadata)
         if self.output_mode == "navigate":
@@ -214,7 +215,6 @@ class PlanSkeletonBuilder:
                 tables=tables,
                 filters=filters,
                 select=list(getattr(bound, "select", None) or ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]),
-                limit=50,
                 output_mode="table",
                 metadata=metadata,
             )

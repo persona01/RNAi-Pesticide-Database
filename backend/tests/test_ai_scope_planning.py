@@ -419,6 +419,55 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertIn("gene_b", response["markdown"])
         self.assertEqual("structured_markdown", response["metadata"]["summarizer"])
 
+    def test_sql_builder_leaves_limit_unset_when_plan_is_unbounded(self):
+        sql, params = SqlBuilder().build(
+            {
+                "tables": ["sigs"],
+                "select": ["Target Gene"],
+                "filters": [],
+                "aggregations": [],
+                "group_by": [],
+                "order_by": [],
+            }
+        )
+        self.assertNotIn("LIMIT", sql.upper())
+        self.assertEqual([], params)
+
+    def test_structured_answer_uses_dynamic_display_policy(self):
+        rows = [
+            {"Target Gene": f"gene_{i}", "Knockdown Efficiency": "High" if i % 2 == 0 else "Medium"}
+            for i in range(23)
+        ]
+        response = ResponseSynthesizer().synthesize(
+            {"task_type": "list", "tables": ["sigs"]},
+            ToolResult(tool="sql_query", columns=["Target Gene", "Knockdown Efficiency"], rows=rows),
+            "show me the records",
+        )
+        self.assertEqual(23, response["metadata"]["row_count"])
+        self.assertEqual(10, response["metadata"]["display_limit"])
+        self.assertIsNone(response["metadata"]["query_limit"])
+        self.assertFalse(response["metadata"]["truncated"])
+        self.assertIn("Found **23** record(s).", response["markdown"])
+        self.assertIn("Showing **10** representative row(s).", response["markdown"])
+        self.assertIn("## Summary", response["markdown"])
+        self.assertIn("Showing 10 of 23 returned rows.", response["markdown"])
+
+    def test_structured_medium_answer_also_includes_summary(self):
+        rows = [
+            {"Target Gene": f"gene_{i % 3}", "Knockdown Efficiency": "High" if i % 2 == 0 else "Medium"}
+            for i in range(8)
+        ]
+        response = ResponseSynthesizer().synthesize(
+            {"task_type": "list", "tables": ["sigs"]},
+            ToolResult(tool="sql_query", columns=["Target Gene", "Knockdown Efficiency"], rows=rows),
+            "show me the records",
+        )
+        self.assertEqual(8, response["metadata"]["row_count"])
+        self.assertEqual(8, response["metadata"]["display_limit"])
+        self.assertIn("Found **8** record(s).", response["markdown"])
+        self.assertIn("Showing **8** representative row(s).", response["markdown"])
+        self.assertIn("## Summary", response["markdown"])
+
     def test_complex_logic_probe_v2_shapes(self):
         resolver = QueryShapeResolver()
         retriever = HybridRetriever()

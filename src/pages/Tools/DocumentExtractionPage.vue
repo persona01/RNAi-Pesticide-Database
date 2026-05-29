@@ -3,7 +3,7 @@
     <div class="max-width-1200 q-mx-auto">
       <div class="row items-start justify-between q-mb-lg q-col-gutter-md">
         <div class="col">
-          <h1 class="text-h4 q-my-none text-weight-bold text-primary">AI Reader</h1>
+          <h1 class="text-h4 q-my-none text-weight-bold text-primary">AI_article_search</h1>
         </div>
       </div>
 
@@ -11,7 +11,7 @@
         <div class="col-12">
           <q-card flat bordered class="upload-card">
             <q-card-section>
-              <DownstreamReferenceUploader
+              <AIArticleSearchUploader
                 @pdf-selected="handlePdfSelected"
                 @extraction-start="handleExtractionStart"
                 @task-queued="handleTaskQueued"
@@ -45,7 +45,7 @@
                 {{ errorMsg }}
               </div>
 
-              <DownstreamReferenceResultTable
+              <AIArticleSearchResultTable
                 v-if="extractionResult"
                 :result-data="extractionResult"
               />
@@ -89,11 +89,11 @@ import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { api } from 'src/api/api'
 import {
-  DOWNSTREAM_REFERENCE_SESSION_HEADER as SESSION_HEADER,
-  getDownstreamReferenceSessionId as getSessionId,
-} from 'src/utils/downstreamReferenceSession'
-import DownstreamReferenceUploader from 'src/components/DownstreamReference/DownstreamReferenceUploader.vue'
-import DownstreamReferenceResultTable from 'src/components/DownstreamReference/DownstreamReferenceResultTable.vue'
+  AI_ARTICLE_SEARCH_SESSION_HEADER as SESSION_HEADER,
+  getAIArticleSearchSessionId as getSessionId,
+} from 'src/utils/aiArticleSearchSession'
+import AIArticleSearchUploader from 'src/components/AIArticleSearch/AIArticleSearchUploader.vue'
+import AIArticleSearchResultTable from 'src/components/AIArticleSearch/AIArticleSearchResultTable.vue'
 
 const AsyncPdfViewer = defineAsyncComponent(() => import('src/components/PdfViewer/PdfViewer.vue'))
 
@@ -114,11 +114,11 @@ const POLL_MAX_DELAY_MS = 15000
 let currentPollDelay = POLL_BASE_DELAY_MS
 const sessionId = getSessionId()
 
-const activeLoadingMessage = 'Reference extractor is reading and parsing the document...'
-const emptyStateMessage = 'Upload a paper to see downstream reference extraction results here.'
+const activeLoadingMessage = 'AI_article_search is reading and parsing the document...'
+const emptyStateMessage = 'Upload a paper to see AI_article_search results here.'
 
-const cancelTaskUrl = (taskId) => `/api/downstream_reference/tasks/${taskId}/cancel`
-const taskStatusUrl = (taskId) => `/downstream_reference/tasks/${taskId}`
+const cancelTaskUrl = (taskId) => `/api/AI_article_search/tasks/${taskId}/cancel`
+const taskStatusUrl = (taskId) => `/AI_article_search/tasks/${taskId}`
 
 const cancelActiveTask = ({ useBeacon = false } = {}) => {
   const taskId = currentTaskId.value
@@ -230,7 +230,7 @@ const pollTaskStatus = async (generation = pollGeneration.value) => {
       $q.notify({
         color: 'positive',
         icon: 'check_circle',
-        message: 'Reference data successfully extracted!',
+        message: 'AI_article_search data successfully extracted!',
       })
       return
     }

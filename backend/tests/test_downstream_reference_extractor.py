@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import sys
 import unittest
@@ -8,7 +8,7 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
-from services.downstream_reference_extractor import DownstreamReferenceProcessor
+from services.ai_article_search_processor import AIArticleSearchProcessor
 
 
 def _page(page_num: int, content: str):
@@ -34,9 +34,9 @@ class _FakeParser:
         return list(self.pages)
 
 
-class DownstreamReferenceProcessorTests(unittest.TestCase):
+class AIArticleSearchProcessorTests(unittest.TestCase):
     def _processor(self, pages, classification, extracted_records):
-        processor = DownstreamReferenceProcessor.__new__(DownstreamReferenceProcessor)
+        processor = AIArticleSearchProcessor.__new__(AIArticleSearchProcessor)
         processor.parser = _FakeParser(pages)
         processor.classification_inputs = []
         processor.extraction_inputs = []
@@ -117,3 +117,4 @@ class DownstreamReferenceProcessorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

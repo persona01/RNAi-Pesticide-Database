@@ -20,8 +20,8 @@ from api.stats_routes import stats_bp
 from api.sequence_routes import sequence_bp
 from api.export_routes import export_bp
 from api.ai_routes import ai_bp
-from api.downstream_reference_routes import downstream_reference_bp
-from scripts.downstream_reference_worker import start_background_workers as start_downstream_reference_workers
+from api.ai_article_search_routes import ai_article_search_bp
+from scripts.ai_article_search_worker import start_background_workers as start_ai_article_search_workers
 
 app = Flask(__name__)
 allowed_origins = [origin.strip() for origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if origin.strip()]
@@ -34,7 +34,8 @@ app.register_blueprint(stats_bp, url_prefix='/api')
 app.register_blueprint(sequence_bp, url_prefix='/api')
 app.register_blueprint(export_bp, url_prefix='/api')
 app.register_blueprint(ai_bp, url_prefix='/api')
-app.register_blueprint(downstream_reference_bp, url_prefix='/api/downstream_reference')
+app.register_blueprint(ai_article_search_bp, url_prefix='/api/AI_article_search')
+app.register_blueprint(ai_article_search_bp, url_prefix='/api/downstream_reference', name='downstream_reference_legacy')
 
 
 if __name__ == '__main__':
@@ -52,7 +53,7 @@ if __name__ == '__main__':
     # in-process. With the Werkzeug reloader enabled, only the reloader child
     # should own the worker thread.
     if os.environ.get('WERKZEUG_RUN_MAIN') == 'true' or os.environ.get('WERKZEUG_RUN_MAIN') is None:
-        start_downstream_reference_workers()
+        start_ai_article_search_workers()
 
     host = os.getenv('BACKEND_HOST', '127.0.0.1')
     port = int(os.getenv('BACKEND_PORT', '5001'))

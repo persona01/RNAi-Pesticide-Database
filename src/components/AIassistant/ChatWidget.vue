@@ -374,9 +374,9 @@ const normalizeSearchableFocus = (items: unknown): SearchableFocus[] => {
     }))
 }
 
-const buildAiNavigation = (response: any, focus: SearchableFocus[]): AiNavigation[] => {
-  const tables = response?.metadata?.tables
-  if (!focus.length || !Array.isArray(tables)) return []
+const buildAiNavigation = (response: any): AiNavigation[] => {
+  const tables = response?.metadata?.tables || response?.metadata?.plan_summary?.tables
+  if (!Array.isArray(tables)) return []
   return [...new Set(tables.map((table: unknown) => String(table || '').trim()).filter(Boolean))]
     .map((table) => ({ table }))
 }

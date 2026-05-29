@@ -161,7 +161,6 @@ class QueryShapeResolver:
                 confidence=0.88,
                 reason="evidence lookup",
                 suggested_select=list(_EVIDENCE_SELECT),
-                suggested_limit=50,
             )
 
         if capability_name == "aggregate_query":
@@ -197,7 +196,6 @@ class QueryShapeResolver:
                     suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
                     suggested_group_by=["Gene Type"],
                     suggested_order_by=[{"column": "count", "direction": "DESC"}],
-                    suggested_limit=50,
                 )
             if rank_signal:
                 return ShapeResult(
@@ -239,7 +237,6 @@ class QueryShapeResolver:
                 confidence=0.82,
                 reason="rank-scoped list",
                 suggested_select=["Target Gene", "Knockdown Efficiency", "Reference"],
-                suggested_limit=50,
             )
 
         if distribution_signal and not compare_signal:
@@ -251,7 +248,6 @@ class QueryShapeResolver:
                 suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
                 suggested_group_by=["Gene Type"],
                 suggested_order_by=[{"column": "count", "direction": "DESC"}],
-                suggested_limit=50,
             )
 
         if rank_signal:
@@ -299,7 +295,6 @@ class QueryShapeResolver:
                 reason="list shape",
                 suggested_select=list(_DEFAULT_SELECT),
                 suggested_group_by=[_list_group_by(qnorm)] if list_signal else [],
-                suggested_limit=50,
             )
 
         return ShapeResult(operation=Operation.UNKNOWN, tables=tables, reason="no database shape matched")

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import sys
 import unittest
@@ -8,7 +8,7 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
-from services.downstream_reference_aggregator import (
+from services.ai_article_search_aggregator import (
     build_evidence_windows,
     build_page_chunks,
     score_page_evidence,
@@ -84,3 +84,4 @@ class DownstreamReferenceAggregatorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
