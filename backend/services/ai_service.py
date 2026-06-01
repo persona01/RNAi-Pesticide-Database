@@ -87,6 +87,17 @@ def _attach_timings(response: dict, timings: dict[str, float] | None, total_star
     return response
 
 
+
+
+def _attach_db_breakdown(response: dict, tool_result) -> dict:
+    """Attach db_breakdown_ms from tool result to response metadata."""
+    db_timings = getattr(tool_result, "extra", None)
+    if isinstance(db_timings, dict):
+        db_timings = db_timings.get("db_timings")
+    if isinstance(db_timings, dict):
+        response.setdefault("metadata", {})["db_breakdown_ms"] = db_timings
+    return response
+
 _PRODUCT_HELP_TERMS = (
     "\u5982\u4f55\u68c0\u7d22\u6570\u636e",
     "\u5982\u4f55\u4e0b\u8f7d\u6570\u636e",
@@ -686,6 +697,7 @@ def _execute_single_task(
         synth_start = time.perf_counter()
         response = synthesizer.synthesize(plan, tool_result, query)
         _record_timing(timings, "synthesis", synth_start)
+        _attach_db_breakdown(response, tool_result)
         return _attach_timings(_attach_plan_metadata(response, skeleton, plan), timings)
 
     if skeleton.tables and skeleton.aggregations:
@@ -700,6 +712,7 @@ def _execute_single_task(
         synth_start = time.perf_counter()
         response = synthesizer.synthesize(plan, tool_result, query)
         _record_timing(timings, "synthesis", synth_start)
+        _attach_db_breakdown(response, tool_result)
         return _attach_timings(_attach_plan_metadata(response, skeleton, plan), timings)
 
     llm_start = time.perf_counter()
@@ -745,6 +758,7 @@ def _execute_single_task(
     synth_start = time.perf_counter()
     response = synthesizer.synthesize(plan, tool_result, query)
     _record_timing(timings, "synthesis", synth_start)
+    _attach_db_breakdown(response, tool_result)
     return _attach_timings(_attach_plan_metadata(response, skeleton, plan), timings)
 
 

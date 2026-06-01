@@ -1,3 +1,0 @@
-from services.ai_article_search_processor import AIArticleSearchProcessor, TaskCancelledError
-
-DownstreamReferenceProcessor = AIArticleSearchProcessor

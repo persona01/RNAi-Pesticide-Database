@@ -6,6 +6,12 @@ Supports unified multi-task response synthesis via answer summarizer.
 import json
 
 from .answer_summarizer import AnswerSummarizer
+from .error_recovery_advisor import (
+    ErrorRecoveryAdvisor,
+    build_database_context,
+    busy_response,
+    correction_response,
+)
 from .result_normalizer import ResultNormalizer
 from .searchable_focus import SearchableFocusBuilder
 
@@ -15,6 +21,7 @@ class ResponseSynthesizer:
         self._normalizer = ResultNormalizer()
         self._summarizer = AnswerSummarizer()
         self._focus_builder = SearchableFocusBuilder()
+        self._error_recovery = ErrorRecoveryAdvisor()
 
     @staticmethod
     def _display_limit(row_count: int) -> int:
@@ -30,6 +37,23 @@ class ResponseSynthesizer:
         return "sql_result"
 
     def synthesize(self, plan: dict, tool_result, original_query: str = ""):
+        if tool_result is None or not getattr(tool_result, "tool", None):
+            try:
+                database_context = build_database_context(plan=plan)
+                result = self._error_recovery.suggest_query_corrections(
+                    original_query,
+                    "execution_failed",
+                    "Executor returned no tool result.",
+                    database_context,
+                )
+                return correction_response(
+                    original_query,
+                    "execution_failed",
+                    result.candidates,
+                    metadata={"task_type": plan.get("task_type", ""), "tool": plan.get("tool", "")},
+                )
+            except Exception:
+                return busy_response(original_query, metadata={"error_source": "execution_failed_recovery"})
         if tool_result.tool == "sql_query":
             normalized = self._normalizer.normalize(original_query, plan, tool_result)
             searchable_focus = self._focus_builder.build(plan)
@@ -46,6 +70,7 @@ class ResponseSynthesizer:
                 "answer": summary["answer"],
                 "content": summary["answer"],
                 "markdown": summary["markdown"],
+                "followup_questions": summary.get("followup_questions", []),
                 "sql_query": tool_result.extra.get("generated_sql", ""),
                 "sql_result": tool_result.to_dict(),
                 "data": {"columns": tool_result.columns, "rows": tool_result.rows},
@@ -73,11 +98,20 @@ class ResponseSynthesizer:
             }
         if tool_result.tool == "answer":
             text = tool_result.extra.get("text", "")
+            followup_questions = self._summarizer.generate_followup_questions(
+                {
+                    "question": original_query,
+                    "answer": text,
+                    "tool": "answer",
+                    "domain_concepts": tool_result.extra.get("domain_concepts", []),
+                }
+            )
             return {
                 "intent": "chat_qa",
                 "mode": "chat_qa",
                 "content": text,
                 "markdown": text,
+                "followup_questions": followup_questions,
                 "sources": tool_result.extra.get("domain_concepts", []),
                 "metadata": {"answer_mode": "concept_answer"},
             }
@@ -98,22 +132,26 @@ class ResponseSynthesizer:
             multi_result: Output from ResultNormalizer.normalize_multi()
         """
         if not multi_result.get("multi_task"):
+            followup_questions = self._summarizer.generate_followup_questions(multi_result)
             # Fallback: treat as single result
             return {
                 "intent": "answer",
                 "mode": "answer",
                 "content": "No multi-task results to synthesize.",
                 "markdown": "",
+                "followup_questions": followup_questions,
                 "sources": [],
             }
 
         sub_results = multi_result.get("sub_results", [])
 
         if not sub_results:
+            followup_questions = self._summarizer.generate_followup_questions(multi_result)
             return {
                 "intent": "chat_qa",
                 "mode": "chat_qa",
                 "content": "No results were generated.",
+                "followup_questions": followup_questions,
                 "sources": [],
             }
 
@@ -129,6 +167,7 @@ class ResponseSynthesizer:
                 "answer": summary["answer"],
                 "content": summary["answer"],
                 "markdown": summary["markdown"],
+                "followup_questions": summary.get("followup_questions", []),
                 "searchable_focus": searchable_focus,
                 "data": {
                     "columns": success_results[0].get("columns", []),
@@ -160,6 +199,7 @@ class ResponseSynthesizer:
                 "answer": summary["answer"],
                 "content": summary["answer"],
                 "markdown": summary["markdown"],
+                "followup_questions": summary.get("followup_questions", []),
                 "searchable_focus": searchable_focus,
                 "data": {
                     "columns": multi_result.get("columns", []),

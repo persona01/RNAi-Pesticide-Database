@@ -21,6 +21,8 @@ import re
 from dataclasses import dataclass, field
 from enum import Enum
 
+from .deepseek_http_client import post_chat_completions
+
 
 class DependencyType(str, Enum):
     INDEPENDENT = "independent"
@@ -237,19 +239,15 @@ class MultiTaskDecomposer:
     def _llm_decompose(self, query: str) -> list[str]:
         """Use LLM to decompose a complex multi-task query."""
         try:
-            import requests
             from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
             if not DEEPSEEK_API_KEY:
                 return []
 
-            response = requests.post(
-                f"{DEEPSEEK_API_BASE.rstrip('/')}/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {DEEPSEEK_API_KEY}",
-                    "Content-Type": "application/json",
-                },
-                json={
+            response = post_chat_completions(
+                DEEPSEEK_API_BASE,
+                DEEPSEEK_API_KEY,
+                {
                     "model": DEEPSEEK_MODEL,
                     "messages": [
                         {
@@ -268,7 +266,7 @@ class MultiTaskDecomposer:
                     "temperature": 0.1,
                     "response_format": {"type": "json_object"},
                 },
-                timeout=30,
+                timeout=60,
             )
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]

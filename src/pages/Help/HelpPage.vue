@@ -197,7 +197,7 @@ const entryPoints = [
   {
     title: 'Browse by RNAi method',
     icon: 'view_list',
-    description: 'Open SIGS, HIGS, MIGS, VIGS, or Potential Target Genes when you already know the experimental delivery route.',
+    description: 'Open SIGS, HIGS, MIGS, VIGS, or other methods when you already know the experimental delivery route.',
   },
   {
     title: 'Search by biological entity',
@@ -219,7 +219,7 @@ const entryPoints = [
 const browseSteps = [
   {
     title: 'Open a data module',
-    description: 'Use the navigation menu to open SIGS, HIGS, MIGS, VIGS, or Potential Target Genes. Each module uses the same table interaction pattern.',
+    description: 'Use the navigation menu to open SIGS, HIGS, MIGS, VIGS, or other methods. Each module uses the same table interaction pattern.',
   },
   {
     title: 'Select visible columns',
@@ -266,7 +266,7 @@ const modules = [
     help: 'Use this section for viral-vector RNA delivery records. Focus on virus, vector, pest host, target gene, and silencing phenotype.',
   },
   {
-    title: 'Potential Target Genes',
+    title: 'OTHERS',
     subtitle: 'Other RNAi application methods',
     help: 'Use this section for injection, soaking, feeding, and additional experimental routes that help identify or validate candidate genes.',
   },

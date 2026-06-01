@@ -19,8 +19,17 @@ class SqlBuilder:
         order_by = list(plan.get("order_by", []))
         filters = list(plan.get("filters", []))
         distinct = bool(plan.get("distinct"))
+        compare_contract = (plan.get("metadata") or {}).get("compare_contract") or {}
 
         params = []
+        if compare_contract.get("cohorts") and compare_contract.get("compare_axis"):
+            sql = self._build_compare_query(tables, columns, filters, compare_contract, params)
+            limit = plan.get("limit")
+            if limit is not None:
+                sql += " LIMIT %s"
+                params.append(limit)
+            return sql, params
+
         multi_table = len(tables) > 1
         needs_union_wrap = multi_table and (aggregates or group_by or distinct)
 
@@ -61,6 +70,27 @@ class SqlBuilder:
                 for item in order_by
             )
         return sql
+
+    def _build_compare_query(self, tables, columns, filters, compare_contract, params):
+        cohorts = [item for item in list(compare_contract.get("cohorts") or []) if isinstance(item, dict)]
+        shared_filters = [dict(item) for item in list(compare_contract.get("shared_constraints") or []) if isinstance(item, dict)]
+        select_items = self._build_select_items(columns, [])
+        if not select_items:
+            select_items = self._default_multi_table_columns(tables) if len(tables) > 1 else ["*"]
+
+        selects = []
+        for cohort in cohorts:
+            cohort_label = str(cohort.get("label") or cohort.get("value") or "")
+            cohort_filters = list(shared_filters or filters)
+            for item in list(cohort.get("filters") or []):
+                if isinstance(item, dict):
+                    cohort_filters.append(dict(item))
+            for table in tables:
+                where = self._where_clause(cohort_filters, params)
+                escaped_label = cohort_label.replace("'", "''")
+                projection = [f"'{escaped_label}' AS \"__cohort__\""] + select_items
+                selects.append(f'SELECT {", ".join(projection)} FROM {table}{where}')
+        return " UNION ALL ".join(selects)
 
     def _default_multi_table_columns(self, tables: list[str]) -> list[str]:
         """Choose a stable shared projection when UNIONing heterogeneous tables."""

@@ -67,6 +67,10 @@ def _has_any(qnorm: str, terms: tuple[str, ...]) -> bool:
     return any(term in qnorm for term in terms)
 
 
+def _has_any_compact(qnorm: str, terms: tuple[str, ...]) -> bool:
+    return any(_compact(term).lower() in qnorm for term in terms)
+
+
 def _looks_like_evidence_lookup(query: str) -> bool:
     lowered = str(query or "").lower()
     if contains_any(query, EVIDENCE_SCOPE_TERMS) and (
@@ -117,16 +121,36 @@ def _looks_like_meta_answer_request(query: str) -> bool:
 
 
 def _list_group_by(qnorm: str) -> str:
-    if _has_any(qnorm, ("\u7c7b\u522b", "\u7c7b\u578b", "\u5206\u7c7b", "class", "function")):
-        return "Gene Type"
-    if _has_any(qnorm, ("\u6548\u679c", "\u6548\u7387", "\u6291\u5236", "efficiency", "effect")):
-        return "Knockdown Efficiency"
+    group_rules = (
+        (("delivery material", "delivery method", "delivery methods", "delivery route", "递送方式", "给药方式", "投递方式", "递送材料"), "Delivery Material"),
+        (("rna type", "dsrna", "sirna", "hprna", "mirna", "rna类型", "rna类别"), "RNA Type"),
+        (("pest developmental stage", "developmental stage", "life stage", "larva/nymph", "egg", "pupa", "adult", "发育阶段"), "Pest Developmental Stage"),
+        (("pest order", "lepidoptera", "coleoptera", "hemiptera", "diptera", "thysanoptera", "hymenoptera", "orthoptera", "blattodea", "isoptera", "dermaptera"), "Pest Order"),
+        (("gene type", "class", "function", "类别", "类型"), "Gene Type"),
+        (("knockdown efficiency", "efficiency", "effect", "silencing", "抑制", "效果", "效率"), "Knockdown Efficiency"),
+        (("target pest", "species", "pest", "物种", "害虫"), "Target Pest"),
+        (("target gene", "gene"), "Target Gene"),
+    )
+    for terms, column in group_rules:
+        if _has_any_compact(qnorm, terms):
+            return column
     return "Target Gene"
 
 
 def _rank_group_by(qnorm: str) -> str:
-    if _has_any(qnorm, ("\u7269\u79cd", "\u5bb3\u866b", "species", "pest")):
-        return "Target Pest"
+    group_rules = (
+        (("delivery material", "delivery method", "delivery methods", "delivery route", "递送方式", "给药方式", "投递方式", "递送材料"), "Delivery Material"),
+        (("rna type", "dsrna", "sirna", "hprna", "mirna", "rna类型", "rna类别"), "RNA Type"),
+        (("pest developmental stage", "developmental stage", "life stage", "larva/nymph", "egg", "pupa", "adult", "发育阶段"), "Pest Developmental Stage"),
+        (("pest order", "lepidoptera", "coleoptera", "hemiptera", "diptera", "thysanoptera", "hymenoptera", "orthoptera", "blattodea", "isoptera", "dermaptera"), "Pest Order"),
+        (("gene type", "class", "function", "类别", "类型"), "Gene Type"),
+        (("knockdown efficiency", "efficiency", "effect", "silencing", "抑制", "效果", "效率"), "Knockdown Efficiency"),
+        (("target pest", "species", "pest", "物种", "害虫"), "Target Pest"),
+        (("target gene", "gene"), "Target Gene"),
+    )
+    for terms, column in group_rules:
+        if _has_any_compact(qnorm, terms):
+            return column
     return "Target Gene"
 
 

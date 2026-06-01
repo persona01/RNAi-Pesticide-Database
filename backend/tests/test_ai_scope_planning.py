@@ -14,12 +14,13 @@ from services.multi_task_decomposer import DependencyType, SubQuestion
 from services.ai_service import _should_clarify_entity, get_ai_response
 from services.capability_router import CapabilityRouter
 from services.clarification_gate import ClarificationGate
+from services.error_recovery_advisor import ErrorRecoveryResult
 from services.rarity_gate import RarityGate
 from services.plan_validator import ValidationError
 from services.plan_skeleton_builder import PlanSkeleton, PlanSkeletonBuilder
 from services.response_synthesizer import ResponseSynthesizer
 from services.searchable_focus import SearchableFocusBuilder
-from services.query_shape_resolver import Operation, QueryShapeResolver
+from services.query_shape_resolver import Operation, QueryShapeResolver, _compact, _list_group_by, _rank_group_by
 from services.hybrid_retriever import HybridRetriever
 from services.plan_validator import PlanValidator
 from services.scope_resolver import DEFAULT_RESEARCH_TABLES, ScopeResolver
@@ -322,8 +323,10 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertEqual("explain", plan["task_type"])
 
     def test_validation_error_is_internal_error_not_clarification(self):
+        retriever = Mock()
+        retriever.extract_hints.return_value = {"table_hints": [], "entity_hints": {}, "value_mappings": [], "schema_matches": []}
         components = (
-            Mock(),
+            retriever,
             Mock(),
             Mock(),
             Mock(),
@@ -332,12 +335,17 @@ class ScopePlanningTests(unittest.TestCase):
             Mock(),
             Mock(),
         )
+        recovery = Mock()
+        recovery.suggest_query_corrections.return_value = ErrorRecoveryResult(candidates=["Show SIGS records for Spodoptera exigua."])
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
+             patch("services.ai_service._error_recovery_advisor", recovery), \
              patch("services.ai_service._execute_single_task", side_effect=ValidationError("Plan contains invalid or missing tables.")):
             response = get_ai_response([{"content": "test"}])
-        self.assertEqual("error", response["mode"])
+        self.assertEqual("query_correction", response["mode"])
         self.assertEqual("invalid_query_plan", response["error_code"])
+        self.assertEqual(["Show SIGS records for Spodoptera exigua."], [item["value"] for item in response["correction_candidates"]])
+        self.assertNotIn("followup_questions", response)
 
     def test_product_help_query_bypasses_sql_path(self):
         components = (
@@ -368,6 +376,36 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertEqual(["Target Pest"], plan["group_by"])
         self.assertEqual(10, plan["limit"])
 
+    def test_rank_group_by_prefers_schema_headers(self):
+        cases = [
+            ("What delivery methods are most effective for achieving high knockdown efficiency with siRNA in Spodoptera exigua?", "Delivery Material"),
+            ("Which RNA type is most effective for high knockdown efficiency?", "RNA Type"),
+            ("Which developmental stage has the highest knockdown efficiency?", "Pest Developmental Stage"),
+            ("Which pest order ranks highest for knockdown efficiency?", "Pest Order"),
+            ("Which gene type ranks highest?", "Gene Type"),
+            ("Which pests rank highest?", "Target Pest"),
+            ("Which genes rank highest?", "Target Gene"),
+        ]
+
+        for query, expected_group_by in cases:
+            with self.subTest(query=query):
+                self.assertEqual(expected_group_by, _rank_group_by(_compact(query).lower()))
+
+    def test_list_group_by_prefers_schema_headers(self):
+        cases = [
+            ("Show records by delivery method.", "Delivery Material"),
+            ("Show records by RNA type.", "RNA Type"),
+            ("Show records by developmental stage.", "Pest Developmental Stage"),
+            ("Show records by pest order.", "Pest Order"),
+            ("Show records by gene type.", "Gene Type"),
+            ("Show records by knockdown efficiency.", "Knockdown Efficiency"),
+            ("Show gene records.", "Target Gene"),
+        ]
+
+        for query, expected_group_by in cases:
+            with self.subTest(query=query):
+                self.assertEqual(expected_group_by, _list_group_by(_compact(query).lower()))
+
     def test_overfitting_probe_compare_and_effect_shapes(self):
         resolver = QueryShapeResolver()
         hints = {"table_hints": [], "entity_hints": {}, "value_mappings": [], "schema_matches": []}
@@ -389,6 +427,66 @@ class ScopePlanningTests(unittest.TestCase):
             with self.subTest(query=query):
                 shape = resolver.resolve(query, hints)
                 self.assertEqual(expected, shape.operation)
+
+    def test_compare_query_uses_cohort_contract_and_union_sql(self):
+        query = "How does knockdown efficiency vary with different RNA types (e.g., dsRNA vs siRNA) for Spodoptera exigua?"
+        retriever = HybridRetriever()
+        hints = retriever.extract_hints(query)
+        capability = CapabilityRouter().route(query, hints)
+        bound_slots = TrustedSlotBinder().bind(query, hints, capability)
+        hints["capability_result"] = capability
+        hints["bound_slots"] = bound_slots
+
+        plan = self.builder.build(query, hints).to_plan_dict()
+        self.assertEqual("compare", plan["task_type"])
+        self.assertEqual("sql_query", plan["tool"])
+        self.assertIn("metadata", plan)
+        self.assertIn("compare_contract", plan["metadata"])
+        compare_contract = plan["metadata"]["compare_contract"]
+        self.assertEqual("RNA Type", compare_contract["compare_axis"])
+        self.assertEqual({"dsRNA", "siRNA"}, {item["value"] for item in compare_contract["cohorts"]})
+        self.assertNotIn({"column": "RNA Type", "operator": "=", "value": "dsRNA"}, plan["filters"])
+        self.assertNotIn({"column": "RNA Type", "operator": "=", "value": "siRNA"}, plan["filters"])
+        self.assertIn({"column": "Target Pest", "operator": "=", "value": "Spodoptera exigua"}, plan["filters"])
+
+        sql, _ = SqlBuilder().build(plan)
+        self.assertIn("UNION ALL", sql)
+        self.assertIn("__cohort__", sql)
+
+    def test_compare_query_supports_non_rna_type_axes(self):
+        query = "Compare high and low knockdown efficiency in Spodoptera exigua."
+        retriever = HybridRetriever()
+        hints = retriever.extract_hints(query)
+        capability = CapabilityRouter().route(query, hints)
+        bound_slots = TrustedSlotBinder().bind(query, hints, capability)
+        hints["capability_result"] = capability
+        hints["bound_slots"] = bound_slots
+
+        plan = self.builder.build(query, hints).to_plan_dict()
+        self.assertEqual("compare", plan["task_type"])
+        compare_contract = plan["metadata"]["compare_contract"]
+        self.assertEqual("Knockdown Efficiency", compare_contract["compare_axis"])
+        self.assertEqual({"High", "Low"}, {item["value"] for item in compare_contract["cohorts"]})
+        self.assertNotIn({"column": "Knockdown Efficiency", "operator": "=", "value": "High"}, plan["filters"])
+        self.assertNotIn({"column": "Knockdown Efficiency", "operator": "=", "value": "Low"}, plan["filters"])
+
+    def test_response_synthesizer_handles_missing_tool_result(self):
+        synthesizer = ResponseSynthesizer()
+        synthesizer._error_recovery = Mock()
+        synthesizer._error_recovery.suggest_query_corrections.return_value = ErrorRecoveryResult(
+            candidates=["Compare High and Low knockdown efficiency for Spodoptera exigua."]
+        )
+        response = synthesizer.synthesize(
+            {"task_type": "compare", "tool": "sql_query", "tables": ["sigs"]},
+            None,
+            "Compare high and low knockdown efficiency.",
+        )
+        self.assertEqual("query_correction", response["mode"])
+        self.assertEqual("execution_failed", response["error_code"])
+        self.assertEqual(
+            ["Compare High and Low knockdown efficiency for Spodoptera exigua."],
+            [item["value"] for item in response["correction_candidates"]],
+        )
 
     def test_rare_pest_gene_probe_v2_shapes(self):
         resolver = QueryShapeResolver()

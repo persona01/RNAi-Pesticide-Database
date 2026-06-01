@@ -153,9 +153,9 @@ export async function downloadTableData(table, format, { q = '', column = '', so
     window.URL.revokeObjectURL(url)
 }
 
-export async function sendAiChatMessage(messages) {
+export async function sendAiChatMessage(messages, { sessionId } = {}) {
 
-    const res = await api.post('/ai/chat', { messages }, { timeout: 60000 })
+    const res = await api.post('/ai/chat', { messages, session_id: sessionId }, { timeout: 60000 })
     return res.data
 }
 

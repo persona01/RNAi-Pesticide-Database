@@ -26,12 +26,11 @@ from config import (
 
 ai_article_search_bp = Blueprint('AI_article_search', __name__)
 SESSION_HEADER = 'X-AI-Article-Search-Session'
-LEGACY_SESSION_HEADER = 'X-Downstream-Reference-Session'
 MAX_UPLOAD_BYTES = AI_ARTICLE_SEARCH_MAX_UPLOAD_MB * 1024 * 1024
 
 
 def _get_session_id():
-    session_id = request.headers.get(SESSION_HEADER) or request.headers.get(LEGACY_SESSION_HEADER) or request.form.get('session_id')
+    session_id = request.headers.get(SESSION_HEADER) or request.form.get('session_id')
     if not session_id and request.is_json:
         session_id = (request.json or {}).get('session_id')
     if session_id:

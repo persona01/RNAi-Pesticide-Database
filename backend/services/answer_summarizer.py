@@ -10,8 +10,10 @@ import re
 from collections import Counter
 from typing import Callable, Optional
 
-import requests
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
+from .deepseek_http_client import post_chat_completions
+
+MAX_FOLLOWUP_QUESTIONS = 3
 
 
 def _api_config():
@@ -26,11 +28,11 @@ def _call_llm(messages, temperature=0.2):
     key, base, model = _api_config()
     if not key:
         raise ValueError("API Key not configured.")
-    response = requests.post(
-        f"{base.rstrip('/')}/chat/completions",
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        json={"model": model, "messages": messages, "temperature": temperature},
-        timeout=60,
+    response = post_chat_completions(
+        base,
+        key,
+        {"model": model, "messages": messages, "temperature": temperature},
+        timeout=120,
     )
     response.raise_for_status()
     return response.json()
@@ -49,6 +51,26 @@ def _strip_markdown_to_plain_text(markdown: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+def _normalize_followup_questions(value) -> list[str]:
+    if not isinstance(value, list):
+        return []
+
+    questions: list[str] = []
+    seen: set[str] = set()
+    for item in value:
+        question = re.sub(r"\s+", " ", str(item or "")).strip()
+        if not question:
+            continue
+        key = question.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        questions.append(question)
+        if len(questions) >= MAX_FOLLOWUP_QUESTIONS:
+            break
+    return questions
+
+
 class AnswerSummarizer:
     def __init__(self, llm_call: Optional[Callable] = None):
         self._llm_call = llm_call or _call_llm
@@ -61,8 +83,15 @@ class AnswerSummarizer:
         except Exception as exc:
             markdown = self._fallback_markdown(normalized_result)
             error = str(exc)
+        followup_questions = self.generate_followup_questions(normalized_result)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
-        return {"answer": answer, "markdown": markdown, "summarizer": "llm_markdown", "summarizer_error": error}
+        return {
+            "answer": answer,
+            "markdown": markdown,
+            "followup_questions": followup_questions,
+            "summarizer": "llm_markdown",
+            "summarizer_error": error,
+        }
 
     def summarize_multi(self, multi_result: dict) -> dict:
         """Summarize multiple sub-task results into a unified Markdown response.
@@ -80,14 +109,28 @@ class AnswerSummarizer:
         except Exception as exc:
             markdown = self._fallback_multi_markdown(multi_result)
             error = str(exc)
+        followup_questions = self.generate_followup_questions(multi_result)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
-        return {"answer": answer, "markdown": markdown, "summarizer": "llm_multi_markdown", "summarizer_error": error}
+        return {
+            "answer": answer,
+            "markdown": markdown,
+            "followup_questions": followup_questions,
+            "summarizer": "llm_multi_markdown",
+            "summarizer_error": error,
+        }
 
     def summarize_structured(self, normalized_result: dict) -> dict:
         """Summarize table-like results deterministically."""
         markdown = self._structured_markdown(normalized_result)
+        followup_questions = self.generate_followup_questions(normalized_result)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
-        return {"answer": answer, "markdown": markdown, "summarizer": "structured_markdown", "summarizer_error": None}
+        return {
+            "answer": answer,
+            "markdown": markdown,
+            "followup_questions": followup_questions,
+            "summarizer": "structured_markdown",
+            "summarizer_error": None,
+        }
 
     def _structured_markdown(self, data: dict) -> str:
         count = data.get("row_count", 0)
@@ -172,6 +215,34 @@ class AnswerSummarizer:
             ]
         )
         return response["choices"][0]["message"]["content"].strip()
+
+    def generate_followup_questions(self, result: dict) -> list[str]:
+        try:
+            prompt = json.dumps(result, ensure_ascii=False, indent=2)
+            response = self._llm_call(
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "Generate 2 to 3 concise follow-up questions for a user exploring an RNAi pesticide "
+                            "database answer. Use only the supplied query result, filters, columns, tables, and row "
+                            "counts. Do not invent unsupported facts. Return JSON only with this shape: "
+                            '{"followup_questions": ["question 1", "question 2"]}.'
+                        ),
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.2,
+            )
+            content = response["choices"][0]["message"]["content"].strip()
+            match = re.search(r"```(?:json)?\s*([\s\S]*?)```", content, re.IGNORECASE)
+            if match:
+                content = match.group(1).strip()
+            parsed = json.loads(content)
+            questions = parsed.get("followup_questions") if isinstance(parsed, dict) else parsed
+            return _normalize_followup_questions(questions)
+        except Exception:
+            return []
 
     def _generate_multi_markdown(self, multi_result: dict) -> str:
         """Generate unified multi-task Markdown via a single LLM call."""

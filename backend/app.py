@@ -35,7 +35,6 @@ app.register_blueprint(sequence_bp, url_prefix='/api')
 app.register_blueprint(export_bp, url_prefix='/api')
 app.register_blueprint(ai_bp, url_prefix='/api')
 app.register_blueprint(ai_article_search_bp, url_prefix='/api/AI_article_search')
-app.register_blueprint(ai_article_search_bp, url_prefix='/api/downstream_reference', name='downstream_reference_legacy')
 
 
 if __name__ == '__main__':

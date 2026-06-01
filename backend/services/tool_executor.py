@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from database import get_db, rows_to_dicts
+from database import get_db, get_timed_db, rows_to_dicts
 
 from .sql_builder import SqlBuilder
 
@@ -62,10 +62,15 @@ class ToolExecutor:
         return self._query(query, ())
 
     def _query(self, query: str, params):
-        conn = get_db()
+        conn, db_timings = get_timed_db()
         try:
+            import time as _time
+            _t0 = _time.perf_counter()
             cursor = conn.execute(query, params)
             columns = [item.name for item in cursor.description] if cursor.description else []
-            return ToolResult(tool="sql_query", columns=columns, rows=rows_to_dicts(cursor.fetchall()))
+            result = ToolResult(tool="sql_query", columns=columns, rows=rows_to_dicts(cursor.fetchall()))
+            db_timings["query_ms"] = round((_time.perf_counter() - _t0) * 1000, 2)
+            result.extra["db_timings"] = db_timings
+            return result
         finally:
             conn.close()

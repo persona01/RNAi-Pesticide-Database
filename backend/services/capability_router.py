@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from .ai_indexes._common import normalize_text
 from .lexical_rules import (
@@ -19,6 +20,7 @@ from .lexical_rules import (
     contains_any,
 )
 from .query_surface import normalize_query_surface
+from .semantic_frame_policy import CapabilityPolicy, SemanticFrame, SemanticFrameExtractor
 
 
 @dataclass
@@ -391,13 +393,30 @@ def _has_sql_data_action(query: str) -> bool:
 class CapabilityRouter:
     """Route a user query to one high-level assistant capability."""
 
+    def __init__(self, frame_extractor: SemanticFrameExtractor | None = None, policy: CapabilityPolicy | None = None):
+        self.frame_extractor = frame_extractor or SemanticFrameExtractor()
+        self.policy = policy or CapabilityPolicy()
+
     def decide(self, query: str, hints: dict | None = None) -> CapabilityDecision:
         """Return the single top-level capability decision.
 
         QueryPatternIndex candidates must not call this method or influence its
         result. Patterns are evidence for database planning after this boundary.
         """
-        hints = hints or {}
+        hints = {} if hints is None else hints
+        try:
+            frame = self._semantic_frame(query, hints)
+            policy_decision = self.policy.decide(frame)
+            hints["capability_policy"] = policy_decision
+            decision = self._decision_from_policy(policy_decision, frame, hints)
+            return self._apply_compatibility_decision(query, hints, frame, decision)
+        except Exception as exc:
+            fallback = self._fallback_decide(query, hints)
+            fallback.evidence.append({"type": "semantic_policy_error", "error": str(exc)[:200]})
+            return fallback
+
+    def _fallback_decide(self, query: str, hints: dict | None = None) -> CapabilityDecision:
+        hints = {} if hints is None else hints
         surface = normalize_query_surface(query)
         routing_query = surface.routing_text
         tables = _explicit_tables(routing_query) or list(hints.get("table_hints") or [])
@@ -441,20 +460,33 @@ class CapabilityRouter:
         Use decide() for top-level SQL-vs-answer routing. This method preserves
         existing skeleton-builder behavior after database_query has been chosen.
         """
-        hints = hints or {}
+        hints = {} if hints is None else hints
+        frame = None
+        try:
+            frame = self._semantic_frame(query, hints)
+        except Exception:
+            frame = None
         surface = normalize_query_surface(query)
         routing_query = surface.routing_text
         tables = _explicit_tables(routing_query) or list(hints.get("table_hints") or [])
         lowered = str(routing_query or "").lower()
+        operations = {item.value for item in getattr(frame, "operations", []) or []}
+        question_type = ((getattr(frame, "structured_signals", {}) or {}).get("question_type") or "") if frame else ""
 
-        if _has_navigation_language(routing_query):
+        if "navigate" in operations or _has_navigation_language(routing_query):
             return CapabilityResult("frontend_navigation", 0.86, "frontend navigation request", tables)
 
-        if _has_product_help_language(routing_query):
+        if "product_help" in operations or _has_product_help_language(routing_query):
             return CapabilityResult("product_help", 0.95, "product help language", tables)
+
+        if question_type == "concept" and not (operations & {"list", "count", "compare", "distribution", "rank", "correlate"}):
+            return CapabilityResult("concept_answer", 0.9, "conceptual method question", tables)
 
         if _has_concept_language(routing_query) and _has_domain_concept(routing_query) and not _has_sql_data_action(routing_query):
             return CapabilityResult("concept_answer", 0.9, "conceptual method question", tables)
+
+        if operations & {"count", "rank", "distribution", "compare", "correlate"} or getattr(frame, "relations", None):
+            return CapabilityResult("aggregate_query", 0.92, "database analytical request", tables)
 
         if _has_aggregate_language(routing_query) or _has_data_validation_language(routing_query) or _has_data_analysis_language(routing_query):
             return CapabilityResult("aggregate_query", 0.92, "database analytical request", tables)
@@ -475,3 +507,89 @@ class CapabilityRouter:
             return CapabilityResult("record_lookup", 0.65, "explicit table mention", tables)
 
         return CapabilityResult("unknown", 0.0, "no capability matched", tables)
+
+    def _semantic_frame(self, query: str, hints: dict[str, Any]) -> SemanticFrame:
+        frame = hints.get("semantic_frame")
+        if isinstance(frame, SemanticFrame):
+            return frame
+        bound_slots = hints.get("bound_slots")
+        frame = self.frame_extractor.extract(query, hints=hints, bound_slots=bound_slots)
+        hints["semantic_frame"] = frame
+        return frame
+
+    @staticmethod
+    def _decision_from_policy(policy_decision, frame: SemanticFrame, hints: dict[str, Any]) -> CapabilityDecision:
+        tables = [item.value for item in frame.tables] or list(hints.get("table_hints") or [])
+        capability = policy_decision.capability
+        evidence = [
+            {"type": "semantic_frame", "value": _semantic_frame_summary(frame)},
+            {"type": "capability_policy", "value": policy_decision.to_dict()},
+        ]
+        return CapabilityDecision(
+            capability=capability,
+            confidence=policy_decision.confidence,
+            reason=policy_decision.reason,
+            requires_sql=capability == "database_query",
+            tables=tables,
+            evidence=evidence,
+        )
+
+    def _apply_compatibility_decision(
+        self,
+        query: str,
+        hints: dict[str, Any],
+        frame: SemanticFrame,
+        decision: CapabilityDecision,
+    ) -> CapabilityDecision:
+        fallback = self._fallback_decide(query, hints)
+
+        if decision.capability == "ambiguous_capability":
+            has_blocking_ambiguity = bool(frame.ambiguity_flags)
+            if not has_blocking_ambiguity and fallback.capability == "database_query":
+                decision.evidence.append({"type": "compatibility_override", "value": fallback.reason})
+                fallback.evidence = decision.evidence
+                return fallback
+            return decision
+
+        if decision.capability in {"product_help", "frontend_navigation"}:
+            return decision
+        if decision.capability == "concept_answer" and fallback.capability == "database_query":
+            decision.evidence.append({"type": "compatibility_override", "value": fallback.reason})
+            fallback.evidence = decision.evidence
+            return fallback
+
+        if decision.capability == "database_query":
+            signals = frame.structured_signals or {}
+            record = signals.get("record_grounding") or {}
+            has_only_table_grounding = (
+                record.get("tables")
+                and not record.get("entities")
+                and not record.get("values")
+                and not frame.requested_outputs
+                and not frame.relations
+            )
+            if "summarize" in str(frame.normalized_query or "").lower() and has_only_table_grounding:
+                decision.evidence.append({"type": "compatibility_override", "value": "summary table mention without data target"})
+                return CapabilityDecision(
+                    "concept_answer",
+                    0.78,
+                    "summary table mention without data target",
+                    False,
+                    decision.tables,
+                    decision.evidence,
+                )
+
+        return decision
+
+
+def _semantic_frame_summary(frame: SemanticFrame) -> dict[str, Any]:
+    return {
+        "fields": [item.to_dict() for item in frame.fields[:8]],
+        "entities": [item.to_dict() for item in frame.entities[:8]],
+        "values": [item.to_dict() for item in frame.values[:8]],
+        "requested_outputs": [item.to_dict() for item in frame.requested_outputs[:8]],
+        "operations": [item.to_dict() for item in frame.operations],
+        "relations": list(frame.relations),
+        "ambiguity_flags": list(frame.ambiguity_flags),
+        "structured_signals": dict(frame.structured_signals),
+    }

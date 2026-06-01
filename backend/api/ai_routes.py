@@ -20,6 +20,7 @@ from config import (
 )
 from services.request_limiter import RATE_LIMITER
 from services.ai_service import get_ai_response
+from services.error_recovery_advisor import BUSY_MESSAGE
 
 ai_bp = Blueprint("ai", __name__)
 AI_SQL_ENABLED = os.getenv("AI_SQL_ENABLED", "true").strip().lower() == "true"
@@ -71,9 +72,11 @@ def ai_chat():
     messages = data.get("messages", [])
     if not messages:
         return jsonify({"error": "No messages provided"}), 400
+    session_id = str(data.get("session_id") or "").strip()
+    session_key = f"session:{session_id}" if session_id else actor_key
 
     try:
-        future = AI_EXECUTOR.submit(get_ai_response, messages, actor_key)
+        future = AI_EXECUTOR.submit(get_ai_response, messages, session_key)
         result = future.result(timeout=AI_CHAT_TIMEOUT_SECONDS)
 
         # Sanitize: strip SQL details when SQL mode is disabled
@@ -90,12 +93,12 @@ def ai_chat():
         return jsonify(result)
     except TimeoutError:
         return jsonify({
-            "error": "AI request timed out",
+            "error": BUSY_MESSAGE,
             "code": "ai_timeout",
-            "message": "The model did not respond in time. Please retry later.",
+            "message": BUSY_MESSAGE,
         }), 504
     except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+        return jsonify({"error": BUSY_MESSAGE, "code": "model_busy", "message": BUSY_MESSAGE}), 500
 
 
 @ai_bp.route("/sql/execute", methods=["POST"])

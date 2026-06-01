@@ -36,6 +36,14 @@ This directory groups all AI assistant probe sets used for regression, latency, 
 - `ai_assistant_slot_coverage_plan_v8.md`
 - `ai_assistant_slot_coverage_cases_v8.json`
 
+## Branch test bundle
+
+The semantic-frame policy evaluation bundle now lives in the main tree:
+
+- Module: `backend/services/semantic_frame_policy.py`
+- Probe scripts: `backend/scripts/evaluate_semantic_frame_policy.py`, `backend/scripts/calibrate_semantic_policy_weights.py`, `backend/scripts/generate_semantic_frame_policy_v10.py`
+- Probe data: `semantic_frame_policy_probe_cases_v9.json`, `semantic_frame_policy_probe_cases_v10.json`, `semantic_frame_policy_probe_plan_v9.md`, `semantic_frame_policy_probe_plan_v10.md`, `semantic_frame_policy_probe_results_v9.json`, `semantic_frame_policy_probe_results_v10.json`, `semantic_frame_policy_deepseek_review_v9.json`, `semantic_policy_weight_calibration_v9.json`, `semantic_policy_weight_calibration_report_v9.md`
+
 ## Usage notes
 
 - Keep each probe file focused on one validation axis.

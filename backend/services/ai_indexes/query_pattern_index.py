@@ -9,8 +9,8 @@ from pathlib import Path
 from ._common import cosine_similarity, jaccard_score, load_json, normalize_text, stable_hash_vector, tokenize, unique_sorted
 
 
-_ROOT = Path(__file__).resolve().parents[3]
-_PATTERN_PATH = _ROOT / "docs" / "query_pattern_vector_eval_results.json"
+_ROOT = Path(__file__).resolve().parents[2]
+_PATTERN_PATH = _ROOT / "outer_reference" / "query_pattern_vector_eval_results.json"
 _CACHE_PATH = Path(__file__).resolve().with_name("query_pattern_embeddings.cache.json")
 
 
@@ -124,7 +124,7 @@ class QueryPatternIndex:
             pass
 
     def _encoder_name(self) -> str:
-        return os.environ.get("QUERY_PATTERN_EMBEDDING_MODEL", "model/bge-small-zh-v1.5")
+        return os.environ.get("QUERY_PATTERN_EMBEDDING_MODEL", "outer_reference/model/bge-small-zh-v1.5")
 
     def _preferred_backend(self) -> str:
         model_name = self._encoder_name()

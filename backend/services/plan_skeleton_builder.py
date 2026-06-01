@@ -226,6 +226,8 @@ class PlanSkeletonBuilder:
             if tables:
                 skeleton.tables = tables
             skeleton.metadata = metadata
+            if shape.operation == Operation.COMPARE:
+                self._apply_compare_contract(skeleton, query, hints)
             return skeleton
 
         shape = self.shape_resolver.resolve(query, hints)
@@ -272,7 +274,50 @@ class PlanSkeletonBuilder:
                 )
                 skeleton.resolved_slots.append(provenance)
                 skeleton.slot_provenance[column] = provenance
+        if operation == Operation.COMPARE:
+            self._apply_compare_contract(skeleton, "", hints, ir)
         return skeleton
+
+    def _apply_compare_contract(self, skeleton: PlanSkeleton, query: str, hints: dict, ir=None) -> None:
+        contract = {}
+        if ir is not None:
+            diagnostics = getattr(ir, "diagnostics", {}) or {}
+            contract = dict(getattr(ir, "compare_contract", {}) or diagnostics.get("compare_contract", {}) or {})
+        if not contract:
+            semantic_ir = hints.get("semantic_ir")
+            contract = dict(getattr(semantic_ir, "compare_contract", {}) or {})
+        if not contract:
+            bound_slots = hints.get("bound_slots")
+            contract = dict(getattr(bound_slots, "compare_contract", {}) or {})
+        if not contract:
+            return
+
+        compare_axis = str(contract.get("compare_axis") or "")
+        cohorts = [
+            item for item in list(contract.get("cohorts") or [])
+            if isinstance(item, dict) and item.get("value") not in (None, "")
+        ]
+        if not compare_axis or len(cohorts) < 2:
+            return
+
+        cohort_values = {str(item.get("value")) for item in cohorts}
+        skeleton.metadata = dict(skeleton.metadata or {})
+        skeleton.metadata["compare_contract"] = {
+            "compare_axis": compare_axis,
+            "cohorts": cohorts,
+            "shared_constraints": list(contract.get("shared_constraints") or []),
+            "measure": contract.get("measure"),
+        }
+        skeleton.filters = [
+            item
+            for item in list(skeleton.filters or [])
+            if not (item.get("column") == compare_axis and str(item.get("value")) in cohort_values)
+        ]
+        if not skeleton.select:
+            skeleton.select = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
+        skeleton.aggregations = []
+        skeleton.group_by = []
+        skeleton.order_by = []
 
     def _fill_from_shape(self, query: str, shape: ShapeResult, hints: dict) -> PlanSkeleton:
         """Fill skeleton fields using shape + canonical indexes."""

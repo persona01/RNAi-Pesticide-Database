@@ -136,6 +136,19 @@
                 />
               </div>
             </div>
+
+            <div v-if="msg.correctionCandidates?.length" class="correction-actions q-mt-sm">
+              <q-btn
+                v-for="candidate in msg.correctionCandidates"
+                :key="candidate.value"
+                size="sm"
+                unelevated
+                color="primary"
+                icon="question_answer"
+                :label="candidate.label"
+                @click="askCorrectionCandidate(candidate.value)"
+              />
+            </div>
           </div>
 
           <div v-if="msg.role === 'user'" class="avatar user-avatar">
@@ -168,12 +181,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick, markRaw } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { sendAiChatMessage } from 'src/api/api.js'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
-
-const ERROR_MESSAGE = 'Sorry, the model channel is temporarily unavailable. Please try again later.'
+import {
+  ERROR_MESSAGE,
+  buildAssistantMessage,
+  normalizeRoute,
+  parseMessageContent,
+} from 'src/components/AIassistant/assistantResponseAdapter.js'
 
 type SqlResult = {
   columns: string[];
@@ -197,6 +214,11 @@ type AiNavigation = {
   table: string;
 }
 
+type CorrectionCandidate = {
+  label: string;
+  value: string;
+}
+
 interface Message {
   role: 'user' | 'assistant';
   content: string;
@@ -204,6 +226,7 @@ interface Message {
   markdown?: string;
   searchableFocus?: SearchableFocus[];
   aiNavigation?: AiNavigation[];
+  correctionCandidates?: CorrectionCandidate[];
   error?: boolean;
   retryQuery?: string;
 }
@@ -297,45 +320,6 @@ const handleResize = () => {
 onMounted(() => window.addEventListener('resize', handleResize))
 onUnmounted(() => window.removeEventListener('resize', handleResize))
 
-const parseMessageContent = (content: string): MessagePart[] => {
-  if (!content) return []
-  const parts: MessagePart[] = []
-  const regex = /```(sql|json)\s*\n([\s\S]*?)\n\s*```/gi
-  let lastIndex = 0
-  let match: RegExpExecArray | null
-
-  while ((match = regex.exec(content)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push({ type: 'text', content: content.substring(lastIndex, match.index) })
-    }
-    const lang = match[1].toLowerCase()
-    const code = match[2].trim()
-
-    if (lang === 'json') {
-      try {
-        const intents = JSON.parse(code)
-        if (Array.isArray(intents) && intents.length > 0 && intents[0].route) {
-          parts.push({ type: 'json', content: code, intents })
-        } else {
-          parts.push({ type: 'text', content: match[0] })
-        }
-      } catch {
-        parts.push({ type: 'text', content: match[0] })
-      }
-    } else {
-      parts.push({ type: 'sql', content: code })
-    }
-
-    lastIndex = regex.lastIndex
-  }
-
-  if (lastIndex < content.length) {
-    parts.push({ type: 'text', content: content.substring(lastIndex) })
-  }
-
-  return parts
-}
-
 const openRoutingIntents = (intents: Array<{ route: string; search: string; column?: string | null }>) => {
   intents.forEach((intent) => {
     const route = normalizeRoute(intent.route)
@@ -348,37 +332,6 @@ const openRoutingIntents = (intents: Array<{ route: string; search: string; colu
     })
     window.open(resolved.href, '_blank')
   })
-}
-
-const normalizeRoute = (route: string) => {
-  if (route === 'others' || route === 'potential-target') {
-    return 'potential-target-genes'
-  }
-  return route
-}
-
-const normalizeSearchableFocus = (items: unknown): SearchableFocus[] => {
-  if (!Array.isArray(items)) return []
-  return items
-    .filter((item): item is SearchableFocus => {
-      if (!item || typeof item !== 'object') return false
-      const value = (item as SearchableFocus).value
-      return typeof value === 'string' && value.trim().length > 0
-    })
-    .map((item) => ({
-      label: item.label || (item.column ? `${item.column} · ${item.value}` : item.value),
-      value: item.value,
-      column: item.column || null,
-      operator: item.operator || '=',
-      source: item.source || 'validated_plan_filter',
-    }))
-}
-
-const buildAiNavigation = (response: any): AiNavigation[] => {
-  const tables = response?.metadata?.tables || response?.metadata?.plan_summary?.tables
-  if (!Array.isArray(tables)) return []
-  return [...new Set(tables.map((table: unknown) => String(table || '').trim()).filter(Boolean))]
-    .map((table) => ({ table }))
 }
 
 const openAiContextTable = (table: string, focus: SearchableFocus[]) => {
@@ -415,6 +368,12 @@ const retryAssistantQuery = async (query: string) => {
   await sendMessage()
 }
 
+const askCorrectionCandidate = async (query: string) => {
+  if (!query || isLoading.value) return
+  newMessage.value = query
+  await sendMessage()
+}
+
 const sendMessage = async () => {
   const text = newMessage.value.trim()
   if (!text || isLoading.value) return
@@ -433,18 +392,7 @@ const sendMessage = async () => {
       throw new Error('Invalid response from server')
     }
 
-    const content = response.content || response.answer || response.text || response.choices[0].message.content
-    const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
-    const parts = markdown ? [] : buildAssistantParts(response, content)
-    const searchableFocus = normalizeSearchableFocus(response?.searchable_focus)
-    messages.value.push({
-      role: 'assistant',
-      content,
-      parts,
-      markdown: markdown || undefined,
-      searchableFocus,
-      aiNavigation: buildAiNavigation(response, searchableFocus),
-    })
+    messages.value.push(buildAssistantMessage(response) as Message)
 
     await scrollToBottom()
   } catch (error) {
@@ -461,39 +409,6 @@ const sendMessage = async () => {
   }
 }
 
-const buildAssistantParts = (response: any, content: string): MessagePart[] => {
-  if (response?.mode === 'sql_result') {
-    const parts: MessagePart[] = []
-    if (content) {
-      parts.push({ type: 'text', content })
-    }
-    parts.push({
-      type: 'sql',
-      content: response.sql_query || '',
-      loading: false,
-      error: null,
-      data: markRaw(response.sql_result)
-    })
-    return parts
-  }
-
-  if (response?.mode === 'sql_error') {
-    const parts: MessagePart[] = []
-    if (content) {
-      parts.push({ type: 'text', content })
-    }
-    parts.push({
-      type: 'sql',
-      content: response.sql_query || '',
-      loading: false,
-      data: null,
-      error: response.sql_error || 'SQL execution failed'
-    })
-    return parts
-  }
-
-  return parseMessageContent(content)
-}
 </script>
 
 <style scoped>
@@ -794,6 +709,12 @@ const buildAssistantParts = (response: any, content: string): MessagePart[] => {
 }
 
 .ai-browser-actions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.correction-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

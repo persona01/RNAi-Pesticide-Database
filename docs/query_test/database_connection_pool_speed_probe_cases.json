@@ -186,7 +186,7 @@
     "id": "DBP-DR-01",
     "group": "downstream_extractor",
     "phase": "warm_write",
-    "endpoint_or_callsite": "backend/backend_operator/downstream_reference_db.py:create_submission",
+    "endpoint_or_callsite": "backend/backend_operator/ai_article_search_db.py:create_submission",
     "method": "DB_CALL",
     "request": {
       "args": {
@@ -194,7 +194,7 @@
         "session_id": "speed-probe-session",
         "source_file": "speed_probe_fixture.pdf",
         "category": "",
-        "file_path": "uploads/downstream_reference_pdfs/speed_probe_fixture.pdf",
+        "file_path": "uploads/AI_article_search_pdfs/speed_probe_fixture.pdf",
         "mime_type": "application/pdf",
         "sha256": "fixture-placeholder"
       }
@@ -207,7 +207,7 @@
     "id": "DBP-DR-02",
     "group": "downstream_extractor",
     "phase": "warm_read",
-    "endpoint_or_callsite": "backend/backend_operator/downstream_reference_db.py:get_submission_for_requester",
+    "endpoint_or_callsite": "backend/backend_operator/ai_article_search_db.py:get_submission_for_requester",
     "method": "DB_CALL",
     "request": {
       "args": {
@@ -224,7 +224,7 @@
     "id": "DBP-DR-03",
     "group": "downstream_worker",
     "phase": "warm_write",
-    "endpoint_or_callsite": "backend/scripts/downstream_reference_worker.py:claim_next_submission",
+    "endpoint_or_callsite": "backend/scripts/ai_article_search_worker.py:claim_next_submission",
     "method": "DB_CALL",
     "request": {
       "args": {}

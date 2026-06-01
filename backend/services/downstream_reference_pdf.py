@@ -1,3 +1,0 @@
-from services.ai_article_search_pdf import AIArticleSearchPdfParser
-
-DownstreamReferencePdfParser = AIArticleSearchPdfParser

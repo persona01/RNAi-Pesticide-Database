@@ -99,6 +99,22 @@ class TopLevelCapabilityRouterTests(unittest.TestCase):
         self.assertEqual("product_help", help_decision.capability)
         self.assertFalse(help_decision.requires_sql)
 
+    def test_semantic_policy_evidence_is_attached_to_top_level_decision(self):
+        decision = CapabilityRouter().decide("Which ones are High?")
+
+        self.assertEqual("ambiguous_capability", decision.capability)
+        self.assertTrue(any(item.get("type") == "semantic_frame" for item in decision.evidence))
+        self.assertTrue(any(item.get("type") == "capability_policy" for item in decision.evidence))
+
+    def test_sql_sub_capability_route_still_preserves_aggregate_lookup(self):
+        router = CapabilityRouter()
+
+        aggregate = router.route("How many HIGS records are High?")
+        self.assertEqual("aggregate_query", aggregate.capability)
+
+        lookup = router.route("Show HIGS records for Bemisia tabaci.")
+        self.assertEqual("record_lookup", lookup.capability)
+
     def test_query_pattern_does_not_override_concept_capability(self):
         retriever = HybridRetriever()
         query = "What is VIGS and HIGS?"

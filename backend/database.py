@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import atexit
 import functools
+import time
 import html
 import logging
 import re
@@ -300,6 +301,15 @@ def get_pooled_db() -> DatabaseConnection:
 
 def get_db() -> DatabaseConnection:
     return get_pooled_db()
+
+
+def get_timed_db():
+    """Return (connection, timing_dict) for diagnostics."""
+    import time as _time
+    _t0 = _time.perf_counter()
+    _conn = get_pooled_db()
+    _acq_ms = round((_time.perf_counter() - _t0) * 1000, 2)
+    return _conn, {"acq_ms": _acq_ms, "query_ms": 0.0}
 
 
 @functools.lru_cache(maxsize=128)

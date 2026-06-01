@@ -13,8 +13,8 @@ from database import get_db
 from ._common import normalize_text, tokenize, unique_sorted
 
 
-_ROOT = Path(__file__).resolve().parents[3]
-_MAPPING_PATH = _ROOT / "public" / "RAGdictionary" / "pest_name_mapping.md"
+_ROOT = Path(__file__).resolve().parents[2]
+_MAPPING_PATH = _ROOT / "outer_reference" / "RAGdictionary" / "pest_name_mapping.md"
 _NCBI_CACHE_PATH = Path(__file__).resolve().parents[2] / "backend_operator" / "ncbi_cache.json"
 
 
@@ -52,6 +52,12 @@ _NON_SPECIES_LITERAL_STARTS = {
     "pull",
     "high",
     "rnai",
+    "why",
+    "explain",
+    "tell",
+    "describe",
+    "discuss",
+    "compare",
 }
 
 

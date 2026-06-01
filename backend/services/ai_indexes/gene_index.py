@@ -7,8 +7,8 @@ from pathlib import Path
 from ._common import normalize_text, unique_sorted
 
 
-_ROOT = Path(__file__).resolve().parents[3]
-_DATA_DIR = _ROOT / "public" / "data"
+_ROOT = Path(__file__).resolve().parents[2]
+_DATA_DIR = _ROOT / "outer_reference" / "data"
 _TARGET_GENE_COLUMNS = {"targetgene", "target gene"}
 
 

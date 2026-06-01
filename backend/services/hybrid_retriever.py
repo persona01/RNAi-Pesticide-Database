@@ -29,7 +29,7 @@ class IntentRoute(str, Enum):
 
 
 _ROOT = Path(__file__).resolve().parents[2]
-_HELP_DOC_PATH = _ROOT / "public" / "RAGdictionary" / "text-to-structure.md"
+_HELP_DOC_PATH = _ROOT / "outer_reference" / "RAGdictionary" / "text-to-structure.md"
 
 
 def _compact(text: str | None) -> str:

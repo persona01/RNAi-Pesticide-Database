@@ -29,7 +29,7 @@ def _page(page_num: int, content: str, **extra):
     return payload
 
 
-class DownstreamReferenceAggregatorTests(unittest.TestCase):
+class AIArticleSearchAggregatorTests(unittest.TestCase):
     def test_rnai_schema_and_figure_terms_raise_evidence_score(self):
         high = _page(1, "Table 1 dsRNA target gene knockdown mortality LC50")
         low = _page(2, "Acknowledgements")

@@ -41,6 +41,7 @@ class SemanticQueryIR:
     output_mode: str = "table"
     locked_fields: set[str] = field(default_factory=set)
     blocking_slots: list[str] = field(default_factory=list)
+    compare_contract: dict[str, Any] = field(default_factory=dict)
     diagnostics: dict[str, Any] = field(default_factory=dict)
 
 
@@ -264,7 +265,7 @@ class AnalyticIntentResolver:
                 "task_frame": task_frame,
             },
         )
-        self._fill_shape_defaults(ir, query)
+        self._fill_shape_defaults(ir, query, hints)
         self._fill_constraints(ir, query, hints)
         if self._needs_target_clarification(query, hints):
             ir.blocking_slots.append("Target Pest")
@@ -610,10 +611,19 @@ class AnalyticIntentResolver:
             return "explain"
         return "list"
 
-    def _fill_shape_defaults(self, ir: SemanticQueryIR, query: str) -> None:
+    def _fill_shape_defaults(self, ir: SemanticQueryIR, query: str, hints: dict | None = None) -> None:
+        hints = hints or {}
         if ir.shape == "count":
             ir.aggregations = [{"function": "COUNT", "column": "*", "alias": "count"}]
             ir.output_mode = "single_value"
+            return
+
+        if ir.shape == "compare":
+            ir.select = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
+            ir.output_mode = "table"
+            ir.compare_contract = self._build_compare_contract(query, ir, hints)
+            if ir.compare_contract:
+                ir.diagnostics["compare_contract"] = dict(ir.compare_contract)
             return
 
         if ir.shape in {"rank", "distribution", "compare"}:
@@ -634,6 +644,160 @@ class AnalyticIntentResolver:
 
         ir.select = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
         ir.output_mode = "table"
+
+    def _build_compare_contract(self, query: str, ir: SemanticQueryIR, hints: dict | None = None) -> dict:
+        hints = hints or {}
+        bound_slots = hints.get("bound_slots")
+        existing_contract = dict(getattr(bound_slots, "compare_contract", {}) or {})
+        if existing_contract.get("compare_axis") and len(existing_contract.get("cohorts") or []) >= 2:
+            contract = {
+                "compare_axis": existing_contract.get("compare_axis"),
+                "cohorts": list(existing_contract.get("cohorts") or []),
+                "shared_constraints": list(existing_contract.get("shared_constraints") or []),
+                "measure": existing_contract.get("measure") or self._compare_measure(query, hints, str(existing_contract.get("compare_axis") or "")),
+            }
+            return contract
+        slot_groups: dict[str, list[dict[str, Any]]] = {}
+        if bound_slots is not None:
+            for slot in list(getattr(bound_slots, "slots", []) or []):
+                column = getattr(slot, "column", None)
+                value = getattr(slot, "value", None)
+                if not column or value in (None, ""):
+                    continue
+                slot_groups.setdefault(column, [])
+                if all(str(existing.get("value")) != str(value) for existing in slot_groups[column]):
+                    slot_groups[column].append(
+                        {
+                            "column": column,
+                            "value": value,
+                            "operator": getattr(slot, "operator", "="),
+                            "source": getattr(slot, "source", "rule"),
+                            "confidence": float(getattr(slot, "confidence", 1.0) or 1.0),
+                        }
+                    )
+
+        compare_axis = self._choose_compare_axis(query, slot_groups)
+        if not compare_axis:
+            return {}
+
+        cohorts = slot_groups.get(compare_axis, [])
+        if len(cohorts) < 2:
+            cohorts = self._extract_compare_cohorts_from_query(query, compare_axis)
+        if len(cohorts) < 2:
+            return {}
+
+        shared_constraints = []
+        if bound_slots is not None:
+            for item in list(getattr(bound_slots, "filters", []) or []):
+                if not isinstance(item, dict):
+                    continue
+                if item.get("column") == compare_axis:
+                    continue
+                if item.get("column") and item.get("value") not in (None, ""):
+                    shared_constraints.append(dict(item))
+
+        measure = self._compare_measure(query, hints, compare_axis)
+        return {
+            "compare_axis": compare_axis,
+            "cohorts": [
+                {
+                    "label": str(item.get("value")),
+                    "value": item.get("value"),
+                    "filters": [{"column": compare_axis, "operator": "=", "value": item.get("value")}],
+                    "source": item.get("source", "rule"),
+                    "confidence": item.get("confidence", 1.0),
+                }
+                for item in cohorts
+            ],
+            "shared_constraints": shared_constraints,
+            "measure": measure,
+        }
+
+    @staticmethod
+    def _choose_compare_axis(query: str, slot_groups: dict[str, list[dict[str, Any]]]) -> str | None:
+        lowered = str(query or "").lower()
+        priority = [
+            "RNA Type",
+            "Delivery Material",
+            "Knockdown Efficiency",
+            "Pest Developmental Stage",
+            "Pest Order",
+            "Gene Type",
+            "Target Pest",
+            "Target Gene",
+        ]
+        if not slot_groups:
+            if any(term in lowered for term in ("delivery", "delivery method", "delivery material")):
+                return "Delivery Material"
+            if any(term in lowered for term in ("rna type", "dsrna", "sirna", "mirna", "hprna")):
+                return "RNA Type"
+            if any(term in lowered for term in ("developmental stage", "life stage", "larva", "nymph", "egg", "pupa", "adult")):
+                return "Pest Developmental Stage"
+            if any(term in lowered for term in ("pest order", "order")):
+                return "Pest Order"
+            if any(term in lowered for term in ("gene type", "class", "function")):
+                return "Gene Type"
+            if any(term in lowered for term in ("target pest", "species", "pest")):
+                return "Target Pest"
+            if any(term in lowered for term in ("target gene", "gene")):
+                return "Target Gene"
+            if any(term in lowered for term in ("knockdown efficiency", "efficiency", "effect", "silencing")):
+                return "Knockdown Efficiency"
+            return None
+        if any(term in lowered for term in ("delivery", "delivery method", "delivery material")) and "Delivery Material" in slot_groups:
+            return "Delivery Material"
+        if any(term in lowered for term in ("rna type", "dsrna", "sirna", "mirna", "hprna")) and "RNA Type" in slot_groups:
+            return "RNA Type"
+        if any(term in lowered for term in ("developmental stage", "life stage", "larva", "nymph", "egg", "pupa", "adult")) and "Pest Developmental Stage" in slot_groups:
+            return "Pest Developmental Stage"
+        if any(term in lowered for term in ("pest order", "order")) and "Pest Order" in slot_groups:
+            return "Pest Order"
+        if any(term in lowered for term in ("gene type", "class", "function")) and "Gene Type" in slot_groups:
+            return "Gene Type"
+        if any(term in lowered for term in ("target pest", "species", "pest")) and "Target Pest" in slot_groups:
+            return "Target Pest"
+        if any(term in lowered for term in ("target gene", "gene")) and "Target Gene" in slot_groups:
+            return "Target Gene"
+        for column in priority:
+            if column in slot_groups and len(slot_groups[column]) >= 2:
+                return column
+        return max(slot_groups.items(), key=lambda item: (len(item[1]), item[0]))[0]
+
+    @staticmethod
+    def _extract_compare_cohorts_from_query(query: str, compare_axis: str) -> list[dict[str, Any]]:
+        lowered = str(query or "").lower()
+        if compare_axis == "RNA Type":
+            values = []
+            for value in ("dsRNA", "siRNA", "miRNA", "hpRNA"):
+                if value.lower() in lowered:
+                    values.append(value)
+            seen = []
+            for value in values:
+                if value not in seen:
+                    seen.append(value)
+            return [{"value": value, "source": "query", "confidence": 0.6} for value in seen]
+
+        match = re.search(r"\b([A-Za-z0-9_.-]{2,})\s*(?:vs\.?|versus|compare(?:d)?\s+with|between)\s*([A-Za-z0-9_.-]{2,})\b", lowered, re.IGNORECASE)
+        if match:
+            seen = []
+            for value in (match.group(1).strip(), match.group(2).strip()):
+                if value and value not in seen:
+                    seen.append(value)
+            return [{"value": value, "source": "query", "confidence": 0.5} for value in seen]
+        return []
+
+    @staticmethod
+    def _compare_measure(query: str, hints: dict, compare_axis: str) -> str | None:
+        lowered = str(query or "").lower()
+        if _contains_any(lowered, ("knockdown efficiency", "efficiency", "effect", "silencing")):
+            return "Knockdown Efficiency"
+        if compare_axis in {"RNA Type", "Delivery Material", "Pest Developmental Stage", "Pest Order", "Gene Type", "Target Pest", "Target Gene"}:
+            return "Knockdown Efficiency" if _contains_any(lowered, ("knockdown", "efficiency", "effect")) else None
+        bound_slots = hints.get("bound_slots") or {}
+        efficiency = getattr(bound_slots, "efficiency", None)
+        if isinstance(efficiency, dict) and efficiency.get("column"):
+            return str(efficiency.get("column"))
+        return None
 
     def _fill_constraints(self, ir: SemanticQueryIR, query: str, hints: dict) -> None:
         def add_constraint(name: str, column: str, value, source: str = "rule", role: str = "constraint", operator: str = "=") -> None:

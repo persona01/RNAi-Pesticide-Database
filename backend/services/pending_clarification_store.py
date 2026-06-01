@@ -24,6 +24,10 @@ class PendingClarification:
     created_at: str
     expires_at: str
     status: str = "open"
+    clarification_type: str = "slot"
+    options: list[dict] = field(default_factory=list)
+    selected_value: str | None = None
+    resume_strategy: str = "selected_entity"
     # Multi-task support
     subquestion_id: str | None = None
     pending_slot: str | None = None
@@ -70,6 +74,9 @@ class PendingClarificationStore:
         original_query: str,
         ambiguous_slot: str,
         candidates: list[dict],
+        clarification_type: str = "slot",
+        options: list[dict] | None = None,
+        resume_strategy: str = "selected_entity",
         subquestion_id: str | None = None,
         pending_slot: str | None = None,
         continuation_context: dict | None = None,
@@ -82,6 +89,9 @@ class PendingClarificationStore:
             candidates=candidates,
             created_at=now.isoformat(),
             expires_at=(now + timedelta(seconds=self.ttl_seconds)).isoformat(),
+            clarification_type=clarification_type,
+            options=list(options or []),
+            resume_strategy=resume_strategy,
             subquestion_id=subquestion_id,
             pending_slot=pending_slot or ambiguous_slot,
             continuation_context=dict(continuation_context or {}),
@@ -93,6 +103,14 @@ class PendingClarificationStore:
         item = self._items.get(session_key)
         if not item:
             return None
+        item.status = "resolved"
+        return item
+
+    def resolve_with_choice(self, session_key: str, selected_value: str) -> PendingClarification | None:
+        item = self._items.get(session_key)
+        if not item:
+            return None
+        item.selected_value = selected_value
         item.status = "resolved"
         return item
 

@@ -43,6 +43,12 @@ _COMMON_NON_SPECIES_STARTS = {
     "summary",
     "markdown",
     "pesticide",
+    "why",
+    "explain",
+    "tell",
+    "describe",
+    "discuss",
+    "compare",
 }
 _COMMON_NON_SPECIES_SECONDS = {
     "and",
@@ -137,6 +143,7 @@ class BoundSlots:
     tables: list[str] = field(default_factory=list)
     filters: list[dict] = field(default_factory=list)
     slots: list[BoundSlot] = field(default_factory=list)
+    compare_contract: dict = field(default_factory=dict)
     trusted_species: list[dict] = field(default_factory=list)
     efficiency: dict | None = None
     target_gene: dict | None = None
@@ -148,6 +155,7 @@ class BoundSlots:
             "tables": list(self.tables),
             "filters": list(self.filters),
             "slots": [slot.to_metadata() for slot in self.slots],
+            "compare_contract": dict(self.compare_contract or {}),
             "species": [
                 {
                     "canonical_name": item.get("canonical_name"),
@@ -267,7 +275,29 @@ class TrustedSlotBinder:
         self._bind_schema_backed_slots(bound, query, hints)
         self._bind_context_value_slots(bound, query)
         self._remove_field_value_species_pollution(bound)
-        self._bind_value_slots(bound, hints)
+        compare_mode = self._looks_like_compare_query(query)
+        self._bind_value_slots(bound, hints, compare_mode=compare_mode)
+        if compare_mode:
+            compare_contract = self._capture_compare_contract(bound, query)
+            if compare_contract:
+                bound.compare_contract = compare_contract
+                compare_axis = str(compare_contract.get("compare_axis") or "")
+                compare_values = {
+                    str(item.get("value") or "")
+                    for item in list(compare_contract.get("cohorts") or [])
+                    if isinstance(item, dict)
+                }
+                if compare_axis and compare_values:
+                    bound.slots = [
+                        slot
+                        for slot in bound.slots
+                        if not (slot.column == compare_axis and str(slot.value) in compare_values)
+                    ]
+                    bound.filters = [
+                        item
+                        for item in bound.filters
+                        if not (item.get("column") == compare_axis and str(item.get("value")) in compare_values)
+                    ]
         efficiency = self._selected_efficiency(bound)
         if efficiency:
             bound.efficiency = efficiency
@@ -281,7 +311,97 @@ class TrustedSlotBinder:
         bound.filters = _dedupe_filters(bound.filters)
         return bound
 
-    def _append_slot(self, bound: BoundSlots, slot: BoundSlot) -> None:
+    @staticmethod
+    def _looks_like_compare_query(query: str) -> bool:
+        lowered = str(query or "").lower()
+        return any(
+            token in lowered
+            for token in (
+                "compare",
+                "contrast",
+                "difference",
+                "different from",
+                "different to",
+                "vs",
+                "versus",
+                "between",
+                "among",
+            )
+        )
+
+    def _capture_compare_contract(self, bound: BoundSlots, query: str) -> dict:
+        groups: dict[str, list[BoundSlot]] = {}
+        for slot in bound.slots:
+            if not slot.column or slot.value in (None, ""):
+                continue
+            groups.setdefault(slot.column, [])
+            if all(str(existing.value) != str(slot.value) for existing in groups[slot.column]):
+                groups[slot.column].append(slot)
+
+        compare_axis = self._choose_compare_axis(groups, query)
+        if not compare_axis:
+            return {}
+
+        axis_slots = groups.get(compare_axis, [])
+        if len(axis_slots) < 2:
+            return {}
+
+        shared_constraints = [
+            slot.to_filter()
+            for slot in bound.slots
+            if slot.column != compare_axis and slot.value not in (None, "")
+        ]
+        cohorts = [
+            {
+                "label": str(slot.value),
+                "value": str(slot.value),
+                "filters": [slot.to_filter()],
+                "source": slot.source,
+                "confidence": slot.confidence,
+            }
+            for slot in axis_slots
+        ]
+        return {
+            "compare_axis": compare_axis,
+            "cohorts": cohorts,
+            "shared_constraints": _dedupe_filters(shared_constraints),
+        }
+
+    @staticmethod
+    def _choose_compare_axis(groups: dict[str, list[BoundSlot]], query: str) -> str | None:
+        if not groups:
+            return None
+        lowered = str(query or "").lower()
+        preference = [
+            "RNA Type",
+            "Delivery Material",
+            "Knockdown Efficiency",
+            "Pest Developmental Stage",
+            "Pest Order",
+            "Gene Type",
+            "Target Pest",
+            "Target Gene",
+        ]
+        if "delivery" in lowered and "Delivery Material" in groups:
+            return "Delivery Material"
+        if any(token in lowered for token in ("rna type", "sirna", "dsrna", "mirna", "hprna")) and "RNA Type" in groups:
+            return "RNA Type"
+        if any(token in lowered for token in ("developmental stage", "life stage", "larva", "nymph", "egg", "pupa", "adult")) and "Pest Developmental Stage" in groups:
+            return "Pest Developmental Stage"
+        if any(token in lowered for token in ("pest order", "order")) and "Pest Order" in groups:
+            return "Pest Order"
+        if any(token in lowered for token in ("gene type", "class", "function")) and "Gene Type" in groups:
+            return "Gene Type"
+        if any(token in lowered for token in ("target pest", "species", "pest")) and "Target Pest" in groups:
+            return "Target Pest"
+        if any(token in lowered for token in ("target gene", "gene")) and "Target Gene" in groups:
+            return "Target Gene"
+        for column in preference:
+            if column in groups and len(groups[column]) >= 2:
+                return column
+        return max(groups.items(), key=lambda item: (len(item[1]), item[0]))[0]
+
+    def _append_slot(self, bound: BoundSlots, slot: BoundSlot, compare_mode: bool = False) -> None:
         if not slot.column or (slot.value in (None, "") and slot.operator not in {"IS", "IS NOT"}):
             return
         tables = bound.tables or [None]
@@ -289,7 +409,7 @@ class TrustedSlotBinder:
             return
         if not bound.tables and slot.table_scope:
             bound.tables = list(slot.table_scope)
-        if slot.column in _EFFICIENCY_COLUMNS:
+        if slot.column in _EFFICIENCY_COLUMNS and not compare_mode:
             if slot.source == "value_index" and any(
                 item.source == "schema_field_pattern"
                 and item.column not in _EFFICIENCY_COLUMNS
@@ -320,7 +440,7 @@ class TrustedSlotBinder:
         bound.filters.append(slot.to_filter())
         bound.provenance.append({"slot": slot.column, "source": slot.source, "value": slot.value})
 
-    def _bind_value_slots(self, bound: BoundSlots, hints: dict) -> None:
+    def _bind_value_slots(self, bound: BoundSlots, hints: dict, compare_mode: bool = False) -> None:
         mappings = hints.get("value_mappings") or []
         canonical_order = {"High": 0, "Medium": 1, "Low": 2, "N/A": 3}
         candidates = [
@@ -340,7 +460,9 @@ class TrustedSlotBinder:
             column = item.get("column")
             value = item.get("value")
             if column in _EFFICIENCY_COLUMNS:
-                if value not in canonical_order or seen_efficiency:
+                if value not in canonical_order:
+                    continue
+                if seen_efficiency and not compare_mode:
                     continue
                 seen_efficiency = True
             self._append_slot(
@@ -353,6 +475,7 @@ class TrustedSlotBinder:
                     confidence=float(item.get("score") or 0.9),
                     slot_type=_slot_type_for_column(column),
                 ),
+                compare_mode=compare_mode,
             )
 
     def _bind_schema_backed_slots(self, bound: BoundSlots, query: str, hints: dict) -> None:
@@ -497,6 +620,7 @@ class TrustedSlotBinder:
                     confidence=0.9,
                     slot_type=slot_type,
                 ),
+                compare_mode=compare_mode,
             )
 
     @staticmethod

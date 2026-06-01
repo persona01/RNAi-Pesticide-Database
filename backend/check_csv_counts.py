@@ -2,7 +2,7 @@ import pandas as pd
 import os
 
 files = ['SIGS_update_1.csv', 'HIGS_update_1.csv', 'MIGS_update_1.csv', 'OTHERS_update_1.csv']
-data_dir = '../public/data'
+data_dir = 'outer_reference/data'
 
 for f in files:
     path = os.path.join(data_dir, f)
