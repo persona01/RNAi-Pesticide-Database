@@ -102,7 +102,7 @@ def ensure_search_index_schema(conn) -> None:
         f"""
         CREATE TABLE IF NOT EXISTS {quote_identifier(SEARCH_INDEX_TABLE)} (
             {quote_identifier("table_name")} TEXT NOT NULL,
-            {quote_identifier("row_id")} INTEGER NOT NULL,
+            {quote_identifier("row_id")} TEXT NOT NULL,
             {quote_identifier("column_name")} TEXT NOT NULL,
             {quote_identifier("display_value")} TEXT NOT NULL,
             {quote_identifier("normalized_value")} TEXT NOT NULL,

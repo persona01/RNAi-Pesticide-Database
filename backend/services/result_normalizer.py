@@ -4,6 +4,7 @@ Supports multi-sub-task result normalization with per-subtask metadata.
 """
 
 from .searchable_focus import SearchableFocusBuilder
+from .result_digest import ResultDigest
 
 
 class ResultNormalizer:
@@ -17,6 +18,11 @@ class ResultNormalizer:
         task_type = str(plan.get("task_type", "")).lower()
         truncated = bool(query_limit) and task_type not in {"count"} and tool_result.row_count >= int(query_limit)
         searchable_focus = self._focus_builder.build(plan)
+        try:
+            digest = ResultDigest.compute(tool_result, task_type, plan)
+        except Exception:
+            digest = None
+
         return {
             "question": question,
             "task_type": plan.get("task_type", ""),
@@ -32,7 +38,8 @@ class ResultNormalizer:
             "query_limit": query_limit,
             "columns": tool_result.columns,
             "rows": rows,
-            "sample_rows": rows[:10],
+            "sample_rows": digest.sample_rows if digest else rows[:10],
+            "digest": digest.to_compact_dict() if digest else None,
             "row_count": tool_result.row_count,
             "empty_result": not rows,
             "truncated": truncated,

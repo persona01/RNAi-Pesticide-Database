@@ -77,4 +77,43 @@ class ScopeResolver:
                 provenance=[{"source": "evidence_scope_rule", "value": "all_rnai_method_tables"}],
             )
 
+        # Path A: RNAi method term alone (without pest entity) implies all tables.
+        if contains_any(query, CROSS_METHOD_TERMS):
+            return ScopeResolution(
+                tables=list(DEFAULT_RESEARCH_TABLES),
+                reason="method_term_implies_all_tables",
+                confidence=0.85,
+                provenance=[{"source": "cross_method_terms", "value": "all_rnai_method_tables"}],
+            )
+
+        # Path B: Reverse-lookup from index_candidates table_scope.
+        index_candidates = hints.get("index_candidates") or []
+        candidate_tables: set[str] = set()
+        for candidate in index_candidates:
+            for table in candidate.get("table_scope") or []:
+                if str(table).strip().lower() in VALID_TABLES:
+                    candidate_tables.add(str(table).strip().lower())
+        if candidate_tables:
+            resolved = ordered_research_tables(sorted(candidate_tables))
+            return ScopeResolution(
+                tables=resolved,
+                reason="index_candidate_table_scope",
+                confidence=0.80,
+                provenance=[{"source": "index_candidates", "value": resolved}],
+            )
+
+        # Path C: Generic data-access terms imply all tables.
+        _GENERIC_DATA_TERMS = (
+            "records", "record", "database", "all entries", "entries",
+            "species", "all data", "all records", "all species",
+            "记录", "数据库", "所有", "物种",
+        )
+        if contains_any(query, _GENERIC_DATA_TERMS):
+            return ScopeResolution(
+                tables=list(DEFAULT_RESEARCH_TABLES),
+                reason="generic_data_access",
+                confidence=0.70,
+                provenance=[{"source": "generic_terms", "value": "all_rnai_method_tables"}],
+            )
+
         return ScopeResolution()

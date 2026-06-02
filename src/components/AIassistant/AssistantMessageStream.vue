@@ -143,7 +143,54 @@
             </button>
           </div>
 
-          <div v-if="msg.clarificationOptions?.length" class="clarification-block">
+          <div v-if="msg.suggestionGroups?.length" class="clarification-suggestions">
+            <div class="suggestion-groups-row">
+              <div v-for="group in msg.suggestionGroups" :key="group.label" class="suggestion-group">
+                <div class="suggestion-group-label">{{ group.label }}</div>
+                <div class="suggestion-group-chips">
+                  <button
+                    v-for="s in group.suggestions"
+                    :key="s"
+                    type="button"
+                    class="clarification-chip"
+                    :disabled="loading"
+                    @click="$emit('answer-clarification', s)"
+                  >
+                    {{ s }}
+                  </button>
+                  <button
+                    v-if="customizingGroup !== group.label"
+                    type="button"
+                    class="clarification-chip customize-chip"
+                    :disabled="loading"
+                    @click="startCustomize(group.label)"
+                  >
+                    Customize
+                  </button>
+                  <div v-else class="customize-input-row">
+                    <input
+                      ref="customizeInputRef"
+                      v-model="customQuery"
+                      class="customize-input"
+                      placeholder="Type your answer..."
+                      :disabled="loading"
+                      @keyup.enter="submitCustom(group.label)"
+                    />
+                    <button
+                      type="button"
+                      class="customize-submit-btn"
+                      :disabled="loading || !customQuery.trim()"
+                      @click="submitCustom(group.label)"
+                    >
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-else-if="msg.clarificationOptions?.length" class="clarification-block">
             <button
               v-for="option in msg.clarificationOptions"
               :key="option.value"
@@ -187,7 +234,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import { parseMessageContent } from 'src/components/AIassistant/assistantResponseAdapter.js'
 
@@ -214,9 +261,28 @@ defineProps({
   },
 })
 
-defineEmits(['use-suggestion', 'retry', 'open-routing-intents', 'open-ai-context-table', 'ask-followup', 'answer-clarification'])
+const emit = defineEmits(['use-suggestion', 'retry', 'open-routing-intents', 'open-ai-context-table', 'ask-followup', 'answer-clarification', 'customize-clarification'])
 
 const scrollContainer = ref(null)
+const customizingGroup = ref(null)
+const customQuery = ref('')
+const customizeInputRef = ref(null)
+
+const startCustomize = (label) => {
+  customizingGroup.value = label
+  customQuery.value = ''
+  nextTick(() => {
+    customizeInputRef.value?.focus?.()
+  })
+}
+
+const submitCustom = (label) => {
+  const value = customQuery.value.trim()
+  if (!value) return
+  emit('customize-clarification', { value, groupLabel: label })
+  customizingGroup.value = null
+  customQuery.value = ''
+}
 
 const tableColumns = (columns = []) => columns.map((column) => ({
   name: column,
@@ -543,6 +609,96 @@ defineExpose({ scrollToBottom })
   transform: translateY(-1px);
   border-color: #86ad88;
   background: #e2f0e2;
+}
+
+.clarification-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggestion-groups-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.suggestion-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.suggestion-group-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2e7d32;
+  letter-spacing: 0.02em;
+}
+
+.suggestion-group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.customize-chip {
+  border-style: dashed;
+  border-color: #c4d8c5;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.customize-chip:hover:not(:disabled) {
+  border-color: #86ad88;
+  background: #f0f7f0;
+  color: #374151;
+}
+
+.customize-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.customize-input {
+  border: 1px solid #b8ceb9;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.86rem;
+  outline: none;
+  min-width: 140px;
+  background: #fff;
+  color: #111827;
+  transition: border-color 0.18s ease;
+}
+
+.customize-input:focus {
+  border-color: #2e7d32;
+}
+
+.customize-submit-btn {
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid #2e7d32;
+  border-radius: 999px;
+  background: #2e7d32;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background 0.18s ease;
+}
+
+.customize-submit-btn:hover:not(:disabled) {
+  background: #1b5e20;
+}
+
+.customize-submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .clarification-chip:disabled {

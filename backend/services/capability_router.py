@@ -31,6 +31,13 @@ class CapabilityDecision:
     requires_sql: bool = False
     tables: list[str] = field(default_factory=list)
     evidence: list[dict] = field(default_factory=list)
+    operations: list[str] = field(default_factory=list)
+    relations: list[dict] = field(default_factory=list)
+    question_type: str = ""
+    fields: list[str] = field(default_factory=list)
+    entities: list[str] = field(default_factory=list)
+    values: list[str] = field(default_factory=list)
+    requested_outputs: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -532,6 +539,13 @@ class CapabilityRouter:
             requires_sql=capability == "database_query",
             tables=tables,
             evidence=evidence,
+            operations=[item.value for item in frame.operations],
+            relations=list(frame.relations),
+            question_type=(frame.structured_signals or {}).get("question_type", ""),
+            fields=[item.value for item in frame.fields],
+            entities=[item.value for item in frame.entities],
+            values=[item.value for item in frame.values],
+            requested_outputs=[item.value for item in frame.requested_outputs],
         )
 
     def _apply_compatibility_decision(
@@ -548,6 +562,13 @@ class CapabilityRouter:
             if not has_blocking_ambiguity and fallback.capability == "database_query":
                 decision.evidence.append({"type": "compatibility_override", "value": fallback.reason})
                 fallback.evidence = decision.evidence
+                fallback.operations = decision.operations
+                fallback.relations = decision.relations
+                fallback.question_type = decision.question_type
+                fallback.fields = decision.fields
+                fallback.entities = decision.entities
+                fallback.values = decision.values
+                fallback.requested_outputs = decision.requested_outputs
                 return fallback
             return decision
 
@@ -556,6 +577,13 @@ class CapabilityRouter:
         if decision.capability == "concept_answer" and fallback.capability == "database_query":
             decision.evidence.append({"type": "compatibility_override", "value": fallback.reason})
             fallback.evidence = decision.evidence
+            fallback.operations = decision.operations
+            fallback.relations = decision.relations
+            fallback.question_type = decision.question_type
+            fallback.fields = decision.fields
+            fallback.entities = decision.entities
+            fallback.values = decision.values
+            fallback.requested_outputs = decision.requested_outputs
             return fallback
 
         if decision.capability == "database_query":

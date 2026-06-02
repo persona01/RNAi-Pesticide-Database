@@ -1,4 +1,4 @@
-"""Resolve a routed query to a database result shape.
+﻿"""Resolve a routed query to a database result shape.
 
 Capability routing decides whether a request belongs to SQL, navigation, or
 conceptual answering. This module only chooses the SQL/result shape for routed
@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from .ai_indexes._common import normalize_text
+from .pipeline_context import PipelineContext
 from .lexical_rules import (
     EVIDENCE_EFFECT_TERMS,
     EVIDENCE_METHOD_TERMS,
@@ -162,15 +163,114 @@ class QueryShapeResolver:
         self.entity_index = entity_index
         self.value_index = value_index
 
-    def resolve(self, query: str, hints: dict | None = None) -> ShapeResult:
+    def resolve(self, query: str, hints: dict | None = None, *, ctx: PipelineContext | None = None) -> ShapeResult:
         if not query or not str(query).strip():
             return ShapeResult(operation=Operation.CLARIFY, reason="empty query", suggested_output_mode="answer")
 
         hints = hints or {}
-        tables = _extract_tables(query) or list(hints.get("table_hints") or [])
+        # PipelineContext takes precedence when provided.
+        if ctx is not None:
+            table_hints = ctx.retrieval.table_hints
+            capability_name = ctx.decision.capability if ctx.decision else ""
+            frame_operations = set(ctx.signals.frame_operations)
+            frame_relations = ctx.signals.frame_relations
+            frame_question_type = ctx.signals.frame_question_type
+        else:
+            table_hints = list(hints.get("table_hints") or [])
+            capability_name = getattr(hints.get("capability_result"), "capability", "")
+            frame_operations = set(hints.get("frame_operations", []))
+            frame_relations = hints.get("frame_relations", [])
+            frame_question_type = hints.get("frame_question_type", "")
+
+        tables = _extract_tables(query) or table_hints
         qnorm = _compact(query).lower()
         lowered = str(query or "").lower()
-        capability_name = getattr(hints.get("capability_result"), "capability", "")
+
+        # ===== Fast path: use SemanticFrame operations/relations =====
+
+        if frame_operations and tables:
+            if "count" in frame_operations:
+                return ShapeResult(
+                    operation=Operation.COUNT, tables=tables, confidence=0.85,
+                    reason="frame_operation=count",
+                    suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
+                    suggested_limit=1, suggested_output_mode="single_value",
+                )
+            if "compare" in frame_operations:
+                return ShapeResult(
+                    operation=Operation.COMPARE, tables=tables, confidence=0.85,
+                    reason="frame_operation=compare",
+                )
+            if "rank" in frame_operations:
+                return ShapeResult(
+                    operation=Operation.RANK, tables=tables, confidence=0.85,
+                    reason="frame_operation=rank",
+                    suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
+                    suggested_group_by=["Gene Type"],
+                    suggested_order_by=[{"column": "count", "direction": "DESC"}],
+                    suggested_limit=10,
+                )
+            if "distribution" in frame_operations:
+                return ShapeResult(
+                    operation=Operation.DISTRIBUTION, tables=tables, confidence=0.85,
+                    reason="frame_operation=distribution",
+                    suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
+                    suggested_group_by=["Gene Type"],
+                    suggested_order_by=[{"column": "count", "direction": "DESC"}],
+                )
+            if "correlate" in frame_operations:
+                return ShapeResult(
+                    operation=Operation.COMPARE, tables=tables, confidence=0.8,
+                    reason="frame_operation=correlate",
+                )
+
+        if frame_operations:
+            if "navigate" in frame_operations:
+                return ShapeResult(
+                    operation=Operation.NAVIGATE, tables=tables, confidence=0.9,
+                    reason="frame_operation=navigate",
+                )
+            if "explain" in frame_operations and not tables:
+                return ShapeResult(
+                    operation=Operation.EXPLAIN, tables=[], confidence=0.85,
+                    reason="frame_operation=explain",
+                    suggested_output_mode="answer",
+                )
+
+        # When frame_operations is known but tables are not yet resolved,
+        # capture the intended operation so downstream table resolution can
+        # still produce a valid skeleton.
+        shape_hint_op = None
+        if frame_operations and not tables:
+            if "count" in frame_operations:
+                shape_hint_op = Operation.COUNT
+            elif "compare" in frame_operations or "correlate" in frame_operations:
+                shape_hint_op = Operation.COMPARE
+            elif "rank" in frame_operations:
+                shape_hint_op = Operation.RANK
+            elif "distribution" in frame_operations:
+                shape_hint_op = Operation.DISTRIBUTION
+            elif "list" in frame_operations:
+                shape_hint_op = Operation.LIST
+
+        # Relations as supplementary signal
+        if frame_relations and tables:
+            relation_types = {r.get("relation") for r in frame_relations}
+            if "compared_to" in relation_types:
+                return ShapeResult(
+                    operation=Operation.COMPARE, tables=tables, confidence=0.8,
+                    reason="frame_relation=compared_to",
+                )
+            if "ranked_by" in relation_types:
+                return ShapeResult(
+                    operation=Operation.RANK, tables=tables, confidence=0.8,
+                    reason="frame_relation=ranked_by",
+                    suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
+                    suggested_order_by=[{"column": "count", "direction": "DESC"}],
+                    suggested_limit=10,
+                )
+        # ===== End fast path =====
+
 
         if not re.search(r"[\w\u4e00-\u9fff]", query or ""):
             return ShapeResult(operation=Operation.CLARIFY, tables=tables, reason="empty or punctuation-only query", suggested_output_mode="answer")
@@ -319,6 +419,33 @@ class QueryShapeResolver:
                 reason="list shape",
                 suggested_select=list(_DEFAULT_SELECT),
                 suggested_group_by=[_list_group_by(qnorm)] if list_signal else [],
+            )
+
+        # If we captured a shape hint from frame_operations, use it.
+        if shape_hint_op is not None:
+            hint_aggs = []
+            hint_group = []
+            hint_order = []
+            hint_limit = None
+            if shape_hint_op == Operation.COUNT:
+                hint_aggs = [{"function": "COUNT", "column": "*", "alias": "count"}]
+                hint_limit = 1
+            elif shape_hint_op in (Operation.RANK, Operation.DISTRIBUTION):
+                hint_aggs = [{"function": "COUNT", "column": "*", "alias": "count"}]
+                hint_group = ["Gene Type"]
+                hint_order = [{"column": "count", "direction": "DESC"}]
+                if shape_hint_op == Operation.RANK:
+                    hint_limit = 10
+            elif shape_hint_op == Operation.COMPARE:
+                hint_aggs = [{"function": "COUNT", "column": "*", "alias": "count"}]
+                hint_group = ["RNA Type"]
+            return ShapeResult(
+                operation=shape_hint_op, tables=tables, confidence=0.70,
+                reason="frame_operation_hint",
+                suggested_aggregations=hint_aggs,
+                suggested_group_by=hint_group,
+                suggested_order_by=hint_order,
+                suggested_limit=hint_limit,
             )
 
         return ShapeResult(operation=Operation.UNKNOWN, tables=tables, reason="no database shape matched")

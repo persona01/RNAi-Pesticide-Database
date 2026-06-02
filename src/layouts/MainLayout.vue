@@ -48,7 +48,7 @@
                 <q-item clickable to="/vigs">
                   <q-item-section>VIGS</q-item-section>
                 </q-item>
-                <q-item clickable to="/potential-target-genes">
+                <q-item clickable to="/others">
                   <q-item-section>Others</q-item-section>
                 </q-item>
               </q-list>

@@ -24,10 +24,6 @@ class SqlBuilder:
         params = []
         if compare_contract.get("cohorts") and compare_contract.get("compare_axis"):
             sql = self._build_compare_query(tables, columns, filters, compare_contract, params)
-            limit = plan.get("limit")
-            if limit is not None:
-                sql += " LIMIT %s"
-                params.append(limit)
             return sql, params
 
         multi_table = len(tables) > 1
@@ -38,10 +34,6 @@ class SqlBuilder:
         else:
             sql = self._build_flat_query(tables, columns, aggregates, group_by, order_by, filters, distinct, params)
 
-        limit = plan.get("limit")
-        if limit is not None:
-            sql += " LIMIT %s"
-            params.append(limit)
         return sql, params
 
     def _build_flat_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):

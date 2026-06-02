@@ -111,10 +111,10 @@ const routes = [
         meta: { title: 'VIGS Detail', showMenu: false },
       },
 
-      // Potential Target Genes page
+      // OTHERS page
       {
-        path: 'potential-target-genes',
-        name: 'potential-target-genes',
+        path: 'others',
+        name: 'others',
         component: OthersSearchPage,
         meta: {
           title: 'Others',

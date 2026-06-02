@@ -146,7 +146,7 @@
 <script setup>
 const metrics = [
   { value: '7,329+', label: 'running records', note: 'SIGS, HIGS, MIGS, and Others tables in current status' },
-  { value: '5', label: 'RNAi method views', note: 'SIGS, HIGS, MIGS, VIGS, and potential target genes' },
+  { value: '5', label: 'RNAi method views', note: 'SIGS, HIGS, MIGS, VIGS, and OTHERS' },
   { value: '76+', label: 'pest species', note: 'coverage across major agricultural pest groups' },
   { value: 'CSV/XLSX', label: 'export formats', note: 'download filtered search results for reuse' },
 ]
@@ -177,7 +177,7 @@ const modules = [
     description: 'Records for viral-vector RNA delivery, including virus, vector, target pest, target gene, and silencing outcome fields.',
   },
   {
-    title: 'Potential Target Genes',
+    title: 'OTHERS',
     subtitle: 'Other RNAi application methods',
     icon: 'travel_explore',
     description: 'Records covering injection, feeding, soaking, and other experimental routes that support target discovery and candidate prioritization.',

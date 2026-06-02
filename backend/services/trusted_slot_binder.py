@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass, field
 
 from .ai_indexes.shared import get_shared_schema_index
+from .pipeline_context import PipelineContext
 
 
 _LATIN_SPECIES_RE = re.compile(r"^[A-Z][a-z]{2,}\s+[a-z][a-z-]{2,}$")
@@ -254,8 +255,13 @@ class TrustedSlotBinder:
     def __init__(self, schema_index=None):
         self.schema_index = schema_index or get_shared_schema_index()
 
-    def bind(self, query: str, hints: dict | None = None, capability=None) -> BoundSlots:
+    def bind(self, query: str, hints: dict | None = None, capability=None, *, ctx: PipelineContext | None = None) -> BoundSlots:
         hints = hints or {}
+        # PipelineContext takes precedence when provided.
+        if ctx is not None:
+            hints = ctx.to_hints()
+            if capability is None:
+                capability = ctx.decision
         tables = list(getattr(capability, "tables", None) or hints.get("table_hints") or [])
         bound = BoundSlots(tables=tables)
 

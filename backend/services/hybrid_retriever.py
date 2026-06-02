@@ -17,6 +17,7 @@ from .ai_indexes.shared import (
     get_shared_value_index,
 )
 from .capability_router import CapabilityRouter
+from .pipeline_context import PipelineContext
 from .query_surface import normalize_query_surface
 from .trusted_slot_binder import IndexCandidate
 
@@ -69,6 +70,25 @@ _PRODUCT_HELP_TERMS = (
     "\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
     "\u54ea\u4e9b\u95ee\u9898\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
 )
+
+
+_EFFICIENCY_CONTEXT_TERMS = frozenset({
+    "efficiency", "knockdown", "silencing", "interference",
+    "efficacy", "rna", "rnai", "phenotype",
+    "效率", "沉默", "干扰", "表型",
+})
+
+
+def _has_efficiency_context(query, value):
+    q = (query or "").lower()
+    v = (value or "").lower()
+    idx = q.find(v)
+    if idx < 0:
+        return False
+    start = max(0, idx - 30)
+    end = min(len(q), idx + len(v) + 30)
+    window = q[start:end]
+    return any(term in window for term in _EFFICIENCY_CONTEXT_TERMS)
 
 
 def _alias_matches_query(query: str, alias: str) -> bool:
@@ -172,8 +192,9 @@ class HybridRetriever:
             value_mappings.append({"column": column, "value": candidate["canonical_value"], "matched_alias": candidate.get("matched_alias")})
 
         for canonical in ("High", "Medium", "Low"):
-            if canonical.lower() in lowered and not any(item["value"] == canonical for item in value_mappings):
-                value_mappings.append({"column": "Knockdown Efficiency", "value": canonical})
+            if canonical.lower() in lowered and _has_efficiency_context(hint_query, canonical):
+                if not any(item["value"] == canonical for item in value_mappings):
+                    value_mappings.append({"column": "Knockdown Efficiency", "value": canonical})
 
         index_candidates = []
         for item in schema_matches:
@@ -196,15 +217,28 @@ class HybridRetriever:
             "query_surface": surface.to_metadata(),
         }
 
-    def retrieve(self, query: str, intent: IntentRoute, hints: dict):
+    def extract_ctx(self, query: str, include_patterns: bool = True) -> PipelineContext:
+        """Convenience wrapper that returns a PipelineContext instead of a dict."""
+        hints = self.extract_hints(query, include_patterns=include_patterns)
+        return PipelineContext.from_hints(query, hints)
+
+    def retrieve(self, query: str, intent: IntentRoute, hints: dict, *, ctx: PipelineContext | None = None):
         table_columns = self.schema_index.table_columns
-        schema_matches = hints.get("schema_matches") or self.schema_index.search(query, top_k=12)
-        entity_hints = hints.get("entity_hints") or self.entity_index.extract_hints(query)
-        gene_candidates = hints.get("gene_candidates") or self.gene_index.search(query, top_k=8)
-        pattern_candidates = hints.get("pattern_candidates") or []
+        # PipelineContext takes precedence when provided.
+        if ctx is not None:
+            schema_matches = ctx.retrieval.schema_matches or self.schema_index.search(query, top_k=12)
+            entity_hints = ctx.retrieval.entity_hints or self.entity_index.extract_hints(query)
+            gene_candidates = ctx.retrieval.gene_candidates or self.gene_index.search(query, top_k=8)
+            pattern_candidates = list(ctx.retrieval.pattern_candidates)
+            value_mappings = ctx.retrieval.value_mappings or self.value_index.search(query, top_k=12)
+        else:
+            schema_matches = hints.get("schema_matches") or self.schema_index.search(query, top_k=12)
+            entity_hints = hints.get("entity_hints") or self.entity_index.extract_hints(query)
+            gene_candidates = hints.get("gene_candidates") or self.gene_index.search(query, top_k=8)
+            pattern_candidates = hints.get("pattern_candidates") or []
+            value_mappings = hints.get("value_mappings") or self.value_index.search(query, top_k=12)
         if intent == IntentRoute.QUERY and not pattern_candidates:
             pattern_candidates = self.query_pattern_index.search(query, top_k=5, intent=intent.value)
-        value_mappings = hints.get("value_mappings") or self.value_index.search(query, top_k=12)
 
         context = {
             "schema_fields": [
@@ -218,7 +252,7 @@ class HybridRetriever:
             "value_mappings": value_mappings,
             "frontend_actions": [
                 {"action": "open_table", "route": route}
-                for route in ("sigs", "higs", "migs", "vigs", "potential-target-genes")
+                for route in ("sigs", "higs", "migs", "vigs", "others")
             ],
         }
         if intent == IntentRoute.HELP:

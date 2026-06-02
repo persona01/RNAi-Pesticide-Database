@@ -7,6 +7,7 @@ from TrustedSlotBinder.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
@@ -105,15 +106,72 @@ _FIELD_ALIASES = {
     "表型效率": "RNAi Efficiency on Phenotype",
 }
 _OPERATION_TERMS = {
-    "list": ("which", "what", "list", "show", "find", "tell me", "records", "entries", "rows", "哪些", "哪几个", "哪种", "哪类", "列出", "展示", "显示", "查询", "查找", "找出"),
-    "count": ("how many", "count", "number of", "total", "多少", "数量", "总数", "有几个"),
-    "compare": ("compare", "versus", " vs ", "different from", "than", "between", "among", "比较", "对比", "差异", "之间"),
-    "distribution": ("vary", "variation", "distributed", "distribution", "breakdown", "across", "by ", "变化", "分布", "分布情况", "按", "在不同"),
-    "rank": ("most", "best", "highest", "strongest", "top", "rank", "effective", "promising", "最高", "最强", "最佳", "最有效"),
-    "explain": ("why", "explain", "justify", "support", "contradict", "suggest", "tell us", "什么是", "是什么意思", "为什么", "解释", "说明", "原理"),
-    "correlate": ("affect", "associated", "correspond", "matter", "influence", "relationship", "有关系", "影响", "相关", "作用", "关联"),
-    "navigate": ("open", "go to", "jump to", "take me to", "打开", "跳转", "前往", "进入"),
-    "product_help": ("how do i", "how can i", "how should i", "where can i", "can i export", "download", "filter the table", "filter by", "search page", "page not show", "not show", "after i filter", "in the interface", "怎么筛选", "怎么导出", "如何筛选", "如何导出", "应该怎么搜", "筛选后", "怎么下载", "在页面上", "搜索页", "没有显示", "界面", "does this interface", "how can i sort", "how do i filter", "how do i copy", "where do i set", "why does the filter", "column pinning", "table is blank", "dataset view disappeared"),
+    "list": (
+        "which", "what", "list", "show", "find", "tell me", "records", "entries", "rows",
+        "哪些", "哪几个", "哪种", "哪类", "列出", "展示", "显示", "查询", "查找", "找出",
+        "give me", "get", "retrieve", "fetch", "display", "pull up", "look up",
+        "bring up", "search for", "select", "return", "browse",
+        "给我", "获取", "检索", "拉取", "查看", "浏览", "搜一下", "找一下", "看看",
+    ),
+    "count": (
+        "how many", "count", "number of", "total",
+        "多少", "数量", "总数", "有几个",
+        "how much data", "what is the number", "how many records",
+        "what's the total", "quantity of", "amount of",
+        "有多少", "总共", "共计", "计数", "统计数量", "总共有多少", "几条",
+    ),
+    "compare": (
+        "compare", "versus", " vs ", "different from", "than", "between", "among",
+        "比较", "对比", "差异", "之间",
+        "contrast", "differ", "which one is better", "which is stronger",
+        "relative to", "as opposed to", "in comparison",
+        "相比", "对照", "区别", "差别", "哪个更好", "哪个更强", "哪个更高",
+    ),
+    "distribution": (
+        "vary", "variation", "distributed", "distribution", "breakdown", "across", "by ",
+        "变化", "分布", "分布情况", "按", "在不同",
+        "spread", "pattern", "grouped by", "per category", "by type",
+        "how does it vary", "split by", "segmented by",
+        "各类", "分组", "分类型", "按照类别", "按类", "各类别",
+    ),
+    "rank": (
+        "most", "best", "highest", "strongest", "top", "rank", "effective", "promising",
+        "最高", "最强", "最佳", "最有效",
+        "top N", "leading", "dominant", "top-ranked", "greatest",
+        "which has the most", "which has the highest", "order by",
+        "排名", "排在前", "最多的", "最高的", "最厉害的", "排名第一",
+    ),
+    "explain": (
+        "why", "explain", "justify", "support", "contradict", "suggest", "tell us",
+        "什么是", "是什么意思", "为什么", "解释", "说明", "原理",
+        "what does this mean", "help me understand", "describe",
+        "elaborate on", "clarify", "what is the reason",
+        "帮我理解", "阐述", "详述", "原因", "怎么回事", "如何理解",
+    ),
+    "correlate": (
+        "affect", "associated", "correspond", "matter", "influence", "relationship",
+        "有关联", "影响", "相关", "作用", "关联",
+        "linked to", "connected with", "dependent on", "correlate",
+        "tied to", "related to", "impact on",
+        "联系", "关系", "取决于", "有关", "相关性", "影响因素",
+    ),
+    "navigate": (
+        "open", "go to", "jump to", "take me to",
+        "打开", "跳转", "前往", "进入",
+        "navigate to", "switch to", "show me the page",
+        "切换到", "转到", "去到", "页面",
+    ),
+    "product_help": (
+        "how do i", "how can i", "how should i", "where can i", "can i export", "download",
+        "filter the table", "filter by", "search page", "page not show", "not show",
+        "after i filter", "in the interface",
+        "怎么筛选", "怎么导出", "如何筛选", "如何导出",
+        "应该怎么搜", "筛选后", "怎么下载", "在页面上",
+        "搜索页", "没有显示", "界面",
+        "does this interface", "how can i sort", "how do i filter", "how do i copy",
+        "where do i set", "why does the filter", "column pinning", "table is blank",
+        "dataset view disappeared",
+    ),
 }
 _PURE_CONCEPT_PATTERNS = (
     r"\bwhat\s+(?:does|is|are)\b",
@@ -375,10 +433,14 @@ def _match_text(text: str, term: str) -> bool:
         return False
     if re.search(r"[\u4e00-\u9fff]", term):
         return term in str(text or "")
-    pattern = term.replace(" ", "")
+    # Short words (<=4 chars): use word-boundary matching to prevent substring false positives
+    if " " not in term.strip():
+        pattern = r'(?<![a-z])' + re.escape(term.strip()) + r'(?![a-z])'
+        return bool(re.search(pattern, str(text or "").lower()))
+    # Longer terms: keep existing logic
     compact = _compact(text)
     lowered = f" {str(text or '').lower()} "
-    return term in lowered or pattern in compact
+    return term in lowered or term.replace(" ", "") in compact
 
 
 def _has_any_text(text: str, terms: tuple[str, ...]) -> bool:
@@ -403,6 +465,64 @@ def _has_any(text: str, terms: tuple[str, ...]) -> bool:
     return any(term in lowered or term.replace(" ", "") in compact for term in terms)
 
 
+_LLM_OPERATION_TIMEOUT = 3
+_LLM_OPERATION_CACHE: dict[str, dict] = {}
+
+_LLM_OPERATION_SYSTEM_PROMPT = """You are an operation classifier. Given a user query, classify it into exactly ONE of these operations:
+- list: user wants to see specific records/entries
+- count: user wants a numeric count
+- compare: user wants to compare two or more things
+- distribution: user wants to see how data is spread across categories
+- rank: user wants to see top/best/most items
+- explain: user wants an explanation or concept answer
+- correlate: user wants to know relationships between variables
+- navigate: user wants to open a page
+- product_help: user wants help using the interface
+Return ONLY valid JSON: {"operation": "<one of the above>", "confidence": 0.0-1.0}
+Do NOT invent new operation types. Pick only from the list above."""
+
+
+def _llm_classify_operation(query: str) -> dict | None:
+    """Lightweight LLM call to classify operation when keywords miss.
+
+    Returns {"operation": str, "confidence": float} or None on failure.
+    Constrained to predefined operations only.
+    """
+    cache_key = normalize_text(query).replace(" ", "")
+    if cache_key in _LLM_OPERATION_CACHE:
+        return _LLM_OPERATION_CACHE[cache_key]
+    try:
+        import requests as _requests
+        from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
+        response = _requests.post(
+            f"{DEEPSEEK_API_BASE.rstrip('/')}/chat/completions",
+            headers={"Authorization": f"Bearer {DEEPSEEK_API_KEY}", "Content-Type": "application/json"},
+            json={
+                "model": DEEPSEEK_MODEL,
+                "messages": [
+                    {"role": "system", "content": _LLM_OPERATION_SYSTEM_PROMPT},
+                    {"role": "user", "content": query},
+                ],
+                "temperature": 0.0,
+                "max_tokens": 30,
+                "response_format": {"type": "json_object"},
+            },
+            timeout=_LLM_OPERATION_TIMEOUT,
+        )
+        data = response.json()
+        content = data["choices"][0]["message"]["content"]
+        result = json.loads(content)
+        valid_operations = set(_OPERATION_TERMS.keys())
+        operation = result.get("operation", "")
+        if operation not in valid_operations:
+            return None
+        confidence = min(1.0, max(0.0, float(result.get("confidence", 0.5))))
+        _LLM_OPERATION_CACHE[cache_key] = {"operation": operation, "confidence": confidence}
+        return _LLM_OPERATION_CACHE[cache_key]
+    except Exception:
+        return None
+
+
 def _match_operation_terms(query: str) -> list[FrameItem]:
     lowered = f" {str(query or '').lower()} "
     operations: list[FrameItem] = []
@@ -410,6 +530,16 @@ def _match_operation_terms(query: str) -> list[FrameItem]:
         matched = [term.strip() for term in terms if _match_text(query, term)]
         if matched:
             operations.append(FrameItem(operation, "surface_rule", 0.82, metadata={"matched_terms": matched[:5]}))
+    # When keywords miss, conditionally trigger lightweight LLM classification
+    if not operations:
+        llm_result = _llm_classify_operation(query)
+        if llm_result and llm_result["confidence"] >= 0.6:
+            operations.append(FrameItem(
+                llm_result["operation"],
+                "llm_classifier",
+                llm_result["confidence"],
+                metadata={"source": "llm_fallback"},
+            ))
     return operations
 
 
@@ -467,6 +597,10 @@ def _extract_relations(query: str, fields: list[FrameItem]) -> list[dict[str, An
         ("associated_with", ("associated with", "correspond", "linked to")),
         ("compared_to", (" vs ", "versus", "compared with", "than")),
         ("ranked_by", ("most", "highest", "best", "strongest", "top")),
+        ("correlated_with", ("correlate", "correlated", "connected with", "tied to", "dependent on")),
+        ("differ_from", ("different from", "differ", "contrast", "distinction")),
+        ("caused_by", ("caused by", "due to", "result from", "because of")),
+        ("trend_over", ("over time", "temporal", "increasing", "decreasing", "trend")),
     ]
     for relation, terms in relation_patterns:
         if not any(term in lowered for term in terms):
@@ -640,7 +774,7 @@ class SemanticFrameExtractor:
 
     def extract(self, query: str, hints: dict[str, Any] | None = None, bound_slots=None) -> SemanticFrame:
         surface = normalize_query_surface(query)
-        if hints is None:
+        if not hints:
             if self.retriever is None:
                 from .hybrid_retriever import HybridRetriever
 

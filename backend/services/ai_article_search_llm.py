@@ -1,11 +1,18 @@
-﻿import base64
+import base64
 import json
+import logging
 import os
+import time
 from typing import Any, Dict, List, Optional
 
 from openai import OpenAI
 
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
+
+logger = logging.getLogger(__name__)
+
+_MAX_APP_RETRIES = 3
+_RETRY_BACKOFF_BASE = 1.0  # seconds, doubles each retry
 
 
 class DeepSeekV4FlashLLM:
@@ -30,7 +37,7 @@ class DeepSeekV4FlashLLM:
             api_key=self.api_key,
             base_url=self.base_url,
             timeout=self.timeout,
-            max_retries=1,
+            max_retries=3,
         )
 
     def _request(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.1, response_format: Optional[Dict[str, Any]] = None):
@@ -43,12 +50,28 @@ class DeepSeekV4FlashLLM:
             kwargs["response_format"] = response_format
         return self.client.chat.completions.create(**kwargs)
 
+    def _request_with_retry(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.1, response_format: Optional[Dict[str, Any]] = None):
+        """Application-level retry wrapper over the SDK call."""
+        last_exc = None
+        for attempt in range(1, _MAX_APP_RETRIES + 1):
+            try:
+                return self._request(messages, model=model, temperature=temperature, response_format=response_format)
+            except Exception as exc:
+                last_exc = exc
+                if attempt < _MAX_APP_RETRIES:
+                    wait = _RETRY_BACKOFF_BASE * (2 ** (attempt - 1))
+                    logger.warning("LLM request failed (attempt %d/%d), retrying in %.1fs: %s", attempt, _MAX_APP_RETRIES, wait, exc)
+                    time.sleep(wait)
+                else:
+                    logger.error("LLM request failed after %d attempts: %s", _MAX_APP_RETRIES, exc)
+        raise last_exc
+
     def chat(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.1) -> str:
         try:
-            response = self._request(messages, model=model, temperature=temperature, response_format={"type": "json_object"})
+            response = self._request_with_retry(messages, model=model, temperature=temperature, response_format={"type": "json_object"})
         except Exception as exc:
             if "response_format" in str(exc):
-                response = self._request(messages, model=model, temperature=temperature)
+                response = self._request_with_retry(messages, model=model, temperature=temperature)
             else:
                 raise
 

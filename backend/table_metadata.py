@@ -7,8 +7,8 @@ def get_table_data_version(conn, table: str) -> str:
     row = conn.execute(
         f"""
         SELECT COUNT(*) AS row_count,
-               COALESCE(MIN({quote_identifier("row_id")}), 0) AS min_row_id,
-               COALESCE(MAX({quote_identifier("row_id")}), 0) AS max_row_id
+               COALESCE(MIN({quote_identifier("row_id")}), '0') AS min_row_id,
+               COALESCE(MAX({quote_identifier("row_id")}), '0') AS max_row_id
         FROM {quote_identifier(table)}
         """
     ).fetchone()

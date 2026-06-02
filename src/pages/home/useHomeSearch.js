@@ -101,8 +101,8 @@ export function useHomeSearch() {
             routeName = 'migs';
         } else if (cat === 'vigs') {
             routeName = 'vigs';
-        } else if (cat === 'others' || cat === 'potential-target-genes') {
-            routeName = 'potential-target-genes';
+        } else if (cat === 'others' || cat === 'others') {
+            routeName = 'others';
         }
 
         if (routeName) {
@@ -113,7 +113,7 @@ export function useHomeSearch() {
         } else {
             // Fallback to Others or just do nothing if unknown
             router.push({
-                path: '/potential-target-genes',
+                path: '/others',
                 query: { search: searchKeyword.value.trim() }
             });
         }

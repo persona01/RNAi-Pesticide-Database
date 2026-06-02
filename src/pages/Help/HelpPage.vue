@@ -164,16 +164,19 @@
           </q-list>
         </section>
 
-        <section id="images" class="guide-section image-request-section">
+        <section id="news" class="guide-section news-section">
           <div class="section-heading">
-            <q-icon name="image" size="26px" />
+            <q-icon name="newspaper" size="26px" />
             <div>
-              <div class="eyebrow">Image Requests</div>
-              <h2>Recommended visuals for the next step</h2>
+              <div class="eyebrow">Update & News</div>
+              <h2>Database development milestones</h2>
             </div>
           </div>
-          <ul class="plain-list">
-            <li v-for="request in imageRequests" :key="request">{{ request }}</li>
+          <ul class="news-list">
+            <li v-for="item in newsItems" :key="item.date">
+              <span class="news-date">{{ item.date }}</span>
+              <span class="news-text">{{ item.text }}</span>
+            </li>
           </ul>
         </section>
       </div>
@@ -190,7 +193,7 @@ const tocItems = [
   { id: 'tools', label: 'Tools and export' },
   { id: 'quality', label: 'Interpret results' },
   { id: 'faq', label: 'FAQ' },
-  { id: 'images', label: 'Image requests' },
+  { id: 'news', label: 'Update & News' },
 ]
 
 const entryPoints = [
@@ -297,28 +300,38 @@ const tools = [
 
 const faqs = [
   {
-    question: 'Can I export a subset of records?',
-    answer: 'Yes. Search, filter, and sort the table first, then use the download control to export the current result set as CSV or XLSX.',
+    question: 'What does the Timeline page show?',
+    answer: 'The Timeline page showcases historical milestone events in RNA pesticides, including the discovery and elucidation of the RNAi mechanism, the first commercial RNA pesticides based on HIGS and SIGS, and the attitudes and policies of various countries toward RNA pesticides.',
   },
   {
-    question: 'How should I search for a target gene?',
-    answer: 'Search the gene name directly, or lock the Target Gene column before searching when you want to avoid matches from unrelated fields.',
+    question: 'How can I submit new RNA pesticide data to the database?',
+    answer: 'We welcome researchers to submit their latest research data. You can submit data to us via email.',
   },
   {
-    question: 'Can the AI Assistant replace manual verification?',
-    answer: 'No. Use it to accelerate navigation and summarize database evidence, then verify the underlying rows, references, and detail pages.',
+    question: 'How often is the database updated?',
+    answer: 'The database is expected to be updated every 2¨C3 years. Each update includes newly published paper data and progressively expands the coverage and adds new utility tools.',
   },
   {
-    question: 'How can I submit new data or corrections?',
-    answer: 'Email the database team with the paper reference, proposed structured fields, and any notes about sequence, method, or phenotype evidence.',
+    question: 'Can I export specific data from the database?',
+    answer: 'Yes. Users can search for information of interest and export the search results in CSV format by clicking the Download button.',
+  },
+  {
+    question: 'Can AI Reader extract information from any research paper?',
+    answer: 'Currently, AI Reader only supports extracting information about RNA pesticides from papers in the RNA pesticide field. It does not yet support extracting information from papers in other research domains.',
+  },
+  {
+    question: 'What types of questions can AI Assistant answer?',
+    answer: 'AI Assistant is an AI-powered intelligent assistant designed for the RNA pesticide database, capable of answering various types of questions. Examples: conceptual questions like "What is SIGS?", retrieval requests like "Show records targeting Helicoverpa armigera", and comprehensive analysis queries such as "Which target genes are most frequently studied?".',
   },
 ]
 
-const imageRequests = [
-  'A compact screenshot sequence showing: open data module, lock/search a column, apply table filters, open detail, and export results.',
-  'A BLAST workflow visual showing sequence input, similarity search, candidate review, and link back to database records.',
-  'An AI Assistant workflow visual showing a natural-language question, structured answer, and filtered table navigation.',
-  'An AI_article_search workflow visual showing PDF upload, parsing status, extracted article evidence table, and optional PDF preview.',
+const newsItems = [
+  { date: '2025-02-22', text: 'Started to collect RNAi articles related to agricultural pests.' },
+  { date: '2025-06-30', text: 'Completed initial construction of the database webpage framework.' },
+  { date: '2025-08-18', text: 'Added search, filtering, BLAST, and download functions.' },
+  { date: '2025-09-30', text: 'Completed optimization of website interface.' },
+  { date: '2025-12-31', text: 'Completed all data collation from RNAi articles.' },
+  { date: '2026-04-15', text: 'Added AI Reader and AI Assistant functions.' },
 ]
 
 const scrollTo = (id) => {
@@ -593,10 +606,42 @@ h1 {
   padding: 0 16px 18px;
 }
 
-.image-request-section {
+.news-section {
   background: #fbfdfb;
 }
 
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 3px solid #2e7d32;
+}
+
+.news-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0 12px 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.news-list li:last-child {
+  border-bottom: none;
+}
+
+.news-date {
+  flex: 0 0 110px;
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.news-text {
+  color: #4b5563;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
 @media (max-width: 1024px) {
   .help-hero,
   .help-shell {

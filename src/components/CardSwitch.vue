@@ -87,7 +87,7 @@ export default {
         title: 'Others',
         img: '/picture/Introduction_OTHERS.png',
         content: 'Other related RNAi technologies and applications for pest control and agricultural improvements.',
-        route: '/potential-target-genes'
+        route: '/others'
       }
     ]
 

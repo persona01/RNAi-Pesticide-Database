@@ -1,3 +1,4 @@
+﻿# -*- coding: utf-8 -*-
 """Build frontend-facing responses grounded in tool results.
 
 Supports unified multi-task response synthesis via answer summarizer.
@@ -16,6 +17,9 @@ from .result_normalizer import ResultNormalizer
 from .searchable_focus import SearchableFocusBuilder
 
 
+_DISPLAY_ROW_LIMIT = 50
+
+
 class ResponseSynthesizer:
     def __init__(self):
         self._normalizer = ResultNormalizer()
@@ -27,12 +31,12 @@ class ResponseSynthesizer:
     def _display_limit(row_count: int) -> int:
         if row_count <= 4:
             return row_count
-        return min(10, row_count)
+        return min(_DISPLAY_ROW_LIMIT, row_count)
 
     @staticmethod
     def _query_answer_mode(plan: dict) -> str:
         task_type = str(plan.get("task_type", "")).lower()
-        if task_type in {"list", "rank", "distribution", "compare", "lookup", "count"}:
+        if task_type in {"list", "rank", "distribution", "compare", "lookup"}:
             return "sql_result"
         return "sql_result"
 
@@ -57,11 +61,7 @@ class ResponseSynthesizer:
         if tool_result.tool == "sql_query":
             normalized = self._normalizer.normalize(original_query, plan, tool_result)
             searchable_focus = self._focus_builder.build(plan)
-            task_type = str(plan.get("task_type", "")).lower()
-            if task_type in {"list", "rank", "distribution", "compare", "lookup"}:
-                summary = self._summarizer.summarize_structured(normalized)
-            else:
-                summary = self._summarizer.summarize(normalized)
+            summary = self._summarizer.summarize(normalized)
             row_count = tool_result.row_count
             query_limit = normalized.get("query_limit")
             return {
@@ -72,14 +72,15 @@ class ResponseSynthesizer:
                 "markdown": summary["markdown"],
                 "followup_questions": summary.get("followup_questions", []),
                 "sql_query": tool_result.extra.get("generated_sql", ""),
-                "sql_result": tool_result.to_dict(),
-                "data": {"columns": tool_result.columns, "rows": tool_result.rows},
+                "sql_result": {**tool_result.to_dict(), "rows": tool_result.rows[:_DISPLAY_ROW_LIMIT]},
+                "data": {"columns": tool_result.columns, "rows": tool_result.rows[:_DISPLAY_ROW_LIMIT]},
                 "searchable_focus": searchable_focus,
                 "metadata": {
                     "row_count": row_count,
+                    "total_row_count": row_count,
                     "display_limit": self._display_limit(row_count),
                     "query_limit": query_limit,
-                    "truncated": bool(normalized.get("truncated")),
+                    "truncated": bool(normalized.get("truncated")) or row_count > _DISPLAY_ROW_LIMIT,
                     "answer_mode": self._query_answer_mode(plan),
                     "tables": plan.get("tables", []),
                     "searchable_focus_count": len(searchable_focus),
@@ -92,7 +93,7 @@ class ResponseSynthesizer:
             return {
                 "intent": "ui_route",
                 "mode": "ui_route",
-                "content": f"```json\n{json.dumps(tool_result.extra.get('routes', []), ensure_ascii=False)}\n```",
+                "content": f"`json\n{json.dumps(tool_result.extra.get('routes', []), ensure_ascii=False)}\n`",
                 "route_intents": tool_result.extra.get("routes", []),
                 "sources": [],
             }
@@ -115,52 +116,27 @@ class ResponseSynthesizer:
                 "sources": tool_result.extra.get("domain_concepts", []),
                 "metadata": {"answer_mode": "concept_answer"},
             }
-        message = tool_result.extra.get("message", "请补充必要信息后继续。")
-        return {
-            "intent": "chat_qa",
-            "mode": "clarify",
-            "content": message,
-            "markdown": message,
-            "sources": [],
-            "clarification_needed": True,
-        }
-
-    def synthesize_multi(self, multi_result: dict) -> dict:
-        """Synthesize a unified response from multiple sub-task results.
-
-        Args:
-            multi_result: Output from ResultNormalizer.normalize_multi()
-        """
-        if not multi_result.get("multi_task"):
-            followup_questions = self._summarizer.generate_followup_questions(multi_result)
-            # Fallback: treat as single result
-            return {
-                "intent": "answer",
-                "mode": "answer",
-                "content": "No multi-task results to synthesize.",
-                "markdown": "",
-                "followup_questions": followup_questions,
-                "sources": [],
-            }
-
-        sub_results = multi_result.get("sub_results", [])
-
-        if not sub_results:
-            followup_questions = self._summarizer.generate_followup_questions(multi_result)
+        if tool_result.tool == "clarify":
+            message = tool_result.extra.get("message", "")
             return {
                 "intent": "chat_qa",
-                "mode": "chat_qa",
-                "content": "No results were generated.",
-                "followup_questions": followup_questions,
+                "mode": "clarify",
+                "content": message,
+                "markdown": message,
                 "sources": [],
+                "metadata": {"answer_mode": "clarify"},
             }
+        return busy_response(original_query, metadata={"error_source": "unknown_tool"})
 
-        # If only one sub-result succeeded, return it directly
-        success_results = [r for r in sub_results if r.get("status") != "failed"]
-        if len(success_results) == 1 and len(sub_results) == 1:
+    def synthesize_multi(self, multi_result: dict) -> dict:
+        sub_results = multi_result.get("sub_results", [])
+        success_results = [sr for sr in sub_results if sr.get("status") not in {"failed", "postprocess"}]
+
+        if len(success_results) == 1:
+            sr = success_results[0]
             searchable_focus = self._merge_searchable_focus(sub_results)
-            summary = self._summarizer.summarize(success_results[0])
-            row_count = success_results[0].get("row_count", 0)
+            summary = self._summarizer.summarize(sr)
+            row_count = sr.get("row_count", 0)
             return {
                 "intent": "answer",
                 "mode": "answer",
@@ -188,7 +164,6 @@ class ResponseSynthesizer:
                 "sources": [],
             }
 
-        # Unified multi-task summarization
         try:
             searchable_focus = self._merge_searchable_focus(sub_results)
             summary = self._summarizer.summarize_multi(multi_result)
@@ -223,7 +198,6 @@ class ResponseSynthesizer:
                 "sources": [],
             }
         except Exception:
-            # Fallback: return all sub-results as markdown
             return self._fallback_multi_markdown(sub_results)
 
     def _merge_searchable_focus(self, sub_results: list[dict]) -> list[dict]:
@@ -254,7 +228,6 @@ class ResponseSynthesizer:
         return tables
 
     def _fallback_multi_markdown(self, sub_results: list[dict]) -> dict:
-        """Generate a simple markdown fallback for multi-task results."""
         parts = []
         for i, sr in enumerate(sub_results):
             question = sr.get("question", f"Sub-question {i + 1}")

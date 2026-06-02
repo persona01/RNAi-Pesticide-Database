@@ -80,6 +80,7 @@
           @open-ai-context-table="openAiContextTable"
           @ask-followup="askFollowupQuestion"
           @answer-clarification="answerClarification"
+          @customize-clarification="handleCustomizeClarification"
         />
 
         <div class="composer-dock">
@@ -167,6 +168,14 @@ const askFollowupQuestion = async (question) => {
 }
 
 const answerClarification = async (value) => {
+  if (!value || isSearching.value) return
+  nextMessageIsClarificationChoice.value = true
+  inputQuery.value = value
+  await nextTick()
+  await handleSearch()
+}
+
+const handleCustomizeClarification = async ({ value }) => {
   if (!value || isSearching.value) return
   nextMessageIsClarificationChoice.value = true
   inputQuery.value = value

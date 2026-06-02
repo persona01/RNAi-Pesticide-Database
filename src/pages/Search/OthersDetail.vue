@@ -2,7 +2,7 @@
   <BaseDetailPage
     title="Others Entry Details"
     table-name="others"
-    back-route="/potential-target-genes"
+    back-route="/others"
   />
 </template>
 

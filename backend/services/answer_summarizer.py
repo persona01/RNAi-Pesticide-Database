@@ -81,7 +81,7 @@ class AnswerSummarizer:
             markdown = self._generate_markdown(normalized_result)
             error = None
         except Exception as exc:
-            markdown = self._fallback_markdown(normalized_result)
+            markdown = self._structured_markdown(normalized_result)
             error = str(exc)
         followup_questions = self.generate_followup_questions(normalized_result)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
@@ -201,7 +201,17 @@ class AnswerSummarizer:
             summary_lines.append(f"- The returned {len(rows)} rows do not show a strong repeated pattern in the visible columns.")
         return summary_lines
     def _generate_markdown(self, normalized_result: dict):
-        prompt = json.dumps(normalized_result, ensure_ascii=False, indent=2)
+        compact = normalized_result.get("digest")
+        if compact:
+            compact["question"] = normalized_result.get("question")
+            compact["task_type"] = normalized_result.get("task_type")
+            compact["tables"] = normalized_result.get("tables")
+            compact["filters"] = normalized_result.get("filters")
+            prompt = json.dumps(compact, ensure_ascii=False, indent=2)
+        else:
+            fallback = dict(normalized_result)
+            fallback["rows"] = fallback.get("sample_rows") or fallback.get("rows", [])[:20]
+            prompt = json.dumps(fallback, ensure_ascii=False, indent=2)
         response = self._llm_call(
             [
                 {
@@ -218,7 +228,15 @@ class AnswerSummarizer:
 
     def generate_followup_questions(self, result: dict) -> list[str]:
         try:
-            prompt = json.dumps(result, ensure_ascii=False, indent=2)
+            compact = result.get("digest")
+            if compact:
+                compact["question"] = result.get("question")
+                compact["answer"] = result.get("answer", "")
+                prompt = json.dumps(compact, ensure_ascii=False, indent=2)
+            else:
+                fallback = dict(result)
+                fallback["rows"] = fallback.get("sample_rows") or fallback.get("rows", [])[:20]
+                prompt = json.dumps(fallback, ensure_ascii=False, indent=2)
             response = self._llm_call(
                 [
                     {
@@ -235,7 +253,7 @@ class AnswerSummarizer:
                 temperature=0.2,
             )
             content = response["choices"][0]["message"]["content"].strip()
-            match = re.search(r"```(?:json)?\s*([\s\S]*?)```", content, re.IGNORECASE)
+            match = re.search(r"`(?:json)?\s*([\s\S]*?)`", content, re.IGNORECASE)
             if match:
                 content = match.group(1).strip()
             parsed = json.loads(content)

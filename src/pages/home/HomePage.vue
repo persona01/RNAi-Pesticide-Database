@@ -476,10 +476,10 @@ export default {
 
     const goToSearchPage = () => {
       // For the search input on the hero section
-      let path = '/potential-target-genes'; // default fallback
+      let path = '/others'; // default fallback
       if (searchKeyword.value) {
           // You might want to handle global search here instead
-          path = `/potential-target-genes?search=${encodeURIComponent(searchKeyword.value.trim())}`;
+          path = `/others?search=${encodeURIComponent(searchKeyword.value.trim())}`;
       }
       router.push(path);
     };

@@ -172,7 +172,7 @@
 - HIGS 数据 -> `route: "higs"`
 - MIGS 数据 -> `route: "migs"`
 - VIGS 数据 -> `route: "vigs"`
-- 其他/非特定方法 -> `route: "potential-target-genes"`
+- 其他/非特定方法 -> `route: "others"`
 
 **示例：**
 1. 用户问：“查看棉铃虫的 HIGS 数据”
@@ -193,6 +193,6 @@
    AI 返回：
    ```json
    [
-     { "route": "potential-target-genes", "search": "" }
+     { "route": "others", "search": "" }
    ]
    ```

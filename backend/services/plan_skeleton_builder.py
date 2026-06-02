@@ -18,6 +18,7 @@ from typing import Any
 from .query_shape_resolver import Operation, QueryShapeResolver, ShapeResult
 from .scope_resolver import ScopeResolution, ScopeResolver
 from .lexical_rules import DEFAULT_RESEARCH_TABLES
+from .pipeline_context import PipelineContext
 
 
 @dataclass
@@ -159,20 +160,23 @@ class PlanSkeletonBuilder:
             )
         return self._shape_resolver
 
-    def build(self, query: str, hints: dict | None = None) -> PlanSkeleton:
+    def build(self, query: str, hints: dict | None = None, *, ctx: PipelineContext | None = None) -> PlanSkeleton:
         """Build a skeleton from query and retrieval hints."""
+        # PipelineContext takes precedence; fall back to hints dict.
+        if ctx is not None:
+            hints = ctx.to_hints()
         hints = hints or {}
         if hints.get("capability_result"):
-            return self._fill_from_capability(query, hints)
+            return self._fill_from_capability(query, hints, ctx=ctx)
         if hints.get("semantic_ir"):
             return self._fill_from_semantic_ir(hints["semantic_ir"], hints)
-        shape = self.shape_resolver.resolve(query, hints)
+        shape = self.shape_resolver.resolve(query, hints, ctx=ctx)
         return self._fill_from_shape(query, shape, hints)
 
     def resolve_scope(self, query: str, hints: dict | None = None) -> ScopeResolution:
         return self.scope_resolver.resolve(query, hints)
 
-    def _fill_from_capability(self, query: str, hints: dict) -> PlanSkeleton:
+    def _fill_from_capability(self, query: str, hints: dict, *, ctx: PipelineContext | None = None) -> PlanSkeleton:
         capability = hints.get("capability_result")
         capability_name = getattr(capability, "capability", str(capability))
         bound = hints.get("bound_slots")
@@ -225,6 +229,7 @@ class PlanSkeletonBuilder:
             skeleton.filters = filters or skeleton.filters
             if tables:
                 skeleton.tables = tables
+            self._apply_bound_slots(skeleton, bound, filters)
             skeleton.metadata = metadata
             if shape.operation == Operation.COMPARE:
                 self._apply_compare_contract(skeleton, query, hints)
@@ -232,8 +237,28 @@ class PlanSkeletonBuilder:
 
         shape = self.shape_resolver.resolve(query, hints)
         skeleton = self._fill_from_shape(query, shape, hints)
+        self._apply_bound_slots(skeleton, bound, filters)
         skeleton.metadata = metadata
         return skeleton
+
+    @staticmethod
+    def _apply_bound_slots(skeleton: PlanSkeleton, bound, filters: list) -> None:
+        """Merge bound-slot filters, resolved_slots, and select into skeleton."""
+        if filters and not skeleton.filters:
+            skeleton.filters = filters
+        if bound and hasattr(bound, 'slots') and not skeleton.resolved_slots:
+            skeleton.resolved_slots = [
+                SlotProvenance(
+                    slot=s.column, value=s.value,
+                    source=getattr(s, 'source', ''),
+                    score=getattr(s, 'confidence', 1.0),
+                )
+                for s in bound.slots
+            ]
+        if bound and not skeleton.select:
+            bound_select = getattr(bound, 'select', None)
+            if bound_select and str(getattr(skeleton.operation, 'value', skeleton.operation)) in ('list', 'rank', 'distribution', 'lookup'):
+                skeleton.select = list(bound_select)
 
     def _fill_from_semantic_ir(self, ir, hints: dict) -> PlanSkeleton:
         operation = Operation(getattr(ir, "shape", "list"))

@@ -47,7 +47,7 @@ export const normalizeSearchableFocus = (items) => {
   return items
     .filter((item) => item && typeof item === 'object' && typeof item.value === 'string' && item.value.trim())
     .map((item) => ({
-      label: item.label || (item.column ? `${item.column} 路 ${item.value}` : item.value),
+      label: item.label || (item.column ? `${item.column} è·?${item.value}` : item.value),
       value: item.value,
       column: item.column || null,
       operator: item.operator || '=',
@@ -96,6 +96,21 @@ export const normalizeClarificationOptions = (items) => {
 
 export const normalizeCorrectionCandidates = (items) => normalizeClarificationOptions(items)
 
+export const normalizeSuggestionGroups = (items) => {
+  if (!Array.isArray(items)) return []
+  return items
+    .map((group) => {
+      if (!group || typeof group !== 'object') return null
+      const label = String(group.label || '').replace(/\s+/g, ' ').trim()
+      if (!label) return null
+      const suggestions = Array.isArray(group.suggestions)
+        ? [...new Set(group.suggestions.map((s) => String(s || '').replace(/\s+/g, ' ').trim()).filter(Boolean))]
+        : []
+      return suggestions.length ? { label, suggestions } : null
+    })
+    .filter(Boolean)
+}
+
 export const buildAssistantMessage = (response) => {
   const content = response?.content || response?.answer || response?.text || response?.choices?.[0]?.message?.content || ''
   const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
@@ -105,6 +120,7 @@ export const buildAssistantMessage = (response) => {
   const followupQuestions = response?.mode === 'query_correction' ? [] : normalizeFollowupQuestions(response?.followup_questions)
   const clarificationOptions = normalizeClarificationOptions(response?.clarification_options)
   const correctionCandidates = normalizeCorrectionCandidates(response?.correction_candidates)
+  const suggestionGroups = normalizeSuggestionGroups(response?.suggestion_groups)
 
   if (response?.mode === 'error') {
     return {
@@ -126,6 +142,7 @@ export const buildAssistantMessage = (response) => {
       followupQuestions,
       clarificationOptions,
       correctionCandidates,
+      suggestionGroups,
     }
   }
 
@@ -164,12 +181,13 @@ export const buildAssistantMessage = (response) => {
     followupQuestions,
     clarificationOptions,
     correctionCandidates,
+    suggestionGroups,
   }
 }
 
 export const normalizeRoute = (route) => {
   if (route === 'others' || route === 'potential-target') {
-    return 'potential-target-genes'
+    return 'others'
   }
   return route
 }
