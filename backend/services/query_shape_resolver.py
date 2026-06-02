@@ -1,4 +1,4 @@
-﻿"""Resolve a routed query to a database result shape.
+"""Resolve a routed query to a database result shape.
 
 Capability routing decides whether a request belongs to SQL, navigation, or
 conceptual answering. This module only chooses the SQL/result shape for routed

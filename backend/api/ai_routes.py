@@ -98,7 +98,7 @@ def ai_chat():
             "message": BUSY_MESSAGE,
         }), 504
     except Exception as exc:
-        return jsonify({"error": BUSY_MESSAGE, "code": "model_busy", "message": BUSY_MESSAGE}), 500
+        return jsonify({"error": BUSY_MESSAGE, "code": "model_busy", "message": BUSY_MESSAGE, "debug": str(exc)[:500]}), 500
 
 
 @ai_bp.route("/sql/execute", methods=["POST"])
@@ -128,3 +128,4 @@ def execute_sql():
         })
     except Exception as exc:
         return jsonify({"error": str(exc)}), 500
+

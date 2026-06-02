@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Build frontend-facing responses grounded in tool results.
 
 Supports unified multi-task response synthesis via answer summarizer.
@@ -135,7 +135,7 @@ class ResponseSynthesizer:
         if len(success_results) == 1:
             sr = success_results[0]
             searchable_focus = self._merge_searchable_focus(sub_results)
-            summary = self._summarizer.summarize(sr)
+            summary = self._summarizer.summarize(sr.get("normalized", sr))
             row_count = sr.get("row_count", 0)
             return {
                 "intent": "answer",

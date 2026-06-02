@@ -1,4 +1,4 @@
-﻿import json
+import json
 from typing import Any, Dict, List
 
 from scripts.db_sync import map_extracted_to_db

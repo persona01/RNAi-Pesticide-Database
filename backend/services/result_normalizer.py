@@ -51,6 +51,9 @@ class ResultNormalizer:
     def normalize_multi(self, results: list[dict]) -> dict:
         """Normalize multiple sub-task results for unified summarization.
 
+        NOTE: Currently unused by the active pipeline (multi-task now normalizes
+        per sub-question). Kept for backward compatibility and potential future use.
+
         Each result dict should contain:
           - question: str
           - plan: dict

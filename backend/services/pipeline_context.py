@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Unified pipeline context — replaces the untyped `hints: dict`.
 
 Phase 1 of the data-contract migration.  Existing components still receive

@@ -1,4 +1,4 @@
-﻿# RNAi Database 閮ㄧ讲鏂囨。
+# RNAi Database 閮ㄧ讲鏂囨。
 
 ## 1. 鐩爣
 

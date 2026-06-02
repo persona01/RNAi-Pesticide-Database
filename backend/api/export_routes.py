@@ -1,4 +1,4 @@
-﻿import io
+import io
 import zipfile
 import csv
 import json

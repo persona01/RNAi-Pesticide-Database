@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Stage 6: LLM-First Plan Generator.
 
 Replaces skeleton_builder + query_shape_resolver + plan_validator's
@@ -264,7 +264,7 @@ class LlmPlanGenerator:
                     "model": self.model,
                     "messages": messages,
                     "tools": [_GENERATE_QUERY_PLAN_TOOL],
-                    "tool_choice": {"type": "function", "function": {"name": "generate_query_plan"}},
+                    "tool_choice": "auto",
                     "temperature": 0.0,
                     "max_tokens": 800,
                 },

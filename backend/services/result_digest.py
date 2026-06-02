@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Result digest: compact summary of query results for LLM consumption.
 
 Sits between SQL execution and summarization. Converts raw rows into
@@ -46,6 +46,7 @@ class ResultDigest:
     group_counts: list[tuple[str, int]] | None = None   # distribution
     top_items: list[dict] | None = None                  # rank
     compare_summary: dict | None = None                  # compare
+    conceptual_questions: list[str] | None = None           # injected by multi-task
 
     @classmethod
     def compute(cls, tool_result, task_type: str, plan: dict | None = None) -> ResultDigest:
@@ -189,6 +190,56 @@ class ResultDigest:
             summary[group_key] = group_stats
         return summary
 
+
+
+    @classmethod
+    def merge(cls, digests: list["ResultDigest"]) -> "ResultDigest":
+        """Merge multiple digests from multi-task sub-questions."""
+        if not digests:
+            return cls(row_count=0, columns=[], sample_rows=[], column_stats=[], task_type="list")
+        if len(digests) == 1:
+            return digests[0]
+
+        # Union columns, preserving order
+        seen_cols: set[str] = set()
+        merged_columns: list[str] = []
+        for d in digests:
+            for col in d.columns:
+                if col not in seen_cols:
+                    seen_cols.add(col)
+                    merged_columns.append(col)
+
+        # Concat sample_rows, cap at 100
+        merged_rows: list[dict] = []
+        for d in digests:
+            merged_rows.extend(d.sample_rows)
+        merged_rows = merged_rows[:100]
+
+        # Merge column_stats: take the stat with highest non_empty_count per column
+        best_stats: dict[str, ColumnStat] = {}
+        for d in digests:
+            for cs in d.column_stats:
+                existing = best_stats.get(cs.column)
+                if existing is None or cs.non_empty_count > existing.non_empty_count:
+                    best_stats[cs.column] = cs
+
+        # Sum row_count
+        total_rows = sum(d.row_count for d in digests)
+
+        # Merge conceptual_questions
+        conceptual: list[str] = []
+        for d in digests:
+            if d.conceptual_questions:
+                conceptual.extend(d.conceptual_questions)
+
+        return cls(
+            row_count=total_rows,
+            columns=merged_columns,
+            sample_rows=merged_rows,
+            column_stats=list(best_stats.values()),
+            task_type=digests[0].task_type,
+            conceptual_questions=conceptual or None,
+        )
     def to_compact_dict(self) -> dict:
         """Output a compact dict for LLM summarizer (no raw full rows)."""
         return {
@@ -209,4 +260,5 @@ class ResultDigest:
             "group_counts": self.group_counts,
             "top_items": self.top_items,
             "compare_summary": self.compare_summary,
+            "conceptual_questions": self.conceptual_questions,
         }

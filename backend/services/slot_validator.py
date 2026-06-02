@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Stage 7b: Slot-level validator with fuzzy-match correction.
 
 Replaces the all-or-nothing PlanValidator.  Each field in the LLM

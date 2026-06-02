@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div v-if="resultData" class="q-pa-md">
     <div v-if="resultData.is_irrelevant" class="column items-center q-pa-xl bg-orange-1 rounded-borders border-orange-2">
       <q-icon name="report_problem" color="warning" size="4em" class="q-mb-md" />

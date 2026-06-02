@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Stage 5: Extract gene references from the user query using GeneIndex."""
 
 from __future__ import annotations

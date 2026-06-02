@@ -28,7 +28,7 @@ _TABLE_SUMMARY_RE = re.compile(
     re.IGNORECASE,
 )
 _MOJIBAKE_DISPLAY_RE = re.compile(r"(灞曠ず|鐮旂┒缁撴灉|展示|研究结果)")
-_MOJIBAKE_SUMMARIZE_RE = re.compile(r"(璇\?summarize|璇�summarize|请\s*summarize|summarize)", re.IGNORECASE)
+_MOJIBAKE_SUMMARIZE_RE = re.compile(r"(璇\?summarize|璇\s*summarize|请\s*summarize|summarize)", re.IGNORECASE)
 
 
 @dataclass(frozen=True)

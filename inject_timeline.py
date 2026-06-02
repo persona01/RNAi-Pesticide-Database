@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 import json, re
 
 with open('D:/Profession/RNAi_Database/project/quasar-main/public/data/RNAi_Pesticide_Timeline.json', 'r', encoding='utf-8') as f:

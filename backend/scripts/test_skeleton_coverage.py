@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Test skeleton path coverage for diverse query patterns.
 
 Verifies that queries take the skeleton fast path (SQL execution)

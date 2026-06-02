@@ -1,4 +1,4 @@
-﻿# RNAi Pesticide Database 鍏ㄦ爤鐢熶骇浼樺寲鏂规
+# RNAi Pesticide Database 鍏ㄦ爤鐢熶骇浼樺寲鏂规
 
 ## 1. 鏂囨。鐩殑
 

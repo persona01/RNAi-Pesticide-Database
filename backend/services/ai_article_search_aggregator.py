@@ -1,4 +1,4 @@
-﻿from typing import Any, Dict, Iterable, List
+from typing import Any, Dict, Iterable, List
 
 RNAI_EVIDENCE_TERMS = (
     "rnai",

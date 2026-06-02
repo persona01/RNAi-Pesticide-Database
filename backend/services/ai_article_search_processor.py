@@ -1,4 +1,4 @@
-﻿import json
+import json
 import threading
 from typing import Any, Dict, List, Optional
 

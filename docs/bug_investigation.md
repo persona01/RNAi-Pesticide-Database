@@ -1,4 +1,4 @@
-﻿# PDF Extraction Bug Investigation
+# PDF Extraction Bug Investigation
 
 This note summarizes the deprecated extraction failure path and the current replacement path.
 

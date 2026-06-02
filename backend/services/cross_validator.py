@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Stage 7a: Cross-validator — reconcile LLM plan filters with index extractions.
 
 Priority: query extraction (GeneExtractor / TrustedSlotBinder) wins over LLM.

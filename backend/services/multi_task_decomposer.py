@@ -79,6 +79,21 @@ _NAVIGATE_MARKERS = ("open", "navigate", "go to", "show me the page", "pull up",
 _SINGLE_TASK_HINTS = ("高效靶基因", "high efficiency", "target gene", "target pest", "efficiency", "within", "among")
 
 
+_GROUNDED_MARKERS = _COUNT_MARKERS + _LIST_MARKERS + _DISTRIBUTION_MARKERS + _RANK_MARKERS + _COMPARE_MARKERS
+
+
+def classify_sub_question(text: str) -> str:
+    """Classify a sub-question as 'grounded' (needs SQL) or 'conceptual' (LLM reasoning).
+
+    Grounded questions match database-oriented markers (count, list, distribution,
+    rank, compare).  Everything else is conceptual (explain, define, summarize).
+    """
+    if _contains_any(text, _GROUNDED_MARKERS):
+        return "grounded"
+    return "conceptual"
+
+
+
 def _contains_any(text: str, markers: tuple[str, ...]) -> bool:
     lowered = text.lower()
     return any(marker in lowered or marker in text for marker in markers)

@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="site--main">
     
     <div class="search-page-container">

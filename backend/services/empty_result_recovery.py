@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Stage 8 recovery: handle empty query results gracefully.
 
 When a SQL query returns 0 rows, this module attempts:

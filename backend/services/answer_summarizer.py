@@ -322,30 +322,6 @@ class AnswerSummarizer:
         )
         return response["choices"][0]["message"]["content"].strip()
 
-    def _fallback_markdown(self, data: dict):
-        count = data.get("row_count", 0)
-        if not count:
-            return "No matching records were found."
-        lines = [f"## Query result", "", f"Found **{count}** record(s)."]
-        columns = data.get("columns", [])
-        rows = data.get("rows", [])[:10]
-        if columns and rows:
-            lines.extend(
-                [
-                    "",
-                    "| " + " | ".join(columns) + " |",
-                    "| " + " | ".join(["---"] * len(columns)) + " |",
-                ]
-            )
-            for row in rows:
-                lines.append(
-                    "| "
-                    + " | ".join(
-                        str(row.get(column, "")).replace("|", "\\|") for column in columns
-                    )
-                    + " |"
-                )
-        return "\n".join(lines)
 
     def _fallback_multi_markdown(self, multi_result: dict) -> str:
         """Generate a simple markdown fallback for multi-task results."""

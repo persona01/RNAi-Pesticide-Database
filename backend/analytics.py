@@ -92,10 +92,11 @@ def _to_heatmap(x_labels: list[str], y_labels: list[str], counts: Counter[tuple[
     y_index = {label: idx for idx, label in enumerate(y_labels)}
     series = []
 
-    for (x_label, y_label), count in counts.items():
-        if x_label not in x_index or y_label not in y_index:
-            continue
-        series.append([x_index[x_label], y_index[y_label], count])
+    for x_label in x_labels:
+        for y_label in y_labels:
+            xi = x_index[x_label]
+            yi = y_index[y_label]
+            series.append([xi, yi, counts.get((x_label, y_label), 0)])
 
     return {
         "xData": x_labels,

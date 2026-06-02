@@ -1,4 +1,4 @@
-﻿"""Hybrid RAG orchestrator for the RNAi database assistant.
+"""Hybrid RAG orchestrator for the RNAi database assistant.
 Multi-task pipeline:
   user message → multi-task gate → decompose → build skeletons →
   schedule → execute → collect results → unified synthesize → frontend

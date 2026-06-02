@@ -1,4 +1,4 @@
-﻿export const AI_ARTICLE_SEARCH_SESSION_HEADER = 'X-AI-Article-Search-Session'
+export const AI_ARTICLE_SEARCH_SESSION_HEADER = 'X-AI-Article-Search-Session'
 const AI_ARTICLE_SEARCH_SESSION_STORAGE_KEY = 'AI_article_search-session-id'
 
 export function getAIArticleSearchSessionId() {
