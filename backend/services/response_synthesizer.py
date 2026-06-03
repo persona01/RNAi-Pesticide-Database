@@ -17,7 +17,7 @@ from .result_normalizer import ResultNormalizer
 from .searchable_focus import SearchableFocusBuilder
 
 
-_DISPLAY_ROW_LIMIT = 50
+DISPLAY_SAFETY_CAP = 500
 
 
 class ResponseSynthesizer:
@@ -28,19 +28,17 @@ class ResponseSynthesizer:
         self._error_recovery = ErrorRecoveryAdvisor()
 
     @staticmethod
-    def _display_limit(row_count: int) -> int:
+    def _display_limit(row_count: int, plan_limit: int | None = None) -> int:
         if row_count <= 4:
             return row_count
-        return min(_DISPLAY_ROW_LIMIT, row_count)
+        cap = min(plan_limit or 50, DISPLAY_SAFETY_CAP)
+        return min(cap, row_count)
 
     @staticmethod
     def _query_answer_mode(plan: dict) -> str:
-        task_type = str(plan.get("task_type", "")).lower()
-        if task_type in {"list", "rank", "distribution", "compare", "lookup"}:
-            return "sql_result"
-        return "sql_result"
+        return "sql_result"  # Always sql_result; task_type branching removed (dead code)
 
-    def synthesize(self, plan: dict, tool_result, original_query: str = ""):
+    def synthesize(self, plan: dict, tool_result, original_query: str = "", conversation_history=None):
         if tool_result is None or not getattr(tool_result, "tool", None):
             try:
                 database_context = build_database_context(plan=plan)
@@ -57,13 +55,20 @@ class ResponseSynthesizer:
                     metadata={"task_type": plan.get("task_type", ""), "tool": plan.get("tool", "")},
                 )
             except Exception:
+                import logging; logging.getLogger(__name__).warning("execution failed recovery", exc_info=True)
                 return busy_response(original_query, metadata={"error_source": "execution_failed_recovery"})
         if tool_result.tool == "sql_query":
             normalized = self._normalizer.normalize(original_query, plan, tool_result)
-            searchable_focus = self._focus_builder.build(plan)
-            summary = self._summarizer.summarize(normalized)
+            searchable_focus = self._focus_builder.build(plan, original_query)
+            summary = self._summarizer.summarize(normalized, conversation_history=conversation_history)
             row_count = tool_result.row_count
-            query_limit = normalized.get("query_limit")
+            plan_limit = plan.get("limit")
+            display_limit = self._display_limit(row_count, plan_limit)
+            memory_warning = None
+            if tool_result.warnings:
+                memory_warnings = [w for w in tool_result.warnings if "memory" in w.lower()]
+                if memory_warnings:
+                    memory_warning = memory_warnings[0]
             return {
                 "intent": "answer",
                 "mode": "answer",
@@ -72,20 +77,20 @@ class ResponseSynthesizer:
                 "markdown": summary["markdown"],
                 "followup_questions": summary.get("followup_questions", []),
                 "sql_query": tool_result.extra.get("generated_sql", ""),
-                "sql_result": {**tool_result.to_dict(), "rows": tool_result.rows[:_DISPLAY_ROW_LIMIT]},
-                "data": {"columns": tool_result.columns, "rows": tool_result.rows[:_DISPLAY_ROW_LIMIT]},
+                "sql_result": {**tool_result.to_dict(), "rows": tool_result.rows[:display_limit]},
+                "data": {"columns": tool_result.columns, "rows": tool_result.rows[:display_limit]},
                 "searchable_focus": searchable_focus,
                 "metadata": {
                     "row_count": row_count,
                     "total_row_count": row_count,
-                    "display_limit": self._display_limit(row_count),
-                    "query_limit": query_limit,
-                    "truncated": bool(normalized.get("truncated")) or row_count > _DISPLAY_ROW_LIMIT,
+                    "display_limit": display_limit,
+                    "truncated": row_count > display_limit,
                     "answer_mode": self._query_answer_mode(plan),
                     "tables": plan.get("tables", []),
                     "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
                     "summarizer_error": summary["summarizer_error"],
+                    **({"memory_warning": memory_warning} if memory_warning else {}),
                 },
                 "sources": [],
             }
@@ -128,14 +133,14 @@ class ResponseSynthesizer:
             }
         return busy_response(original_query, metadata={"error_source": "unknown_tool"})
 
-    def synthesize_multi(self, multi_result: dict) -> dict:
+    def synthesize_multi(self, multi_result: dict, conversation_history=None) -> dict:
         sub_results = multi_result.get("sub_results", [])
         success_results = [sr for sr in sub_results if sr.get("status") not in {"failed", "postprocess"}]
 
         if len(success_results) == 1:
             sr = success_results[0]
             searchable_focus = self._merge_searchable_focus(sub_results)
-            summary = self._summarizer.summarize(sr.get("normalized", sr))
+            summary = self._summarizer.summarize(sr.get("normalized", sr), conversation_history=conversation_history)
             row_count = sr.get("row_count", 0)
             return {
                 "intent": "answer",
@@ -152,8 +157,7 @@ class ResponseSynthesizer:
                 "metadata": {
                     "row_count": row_count,
                     "display_limit": self._display_limit(row_count),
-                    "query_limit": success_results[0].get("query_limit"),
-                    "truncated": bool(success_results[0].get("truncated")),
+                    "truncated": row_count > self._display_limit(row_count),
                     "answer_mode": "sql_result",
                     "multi_task": True,
                     "subtask_count": len(sub_results),
@@ -166,7 +170,7 @@ class ResponseSynthesizer:
 
         try:
             searchable_focus = self._merge_searchable_focus(sub_results)
-            summary = self._summarizer.summarize_multi(multi_result)
+            summary = self._summarizer.summarize_multi(multi_result, conversation_history=conversation_history)
             row_count = multi_result.get("row_count", 0)
             return {
                 "intent": "answer",
@@ -183,7 +187,6 @@ class ResponseSynthesizer:
                 "metadata": {
                     "row_count": row_count,
                     "display_limit": self._display_limit(row_count),
-                    "query_limit": multi_result.get("query_limit"),
                     "truncated": False,
                     "answer_mode": "multi_sql_result",
                     "multi_task": True,
@@ -198,6 +201,7 @@ class ResponseSynthesizer:
                 "sources": [],
             }
         except Exception:
+            import logging; logging.getLogger(__name__).warning("multi-task synthesize failed", exc_info=True)
             return self._fallback_multi_markdown(sub_results)
 
     def _merge_searchable_focus(self, sub_results: list[dict]) -> list[dict]:
@@ -206,7 +210,7 @@ class ResponseSynthesizer:
         for result in sub_results:
             focus_items = result.get("searchable_focus")
             if focus_items is None:
-                focus_items = self._focus_builder.build(result)
+                focus_items = self._focus_builder.build(result, result.get("question", ""))
             if not isinstance(focus_items, list):
                 continue
             for item in focus_items:

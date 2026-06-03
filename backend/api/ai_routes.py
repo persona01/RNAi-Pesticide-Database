@@ -4,6 +4,7 @@ Supports multi-task response protocol where a single POST /ai/chat may
 return unified results from multiple sub-questions.
 """
 
+import logging
 import os
 from concurrent.futures import TimeoutError
 from concurrent.futures.thread import ThreadPoolExecutor
@@ -98,7 +99,8 @@ def ai_chat():
             "message": BUSY_MESSAGE,
         }), 504
     except Exception as exc:
-        return jsonify({"error": BUSY_MESSAGE, "code": "model_busy", "message": BUSY_MESSAGE, "debug": str(exc)[:500]}), 500
+        logging.getLogger(__name__).exception("ai_chat failed")
+        return jsonify({"error": BUSY_MESSAGE, "code": "model_busy", "message": BUSY_MESSAGE, "detail": str(exc)[:500]}), 500
 
 
 @ai_bp.route("/sql/execute", methods=["POST"])
@@ -113,19 +115,25 @@ def execute_sql():
     try:
         from services.plan_validator import PlanValidator
         from services.tool_executor import ToolExecutor
+        import logging
 
         validator = PlanValidator()
         valid, reason = validator.validate_sql_string(query)
         if not valid:
             return jsonify({"error": reason}), 422
 
-        result = ToolExecutor().execute_raw_sql(query)
+        executor = ToolExecutor()
+        future = AI_EXECUTOR.submit(executor.execute_raw_sql, query)
+        result = future.result(timeout=30)
         return jsonify({
             "columns": result.columns,
             "rows": result.rows,
             "row_count": result.row_count,
             "warnings": result.warnings,
         })
+    except TimeoutError:
+        return jsonify({"error": "SQL query timed out after 30 seconds."}), 504
     except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+        logging.getLogger(__name__).exception("execute_sql failed")
+        return jsonify({"error": "An internal error occurred."}), 500
 

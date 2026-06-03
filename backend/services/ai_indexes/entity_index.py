@@ -43,6 +43,7 @@ _COMMON_SPECIES_ALIASES = {
 
 _LITERAL_SPECIES_RE = re.compile(r"\b([A-Z][a-z]{2,}\s+[a-z][a-z-]{2,})\b")
 _NON_SPECIES_LITERAL_STARTS = {
+    # existing
     "can",
     "show",
     "how",
@@ -58,6 +59,27 @@ _NON_SPECIES_LITERAL_STARTS = {
     "describe",
     "discuss",
     "compare",
+    # operation verbs (prevent false species matches)
+    "list",
+    "find",
+    "count",
+    "get",
+    "give",
+    "fetch",
+    "search",
+    "retrieve",
+    "display",
+    "browse",
+    "select",
+    "return",
+    "check",
+    "look",
+    "bring",
+    "take",
+    "make",
+    "help",
+    "need",
+    "want",
 }
 
 

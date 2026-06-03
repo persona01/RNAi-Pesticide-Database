@@ -24,6 +24,13 @@ npm install
 quasar dev
 ```
 
+### Start backend locally with Docker (dev hot-reload)
+```bash
+cd backend
+docker compose up -d
+```
+This loads `docker-compose.override.yml` automatically, switches the backend to Flask dev mode, and mounts local source code so most Python edits take effect without `--build`.
+
 ### Lint the files
 ```bash
 yarn lint

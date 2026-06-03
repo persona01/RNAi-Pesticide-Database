@@ -67,6 +67,7 @@ class PipelineContext:
     execution_result: Any = None                              # Stage 8: ToolExecutor
     response: dict | None = None                              # Stage 9: ResponseSynthesizer
     sub_questions: list[str] = field(default_factory=list)  # Multi-task decomposed
+    conversation_history: list[dict] = field(default_factory=list)  # Recent messages for context
 
     # ── Timing support ────────────────────────────────────────────────
     timings: dict[str, float] = field(default_factory=lambda: {

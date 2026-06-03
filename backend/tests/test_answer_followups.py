@@ -64,7 +64,7 @@ class AnswerFollowupTests(unittest.TestCase):
 
     def test_response_synthesizer_forwards_answer_followups_but_not_clarify(self):
         class FakeSummarizer:
-            def summarize(self, _normalized):
+            def summarize(self, _normalized, **kwargs):
                 return {
                     "answer": "Found one record.",
                     "markdown": "## Query result\n\nFound one record.",
@@ -101,6 +101,15 @@ class AnswerFollowupTests(unittest.TestCase):
 
     def test_response_synthesizer_adds_followups_when_multi_task_has_no_results(self):
         class FakeSummarizer:
+            def summarize_multi(self, _multi_result, **kwargs):
+                return {
+                    "answer": "No results.",
+                    "markdown": "No results.",
+                    "followup_questions": ["Try a simpler database query?"],
+                    "summarizer": "fake",
+                    "summarizer_error": None,
+                }
+
             def generate_followup_questions(self, _payload):
                 return ["Try a simpler database query?"]
 
@@ -109,7 +118,7 @@ class AnswerFollowupTests(unittest.TestCase):
 
         response = synthesizer.synthesize_multi({"multi_task": True, "sub_results": []})
 
-        self.assertEqual("chat_qa", response["mode"])
+        self.assertEqual("answer", response["mode"])
         self.assertEqual(["Try a simpler database query?"], response["followup_questions"])
 
 

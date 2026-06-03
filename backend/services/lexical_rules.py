@@ -8,6 +8,7 @@ punctuation differences such as ``RNA农药`` vs ``RNA 农药``.
 from __future__ import annotations
 
 from .ai_indexes._common import normalize_text
+from ._text_utils import compact_text
 
 
 DEFAULT_RESEARCH_TABLES = ["sigs", "higs", "migs", "vigs", "others"]
@@ -154,7 +155,7 @@ SUGGESTION_TERMS = (
 )
 
 
-def _compact(text: str | None) -> str:
+def compact_text(text: str | None) -> str:
     return normalize_text(text).replace(" ", "")
 
 

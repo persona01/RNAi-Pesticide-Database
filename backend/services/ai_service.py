@@ -68,7 +68,7 @@ _slot_validator = None
 _empty_recovery = None
 _HELP_DOC_PATH = Path(__file__).resolve().parents[2] / "public" / "RAGdictionary" / "text-to-structure.md"
 _LLM_REQUEST_TIMEOUT_SECONDS = 30
-def _compact_text(text: str | None) -> str:
+def compact_text(text: str | None) -> str:
     return normalize_text(text).replace(" ", "")
 def _new_timings() -> dict[str, float]:
     return {"route": 0.0, "retrieval": 0.0, "db": 0.0, "llm": 0.0, "synthesis": 0.0}
@@ -117,19 +117,25 @@ _PRODUCT_HELP_TERMS = (
     "\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
     "\u54ea\u4e9b\u95ee\u9898\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
 )
-@lru_cache(maxsize=1)
+_help_reference_cache: str | None = None
+
 def _load_help_reference() -> str:
+    global _help_reference_cache
+    if _help_reference_cache is not None:
+        return _help_reference_cache
     if not _HELP_DOC_PATH.exists():
+        _help_reference_cache = ""
         return ""
     try:
-        return _HELP_DOC_PATH.read_text(encoding="utf-8", errors="ignore")
+        _help_reference_cache = _HELP_DOC_PATH.read_text(encoding="utf-8", errors="ignore")
     except Exception:
-        return ""
+        _help_reference_cache = ""
+    return _help_reference_cache
 def _is_product_help_query(query: str) -> bool:
-    query_norm = _compact_text(query)
+    query_norm = compact_text(query)
     if not query_norm:
         return False
-    return any(_compact_text(term) in query_norm for term in _PRODUCT_HELP_TERMS)
+    return any(compact_text(term) in query_norm for term in _PRODUCT_HELP_TERMS)
 def _fallback_plan(query: str) -> dict | None:
     lowered = query.lower()
     count_intents = ("how many", "count", "数量", "多少")
@@ -443,6 +449,52 @@ def _components():
         _slot_validator,
         _empty_recovery,
     )
+def _route_request(query: str, session_key: str, decomposer, retriever) -> tuple[str, dict | None]:
+    """Route the request to the appropriate handler path.
+    
+    Returns:
+        (route_type, data) where route_type is one of:
+        - "product_help": data is the context dict
+        - "multi_task": data is list of sub_questions
+        - "single_task": data is None
+    """
+    # Check for product help queries
+    if _is_product_help_query(query):
+        route_start = time.perf_counter()
+        help_intent = retriever.route_intent(query)[0]
+        hints = retriever.extract_hints(query, include_patterns=False)
+        context = retriever.retrieve(query, help_intent, hints)
+        context["help_reference"] = _load_help_reference()
+        return "product_help", context
+    
+    # Check for multi-task queries
+    if decomposer.is_multi_task(query):
+        sub_questions = decomposer.decompose(query)
+        if len(sub_questions) > 1:
+            return "multi_task", sub_questions
+    
+    return "single_task", None
+
+
+def _handle_product_help(query: str, context: dict, timings: dict) -> dict:
+    """Handle product help queries by generating an LLM answer."""
+    try:
+        llm_start = time.perf_counter()
+        text = _call_answer_llm(query, context)
+        _record_timing(timings, "llm", llm_start)
+    except Exception as exc:
+        log.warning("[ai_service] product help LLM failed: %s", exc)
+        text = "I could not generate a help answer right now."
+    response = {
+        "intent": "chat_qa",
+        "mode": "answer",
+        "content": text,
+        "markdown": text,
+        "sources": [],
+        "metadata": {"answer_mode": "product_help"},
+    }
+    return _attach_followup_questions(response, query, context)
+
 def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
     total_start = time.perf_counter()
     timings = _new_timings()
@@ -452,6 +504,7 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
     current_message = messages[-1] if messages else {}
     query = str(current_message.get("content", "")).strip()
     is_clarification_choice = bool(current_message.get("clarification_choice"))
+    conversation_history = [m for m in (messages[:-1] if len(messages) > 1 else []) if m.get("role") and m.get("content")]
     if not query:
         return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": "I did not receive a question.", "sources": []}, timings, total_start)
     retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer, gene_extractor, llm_plan_gen, cross_validator, slot_validator, empty_recovery = _components()
@@ -526,6 +579,7 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
             executor=executor,
             synthesizer=synthesizer,
             skeleton_builder=skeleton_builder,
+            conversation_history=conversation_history,
             timings=timings,
         )
     except ValidationError as exc:
@@ -534,9 +588,9 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
             try:
                 fallback_plan = validator.validate_and_fix_plan(fallback_plan)
                 validator.validate(fallback_plan)
-                return synthesizer.synthesize(fallback_plan, executor.execute(fallback_plan), query)
-            except Exception:
-                pass
+                return synthesizer.synthesize(fallback_plan, executor.execute(fallback_plan), query, conversation_history=conversation_history)
+            except Exception as exc:
+                log.warning("[ai_service] fallback plan failed: %s", exc)
         return _attach_timings({
             "intent": "chat_qa",
             "mode": "error",
@@ -547,8 +601,8 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
             "validation_error": str(exc),
         }, timings, total_start)
     except Exception as exc:
-        traceback.print_exc()
-        return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": f"I encountered an error while processing your request. ({str(exc)[:100]})", "sources": [], "retry_query": query, "error": str(exc)}, timings, total_start)
+        log.exception("[ai_service] get_ai_response failed")
+        return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": "I encountered an error while processing your request.", "sources": [], "retry_query": query}, timings, total_start)
 def _handle_pending_clarification(
     query, pending, session_key, retriever, validator, executor, synthesizer, skeleton_builder, timings=None
 ) -> dict | None:
@@ -601,6 +655,7 @@ def _execute_single_task(
     skeleton_builder,
     selected_entity=None,
     forced_capability=None,
+    conversation_history=None,
     timings=None,
 ) -> dict:
     """Single-task pipeline — LLM-first plan generation."""
@@ -696,6 +751,7 @@ def _execute_single_task(
     ctx.retrieval.index_candidates = list(hints.get("index_candidates") or [])
     ctx.retrieval.query_surface = dict(hints.get("query_surface") or {})
     ctx.decision = capability_decision
+    ctx.conversation_history = conversation_history or []
     ctx.timings = timings or _new_timings()
 
     # Stage 2b: CapabilityRouter.route (for internal routing)
@@ -810,7 +866,7 @@ def _execute_single_task(
 
     # Stage 9: Synthesize response
     synth_start = time.perf_counter()
-    response = synthesizer.synthesize(ctx.validated_plan, tool_result, query)
+    response = synthesizer.synthesize(ctx.validated_plan, tool_result, query, conversation_history=ctx.conversation_history)
     _record_timing(timings, "synthesis", synth_start)
 
     # Attach plan metadata
@@ -844,6 +900,7 @@ def _execute_multi_task(
         original_query=query,
         sub_questions=sub_questions,
         session_key=session_key,
+        conversation_history=conversation_history,
     )
     route_start = time.perf_counter()
     hints = retriever.extract_hints(query, include_patterns=True)
@@ -902,7 +959,7 @@ def _unify_multi_task_results(ctx: MultiTaskContext, synthesizer, result_normali
             {"multi_task": True, "subtask_count": len(ctx.sub_questions), "sub_questions": [item.text for item in ctx.sub_questions]},
         )
     normalized = result_normalizer.normalize_multi(payloads)
-    response = synthesizer.synthesize_multi(normalized)
+    response = synthesizer.synthesize_multi(normalized, conversation_history=ctx.conversation_history)
     response.setdefault("metadata", {})
     response["metadata"].update(
         {

@@ -14,13 +14,12 @@ class ResultNormalizer:
     def normalize(self, question: str, plan: dict, tool_result) -> dict:
         """Normalize a single task result."""
         rows = tool_result.rows
-        query_limit = plan.get("limit")
         task_type = str(plan.get("task_type", "")).lower()
-        truncated = bool(query_limit) and task_type not in {"count"} and tool_result.row_count >= int(query_limit)
-        searchable_focus = self._focus_builder.build(plan)
+        searchable_focus = self._focus_builder.build(plan, question)
         try:
             digest = ResultDigest.compute(tool_result, task_type, plan)
         except Exception:
+            import logging; logging.getLogger(__name__).warning("ResultDigest.compute failed", exc_info=True)
             digest = None
 
         return {
@@ -34,15 +33,12 @@ class ResultNormalizer:
             "aggregations": plan.get("aggregations", []),
             "group_by": plan.get("group_by", []),
             "order_by": plan.get("order_by", []),
-            "limit": query_limit,
-            "query_limit": query_limit,
             "columns": tool_result.columns,
             "rows": rows,
             "sample_rows": digest.sample_rows if digest else rows[:10],
             "digest": digest.to_compact_dict() if digest else None,
             "row_count": tool_result.row_count,
             "empty_result": not rows,
-            "truncated": truncated,
             "warnings": tool_result.warnings,
             "subquestion_id": getattr(tool_result, "subquestion_id", None),
             "subquestion_index": getattr(tool_result, "subquestion_index", None),
@@ -114,7 +110,7 @@ class ResultNormalizer:
             "rows": all_rows,
             "sample_rows": all_rows[:10],
             "row_count": total_row_count,
-            "query_limit": None,
+
             "any_grounded": any_grounded,
             "any_failed": any_failed,
         }

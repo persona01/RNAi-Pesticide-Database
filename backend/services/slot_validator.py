@@ -96,7 +96,7 @@ class SlotValidator:
             fixes.append({"slot": "tables", "original": raw_tables, "fixed": tables, "action": "fallback"})
         fixed["tables"] = tables
 
-        # 4. filters — per-filter validation
+        # 4. filters �?per-filter validation
         fixed_filters = []
         for f in (fixed.get("filters") or []):
             resolved = self._fix_filter(f, fixed["tables"])
@@ -120,13 +120,13 @@ class SlotValidator:
 
         # 9. limit
         limit = fixed.get("limit")
-        if not isinstance(limit, int) or limit < 1 or limit > 2000:
-            fixed["limit"] = 500
+        if not isinstance(limit, int) or limit < 1:
+            fixed["limit"] = 50
 
         # 10. distinct
         fixed["distinct"] = bool(fixed.get("distinct", False))
 
-        # 11. metadata — preserve existing, inject bound_slots
+        # 11. metadata �?preserve existing, inject bound_slots
         meta = dict(fixed.get("metadata") or {})
         if ctx.bound and hasattr(ctx.bound, "to_metadata"):
             meta["bound_slots"] = ctx.bound.to_metadata()
@@ -197,7 +197,7 @@ class SlotValidator:
         if not val_str:
             return None
 
-        # Species column — fuzzy match via entity_index
+        # Species column �?fuzzy match via entity_index
         if column == "Target Pest":
             matches = self.entity_index.search(val_str, top_k=1, entity_type="species")
             if matches and matches[0]["score"] >= 0.6:
@@ -205,14 +205,14 @@ class SlotValidator:
             # Accept as-is if it looks like a valid species name
             return val_str if len(val_str) > 2 else None
 
-        # Gene column — fuzzy match via gene_index
+        # Gene column �?fuzzy match via gene_index
         if column == "Target Gene":
             matches = self.gene_index.search(val_str, top_k=1)
             if matches and matches[0]["score"] >= 0.6:
                 return matches[0]["canonical_name"]
             return val_str if len(val_str) > 1 else None
 
-        # Categorical efficiency — exact enum match
+        # Categorical efficiency �?exact enum match
         if column in _CATEGORICAL_COLUMNS:
             val_lower = val_str.lower()
             for ev in _EFFICIENCY_VALUES:
@@ -220,7 +220,7 @@ class SlotValidator:
                     return ev
             return None
 
-        # RNA Type — exact enum match
+        # RNA Type �?exact enum match
         if column == "RNA Type":
             val_lower = val_str.lower()
             for rt in _RNA_TYPE_VALUES:
@@ -228,7 +228,7 @@ class SlotValidator:
                     return rt
             return None
 
-        # Generic value — pass through
+        # Generic value �?pass through
         return val_str
 
     # ── Column list validation ────────────────────────────────────────

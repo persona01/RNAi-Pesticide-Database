@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from .ai_indexes._common import normalize_text
+from ._text_utils import compact_text
 from .pipeline_context import PipelineContext
 from .lexical_rules import (
     EVIDENCE_EFFECT_TERMS,
@@ -55,8 +56,6 @@ _DEFAULT_SELECT = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficien
 _EVIDENCE_SELECT = ["Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
 
 
-def _compact(text: str | None) -> str:
-    return normalize_text(text).replace(" ", "")
 
 
 def _extract_tables(query: str) -> list[str]:
@@ -68,8 +67,8 @@ def _has_any(qnorm: str, terms: tuple[str, ...]) -> bool:
     return any(term in qnorm for term in terms)
 
 
-def _has_any_compact(qnorm: str, terms: tuple[str, ...]) -> bool:
-    return any(_compact(term).lower() in qnorm for term in terms)
+def _has_anycompact_text(qnorm: str, terms: tuple[str, ...]) -> bool:
+    return any(compact_text(term).lower() in qnorm for term in terms)
 
 
 def _looks_like_evidence_lookup(query: str) -> bool:
@@ -101,7 +100,7 @@ def _looks_like_evidence_lookup(query: str) -> bool:
 
 
 def _looks_like_meta_answer_request(query: str) -> bool:
-    qnorm = _compact(query)
+    qnorm = compact_text(query)
     return _has_any(
         qnorm,
         (
@@ -133,7 +132,7 @@ def _list_group_by(qnorm: str) -> str:
         (("target gene", "gene"), "Target Gene"),
     )
     for terms, column in group_rules:
-        if _has_any_compact(qnorm, terms):
+        if _has_anycompact_text(qnorm, terms):
             return column
     return "Target Gene"
 
@@ -150,7 +149,7 @@ def _rank_group_by(qnorm: str) -> str:
         (("target gene", "gene"), "Target Gene"),
     )
     for terms, column in group_rules:
-        if _has_any_compact(qnorm, terms):
+        if _has_anycompact_text(qnorm, terms):
             return column
     return "Target Gene"
 
@@ -183,7 +182,7 @@ class QueryShapeResolver:
             frame_question_type = hints.get("frame_question_type", "")
 
         tables = _extract_tables(query) or table_hints
-        qnorm = _compact(query).lower()
+        qnorm = compact_text(query).lower()
         lowered = str(query or "").lower()
 
         # ===== Fast path: use SemanticFrame operations/relations =====

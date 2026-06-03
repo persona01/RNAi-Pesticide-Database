@@ -37,6 +37,7 @@ class MultiTaskContext:
     results: list[SubTaskResult] = field(default_factory=list)
     shared_scope: dict = field(default_factory=dict)  # canonical tables, entities, values
     session_key: str = "default"
+    conversation_history: list = field(default_factory=list)
 
     @property
     def is_multi_task(self) -> bool:

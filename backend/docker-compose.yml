@@ -20,7 +20,9 @@ services:
       retries: 10
 
   rnai-backend:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: rnai-backend
     restart: always
     depends_on:
@@ -38,7 +40,7 @@ services:
     volumes:
       - ./uploads:/app/uploads
       - ./error_reports:/app/error_reports
-      - ./config/supervisord.conf:/app/config/supervisord.conf
+      - ./config/supervisord.conf:/app/config/supervisord.conf:ro
       - supervisor_logs:/var/log/supervisor
 
 volumes:

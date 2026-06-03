@@ -17,9 +17,12 @@ POSTGRES_PORT = int(os.getenv('POSTGRES_PORT', '5432'))
 POSTGRES_DB = os.getenv('POSTGRES_DB', 'rnai_prod')
 POSTGRES_USER = os.getenv('POSTGRES_USER', 'rnai_app')
 POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD', '')
-POSTGRES_POOL_MIN_SIZE = int(os.getenv('POSTGRES_POOL_MIN_SIZE', '1'))
+POSTGRES_POOL_MIN_SIZE = int(os.getenv('POSTGRES_POOL_MIN_SIZE', '2'))
 POSTGRES_POOL_MAX_SIZE = int(os.getenv('POSTGRES_POOL_MAX_SIZE', '8'))
 POSTGRES_POOL_TIMEOUT = float(os.getenv('POSTGRES_POOL_TIMEOUT', '5'))
+POSTGRES_CONNECT_TIMEOUT = int(os.getenv('POSTGRES_CONNECT_TIMEOUT', '5'))
+POSTGRES_LOCK_TIMEOUT_MS = int(os.getenv('POSTGRES_LOCK_TIMEOUT_MS', '5000'))
+POSTGRES_STATEMENT_TIMEOUT_MS = int(os.getenv('POSTGRES_STATEMENT_TIMEOUT_MS', '15000'))
 REQUIRE_RUNTIME_SECRETS = os.getenv('REQUIRE_RUNTIME_SECRETS', 'false').strip().lower() == 'true'
 APP_ENV = os.getenv('APP_ENV', os.getenv('FLASK_ENV', 'development')).strip().lower()
 

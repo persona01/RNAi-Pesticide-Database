@@ -5,6 +5,9 @@ Supports sub-task metadata preservation for multi-task pipelines.
 
 from __future__ import annotations
 
+import logging
+import os
+
 from dataclasses import dataclass, field
 
 from database import get_db, get_timed_db, rows_to_dicts
@@ -55,7 +58,7 @@ class ToolExecutor:
         if tool == "answer":
             return ToolResult(tool="answer", extra={"text": plan.get("text", ""), "domain_concepts": []})
         if tool == "clarify":
-            return ToolResult(tool="clarify", extra={"message": plan.get("message", "请补充必要信息后继续。")})
+            return ToolResult(tool="clarify", extra={"message": plan.get("message", "Please provide more information to continue.")})
         raise ValueError(f"Unsupported tool execution: {tool}")
 
     def execute_raw_sql(self, query: str):
@@ -68,7 +71,14 @@ class ToolExecutor:
             _t0 = _time.perf_counter()
             cursor = conn.execute(query, params)
             columns = [item.name for item in cursor.description] if cursor.description else []
-            result = ToolResult(tool="sql_query", columns=columns, rows=rows_to_dicts(cursor.fetchall()))
+            rows_raw = cursor.fetchall()
+            rows = rows_to_dicts(rows_raw)
+            _mem_limit = int(os.environ.get("MEMORY_SAFETY_LIMIT", "50000"))
+            if len(rows_raw) > _mem_limit:
+                logging.getLogger(__name__).warning("Query returned %d rows, exceeds safety limit %d", len(rows_raw), _mem_limit)
+                result = ToolResult(tool="sql_query", columns=columns, rows=rows, warnings=[f"Result set has {len(rows_raw)} rows. Consider adding filters."])
+            else:
+                result = ToolResult(tool="sql_query", columns=columns, rows=rows)
             db_timings["query_ms"] = round((_time.perf_counter() - _t0) * 1000, 2)
             result.extra["db_timings"] = db_timings
             return result

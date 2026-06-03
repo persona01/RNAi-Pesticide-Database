@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .ai_indexes._common import normalize_text
+from ._text_utils import compact_text
 from .lexical_rules import (
     EVIDENCE_EFFECT_TERMS,
     EVIDENCE_METHOD_TERMS,
@@ -196,8 +197,6 @@ _DATA_VALIDATION_TERMS = (
 )
 
 
-def _compact(text: str | None) -> str:
-    return normalize_text(text).replace(" ", "")
 
 
 def _has_word(text: str, word: str) -> bool:
@@ -226,7 +225,7 @@ def _has_record_language(query: str) -> bool:
 
 def _has_navigation_language(query: str) -> bool:
     lowered = str(query or "").lower()
-    q = _compact(query)
+    q = compact_text(query)
     return any(token in lowered for token in ("open", "go to", "jump to", "navigate", "take me to")) or any(
         token in q for token in ("\u6253\u5f00", "\u8df3\u8f6c", "\u9875\u9762")
     )
@@ -234,7 +233,7 @@ def _has_navigation_language(query: str) -> bool:
 
 def _has_concept_language(query: str) -> bool:
     lowered = str(query or "").lower()
-    q = _compact(query)
+    q = compact_text(query)
     return any(
         token in lowered
         for token in (
@@ -259,11 +258,11 @@ def _has_domain_concept(query: str) -> bool:
 
 def _has_product_help_language(query: str) -> bool:
     lowered = str(query or "").lower()
-    qnorm = _compact(query)
+    qnorm = compact_text(query)
     if lowered.strip() == "help":
         return True
     help_prefix = lowered.startswith(("how do i", "how can i", "how to", "how do we", "how can we", "where can i"))
-    if help_prefix and any(_compact(term) in qnorm for term in _PRODUCT_HELP_TERMS):
+    if help_prefix and any(compact_text(term) in qnorm for term in _PRODUCT_HELP_TERMS):
         return True
     if any(
         phrase in lowered
@@ -283,7 +282,7 @@ def _has_product_help_language(query: str) -> bool:
         )
     ):
         return True
-    return any(_compact(term) in qnorm for term in ("download data", "export data", "search data", "browse data"))
+    return any(compact_text(term) in qnorm for term in ("download data", "export data", "search data", "browse data"))
 
 
 def _has_data_analysis_language(query: str) -> bool:
@@ -369,7 +368,7 @@ def _has_evidence_lookup_language(query: str) -> bool:
 
 def _has_aggregate_language(query: str) -> bool:
     lowered = str(query or "").lower()
-    q = _compact(query)
+    q = compact_text(query)
     return any(
         token in lowered
         for token in ("how many", "count", "most", "least", "rank", "top", "distribution", "breakdown", "distributed", "distribute", "summarize", "summary", "aggregate", "overview")

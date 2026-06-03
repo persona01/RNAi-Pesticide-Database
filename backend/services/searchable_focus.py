@@ -7,35 +7,17 @@ planning, validation, or SQL generation.
 from __future__ import annotations
 
 
-PRIMARY_COLUMNS = {
-    "Target Pest",
-    "Target Gene",
-    "Reference",
-    "PMID",
-    "DOI",
-}
-
-SECONDARY_COLUMNS = {
-    "Knockdown Efficiency",
-    "RNAi Efficiency on Phenotype",
-    "RNA Type",
-    "Pest Developmental Stage",
-    "Gene Type",
-    "Application Method",
-    "Delivery Material",
-    "Feeding Material",
-    "Transformation Method",
-    "Vector",
-    "Microbe Category",
-}
-
 SUPPORTED_OPERATORS = {"=", "IN"}
 
 
 class SearchableFocusBuilder:
-    """Extract browser-searchable focus chips from a final validated plan."""
+    """Extract browser-searchable focus chips from a final validated plan.
 
-    def build(self, plan: dict | None) -> list[dict]:
+    Chips are sorted by relevance to the original query so that the first
+    chip is the most contextually appropriate default search target.
+    """
+
+    def build(self, plan: dict | None, original_query: str = "") -> list[dict]:
         if not isinstance(plan, dict) or plan.get("tool") != "sql_query":
             return []
 
@@ -43,9 +25,8 @@ class SearchableFocusBuilder:
         if not candidates:
             return []
 
-        primary = [item for item in candidates if item["column"] in PRIMARY_COLUMNS]
-        selected = primary or [item for item in candidates if item["column"] in SECONDARY_COLUMNS]
-        return self._dedupe(selected)
+        deduped = self._dedupe(candidates)
+        return self._sort_by_relevance(deduped, original_query)
 
     def _positive_filter_candidates(self, filters: object) -> list[dict]:
         if not isinstance(filters, list):
@@ -72,7 +53,7 @@ class SearchableFocusBuilder:
                     continue
                 candidates.append(
                     {
-                        "label": f"{column} · {normalized}",
+                        "label": f"{column} → {normalized}",
                         "value": normalized,
                         "column": column,
                         "operator": operator,
@@ -91,3 +72,20 @@ class SearchableFocusBuilder:
             seen.add(key)
             result.append(item)
         return result
+
+    @staticmethod
+    def _score(item: dict, query_lower: str) -> int:
+        col = (item.get("column") or "").lower()
+        val = (item.get("value") or "").lower()
+        score = 0
+        if col and col in query_lower:
+            score += 2
+        if val and val in query_lower:
+            score += 1
+        return score
+
+    def _sort_by_relevance(self, candidates: list[dict], query: str) -> list[dict]:
+        if not query:
+            return candidates
+        q = query.lower()
+        return sorted(candidates, key=lambda c: self._score(c, q), reverse=True)

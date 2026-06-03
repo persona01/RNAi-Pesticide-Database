@@ -143,32 +143,56 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertIn({"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"}, bound_slots.filters)
         self.assertIn({"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"}, plan["filters"])
 
-    def test_searchable_focus_prefers_primary_lookup_objects(self):
-        focus = SearchableFocusBuilder().build({
+    def test_searchable_focus_returns_all_filters_sorted_by_query_relevance(self):
+        plan = {
             "tool": "sql_query",
             "filters": [
                 {"column": "Target Pest", "operator": "=", "value": "Plutella xylostella"},
                 {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
             ],
-        })
-        self.assertEqual(
-            [{
-                "label": "Target Pest · Plutella xylostella",
-                "value": "Plutella xylostella",
-                "column": "Target Pest",
-                "operator": "=",
-                "source": "validated_plan_filter",
-            }],
-            focus,
-        )
+        }
+        # query mentions "knockdown efficiency" but not "Plutella xylostella"
+        focus = SearchableFocusBuilder().build(plan, "Which target genes show high knockdown efficiency?")
+        self.assertEqual(2, len(focus))
+        self.assertEqual("Knockdown Efficiency", focus[0]["column"])
+        self.assertEqual("High", focus[0]["value"])
+        self.assertEqual("Target Pest", focus[1]["column"])
 
-    def test_searchable_focus_uses_secondary_when_no_primary_object(self):
+    def test_searchable_focus_sorts_target_pest_first_when_query_mentions_species(self):
+        plan = {
+            "tool": "sql_query",
+            "filters": [
+                {"column": "Target Pest", "operator": "=", "value": "Spodoptera exigua"},
+                {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
+            ],
+        }
+        focus = SearchableFocusBuilder().build(plan, "Show SIGS data for Spodoptera exigua")
+        self.assertEqual(2, len(focus))
+        self.assertEqual("Target Pest", focus[0]["column"])
+        self.assertEqual("Spodoptera exigua", focus[0]["value"])
+
+    def test_searchable_focus_returns_all_unsorted_when_no_query(self):
+        plan = {
+            "tool": "sql_query",
+            "filters": [
+                {"column": "Target Pest", "operator": "=", "value": "Plutella xylostella"},
+                {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
+            ],
+        }
+        focus = SearchableFocusBuilder().build(plan)
+        self.assertEqual(2, len(focus))
+        columns = [item["column"] for item in focus]
+        self.assertIn("Target Pest", columns)
+        self.assertIn("Knockdown Efficiency", columns)
+
+    def test_searchable_focus_returns_single_filter(self):
         focus = SearchableFocusBuilder().build({
             "tool": "sql_query",
             "filters": [
                 {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
             ],
-        })
+        }, "Show high efficiency records")
+        self.assertEqual(1, len(focus))
         self.assertEqual("Knockdown Efficiency", focus[0]["column"])
         self.assertEqual("High", focus[0]["value"])
 
@@ -543,7 +567,6 @@ class ScopePlanningTests(unittest.TestCase):
         )
         self.assertEqual(23, response["metadata"]["row_count"])
         self.assertEqual(10, response["metadata"]["display_limit"])
-        self.assertIsNone(response["metadata"]["query_limit"])
         self.assertFalse(response["metadata"]["truncated"])
         self.assertIn("Found **23** record(s).", response["markdown"])
         self.assertIn("Showing **10** representative row(s).", response["markdown"])

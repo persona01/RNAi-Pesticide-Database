@@ -146,7 +146,7 @@
                 color="primary"
                 icon="question_answer"
                 :label="candidate.label"
-                @click="askCorrectionCandidate(candidate.value)"
+                @click="retryAssistantQuery(candidate.value)"
               />
             </div>
           </div>
@@ -188,9 +188,13 @@ import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import {
   ERROR_MESSAGE,
   buildAssistantMessage,
-  normalizeRoute,
   parseMessageContent,
 } from 'src/components/AIassistant/assistantResponseAdapter.js'
+import { useAssistantSessions } from 'src/components/AIassistant/useAssistantSessions.js'
+import { openRoutingIntents as _openRoutingIntents, openAiContextTable as _openAiContextTable } from 'src/utils/assistantNavigation.js'
+
+const openRoutingIntents = (intents: Array<{ route: string; search: string; column?: string | null }>) => _openRoutingIntents(intents, router)
+const openAiContextTable = (table: string, focus: SearchableFocus[]) => _openAiContextTable(table, focus, router)
 
 type SqlResult = {
   columns: string[];
@@ -242,6 +246,14 @@ const isOpen = ref(props.initialOpen)
 const newMessage = ref('')
 const isLoading = ref(false)
 const chatScrollContainer = ref<HTMLElement | null>(null)
+
+const scrollToBottom = async () => {
+  await nextTick()
+  if (chatScrollContainer.value) {
+    chatScrollContainer.value.scrollTop = chatScrollContainer.value.scrollHeight
+  }
+}
+
 const router = useRouter()
 
 const goToAssistant = () => {
@@ -249,12 +261,26 @@ const goToAssistant = () => {
   router.push('/assistant')
 }
 
-const messages = ref<Message[]>([
-  {
-    role: 'assistant',
-    content: 'Hello! Welcome to the RNA Pesticide Database. How can I assist you today?'
-  }
-])
+const {
+  currentMessages: sessionMessages,
+  createNewSession,
+  appendMessageToSession,
+  activeSessionId,
+} = useAssistantSessions()
+
+// Create initial session if none exists
+if (!activeSessionId.value) {
+  createNewSession()
+}
+
+const messages = computed<Message[]>({
+  get: () => sessionMessages.value.length ? sessionMessages.value as Message[] : [
+    { role: 'assistant', content: 'Hello! Welcome to the RNA Pesticide Database. How can I assist you today?' }
+  ],
+  set: (val: Message[]) => {
+    val.forEach((m) => appendMessageToSession(m))
+  },
+})
 
 const hasMoved = ref(false)
 const position = ref({ x: window.innerWidth - 80, y: window.innerHeight - 80 })
@@ -320,65 +346,19 @@ const handleResize = () => {
 onMounted(() => window.addEventListener('resize', handleResize))
 onUnmounted(() => window.removeEventListener('resize', handleResize))
 
-const openRoutingIntents = (intents: Array<{ route: string; search: string; column?: string | null }>) => {
-  intents.forEach((intent) => {
-    const route = normalizeRoute(intent.route)
-    const resolved = router.resolve({
-      path: `/${route}`,
-      query: {
-        search: intent.search,
-        column: intent.column || undefined
-      }
-    })
-    window.open(resolved.href, '_blank')
-  })
-}
-
-const openAiContextTable = (table: string, focus: SearchableFocus[]) => {
-  const route = normalizeRoute(table)
-  const contextKey = `ai-context-${Date.now()}-${Math.random().toString(36).slice(2)}`
-  const first = focus[0]
-  window.sessionStorage.setItem(contextKey, JSON.stringify({
-    table,
-    searchable_focus: focus,
-    created_at: Date.now(),
-  }))
-  const resolved = router.resolve({
-    path: `/${route}`,
-    query: {
-      aiNav: '1',
-      aiContext: contextKey,
-      search: first?.value || undefined,
-      column: first?.column || undefined,
-    },
-  })
-  window.open(resolved.href, '_blank')
-}
-
-const scrollToBottom = async () => {
-  await nextTick()
-  if (chatScrollContainer.value) {
-    chatScrollContainer.value.scrollTop = chatScrollContainer.value.scrollHeight
-  }
-}
-
 const retryAssistantQuery = async (query: string) => {
   if (!query || isLoading.value) return
   newMessage.value = query
   await sendMessage()
 }
 
-const askCorrectionCandidate = async (query: string) => {
-  if (!query || isLoading.value) return
-  newMessage.value = query
-  await sendMessage()
-}
 
 const sendMessage = async () => {
   const text = newMessage.value.trim()
   if (!text || isLoading.value) return
 
   messages.value.push({ role: 'user', content: text })
+    appendMessageToSession({ role: 'user', content: text })
   newMessage.value = ''
   isLoading.value = true
   await scrollToBottom()
@@ -392,7 +372,9 @@ const sendMessage = async () => {
       throw new Error('Invalid response from server')
     }
 
-    messages.value.push(buildAssistantMessage(response) as Message)
+    const assistantMsg = buildAssistantMessage(response) as Message
+      messages.value.push(assistantMsg)
+      appendMessageToSession(assistantMsg)
 
     await scrollToBottom()
   } catch (error) {

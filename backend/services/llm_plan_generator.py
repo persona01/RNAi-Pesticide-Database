@@ -53,7 +53,7 @@ _GENERATE_QUERY_PLAN_TOOL = {
                 "tool": {
                     "type": "string",
                     "enum": _VALID_TOOLS,
-                    "description": "Execution tool. Use 'sql_query' for database queries.",
+                    "description": "Execution tool. Use 'sql_query' for ALL data queries including list, count, compare, rank, distribution, filter, lookup. Use 'answer' ONLY for pure knowledge questions unrelated to database content.",
                 },
                 "task_type": {
                     "type": "string",
@@ -129,11 +129,11 @@ _GENERATE_QUERY_PLAN_TOOL = {
                 },
                 "text": {
                     "type": "string",
-                    "description": "Answer text when tool='answer'. Provide a direct answer to the user's question.",
+                    "description": "Answer text. ONLY used when tool='answer' for pure knowledge questions that cannot be answered by querying the database.",
                 },
                 "message": {
                     "type": "string",
-                    "description": "Clarification message when tool='clarify'.",
+                    "description": "Clarification message. ONLY used when tool='clarify' and the query is too vague to determine what data is requested.",
                 },
                 "routes": {
                     "type": "array",
@@ -162,7 +162,8 @@ def _build_system_prompt(ctx: PipelineContext) -> str:
         table = match.get("table", "?")
         column = match.get("column", "?")
         dtype = match.get("data_type", "text")
-        schema_lines.append(f"  - {table}.{column} ({dtype})")
+        display_table = "all_tables" if table in ("*", "?") else table
+        schema_lines.append(f"  - {display_table}.{column} ({dtype})")
     schema_section = "\n".join(schema_lines) if schema_lines else "  (no schema matches)"
 
     # Entity context (bound slots)
@@ -194,6 +195,15 @@ def _build_system_prompt(ctx: PipelineContext) -> str:
                 species_lines.append(f"  - {name}")
     species_section = "\n".join(species_lines) if species_lines else "  (none detected)"
 
+    # Conversation history (last 4 turns = 8 messages max)
+    history_lines = []
+    for msg in (ctx.conversation_history or [])[-8:]:
+        role = str(msg.get("role", "")).strip()
+        text = str(msg.get("content", "")).strip()[:200]
+        if role and text:
+            history_lines.append(f"  - {role}: {text}")
+    history_section = "\n".join(history_lines) if history_lines else "  (no prior conversation)"
+
     return f"""You are the structured query planner for an RNAi pesticide database.
 
 ## Available Tables
@@ -211,12 +221,20 @@ def _build_system_prompt(ctx: PipelineContext) -> str:
 ## Detected Entity Slots
 {entity_section}
 
-## Instructions
-- For database queries, call `generate_query_plan` with tool="sql_query".
-- For conceptual questions (what is RNAi, explain X), use tool="answer" and provide `text`.
-- For frontend navigation (open table, show page), use tool="open_table".
-- If the question is ambiguous, use tool="clarify".
+## Conversation History
+{history_section}
+If the user references a number or result from a previous message, treat it as context for choosing filters/tables, not as a literal constraint. Focus on the current question's data intent.
 
+## Decision Rules
+The database stores RNAi gene silencing experiment results. Each record answers:
+"For pest X and gene Y, using method Z, what was the knockdown efficiency?"
+It contains: target pests, target genes, RNA types, delivery methods, knockdown efficiency, phenotypes, references.
+It does NOT contain: definitions, mechanisms, explanations, comparisons to other technologies, biosafety opinions.
+
+- tool="sql_query": For any question about data stored in the database (records, counts, comparisons, rankings, distributions, filters).
+- tool="answer": ONLY for questions about biology concepts that have nothing to do with the database content.
+- tool="clarify": ONLY when the query is too vague to determine what data is requested.
+- tool="open_table": ONLY for explicit navigation requests.
 ## Query Type Rules
 - **COUNT**: task_type="count", aggregations=[{{"function":"COUNT","column":"*","alias":"count"}}], limit=1
 - **LIST**: task_type="list", select relevant columns, no aggregations needed
@@ -230,6 +248,7 @@ def _build_system_prompt(ctx: PipelineContext) -> str:
 - Knockdown Efficiency is categorical: High, Medium, Low, N/A. Do NOT use numeric comparisons.
 - Do NOT request clarification unless truly ambiguous.
 - Return only the function call, no extra text.
+- When in doubt between sql_query and answer, ALWAYS choose sql_query.
 """
 
 
@@ -256,29 +275,34 @@ class LlmPlanGenerator:
         ]
 
         start = time.perf_counter()
-        try:
-            response = post_chat_completions(
-                base_url=self.api_base,
-                api_key=self.api_key,
-                payload={
-                    "model": self.model,
-                    "messages": messages,
-                    "tools": [_GENERATE_QUERY_PLAN_TOOL],
-                    "tool_choice": "auto",
-                    "temperature": 0.0,
-                    "max_tokens": 800,
-                },
-                timeout=_LLM_TIMEOUT,
-            )
-            response.raise_for_status()
-        except requests.Timeout:
-            ctx.llm_plan_errors.append("llm_timeout")
-            log.warning("[LlmPlanGenerator] timeout after %ds", _LLM_TIMEOUT)
-            return
-        except requests.RequestException as exc:
-            ctx.llm_plan_errors.append(f"llm_request_error: {exc}")
-            log.warning("[LlmPlanGenerator] request error: %s", exc)
-            return
+        for _attempt in range(2):
+            try:
+                response = post_chat_completions(
+                    base_url=self.api_base,
+                    api_key=self.api_key,
+                    payload={
+                        "model": self.model,
+                        "messages": messages,
+                        "tools": [_GENERATE_QUERY_PLAN_TOOL],
+                        "tool_choice": "auto",
+                        "temperature": 0.0,
+                        "max_tokens": 800,
+                    },
+                    timeout=_LLM_TIMEOUT,
+                )
+                response.raise_for_status()
+            except (requests.Timeout, requests.ConnectionError):
+                log.warning("[LlmPlanGenerator] attempt %d timeout, retrying", _attempt + 1)
+                if _attempt == 0:
+                    continue
+                ctx.llm_plan_errors.append("llm_timeout")
+                return
+            except requests.RequestException as exc:
+                ctx.llm_plan_errors.append(f"llm_request_error: {exc}")
+                log.warning("[LlmPlanGenerator] request error: %s", exc)
+                return
+            break
+            break
 
         elapsed_ms = (time.perf_counter() - start) * 1000
         ctx.timings["llm"] = round(ctx.timings.get("llm", 0) + elapsed_ms, 2)
@@ -324,7 +348,7 @@ class LlmPlanGenerator:
         content = (message.get("content") or "").strip()
         if content:
             try:
-                match = __import__("re").search(r"```(?:json)?\s*([\s\S]*?)```", content, __import__("re").IGNORECASE)
+                match = re.search(r"```(?:json)?\s*([\s\S]*?)```", content, re.IGNORECASE)
                 raw = match.group(1).strip() if match else content
                 start = raw.find("{")
                 end = raw.rfind("}")
@@ -361,7 +385,7 @@ class LlmPlanGenerator:
             "aggregations": list(args.get("aggregations") or []),
             "group_by": list(args.get("group_by") or []),
             "order_by": list(args.get("order_by") or []),
-            "limit": min(max(int(args.get("limit") or 500), 1), 2000),
+            "limit": int(args.get("limit") or 50),
             "distinct": bool(args.get("distinct", False)),
             "metadata": {
                 "llm_reasoning": args.get("reasoning", ""),

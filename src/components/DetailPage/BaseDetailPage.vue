@@ -20,7 +20,7 @@
                 class="q-mr-xs cursor-pointer"
               >
                 <q-tooltip :delay="0" class="bg-grey-9 text-body2" anchor="top middle" self="bottom middle" :offset="[10, 10]">
-                  Low：＜40%；Medium：40%-80%；High：＞80%
+                  Low??40%?Medium?40%-80%?High??80%
                 </q-tooltip>
               </q-icon>
 
@@ -33,7 +33,7 @@
                 class="q-mr-xs cursor-pointer"
               >
                 <q-tooltip :delay="0" class="bg-grey-9 text-body2" anchor="top middle" self="bottom middle" :offset="[10, 10]">
-                  *：The paper does not provide the relevant information, which was retrieved and obtained by the database staff
+                  *?The paper does not provide the relevant information, which was retrieved and obtained by the database staff
                 </q-tooltip>
               </q-icon>
 
@@ -217,7 +217,7 @@
       </table>
     </div>
 
-    <button @click="goBack" class="back-button">← Back</button>
+    <button @click="goBack" class="back-button">? Back</button>
   </q-page>
 </template>
 

@@ -6,6 +6,7 @@ Supports unified multi-task summarization with sub-problem boundaries.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from collections import Counter
 from typing import Callable, Optional
@@ -14,6 +15,28 @@ from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 from .deepseek_http_client import post_chat_completions
 
 MAX_FOLLOWUP_QUESTIONS = 3
+
+# Matches result-count phrases in English, Chinese, and mixed language.
+#   English: "37 target genes", "10 records"
+#   Chinese: "37个靶标基因", "10条记录"
+#   Mixed:   "37个 target genes"
+_HALLUCINATION_NUMBER_PATTERN = re.compile(
+    r"(\d+)"                           # group 1: number
+    r"\s*"                             # optional space
+    r"("
+        # English: space + noun
+        r"(?:\s+(?:target\s+genes?|records?|entries|results?|genes?))"
+        r"|"
+        # Chinese: counter word + noun (个/条/项)
+        r"(?:[个条项]\s*(?:靶标基因|基因|靶标|记录|条目|结果))"
+        r"|"
+        # Mixed: Chinese counter + English noun
+        r"(?:[个条项]\s+(?:target\s+genes?|records?|results?))"
+    r")",                               # group 2: noun phrase (includes leading space/counter)
+    re.IGNORECASE,
+)
+
+
 
 
 def _api_config():
@@ -28,14 +51,21 @@ def _call_llm(messages, temperature=0.2):
     key, base, model = _api_config()
     if not key:
         raise ValueError("API Key not configured.")
-    response = post_chat_completions(
-        base,
-        key,
-        {"model": model, "messages": messages, "temperature": temperature},
-        timeout=120,
-    )
-    response.raise_for_status()
-    return response.json()
+    import requests as _req
+    for _attempt in range(2):
+        try:
+            response = post_chat_completions(
+                base,
+                key,
+                {"model": model, "messages": messages, "temperature": temperature},
+                timeout=60,
+            )
+            response.raise_for_status()
+            return response.json()
+        except (_req.Timeout, _req.ConnectionError):
+            if _attempt == 0:
+                continue
+            raise
 
 
 def _strip_markdown_to_plain_text(markdown: str) -> str:
@@ -75,15 +105,82 @@ class AnswerSummarizer:
     def __init__(self, llm_call: Optional[Callable] = None):
         self._llm_call = llm_call or _call_llm
 
-    def summarize(self, normalized_result: dict) -> dict:
+    # -- deterministic helpers --
+
+    @staticmethod
+    def _deterministic_header(normalized_result: dict) -> str:
+        """Generate a deterministic count header that LLM cannot hallucinate."""
+        row_count = normalized_result.get("row_count", 0)
+        task_type = str(normalized_result.get("task_type", "")).lower()
+
+        if row_count == 0:
+            return "No matching records were found."
+
+        noun = "record"
+        filters = normalized_result.get("filters", [])
+        if task_type in ("list", "lookup") and any(
+            "gene" in str(f.get("column", "")).lower()
+            for f in filters
+        ):
+            noun = "gene"
+
+        return f"Found **{row_count}** matching {noun}(s)."
+
+    @staticmethod
+    def _build_conversation_context(conversation_history) -> str:
+        """Format recent conversation history for LLM context with hallucination warnings."""
+        if not conversation_history:
+            return ""
+        recent = conversation_history[-8:]  # last 4 turns (user + assistant pairs)
+        lines = ["## Conversation Context (for reference only -- do NOT cite numbers from here)"]
+        turn = 0
+        for msg in recent:
+            role = msg.get("role", "unknown")
+            if role == "user":
+                turn += 1
+            content = str(msg.get("content", ""))[:200]
+            if role == "assistant":
+                if _HALLUCINATION_NUMBER_PATTERN.search(content):
+                    content += "  <-- THIS NUMBER MAY BE INACCURATE"
+            lines.append(f"[Turn {turn}] {role}: {content}")
+        return "\n".join(lines)
+
+    @staticmethod
+    def _sanitize_followup_questions(questions, row_count: int):
+        """Strip hallucinated numbers from followup questions."""
+        if not row_count:
+            return questions
+        sanitized = []
+        for q in questions:
+            # Replace "the remaining/other N <noun>" patterns (EN/CN/mixed)
+            q = re.sub(
+                r"the\s+(remaining|other|rest of(?: the)?)\s+\d+"
+                r"\s*(?:target\s+genes?|records?|entries|results?|genes?"
+                r"|个\s*(?:靶标基因|基因|靶标|记录|条目|结果)"
+                r"|个\s+(?:target\s+genes?|records?|results?))",
+                "other matching results",
+                q,
+                flags=re.IGNORECASE,
+            )
+            sanitized.append(q)
+        return sanitized
+
+
+    def summarize(self, normalized_result: dict, conversation_history=None) -> dict:
         """Summarize a single query result into Markdown."""
+        deterministic_header = self._deterministic_header(normalized_result)
         try:
-            markdown = self._generate_markdown(normalized_result)
+            llm_body = self._generate_markdown(normalized_result, conversation_history)
             error = None
         except Exception as exc:
-            markdown = self._structured_markdown(normalized_result)
+            llm_body = self._structured_markdown(normalized_result)
             error = str(exc)
+        # Combine deterministic header with LLM body
+        markdown = deterministic_header + "\n\n" + llm_body if llm_body else deterministic_header
+        markdown = self._validate_answer_against_data(markdown, normalized_result)
+        row_count = normalized_result.get("row_count", 0)
         followup_questions = self.generate_followup_questions(normalized_result)
+        followup_questions = self._sanitize_followup_questions(followup_questions, row_count)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
         return {
             "answer": answer,
@@ -93,7 +190,7 @@ class AnswerSummarizer:
             "summarizer_error": error,
         }
 
-    def summarize_multi(self, multi_result: dict) -> dict:
+    def summarize_multi(self, multi_result: dict, conversation_history=None) -> dict:
         """Summarize multiple sub-task results into a unified Markdown response.
 
         Uses a single LLM call to produce structured output:
@@ -104,12 +201,14 @@ class AnswerSummarizer:
           ...
         """
         try:
-            markdown = self._generate_multi_markdown(multi_result)
+            markdown = self._generate_multi_markdown(multi_result, conversation_history)
             error = None
         except Exception as exc:
             markdown = self._fallback_multi_markdown(multi_result)
             error = str(exc)
+        row_count = multi_result.get("row_count", 0)
         followup_questions = self.generate_followup_questions(multi_result)
+        followup_questions = self._sanitize_followup_questions(followup_questions, row_count)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
         return {
             "answer": answer,
@@ -138,7 +237,7 @@ class AnswerSummarizer:
         columns = data.get("columns", []) or []
         if not count:
             return "No matching records were found."
-        display_limit = self._display_limit(count)
+        display_limit = self._display_limit(count, data.get("limit"))
         lines = ["## Query result", "", f"Found **{count}** record(s)."]
 
         if count > 4:
@@ -159,10 +258,52 @@ class AnswerSummarizer:
                 lines.extend(["", "## Summary", ""] + summary)
         return "\n".join(lines)
 
-    def _display_limit(self, count: int) -> int:
+    @staticmethod
+    def _validate_answer_against_data(markdown: str, normalized_result: dict) -> str:
+        """Check LLM-generated markdown for hallucinated counts that contradict actual data.
+
+        Applies to list/lookup queries regardless of row_count.  If the LLM claims a
+        specific number of records/genes/results that differs from the real row_count
+        by >20%, replace the hallucinated number with the actual count.
+        """
+        task_type = str(normalized_result.get("task_type", "")).lower()
+        if task_type not in ("list", "lookup"):
+            return markdown
+
+        row_count = normalized_result.get("row_count", 0)
+
+        # Extract numbers the LLM claims alongside result-like nouns (EN/CN/mixed)
+        def _replace_hallucinated(match):
+            num_str = match.group(1)
+            noun_phrase = match.group(2)
+            claimed = int(num_str)
+            full = match.group(0)
+
+            if row_count == 0 and claimed > 0:
+                # Complete hallucination: data is empty but LLM claims results
+                logging.getLogger(__name__).info(
+                    "[AnswerSummarizer] corrected hallucinated claim: %r (actual row_count=%d)",
+                    full, row_count,
+                )
+                if noun_phrase.startswith(("个", "条", "项")):
+                    return "no matching " + noun_phrase.lstrip()[1:]
+                return "no matching" + noun_phrase
+
+            if row_count > 0 and claimed > 0 and abs(claimed - row_count) / max(row_count, 1) > 0.2:
+                logging.getLogger(__name__).info(
+                    "[AnswerSummarizer] corrected count mismatch: %r -> %d (actual row_count=%d)",
+                    full, row_count, row_count,
+                )
+                return str(row_count) + noun_phrase
+
+            return full
+
+        return _HALLUCINATION_NUMBER_PATTERN.sub(_replace_hallucinated, markdown)
+
+    def _display_limit(self, count: int, plan_limit: int | None = None) -> int:
         if count <= 4:
             return count
-        return min(10, count)
+        return min(plan_limit or 10, 500, count)
 
     def _result_summary(self, rows: list[dict], columns: list[str]) -> list[str]:
         if not rows or not columns:
@@ -200,7 +341,7 @@ class AnswerSummarizer:
         if not summary_lines:
             summary_lines.append(f"- The returned {len(rows)} rows do not show a strong repeated pattern in the visible columns.")
         return summary_lines
-    def _generate_markdown(self, normalized_result: dict):
+    def _generate_markdown(self, normalized_result: dict, conversation_history=None):
         compact = normalized_result.get("digest")
         if compact:
             compact["question"] = normalized_result.get("question")
@@ -212,13 +353,26 @@ class AnswerSummarizer:
             fallback = dict(normalized_result)
             fallback["rows"] = fallback.get("sample_rows") or fallback.get("rows", [])[:20]
             prompt = json.dumps(fallback, ensure_ascii=False, indent=2)
+
+        # Append conversation context if available
+        conv_ctx = self._build_conversation_context(conversation_history)
+        if conv_ctx:
+            prompt = prompt + "\n\n" + conv_ctx
+
         response = self._llm_call(
             [
                 {
                     "role": "system",
                     "content": (
-                        "Write a concise Markdown answer using only the supplied query result. "
-                        "Do not invent facts."
+                        "You are summarizing database query results for an RNAi pesticide database.\n\n"
+                        "RULES (strict):\n"
+                        "1. You MUST include a Markdown table showing sample rows when row_count > 0.\n"
+                        "   Use the exact column names and sample_rows from the data.\n"
+                        "2. Do NOT state or imply any quantity of results. The count header is already provided.\n"
+                        "3. Do NOT cite numbers from the user question -- they may be from prior conversation\n"
+                        "   and could be inaccurate.\n"
+                        "4. Use ONLY the supplied data. Do not invent facts, genes, species, or values.\n"
+                        "5. If the data is empty (row_count=0), state clearly that no records were found."
                     ),
                 },
                 {"role": "user", "content": prompt},
@@ -244,7 +398,8 @@ class AnswerSummarizer:
                         "content": (
                             "Generate 2 to 3 concise follow-up questions for a user exploring an RNAi pesticide "
                             "database answer. Use only the supplied query result, filters, columns, tables, and row "
-                            "counts. Do not invent unsupported facts. Return JSON only with this shape: "
+                            "counts. Do not invent unsupported facts. Do NOT cite specific numbers of results -- "
+                            'use relative terms instead. Return JSON only with this shape: '
                             '{"followup_questions": ["question 1", "question 2"]}.'
                         ),
                     },
@@ -260,9 +415,10 @@ class AnswerSummarizer:
             questions = parsed.get("followup_questions") if isinstance(parsed, dict) else parsed
             return _normalize_followup_questions(questions)
         except Exception:
+            import logging; logging.getLogger(__name__).warning("followup question generation failed", exc_info=True)
             return []
 
-    def _generate_multi_markdown(self, multi_result: dict) -> str:
+    def _generate_multi_markdown(self, multi_result: dict, conversation_history=None) -> str:
         """Generate unified multi-task Markdown via a single LLM call."""
         sub_results = multi_result.get("sub_results", [])
 
@@ -293,6 +449,11 @@ class AnswerSummarizer:
 
         full_prompt = "\n\n---\n\n".join(prompt_parts)
 
+        # Append conversation context if available
+        conv_ctx = self._build_conversation_context(conversation_history)
+        if conv_ctx:
+            full_prompt = full_prompt + "\n\n" + conv_ctx
+
         response = self._llm_call(
             [
                 {
@@ -311,6 +472,9 @@ class AnswerSummarizer:
                         "- Do not merge, reorder, or drop sub-questions.\n"
                         "- Use grounded data only for factual statements.\n"
                         "- If a sub-question failed, say so clearly inside that same section and keep the failure explanation there.\n"
+                        "- Do NOT state or imply any quantity of results. Count headers are already provided.\n"
+                        "- Do NOT cite numbers from the user question -- they may be from prior conversation.\n"
+                        "- You MUST include a Markdown table with sample rows for each successful sub-question.\n"
                         "- You may add speculative notes only when clearly labeled as uncertain or unverified.\n"
                         "- Only add limitation notes when there are actual failures or uncertainties.\n"
                         "- Use proper Markdown formatting, including tables and lists when helpful."

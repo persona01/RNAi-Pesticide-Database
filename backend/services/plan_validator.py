@@ -74,7 +74,7 @@ class PlanValidator:
         fixed["aggregations"] = list(fixed.get("aggregations") or [])
         fixed["group_by"] = list(fixed.get("group_by") or [])
         fixed["order_by"] = list(fixed.get("order_by") or [])
-        fixed["limit"] = min(max(int(fixed.get("limit") or 50), 1), 200)
+        fixed["limit"] = int(fixed.get("limit") or 50)
 
         # Restore skeleton-locked fields
         if "tables" in skeleton_locked and original_tables:

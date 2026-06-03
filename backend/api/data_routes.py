@@ -252,12 +252,14 @@ def get_record(table, row_id):
     try:
         row = conn.execute(
             f"SELECT * FROM {quote_identifier(table)} WHERE {quote_identifier('row_id')} = %s",
-            (row_id,),
+            (str(row_id),),
         ).fetchone()
 
         if row is None:
             return jsonify({"error": "Record not found"}), 404
 
         return jsonify({"data": normalize_api_record(dict(row))})
+    except Exception as exc:
+        return jsonify({"error": str(exc), "type": type(exc).__name__}), 500
     finally:
         conn.close()

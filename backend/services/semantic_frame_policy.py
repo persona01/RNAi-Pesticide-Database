@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from .ai_indexes._common import normalize_text
+from ._text_utils import compact_text
 from .query_surface import normalize_query_surface
 from .trusted_slot_binder import TrustedSlotBinder
 
@@ -415,8 +416,6 @@ class CapabilityPolicyDecision:
         }
 
 
-def _compact(text: str | None) -> str:
-    return normalize_text(text).replace(" ", "")
 
 
 def _has_cjk(text: str) -> bool:
@@ -438,7 +437,7 @@ def _match_text(text: str, term: str) -> bool:
         pattern = r'(?<![a-z])' + re.escape(term.strip()) + r'(?![a-z])'
         return bool(re.search(pattern, str(text or "").lower()))
     # Longer terms: keep existing logic
-    compact = _compact(text)
+    compact = compact_text(text)
     lowered = f" {str(text or '').lower()} "
     return term in lowered or term.replace(" ", "") in compact
 
@@ -461,7 +460,7 @@ def _dedupe_items(items: list[FrameItem]) -> list[FrameItem]:
 
 def _has_any(text: str, terms: tuple[str, ...]) -> bool:
     lowered = str(text or "").lower()
-    compact = _compact(text)
+    compact = compact_text(text)
     return any(term in lowered or term.replace(" ", "") in compact for term in terms)
 
 

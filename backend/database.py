@@ -21,14 +21,17 @@ except ImportError:  # pragma: no cover - dependency is provided in deployment e
     ConnectionPool = None
 
 from config import (
+    POSTGRES_CONNECT_TIMEOUT,
     POSTGRES_DB,
     POSTGRES_DSN,
     POSTGRES_HOST,
+    POSTGRES_LOCK_TIMEOUT_MS,
     POSTGRES_PASSWORD,
     POSTGRES_PORT,
     POSTGRES_POOL_MAX_SIZE,
     POSTGRES_POOL_MIN_SIZE,
     POSTGRES_POOL_TIMEOUT,
+    POSTGRES_STATEMENT_TIMEOUT_MS,
     POSTGRES_USER,
     VALID_TABLES,
 )
@@ -121,11 +124,10 @@ def _build_conninfo() -> str:
 
 
 def _build_connect_kwargs() -> dict[str, Any]:
-    statement_timeout_ms = 4000
     return {
         "row_factory": tuple_row,
-        "connect_timeout": 3,
-        "options": f"-c statement_timeout={statement_timeout_ms} -c lock_timeout=1000",
+        "connect_timeout": POSTGRES_CONNECT_TIMEOUT,
+        "options": f"-c statement_timeout={POSTGRES_STATEMENT_TIMEOUT_MS} -c lock_timeout={POSTGRES_LOCK_TIMEOUT_MS}",
     }
 
 

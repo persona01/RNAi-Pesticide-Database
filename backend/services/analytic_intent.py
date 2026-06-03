@@ -124,6 +124,7 @@ _NON_SPECIES_LITERAL_STARTS = {
 
 
 def _compact(text: str | None) -> str:
+    """Fast compact for in-memory fuzzy match. Not equivalent to compact_text (keeps punctuation)."""
     return "".join(str(text or "").lower().split())
 
 

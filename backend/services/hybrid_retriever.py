@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .ai_indexes._common import normalize_text
+from ._text_utils import compact_text
 from .ai_indexes import EntityIndex, QueryPatternIndex, SchemaIndex, ValueIndex
 from .ai_indexes.shared import (
     get_shared_entity_index,
@@ -33,8 +34,6 @@ _ROOT = Path(__file__).resolve().parents[2]
 _HELP_DOC_PATH = _ROOT / "outer_reference" / "RAGdictionary" / "text-to-structure.md"
 
 
-def _compact(text: str | None) -> str:
-    return normalize_text(text).replace(" ", "")
 
 
 _PRODUCT_HELP_TERMS = (
@@ -116,18 +115,18 @@ def _load_help_reference() -> str:
 
 
 def _is_product_help_query(query: str) -> bool:
-    query_norm = _compact(query)
+    query_norm = compact_text(query)
     if not query_norm:
         return False
-    return any(_compact(term) in query_norm for term in _PRODUCT_HELP_TERMS)
+    return any(compact_text(term) in query_norm for term in _PRODUCT_HELP_TERMS)
 
 
 def _is_meta_answer_query(query: str) -> bool:
-    query_norm = _compact(query)
+    query_norm = compact_text(query)
     if not query_norm:
         return False
     return any(
-        _compact(term) in query_norm
+        compact_text(term) in query_norm
         for term in (
             "\u4f60\u80fd\u56de\u7b54\u4ec0\u4e48",
             "\u4f60\u53ef\u4ee5\u56de\u7b54\u4ec0\u4e48",

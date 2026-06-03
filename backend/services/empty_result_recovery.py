@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from config import VALID_TABLES
 from .error_recovery_advisor import build_database_context, correction_response
 from .pipeline_context import PipelineContext
 
@@ -73,6 +74,26 @@ class EmptyResultRecovery:
                     return False  # normal synthesis continues
             except Exception as exc:
                 log.debug("[EmptyResultRecovery] retry failed: %s", exc)
+
+        # Step 1.5: Expand to all tables if original scope was narrow
+        original_tables = list(plan.get("tables") or [])
+        all_tables = sorted(VALID_TABLES)
+        if original_tables and set(original_tables) != set(all_tables):
+            expanded_plan = {**plan, "tables": all_tables}
+            try:
+                expanded_result = self.executor.execute(expanded_plan)
+                expanded_count = getattr(expanded_result, "row_count", None)
+                if expanded_count is None:
+                    data = getattr(expanded_result, "data", None) or []
+                    expanded_count = len(data) if isinstance(data, list) else 0
+                if expanded_count > 0:
+                    ctx.validated_plan = expanded_plan
+                    ctx.execution_result = expanded_result
+                    log.info("[EmptyResultRecovery] recovered by expanding tables %s -> all (%d rows)",
+                             original_tables, expanded_count)
+                    return False  # normal synthesis continues
+            except Exception as exc:
+                log.debug("[EmptyResultRecovery] table expansion failed: %s", exc)
 
         # Step 2: Use ErrorRecoveryAdvisor
         try:
