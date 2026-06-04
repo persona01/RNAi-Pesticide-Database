@@ -8,13 +8,46 @@ from __future__ import annotations
 
 import logging
 
+from .ai_indexes._common import tokenize
+from .ai_indexes._common import tokenize
+from .ai_indexes._common import tokenize
+from .ai_indexes._common import tokenize
 from .pipeline_context import PipelineContext
 
 log = logging.getLogger(__name__)
 
+_GENE_CONTEXT_KEYWORDS = frozenset({
+    "gene", "target", "silencing", "rnai", "sirna", "dsrna", "mrna",
+    "grna", "shrna", "knockdown", "expression", "transcript",
+})
+
 
 class CrossValidator:
     """Validate and reconcile LLM-generated plan against trusted extractions."""
+
+    @staticmethod
+    def _has_gene_context(query: str) -> bool:
+        """Return True when the query contains gene-related keywords."""
+        tokens = set(tokenize(query))
+        return bool(tokens & _GENE_CONTEXT_KEYWORDS)
+
+    @staticmethod
+    def _has_gene_context(query: str) -> bool:
+        """Return True when the query contains gene-related keywords."""
+        tokens = set(tokenize(query))
+        return bool(tokens & _GENE_CONTEXT_KEYWORDS)
+
+    @staticmethod
+    def _has_gene_context(query: str) -> bool:
+        """Return True when the query contains gene-related keywords."""
+        tokens = set(tokenize(query))
+        return bool(tokens & _GENE_CONTEXT_KEYWORDS)
+
+    @staticmethod
+    def _has_gene_context(query: str) -> bool:
+        """Return True when the query contains gene-related keywords."""
+        tokens = set(tokenize(query))
+        return bool(tokens & _GENE_CONTEXT_KEYWORDS)
 
     def validate(self, ctx: PipelineContext) -> None:
         """Cross-validate ctx.llm_plan in-place.
@@ -44,7 +77,7 @@ class CrossValidator:
                 other_filters.append(f)
 
         # Gene reconciliation: query extraction wins
-        if ctx.query_genes:
+        if ctx.query_genes and self._has_gene_context(ctx.query):
             for g in ctx.query_genes:
                 other_filters.append({
                     "column": "Target Gene",
@@ -57,6 +90,10 @@ class CrossValidator:
                 log.info("[CrossValidator] replaced %d LLM gene filter(s) with %d extraction(s)",
                          len(gene_filters), len(ctx.query_genes))
         else:
+            # No gene context or no extraction
+            if ctx.query_genes and not self._has_gene_context(ctx.query):
+                log.info("[CrossValidator] suppressed %d gene extraction(s) - no gene context",
+                         len(ctx.query_genes))
             # No extraction — keep LLM gene filters with source tag
             for f in gene_filters:
                 f.setdefault("_confidence", 0.6)

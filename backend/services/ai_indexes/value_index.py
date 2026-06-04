@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ._common import normalize_text, tokenize, unique_sorted
+from ._common import normalize_text, tokenize, unique_sorted, _word_boundary_in, _word_boundary_in, _word_boundary_in, _word_boundary_in
 
 
 _EFFICIENCY_FIELD_ALIASES = {
@@ -117,7 +117,7 @@ class ValueIndex:
                     if query_norm == alias_norm or query_norm == normalize_text(record.canonical_value):
                         candidates.append((1.0, record, alias))
                         continue
-                    if alias_norm in query_norm or query_norm in alias_norm:
+                    if _word_boundary_in(alias_norm, query_norm):
                         score = 0.92 + min(len(alias_norm), len(query_norm)) / max(len(alias_norm), len(query_norm)) * 0.05
                         candidates.append((score, record, alias))
                         continue
@@ -161,7 +161,7 @@ class ValueIndex:
                 alias_norm = normalize_text(alias)
                 if not alias_norm:
                     continue
-                if query_norm == alias_norm or alias_norm in query_norm or query_norm in alias_norm:
+                if query_norm == alias_norm or _word_boundary_in(alias_norm, query_norm):
                     score = 0.9 if alias_norm != query_norm else 1.0
                     scored.append(
                         {

@@ -10,6 +10,7 @@ from typing import Any
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
 from .ai_indexes.shared import get_shared_schema_index
+from .answer_summarizer import _OBVIOUS_CLARIFICATION_RE
 from .deepseek_http_client import post_chat_completions
 
 
@@ -127,10 +128,18 @@ class ErrorRecoveryAdvisor:
                     "role": "system",
                     "content": (
                         "You rewrite imprecise RNAi database assistant questions into 2 to 3 "
-                        "specific, answerable database questions. Use only the supplied schema "
-                        "and parsing context. Do not invent database facts or record values. "
-                        "Return JSON only with this shape: {\"candidates\": [\"question 1\", \"question 2\"]}. "
-                        "Use the requested response language for every candidate."
+                        "specific, executable database questions.\n\n"
+                        "EXECUTABILITY REQUIREMENT:\n"
+                        "  Each question MUST be directly convertible to a complete SQL query "
+                        "without asking the user for any additional information.\n"
+                        "  - Include at least one concrete value from the original query or schema context "
+                        "(a gene name, species name, efficiency level, RNA type, delivery method).\n"
+                        "  - Do NOT ask the user to choose or specify (e.g., 'Which X are you interested in?', "
+                        "'Do you want to see X?', 'Would you like to filter by X?').\n\n"
+                        "Use only the supplied schema and parsing context. "
+                        "Do not invent database facts or record values.\n"
+                        "Use the requested response language for every candidate.\n"
+                        'Return JSON only: {"candidates": ["question 1", "question 2"]}'
                     ),
                 },
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=2)},
@@ -183,6 +192,8 @@ def _normalize_candidates(candidates: list[str]) -> list[str]:
     for item in candidates or []:
         candidate = re.sub(r"\s+", " ", str(item or "")).strip()
         if not candidate:
+            continue
+        if _OBVIOUS_CLARIFICATION_RE.search(candidate):
             continue
         key = candidate.casefold()
         if key in seen:

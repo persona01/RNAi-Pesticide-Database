@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import logging
 import traceback
 import time
 from functools import lru_cache
@@ -24,8 +25,6 @@ from .ai_indexes.shared import (
     get_shared_schema_index,
     get_shared_value_index,
 )
-from .clarification_gate import ClarificationDecision, ClarificationGate
-from .rarity_gate import RarityGate
 from .plan_validator import PlanValidator, ValidationError
 from .pending_clarification_store import PendingClarificationStore
 from .answer_summarizer import AnswerSummarizer
@@ -52,8 +51,7 @@ _executor = None
 _synthesizer = None
 _followup_summarizer = None
 _pending_store = PendingClarificationStore()
-_clarification_gate = ClarificationGate()
-_rarity_gate = RarityGate()
+log = logging.getLogger(__name__)
 _skeleton_builder = None
 _multi_task_decomposer = None
 _subtask_scheduler = None
@@ -66,6 +64,7 @@ _llm_plan_gen = None
 _cross_validator = None
 _slot_validator = None
 _empty_recovery = None
+_error_recovery_advisor = None
 _HELP_DOC_PATH = Path(__file__).resolve().parents[2] / "public" / "RAGdictionary" / "text-to-structure.md"
 _LLM_REQUEST_TIMEOUT_SECONDS = 30
 def compact_text(text: str | None) -> str:
@@ -174,8 +173,6 @@ def _pending_message(pending) -> str:
     if options:
         return "我识别到多个可能的目标害虫，请选择一个：" + " / ".join(options) + "。"
     return "请补充一个必要条件，以便继续查询。"
-def _should_clarify_entity(entity_hints: dict) -> bool:
-    return bool(_clarification_gate._ambiguous_species_candidates(entity_hints))
 def _clarification_options_from_candidates(candidates: list[dict] | None) -> list[dict]:
     options = []
     for candidate in candidates or []:
@@ -227,54 +224,12 @@ def _build_suggestion_groups(candidates):
         suggestions = aliases[:3] if aliases else [label]
         groups.append({"label": str(label), "suggestions": [str(s) for s in suggestions]})
     return groups
-def _clarification_response(decision: ClarificationDecision) -> dict:
-    question = decision.question or "请补充必要信息后继续。"
-    return {
-        "intent": "chat_qa",
-        "mode": "clarify",
-        "content": question,
-        "markdown": question,
-        "sources": [],
-        "clarification_needed": True,
-        "clarification_reason": decision.reason_code,
-        "clarification_slot": decision.slot,
-        "clarification_candidates": decision.candidates,
-        "clarification_type": "slot",
-        "clarification_options": _clarification_options_from_candidates(decision.candidates),
-        "suggestion_groups": _build_suggestion_groups(decision.candidates),
-    }
 def _api_config():
     return (
         DEEPSEEK_API_KEY or os.environ.get("OPENAI_API_KEY"),
         DEEPSEEK_API_BASE,
         DEEPSEEK_MODEL,
     )
-def _call_llm(messages):
-    key, base, model = _api_config()
-    if not key:
-        raise ValueError("API Key not configured.")
-    response = post_chat_completions(
-        base_url=base,
-        api_key=key,
-        payload={"model": model, "messages": messages, "temperature": 0.1, "response_format": {"type": "json_object"}},
-        timeout=_LLM_REQUEST_TIMEOUT_SECONDS,
-    )
-    response.raise_for_status()
-    return response.json()
-def _operation_value(operation) -> str:
-    return getattr(operation, "value", operation)
-def _intent_for_capability(capability_name: str, current_intent):
-    if capability_name == "database_query":
-        return IntentRoute.QUERY
-    if capability_name == "product_help":
-        return IntentRoute.HELP
-    if capability_name == "concept_answer":
-        return IntentRoute.ANSWER
-    if capability_name == "frontend_navigation":
-        return IntentRoute.NAVIGATE
-    if capability_name in {"record_lookup", "aggregate_query", "evidence_lookup"}:
-        return IntentRoute.QUERY
-    return current_intent
 def _intent_for_decision(decision) -> IntentRoute:
     mapping = {
         "product_help": IntentRoute.HELP,
@@ -284,19 +239,6 @@ def _intent_for_decision(decision) -> IntentRoute:
         "ambiguous_capability": IntentRoute.ANSWER,
     }
     return mapping.get(getattr(decision, "capability", ""), IntentRoute.ANSWER)
-def _attach_plan_metadata(response: dict, skeleton, plan: dict | None = None) -> dict:
-    metadata = dict(getattr(skeleton, "metadata", {}) or {})
-    if plan:
-        metadata["plan_summary"] = {
-            "tool": plan.get("tool"),
-            "task_type": plan.get("task_type"),
-            "tables": list(plan.get("tables") or []),
-            "filters": list(plan.get("filters") or []),
-        }
-    if metadata:
-        response.setdefault("metadata", {})
-        response["metadata"].update(metadata)
-    return response
 def _get_followup_summarizer() -> AnswerSummarizer:
     global _followup_summarizer
     _followup_summarizer = _followup_summarizer or AnswerSummarizer()
@@ -315,12 +257,10 @@ def _attach_followup_questions(response: dict, question: str, context: dict | No
     }
     if context:
         payload["context"] = context
-    questions = _get_followup_summarizer().generate_followup_questions(payload)
-    if questions:
-        response["followup_questions"] = questions
+    result = _get_followup_summarizer().generate_followup_questions(payload)
+    if result.get("followup_questions"):
+        response["followup_questions"] = result["followup_questions"]
     return response
-    response.raise_for_status()
-    return response.json()
 def _call_answer_llm(query: str, context: dict) -> str:
     key, base, model = _api_config()
     if not key:
@@ -350,47 +290,6 @@ def _call_answer_llm(query: str, context: dict) -> str:
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip()
-def _planner_prompt(query: str, context: dict):
-    return f"""You are the structured planner for an RNAi pesticide database.
-Return one JSON object only. Do not return SQL.
-
-Supported task_type/tool values:
-- database_query / sql_query for factual database queries
-- navigate / open_table for opening a frontend data table
-- answer / answer for conceptual explanations
-
-Do not request clarification.
-
-For sql_query use these fields:
-- tables: list of valid table names (sigs, higs, migs, vigs, others)
-- filters: list of {{"column": "...", "operator": "=", "value": "..."}} dicts
-- select: list of column names to return
-- aggregations: list of {{"function": "COUNT|AVG|MAX|MIN|SUM", "column": "...", "alias": "..."}} dicts
-- group_by: list of column names to group results by
-- order_by: list of {{"column": "...", "direction": "ASC|DESC"}} dicts
-- limit: integer max rows
-
-Rules for different query types:
-- COUNT queries: use aggregations=[{{"function":"COUNT","column":"*","alias":"count"}}], limit=1
-- COMPARE queries: use group_by to distinguish the compared groups (e.g. group_by=["RNA Type"] or group_by=["Target Pest"])
-  and aggregations=[{{"function":"COUNT","column":"*","alias":"count"}}]
-- RANK/TOP queries: use aggregations + group_by + order_by + limit
-- LIST queries: use select with relevant columns, no aggregations
-- ANALYTICAL queries (average, correlation, trend): use appropriate aggregations like AVG, MAX, MIN
-
-Knockdown Efficiency is categorical: High, Medium, Low, N/A.
-Valid columns vary by table. Use context to determine available columns.
-
-Context: {json.dumps(context, ensure_ascii=False)}
-Question: {query}"""
-def _parse_plan(raw: str):
-    raw = (raw or "").strip()
-    match = re.search(r"```(?:json)?\s*([\s\S]*?)```", raw, re.IGNORECASE)
-    if match:
-        raw = match.group(1).strip()
-    start = raw.find("{")
-    end = raw.rfind("}")
-    return json.loads(raw[start:end + 1]) if start >= 0 and end > start else None
 def _components():
     global _retriever, _validator, _executor, _synthesizer, _skeleton_builder, _multi_task_decomposer, _subtask_scheduler, _result_normalizer, _gene_extractor, _llm_plan_gen, _cross_validator, _slot_validator, _empty_recovery
     schema_index = get_shared_schema_index()
@@ -449,52 +348,30 @@ def _components():
         _slot_validator,
         _empty_recovery,
     )
-def _route_request(query: str, session_key: str, decomposer, retriever) -> tuple[str, dict | None]:
-    """Route the request to the appropriate handler path.
-    
-    Returns:
-        (route_type, data) where route_type is one of:
-        - "product_help": data is the context dict
-        - "multi_task": data is list of sub_questions
-        - "single_task": data is None
-    """
-    # Check for product help queries
-    if _is_product_help_query(query):
-        route_start = time.perf_counter()
-        help_intent = retriever.route_intent(query)[0]
-        hints = retriever.extract_hints(query, include_patterns=False)
-        context = retriever.retrieve(query, help_intent, hints)
-        context["help_reference"] = _load_help_reference()
-        return "product_help", context
-    
-    # Check for multi-task queries
-    if decomposer.is_multi_task(query):
-        sub_questions = decomposer.decompose(query)
-        if len(sub_questions) > 1:
-            return "multi_task", sub_questions
-    
-    return "single_task", None
 
 
-def _handle_product_help(query: str, context: dict, timings: dict) -> dict:
-    """Handle product help queries by generating an LLM answer."""
-    try:
-        llm_start = time.perf_counter()
-        text = _call_answer_llm(query, context)
-        _record_timing(timings, "llm", llm_start)
-    except Exception as exc:
-        log.warning("[ai_service] product help LLM failed: %s", exc)
-        text = "I could not generate a help answer right now."
-    response = {
-        "intent": "chat_qa",
-        "mode": "answer",
-        "content": text,
-        "markdown": text,
-        "sources": [],
-        "metadata": {"answer_mode": "product_help"},
-    }
-    return _attach_followup_questions(response, query, context)
-
+def _unpack_components(components):
+    """Accept both the current 13-item tuple and older 8-item test doubles."""
+    if len(components) == 13:
+        return components
+    if len(components) == 8:
+        retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer = components
+        return (
+            retriever,
+            validator,
+            executor,
+            synthesizer,
+            skeleton_builder,
+            decomposer,
+            scheduler,
+            result_normalizer,
+            None,
+            None,
+            None,
+            None,
+            None,
+        )
+    raise ValueError(f"Unsupported component bundle size: {len(components)}")
 def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
     total_start = time.perf_counter()
     timings = _new_timings()
@@ -507,7 +384,7 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
     conversation_history = [m for m in (messages[:-1] if len(messages) > 1 else []) if m.get("role") and m.get("content")]
     if not query:
         return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": "I did not receive a question.", "sources": []}, timings, total_start)
-    retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer, gene_extractor, llm_plan_gen, cross_validator, slot_validator, empty_recovery = _components()
+    retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer, gene_extractor, llm_plan_gen, cross_validator, slot_validator, empty_recovery = _unpack_components(_components())
     try:
         # ── Phase 0: Handle pending clarification ──
         pending = _pending_store.get_open(session_key)
@@ -568,6 +445,7 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
                     skeleton_builder=skeleton_builder,
                     result_normalizer=result_normalizer,
                     scheduler=scheduler,
+                    conversation_history=conversation_history,
                     timings=timings,
                 )
         # ── Phase 2: Single-task skeleton-first flow ──
@@ -602,7 +480,15 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
         }, timings, total_start)
     except Exception as exc:
         log.exception("[ai_service] get_ai_response failed")
-        return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": "I encountered an error while processing your request.", "sources": [], "retry_query": query}, timings, total_start)
+        return _attach_timings({
+            "intent": "chat_qa",
+            "mode": "error",
+            "content": "I encountered an error while processing your request.",
+            "sources": [],
+            "retry_query": query,
+            "error_code": "internal_error",
+            "detail": str(exc)[:500],
+        }, timings, total_start)
 def _handle_pending_clarification(
     query, pending, session_key, retriever, validator, executor, synthesizer, skeleton_builder, timings=None
 ) -> dict | None:
@@ -893,6 +779,7 @@ def _execute_multi_task(
     skeleton_builder,
     result_normalizer,
     scheduler,
+    conversation_history=None,
     timings=None,
 ) -> dict:
     """Multi-task pipeline: decompose, schedule, execute, unify."""

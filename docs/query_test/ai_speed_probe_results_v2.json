@@ -1,0 +1,3092 @@
+{
+  "generated_at": "2026-06-04T16:57:26.985862+08:00",
+  "case_count": 30,
+  "runs_per_case": 1,
+  "warmup_runs": 0,
+  "pass_rate_pct": 0.0,
+  "pass_count": 0,
+  "fail_count": 30,
+  "overall": {
+    "count": 30,
+    "min": 2979.6,
+    "max": 60038.27,
+    "mean": 22885.31,
+    "median": 19292.42,
+    "p95": 60006.81
+  },
+  "tiers": {
+    "tier_1": {
+      "count": 5,
+      "min": 3432.98,
+      "max": 19368.44,
+      "mean": 10471.88,
+      "median": 10372.2
+    },
+    "tier_2": {
+      "count": 5,
+      "min": 18291.52,
+      "max": 60006.81,
+      "mean": 35419.27,
+      "median": 33816.11
+    },
+    "tier_3": {
+      "count": 5,
+      "min": 5047.19,
+      "max": 60038.27,
+      "mean": 21945.87,
+      "median": 18270.75
+    },
+    "tier_4": {
+      "count": 5,
+      "min": 6541.43,
+      "max": 48240.22,
+      "mean": 20654.58,
+      "median": 19216.41
+    },
+    "tier_5": {
+      "count": 5,
+      "min": 2979.6,
+      "max": 60004.72,
+      "mean": 21201.48,
+      "median": 16634.92
+    },
+    "tier_6": {
+      "count": 5,
+      "min": 17807.96,
+      "max": 34841.36,
+      "mean": 27618.78,
+      "median": 30052.32
+    }
+  },
+  "results": [
+    {
+      "id": "SP01",
+      "tier": 1,
+      "question": "How do I download data?",
+      "note": "Product help - no SQL, no LLM plan",
+      "expected_route": "product_help",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": "product_help",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "You can download data by opening the relevant table (e.g., **sigs**, **higs**, **migs**, **vigs**, or **others**) from the database interface. Each table view typically provides an option to export or download the displayed records (e.g., as CSV or Excel). If you need only specific fields, apply fil",
+      "metadata": {
+        "answer_mode": "product_help",
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 2797.25,
+          "retrieval": 260.09,
+          "route": 250.73,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 15014.31
+      },
+      "latencies_ms": [
+        15005.76
+      ],
+      "stats": {
+        "count": 1,
+        "min": 15005.76,
+        "max": 15005.76,
+        "mean": 15005.76,
+        "median": 15005.76,
+        "p95": 15005.76
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 2797.25,
+          "retrieval": 260.09,
+          "route": 250.73,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 250.73,
+          "max": 250.73,
+          "mean": 250.73,
+          "median": 250.73
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 260.09,
+          "max": 260.09,
+          "mean": 260.09,
+          "median": 260.09
+        },
+        "llm": {
+          "count": 1,
+          "min": 2797.25,
+          "max": 2797.25,
+          "mean": 2797.25,
+          "median": 2797.25
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "route_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP02",
+      "tier": 1,
+      "question": "What is this database about?",
+      "note": "Explain - LLM generates answer, no SQL",
+      "expected_route": "database_query",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        500
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "cannot access local variable 'context' where it is not associated with a value",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 3762.19,
+          "retrieval": 140.2,
+          "route": 270.2,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 4176.61
+      },
+      "latencies_ms": [
+        4180.04
+      ],
+      "stats": {
+        "count": 1,
+        "min": 4180.04,
+        "max": 4180.04,
+        "mean": 4180.04,
+        "median": 4180.04,
+        "p95": 4180.04
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 3762.19,
+          "retrieval": 140.2,
+          "route": 270.2,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 270.2,
+          "max": 270.2,
+          "mean": 270.2,
+          "median": 270.2
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 140.2,
+          "max": 140.2,
+          "mean": 140.2,
+          "median": 140.2
+        },
+        "llm": {
+          "count": 1,
+          "min": 3762.19,
+          "max": 3762.19,
+          "mean": 3762.19,
+          "median": 3762.19
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "route_mismatch:expected=database_query,actual=None",
+      "pass_case": false
+    },
+    {
+      "id": "SP03",
+      "tier": 1,
+      "question": "Help",
+      "note": "Single word help trigger",
+      "expected_route": "product_help",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": "product_help",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "# RNAi Pesticide Database Help\n\nThe database contains RNAi pesticide experiments organized into five tables by delivery method:\n\n| **Table** | **Description** | **Key unique fields** |\n|-----------|----------------|----------------------|\n| `sigs` | Spray-Induced Gene Silencing | RNA Production Meth",
+      "metadata": {
+        "answer_mode": "product_help",
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 5255.33,
+          "retrieval": 258.43,
+          "route": 1707.77,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 19353.59
+      },
+      "latencies_ms": [
+        19368.44
+      ],
+      "stats": {
+        "count": 1,
+        "min": 19368.44,
+        "max": 19368.44,
+        "mean": 19368.44,
+        "median": 19368.44,
+        "p95": 19368.44
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 5255.33,
+          "retrieval": 258.43,
+          "route": 1707.77,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 1707.77,
+          "max": 1707.77,
+          "mean": 1707.77,
+          "median": 1707.77
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 258.43,
+          "max": 258.43,
+          "mean": 258.43,
+          "median": 258.43
+        },
+        "llm": {
+          "count": 1,
+          "min": 5255.33,
+          "max": 5255.33,
+          "mean": 5255.33,
+          "median": 5255.33
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "route_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP04",
+      "tier": 1,
+      "question": "What data can I find here?",
+      "note": "General knowledge question about the database",
+      "expected_route": "database_query",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        500
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "column \"Accession\" does not exist\nLINE 1: ...M sigs UNION ALL SELECT 'vigs' AS \"Source Table\", \"Accession...\n                                                             ^\nDETAIL:  There are columns named \"Accession\", but they are in tables that cannot be referenced from this part of the query.\nHINT:  Try using a table-qualified name.",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 2859.07,
+          "retrieval": 267.21,
+          "route": 267.68,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 3422.89
+      },
+      "latencies_ms": [
+        3432.98
+      ],
+      "stats": {
+        "count": 1,
+        "min": 3432.98,
+        "max": 3432.98,
+        "mean": 3432.98,
+        "median": 3432.98,
+        "p95": 3432.98
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 2859.07,
+          "retrieval": 267.21,
+          "route": 267.68,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 267.68,
+          "max": 267.68,
+          "mean": 267.68,
+          "median": 267.68
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 267.21,
+          "max": 267.21,
+          "mean": 267.21,
+          "median": 267.21
+        },
+        "llm": {
+          "count": 1,
+          "min": 2859.07,
+          "max": 2859.07,
+          "mean": 2859.07,
+          "median": 2859.07
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "route_mismatch:expected=database_query,actual=None",
+      "pass_case": false
+    },
+    {
+      "id": "SP05",
+      "tier": 1,
+      "question": "How to search for target genes?",
+      "note": "Product help with domain keyword",
+      "expected_route": "product_help",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": "product_help",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "To search for target genes in the RNAi pesticide database, you can use the **Target Gene** field, which is available across all data tables (sigs, higs, migs, vigs, others).  \nCommon search approaches include:\n\n- **By gene name/alias** – filter directly with the target gene name.\n- **By pest species",
+      "metadata": {
+        "answer_mode": "product_help",
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 3862.99,
+          "retrieval": 319.18,
+          "route": 250.7,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 10384.0
+      },
+      "latencies_ms": [
+        10372.2
+      ],
+      "stats": {
+        "count": 1,
+        "min": 10372.2,
+        "max": 10372.2,
+        "mean": 10372.2,
+        "median": 10372.2,
+        "p95": 10372.2
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 3862.99,
+          "retrieval": 319.18,
+          "route": 250.7,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 250.7,
+          "max": 250.7,
+          "mean": 250.7,
+          "median": 250.7
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 319.18,
+          "max": 319.18,
+          "mean": 319.18,
+          "median": 319.18
+        },
+        "llm": {
+          "count": 1,
+          "min": 3862.99,
+          "max": 3862.99,
+          "mean": 3862.99,
+          "median": 3862.99
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "route_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP06",
+      "tier": 2,
+      "question": "Show SIGS data for Spodoptera exigua",
+      "note": "Single table + single pest filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs"
+      ],
+      "latency_band_ms": [
+        0,
+        1000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 15 matching record(s).\n\nHere are sample rows from the query results:",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 15,
+        "plan_summary": {
+          "filters": [
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Spodoptera exigua"
+            }
+          ],
+          "tables": [
+            "sigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 15,
+        "searchable_focus_count": 1,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs"
+        ],
+        "timings_ms": {
+          "db": 15.5,
+          "llm": 6289.32,
+          "retrieval": 162.38,
+          "route": 210.43,
+          "synthesis": 20345.36
+        },
+        "total_row_count": 15,
+        "truncated": false
+      },
+      "latencies_ms": [
+        27050.67
+      ],
+      "stats": {
+        "count": 1,
+        "min": 27050.67,
+        "max": 27050.67,
+        "mean": 27050.67,
+        "median": 27050.67,
+        "p95": 27050.67
+      },
+      "stage_runs": [
+        {
+          "db": 15.5,
+          "llm": 6289.32,
+          "retrieval": 162.38,
+          "route": 210.43,
+          "synthesis": 20345.36
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 210.43,
+          "max": 210.43,
+          "mean": 210.43,
+          "median": 210.43
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 162.38,
+          "max": 162.38,
+          "mean": 162.38,
+          "median": 162.38
+        },
+        "llm": {
+          "count": 1,
+          "min": 6289.32,
+          "max": 6289.32,
+          "mean": 6289.32,
+          "median": 6289.32
+        },
+        "db": {
+          "count": 1,
+          "min": 15.5,
+          "max": 15.5,
+          "mean": 15.5,
+          "median": 15.5
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 20345.36,
+          "max": 20345.36,
+          "mean": 20345.36,
+          "median": 20345.36
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP07",
+      "tier": 2,
+      "question": "How many records are in the HIGS table?",
+      "note": "Count query, no filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "higs"
+      ],
+      "latency_band_ms": [
+        0,
+        1000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 1 matching record(s).\n\nBased on the query results, the following sample row is available:",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 1,
+        "plan_summary": {
+          "filters": [],
+          "tables": [
+            "higs"
+          ],
+          "task_type": "count",
+          "tool": "sql_query"
+        },
+        "row_count": 1,
+        "searchable_focus_count": 0,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "higs"
+        ],
+        "timings_ms": {
+          "db": 9.55,
+          "llm": 1716.91,
+          "retrieval": 157.76,
+          "route": 253.42,
+          "synthesis": 35804.18
+        },
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "latencies_ms": [
+        37931.24
+      ],
+      "stats": {
+        "count": 1,
+        "min": 37931.24,
+        "max": 37931.24,
+        "mean": 37931.24,
+        "median": 37931.24,
+        "p95": 37931.24
+      },
+      "stage_runs": [
+        {
+          "db": 9.55,
+          "llm": 1716.91,
+          "retrieval": 157.76,
+          "route": 253.42,
+          "synthesis": 35804.18
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 253.42,
+          "max": 253.42,
+          "mean": 253.42,
+          "median": 253.42
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 157.76,
+          "max": 157.76,
+          "mean": 157.76,
+          "median": 157.76
+        },
+        "llm": {
+          "count": 1,
+          "min": 1716.91,
+          "max": 1716.91,
+          "mean": 1716.91,
+          "median": 1716.91
+        },
+        "db": {
+          "count": 1,
+          "min": 9.55,
+          "max": 9.55,
+          "mean": 9.55,
+          "median": 9.55
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 35804.18,
+          "max": 35804.18,
+          "mean": 35804.18,
+          "median": 35804.18
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP08",
+      "tier": 2,
+      "question": "Show MIGS records with high knockdown efficiency",
+      "note": "Single table + single value filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "migs"
+      ],
+      "latency_band_ms": [
+        0,
+        1000
+      ],
+      "actual_route_intent": null,
+      "actual_route": null,
+      "actual_mode": null,
+      "actual_error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)",
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "",
+      "metadata": {},
+      "latencies_ms": [
+        60006.81
+      ],
+      "stats": {
+        "count": 1,
+        "min": 60006.81,
+        "max": 60006.81,
+        "mean": 60006.81,
+        "median": 60006.81,
+        "p95": 60006.81
+      },
+      "stage_runs": [
+        {}
+      ],
+      "stage_stats": {},
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP09",
+      "tier": 2,
+      "question": "List all target genes for Plutella xylostella",
+      "note": "Multi-table + single pest filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        1500
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 124 matching record(s).\n\nBased on the RNAi pesticide database query for *Plutella xylostella*, the results include a list of target genes. Below is a sample of the entries from the Target Gene column.",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 50,
+        "plan_summary": {
+          "filters": [
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Plutella xylostella"
+            }
+          ],
+          "tables": [
+            "higs",
+            "migs",
+            "others",
+            "sigs",
+            "vigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 124,
+        "searchable_focus_count": 1,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "higs",
+          "migs",
+          "others",
+          "sigs",
+          "vigs"
+        ],
+        "timings_ms": {
+          "db": 26.35,
+          "llm": 3598.71,
+          "retrieval": 193.3,
+          "route": 275.29,
+          "synthesis": 14186.82
+        },
+        "total_row_count": 124,
+        "truncated": true
+      },
+      "latencies_ms": [
+        18291.52
+      ],
+      "stats": {
+        "count": 1,
+        "min": 18291.52,
+        "max": 18291.52,
+        "mean": 18291.52,
+        "median": 18291.52,
+        "p95": 18291.52
+      },
+      "stage_runs": [
+        {
+          "db": 26.35,
+          "llm": 3598.71,
+          "retrieval": 193.3,
+          "route": 275.29,
+          "synthesis": 14186.82
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 275.29,
+          "max": 275.29,
+          "mean": 275.29,
+          "median": 275.29
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 193.3,
+          "max": 193.3,
+          "mean": 193.3,
+          "median": 193.3
+        },
+        "llm": {
+          "count": 1,
+          "min": 3598.71,
+          "max": 3598.71,
+          "mean": 3598.71,
+          "median": 3598.71
+        },
+        "db": {
+          "count": 1,
+          "min": 26.35,
+          "max": 26.35,
+          "mean": 26.35,
+          "median": 26.35
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 14186.82,
+          "max": 14186.82,
+          "mean": 14186.82,
+          "median": 14186.82
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP10",
+      "tier": 2,
+      "question": "Show VIGS records using dsRNA",
+      "note": "Single table + RNA Type filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "vigs"
+      ],
+      "latency_band_ms": [
+        0,
+        1000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 127 matching record(s).\n\nHere are the results from the RNAi pesticide database. The table below shows sample rows from the matching records.",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 50,
+        "plan_summary": {
+          "filters": [],
+          "tables": [
+            "vigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 127,
+        "searchable_focus_count": 0,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "vigs"
+        ],
+        "timings_ms": {
+          "db": 17.71,
+          "llm": 5947.65,
+          "retrieval": 164.24,
+          "route": 259.1,
+          "synthesis": 27406.12
+        },
+        "total_row_count": 127,
+        "truncated": true
+      },
+      "latencies_ms": [
+        33816.11
+      ],
+      "stats": {
+        "count": 1,
+        "min": 33816.11,
+        "max": 33816.11,
+        "mean": 33816.11,
+        "median": 33816.11,
+        "p95": 33816.11
+      },
+      "stage_runs": [
+        {
+          "db": 17.71,
+          "llm": 5947.65,
+          "retrieval": 164.24,
+          "route": 259.1,
+          "synthesis": 27406.12
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 259.1,
+          "max": 259.1,
+          "mean": 259.1,
+          "median": 259.1
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 164.24,
+          "max": 164.24,
+          "mean": 164.24,
+          "median": 164.24
+        },
+        "llm": {
+          "count": 1,
+          "min": 5947.65,
+          "max": 5947.65,
+          "mean": 5947.65,
+          "median": 5947.65
+        },
+        "db": {
+          "count": 1,
+          "min": 17.71,
+          "max": 17.71,
+          "mean": 17.71,
+          "median": 17.71
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 27406.12,
+          "max": 27406.12,
+          "mean": 27406.12,
+          "median": 27406.12
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP11",
+      "tier": 3,
+      "question": "Which target genes show high knockdown efficiency for Spodoptera exigua?",
+      "note": "Multi-table + pest + efficiency double filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 37 matching record(s).\n\nBased on the database query results, here are sample entries showing target genes with high knockdown efficiency for *Spodoptera exigua*:\n\nAll records in the query result share a Knockdown Efficiency of \"High\" and Target Pest of \"Spodoptera exigua\".",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 37,
+        "plan_summary": {
+          "filters": [
+            {
+              "column": "Knockdown Efficiency",
+              "operator": "=",
+              "value": "High"
+            },
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Spodoptera exigua"
+            }
+          ],
+          "tables": [
+            "higs",
+            "migs",
+            "others",
+            "sigs",
+            "vigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 37,
+        "searchable_focus_count": 2,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "higs",
+          "migs",
+          "others",
+          "sigs",
+          "vigs"
+        ],
+        "timings_ms": {
+          "db": 33.99,
+          "llm": 3505.83,
+          "retrieval": 162.21,
+          "route": 270.66,
+          "synthesis": 16963.02
+        },
+        "total_row_count": 37,
+        "truncated": false
+      },
+      "latencies_ms": [
+        20962.5
+      ],
+      "stats": {
+        "count": 1,
+        "min": 20962.5,
+        "max": 20962.5,
+        "mean": 20962.5,
+        "median": 20962.5,
+        "p95": 20962.5
+      },
+      "stage_runs": [
+        {
+          "db": 33.99,
+          "llm": 3505.83,
+          "retrieval": 162.21,
+          "route": 270.66,
+          "synthesis": 16963.02
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 270.66,
+          "max": 270.66,
+          "mean": 270.66,
+          "median": 270.66
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 162.21,
+          "max": 162.21,
+          "mean": 162.21,
+          "median": 162.21
+        },
+        "llm": {
+          "count": 1,
+          "min": 3505.83,
+          "max": 3505.83,
+          "mean": 3505.83,
+          "median": 3505.83
+        },
+        "db": {
+          "count": 1,
+          "min": 33.99,
+          "max": 33.99,
+          "mean": 33.99,
+          "median": 33.99
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 16963.02,
+          "max": 16963.02,
+          "mean": 16963.02,
+          "median": 16963.02
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP12",
+      "tier": 3,
+      "question": "Count the records per knockdown efficiency level across all tables",
+      "note": "Distribution query with GROUP BY",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "column \"Accession\" does not exist\nLINE 1: ...'vigs' AS \"Source Table\", \"Knockdown Efficiency\", \"Accession...\n                                                             ^\nDETAIL:  There are columns named \"Accession\", but they are in tables that cannot be referenced from this part of the query.\nHINT:  Try using a table-qualified name.",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 4298.89,
+          "retrieval": 452.85,
+          "route": 251.48,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 5038.07
+      },
+      "latencies_ms": [
+        5047.19
+      ],
+      "stats": {
+        "count": 1,
+        "min": 5047.19,
+        "max": 5047.19,
+        "mean": 5047.19,
+        "median": 5047.19,
+        "p95": 5047.19
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 4298.89,
+          "retrieval": 452.85,
+          "route": 251.48,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 251.48,
+          "max": 251.48,
+          "mean": 251.48,
+          "median": 251.48
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 452.85,
+          "max": 452.85,
+          "mean": 452.85,
+          "median": 452.85
+        },
+        "llm": {
+          "count": 1,
+          "min": 4298.89,
+          "max": 4298.89,
+          "mean": 4298.89,
+          "median": 4298.89
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP13",
+      "tier": 3,
+      "question": "Show the top 10 most studied target genes",
+      "note": "Rank query with ORDER BY + LIMIT",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "column \"Accession\" does not exist\nLINE 1: ...L SELECT 'vigs' AS \"Source Table\", \"Target Gene\", \"Accession...\n                                                             ^\nDETAIL:  There are columns named \"Accession\", but they are in tables that cannot be referenced from this part of the query.\nHINT:  Try using a table-qualified name.",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 4878.39,
+          "retrieval": 152.78,
+          "route": 310.8,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 5384.73
+      },
+      "latencies_ms": [
+        5410.64
+      ],
+      "stats": {
+        "count": 1,
+        "min": 5410.64,
+        "max": 5410.64,
+        "mean": 5410.64,
+        "median": 5410.64,
+        "p95": 5410.64
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 4878.39,
+          "retrieval": 152.78,
+          "route": 310.8,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 310.8,
+          "max": 310.8,
+          "mean": 310.8,
+          "median": 310.8
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 152.78,
+          "max": 152.78,
+          "mean": 152.78,
+          "median": 152.78
+        },
+        "llm": {
+          "count": 1,
+          "min": 4878.39,
+          "max": 4878.39,
+          "mean": 4878.39,
+          "median": 4878.39
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP14",
+      "tier": 3,
+      "question": "Compare RNAi efficiency between siRNA and dsRNA",
+      "note": "Compare query with two cohorts",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": null,
+      "actual_route": null,
+      "actual_mode": null,
+      "actual_error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)",
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "",
+      "metadata": {},
+      "latencies_ms": [
+        60038.27
+      ],
+      "stats": {
+        "count": 1,
+        "min": 60038.27,
+        "max": 60038.27,
+        "mean": 60038.27,
+        "median": 60038.27,
+        "p95": 60038.27
+      },
+      "stage_runs": [
+        {}
+      ],
+      "stage_stats": {},
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP15",
+      "tier": 3,
+      "question": "Show SIGS and HIGS records for Helicoverpa armigera with high efficiency",
+      "note": "Multi-table + pest + efficiency filter",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Overall Summary\n\nBoth sub-questions were successfully addressed. SIGS (Spray-Induced Gene Silencing) records were retrieved, and HIGS (Host-Induced Gene Silencing) records for *Helicoverpa armigera* with high knockdown efficiency were also obtained.\n\n---\n\nShow SIGS?\n\nDirect answer: Yes, SIGS records",
+      "metadata": {
+        "answer_mode": "multi_sql_result",
+        "display_limit": 35,
+        "failed_count": 0,
+        "multi_task": true,
+        "row_count": 35,
+        "searchable_focus_count": 2,
+        "subtask_count": 2,
+        "success_count": 2,
+        "summarizer": "llm_multi_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs",
+          "higs"
+        ],
+        "timings_ms": {
+          "db": 22.97,
+          "llm": 0.0,
+          "retrieval": 0.02,
+          "route": 230.61,
+          "synthesis": 17983.71
+        },
+        "truncated": false
+      },
+      "latencies_ms": [
+        18270.75
+      ],
+      "stats": {
+        "count": 1,
+        "min": 18270.75,
+        "max": 18270.75,
+        "mean": 18270.75,
+        "median": 18270.75,
+        "p95": 18270.75
+      },
+      "stage_runs": [
+        {
+          "db": 22.97,
+          "llm": 0.0,
+          "retrieval": 0.02,
+          "route": 230.61,
+          "synthesis": 17983.71
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 230.61,
+          "max": 230.61,
+          "mean": 230.61,
+          "median": 230.61
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 0.02,
+          "max": 0.02,
+          "mean": 0.02,
+          "median": 0.02
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "db": {
+          "count": 1,
+          "min": 22.97,
+          "max": 22.97,
+          "mean": 22.97,
+          "median": 22.97
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 17983.71,
+          "max": 17983.71,
+          "mean": 17983.71,
+          "median": 17983.71
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP16",
+      "tier": 4,
+      "question": "Show SIGS data for Spodoptera exigua and also show HIGS data for the same species",
+      "note": "Multi-task: two independent sub-queries",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 15 matching record(s).\n\nThe following sample rows show SIGS data for *Spodoptera exigua*:\n\nNo HIGS records were found for *Spodoptera exigua*.",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 15,
+        "plan_summary": {
+          "filters": [
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Spodoptera exigua"
+            }
+          ],
+          "tables": [
+            "sigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 15,
+        "searchable_focus_count": 1,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs"
+        ],
+        "timings_ms": {
+          "db": 15.29,
+          "llm": 4173.92,
+          "retrieval": 179.23,
+          "route": 257.02,
+          "synthesis": 43610.5
+        },
+        "total_row_count": 15,
+        "truncated": false
+      },
+      "latencies_ms": [
+        48240.22
+      ],
+      "stats": {
+        "count": 1,
+        "min": 48240.22,
+        "max": 48240.22,
+        "mean": 48240.22,
+        "median": 48240.22,
+        "p95": 48240.22
+      },
+      "stage_runs": [
+        {
+          "db": 15.29,
+          "llm": 4173.92,
+          "retrieval": 179.23,
+          "route": 257.02,
+          "synthesis": 43610.5
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 257.02,
+          "max": 257.02,
+          "mean": 257.02,
+          "median": 257.02
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 179.23,
+          "max": 179.23,
+          "mean": 179.23,
+          "median": 179.23
+        },
+        "llm": {
+          "count": 1,
+          "min": 4173.92,
+          "max": 4173.92,
+          "mean": 4173.92,
+          "median": 4173.92
+        },
+        "db": {
+          "count": 1,
+          "min": 15.29,
+          "max": 15.29,
+          "mean": 15.29,
+          "median": 15.29
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 43610.5,
+          "max": 43610.5,
+          "mean": 43610.5,
+          "median": 43610.5
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": false,
+      "route_reason": "expected_tables_missing:['higs']",
+      "pass_case": false
+    },
+    {
+      "id": "SP17",
+      "tier": 4,
+      "question": "How many genes have high knockdown efficiency in SIGS, and what are the top 5 most common?",
+      "note": "Multi-task: count + rank with dependency",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "column \"DISTINCT Accession\" does not exist\nLINE 1: SELECT \"Accession\", COUNT(\"DISTINCT Accession\") AS \"distinct...\n                                  ^",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 6053.19,
+          "retrieval": 154.29,
+          "route": 289.84,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 6521.12
+      },
+      "latencies_ms": [
+        6541.43
+      ],
+      "stats": {
+        "count": 1,
+        "min": 6541.43,
+        "max": 6541.43,
+        "mean": 6541.43,
+        "median": 6541.43,
+        "p95": 6541.43
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 6053.19,
+          "retrieval": 154.29,
+          "route": 289.84,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 289.84,
+          "max": 289.84,
+          "mean": 289.84,
+          "median": 289.84
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 154.29,
+          "max": 154.29,
+          "mean": 154.29,
+          "median": 154.29
+        },
+        "llm": {
+          "count": 1,
+          "min": 6053.19,
+          "max": 6053.19,
+          "mean": 6053.19,
+          "median": 6053.19
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP18",
+      "tier": 4,
+      "question": "Compare the number of records between SIGS, HIGS, MIGS, and VIGS",
+      "note": "Compare across 4 tables",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Overall Summary\n\nBoth sub‑queries returned the same set of 7477 rows, with all sample rows originating from the sigs source table. No records tagged as higs, migs, or vigs were present in the results, indicating that the current dataset only contains SIGS entries under the given retrieval conditions",
+      "metadata": {
+        "answer_mode": "multi_sql_result",
+        "display_limit": 50,
+        "failed_count": 0,
+        "multi_task": true,
+        "row_count": 14954,
+        "searchable_focus_count": 0,
+        "subtask_count": 2,
+        "success_count": 2,
+        "summarizer": "llm_multi_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs",
+          "higs",
+          "migs",
+          "vigs",
+          "others"
+        ],
+        "timings_ms": {
+          "db": 301.2,
+          "llm": 0.0,
+          "retrieval": 0.02,
+          "route": 242.63,
+          "synthesis": 20013.11
+        },
+        "truncated": false
+      },
+      "latencies_ms": [
+        20745.02
+      ],
+      "stats": {
+        "count": 1,
+        "min": 20745.02,
+        "max": 20745.02,
+        "mean": 20745.02,
+        "median": 20745.02,
+        "p95": 20745.02
+      },
+      "stage_runs": [
+        {
+          "db": 301.2,
+          "llm": 0.0,
+          "retrieval": 0.02,
+          "route": 242.63,
+          "synthesis": 20013.11
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 242.63,
+          "max": 242.63,
+          "mean": 242.63,
+          "median": 242.63
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 0.02,
+          "max": 0.02,
+          "mean": 0.02,
+          "median": 0.02
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "db": {
+          "count": 1,
+          "min": 301.2,
+          "max": 301.2,
+          "mean": 301.2,
+          "median": 301.2
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 20013.11,
+          "max": 20013.11,
+          "mean": 20013.11,
+          "median": 20013.11
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP19",
+      "tier": 4,
+      "question": "List all pest species in the database and count how many records each has",
+      "note": "Full-table distribution scan",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Overall Summary\n\nThe database contains 7,477 records related to RNAi targeting pest species. Sub-question 1 successfully retrieved sample entries showing target pests, genes, RNA types, and knockdown efficiency. Sub-question 2 returned the total record count but did not provide a breakdown per pest ",
+      "metadata": {
+        "answer_mode": "multi_sql_result",
+        "display_limit": 50,
+        "failed_count": 0,
+        "multi_task": true,
+        "row_count": 7478,
+        "searchable_focus_count": 0,
+        "subtask_count": 2,
+        "success_count": 2,
+        "summarizer": "llm_multi_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs",
+          "higs",
+          "migs",
+          "vigs",
+          "others"
+        ],
+        "timings_ms": {
+          "db": 226.86,
+          "llm": 0.0,
+          "retrieval": 1.14,
+          "route": 243.45,
+          "synthesis": 18653.34
+        },
+        "truncated": false
+      },
+      "latencies_ms": [
+        19216.41
+      ],
+      "stats": {
+        "count": 1,
+        "min": 19216.41,
+        "max": 19216.41,
+        "mean": 19216.41,
+        "median": 19216.41,
+        "p95": 19216.41
+      },
+      "stage_runs": [
+        {
+          "db": 226.86,
+          "llm": 0.0,
+          "retrieval": 1.14,
+          "route": 243.45,
+          "synthesis": 18653.34
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 243.45,
+          "max": 243.45,
+          "mean": 243.45,
+          "median": 243.45
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 1.14,
+          "max": 1.14,
+          "mean": 1.14,
+          "median": 1.14
+        },
+        "llm": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "db": {
+          "count": 1,
+          "min": 226.86,
+          "max": 226.86,
+          "mean": 226.86,
+          "median": 226.86
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 18653.34,
+          "max": 18653.34,
+          "mean": 18653.34,
+          "median": 18653.34
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP20",
+      "tier": 4,
+      "question": "What are the differences between SIGS, HIGS, MIGS, and VIGS methods?",
+      "note": "Explain - complex knowledge question, LLM heavy",
+      "expected_route": "database_query",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "cannot access local variable 'context' where it is not associated with a value",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 8097.91,
+          "retrieval": 135.37,
+          "route": 260.09,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 8503.36
+      },
+      "latencies_ms": [
+        8529.82
+      ],
+      "stats": {
+        "count": 1,
+        "min": 8529.82,
+        "max": 8529.82,
+        "mean": 8529.82,
+        "median": 8529.82,
+        "p95": 8529.82
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 8097.91,
+          "retrieval": 135.37,
+          "route": 260.09,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 260.09,
+          "max": 260.09,
+          "mean": 260.09,
+          "median": 260.09
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 135.37,
+          "max": 135.37,
+          "mean": 135.37,
+          "median": 135.37
+        },
+        "llm": {
+          "count": 1,
+          "min": 8097.91,
+          "max": 8097.91,
+          "mean": 8097.91,
+          "median": 8097.91
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "route_mismatch:expected=database_query,actual=None",
+      "pass_case": false
+    },
+    {
+      "id": "SP21",
+      "tier": 5,
+      "question": "Show data for XYZNONEXISTENT123",
+      "note": "Non-existent entity - should return 0 rows, trigger recovery",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "column \"Accession\" does not exist\nLINE 1: ...\" = $4 UNION ALL SELECT 'vigs' AS \"Source Table\", \"Accession...\n                                                             ^\nDETAIL:  There are columns named \"Accession\", but they are in tables that cannot be referenced from this part of the query.\nHINT:  Try using a table-qualified name.",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 2456.34,
+          "retrieval": 140.41,
+          "route": 309.66,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 2966.2
+      },
+      "latencies_ms": [
+        2979.6
+      ],
+      "stats": {
+        "count": 1,
+        "min": 2979.6,
+        "max": 2979.6,
+        "mean": 2979.6,
+        "median": 2979.6,
+        "p95": 2979.6
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 2456.34,
+          "retrieval": 140.41,
+          "route": 309.66,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 309.66,
+          "max": 309.66,
+          "mean": 309.66,
+          "median": 309.66
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 140.41,
+          "max": 140.41,
+          "mean": 140.41,
+          "median": 140.41
+        },
+        "llm": {
+          "count": 1,
+          "min": 2456.34,
+          "max": 2456.34,
+          "mean": 2456.34,
+          "median": 2456.34
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": true,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP22",
+      "tier": 5,
+      "question": "Can you pull up the SIGS data for Spodoptera exigua?",
+      "note": "Polite phrasing - should not trigger clarification gate",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs"
+      ],
+      "latency_band_ms": [
+        0,
+        1000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "No matching records were found.\n\nNo records were found for Spodoptera exigua in the SIGS (SIGS) database.",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 0,
+        "plan_summary": {
+          "filters": [
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Spodoptera exigua"
+            }
+          ],
+          "tables": [
+            "sigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 0,
+        "searchable_focus_count": 1,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs"
+        ],
+        "timings_ms": {
+          "db": 29.55,
+          "llm": 2439.67,
+          "retrieval": 195.24,
+          "route": 287.89,
+          "synthesis": 20051.05
+        },
+        "total_row_count": 0,
+        "truncated": false
+      },
+      "latencies_ms": [
+        23050.7
+      ],
+      "stats": {
+        "count": 1,
+        "min": 23050.7,
+        "max": 23050.7,
+        "mean": 23050.7,
+        "median": 23050.7,
+        "p95": 23050.7
+      },
+      "stage_runs": [
+        {
+          "db": 29.55,
+          "llm": 2439.67,
+          "retrieval": 195.24,
+          "route": 287.89,
+          "synthesis": 20051.05
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 287.89,
+          "max": 287.89,
+          "mean": 287.89,
+          "median": 287.89
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 195.24,
+          "max": 195.24,
+          "mean": 195.24,
+          "median": 195.24
+        },
+        "llm": {
+          "count": 1,
+          "min": 2439.67,
+          "max": 2439.67,
+          "mean": 2439.67,
+          "median": 2439.67
+        },
+        "db": {
+          "count": 1,
+          "min": 29.55,
+          "max": 29.55,
+          "mean": 29.55,
+          "median": 29.55
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 20051.05,
+          "max": 20051.05,
+          "mean": 20051.05,
+          "median": 20051.05
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP23",
+      "tier": 5,
+      "question": "Show me everything",
+      "note": "Vague query - may trigger clarification or broad scan",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": null,
+      "actual_route": null,
+      "actual_mode": null,
+      "actual_error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)",
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "",
+      "metadata": {},
+      "latencies_ms": [
+        60004.72
+      ],
+      "stats": {
+        "count": 1,
+        "min": 60004.72,
+        "max": 60004.72,
+        "mean": 60004.72,
+        "median": 60004.72,
+        "p95": 60004.72
+      },
+      "stage_runs": [
+        {}
+      ],
+      "stage_stats": {},
+      "pass_latency": false,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP24",
+      "tier": 5,
+      "question": "What is the LC50 value for dsRNA targeting CaN gene in Spodoptera exigua?",
+      "note": "Specific field lookup with gene + pest + value",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "No matching records were found.\n\nNo records were found in the database matching your query for dsRNA targeting the CaN gene in *Spodoptera exigua*.",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 0,
+        "plan_summary": {
+          "filters": [
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Spodoptera exigua"
+            }
+          ],
+          "tables": [
+            "others"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 0,
+        "searchable_focus_count": 1,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "others"
+        ],
+        "timings_ms": {
+          "db": 12.52,
+          "llm": 4848.83,
+          "retrieval": 292.93,
+          "route": 317.44,
+          "synthesis": 11143.8
+        },
+        "total_row_count": 0,
+        "truncated": false
+      },
+      "latencies_ms": [
+        16634.92
+      ],
+      "stats": {
+        "count": 1,
+        "min": 16634.92,
+        "max": 16634.92,
+        "mean": 16634.92,
+        "median": 16634.92,
+        "p95": 16634.92
+      },
+      "stage_runs": [
+        {
+          "db": 12.52,
+          "llm": 4848.83,
+          "retrieval": 292.93,
+          "route": 317.44,
+          "synthesis": 11143.8
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 317.44,
+          "max": 317.44,
+          "mean": 317.44,
+          "median": 317.44
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 292.93,
+          "max": 292.93,
+          "mean": 292.93,
+          "median": 292.93
+        },
+        "llm": {
+          "count": 1,
+          "min": 4848.83,
+          "max": 4848.83,
+          "mean": 4848.83,
+          "median": 4848.83
+        },
+        "db": {
+          "count": 1,
+          "min": 12.52,
+          "max": 12.52,
+          "mean": 12.52,
+          "median": 12.52
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 11143.8,
+          "max": 11143.8,
+          "mean": 11143.8,
+          "median": 11143.8
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": false,
+      "route_reason": "expected_tables_missing:['higs', 'migs', 'sigs', 'vigs']",
+      "pass_case": false
+    },
+    {
+      "id": "SP25",
+      "tier": 5,
+      "question": "Which pest species are most studied in RNAi research?",
+      "note": "Distribution query - top pests by record count",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "error",
+      "actual_error": "internal_error",
+      "actual_error_code": "internal_error",
+      "actual_error_detail": "column \"Accession\" does not exist\nLINE 1: ...M vigs) AS source GROUP BY \"Target Pest\" ORDER BY \"Accession...\n                                                             ^",
+      "content_excerpt": "I encountered an error while processing your request.",
+      "metadata": {
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 2924.0,
+          "retrieval": 131.11,
+          "route": 248.86,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 3323.05
+      },
+      "latencies_ms": [
+        3337.45
+      ],
+      "stats": {
+        "count": 1,
+        "min": 3337.45,
+        "max": 3337.45,
+        "mean": 3337.45,
+        "median": 3337.45,
+        "p95": 3337.45
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 2924.0,
+          "retrieval": 131.11,
+          "route": 248.86,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 248.86,
+          "max": 248.86,
+          "mean": 248.86,
+          "median": 248.86
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 131.11,
+          "max": 131.11,
+          "mean": 131.11,
+          "median": 131.11
+        },
+        "llm": {
+          "count": 1,
+          "min": 2924.0,
+          "max": 2924.0,
+          "mean": 2924.0,
+          "median": 2924.0
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": true,
+      "pass_no_error": false,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP26",
+      "tier": 6,
+      "question": "小菜蛾有哪些靶基因？",
+      "note": "Chinese species name + gene query",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 5 matching record(s).\n\n根据查询结果，与小菜蛾（*Plutella xylostella*）相关的记录显示了来源表与目标害虫的对应关系。以下是样本数据：\n\n该结果未直接提供靶基因名称，仅展示了关联的源数据表。",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 5,
+        "plan_summary": {
+          "filters": [
+            {
+              "_confidence": 1.0,
+              "_source": "bound_slots",
+              "column": "Target Pest",
+              "operator": "=",
+              "value": "Plutella xylostella"
+            }
+          ],
+          "tables": [
+            "higs",
+            "migs",
+            "others",
+            "sigs",
+            "vigs"
+          ],
+          "task_type": "list",
+          "tool": "sql_query"
+        },
+        "row_count": 5,
+        "searchable_focus_count": 1,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "higs",
+          "migs",
+          "others",
+          "sigs",
+          "vigs"
+        ],
+        "timings_ms": {
+          "db": 11.22,
+          "llm": 4539.25,
+          "retrieval": 182.75,
+          "route": 258.33,
+          "synthesis": 25380.92
+        },
+        "total_row_count": 5,
+        "truncated": false
+      },
+      "latencies_ms": [
+        30378.85
+      ],
+      "stats": {
+        "count": 1,
+        "min": 30378.85,
+        "max": 30378.85,
+        "mean": 30378.85,
+        "median": 30378.85,
+        "p95": 30378.85
+      },
+      "stage_runs": [
+        {
+          "db": 11.22,
+          "llm": 4539.25,
+          "retrieval": 182.75,
+          "route": 258.33,
+          "synthesis": 25380.92
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 258.33,
+          "max": 258.33,
+          "mean": 258.33,
+          "median": 258.33
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 182.75,
+          "max": 182.75,
+          "mean": 182.75,
+          "median": 182.75
+        },
+        "llm": {
+          "count": 1,
+          "min": 4539.25,
+          "max": 4539.25,
+          "mean": 4539.25,
+          "median": 4539.25
+        },
+        "db": {
+          "count": 1,
+          "min": 11.22,
+          "max": 11.22,
+          "mean": 11.22,
+          "median": 11.22
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 25380.92,
+          "max": 25380.92,
+          "mean": 25380.92,
+          "median": 25380.92
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP27",
+      "tier": 6,
+      "question": "SIGS表中有多少条记录？",
+      "note": "Chinese count query",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs"
+      ],
+      "latency_band_ms": [
+        0,
+        1000
+      ],
+      "actual_route_intent": "answer",
+      "actual_route": "database_query",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "Found 1 matching record(s).",
+      "metadata": {
+        "answer_mode": "sql_result",
+        "display_limit": 1,
+        "plan_summary": {
+          "filters": [],
+          "tables": [
+            "sigs"
+          ],
+          "task_type": "count",
+          "tool": "sql_query"
+        },
+        "row_count": 1,
+        "searchable_focus_count": 0,
+        "summarizer": "llm_markdown",
+        "summarizer_error": null,
+        "tables": [
+          "sigs"
+        ],
+        "timings_ms": {
+          "db": 11.48,
+          "llm": 2150.54,
+          "retrieval": 114.69,
+          "route": 222.67,
+          "synthesis": 15310.82
+        },
+        "total_row_count": 1,
+        "truncated": false
+      },
+      "latencies_ms": [
+        17807.96
+      ],
+      "stats": {
+        "count": 1,
+        "min": 17807.96,
+        "max": 17807.96,
+        "mean": 17807.96,
+        "median": 17807.96,
+        "p95": 17807.96
+      },
+      "stage_runs": [
+        {
+          "db": 11.48,
+          "llm": 2150.54,
+          "retrieval": 114.69,
+          "route": 222.67,
+          "synthesis": 15310.82
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 222.67,
+          "max": 222.67,
+          "mean": 222.67,
+          "median": 222.67
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 114.69,
+          "max": 114.69,
+          "mean": 114.69,
+          "median": 114.69
+        },
+        "llm": {
+          "count": 1,
+          "min": 2150.54,
+          "max": 2150.54,
+          "mean": 2150.54,
+          "median": 2150.54
+        },
+        "db": {
+          "count": 1,
+          "min": 11.48,
+          "max": 11.48,
+          "mean": 11.48,
+          "median": 11.48
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 15310.82,
+          "max": 15310.82,
+          "mean": 15310.82,
+          "median": 15310.82
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "sql_plan_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP28",
+      "tier": 6,
+      "question": "如何下载搜索结果？",
+      "note": "Chinese product help",
+      "expected_route": "product_help",
+      "expected_tool": "answer",
+      "expected_tables": [],
+      "latency_band_ms": [
+        0,
+        300
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": "product_help",
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "目前 RNAi 农药数据库的搜索结果以表格形式展示。您可以通过以下方式下载数据：\n\n- 如果页面提供了 **导出/下载按钮**（如 CSV、Excel 格式），直接点击即可保存搜索结果。\n- 若没有直接按钮，您可以 **复制表格内容** 粘贴到本地文件中，或使用 **浏览器打印功能** 保存为 PDF。\n\n数据库界面每个模块（sigs、higs、migs、vigs、others）均支持打开完整数据表，但下载功能可能依赖具体页面实现，请留意界面上的提示。如仍无法下载，建议联系管理员咨询。",
+      "metadata": {
+        "answer_mode": "product_help",
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 7248.12,
+          "retrieval": 285.42,
+          "route": 1435.9,
+          "synthesis": 0.0
+        },
+        "total_agent_ms": 25009.81
+      },
+      "latencies_ms": [
+        25013.4
+      ],
+      "stats": {
+        "count": 1,
+        "min": 25013.4,
+        "max": 25013.4,
+        "mean": 25013.4,
+        "median": 25013.4,
+        "p95": 25013.4
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 7248.12,
+          "retrieval": 285.42,
+          "route": 1435.9,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 1435.9,
+          "max": 1435.9,
+          "mean": 1435.9,
+          "median": 1435.9
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 285.42,
+          "max": 285.42,
+          "mean": 285.42,
+          "median": 285.42
+        },
+        "llm": {
+          "count": 1,
+          "min": 7248.12,
+          "max": 7248.12,
+          "mean": 7248.12,
+          "median": 7248.12
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": true,
+      "route_reason": "route_match",
+      "pass_case": false
+    },
+    {
+      "id": "SP29",
+      "tier": 6,
+      "question": "哪些基因对棉铃虫有高沉默效率？",
+      "note": "Chinese gene + pest + efficiency query",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        3000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "根据RNAi农药数据库的结构，您可以通过筛选所有表中 **Target Pest** 为 “Helicoverpa armigera”（棉铃虫）且 **Knockdown Efficiency** 为 “High” 的记录，来获取对应的 **Target Gene** 列表。涉及的表格包括 sigs、higs、migs、vigs、others，每个表都有这两列。\n\n由于当前上下文未提供具体的数据库内容，无法直接列出基因名称。但通过上述条件查询即可得到目标基因。如果需要进一步分析（如基因出现的次数或效率比例），数据库也支持按 Target Gene 分组统计。",
+      "metadata": {
+        "answer_mode": "llm_plan_fallback",
+        "reason": "no_plan_extracted",
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 14643.76,
+          "retrieval": 338.76,
+          "route": 249.31,
+          "synthesis": 0.0
+        }
+      },
+      "latencies_ms": [
+        30052.32
+      ],
+      "stats": {
+        "count": 1,
+        "min": 30052.32,
+        "max": 30052.32,
+        "mean": 30052.32,
+        "median": 30052.32,
+        "p95": 30052.32
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 14643.76,
+          "retrieval": 338.76,
+          "route": 249.31,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 249.31,
+          "max": 249.31,
+          "mean": 249.31,
+          "median": 249.31
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 338.76,
+          "max": 338.76,
+          "mean": 338.76,
+          "median": 338.76
+        },
+        "llm": {
+          "count": 1,
+          "min": 14643.76,
+          "max": 14643.76,
+          "mean": 14643.76,
+          "median": 14643.76
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    },
+    {
+      "id": "SP30",
+      "tier": 6,
+      "question": "比较dsRNA和siRNA的RNAi效果",
+      "note": "Chinese comparison query",
+      "expected_route": "database_query",
+      "expected_tool": "sql_query",
+      "expected_tables": [
+        "sigs",
+        "higs",
+        "migs",
+        "vigs",
+        "others"
+      ],
+      "latency_band_ms": [
+        0,
+        5000
+      ],
+      "actual_route_intent": "chat_qa",
+      "actual_route": null,
+      "actual_mode": "answer",
+      "actual_error": null,
+      "actual_error_code": null,
+      "actual_error_detail": null,
+      "content_excerpt": "dsRNA 和 siRNA 均通过 RNAi 途径沉默靶基因，但两者在分子结构和作用机制上存在差异。  \n- **dsRNA**（双链 RNA）通常较长（>100 bp），在细胞内被 Dicer 酶切割成多个 siRNA，从而可能产生更持久、更广谱的沉默效应，但过长或非特异序列可能引发应激反应。  \n- **siRNA**（小干扰 RNA）通常为 21–23 nt 合成的双链，可直接加载到 RISC 复合物，起效快、特异性高，但对序列设计要求严格且沉默持续时间较短。  \n\n实际 RNAi 效果受多种因素调控，如靶标物种、递送方式、剂量及环境条件。数据库已收录不同实验条件下 dsRNA 与 si",
+      "metadata": {
+        "answer_mode": "llm_plan_fallback",
+        "reason": "no_plan_extracted",
+        "timings_ms": {
+          "db": 0.0,
+          "llm": 16691.84,
+          "retrieval": 291.12,
+          "route": 269.47,
+          "synthesis": 0.0
+        }
+      },
+      "latencies_ms": [
+        34841.36
+      ],
+      "stats": {
+        "count": 1,
+        "min": 34841.36,
+        "max": 34841.36,
+        "mean": 34841.36,
+        "median": 34841.36,
+        "p95": 34841.36
+      },
+      "stage_runs": [
+        {
+          "db": 0.0,
+          "llm": 16691.84,
+          "retrieval": 291.12,
+          "route": 269.47,
+          "synthesis": 0.0
+        }
+      ],
+      "stage_stats": {
+        "route": {
+          "count": 1,
+          "min": 269.47,
+          "max": 269.47,
+          "mean": 269.47,
+          "median": 269.47
+        },
+        "retrieval": {
+          "count": 1,
+          "min": 291.12,
+          "max": 291.12,
+          "mean": 291.12,
+          "median": 291.12
+        },
+        "llm": {
+          "count": 1,
+          "min": 16691.84,
+          "max": 16691.84,
+          "mean": 16691.84,
+          "median": 16691.84
+        },
+        "db": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "synthesis": {
+          "count": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0
+        }
+      },
+      "pass_latency": false,
+      "pass_no_error": true,
+      "pass_route": false,
+      "route_reason": "expected_sql_plan_missing",
+      "pass_case": false
+    }
+  ]
+}

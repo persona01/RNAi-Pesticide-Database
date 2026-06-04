@@ -34,6 +34,19 @@ def tokenize(text: str | None) -> list[str]:
     return _WORD_RE.findall(normalized)
 
 
+
+_CJK_RE = re.compile(r'[一-鿿]')
+
+
+def _word_boundary_in(alias_norm: str, query_norm: str) -> bool:
+    """Check if alias_norm appears in query_norm as a whole word/phrase."""
+    if not alias_norm or not query_norm:
+        return False
+    if _CJK_RE.search(alias_norm):
+        return alias_norm in query_norm
+    return bool(re.search(r'\b' + re.escape(alias_norm) + r'\b', query_norm))
+
+
 def cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
     if not vec_a or not vec_b or len(vec_a) != len(vec_b):
         return 0.0

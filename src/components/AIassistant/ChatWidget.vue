@@ -34,6 +34,16 @@
       </div>
 
       <div class="chat-container" ref="chatScrollContainer">
+        <div v-if="!messages.length" class="assistant-empty-state">
+          <div class="assistant-empty-badge">
+            <q-icon name="smart_toy" size="22px" />
+          </div>
+          <div class="assistant-empty-title">Ask about the RNA pesticide database</div>
+          <p class="assistant-empty-copy">
+            Query RNAi concepts, database coverage, SQL-backed records, and matching table views.
+          </p>
+        </div>
+
         <div
           v-for="(msg, index) in messages"
           :key="index"
@@ -57,9 +67,70 @@
               />
             </div>
 
+            <template v-if="msg.parts?.length">
+              <template v-for="(part, pIdx) in msg.parts" :key="pIdx">
+                <div v-if="part.type === 'text'" class="plain-answer-text">{{ part.content }}</div>
+
+                <div v-else-if="part.type === 'sql'" class="sql-block q-mt-sm">
+                  <details class="sql-code-toggle q-mb-sm">
+                    <summary class="text-caption text-weight-bold text-grey-8 cursor-pointer">
+                      <q-icon name="code" size="16px" class="q-mr-xs" />
+                      SQL query
+                    </summary>
+                    <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption q-mt-sm sql-code-pre" style="overflow-x: auto; margin: 0;">
+                      <code>{{ part.content }}</code>
+                    </pre>
+                  </details>
+                  <div v-if="part.loading" class="row items-center q-gutter-x-sm text-grey-7 q-pa-sm">
+                    <q-spinner size="20px" />
+                    <span>Executing database query...</span>
+                  </div>
+
+                  <div v-if="part.error" class="text-negative text-caption q-pa-sm rounded-borders bg-red-1" style="border: 1px solid #ffcdd2;">
+                    <q-icon name="error" /> {{ part.error }}
+                  </div>
+
+                  <div v-if="part.data" class="sql-result-table q-mt-sm bg-white rounded-borders overflow-hidden">
+                    <q-table
+                      dense
+                      flat
+                      bordered
+                      :rows="part.data.rows"
+                      :columns="part.data.columns.map(c => ({ name: c, label: c, field: c, sortable: true, align: 'left' }))"
+                      :rows-per-page-options="[5, 10, 20]"
+                      class="text-caption"
+                      style="max-height: 280px;"
+                    />
+                  </div>
+                </div>
+
+                <div v-else-if="part.type === 'json' && part.intents" class="routing-intent-block q-mt-sm">
+                  <div class="q-pa-sm bg-green-1 rounded-borders" style="border: 1px solid #a2d149;">
+                    <div class="text-caption text-weight-bold text-green-9 q-mb-sm">
+                      <q-icon name="find_in_page" size="16px" class="q-mr-xs" />
+                      Found relevant databases:
+                    </div>
+                    <div v-for="(intent, iIdx) in part.intents" :key="iIdx" class="q-mb-xs text-caption">
+                      - <span class="text-weight-bold">{{ String(intent.route).toUpperCase() }}</span>
+                      (Search: <i>"{{ intent.search }}"</i>)
+                    </div>
+                    <div class="q-mt-sm">
+                      <q-btn
+                        size="sm"
+                        color="primary"
+                        icon="open_in_new"
+                        :label="`Open ${part.intents.length} Page(s)`"
+                        @click="openRoutingIntents(part.intents)"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </template>
+
             <MarkdownAnswer v-else-if="msg.markdown" :content="msg.markdown" />
 
-            <template v-else v-for="(part, pIdx) in (msg.parts || parseMessageContent(msg.content))" :key="pIdx">
+            <template v-else v-for="(part, pIdx) in (msg.parts?.length ? msg.parts : parseMessageContent(msg.content))" :key="pIdx">
               <div v-if="part.type === 'text'" class="plain-answer-text">{{ part.content }}</div>
 
               <div v-else-if="part.type === 'sql'" class="sql-block q-mt-sm">
@@ -263,8 +334,10 @@ const goToAssistant = () => {
 
 const {
   currentMessages: sessionMessages,
+  currentSession,
   createNewSession,
   appendMessageToSession,
+  sessions,
   activeSessionId,
 } = useAssistantSessions()
 
@@ -273,14 +346,7 @@ if (!activeSessionId.value) {
   createNewSession()
 }
 
-const messages = computed<Message[]>({
-  get: () => sessionMessages.value.length ? sessionMessages.value as Message[] : [
-    { role: 'assistant', content: 'Hello! Welcome to the RNA Pesticide Database. How can I assist you today?' }
-  ],
-  set: (val: Message[]) => {
-    val.forEach((m) => appendMessageToSession(m))
-  },
-})
+const messages = computed<Message[]>(() => sessionMessages.value as Message[])
 
 const hasMoved = ref(false)
 const position = ref({ x: window.innerWidth - 80, y: window.innerHeight - 80 })
@@ -357,15 +423,20 @@ const sendMessage = async () => {
   const text = newMessage.value.trim()
   if (!text || isLoading.value) return
 
-  messages.value.push({ role: 'user', content: text })
-    appendMessageToSession({ role: 'user', content: text })
+  const session = currentSession.value || createNewSession()
+  const sessionId = session.id
+  appendMessageToSession(sessionId, { role: 'user', content: text })
   newMessage.value = ''
   isLoading.value = true
   await scrollToBottom()
 
   try {
+    const activeSession = sessions.value.find((item) => item.id === sessionId)
     const response = await sendAiChatMessage(
-      messages.value.map((m) => ({ role: m.role, content: m.content }))
+      (activeSession?.messages || []).map((message) => ({
+        role: message.role,
+        content: message.content,
+      }))
     )
 
     if (!response?.choices?.length && !response?.content) {
@@ -373,13 +444,12 @@ const sendMessage = async () => {
     }
 
     const assistantMsg = buildAssistantMessage(response) as Message
-      messages.value.push(assistantMsg)
-      appendMessageToSession(assistantMsg)
+    appendMessageToSession(sessionId, assistantMsg)
 
     await scrollToBottom()
   } catch (error) {
     console.error('AI Chat Error:', error)
-    messages.value.push({
+    appendMessageToSession(sessionId, {
       role: 'assistant',
       content: error?.response?.data?.error || ERROR_MESSAGE,
       error: true,
@@ -557,6 +627,42 @@ const sendMessage = async () => {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.assistant-empty-state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 100%;
+  padding: 8px 6px 18px;
+  text-align: center;
+}
+
+.assistant-empty-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: #e8f1df;
+  color: #2e7d32;
+}
+
+.assistant-empty-title {
+  color: #101815;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.assistant-empty-copy {
+  max-width: 280px;
+  margin: 10px 0 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 .message-row {

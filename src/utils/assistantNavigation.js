@@ -28,7 +28,6 @@ export const openRoutingIntents = (intents, router) => {
 export const openAiContextTable = (table, focus, router) => {
   const route = normalizeRoute(table)
   const contextKey = `ai-context-${Date.now()}-${Math.random().toString(36).slice(2)}`
-  const first = focus[0]
   window.sessionStorage.setItem(contextKey, JSON.stringify({
     table,
     searchable_focus: focus,
@@ -39,8 +38,6 @@ export const openAiContextTable = (table, focus, router) => {
     query: {
       aiNav: '1',
       aiContext: contextKey,
-      search: first?.value || undefined,
-      column: first?.column || undefined,
     },
   })
   window.open(resolved.href, '_blank')

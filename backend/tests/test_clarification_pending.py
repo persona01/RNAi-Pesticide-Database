@@ -11,7 +11,6 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from services import ai_service
 from services.ai_service import get_ai_response
-from services.clarification_gate import ClarificationDecision
 from services.pending_clarification_store import PendingClarificationStore
 
 
@@ -23,6 +22,11 @@ def _components():
         Mock(),
         Mock(),
         Mock(is_multi_task=Mock(return_value=False)),
+        Mock(),
+        Mock(),
+        Mock(),
+        Mock(),
+        Mock(),
         Mock(),
         Mock(),
     )
@@ -89,25 +93,6 @@ class ClarificationPendingTests(unittest.TestCase):
         self.assertEqual("clarify", response["mode"])
         self.assertEqual("pending_clarification_expired", response["clarification_reason"])
 
-    def test_slot_clarification_response_includes_structured_options(self):
-        decision = ClarificationDecision(
-            required=True,
-            reason_code="ambiguous_target_pest",
-            slot="Target Pest",
-            question="Please choose one.",
-            candidates=[
-                {"label": "Species alpha", "value": "Species alpha", "aliases": ["alpha"]},
-                {"label": "Species beta", "value": "Species beta", "aliases": ["beta"]},
-            ],
-        )
-
-        response = ai_service._clarification_response(decision)
-
-        self.assertEqual("slot", response["clarification_type"])
-        self.assertEqual(
-            ["Species alpha", "Species beta"],
-            [item["value"] for item in response["clarification_options"]],
-        )
 
 
 if __name__ == "__main__":

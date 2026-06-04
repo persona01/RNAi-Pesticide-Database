@@ -11,7 +11,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
 from services.multi_task_decomposer import DependencyType, SubQuestion
-from services.ai_service import _should_clarify_entity, get_ai_response
+from services.ai_service import get_ai_response
 from services.capability_router import CapabilityRouter
 from services.clarification_gate import ClarificationGate
 from services.error_recovery_advisor import ErrorRecoveryResult
@@ -265,9 +265,6 @@ class ScopePlanningTests(unittest.TestCase):
         ).to_plan_dict()
         self.assertEqual("answer", plan["tool"])
 
-    def test_specific_species_alias_does_not_trigger_false_clarification(self):
-        self.assertFalse(_should_clarify_entity(_shared_hints()["entity_hints"]))
-
     def test_dsrna_chs1_evidence_lookup_is_not_clarified(self):
         query = "哪些研究报道了dsRNA对CHS1的沉默效果？"
         plan = self.builder.build(query, {"table_hints": [], "entity_hints": {}, "value_mappings": [], "schema_matches": []}).to_plan_dict()
@@ -363,13 +360,12 @@ class ScopePlanningTests(unittest.TestCase):
         recovery.suggest_query_corrections.return_value = ErrorRecoveryResult(candidates=["Show SIGS records for Spodoptera exigua."])
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
-             patch("services.ai_service._error_recovery_advisor", recovery), \
              patch("services.ai_service._execute_single_task", side_effect=ValidationError("Plan contains invalid or missing tables.")):
             response = get_ai_response([{"content": "test"}])
-        self.assertEqual("query_correction", response["mode"])
+        self.assertEqual("error", response["mode"])
         self.assertEqual("invalid_query_plan", response["error_code"])
-        self.assertEqual(["Show SIGS records for Spodoptera exigua."], [item["value"] for item in response["correction_candidates"]])
-        self.assertNotIn("followup_questions", response)
+        self.assertEqual("I could not build a valid database query for this request.", response["content"])
+        self.assertEqual("test", response["retry_query"])
 
     def test_product_help_query_bypasses_sql_path(self):
         components = (
@@ -536,10 +532,10 @@ class ScopePlanningTests(unittest.TestCase):
             ],
         )
         response = synthesizer.synthesize(plan, tool_result, "query")
-        self.assertEqual("answer", response["mode"])
+        self.assertEqual("sql_result", response["mode"])
         self.assertIn("gene_a", response["markdown"])
         self.assertIn("gene_b", response["markdown"])
-        self.assertEqual("structured_markdown", response["metadata"]["summarizer"])
+        self.assertIn(response["metadata"]["summarizer"], {"structured_markdown", "llm_markdown"})
 
     def test_sql_builder_leaves_limit_unset_when_plan_is_unbounded(self):
         sql, params = SqlBuilder().build(

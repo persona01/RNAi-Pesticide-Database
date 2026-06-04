@@ -44,13 +44,76 @@
             />
           </div>
 
+          <template v-if="msg.parts?.length">
+            <template v-for="(part, pIdx) in msg.parts" :key="pIdx">
+              <div v-if="part.type === 'text'" class="answer-text">{{ part.content }}</div>
+
+              <div v-else-if="part.type === 'sql'" class="assistant-card sql-card">
+                <div class="card-title-row">
+                  <span>Generated SQL</span>
+                </div>
+
+                <details class="sql-code-toggle">
+                  <summary>
+                    <q-icon name="code" size="16px" />
+                    Show query
+                  </summary>
+                  <pre class="sql-code-pre"><code>{{ part.content }}</code></pre>
+                </details>
+
+                <div v-if="part.loading" class="card-loading">
+                  <q-spinner size="18px" />
+                  <span>Executing database query...</span>
+                </div>
+
+                <div v-if="part.error" class="card-error">
+                  <q-icon name="error" size="16px" />
+                  <span>{{ part.error }}</span>
+                </div>
+
+                <div v-if="part.data" class="sql-result-table">
+                  <q-table
+                    dense
+                    flat
+                    bordered
+                    :rows="part.data.rows"
+                    :columns="tableColumns(part.data.columns)"
+                    :rows-per-page-options="[5, 10, 20]"
+                    class="text-caption"
+                  />
+                </div>
+              </div>
+  
+              <div v-else-if="part.type === 'json' && part.intents" class="assistant-card intent-card">
+                <div class="card-title-row">
+                  <span>Relevant databases</span>
+                </div>
+                <div class="intent-list">
+                  <div v-for="(intent, iIdx) in part.intents" :key="iIdx" class="intent-item">
+                    <q-icon name="north_east" size="14px" />
+                    <span class="intent-route">{{ String(intent.route).toUpperCase() }}</span>
+                    <span class="intent-search">"{{ intent.search }}"</span>
+                  </div>
+                </div>
+                <q-btn
+                  size="sm"
+                  unelevated
+                  color="primary"
+                  icon="open_in_new"
+                  :label="`Open ${part.intents.length} Page(s)`"
+                  @click="$emit('open-routing-intents', part.intents)"
+                />
+              </div>
+            </template>
+          </template>
+
           <MarkdownAnswer
             v-else-if="msg.markdown"
             :content="msg.markdown"
             class="answer-markdown"
           />
 
-          <template v-else v-for="(part, pIdx) in (msg.parts || parseMessageContent(msg.content))" :key="pIdx">
+          <template v-else v-for="(part, pIdx) in parseMessageContent(msg.content)" :key="pIdx">
             <div v-if="part.type === 'text'" class="answer-text">{{ part.content }}</div>
 
             <div v-else-if="part.type === 'sql'" class="assistant-card sql-card">

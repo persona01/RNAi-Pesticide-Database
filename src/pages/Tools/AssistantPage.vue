@@ -170,17 +170,13 @@ const askFollowupQuestion = async (question) => {
 const answerClarification = async (value) => {
   if (!value || isSearching.value) return
   nextMessageIsClarificationChoice.value = true
-  inputQuery.value = value
-  await nextTick()
-  await handleSearch()
+  await sendClarificationDirectly(value)
 }
 
 const handleCustomizeClarification = async ({ value }) => {
   if (!value || isSearching.value) return
   nextMessageIsClarificationChoice.value = true
-  inputQuery.value = value
-  await nextTick()
-  await handleSearch()
+  await sendClarificationDirectly(value)
 }
 
 const startTitleEdit = async () => {
@@ -224,6 +220,45 @@ const openRoutingIntents = (intents) => {
 
 const openAiContextTable = (table, focus) => {
   openAiContextTableUtil(table, focus, router)
+}
+
+const sendClarificationDirectly = async (query) => {
+  if (!query || isSearching.value) return
+
+  const session = currentSession.value || createNewSession()
+  const sessionId = session.id
+  const clarificationChoice = nextMessageIsClarificationChoice.value
+  nextMessageIsClarificationChoice.value = false
+  appendMessageToSession(sessionId, { role: 'user', content: query, clarificationChoice })
+
+  isSearching.value = true
+  await nextTick(scrollToBottom)
+
+  try {
+    const activeSession = sessions.value.find((item) => item.id === sessionId)
+    const response = await sendAiChatMessage(
+      (activeSession?.messages || []).map((message) => ({
+        role: message.role,
+        content: message.content,
+        clarification_choice: Boolean(message.clarificationChoice),
+      })),
+      { sessionId }
+    )
+
+    appendMessageToSession(sessionId, buildAssistantMessage(response))
+    await nextTick(scrollToBottom)
+  } catch (error) {
+    appendMessageToSession(sessionId, {
+      role: 'assistant',
+      content: error?.response?.data?.error || ERROR_MESSAGE,
+      error: true,
+      retryQuery: query,
+    })
+    console.error('Assistant request failed:', error)
+  } finally {
+    isSearching.value = false
+    await nextTick(scrollToBottom)
+  }
 }
 
 const handleSearch = async () => {

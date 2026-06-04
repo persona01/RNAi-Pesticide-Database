@@ -44,9 +44,13 @@ class SqlBuilder:
             select_items = ["*"]
 
         selects = []
+        multi_table = len(tables) > 1
         for table in tables:
             where = self._where_clause(filters, params)
-            clause = f'SELECT {", ".join(select_items)} FROM {table}{where}'
+            projection = list(select_items)
+            if multi_table:
+                projection.insert(0, f"'{table}' AS \"Source Table\"")
+            clause = f'SELECT {", ".join(projection)} FROM {table}{where}'
             if distinct and not aggregates:
                 clause = clause.replace("SELECT ", "SELECT DISTINCT ", 1)
             selects.append(clause)
@@ -112,13 +116,17 @@ class SqlBuilder:
     def _build_wrapped_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):
         source_columns = self._source_columns(columns, aggregates, group_by, filters)
         source_selects = []
+        multi_table = len(tables) > 1
         for table in tables:
             where = self._where_clause(filters, params)
+            parts = []
+            if multi_table:
+                parts.append(f"'{table}' AS \"Source Table\"")
             if source_columns:
-                source_select = ", ".join(f'"{column}"' for column in source_columns)
+                parts.extend(f'"{column}"' for column in source_columns)
             else:
-                source_select = "1"
-            source_selects.append(f"SELECT {source_select} FROM {table}{where}")
+                parts.append("1")
+            source_selects.append(f"SELECT {', '.join(parts)} FROM {table}{where}")
 
         source_sql = " UNION ALL ".join(source_selects)
         outer_select_items = []

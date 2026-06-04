@@ -293,6 +293,10 @@ def _has_data_analysis_language(query: str) -> bool:
         term in lowered for term in ("result", "results", "record", "records", "data", "outcome", "outcomes")
     ):
         return False
+    if any(term in lowered for term in ("summarize", "summary")) and not any(
+        term in lowered for term in ("record", "records", "data", "result", "results", "outcome", "outcomes", "table", "tables", "row", "rows", "entry", "entries")
+    ):
+        return False
     return any(term in lowered for term in _DATA_ANALYSIS_TERMS)
 
 
@@ -394,6 +398,12 @@ def _has_sql_data_action(query: str) -> bool:
         or _has_data_validation_language(query)
         or ("pull up" in lowered and ("data" in lowered or "record" in lowered))
     )
+
+
+def _concept_answer_is_safe(frame: SemanticFrame) -> bool:
+    signals = frame.structured_signals or {}
+    record = signals.get("record_grounding") or {}
+    return signals.get("question_type") == "concept" and not record.get("explicit_record_language")
 
 
 class CapabilityRouter:
@@ -555,10 +565,28 @@ class CapabilityRouter:
         decision: CapabilityDecision,
     ) -> CapabilityDecision:
         fallback = self._fallback_decide(query, hints)
+        concept_safe = _concept_answer_is_safe(frame)
 
         if decision.capability == "ambiguous_capability":
             has_blocking_ambiguity = bool(frame.ambiguity_flags)
             if not has_blocking_ambiguity and fallback.capability == "database_query":
+                if concept_safe:
+                    decision.evidence.append({"type": "compatibility_override", "value": "pure concept without explicit record grounding"})
+                    return CapabilityDecision(
+                        "concept_answer",
+                        max(decision.confidence, fallback.confidence),
+                        "pure concept without explicit record grounding",
+                        False,
+                        decision.tables,
+                        decision.evidence,
+                        decision.operations,
+                        decision.relations,
+                        decision.question_type,
+                        decision.fields,
+                        decision.entities,
+                        decision.values,
+                        decision.requested_outputs,
+                    )
                 decision.evidence.append({"type": "compatibility_override", "value": fallback.reason})
                 fallback.evidence = decision.evidence
                 fallback.operations = decision.operations
@@ -573,7 +601,23 @@ class CapabilityRouter:
 
         if decision.capability in {"product_help", "frontend_navigation"}:
             return decision
-        if decision.capability == "concept_answer" and fallback.capability == "database_query":
+        if concept_safe:
+            return CapabilityDecision(
+                "concept_answer",
+                max(decision.confidence, fallback.confidence),
+                "pure concept without explicit record grounding",
+                False,
+                decision.tables or fallback.tables,
+                decision.evidence,
+                decision.operations or fallback.operations,
+                decision.relations or fallback.relations,
+                decision.question_type or fallback.question_type,
+                decision.fields or fallback.fields,
+                decision.entities or fallback.entities,
+                decision.values or fallback.values,
+                decision.requested_outputs or fallback.requested_outputs,
+            )
+        if decision.capability == "concept_answer" and fallback.capability == "database_query" and not concept_safe:
             decision.evidence.append({"type": "compatibility_override", "value": fallback.reason})
             fallback.evidence = decision.evidence
             fallback.operations = decision.operations
@@ -586,6 +630,23 @@ class CapabilityRouter:
             return fallback
 
         if decision.capability == "database_query":
+            if concept_safe:
+                decision.evidence.append({"type": "compatibility_override", "value": "pure concept without explicit record grounding"})
+                return CapabilityDecision(
+                    "concept_answer",
+                    max(decision.confidence, fallback.confidence),
+                    "pure concept without explicit record grounding",
+                    False,
+                    decision.tables,
+                    decision.evidence,
+                    decision.operations,
+                    decision.relations,
+                    decision.question_type,
+                    decision.fields,
+                    decision.entities,
+                    decision.values,
+                    decision.requested_outputs,
+                )
             signals = frame.structured_signals or {}
             record = signals.get("record_grounding") or {}
             has_only_table_grounding = (

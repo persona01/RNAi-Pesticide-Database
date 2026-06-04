@@ -74,7 +74,7 @@ class AnswerFollowupTests(unittest.TestCase):
                 }
 
             def generate_followup_questions(self, _payload):
-                return ["Ask a grounded follow-up?"]
+                return {"followup_questions": ["Ask a grounded follow-up?"]}
 
         synthesizer = ResponseSynthesizer()
         synthesizer._summarizer = FakeSummarizer()
@@ -111,7 +111,7 @@ class AnswerFollowupTests(unittest.TestCase):
                 }
 
             def generate_followup_questions(self, _payload):
-                return ["Try a simpler database query?"]
+                return {"followup_questions": ["Try a simpler database query?"]}
 
         synthesizer = ResponseSynthesizer()
         synthesizer._summarizer = FakeSummarizer()
@@ -120,6 +120,73 @@ class AnswerFollowupTests(unittest.TestCase):
 
         self.assertEqual("answer", response["mode"])
         self.assertEqual(["Try a simpler database query?"], response["followup_questions"])
+
+
+
+
+
+
+
+    def test_followup_backward_compat_plain_strings(self):
+        """Test backward compatibility with plain string format."""
+        def fake_llm(messages, temperature=0.2):
+            if "follow-up questions" in messages[0]["content"]:
+                return {
+                    "choices": [
+                        {
+                            "message": {
+                                "content": '{"followup_questions": ["Show related HIGS records.", "Which delivery methods are most common?"]}'
+                            }
+                        }
+                    ]
+                }
+            return {"choices": [{"message": {"content": "## Query result\n\nFound **2** record(s)."}}]}
+
+        summary = AnswerSummarizer(llm_call=fake_llm).summarize(
+            {
+                "question": "show sigs records",
+                "tables": ["sigs"],
+                "columns": ["Target Pest", "Knockdown Efficiency"],
+                "rows": [{"Target Pest": "A", "Knockdown Efficiency": "High"}],
+                "row_count": 1,
+            }
+        )
+
+        self.assertEqual(
+            ["Show related HIGS records.", "Which delivery methods are most common?"],
+            summary["followup_questions"],
+        )
+
+    def test_obvious_clarification_filter(self):
+        """Test that obvious clarification patterns are filtered out by safety net."""
+        def fake_llm(messages, temperature=0.2):
+            if "follow-up questions" in messages[0]["content"]:
+                return {
+                    "choices": [
+                        {
+                            "message": {
+                                "content": '{"followup_questions": ["Which genes are you interested in?", "Show High efficiency records"]}'
+                            }
+                        }
+                    ]
+                }
+            return {"choices": [{"message": {"content": "## Query result\n\nFound **2** record(s)."}}]}
+
+        summary = AnswerSummarizer(llm_call=fake_llm).summarize(
+            {
+                "question": "show sigs records",
+                "tables": ["sigs"],
+                "columns": ["Target Pest", "Knockdown Efficiency"],
+                "rows": [{"Target Pest": "A", "Knockdown Efficiency": "High"}],
+                "row_count": 1,
+            }
+        )
+
+        # "Which genes are you interested in?" should be filtered by _OBVIOUS_CLARIFICATION_RE
+        self.assertEqual(
+            ["Show High efficiency records"],
+            summary["followup_questions"],
+        )
 
 
 if __name__ == "__main__":

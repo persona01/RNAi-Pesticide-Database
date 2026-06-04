@@ -166,7 +166,7 @@ const stopPolling = () => {
 
 const handlePdfSelected = (file) => {
   selectedPdfFile.value = file
-  showPreview.value = false
+  showPreview.value = true
 }
 
 const togglePreview = () => {

@@ -11,7 +11,7 @@
           <textarea
             v-model="querySequence"
             class="sequence-input"
-            placeholder="Enter sequence (e.g., ATGCGT). If empty, ATGCGT will be used by default."
+            placeholder="ATGCGT"
             rows="6"
           ></textarea>
         </div>
@@ -200,6 +200,26 @@ import { ref, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 import { runBlastn } from '../api/api';
 
+interface BlastResult {
+  database: string
+  id: string | number
+  sequence_field: string
+  score: number
+  identity: number
+  evalue: number | string
+  matches: number
+  gaps: number
+  alignment_length: number
+  query_start: number
+  query_align: string
+  query_end: number
+  midline: string
+  subject_start: number
+  subject_align: string
+  subject_end: number
+  row_id: string | number
+}
+
 const router = useRouter();
 
 const querySequence = ref(''); // Query sequence
@@ -223,7 +243,7 @@ const databases = reactive([
   { label: 'Others', value: 'others' }
 ]); // Database list (the five data sources in this project)
 const selectedDatabases = ref<string[]>(['all']); // Selected databases, defaults to All
-const blastResults = ref([]); // Database list (the five data sources in this project)
+const blastResults = ref<BlastResult[]>([]); // BLAST search results
 const isLoading = ref(false); // Loading state
 const error = ref(''); // Error message
 const expandedIndex = ref<number | null>(null); // Expanded detail index
@@ -243,7 +263,7 @@ const formatSequenceField = (field: string) => {
   return 'RNA Pesticide Sequence';
 };
 
-const goToDetail = (result: any) => {
+const goToDetail = (result: BlastResult) => {
   const table = result.database.toLowerCase();
   const routeName = `${table}-detail`;
   router.push({
@@ -402,6 +422,13 @@ const runBlastSearch = async () => {
   outline: none;
   border-color: #4caf50;
   box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.sequence-input::placeholder {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: #666;
+  opacity: 1;
 }
 
 .params-grid {

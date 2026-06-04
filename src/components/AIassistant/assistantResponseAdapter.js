@@ -47,7 +47,7 @@ export const normalizeSearchableFocus = (items) => {
   return items
     .filter((item) => item && typeof item === 'object' && typeof item.value === 'string' && item.value.trim())
     .map((item) => ({
-      label: item.label || (item.column ? `${item.column} è·?${item.value}` : item.value),
+      label: item.label || (item.column ? `${item.column} · ${item.value}` : item.value),
       value: item.value,
       column: item.column || null,
       operator: item.operator || '=',
@@ -121,6 +121,8 @@ export const buildAssistantMessage = (response) => {
   const clarificationOptions = normalizeClarificationOptions(response?.clarification_options)
   const correctionCandidates = normalizeCorrectionCandidates(response?.correction_candidates)
   const suggestionGroups = normalizeSuggestionGroups(response?.suggestion_groups)
+  const sqlPayload = response?.sql_result || response?.data || null
+  const hasSqlPayload = response?.mode === 'sql_result' || response?.mode === 'sql_error' || Boolean(response?.sql_query || sqlPayload)
 
   if (response?.mode === 'error') {
     return {
@@ -128,6 +130,32 @@ export const buildAssistantMessage = (response) => {
       content,
       error: true,
       retryQuery: response?.retry_query || '',
+    }
+  }
+
+  if (hasSqlPayload) {
+    if (content) {
+      parts.push({ type: 'text', content })
+    }
+    parts.push({
+      type: 'sql',
+      content: response?.sql_query || '',
+      loading: false,
+      error: response?.mode === 'sql_error' ? (response?.sql_error || 'SQL execution failed') : null,
+      data: response?.mode === 'sql_error' ? null : sqlPayload ? markRaw(sqlPayload) : null,
+    })
+
+    return {
+      role: 'assistant',
+      content,
+      markdown,
+      parts,
+      searchableFocus,
+      aiNavigation,
+      followupQuestions,
+      clarificationOptions,
+      correctionCandidates,
+      suggestionGroups,
     }
   }
 
@@ -146,31 +174,7 @@ export const buildAssistantMessage = (response) => {
     }
   }
 
-  if (response?.mode === 'sql_result') {
-    if (content) {
-      parts.push({ type: 'text', content })
-    }
-    parts.push({
-      type: 'sql',
-      content: response.sql_query || '',
-      loading: false,
-      error: null,
-      data: response.sql_result ? markRaw(response.sql_result) : null,
-    })
-  } else if (response?.mode === 'sql_error') {
-    if (content) {
-      parts.push({ type: 'text', content })
-    }
-    parts.push({
-      type: 'sql',
-      content: response.sql_query || '',
-      loading: false,
-      data: null,
-      error: response.sql_error || 'SQL execution failed',
-    })
-  } else {
-    parts.push(...parseMessageContent(content))
-  }
+  parts.push(...parseMessageContent(content))
 
   return {
     role: 'assistant',

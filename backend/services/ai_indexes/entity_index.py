@@ -10,7 +10,7 @@ import re
 
 from database import get_db
 
-from ._common import normalize_text, tokenize, unique_sorted
+from ._common import normalize_text, tokenize, unique_sorted, _word_boundary_in, _word_boundary_in, _word_boundary_in, _word_boundary_in, _word_boundary_in
 
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -263,7 +263,7 @@ class EntityIndex:
                 continue
             if alias_norm == query_norm:
                 return 1.0, alias
-            if alias_norm in query_norm or query_norm in alias_norm:
+            if _word_boundary_in(alias_norm, query_norm):
                 score = 0.92 + min(len(alias_norm), len(query_norm)) / max(len(alias_norm), len(query_norm)) * 0.06
                 if score > best_score:
                     best_score = score

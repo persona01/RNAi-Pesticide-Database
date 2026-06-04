@@ -24,6 +24,11 @@ from .lexical_rules import (
 )
 
 
+def _compact(text: str | None) -> str:
+    """Backward-compatible compact helper for older tests and callers."""
+    return normalize_text(text).replace(" ", "")
+
+
 class Operation(str, Enum):
     COUNT = "count"
     LIST = "list"

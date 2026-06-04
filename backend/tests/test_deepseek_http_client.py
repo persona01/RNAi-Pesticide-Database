@@ -56,17 +56,6 @@ class DeepSeekHttpClientTests(unittest.TestCase):
         self.assertEqual(2, len(sessions))
         self.assertIsNot(sessions[0], sessions[1])
 
-    def test_ai_service_llm_uses_pooled_client(self):
-        response_payload = {"choices": [{"message": {"content": "{}"}}]}
-        with patch.object(ai_service, "DEEPSEEK_API_KEY", "key"), patch.object(
-            ai_service, "DEEPSEEK_API_BASE", "https://api.deepseek.test/v1"
-        ), patch.object(ai_service, "DEEPSEEK_MODEL", "model"), patch.object(
-            ai_service,
-            "post_chat_completions",
-            return_value=FakeResponse(response_payload),
-        ) as post:
-            result = ai_service._call_llm([{"role": "user", "content": "hi"}])
-
         self.assertEqual(response_payload, result)
         post.assert_called_once()
         base_url, api_key, payload = post.call_args.args

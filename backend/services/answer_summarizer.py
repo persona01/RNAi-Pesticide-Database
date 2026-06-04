@@ -37,6 +37,19 @@ _HALLUCINATION_NUMBER_PATTERN = re.compile(
 )
 
 
+# High-confidence clarification-style patterns used as a safety net filter.
+# Only catches the most obvious cases; the LLM-based executability check is
+# the primary gate.
+_OBVIOUS_CLARIFICATION_RE = re.compile(
+    r"(?:"
+    r"(?:Which|What) .+ are you (?:interested|looking)"
+    r"|(?:Do you|Would you|Should I) (?:want|like|prefer)"
+    r"|(?:e\.g\.|for example|such as)\s*,"
+    r")",
+    re.IGNORECASE,
+)
+
+
 
 
 def _api_config():
@@ -95,6 +108,9 @@ def _normalize_followup_questions(value) -> list[str]:
         if key in seen:
             continue
         seen.add(key)
+        # Safety-net filter: skip high-confidence clarification-style questions
+        if _OBVIOUS_CLARIFICATION_RE.search(question):
+            continue
         questions.append(question)
         if len(questions) >= MAX_FOLLOWUP_QUESTIONS:
             break
@@ -179,8 +195,8 @@ class AnswerSummarizer:
         markdown = deterministic_header + "\n\n" + llm_body if llm_body else deterministic_header
         markdown = self._validate_answer_against_data(markdown, normalized_result)
         row_count = normalized_result.get("row_count", 0)
-        followup_questions = self.generate_followup_questions(normalized_result)
-        followup_questions = self._sanitize_followup_questions(followup_questions, row_count)
+        followup_result = self.generate_followup_questions(normalized_result)
+        followup_questions = self._sanitize_followup_questions(followup_result["followup_questions"], row_count)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
         return {
             "answer": answer,
@@ -207,8 +223,8 @@ class AnswerSummarizer:
             markdown = self._fallback_multi_markdown(multi_result)
             error = str(exc)
         row_count = multi_result.get("row_count", 0)
-        followup_questions = self.generate_followup_questions(multi_result)
-        followup_questions = self._sanitize_followup_questions(followup_questions, row_count)
+        followup_result = self.generate_followup_questions(multi_result)
+        followup_questions = self._sanitize_followup_questions(followup_result["followup_questions"], row_count)
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
         return {
             "answer": answer,
@@ -221,7 +237,8 @@ class AnswerSummarizer:
     def summarize_structured(self, normalized_result: dict) -> dict:
         """Summarize table-like results deterministically."""
         markdown = self._structured_markdown(normalized_result)
-        followup_questions = self.generate_followup_questions(normalized_result)
+        followup_result = self.generate_followup_questions(normalized_result)
+        followup_questions = followup_result["followup_questions"]
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
         return {
             "answer": answer,
@@ -380,7 +397,15 @@ class AnswerSummarizer:
         )
         return response["choices"][0]["message"]["content"].strip()
 
-    def generate_followup_questions(self, result: dict) -> list[str]:
+    def generate_followup_questions(self, result: dict) -> dict:
+        """Generate follow-up questions with executability classification.
+
+        Returns:
+            {
+                "followup_questions": ["executable question 1", ...],
+                "clarification_options": [{"label": "...", "value": "..."}, ...]
+            }
+        """
         try:
             compact = result.get("digest")
             if compact:
@@ -396,11 +421,14 @@ class AnswerSummarizer:
                     {
                         "role": "system",
                         "content": (
-                            "Generate 2 to 3 concise follow-up questions for a user exploring an RNAi pesticide "
-                            "database answer. Use only the supplied query result, filters, columns, tables, and row "
-                            "counts. Do not invent unsupported facts. Do NOT cite specific numbers of results -- "
-                            'use relative terms instead. Return JSON only with this shape: '
-                            '{"followup_questions": ["question 1", "question 2"]}.'
+                            "Generate 2 to 3 concise, directly executable follow-up questions for a user exploring an RNAi pesticide database answer.\n\n"
+                            "EXECUTABILITY REQUIREMENT:\n"
+                            "  Each question MUST be directly convertible to a complete SQL query without asking the user for any additional information.\n"
+                            "  - Include at least one concrete value from the result data (a gene name, species name, efficiency level, RNA type, delivery method).\n"
+                            "  - Do NOT ask the user to choose or specify (e.g., 'Which X are you interested in?', 'Do you want to see X?', 'Would you like to filter by X?').\n\n"
+                            "Use only the supplied query result, filters, columns, tables, and row counts. "
+                            "Do not invent unsupported facts. Do NOT cite specific numbers of results.\n\n"
+                            'Return JSON only: {"followup_questions": ["question1", "question2", ...]}'
                         ),
                     },
                     {"role": "user", "content": prompt},
@@ -412,11 +440,26 @@ class AnswerSummarizer:
             if match:
                 content = match.group(1).strip()
             parsed = json.loads(content)
-            questions = parsed.get("followup_questions") if isinstance(parsed, dict) else parsed
-            return _normalize_followup_questions(questions)
+            raw_questions = parsed.get("followup_questions") if isinstance(parsed, dict) else parsed
+
+            # Extract questions - handle both string and dict formats
+            questions = []
+            for item in (raw_questions or []):
+                if isinstance(item, dict):
+                    q = re.sub(r"\s+", " ", str(item.get("question", "") or "")).strip()
+                elif isinstance(item, str):
+                    q = re.sub(r"\s+", " ", item).strip()
+                else:
+                    continue
+                if q:
+                    questions.append(q)
+
+            return {
+                "followup_questions": _normalize_followup_questions(questions),
+            }
         except Exception:
             import logging; logging.getLogger(__name__).warning("followup question generation failed", exc_info=True)
-            return []
+            return {"followup_questions": []}
 
     def _generate_multi_markdown(self, multi_result: dict, conversation_history=None) -> str:
         """Generate unified multi-task Markdown via a single LLM call."""

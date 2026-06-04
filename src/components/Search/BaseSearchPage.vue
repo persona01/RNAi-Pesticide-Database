@@ -106,6 +106,7 @@
                   v-for="chip in aiContextChips"
                   :key="`${chip.column || ''}-${chip.value}`"
                   class="ai-context-chip"
+                  :class="{ 'ai-context-chip--active': isChipActive(chip) }"
                   type="button"
                   @click="applyAiContextChip(chip)"
                 >
@@ -539,27 +540,58 @@ export default defineComponent({
         aiContextChips.value = chips
         aiContextVisible.value = true
         aiContextCollapsed.value = true
+
+        // Convert chips to activeFilters for multi-column AND filtering
+        const filters = {}
+        for (const chip of chips) {
+          if (chip.column && chip.value) {
+            if (!filters[chip.column]) {
+              filters[chip.column] = []
+            }
+            if (!filters[chip.column].includes(chip.value)) {
+              filters[chip.column].push(chip.value)
+            }
+          }
+        }
+        if (Object.keys(filters).length > 0) {
+          activeFilters.value = filters
+          pagination.value.page = 1
+          refreshResults()
+        }
       } catch (error) {
         console.warn('[BaseSearchPage] Failed to load AI context:', error)
       }
     }
 
     const applyAiContextChip = async (chip: AiContextChip) => {
-      searchText.value = normalizeSearchText(chip.value)
-      pagination.value.page = 1
-      activeFilters.value = {}
-      if (chip.column) {
-        searchColumn.value = chip.column
-        if (!internalSelectedColumns.value.includes(chip.column)) {
-          internalSelectedColumns.value = [chip.column, ...internalSelectedColumns.value]
+      if (!chip.column || !chip.value) return
+
+      // Toggle: if this chip's filter already exists, remove it; otherwise add it
+      const currentFilters = { ...activeFilters.value }
+      const currentValues = currentFilters[chip.column] || []
+
+      if (currentValues.includes(chip.value)) {
+        // Remove this value
+        const nextValues = currentValues.filter(v => v !== chip.value)
+        if (nextValues.length === 0) {
+          delete currentFilters[chip.column]
+        } else {
+          currentFilters[chip.column] = nextValues
         }
-        lockedSearchColumns.value = [chip.column]
       } else {
-        searchColumn.value = ''
-        lockedSearchColumns.value = []
+        // Add this value
+        currentFilters[chip.column] = [...currentValues, chip.value]
       }
-      saveSearch(chip.value)
+
+      activeFilters.value = currentFilters
+      pagination.value.page = 1
       await refreshResults()
+    }
+
+    const isChipActive = (chip: AiContextChip) => {
+      if (!chip.column) return false
+      const values = activeFilters.value[chip.column]
+      return Array.isArray(values) && values.includes(chip.value)
     }
 
     const closeAiContext = () => {
@@ -1009,6 +1041,7 @@ export default defineComponent({
       aiContextCollapsed,
       aiContextChips,
       applyAiContextChip,
+      isChipActive,
       closeAiContext
     }
   },
@@ -1099,6 +1132,18 @@ export default defineComponent({
   background: #edf7ea;
   border-color: rgba(27, 94, 32, 0.42);
   transform: translateY(-1px);
+}
+
+.ai-context-chip--active {
+  background: #1b5e20;
+  color: #ffffff;
+  border-color: #1b5e20;
+}
+
+.ai-context-chip--active:hover {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
 }
 
 .ai-context-toggle {

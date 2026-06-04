@@ -4,7 +4,7 @@ import csv
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ._common import normalize_text, unique_sorted
+from ._common import normalize_text, unique_sorted, _word_boundary_in, _word_boundary_in, _word_boundary_in, _word_boundary_in
 
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -86,7 +86,7 @@ class GeneIndex:
                     best_score = 1.0
                     best_alias = alias
                     break
-                if len(alias_norm) >= 3 and (alias_norm in query_norm or query_norm in alias_norm):
+                if len(alias_norm) >= 3 and _word_boundary_in(alias_norm, query_norm):
                     score = 0.94 + min(len(alias_norm), len(query_norm)) / max(len(alias_norm), len(query_norm)) * 0.04
                     if score > best_score:
                         best_score = score

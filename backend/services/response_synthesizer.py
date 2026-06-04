@@ -71,7 +71,7 @@ class ResponseSynthesizer:
                     memory_warning = memory_warnings[0]
             return {
                 "intent": "answer",
-                "mode": "answer",
+                "mode": "sql_result",
                 "answer": summary["answer"],
                 "content": summary["answer"],
                 "markdown": summary["markdown"],
@@ -104,7 +104,7 @@ class ResponseSynthesizer:
             }
         if tool_result.tool == "answer":
             text = tool_result.extra.get("text", "")
-            followup_questions = self._summarizer.generate_followup_questions(
+            followup_result = self._summarizer.generate_followup_questions(
                 {
                     "question": original_query,
                     "answer": text,
@@ -117,7 +117,7 @@ class ResponseSynthesizer:
                 "mode": "chat_qa",
                 "content": text,
                 "markdown": text,
-                "followup_questions": followup_questions,
+                "followup_questions": followup_result.get("followup_questions", []),
                 "sources": tool_result.extra.get("domain_concepts", []),
                 "metadata": {"answer_mode": "concept_answer"},
             }
