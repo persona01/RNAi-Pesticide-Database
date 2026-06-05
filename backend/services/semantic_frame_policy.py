@@ -778,7 +778,7 @@ class SemanticFrameExtractor:
                 from .hybrid_retriever import HybridRetriever
 
                 self.retriever = HybridRetriever()
-            hints = self.retriever.extract_hints(query, include_patterns=True)
+            hints = self.retriever.extract_hints(query)
         bound = bound_slots if bound_slots is not None else hints.get("bound_slots")
         if bound is None:
             bound = self.binder.bind(query, hints)

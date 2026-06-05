@@ -216,11 +216,10 @@ def _explicit_table_mention(query: str) -> bool:
 class PlanSkeletonBuilder:
     """Constructs a PlanSkeleton from canonical indexes and shape resolution."""
 
-    def __init__(self, schema_index=None, entity_index=None, value_index=None, query_pattern_index=None, scope_resolver=None):
+    def __init__(self, schema_index=None, entity_index=None, value_index=None, scope_resolver=None):
         self.schema_index = schema_index or get_shared_schema_index()
         self.entity_index = entity_index
         self.value_index = value_index
-        self.query_pattern_index = query_pattern_index
         self.scope_resolver = scope_resolver or ScopeResolver()
         self._shape_resolver = None
 

@@ -177,14 +177,6 @@ clarify
 - 不允许把效率字段当数值字段做 `AVG / SUM / MIN / MAX`
 - 低于阈值不自动填入，进入澄清
 
-### 10. `backend/services/ai_indexes/query_pattern_index.py`
-
-职责定位：
-
-- 只作为 planner 阶段的高价值参考
-- 不再单独触发确定性执行
-- top-k 候选只用于提示，不覆盖已确定的 operation、table scope 或 canonical slots
-
 ### 11. `backend/services/plan_validator.py`
 
 职责强化：
@@ -432,22 +424,6 @@ clarify
 - 需要用户补充的关键槽位
 
 一旦这些字段被规则层确定，planner 不得改写，只能补复杂边界。
-
-### 7. QueryPatternIndex 的位置
-
-QueryPatternIndex 只作为参考样例和置信度证据，不拥有最终裁决权。
-
-它可以：
-
-- 给 planner 提供相似模板
-- 提供查询形状候选
-- 帮助复杂表达对齐已有模式
-
-它不可以：
-
-- 单独触发确定性执行
-- 覆盖已经锁定的 operation
-- 覆盖已 canonical 化的 table / column / value
 
 ### 8. 多任务与单任务的分界
 

@@ -21,7 +21,6 @@ from .hybrid_retriever import HybridRetriever, IntentRoute
 from .ai_indexes._common import normalize_text
 from .ai_indexes.shared import (
     get_shared_entity_index,
-    get_shared_query_pattern_index,
     get_shared_schema_index,
     get_shared_value_index,
 )
@@ -598,12 +597,10 @@ def _components():
     schema_index = get_shared_schema_index()
     entity_index = get_shared_entity_index()
     value_index = get_shared_value_index()
-    query_pattern_index = get_shared_query_pattern_index()
     _retriever = _retriever or HybridRetriever(
         schema_index=schema_index,
         entity_index=entity_index,
         value_index=value_index,
-        query_pattern_index=query_pattern_index,
     )
     _validator = _validator or PlanValidator(
         schema_index=schema_index,
@@ -617,7 +614,6 @@ def _components():
         schema_index=schema_index,
         entity_index=entity_index,
         value_index=value_index,
-        query_pattern_index=query_pattern_index,
     )
     _multi_task_decomposer = _multi_task_decomposer or MultiTaskDecomposer()
     _subtask_scheduler = _subtask_scheduler or SubTaskScheduler(
@@ -729,7 +725,7 @@ def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
                 help_intent = str(route_result or "database_query")
             _record_timing(timings, "route", route_start)
             retrieval_start = time.perf_counter()
-            hints = retriever.extract_hints(query, include_patterns=False)
+            hints = retriever.extract_hints(query)
             context = retriever.retrieve(query, help_intent, hints)
             _record_timing(timings, "retrieval", retrieval_start)
             if not isinstance(context, dict):
@@ -914,7 +910,7 @@ def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
             _record_timing(timings, "route", route_start)
 
             retrieval_start = time.perf_counter()
-            hints = retriever.extract_hints(query, include_patterns=False)
+            hints = retriever.extract_hints(query)
             context = retriever.retrieve(query, help_intent, hints)
             _record_timing(timings, "retrieval", retrieval_start)
             if not isinstance(context, dict):
@@ -1004,7 +1000,7 @@ def _execute_single_task_stream(
 ):
     """Generator version of _execute_single_task that yields SSE events."""
     route_start = time.perf_counter()
-    hints = retriever.extract_hints(query, include_patterns=True)
+    hints = retriever.extract_hints(query)
     capability_decision = _capability_router.decide(query, hints)
     if forced_capability in {"database_query", "concept_answer"}:
         capability_decision.capability = forced_capability
@@ -1262,7 +1258,7 @@ def _execute_single_task(
 ) -> dict:
     """Single-task pipeline — LLM-first plan generation."""
     route_start = time.perf_counter()
-    hints = retriever.extract_hints(query, include_patterns=True)
+    hints = retriever.extract_hints(query)
     capability_decision = _capability_router.decide(query, hints)
     if forced_capability in {"database_query", "concept_answer"}:
         capability_decision.capability = forced_capability
@@ -1399,7 +1395,6 @@ def _execute_single_task(
     ctx.retrieval.schema_matches = list(hints.get("schema_matches") or [])
     ctx.retrieval.entity_hints = dict(hints.get("entity_hints") or {})
     ctx.retrieval.gene_candidates = list(hints.get("gene_candidates") or [])
-    ctx.retrieval.pattern_candidates = list(hints.get("pattern_candidates") or [])
     ctx.retrieval.value_mappings = list(hints.get("value_mappings") or [])
     ctx.retrieval.index_candidates = list(hints.get("index_candidates") or [])
     ctx.retrieval.query_surface = dict(hints.get("query_surface") or {})
@@ -1656,7 +1651,7 @@ def _execute_multi_task(
         conversation_history=conversation_history,
     )
     route_start = time.perf_counter()
-    hints = retriever.extract_hints(query, include_patterns=True)
+    hints = retriever.extract_hints(query)
     capability_decision = _capability_router.decide(query, hints)
     intent = _intent_for_decision(capability_decision)
     _record_timing(timings, "route", route_start)

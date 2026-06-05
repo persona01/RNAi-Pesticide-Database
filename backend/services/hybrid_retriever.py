@@ -1,4 +1,4 @@
-"""Retrieval layer backed by schema, entity, value, and query-pattern indexes."""
+"""Retrieval layer backed by schema, entity, and value indexes."""
 
 from __future__ import annotations
 
@@ -9,11 +9,10 @@ from pathlib import Path
 
 from .ai_indexes._common import normalize_text
 from ._text_utils import compact_text
-from .ai_indexes import EntityIndex, QueryPatternIndex, SchemaIndex, ValueIndex
+from .ai_indexes import EntityIndex, SchemaIndex, ValueIndex
 from .ai_indexes.shared import (
     get_shared_entity_index,
     get_shared_gene_index,
-    get_shared_query_pattern_index,
     get_shared_schema_index,
     get_shared_value_index,
 )
@@ -164,13 +163,11 @@ class HybridRetriever:
         entity_index: EntityIndex | None = None,
         value_index: ValueIndex | None = None,
         gene_index=None,
-        query_pattern_index: QueryPatternIndex | None = None,
     ):
         self.schema_index = schema_index or get_shared_schema_index()
         self.entity_index = entity_index or get_shared_entity_index()
         self.value_index = value_index or get_shared_value_index()
         self.gene_index = gene_index or get_shared_gene_index()
-        self.query_pattern_index = query_pattern_index or get_shared_query_pattern_index()
 
     def route_intent(self, query: str):
         decision = CapabilityRouter().decide(query)
@@ -185,7 +182,7 @@ class HybridRetriever:
             "capability_decision": decision,
         }
 
-    def extract_hints(self, query: str, include_patterns: bool = True):
+    def extract_hints(self, query: str):
         surface = normalize_query_surface(query)
         hint_query = surface.hint_text
         lowered = hint_query.lower()
@@ -193,7 +190,6 @@ class HybridRetriever:
         schema_matches = self.schema_index.search(hint_query, top_k=12)
         entity_hints = self.entity_index.extract_hints(hint_query)
         gene_candidates = self.gene_index.search(hint_query, top_k=8)
-        pattern_candidates = self.query_pattern_index.search(hint_query, top_k=5) if include_patterns else []
         value_mappings = []
 
         for candidate in self.value_index.search(hint_query, top_k=12):
@@ -224,15 +220,14 @@ class HybridRetriever:
             "schema_matches": schema_matches,
             "entity_hints": entity_hints,
             "gene_candidates": gene_candidates,
-            "pattern_candidates": pattern_candidates,
             "value_mappings": value_mappings,
             "index_candidates": index_candidates,
             "query_surface": surface.to_metadata(),
         }
 
-    def extract_ctx(self, query: str, include_patterns: bool = True) -> PipelineContext:
+    def extract_ctx(self, query: str) -> PipelineContext:
         """Convenience wrapper that returns a PipelineContext instead of a dict."""
-        hints = self.extract_hints(query, include_patterns=include_patterns)
+        hints = self.extract_hints(query)
         return PipelineContext.from_hints(query, hints)
 
     def retrieve(self, query: str, intent: IntentRoute, hints: dict, *, ctx: PipelineContext | None = None):
@@ -242,16 +237,12 @@ class HybridRetriever:
             schema_matches = ctx.retrieval.schema_matches or self.schema_index.search(query, top_k=12)
             entity_hints = ctx.retrieval.entity_hints or self.entity_index.extract_hints(query)
             gene_candidates = ctx.retrieval.gene_candidates or self.gene_index.search(query, top_k=8)
-            pattern_candidates = list(ctx.retrieval.pattern_candidates)
             value_mappings = ctx.retrieval.value_mappings or self.value_index.search(query, top_k=12)
         else:
             schema_matches = hints.get("schema_matches") or self.schema_index.search(query, top_k=12)
             entity_hints = hints.get("entity_hints") or self.entity_index.extract_hints(query)
             gene_candidates = hints.get("gene_candidates") or self.gene_index.search(query, top_k=8)
-            pattern_candidates = hints.get("pattern_candidates") or []
             value_mappings = hints.get("value_mappings") or self.value_index.search(query, top_k=12)
-        if intent == IntentRoute.QUERY and not pattern_candidates:
-            pattern_candidates = self.query_pattern_index.search(query, top_k=5, intent=intent.value)
 
         context = {
             "schema_fields": [
@@ -261,7 +252,6 @@ class HybridRetriever:
             "schema_matches": schema_matches,
             "entity_hints": entity_hints,
             "gene_candidates": gene_candidates,
-            "pattern_candidates": pattern_candidates,
             "value_mappings": value_mappings,
             "frontend_actions": [
                 {"action": "open_table", "route": route}

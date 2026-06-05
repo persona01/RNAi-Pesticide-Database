@@ -115,17 +115,6 @@ class TopLevelCapabilityRouterTests(unittest.TestCase):
         lookup = router.route("Show HIGS records for Bemisia tabaci.")
         self.assertEqual("record_lookup", lookup.capability)
 
-    def test_query_pattern_does_not_override_concept_capability(self):
-        retriever = HybridRetriever()
-        query = "What is VIGS and HIGS?"
-        pattern = retriever.query_pattern_index.best_match(query)
-        self.assertIsNotNone(pattern)
-
-        decision = CapabilityRouter().decide(query)
-        self.assertEqual("concept_answer", decision.capability)
-        self.assertFalse(decision.requires_sql)
-        self.assertEqual(IntentRoute.ANSWER, retriever.route_intent(query)[0])
-
     def test_surface_noise_is_normalized_before_routing(self):
         router = CapabilityRouter()
 

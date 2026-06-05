@@ -24,7 +24,6 @@ class RetrievalHints:
     schema_matches: list[dict] = field(default_factory=list)
     entity_hints: dict = field(default_factory=dict)
     gene_candidates: list[dict] = field(default_factory=list)
-    pattern_candidates: list[dict] = field(default_factory=list)
     value_mappings: list[dict] = field(default_factory=list)
     index_candidates: list[dict] = field(default_factory=list)
     query_surface: dict = field(default_factory=dict)
@@ -91,7 +90,6 @@ class PipelineContext:
             "schema_matches": self.retrieval.schema_matches,
             "entity_hints": self.retrieval.entity_hints,
             "gene_candidates": self.retrieval.gene_candidates,
-            "pattern_candidates": self.retrieval.pattern_candidates,
             "value_mappings": self.retrieval.value_mappings,
             "index_candidates": self.retrieval.index_candidates,
             "query_surface": self.retrieval.query_surface,
@@ -114,7 +112,6 @@ class PipelineContext:
                 schema_matches=hints.get("schema_matches") or [],
                 entity_hints=hints.get("entity_hints") or {},
                 gene_candidates=hints.get("gene_candidates") or [],
-                pattern_candidates=hints.get("pattern_candidates") or [],
                 value_mappings=hints.get("value_mappings") or [],
                 index_candidates=hints.get("index_candidates") or [],
                 query_surface=hints.get("query_surface") or {},

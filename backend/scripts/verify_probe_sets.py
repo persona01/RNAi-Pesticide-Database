@@ -111,7 +111,7 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         intent = IntentRoute.HELP
     elif capability_decision.capability == "frontend_navigation":
         intent = IntentRoute.NAVIGATE
-    hints = retriever.extract_hints(query, include_patterns=capability_decision.requires_sql)
+    hints = retriever.extract_hints(query)
     route_hints = {
         "capability_decision": {
             "capability": capability_decision.capability,
@@ -269,7 +269,6 @@ def evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         "failure_layer": failure_layer,
         "elapsed_ms": elapsed_ms,
         "route_hints": route_hints,
-        "pattern_count": len(context.get("pattern_candidates") or []),
         "ok": not mismatch,
         "mismatch": mismatch,
     }

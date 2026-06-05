@@ -207,67 +207,6 @@ Recommended retrieval:
 
 Value normalization is a deterministic mapping problem. It should not primarily depend on embeddings.
 
-## 9. Query Pattern Index
-
-Purpose: retrieve reusable query templates for complex natural language questions.
-
-Example:
-
-```json
-{
-  "id": "pattern:species_high_efficiency_target_genes",
-  "type": "query_pattern",
-  "user_examples": [
-    "Find high-efficiency RNAi target genes for a pest species",
-    "Which target genes have high knockdown efficiency for a pest?"
-  ],
-  "slots": [
-    {
-      "name": "species",
-      "entity_type": "species",
-      "maps_to": "Target Pest"
-    },
-    {
-      "name": "efficiency",
-      "default": "High",
-      "maps_to": "Knockdown Efficiency"
-    }
-  ],
-  "plan_template": {
-    "task_type": "database_query",
-    "tables": ["sigs", "higs", "migs", "vigs", "others"],
-    "filters": [
-      {
-        "column": "Target Pest",
-        "operator": "=",
-        "value": "{species}"
-      },
-      {
-        "column": "Knockdown Efficiency",
-        "operator": "=",
-        "value": "High"
-      }
-    ],
-    "select": [
-      "Target Gene",
-      "Gene Type",
-      "Gene Function",
-      "Reference",
-      "DOI"
-    ],
-    "output_mode": "table"
-  }
-}
-```
-
-Recommended retrieval:
-
-- Vector search as the primary method.
-- Metadata filter by intent and task type.
-- Optional reranking before passing candidates to the Planner.
-
-This is the most suitable index type for embeddings because user expressions vary heavily while query templates are limited.
-
 ## 10. Relationship Index
 
 Purpose: describe business relationships between tables and RNAi methods.

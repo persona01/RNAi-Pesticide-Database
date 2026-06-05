@@ -494,8 +494,6 @@ class CapabilityRouter:
     def decide(self, query: str, hints: dict | None = None) -> CapabilityDecision:
         """Return the single top-level capability decision.
 
-        QueryPatternIndex candidates must not call this method or influence its
-        result. Patterns are evidence for database planning after this boundary.
         """
         hints = {} if hints is None else hints
         try:
