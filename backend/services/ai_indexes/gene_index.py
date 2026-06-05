@@ -1,15 +1,18 @@
 from __future__ import annotations
 
-import csv
+import json
+import logging
 from dataclasses import dataclass, field
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-from ._common import normalize_text, unique_sorted, _word_boundary_in, _word_boundary_in, _word_boundary_in, _word_boundary_in
+from ._common import normalize_text, unique_sorted, _word_boundary_in
 
+log = logging.getLogger(__name__)
 
 _ROOT = Path(__file__).resolve().parents[2]
-_DATA_DIR = _ROOT / "outer_reference" / "data"
-_TARGET_GENE_COLUMNS = {"targetgene", "target gene"}
+_CACHE_PATH = _ROOT / "ai_indexes_cache" / "gene_index_cache.json"
+_STALE_DAYS = 30
 
 
 @dataclass
@@ -25,6 +28,7 @@ class GeneRecord:
 class GeneIndex:
     def __init__(self):
         self.records: list[GeneRecord] = []
+        self._cache_timestamp: str | None = None
         self._build()
 
     def _add_record(self, record: GeneRecord):
@@ -35,39 +39,57 @@ class GeneIndex:
             return
         self.records.append(record)
 
-    @staticmethod
-    def _match_columns(fieldnames: list[str] | None) -> list[str]:
-        matches = []
-        for field in fieldnames or []:
-            if normalize_text(field).replace(" ", "") in _TARGET_GENE_COLUMNS:
-                matches.append(field)
-        return matches
-
     def _build(self):
-        if not _DATA_DIR.exists():
+        self._load_from_cache()
+
+    def _load_from_cache(self):
+        """Load gene records from pre-built cache JSON.
+
+        Cache is produced by ``scripts/build_ai_indexes.py``.
+        On missing/corrupt file logs an error and leaves self.records empty.
+        """
+        if not _CACHE_PATH.exists():
+            log.error("[GeneIndex] cache file not found: %s. Run build_ai_indexes.py first.", _CACHE_PATH)
             return
-        for path in sorted(_DATA_DIR.glob("*.csv")):
-            table = path.stem.lower()
+        try:
+            data = json.loads(_CACHE_PATH.read_text(encoding="utf-8"))
+        except Exception as exc:
+            log.error("[GeneIndex] failed to parse cache file %s: %s", _CACHE_PATH, exc)
+            return
+
+        if not isinstance(data, dict) or not isinstance(data.get("records"), list):
+            log.error("[GeneIndex] invalid cache format in %s", _CACHE_PATH)
+            return
+
+        self._cache_timestamp = data.get("built_at")
+        if self._cache_timestamp:
             try:
-                with path.open("r", encoding="utf-8", errors="ignore", newline="") as f:
-                    reader = csv.DictReader(f)
-                    target_columns = self._match_columns(reader.fieldnames)
-                    if not target_columns:
-                        continue
-                    for row in reader:
-                        for column in target_columns:
-                            raw = str(row.get(column) or "").strip()
-                            if not raw:
-                                continue
-                            self._add_record(
-                                GeneRecord(
-                                    canonical_name=raw,
-                                    aliases=[raw],
-                                    table_scope=[table],
-                                )
-                            )
+                built_dt = datetime.fromisoformat(self._cache_timestamp.replace("Z", "+00:00"))
+                age = datetime.now(timezone.utc) - built_dt
+                if age > timedelta(days=_STALE_DAYS):
+                    log.warning("[GeneIndex] cache is %d days old (built_at=%s). Consider re-running build_ai_indexes.py.",
+                                age.days, self._cache_timestamp)
             except Exception:
+                pass
+
+        loaded = 0
+        for entry in data["records"]:
+            if not isinstance(entry, dict):
                 continue
+            name = str(entry.get("canonical_name") or "").strip()
+            if not name:
+                continue
+            try:
+                self._add_record(GeneRecord(
+                    canonical_name=name,
+                    aliases=list(entry.get("aliases") or [name]),
+                    table_scope=list(entry.get("table_scope") or []),
+                ))
+                loaded += 1
+            except Exception as exc:
+                log.warning("[GeneIndex] skipping corrupt record %r: %s", name, exc)
+
+        log.info("[GeneIndex] loaded %d records from cache (built_at=%s)", loaded, self._cache_timestamp)
 
     def search(self, query: str, top_k: int = 8) -> list[dict]:
         query_norm = normalize_text(query)
