@@ -96,16 +96,17 @@ def _route_check(case: dict, result: dict | None) -> tuple[bool, str]:
     return False, f"route_mismatch:expected={expected_route},actual={actual_route}"
 
 
-def run_single(case: dict, base_url: str, session_id: str) -> dict:
+def run_single(case: dict, base_url: str, session_id: str, actor_key: str = "") -> dict:
     """POST a single question and return the raw response + timing."""
     url = f"{base_url}/api/ai/chat"
     payload = {
         "messages": [{"role": "user", "content": case["question"]}],
         "session_id": session_id,
     }
+    headers = {"X-Forwarded-For": actor_key} if actor_key else None
     start = time.perf_counter()
     try:
-        resp = requests.post(url, json=payload, timeout=60)
+        resp = requests.post(url, json=payload, headers=headers, timeout=60)
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
         body = resp.json() if resp.status_code == 200 else {}
         error = _body_error(body, resp.status_code)
@@ -134,7 +135,7 @@ def run_single(case: dict, base_url: str, session_id: str) -> dict:
     }
 
 
-def run_probe(cases: list, base_url: str, runs_per_case: int, warmup: int) -> dict:
+def run_probe(cases: list, base_url: str, runs_per_case: int, warmup: int, actor_prefix: str = "") -> dict:
     """Run all cases and collect stats."""
     tz = timezone(timedelta(hours=8))
     results = []
@@ -144,15 +145,17 @@ def run_probe(cases: list, base_url: str, runs_per_case: int, warmup: int) -> di
         print(f"  {case_id}: {case['question'][:60]}...", end="", flush=True)
 
         # Warmup
+        actor_key = f"{actor_prefix}-{case_id}" if actor_prefix else ""
+
         for _ in range(warmup):
-            run_single(case, base_url, f"warmup-{case_id}")
+            run_single(case, base_url, f"warmup-{case_id}", actor_key=actor_key)
 
         # Actual runs
         latencies = []
         stage_runs = []
         last_result = None
         for r in range(runs_per_case):
-            result = run_single(case, base_url, f"probe-{case_id}-{r}")
+            result = run_single(case, base_url, f"probe-{case_id}-{r}", actor_key=actor_key)
             latencies.append(result["elapsed_ms"])
             stage_runs.append(result["timings"])
             last_result = result
@@ -229,6 +232,7 @@ def main():
     parser.add_argument("--warmup", type=int, default=0, help="Warmup runs")
     parser.add_argument("--base-url", default=_DEFAULT_BASE, help="Backend URL")
     parser.add_argument("--tiers", type=str, default="", help="Comma-separated tier numbers to run")
+    parser.add_argument("--actor-prefix", type=str, default="", help="Optional X-Forwarded-For prefix to isolate probe cases from per-IP rate limits")
     args = parser.parse_args()
 
     cases = load_cases()
@@ -240,7 +244,7 @@ def main():
     print(f"Base URL: {args.base_url}")
     print()
 
-    results = run_probe(cases, args.base_url, args.runs, args.warmup)
+    results = run_probe(cases, args.base_url, args.runs, args.warmup, actor_prefix=args.actor_prefix)
 
     # Overall stats
     all_latencies = [r["stats"]["median"] for r in results]
@@ -278,6 +282,7 @@ def main():
         "case_count": len(results),
         "runs_per_case": args.runs,
         "warmup_runs": args.warmup,
+        "actor_prefix": args.actor_prefix,
         "pass_rate_pct": pass_rate,
         "pass_count": pass_count,
         "fail_count": len(results) - pass_count,

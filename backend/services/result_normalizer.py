@@ -33,6 +33,7 @@ class ResultNormalizer:
             "aggregations": plan.get("aggregations", []),
             "group_by": plan.get("group_by", []),
             "order_by": plan.get("order_by", []),
+            "limit": plan.get("limit"),
             "columns": tool_result.columns,
             "rows": rows,
             "sample_rows": digest.sample_rows if digest else rows[:10],

@@ -6,7 +6,6 @@ import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
-import re
 
 from database import get_db
 
@@ -80,6 +79,65 @@ _NON_SPECIES_LITERAL_STARTS = {
     "help",
     "need",
     "want",
+    "accession",
+    "application",
+    "category",
+    "delivery",
+    "gene",
+    "material",
+    "method",
+    "microbe",
+    "pest",
+    "plant",
+    "rank",
+    "record",
+    "records",
+    "sequence",
+    "table",
+    "tables",
+    "target",
+    "transgenic",
+    "values",
+    "vector",
+}
+
+_NON_SPECIES_LITERAL_SECONDS = {
+    "across",
+    "and",
+    "by",
+    "count",
+    "different",
+    "for",
+    "from",
+    "in",
+    "is",
+    "list",
+    "lookup",
+    "method",
+    "not",
+    "of",
+    "or",
+    "order",
+    "present",
+    "rank",
+    "reported",
+    "show",
+    "present",
+    "record",
+    "records",
+    "result",
+    "results",
+    "sequence",
+    "site",
+    "target",
+    "table",
+    "tables",
+    "to",
+    "value",
+    "values",
+    "versus",
+    "vs",
+    "with",
 }
 
 
@@ -133,8 +191,11 @@ def _is_valid_literal_species(value: str) -> bool:
     text = str(value or "").strip()
     if not _LITERAL_SPECIES_RE.fullmatch(text):
         return False
-    first = text.split()[0].lower()
-    return first not in _NON_SPECIES_LITERAL_STARTS
+    parts = text.split()
+    if len(parts) != 2:
+        return False
+    first, second = parts[0].lower(), parts[1].lower()
+    return first not in _NON_SPECIES_LITERAL_STARTS and second not in _NON_SPECIES_LITERAL_SECONDS
 
 
 class EntityIndex:

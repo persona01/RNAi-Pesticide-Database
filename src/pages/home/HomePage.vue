@@ -53,27 +53,42 @@
           <!-- 中间搜索框 -->
           <div 
             class="search-input-wrapper-inner"
-            @mouseenter="isSearchHovered = true"
-            @mouseleave="isSearchHovered = false"
+            @mouseenter="showSearchDropdown"
+            @mouseleave="hideSearchDropdown"
           >
-             <!-- 自动补全提示层 -->
-             <div class="autocomplete-overlay" v-if="completionSuggestion">
-               <span class="invisible-text">{{ searchKeyword }}</span>
-               <span class="suggestion-text">{{ completionSuggestion.slice(searchKeyword.length) }}</span>
+             <div v-if="selectedCategory" class="selected-category-chip">
+               <span>{{ selectedCategory.label }}</span>
+               <button
+                 type="button"
+                 class="selected-category-clear"
+                 aria-label="Clear selected category"
+                 @mousedown.prevent
+                 @click.stop="clearSelectedCategory"
+               >
+                 x
+               </button>
              </div>
 
-             <q-input
-              v-model="searchKeyword"
-              placeholder="Search..."
-              borderless
-              dense
-              class="search-keyword-input"
-              debounce="300"
-              @keydown.tab.prevent="handleTab"
-              @focus="isSearchHovered = true" 
-              @blur="isSearchHovered = false"
-              @keyup.enter="goToSearchPage"
-            />
+             <div class="search-text-field">
+               <!-- 自动补全提示层 -->
+               <div class="autocomplete-overlay" v-if="completionSuggestion">
+                 <span class="invisible-text">{{ searchKeyword }}</span>
+                 <span class="suggestion-text">{{ completionSuggestion.slice(searchKeyword.length) }}</span>
+               </div>
+
+               <q-input
+                v-model="searchKeyword"
+                placeholder="Search..."
+                borderless
+                dense
+                class="search-keyword-input"
+                debounce="300"
+                @keydown.tab.prevent="handleTab"
+                @focus="showSearchDropdown"
+                @blur="hideSearchDropdown"
+                @keyup.enter="goToSearchPage"
+              />
+             </div>
 
             <!-- 搜索下拉面板 -->
             <transition name="fade">
@@ -295,7 +310,6 @@
 
 <script>
 import { ref, onMounted, onBeforeUnmount, computed, defineAsyncComponent, nextTick } from 'vue';
-import { useRouter } from 'vue-router';
 import CardSwitch from '../../components/CardSwitch.vue';
 import { useHomeSearch } from './useHomeSearch';
 import { fetchHomeStats, fetchPestStats, fetchGeneStats } from '../../api/api.js';
@@ -355,7 +369,6 @@ export default {
     CardSwitch
   },
   setup() {
-    const router = useRouter();
     const cardSwitch = ref(null);
     const speciesSectionRef = ref(null);
     const speciesSectionReady = ref(false);
@@ -387,7 +400,8 @@ export default {
     const { 
       searchKeyword, selectedColumn, inputOptions, isSearchHovered,
       completionSuggestion, searchCounts, showDropdown,
-      handleTab, selectCategory 
+      handleTab, selectCategory, selectedCategory, clearSelectedCategory,
+      showSearchDropdown, hideSearchDropdown, goToSearchPage
     } = useHomeSearch();
 
     // 下拉面板仅展示前三条建议
@@ -474,16 +488,6 @@ export default {
       sectionObservers.push(observer);
     };
 
-    const goToSearchPage = () => {
-      // For the search input on the hero section
-      let path = '/others'; // default fallback
-      if (searchKeyword.value) {
-          // You might want to handle global search here instead
-          path = `/others?search=${encodeURIComponent(searchKeyword.value.trim())}`;
-      }
-      router.push(path);
-    };
-
     const species = ref(staticSpecies.map(s => ({ ...s })));
 
     onMounted(() => {
@@ -536,6 +540,7 @@ export default {
       // 搜索逻辑
       searchKeyword,
       selectedColumn,
+      selectedCategory,
       inputOptions,
       isSearchHovered,
       completionSuggestion,
@@ -543,6 +548,9 @@ export default {
       showDropdown,
       handleTab,
       selectCategory,
+      clearSelectedCategory,
+      showSearchDropdown,
+      hideSearchDropdown,
       topSuggestions,
       fillSuggestion,
       
@@ -744,6 +752,58 @@ export default {
 .search-input-wrapper-inner {
   flex: 1;
   position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+.selected-category-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  max-width: 112px;
+  height: 28px;
+  margin-left: 8px;
+  padding: 0 8px 0 10px;
+  border: 1px solid #1b5e20;
+  border-radius: 14px;
+  color: #1b5e20;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.selected-category-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #1b5e20;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(27, 94, 32, 0.1);
+  }
+}
+
+.search-text-field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
   height: 100%;
   display: flex;
   align-items: center;

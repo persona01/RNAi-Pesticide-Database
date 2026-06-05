@@ -10,6 +10,8 @@ import re
 from dataclasses import dataclass, field
 
 from .ai_indexes.shared import get_shared_schema_index
+from .column_contract import resolve_logical_column, resolve_physical_column
+from .filter_contract import canonicalize_filter_value, dedupe_filters
 from .pipeline_context import PipelineContext
 
 
@@ -50,6 +52,10 @@ _COMMON_NON_SPECIES_STARTS = {
     "describe",
     "discuss",
     "compare",
+    "content",
+    "length",
+    "break",
+    "summarize",
 }
 _COMMON_NON_SPECIES_SECONDS = {
     "and",
@@ -87,6 +93,16 @@ _COMMON_NON_SPECIES_SECONDS = {
     "laboratory",
     "feeding",
     "result",
+    "gene",
+    "above",
+    "greater",
+    "more",
+    "down",
+    "the",
+    "type",
+    "distribution",
+    "pests",
+    "knockdown",
 }
 _DEFAULT_SELECT = ["Target Pest", "Target Gene", "RNA Type", "Knockdown Efficiency", "Reference"]
 _EFFICIENCY_COLUMNS = {"Knockdown Efficiency", "RNAi Efficiency on Phenotype"}
@@ -95,10 +111,16 @@ _FIELD_VALUE_STOP_RE = re.compile(
     re.IGNORECASE,
 )
 _PRESENCE_TERMS_RE = re.compile(r"\b(?:present|available|reported|provided|not\s+null)\b", re.IGNORECASE)
+_RELATIVE_MRNA_REDUCTION_RE = re.compile(
+    r"\b(?:relative\s+mrna\s+level|mrna\s+level|expression)\b.{0,80}\b(reduc(?:ed|tion)|decreas(?:ed|e)|down-?regulat(?:ed|ion))\b",
+    re.IGNORECASE,
+)
 _MENTION_TERMS_RE = re.compile(r"^\s*(?:mentions?|mentioning|contains?|containing|matching|matches)\s+", re.IGNORECASE)
-_VALUE_OPERATOR_RE = re.compile(r"^\s*(?:=|:|is|are|with|matches?|matching|showing)\s+", re.IGNORECASE)
-
-
+_VALUE_OPERATOR_RE = re.compile(r"^\s*(?:=|:|is|are|with|matches?|matching|showing|marked)\s+", re.IGNORECASE)
+_NUMERIC_OPERATOR_RE = re.compile(
+    r"^\s*(?P<operator>>=|<=|>|<|=|\b(?:above|over|greater\s+than|more\s+than|below|under|less\s+than|at\s+least|at\s+most)\b)\s*(?P<value>\d+(?:\.\d+)?)",
+    re.IGNORECASE,
+)
 @dataclass
 class IndexCandidate:
     source_index: str
@@ -205,15 +227,7 @@ def _species_source_rank(candidate: dict) -> int:
 
 
 def _dedupe_filters(filters: list[dict]) -> list[dict]:
-    result = []
-    seen = set()
-    for item in filters:
-        key = (item.get("column"), item.get("operator", "="), str(item.get("value")))
-        if key in seen:
-            continue
-        seen.add(key)
-        result.append(item)
-    return result
+    return dedupe_filters(filters)
 
 
 def _regex_for_alias(alias: str) -> str:
@@ -225,6 +239,7 @@ def _clean_extracted_value(value: str) -> str:
     value = str(value or "").strip()
     value = re.sub(r"^\s*(?:the|a|an)\s+", "", value, flags=re.IGNORECASE)
     value = re.sub(r"\s+(?:records?|experiments?|studies?)$", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"\s+and$", "", value, flags=re.IGNORECASE)
     return value.strip(" ,.;")
 
 
@@ -244,7 +259,7 @@ def _slot_type_for_column(column: str, data_type: str | None = None, enums: list
         return "sequence"
     if "structure" in cleaned:
         return "structure"
-    if data_type == "integer" or cleaned in {"rnalength", "gccontent"}:
+    if data_type == "integer" or cleaned in {"rnalength", "gccontent", "dosage"}:
         return "numeric"
     return "free_text"
 
@@ -264,6 +279,7 @@ class TrustedSlotBinder:
                 capability = ctx.decision
         tables = list(getattr(capability, "tables", None) or hints.get("table_hints") or [])
         bound = BoundSlots(tables=tables)
+        compare_mode = self._looks_like_compare_query(query)
 
         entity_hints = hints.get("entity_hints") or {}
         species = [
@@ -278,11 +294,30 @@ class TrustedSlotBinder:
             self._append_slot(bound, BoundSlot("Target Pest", selected.get("canonical_name"), role="entity", source=selected.get("source") or "entity_index", confidence=float(selected.get("score") or 1.0), slot_type="species"))
             bound.provenance.append({"slot": "Target Pest", "source": selected.get("source"), "value": selected.get("canonical_name")})
 
+        order_candidates = sorted(
+            entity_hints.get("order_candidates", []) or [],
+            key=lambda item: (-float(item.get("score") or 0.0), -len(str(item.get("matched_alias") or ""))),
+        )
+        if order_candidates:
+            selected_order = order_candidates[0]
+            if float(selected_order.get("score") or 0.0) >= 0.75:
+                self._append_slot(
+                    bound,
+                    BoundSlot(
+                        "Pest Order",
+                        selected_order.get("canonical_name"),
+                        role="entity",
+                        source=selected_order.get("source") or "entity_index",
+                        confidence=float(selected_order.get("score") or 1.0),
+                        slot_type="enum",
+                    ),
+                    compare_mode=compare_mode,
+                )
+
         self._bind_schema_backed_slots(bound, query, hints)
-        self._bind_context_value_slots(bound, query)
+        self._bind_context_value_slots(bound, query, compare_mode=compare_mode)
         self._remove_field_value_species_pollution(bound)
-        compare_mode = self._looks_like_compare_query(query)
-        self._bind_value_slots(bound, hints, compare_mode=compare_mode)
+        self._bind_value_slots(bound, hints, query=query, compare_mode=compare_mode)
         if compare_mode:
             compare_contract = self._capture_compare_contract(bound, query)
             if compare_contract:
@@ -297,18 +332,30 @@ class TrustedSlotBinder:
                     bound.slots = [
                         slot
                         for slot in bound.slots
-                        if not (slot.column == compare_axis and str(slot.value) in compare_values)
+                        if not (
+                            str(slot.value) in compare_values
+                            and (
+                                slot.column == compare_axis
+                                or (compare_axis in _EFFICIENCY_COLUMNS and slot.column in _EFFICIENCY_COLUMNS)
+                            )
+                        )
                     ]
                     bound.filters = [
                         item
                         for item in bound.filters
-                        if not (item.get("column") == compare_axis and str(item.get("value")) in compare_values)
+                        if not (
+                            str(item.get("value")) in compare_values
+                            and (
+                                item.get("column") == compare_axis
+                                or (compare_axis in _EFFICIENCY_COLUMNS and item.get("column") in _EFFICIENCY_COLUMNS)
+                            )
+                        )
                     ]
         efficiency = self._selected_efficiency(bound)
         if efficiency:
             bound.efficiency = efficiency
 
-        gene = self._bind_target_gene(hints)
+        gene = self._bind_target_gene(hints, query)
         if gene:
             bound.target_gene = gene
             self._append_slot(bound, BoundSlot("Target Gene", gene["value"], role="entity", source=gene.get("source") or "gene_index", confidence=float(gene.get("score") or 1.0), slot_type="gene"))
@@ -352,10 +399,17 @@ class TrustedSlotBinder:
         if len(axis_slots) < 2:
             return {}
 
+        cohort_values = {str(slot.value) for slot in axis_slots}
         shared_constraints = [
             slot.to_filter()
             for slot in bound.slots
-            if slot.column != compare_axis and slot.value not in (None, "")
+            if slot.column != compare_axis
+            and slot.value not in (None, "")
+            and not (
+                compare_axis in _EFFICIENCY_COLUMNS
+                and slot.column in _EFFICIENCY_COLUMNS
+                and str(slot.value) in cohort_values
+            )
         ]
         cohorts = [
             {
@@ -396,6 +450,8 @@ class TrustedSlotBinder:
             return "Pest Developmental Stage"
         if any(token in lowered for token in ("pest order", "order")) and "Pest Order" in groups:
             return "Pest Order"
+        if "knockdown efficiency" in lowered and "Knockdown Efficiency" in groups:
+            return "Knockdown Efficiency"
         if any(token in lowered for token in ("gene type", "class", "function")) and "Gene Type" in groups:
             return "Gene Type"
         if any(token in lowered for token in ("target pest", "species", "pest")) and "Target Pest" in groups:
@@ -410,9 +466,42 @@ class TrustedSlotBinder:
     def _append_slot(self, bound: BoundSlots, slot: BoundSlot, compare_mode: bool = False) -> None:
         if not slot.column or (slot.value in (None, "") and slot.operator not in {"IS", "IS NOT"}):
             return
+        physical_column = slot.column
         tables = bound.tables or [None]
-        if not any(self.schema_index.get_field(slot.column, table=table) for table in tables):
+        available = any(
+            resolve_physical_column(self.schema_index, table, physical_column)
+            if table
+            else self.schema_index.resolve_column(physical_column)
+            for table in tables
+        )
+        if not available and not self.schema_index.resolve_column(physical_column):
             return
+        logical_column = resolve_logical_column(physical_column)
+        canonical_value = canonicalize_filter_value(logical_column, slot.value)
+        if canonical_value not in (None, "") or slot.operator in {"IS", "IS NOT"}:
+            slot = BoundSlot(
+                logical_column,
+                canonical_value,
+                operator=slot.operator,
+                role=slot.role,
+                source=slot.source,
+                confidence=slot.confidence,
+                slot_type=slot.slot_type,
+                table_scope=list(slot.table_scope),
+                conflict_status=slot.conflict_status,
+            )
+        if logical_column != slot.column:
+            slot = BoundSlot(
+                logical_column,
+                slot.value,
+                operator=slot.operator,
+                role=slot.role,
+                source=slot.source,
+                confidence=slot.confidence,
+                slot_type=slot.slot_type,
+                table_scope=list(slot.table_scope),
+                conflict_status=slot.conflict_status,
+            )
         if not bound.tables and slot.table_scope:
             bound.tables = list(slot.table_scope)
         if slot.column in _EFFICIENCY_COLUMNS and not compare_mode:
@@ -446,9 +535,11 @@ class TrustedSlotBinder:
         bound.filters.append(slot.to_filter())
         bound.provenance.append({"slot": slot.column, "source": slot.source, "value": slot.value})
 
-    def _bind_value_slots(self, bound: BoundSlots, hints: dict, compare_mode: bool = False) -> None:
+    def _bind_value_slots(self, bound: BoundSlots, hints: dict, query: str = "", compare_mode: bool = False) -> None:
         mappings = hints.get("value_mappings") or []
         canonical_order = {"High": 0, "Medium": 1, "Low": 2, "N/A": 3}
+        lowered = str(query or "").lower()
+        phenotype_efficiency_explicit = "rnai efficiency on phenotype" in lowered or "phenotype efficiency" in lowered
         candidates = [
             item
             for item in mappings
@@ -456,6 +547,7 @@ class TrustedSlotBinder:
         ]
         candidates.sort(
             key=lambda item: (
+                0 if phenotype_efficiency_explicit and item.get("column") == "RNAi Efficiency on Phenotype" else 1,
                 0 if item.get("column") == "Knockdown Efficiency" else 1,
                 canonical_order.get(item.get("value"), 99),
                 str(item.get("column") or ""),
@@ -505,6 +597,12 @@ class TrustedSlotBinder:
                     continue
                 seen.add(key)
                 fields.append(field)
+        for field in self.schema_index.fields:
+            key = (field.table, field.column)
+            if key in seen:
+                continue
+            seen.add(key)
+            fields.append(field)
 
         alias_records = []
         for field in fields:
@@ -550,14 +648,15 @@ class TrustedSlotBinder:
                     table_scope=table_scope,
                 )
 
-        trimmed = window.lstrip()
-        if trimmed.startswith((",", "and ")):
+        numeric_match = _NUMERIC_OPERATOR_RE.match(window)
+        if slot_type == "numeric" and numeric_match:
+            operator = self._canonical_numeric_operator(numeric_match.group("operator"))
             return BoundSlot(
                 field.column,
-                None,
-                operator="IS NOT",
+                numeric_match.group("value"),
+                operator=operator,
                 source="schema_field_pattern",
-                confidence=0.94,
+                confidence=0.97,
                 slot_type=slot_type,
                 table_scope=table_scope,
             )
@@ -601,13 +700,28 @@ class TrustedSlotBinder:
             )
         return None
 
-    def _bind_context_value_slots(self, bound: BoundSlots, query: str) -> None:
+    def _bind_context_value_slots(self, bound: BoundSlots, query: str, compare_mode: bool = False) -> None:
         """Bind compact field-value idioms that omit the field name."""
         patterns = [
             ("Experimental Environment", r"\bfrom\s+(Laboratory|Greenhouse|Field)\b", "free_text"),
             ("Application Method", r"\busing\s+(Feeding|Injection|Spray|Spraying|Immersion|Soaking)\b", "free_text"),
+            ("Application Method", r"\b(Feeding|Injection|Spray|Spraying|Immersion|Soaking|Transfection)\s+as\s+(?:the\s+)?application\s+method\b", "free_text"),
             ("Relative mRNA Level", r"\b(?:indicates?|showing|shows?)\s+(reduc(?:ed|tion)|decreas(?:ed|e)|down-?regulat(?:ed|ion))\b", "free_text"),
+            ("Target Gene", r"\b(?:with|targeting|target)\s+([A-Za-z][A-Za-z0-9_-]{1,40})\s+gene\b", "gene"),
         ]
+        relative_mrna_match = _RELATIVE_MRNA_REDUCTION_RE.search(query)
+        if relative_mrna_match and not any(slot.column == "Relative mRNA Level" for slot in bound.slots):
+            self._append_slot(
+                bound,
+                BoundSlot(
+                    "Relative mRNA Level",
+                    "reduced",
+                    source="schema_context_pattern",
+                    confidence=0.92,
+                    slot_type="free_text",
+                ),
+                compare_mode=compare_mode,
+            )
         for column, pattern, slot_type in patterns:
             if any(slot.column == column for slot in bound.slots):
                 continue
@@ -634,6 +748,8 @@ class TrustedSlotBinder:
         value = _clean_extracted_value(value)
         if not value:
             return value
+        if _looks_like_analytic_tail(value):
+            return ""
         enums = list(getattr(field, "enums", None) or [])
         if enums:
             value_norm = re.sub(r"\s+", "", value.lower())
@@ -641,9 +757,26 @@ class TrustedSlotBinder:
                 enum_norm = re.sub(r"\s+", "", str(enum).lower())
                 if value_norm == enum_norm or value_norm in enum_norm or enum_norm in value_norm:
                     return enum
-        if field.column == "RNAi Efficiency on Phenotype" and value.lower() in {"high", "medium", "low", "n/a", "na"}:
-            return "N/A" if value.lower() in {"n/a", "na"} else value.capitalize()
+        canonical = canonicalize_filter_value(field.column, value)
+        if canonical not in (None, ""):
+            return canonical
         return value
+
+    @staticmethod
+    def _canonical_numeric_operator(operator: str) -> str:
+        lowered = str(operator or "").strip().lower()
+        mapping = {
+            "above": ">",
+            "over": ">",
+            "greater than": ">",
+            "more than": ">",
+            "below": "<",
+            "under": "<",
+            "less than": "<",
+            "at least": ">=",
+            "at most": "<=",
+        }
+        return mapping.get(lowered, operator.strip() or "=")
 
     @staticmethod
     def _selected_efficiency(bound: BoundSlots) -> dict | None:
@@ -657,14 +790,26 @@ class TrustedSlotBinder:
         return None
 
     @staticmethod
-    def _bind_target_gene(hints: dict) -> dict | None:
+    def _bind_target_gene(hints: dict, query: str = "") -> dict | None:
+        lowered_query = str(query or "").lower()
         genes = sorted(
             hints.get("gene_candidates") or [],
             key=lambda item: (-float(item.get("score") or 0.0), -len(str(item.get("matched_alias") or ""))),
         )
         for item in genes:
             canonical = str(item.get("canonical_name") or "").strip()
-            if canonical and float(item.get("score") or 0.0) >= 0.99:
+            if canonical.lower() in _COMMON_NON_SPECIES_STARTS or canonical.lower() in {"not", "do", "explain"}:
+                continue
+            score = float(item.get("score") or 0.0)
+            strong_trigger = bool(
+                canonical
+                and (
+                    re.search(rf"\btarget(?:ing)?\s+{re.escape(canonical.lower())}\s+gene\b", lowered_query)
+                    or re.search(rf"\b{re.escape(canonical.lower())}\s+knockdown\b", lowered_query)
+                    or re.search(rf"\btarget\s+gene\s+{re.escape(canonical.lower())}\b", lowered_query)
+                )
+            )
+            if canonical and (score >= 0.99 or (score >= 0.94 and strong_trigger)):
                 return {
                     "value": canonical,
                     "source": item.get("source") or "gene_index",
@@ -733,3 +878,18 @@ def _next_field_boundary(text: str, current_column: str, all_fields) -> int | No
             if match and (boundary is None or match.start() < boundary):
                 boundary = match.start()
     return boundary
+
+
+def _looks_like_analytic_tail(value: str) -> bool:
+    lowered = str(value or "").lower().strip(" ?")
+    return any(
+        phrase in lowered
+        for phrase in (
+            "used most often",
+            "most often",
+            "distribution",
+            "break down",
+            "number of entries",
+            "records by",
+        )
+    )

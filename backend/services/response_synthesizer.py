@@ -60,7 +60,7 @@ class ResponseSynthesizer:
         if tool_result.tool == "sql_query":
             normalized = self._normalizer.normalize(original_query, plan, tool_result)
             searchable_focus = self._focus_builder.build(plan, original_query)
-            summary = self._summarizer.summarize(normalized, conversation_history=conversation_history)
+            summary = self._summarizer.summarize_structured(normalized)
             row_count = tool_result.row_count
             plan_limit = plan.get("limit")
             display_limit = self._display_limit(row_count, plan_limit)
@@ -90,6 +90,9 @@ class ResponseSynthesizer:
                     "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
                     "summarizer_error": summary["summarizer_error"],
+                    "summary_llm": "skipped",
+                    "followup_policy": "skipped",
+                    "followup_llm": "skipped",
                     **({"memory_warning": memory_warning} if memory_warning else {}),
                 },
                 "sources": [],
@@ -140,8 +143,9 @@ class ResponseSynthesizer:
         if len(success_results) == 1:
             sr = success_results[0]
             searchable_focus = self._merge_searchable_focus(sub_results)
-            summary = self._summarizer.summarize(sr.get("normalized", sr), conversation_history=conversation_history)
+            summary = self._summarizer.summarize_structured(sr.get("normalized", sr))
             row_count = sr.get("row_count", 0)
+            display_limit = self._display_limit(row_count, sr.get("limit"))
             return {
                 "intent": "answer",
                 "mode": "answer",
@@ -152,18 +156,22 @@ class ResponseSynthesizer:
                 "searchable_focus": searchable_focus,
                 "data": {
                     "columns": success_results[0].get("columns", []),
-                    "rows": success_results[0].get("rows", []),
+                    "rows": success_results[0].get("rows", [])[:display_limit],
                 },
                 "metadata": {
                     "row_count": row_count,
-                    "display_limit": self._display_limit(row_count),
-                    "truncated": row_count > self._display_limit(row_count),
+                    "display_limit": display_limit,
+                    "truncated": row_count > display_limit,
                     "answer_mode": "sql_result",
                     "multi_task": True,
                     "subtask_count": len(sub_results),
                     "tables": success_results[0].get("tables", []),
                     "searchable_focus_count": len(searchable_focus),
                     "summarizer": summary["summarizer"],
+                    "summarizer_error": summary["summarizer_error"],
+                    "summary_llm": "skipped",
+                    "followup_policy": "skipped",
+                    "followup_llm": "skipped",
                 },
                 "sources": [],
             }

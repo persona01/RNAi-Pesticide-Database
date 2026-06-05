@@ -64,6 +64,15 @@ class AnswerFollowupTests(unittest.TestCase):
 
     def test_response_synthesizer_forwards_answer_followups_but_not_clarify(self):
         class FakeSummarizer:
+            def summarize_structured(self, _normalized):
+                return {
+                    "answer": "Found one record.",
+                    "markdown": "## Query result\n\nFound one record.",
+                    "followup_questions": [],
+                    "summarizer": "structured_markdown",
+                    "summarizer_error": None,
+                }
+
             def summarize(self, _normalized, **kwargs):
                 return {
                     "answer": "Found one record.",
@@ -95,7 +104,9 @@ class AnswerFollowupTests(unittest.TestCase):
             "sigs",
         )
 
-        self.assertEqual(["Show related records?"], sql_response["followup_questions"])
+        self.assertEqual([], sql_response["followup_questions"])
+        self.assertEqual("skipped", sql_response["metadata"]["followup_policy"])
+        self.assertEqual("skipped", sql_response["metadata"]["followup_llm"])
         self.assertEqual(["Ask a grounded follow-up?"], answer_response["followup_questions"])
         self.assertNotIn("followup_questions", clarify_response)
 

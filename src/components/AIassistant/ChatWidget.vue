@@ -227,7 +227,17 @@
           </div>
         </div>
 
-        <div v-if="isLoading" class="message-row ai">
+        <div v-if="isStreaming" class="message-row ai">
+          <div class="avatar">
+            <q-icon name="smart_toy" size="20px" />
+          </div>
+          <div class="bubble loading-bubble stream-progress-bubble">
+            <q-spinner-dots size="14px" class="q-mr-sm" />
+            <span v-if="progress.status" class="progress-status">{{ progress.status }}</span>
+            <span v-if="progress.detail" class="progress-detail"> — {{ progress.detail }}</span>
+          </div>
+        </div>
+        <div v-else-if="isLoading" class="message-row ai">
           <div class="avatar">
             <q-icon name="smart_toy" size="20px" />
           </div>
@@ -254,13 +264,15 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { sendAiChatMessage } from 'src/api/api.js'
+import { useAiChatStream } from 'src/composables/useAiChatStream.js'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import {
   ERROR_MESSAGE,
   buildAssistantMessage,
   parseMessageContent,
 } from 'src/components/AIassistant/assistantResponseAdapter.js'
+
+const { sendMessage: sendStreamMessage, isStreaming, progress } = useAiChatStream()
 import { useAssistantSessions } from 'src/components/AIassistant/useAssistantSessions.js'
 import { openRoutingIntents as _openRoutingIntents, openAiContextTable as _openAiContextTable } from 'src/utils/assistantNavigation.js'
 
@@ -432,20 +444,13 @@ const sendMessage = async () => {
 
   try {
     const activeSession = sessions.value.find((item) => item.id === sessionId)
-    const response = await sendAiChatMessage(
-      (activeSession?.messages || []).map((message) => ({
-        role: message.role,
-        content: message.content,
-      }))
-    )
+    const messages = (activeSession?.messages || []).map((message) => ({
+      role: message.role,
+      content: message.content,
+    }))
 
-    if (!response?.choices?.length && !response?.content) {
-      throw new Error('Invalid response from server')
-    }
-
-    const assistantMsg = buildAssistantMessage(response) as Message
+    const assistantMsg = await sendStreamMessage(messages, { sessionId })
     appendMessageToSession(sessionId, assistantMsg)
-
     await scrollToBottom()
   } catch (error) {
     console.error('AI Chat Error:', error)
@@ -736,6 +741,21 @@ const sendMessage = async () => {
   word-break: break-word;
 }
 
+
+.stream-progress-bubble {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+}
+.progress-status {
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.progress-detail {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
 .loading-bubble {
   min-width: 60px;
   display: flex;

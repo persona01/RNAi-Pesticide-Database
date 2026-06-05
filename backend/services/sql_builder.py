@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
-
 from .ai_indexes.schema_index import SchemaIndex
+from .column_contract import ColumnProjection, projection_contract
 
 
 class SqlBuilder:
@@ -12,18 +11,20 @@ class SqlBuilder:
         self.schema_index = schema_index or SchemaIndex()
 
     def build(self, plan: dict):
-        tables = list(plan["tables"])
         columns = list(plan.get("select", []))
         aggregates = list(plan.get("aggregations", []))
         group_by = list(plan.get("group_by", []))
         order_by = list(plan.get("order_by", []))
         filters = list(plan.get("filters", []))
+        tables = list(plan["tables"])
         distinct = bool(plan.get("distinct"))
         compare_contract = (plan.get("metadata") or {}).get("compare_contract") or {}
+        if aggregates and columns and not group_by:
+            group_by = list(columns)
 
         params = []
         if compare_contract.get("cohorts") and compare_contract.get("compare_axis"):
-            sql = self._build_compare_query(tables, columns, filters, compare_contract, params)
+            sql = self._build_compare_query(tables, columns or group_by, filters, compare_contract, params, aggregates, group_by, order_by)
             return sql, params
 
         multi_table = len(tables) > 1
@@ -37,7 +38,10 @@ class SqlBuilder:
         return sql, params
 
     def _build_flat_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):
-        select_items = self._build_select_items(columns, aggregates)
+        projected_columns = list(columns)
+        if aggregates and group_by:
+            projected_columns = list(group_by)
+        select_items = self._build_select_items(projected_columns, aggregates)
         if not select_items and len(tables) > 1:
             select_items = self._default_multi_table_columns(tables)
         if not select_items:
@@ -46,8 +50,8 @@ class SqlBuilder:
         selects = []
         multi_table = len(tables) > 1
         for table in tables:
-            where = self._where_clause(filters, params)
-            projection = list(select_items)
+            where = self._where_clause(filters, params, table=table, scope_tables=tables)
+            projection = self._column_projection(table, columns, scope_tables=tables) if columns and not aggregates else list(select_items)
             if multi_table:
                 projection.insert(0, f"'{table}' AS \"Source Table\"")
             clause = f'SELECT {", ".join(projection)} FROM {table}{where}'
@@ -61,15 +65,20 @@ class SqlBuilder:
         elif group_by:
             sql += " GROUP BY " + ", ".join(f'"{column}"' for column in group_by)
         if order_by:
-            sql += " ORDER BY " + ", ".join(
-                f'"{item["column"]}" {"DESC" if str(item.get("direction", "ASC")).upper() == "DESC" else "ASC"}'
-                for item in order_by
-            )
+            valid_order_by = self._flat_order_by(order_by, projected_columns, aggregates, group_by)
+            if valid_order_by:
+                sql += " ORDER BY " + ", ".join(
+                    f'"{item["column"]}" {"DESC" if str(item.get("direction", "ASC")).upper() == "DESC" else "ASC"}'
+                    for item in valid_order_by
+                )
         return sql
 
-    def _build_compare_query(self, tables, columns, filters, compare_contract, params):
+    def _build_compare_query(self, tables, columns, filters, compare_contract, params, aggregates=None, group_by=None, order_by=None):
         cohorts = [item for item in list(compare_contract.get("cohorts") or []) if isinstance(item, dict)]
         shared_filters = [dict(item) for item in list(compare_contract.get("shared_constraints") or []) if isinstance(item, dict)]
+        aggregates = list(aggregates or [])
+        group_by = list(group_by or [])
+        order_by = list(order_by or [])
         select_items = self._build_select_items(columns, [])
         if not select_items:
             select_items = self._default_multi_table_columns(tables) if len(tables) > 1 else ["*"]
@@ -82,11 +91,36 @@ class SqlBuilder:
                 if isinstance(item, dict):
                     cohort_filters.append(dict(item))
             for table in tables:
-                where = self._where_clause(cohort_filters, params)
+                where = self._where_clause(cohort_filters, params, table=table, scope_tables=tables)
                 escaped_label = cohort_label.replace("'", "''")
-                projection = [f"'{escaped_label}' AS \"__cohort__\""] + select_items
+                if len(tables) > 1 and columns:
+                    projection = [f"'{escaped_label}' AS \"__cohort__\""] + self._column_projection(table, columns, scope_tables=tables)
+                else:
+                    projection = [f"'{escaped_label}' AS \"__cohort__\""] + select_items
                 selects.append(f'SELECT {", ".join(projection)} FROM {table}{where}')
-        return " UNION ALL ".join(selects)
+        source_sql = " UNION ALL ".join(selects)
+        if not aggregates:
+            return source_sql
+
+        outer_group_by = ["__cohort__"] + list(group_by or columns or [])
+        outer_select = [f'"{column}"' for column in outer_group_by]
+        for aggregation in aggregates:
+            function = aggregation["function"].upper()
+            column = aggregation.get("column", "*")
+            distinct_column = aggregation.get("distinct_column")
+            expression = self._aggregate_expression(function, column, distinct_column)
+            alias = aggregation.get("alias") or self._aggregate_alias(function, column, distinct_column)
+            outer_select.append(f'{expression} AS "{alias}"')
+        sql = f"SELECT {', '.join(outer_select)} FROM ({source_sql}) AS source"
+        sql += " GROUP BY " + ", ".join(f'"{column}"' for column in outer_group_by)
+        if order_by:
+            valid_order_by = self._outer_order_by(order_by, outer_select)
+            if valid_order_by:
+                sql += " ORDER BY " + ", ".join(
+                    f'"{item["column"]}" {"DESC" if str(item.get("direction", "ASC")).upper() == "DESC" else "ASC"}'
+                    for item in valid_order_by
+                )
+        return sql
 
     def _default_multi_table_columns(self, tables: list[str]) -> list[str]:
         """Choose a stable shared projection when UNIONing heterogeneous tables."""
@@ -118,12 +152,12 @@ class SqlBuilder:
         source_selects = []
         multi_table = len(tables) > 1
         for table in tables:
-            where = self._where_clause(filters, params)
+            where = self._where_clause(filters, params, table=table, scope_tables=tables)
             parts = []
             if multi_table:
                 parts.append(f"'{table}' AS \"Source Table\"")
             if source_columns:
-                parts.extend(f'"{column}"' for column in source_columns)
+                parts.extend(self._column_projection(table, source_columns, scope_tables=tables))
             else:
                 parts.append("1")
             source_selects.append(f"SELECT {', '.join(parts)} FROM {table}{where}")
@@ -152,11 +186,51 @@ class SqlBuilder:
             sql = sql.replace("SELECT ", "SELECT DISTINCT ", 1)
 
         if order_by:
-            sql += " ORDER BY " + ", ".join(
-                f'"{item["column"]}" {"DESC" if str(item.get("direction", "ASC")).upper() == "DESC" else "ASC"}'
-                for item in order_by
-            )
+            valid_order_by = self._outer_order_by(order_by, outer_select_items)
+            if valid_order_by:
+                sql += " ORDER BY " + ", ".join(
+                    f'"{item["column"]}" {"DESC" if str(item.get("direction", "ASC")).upper() == "DESC" else "ASC"}'
+                    for item in valid_order_by
+                )
         return sql
+
+    def _column_projection(self, table: str, columns: list[str], scope_tables: list[str] | None = None) -> list[str]:
+        projection = []
+        scope_tables = list(scope_tables or [table])
+        for column in columns:
+            item = self._column_projection_contract(table, column, scope_tables)
+            if item.select_sql:
+                projection.append(item.select_sql)
+        return projection
+
+    def _column_projection_contract(self, table: str | None, column: str, scope_tables: list[str] | None = None) -> ColumnProjection:
+        return projection_contract(self.schema_index, table, column, scope_tables)
+
+    def _outer_order_by(self, order_by, outer_select_items):
+        output_names = set()
+        for item in outer_select_items:
+            text = str(item)
+            if " AS " in text:
+                output_names.add(text.rsplit(' AS "', 1)[-1].rstrip('"'))
+            elif text.startswith('"') and text.endswith('"'):
+                output_names.add(text.strip('"'))
+        return [item for item in order_by if item.get("column") in output_names]
+
+    def _flat_order_by(self, order_by, columns, aggregates, group_by):
+        if not aggregates:
+            return order_by
+        aggregation_aliases = [
+            item.get("alias") or self._aggregate_alias(item["function"].upper(), item.get("column", "*"), item.get("distinct_column"))
+            for item in aggregates
+            if isinstance(item, dict) and item.get("function")
+        ]
+        allowed = set(group_by or columns or []) | set(aggregation_aliases)
+        valid = [item for item in order_by if item.get("column") in allowed]
+        if valid:
+            return valid
+        if aggregation_aliases:
+            return [{"column": aggregation_aliases[0], "direction": "DESC"}]
+        return []
 
     def _build_select_items(self, columns, aggregates):
         select_items = [f'"{column}"' for column in columns]
@@ -172,6 +246,9 @@ class SqlBuilder:
     def _aggregate_expression(self, function, column, distinct_column=None):
         if function == "COUNT" and distinct_column:
             return f'COUNT(DISTINCT "{distinct_column}")'
+        if function == "COUNT" and isinstance(column, str) and column.upper().startswith("DISTINCT "):
+            distinct_name = column.split(" ", 1)[1].strip()
+            return f'COUNT(DISTINCT "{distinct_name}")'
         if function == "COUNT" and column == "*":
             return "COUNT(*)"
         expression = "*" if column == "*" else f'"{column}"'
@@ -202,10 +279,14 @@ class SqlBuilder:
                 required.append(distinct_column)
         return required
 
-    def _where_clause(self, filters, params):
+    def _where_clause(self, filters, params, table: str | None = None, scope_tables: list[str] | None = None):
         clauses = []
         for condition in filters:
-            column = condition["column"]
+            contract = self._column_projection_contract(table, condition["column"], scope_tables)
+            column = contract.filter_sql_name
+            if table and column is None:
+                return " WHERE FALSE"
+            column = column or condition["column"]
             operator = str(condition.get("operator", "=")).upper()
             value = condition.get("value")
             if operator == "IN":

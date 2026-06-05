@@ -237,13 +237,11 @@ class AnswerSummarizer:
     def summarize_structured(self, normalized_result: dict) -> dict:
         """Summarize table-like results deterministically."""
         markdown = self._structured_markdown(normalized_result)
-        followup_result = self.generate_followup_questions(normalized_result)
-        followup_questions = followup_result["followup_questions"]
         answer = _strip_markdown_to_plain_text(markdown) or "No matching records found."
         return {
             "answer": answer,
             "markdown": markdown,
-            "followup_questions": followup_questions,
+            "followup_questions": [],
             "summarizer": "structured_markdown",
             "summarizer_error": None,
         }
@@ -320,7 +318,7 @@ class AnswerSummarizer:
     def _display_limit(self, count: int, plan_limit: int | None = None) -> int:
         if count <= 4:
             return count
-        return min(plan_limit or 10, 500, count)
+        return min(plan_limit or 50, 500, count)
 
     def _result_summary(self, rows: list[dict], columns: list[str]) -> list[str]:
         if not rows or not columns:

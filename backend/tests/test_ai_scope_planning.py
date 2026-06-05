@@ -4,6 +4,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 
@@ -11,10 +12,13 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
 from services.multi_task_decomposer import DependencyType, SubQuestion
+import services.ai_service as ai_service
 from services.ai_service import get_ai_response
 from services.capability_router import CapabilityRouter
 from services.clarification_gate import ClarificationGate
+from services.column_contract import projection_contract, resolve_logical_column, resolve_physical_column
 from services.error_recovery_advisor import ErrorRecoveryResult
+from services.filter_contract import canonicalize_filter, filters_match, missing_filters
 from services.rarity_gate import RarityGate
 from services.plan_validator import ValidationError
 from services.plan_skeleton_builder import PlanSkeleton, PlanSkeletonBuilder
@@ -23,11 +27,14 @@ from services.searchable_focus import SearchableFocusBuilder
 from services.query_shape_resolver import Operation, QueryShapeResolver, _compact, _list_group_by, _rank_group_by
 from services.hybrid_retriever import HybridRetriever
 from services.plan_validator import PlanValidator
+from services.slot_validator import SlotValidator
 from services.scope_resolver import DEFAULT_RESEARCH_TABLES, ScopeResolver
 from services.sql_builder import SqlBuilder
 from services.subtask_scheduler import MultiTaskContext, SubTaskScheduler
 from services.trusted_slot_binder import TrustedSlotBinder
 from services.tool_executor import ToolExecutor, ToolResult
+from services.pipeline_context import PipelineContext
+from scripts.run_probe_v13 import _sql_columns_valid
 
 
 class _EntityMarker:
@@ -80,6 +87,21 @@ class ScopePlanningTests(unittest.TestCase):
         hints["bound_slots"] = bound_slots
         return capability, bound_slots, PlanSkeletonBuilder(entity_index=_EntityMarker(), value_index=object()).build(query, hints).to_plan_dict(), hints
 
+    def _decision_plan(self, query: str):
+        retriever = HybridRetriever()
+        hints = retriever.extract_hints(query)
+        capability = CapabilityRouter().decide(query)
+        bound_slots = TrustedSlotBinder().bind(query, hints, capability)
+        if bound_slots.trusted_species:
+            hints.setdefault("entity_hints", {})["species_candidates"] = list(bound_slots.trusted_species)
+            hints["entity_hints"]["resolved_entities"] = list(bound_slots.trusted_species)
+        else:
+            hints.setdefault("entity_hints", {})["species_candidates"] = []
+            hints["entity_hints"]["resolved_entities"] = []
+        hints["capability_result"] = capability
+        hints["bound_slots"] = bound_slots
+        return capability, bound_slots, PlanSkeletonBuilder(entity_index=_EntityMarker(), value_index=object()).build(query, hints).to_plan_dict(), hints
+
     def test_reported_english_failures_use_typed_capability_and_slots(self):
         capability, bound_slots, plan, _ = self._typed_plan("How is VIGS different from HIGS?")
         self.assertEqual("concept_answer", capability.capability)
@@ -112,6 +134,22 @@ class ScopePlanningTests(unittest.TestCase):
                 self.assertNotIn("High efficiency", names)
                 self.assertNotIn("RNAi machinery", names)
 
+    def test_literal_species_guard_rejects_schema_phrase_pollution(self):
+        retriever = HybridRetriever()
+        queries = (
+            "Show Accession and Target Pest across all delivery tables.",
+            "Show Delivery Material and Application Method across all delivery tables.",
+            "Order target genes by count, not by a missing column.",
+        )
+        polluted = {"Pest across", "Material and", "Method across", "Rank tables", "Gene by"}
+        for query in queries:
+            with self.subTest(query=query):
+                names = {
+                    item.get("canonical_name")
+                    for item in retriever.extract_hints(query)["entity_hints"].get("species_candidates", [])
+                }
+                self.assertTrue(polluted.isdisjoint(names))
+
     def test_typed_plan_rejects_duplicate_efficiency_columns(self):
         plan = {
             "tool": "sql_query",
@@ -142,6 +180,184 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertEqual("record_lookup", capability.capability)
         self.assertIn({"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"}, bound_slots.filters)
         self.assertIn({"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"}, plan["filters"])
+
+    def test_trusted_slot_binder_accepts_numeric_and_presence_slots(self):
+        _, bound_slots, _, _ = self._typed_plan("Show HIGS entries with Dosage above 10000.")
+        self.assertIn({"column": "Dosage", "operator": ">", "value": "10000"}, bound_slots.filters)
+
+        _, bound_slots, _, _ = self._typed_plan("Show HIGS records where Transgenic Site is present.")
+        self.assertIn({"column": "Transgenic Site", "operator": "IS NOT", "value": None}, bound_slots.filters)
+
+    def test_filter_contract_canonicalizes_presence_and_missing_match(self):
+        schema_index = SqlBuilder().schema_index
+        trusted = canonicalize_filter(
+            {"column": "Transgenic  Site", "operator": "IS NOT", "value": None},
+            schema_index,
+            ["higs"],
+        )
+        self.assertEqual({"column": "Transgenic Site", "operator": "IS NOT", "value": None}, trusted)
+        self.assertTrue(filters_match({"column": "Transgenic Site", "operator": "IS NOT"}, trusted))
+        self.assertEqual([], missing_filters([{"column": "Transgenic Site", "operator": "IS NOT"}], [trusted]))
+
+    def test_trusted_slot_binder_v13_slot_contracts(self):
+        cases = [
+            (
+                "Show RNAi records for Colorado potato beetle.",
+                [{"column": "Target Pest", "operator": "=", "value": "Leptinotarsa decemlineata"}],
+            ),
+            (
+                "Show entries with RNAi efficiency on phenotype marked Low.",
+                [{"column": "RNAi Efficiency on Phenotype", "operator": "=", "value": "Low"}],
+            ),
+            (
+                "What experiments used injection as the application method?",
+                [{"column": "Application Method", "operator": "=", "value": "Injection"}],
+            ),
+            (
+                "Show records where Target Pest is Bemisia tabaci and RNA Type is dsRNA.",
+                [
+                    {"column": "Target Pest", "operator": "=", "value": "Bemisia tabaci"},
+                    {"column": "RNA Type", "operator": "=", "value": "dsRNA"},
+                ],
+            ),
+            (
+                "List records where Target Gene is CHS1 and Knockdown Efficiency is High.",
+                [
+                    {"column": "Target Gene", "operator": "=", "value": "CHS1"},
+                    {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
+                ],
+            ),
+            (
+                "Show entries with Relative mRNA Level showing reduced expression.",
+                [{"column": "Relative mRNA Level", "operator": "=", "value": "reduced"}],
+            ),
+            (
+                "Show HIGS entries with Transgenic Site present.",
+                [{"column": "Transgenic Site", "operator": "IS NOT", "value": None}],
+            ),
+            (
+                "Show records where Pest Developmental Stage is larva and Knockdown Efficiency is Medium.",
+                [
+                    {"column": "Pest Developmental Stage", "operator": "=", "value": "Larva/Nymph"},
+                    {"column": "Knockdown Efficiency", "operator": "=", "value": "Medium"},
+                ],
+            ),
+            (
+                "Find records with GC Content above 50, and do not explain what GC content means.",
+                [{"column": "GC Content", "operator": ">", "value": "50"}],
+            ),
+            (
+                "Show records with RNA Length greater than 200 and GC Content above 40.",
+                [
+                    {"column": "RNA Length", "operator": ">", "value": "200"},
+                    {"column": "GC Content", "operator": ">", "value": "40"},
+                ],
+            ),
+        ]
+        for query, expected_filters in cases:
+            with self.subTest(query=query):
+                _, bound_slots, plan, _ = self._decision_plan(query)
+                for expected in expected_filters:
+                    self.assertIn(expected, bound_slots.filters)
+                    self.assertIn(expected, plan["filters"])
+
+    def test_select_list_field_mentions_do_not_become_presence_filters(self):
+        capability, bound_slots, plan, _ = self._typed_plan("Show Accession and Target Pest across all delivery tables.")
+        self.assertEqual("record_lookup", capability.capability)
+        self.assertNotIn({"column": "Accession", "operator": "IS NOT", "value": None}, bound_slots.filters)
+        self.assertFalse(any(item.get("column") == "Accession" and item.get("operator") == "IS NOT" for item in plan["filters"]))
+
+    def test_slot_validator_merges_trusted_filters_into_validated_plan(self):
+        trusted_filter = {"column": "Target Gene", "operator": "=", "value": "Snf7"}
+        bound = SimpleNamespace(
+            filters=[trusted_filter],
+            tables=["sigs"],
+            to_metadata=lambda: {
+                "tables": ["sigs"],
+                "filters": [trusted_filter],
+                "slots": [],
+                "compare_contract": {},
+                "species": [],
+                "efficiency": {},
+                "target_gene": {},
+            },
+        )
+        ctx = SimpleNamespace(
+            llm_plan={
+                "tool": "sql_query",
+                "task_type": "list",
+                "tables": ["sigs"],
+                "filters": [],
+                "select": [],
+                "aggregations": [],
+                "group_by": [],
+                "order_by": [],
+                "limit": 50,
+                "metadata": {},
+            },
+            bound=bound,
+            retrieval=SimpleNamespace(table_hints=["sigs"]),
+            slot_fixes=[],
+            validated_plan=None,
+            llm_plan_errors=[],
+        )
+
+        SlotValidator().validate_and_fix(ctx)
+
+        self.assertTrue(
+            any(
+                item.get("column") == trusted_filter["column"]
+                and item.get("operator") == trusted_filter["operator"]
+                and str(item.get("value")).lower() == trusted_filter["value"].lower()
+                for item in ctx.validated_plan["filters"]
+            )
+        )
+        self.assertEqual([{"column": "Target Gene", "operator": "=", "value": "SNF7"}], ctx.validated_plan["metadata"]["trusted_filters"])
+        self.assertTrue(any(item.get("action") == "merged_trusted_filters" for item in ctx.slot_fixes))
+
+    def test_plan_transaction_detects_route_conflict_and_missing_trusted_filter(self):
+        trusted_filter = {"column": "Target Gene", "operator": "=", "value": "Snf7"}
+        ctx = PipelineContext(query="Show SIGS records targeting Snf7.")
+        ctx.route_prior = {"capability": "database_query", "requires_sql": True}
+        ctx.trusted_constraints = {"filters": [trusted_filter]}
+        ctx.llm_plan = {
+            "tool": "answer",
+            "task_type": "explain",
+            "tables": [],
+            "filters": [],
+            "metadata": {"evidence": []},
+        }
+
+        errors = ai_service._plan_transaction_errors(ctx)
+
+        self.assertTrue(any(item.get("type") == "plan_conflict" for item in errors))
+        missing = [item for item in errors if item.get("type") == "missing_trusted_constraint"]
+        self.assertEqual(1, len(missing))
+        self.assertEqual([trusted_filter], missing[0]["missing"])
+
+    def test_response_metadata_exposes_plan_transaction_fields(self):
+        trusted_filter = {"column": "Target Gene", "operator": "=", "value": "Snf7"}
+        ctx = PipelineContext(query="Show SIGS records targeting Snf7.")
+        ctx.route_prior = {"capability": "database_query", "requires_sql": True}
+        ctx.trusted_constraints = {"filters": [trusted_filter]}
+        ctx.llm_plan = {"tool": "sql_query", "task_type": "list", "tables": ["sigs"], "filters": []}
+        ctx.validation_errors = [{"type": "missing_trusted_constraint", "field": "filters"}]
+        ctx.repair_attempted = True
+        ctx.repair_status = "repair_failed"
+
+        response = ai_service._response_pipeline_metadata(
+            response={"intent": "chat_qa", "mode": "error", "metadata": {"answer_mode": "validation_error"}},
+            last_stage="plan_validation",
+            status="error",
+            ctx=ctx,
+        )
+
+        metadata = response["metadata"]
+        self.assertEqual(ctx.route_prior, metadata["route_prior"])
+        self.assertEqual(ctx.trusted_constraints, metadata["trusted_constraints"])
+        self.assertEqual(ctx.validation_errors, metadata["validation_errors"])
+        self.assertTrue(metadata["repair_attempted"])
+        self.assertEqual("repair_failed", metadata["repair_status"])
 
     def test_searchable_focus_returns_all_filters_sorted_by_query_relevance(self):
         plan = {
@@ -316,6 +532,14 @@ class ScopePlanningTests(unittest.TestCase):
         genes = hints.get("gene_candidates", [])
         self.assertTrue(any(item.get("canonical_name") == "DcGSTe2" for item in genes))
 
+    def test_low_score_gene_requires_strong_trigger(self):
+        hints = {"gene_candidates": [{"canonical_name": "ABC1", "score": 0.95, "source": "gene_index"}]}
+        self.assertIsNone(TrustedSlotBinder._bind_target_gene(hints, "Show ABC1 database fields."))
+        self.assertEqual(
+            "ABC1",
+            TrustedSlotBinder._bind_target_gene(hints, "Show records targeting ABC1 gene.")["value"],
+        )
+
     def test_rarity_gate_only_flags_weak_aliases(self):
         decision = RarityGate().evaluate(
             "weak alias query",
@@ -346,26 +570,101 @@ class ScopePlanningTests(unittest.TestCase):
     def test_validation_error_is_internal_error_not_clarification(self):
         retriever = Mock()
         retriever.extract_hints.return_value = {"table_hints": [], "entity_hints": {}, "value_mappings": [], "schema_matches": []}
+        decomposer = Mock()
+        decomposer.is_multi_task.return_value = False
+        decomposer.decompose.return_value = []
         components = (
             retriever,
             Mock(),
             Mock(),
             Mock(),
             Mock(),
-            Mock(is_multi_task=Mock(return_value=False)),
+            decomposer,
             Mock(),
             Mock(),
         )
-        recovery = Mock()
-        recovery.suggest_query_corrections.return_value = ErrorRecoveryResult(candidates=["Show SIGS records for Spodoptera exigua."])
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
+             patch("services.ai_service._fallback_plan", return_value=None), \
              patch("services.ai_service._execute_single_task", side_effect=ValidationError("Plan contains invalid or missing tables.")):
-            response = get_ai_response([{"content": "test"}])
+            response = get_ai_response([{"content": "How many SIGS records are there?"}])
         self.assertEqual("error", response["mode"])
         self.assertEqual("invalid_query_plan", response["error_code"])
         self.assertEqual("I could not build a valid database query for this request.", response["content"])
-        self.assertEqual("test", response["retry_query"])
+        self.assertEqual("How many SIGS records are there?", response["retry_query"])
+
+    def test_llm_plan_missing_uses_deterministic_sql_fallback(self):
+        decision = SimpleNamespace(capability="database_query", requires_sql=True, reason="test", tables=["sigs"])
+        bound = SimpleNamespace(trusted_species=[], filters=[], tables=["sigs"], select=[], to_metadata=lambda: {})
+        skeleton = Mock(to_plan_dict=Mock(return_value={
+            "tool": "sql_query",
+            "task_type": "count",
+            "tables": ["sigs"],
+            "filters": [],
+            "select": [],
+            "aggregations": [{"function": "COUNT", "column": "*", "alias": "count"}],
+            "group_by": [],
+            "order_by": [],
+            "limit": 1,
+        }))
+        tool_result = ToolResult(tool="sql_query", columns=["count"], rows=[{"count": 1}])
+        response = {"mode": "sql_result", "metadata": {"answer_mode": "sql_result"}, "followup_questions": []}
+
+        def no_plan(ctx):
+            ctx.llm_plan_errors.append("no_plan_extracted")
+
+        with patch.object(ai_service._capability_router, "decide", return_value=decision), \
+             patch.object(ai_service._capability_router, "route", return_value=decision), \
+             patch.object(ai_service._slot_binder, "bind", return_value=bound), \
+             patch.object(ai_service._analytic_intent_resolver, "resolve", return_value=SimpleNamespace(shape="count")), \
+             patch.object(ai_service, "_gene_extractor", Mock(extract=Mock(return_value=None))), \
+             patch.object(ai_service, "_llm_plan_gen", Mock(generate=Mock(side_effect=no_plan))), \
+             patch.object(ai_service, "_cross_validator", Mock(validate=Mock(return_value=None))), \
+             patch.object(ai_service, "_slot_validator", Mock(validate_and_fix=Mock(side_effect=lambda ctx: setattr(ctx, "validated_plan", ctx.llm_plan)))), \
+             patch.object(ai_service, "_empty_recovery", Mock(recover=Mock(return_value=False))):
+            actual = ai_service._execute_single_task(
+                query="How many records are in SIGS?",
+                session_key="test",
+                retriever=Mock(extract_hints=Mock(return_value={"table_hints": ["sigs"], "entity_hints": {}, "value_mappings": [], "schema_matches": []})),
+                validator=Mock(),
+                executor=Mock(execute=Mock(return_value=tool_result)),
+                synthesizer=Mock(synthesize=Mock(return_value=response)),
+                skeleton_builder=Mock(build=Mock(return_value=skeleton)),
+                timings=ai_service._new_timings(),
+            )
+
+        self.assertEqual("sql_result", actual["mode"])
+        self.assertNotEqual("llm_plan_fallback", actual["metadata"].get("answer_mode"))
+
+    def test_llm_answer_text_does_not_require_context(self):
+        decision = SimpleNamespace(capability="database_query", requires_sql=True, reason="test", tables=[])
+        bound = SimpleNamespace(trusted_species=[], filters=[], tables=[], select=[], to_metadata=lambda: {})
+
+        def answer_plan(ctx):
+            ctx.llm_plan = {"tool": "answer", "task_type": "explain", "tables": [], "text": "Database overview."}
+
+        with patch.object(ai_service._capability_router, "decide", return_value=decision), \
+             patch.object(ai_service._capability_router, "route", return_value=decision), \
+             patch.object(ai_service._slot_binder, "bind", return_value=bound), \
+             patch.object(ai_service._analytic_intent_resolver, "resolve", return_value=SimpleNamespace(shape="explain")), \
+             patch.object(ai_service, "_gene_extractor", Mock(extract=Mock(return_value=None))), \
+             patch.object(ai_service, "_llm_plan_gen", Mock(generate=Mock(side_effect=answer_plan))), \
+             patch.object(ai_service, "_get_followup_summarizer", return_value=Mock(generate_followup_questions=Mock(return_value={"followup_questions": []}))):
+            response = ai_service._execute_single_task(
+                query="What is this database about?",
+                session_key="test",
+                retriever=Mock(extract_hints=Mock(return_value={"table_hints": [], "entity_hints": {}, "value_mappings": [], "schema_matches": []})),
+                validator=Mock(),
+                executor=Mock(),
+                synthesizer=Mock(),
+                skeleton_builder=Mock(),
+                timings=ai_service._new_timings(),
+            )
+
+        self.assertEqual("answer", response["mode"])
+        self.assertEqual("Database overview.", response["content"])
+        self.assertEqual("llm_plan", response["metadata"]["pipeline_trace"]["last_stage"])
+        self.assertEqual("answer", response["metadata"]["plan_summary"]["tool"])
 
     def test_product_help_query_bypasses_sql_path(self):
         components = (
@@ -386,6 +685,39 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertEqual("product_help", response["metadata"]["answer_mode"])
         self.assertEqual("help answer", response["content"])
 
+    def test_navigation_queries_do_not_fall_back_to_product_help(self):
+        decision = CapabilityRouter().decide("Open HIGS search page")
+        self.assertEqual("frontend_navigation", decision.capability)
+
+    def test_internal_error_response_includes_pipeline_trace(self):
+        decomposer = Mock()
+        decomposer.is_multi_task.return_value = False
+        decomposer.decompose.return_value = []
+        components = (
+            Mock(),
+            Mock(),
+            Mock(),
+            Mock(),
+            Mock(),
+            decomposer,
+            Mock(),
+            Mock(),
+            Mock(),
+            Mock(),
+            Mock(),
+            Mock(),
+            Mock(),
+        )
+
+        with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
+             patch("services.ai_service._components", return_value=components), \
+             patch("services.ai_service._execute_single_task", side_effect=RuntimeError("boom")):
+            response = get_ai_response([{"content": "How many SIGS records are there?"}])
+
+        self.assertEqual("error", response["mode"])
+        self.assertEqual("internal_error", response["metadata"]["answer_mode"])
+        self.assertEqual("internal_error", response["metadata"]["pipeline_trace"]["last_stage"])
+
     def test_species_rank_shape_defaults_to_five_tables(self):
         plan = self.builder.build(
             "研究最多的物种是哪个物种？",
@@ -395,6 +727,80 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertEqual(DEFAULT_RESEARCH_TABLES, plan["tables"])
         self.assertEqual(["Target Pest"], plan["group_by"])
         self.assertEqual(10, plan["limit"])
+
+    def test_all_tables_language_expands_table_scope(self):
+        query = "Show Accession and Target Pest across all delivery tables."
+        hints = HybridRetriever().extract_hints(query)
+        self.assertEqual(DEFAULT_RESEARCH_TABLES, hints["table_hints"])
+        self.assertEqual(DEFAULT_RESEARCH_TABLES, CapabilityRouter().route(query, hints).tables)
+
+    def test_list_shape_does_not_add_default_group_by(self):
+        shape = QueryShapeResolver().resolve(
+            "Show Accession and Target Pest across all delivery tables.",
+            {"table_hints": list(DEFAULT_RESEARCH_TABLES)},
+        )
+        self.assertEqual(Operation.LIST, shape.operation)
+        self.assertEqual([], shape.suggested_group_by)
+
+    def test_shape_resolver_uses_structural_value_list_not_probe_phrase(self):
+        resolver = QueryShapeResolver()
+        shape = resolver.resolve(
+            "Which pests have High knockdown efficiency?",
+            {"table_hints": list(DEFAULT_RESEARCH_TABLES)},
+        )
+        self.assertEqual(Operation.LIST, shape.operation)
+        self.assertEqual(["Target Pest", "Knockdown Efficiency"], shape.suggested_select)
+
+        policy_shape = resolver.resolve(
+            "Explain the follow-up question policy for database result mode.",
+            {"table_hints": []},
+        )
+        self.assertNotEqual(Operation.LIST, policy_shape.operation)
+
+    def test_efficiency_word_alone_does_not_force_distribution(self):
+        shape = QueryShapeResolver().resolve(
+            "Find records with High knockdown efficiency.",
+            {"table_hints": list(DEFAULT_RESEARCH_TABLES)},
+        )
+        self.assertEqual(Operation.LIST, shape.operation)
+
+    def test_order_by_count_prefers_rank_shape(self):
+        shape = QueryShapeResolver().resolve(
+            "Order target genes by count, not by a missing column.",
+            {"table_hints": list(DEFAULT_RESEARCH_TABLES)},
+        )
+        self.assertEqual(Operation.RANK, shape.operation)
+
+    def test_plan_merge_keeps_legal_llm_filter_and_rejects_conflict(self):
+        skeleton = PlanSkeleton(
+            operation=Operation.LIST,
+            tables=["sigs"],
+            filters=[{"column": "RNA Type", "operator": "=", "value": "dsRNA"}],
+            select=["Target Pest"],
+        )
+        merged = skeleton.merge_llm_plan(
+            {
+                "tool": "sql_query",
+                "task_type": "list",
+                "tables": ["sigs"],
+                "filters": [
+                    {"column": "Knockdown Efficiency", "operator": "=", "value": "High"},
+                    {"column": "RNA Type", "operator": "=", "value": "siRNA"},
+                ],
+            }
+        )
+        self.assertIn({"column": "RNA Type", "operator": "=", "value": "dsRNA"}, merged["filters"])
+        self.assertIn({"column": "Knockdown Efficiency", "operator": "=", "value": "High"}, merged["filters"])
+        self.assertNotIn({"column": "RNA Type", "operator": "=", "value": "siRNA"}, merged["filters"])
+        self.assertEqual(
+            [{"column": "RNA Type", "operator": "=", "value": "siRNA"}],
+            merged["metadata"]["rejected_llm_filters"],
+        )
+
+    def test_schema_explicit_select_dedupes_logical_aliases(self):
+        capability, bound_slots, plan, hints = self._typed_plan("Show Accession and Target Pest across all delivery tables.")
+        self.assertEqual("record_lookup", capability.capability)
+        self.assertEqual(["Target Pest", "Accession"], plan["select"])
 
     def test_rank_group_by_prefers_schema_headers(self):
         cases = [
@@ -410,6 +816,91 @@ class ScopePlanningTests(unittest.TestCase):
         for query, expected_group_by in cases:
             with self.subTest(query=query):
                 self.assertEqual(expected_group_by, _rank_group_by(_compact(query).lower()))
+
+    def test_plan_skeleton_v13_locked_shape_contracts(self):
+        expectations = [
+            (
+                "Break down records by RNA Type.",
+                {
+                    "task_type": "distribution",
+                    "tables": list(DEFAULT_RESEARCH_TABLES),
+                    "select": ["RNA Type"],
+                    "group_by": ["RNA Type"],
+                    "order_by": [{"column": "count", "direction": "DESC"}],
+                },
+            ),
+            (
+                "Which delivery material is used most often?",
+                {
+                    "task_type": "rank",
+                    "tables": ["sigs", "others"],
+                    "select": ["Delivery Material"],
+                    "group_by": ["Delivery Material"],
+                    "limit": 10,
+                },
+            ),
+            (
+                "What is the distribution of Pest Order in the database?",
+                {
+                    "task_type": "distribution",
+                    "tables": list(DEFAULT_RESEARCH_TABLES),
+                    "select": ["Pest Order"],
+                    "group_by": ["Pest Order"],
+                },
+            ),
+            (
+                "Show the top 10 references by number of entries.",
+                {
+                    "task_type": "rank",
+                    "tables": list(DEFAULT_RESEARCH_TABLES),
+                    "select": ["Reference"],
+                    "group_by": ["Reference"],
+                    "limit": 10,
+                },
+            ),
+            (
+                "Summarize the database records for dsRNA by RNA Type distribution.",
+                {
+                    "task_type": "distribution",
+                    "tables": list(DEFAULT_RESEARCH_TABLES),
+                    "select": ["RNA Type"],
+                    "filters": [{"column": "RNA Type", "operator": "=", "value": "dsRNA"}],
+                    "group_by": ["RNA Type"],
+                },
+            ),
+            (
+                "Show Delivery Material and Target Pest across all records.",
+                {
+                    "task_type": "list",
+                    "tables": list(DEFAULT_RESEARCH_TABLES),
+                    "select": ["Delivery Material", "Target Pest"],
+                },
+            ),
+            (
+                "Show Application Method and Target Pest across all records.",
+                {
+                    "task_type": "list",
+                    "tables": list(DEFAULT_RESEARCH_TABLES),
+                    "select": ["Application Method", "Target Pest"],
+                },
+            ),
+            (
+                "Show Microbe Category across MIGS and SIGS records.",
+                {
+                    "task_type": "list",
+                    "tables": ["sigs", "migs"],
+                    "select": ["Microbe Category", "Target Pest"],
+                },
+            ),
+        ]
+        for query, expected in expectations:
+            with self.subTest(query=query):
+                _, _, plan, _ = self._decision_plan(query)
+                for key, value in expected.items():
+                    self.assertEqual(value, plan.get(key))
+                if plan["task_type"] in {"rank", "distribution"}:
+                    self.assertEqual([{"function": "COUNT", "column": "*", "alias": "count"}], plan["aggregations"])
+                    self.assertIn("order_by", plan["metadata"]["locked_fields"])
 
     def test_list_group_by_prefers_schema_headers(self):
         cases = [
@@ -490,6 +981,158 @@ class ScopePlanningTests(unittest.TestCase):
         self.assertNotIn({"column": "Knockdown Efficiency", "operator": "=", "value": "High"}, plan["filters"])
         self.assertNotIn({"column": "Knockdown Efficiency", "operator": "=", "value": "Low"}, plan["filters"])
 
+    def test_column_contract_resolves_table_local_aliases(self):
+        schema_index = SqlBuilder().schema_index
+        self.assertEqual("GenBank/Accession", resolve_physical_column(schema_index, "vigs", "Accession"))
+        self.assertEqual("mRNA Sequence", resolve_physical_column(schema_index, "higs", "Target mRNA Sequence"))
+        self.assertEqual("Transgenic  Site", resolve_physical_column(schema_index, "higs", "Transgenic Site"))
+        self.assertEqual("mRNA Sequence", resolve_physical_column(schema_index, "migs", "Target mRNA Sequence"))
+        self.assertEqual("Accession", resolve_logical_column("GenBank/Accession"))
+        self.assertEqual("Transgenic Site", resolve_logical_column("Transgenic  Site"))
+
+        contract = projection_contract(schema_index, "sigs", "Accession", ["sigs", "vigs"])
+        self.assertEqual('"Accession"', contract.select_sql)
+        padded = projection_contract(schema_index, "higs", "Dosage", ["higs", "migs"])
+        self.assertEqual('NULL AS "Dosage"', padded.select_sql)
+
+    def test_multi_table_union_null_pads_missing_columns(self):
+        sql, params = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "list",
+                "tables": ["sigs", "vigs"],
+                "select": ["Target Pest", "Accession"],
+                "filters": [],
+                "aggregations": [],
+                "group_by": [],
+                "order_by": [],
+                "limit": 50,
+            }
+        )
+        self.assertIn('SELECT \'sigs\' AS "Source Table", "Target Pest", "Accession" FROM sigs', sql)
+        self.assertIn('SELECT \'vigs\' AS "Source Table", "Target Pest", "GenBank/Accession" AS "Accession" FROM vigs', sql)
+        self.assertEqual([], params)
+
+    def test_sql_builder_preserves_plan_table_order(self):
+        sql, _ = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "list",
+                "tables": ["vigs", "sigs"],
+                "select": ["Target Pest", "Accession"],
+                "filters": [],
+                "aggregations": [],
+                "group_by": [],
+                "order_by": [],
+                "limit": 50,
+            }
+        )
+        self.assertLess(sql.index("FROM vigs"), sql.index("FROM sigs"))
+
+    def test_rank_aggregation_drops_invalid_order_by_column(self):
+        sql, params = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "rank",
+                "tables": ["higs"],
+                "select": ["Target Gene"],
+                "filters": [],
+                "aggregations": [{"function": "COUNT", "column": "*", "alias": "record_count"}],
+                "group_by": ["Target Gene"],
+                "order_by": [{"column": "Accession", "direction": "DESC"}],
+                "limit": 5,
+            }
+        )
+        self.assertIn('COUNT(*) AS "record_count"', sql)
+        self.assertIn('GROUP BY "Target Gene"', sql)
+        self.assertIn('ORDER BY "record_count" DESC', sql)
+        self.assertNotIn('ORDER BY "Accession"', sql)
+        self.assertEqual([], params)
+
+    def test_single_table_missing_select_column_is_dropped(self):
+        sql, params = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "list",
+                "tables": ["sigs"],
+                "select": ["Target Gene", "Application Method"],
+                "filters": [],
+                "aggregations": [],
+                "group_by": [],
+                "order_by": [],
+                "limit": 50,
+            }
+        )
+        self.assertIn('"Target Gene"', sql)
+        self.assertNotIn('NULL AS "Application Method"', sql)
+        self.assertEqual([], params)
+
+    def test_multi_table_missing_filter_column_only_false_branch(self):
+        sql, params = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "list",
+                "tables": ["higs", "migs"],
+                "select": ["Target Pest", "Dosage"],
+                "filters": [{"column": "Dosage", "operator": ">", "value": "10000"}],
+                "aggregations": [],
+                "group_by": [],
+                "order_by": [],
+                "limit": 50,
+            }
+        )
+        self.assertIn('SELECT \'higs\' AS "Source Table", "Target Pest", NULL AS "Dosage" FROM higs WHERE FALSE', sql)
+        self.assertIn('SELECT \'migs\' AS "Source Table", "Target Pest", "Dosage" FROM migs WHERE "Dosage" > %s', sql)
+        self.assertEqual(["10000"], params)
+
+    def test_aggregation_with_select_defaults_group_by_to_select(self):
+        sql, _ = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "count",
+                "tables": ["migs"],
+                "select": ["Target Pest"],
+                "filters": [],
+                "aggregations": [{"function": "COUNT", "column": "*", "alias": "count"}],
+                "group_by": [],
+                "order_by": [],
+            }
+        )
+        self.assertIn('SELECT "Target Pest", COUNT(*) AS "count"', sql)
+        self.assertIn('GROUP BY "Target Pest"', sql)
+
+    def test_count_distinct_column_text_compiles_distinct_expression(self):
+        sql, _ = SqlBuilder().build(
+            {
+                "tool": "sql_query",
+                "task_type": "count",
+                "tables": ["sigs"],
+                "select": [],
+                "filters": [],
+                "aggregations": [{"function": "COUNT", "column": "DISTINCT Target Pest", "alias": "distinct_pests"}],
+                "group_by": [],
+                "order_by": [],
+            }
+        )
+        self.assertIn('COUNT(DISTINCT "Target Pest") AS "distinct_pests"', sql)
+
+    def test_probe_sql_column_validation_is_union_branch_local(self):
+        vigs_branch = (
+            'SELECT \'vigs\' AS "Source Table", "Target Pest", '
+            '"GenBank/Accession" AS "Accession" FROM vigs'
+        )
+        sigs_branch = 'SELECT \'sigs\' AS "Source Table", "Target Pest", "Accession" FROM sigs'
+
+        self.assertEqual((True, "columns_valid"), _sql_columns_valid(f"{vigs_branch} UNION ALL {sigs_branch}"))
+        self.assertEqual((True, "columns_valid"), _sql_columns_valid(f"{sigs_branch} UNION ALL {vigs_branch}"))
+
+        ok, reason = _sql_columns_valid(
+            'SELECT \'sigs\' AS "Source Table", "Target Pest", "GenBank/Accession" AS "Accession" FROM sigs'
+        )
+        self.assertFalse(ok)
+        self.assertIn("invalid_columns:sigs", reason)
+        self.assertIn("GenBank/Accession", reason)
+
     def test_response_synthesizer_handles_missing_tool_result(self):
         synthesizer = ResponseSynthesizer()
         synthesizer._error_recovery = Mock()
@@ -562,12 +1205,12 @@ class ScopePlanningTests(unittest.TestCase):
             "show me the records",
         )
         self.assertEqual(23, response["metadata"]["row_count"])
-        self.assertEqual(10, response["metadata"]["display_limit"])
+        self.assertEqual(23, response["metadata"]["display_limit"])
         self.assertFalse(response["metadata"]["truncated"])
         self.assertIn("Found **23** record(s).", response["markdown"])
-        self.assertIn("Showing **10** representative row(s).", response["markdown"])
+        self.assertIn("Showing **23** representative row(s).", response["markdown"])
         self.assertIn("## Summary", response["markdown"])
-        self.assertIn("Showing 10 of 23 returned rows.", response["markdown"])
+        self.assertNotIn("Showing 10 of 23 returned rows.", response["markdown"])
 
     def test_structured_medium_answer_also_includes_summary(self):
         rows = [

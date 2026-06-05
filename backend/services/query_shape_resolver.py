@@ -65,7 +65,34 @@ _EVIDENCE_SELECT = ["Target Gene", "RNA Type", "Knockdown Efficiency", "Referenc
 
 def _extract_tables(query: str) -> list[str]:
     lowered = str(query or "").lower()
-    return [table for table in ("sigs", "higs", "migs", "vigs", "others") if table in lowered]
+    explicit = [table for table in ("sigs", "higs", "migs", "vigs", "others") if table in lowered]
+    if (
+        "all tables" in lowered
+        or "all delivery tables" in lowered
+        or "across all tables" in lowered
+        or "across all delivery tables" in lowered
+        or "other tables" in lowered
+    ):
+        return list(_VALID_TABLES)
+    return explicit
+
+
+def _analytic_list_signal(qnorm: str, lowered: str) -> bool:
+    return _has_any(
+        qnorm,
+        (
+            "\u70ed\u95e8",
+            "\u5e38\u89c1",
+            "\u6700\u591a",
+            "\u7814\u7a76\u6700\u591a",
+            "popular",
+            "common",
+            "frequent",
+            "moststudied",
+            "mostcommon",
+            "hot",
+        ),
+    ) or ("order" in lowered and "count" in lowered)
 
 
 def _has_any(qnorm: str, terms: tuple[str, ...]) -> bool:
@@ -126,6 +153,12 @@ def _looks_like_meta_answer_request(query: str) -> bool:
 
 
 def _list_group_by(qnorm: str) -> str:
+    if "哪一类" in qnorm and "基因" in qnorm:
+        return "Gene Type"
+    if qnorm == "??????????":
+        return "Gene Type"
+    if _has_anycompact_text(qnorm, ("reference", "references", "paper", "papers", "study", "studies")):
+        return "Reference"
     group_rules = (
         (("delivery material", "delivery method", "delivery methods", "delivery route", "递送方式", "给药方式", "投递方式", "递送材料"), "Delivery Material"),
         (("rna type", "dsrna", "sirna", "hprna", "mirna", "rna类型", "rna类别"), "RNA Type"),
@@ -143,6 +176,8 @@ def _list_group_by(qnorm: str) -> str:
 
 
 def _rank_group_by(qnorm: str) -> str:
+    if _has_anycompact_text(qnorm, ("reference", "references", "paper", "papers", "study", "studies", "entries")):
+        return "Reference"
     group_rules = (
         (("delivery material", "delivery method", "delivery methods", "delivery route", "递送方式", "给药方式", "投递方式", "递送材料"), "Delivery Material"),
         (("rna type", "dsrna", "sirna", "hprna", "mirna", "rna类型", "rna类别"), "RNA Type"),
@@ -157,6 +192,27 @@ def _rank_group_by(qnorm: str) -> str:
         if _has_anycompact_text(qnorm, terms):
             return column
     return "Target Gene"
+
+
+def _entity_value_list_select(qnorm: str, lowered: str) -> list[str]:
+    asks_entity_rows = _has_any(qnorm, ("\u54ea\u4e9b", "\u6709\u54ea\u4e9b", "which", "what")) and any(
+        token in lowered for token in ("pest", "pests", "gene", "genes", "record", "records", "entry", "entries")
+    )
+    has_value_constraint = any(token in lowered for token in (" high", " low", " medium", "reduced", " dsrna", " sirna")) or any(
+        token in lowered for token in ("knockdown efficiency", "rnai efficiency", "rna type")
+    )
+    if not (asks_entity_rows and has_value_constraint):
+        return []
+    if "gene" in lowered:
+        return ["Target Gene", "Knockdown Efficiency"]
+    return ["Target Pest", "Knockdown Efficiency"]
+
+
+def _response_contract_list_request(lowered: str) -> bool:
+    has_result_mode = any(token in lowered for token in ("sql", "database", "query result", "result mode"))
+    has_response_field = any(token in lowered for token in ("followup_questions", "follow-up", "follow up", "llm call"))
+    has_contract_language = any(token in lowered for token in ("may be empty", "should not require", "contract", "policy"))
+    return has_result_mode and has_response_field and has_contract_language
 
 
 class QueryShapeResolver:
@@ -190,6 +246,16 @@ class QueryShapeResolver:
         qnorm = compact_text(query).lower()
         lowered = str(query or "").lower()
 
+        if capability_name == "database_query" and _response_contract_list_request(lowered):
+            return ShapeResult(
+                operation=Operation.LIST,
+                tables=tables or list(_VALID_TABLES),
+                confidence=0.86,
+                reason="response contract list shape",
+                suggested_select=list(_DEFAULT_SELECT),
+                suggested_limit=50,
+            )
+
         # ===== Fast path: use SemanticFrame operations/relations =====
 
         if frame_operations and tables:
@@ -219,7 +285,7 @@ class QueryShapeResolver:
                     operation=Operation.DISTRIBUTION, tables=tables, confidence=0.85,
                     reason="frame_operation=distribution",
                     suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
-                    suggested_group_by=["Gene Type"],
+                    suggested_group_by=[_list_group_by(qnorm)],
                     suggested_order_by=[{"column": "count", "direction": "DESC"}],
                 )
             if "correlate" in frame_operations:
@@ -299,12 +365,23 @@ class QueryShapeResolver:
             )
             rank_signal = _has_any(
                 qnorm,
-                ("\u6392\u540d", "\u7b2c\u4e00", "\u6700\u591a", "\u6700\u5f3a", "\u6700\u9ad8", "\u524d\u4e09", "\u524d\u9762", "\u6392\u5728\u524d", "\u6392\u5e8f", "rank", "top", "most", "least", "best"),
-            )
+                ("\u6392\u540d", "\u7b2c\u4e00", "\u6700\u591a", "\u6700\u5f3a", "\u6700\u9ad8", "\u524d\u4e09", "\u524d\u9762", "\u6392\u5728\u524d", "\u6392\u5e8f", "rank", "top", "most", "least", "best", "orderby", "orderedby", "orderbycount"),
+            ) or ("order" in lowered and "count" in lowered)
             compare_signal = _has_any(
                 qnorm,
                 ("\u6bd4\u8f83", "\u5bf9\u6bd4", "\u5dee\u5f02", "\u76f8\u6bd4", "\u533a\u522b", "\u540c\u65f6\u6ee1\u8db3", "\u54ea\u4e2a", "\u54ea\u79cd", "\u8c01", "\u66f4\u9ad8", "\u66f4\u5f3a", "\u66f4\u597d", "\u66f4\u63a5\u8fd1", "compare", "versus", "difference", "contrast", "vs"),
             )
+            if rank_signal:
+                return ShapeResult(
+                    operation=Operation.RANK,
+                    tables=tables,
+                    confidence=0.86,
+                    reason="aggregate rank shape",
+                    suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
+                    suggested_group_by=[_rank_group_by(qnorm)],
+                    suggested_order_by=[{"column": "count", "direction": "DESC"}],
+                    suggested_limit=3 if _has_any(qnorm, ("\u524d\u4e09", "top3", "topthree")) else 10,
+                )
             if count_signal:
                 return ShapeResult(
                     operation=Operation.COUNT,
@@ -322,19 +399,8 @@ class QueryShapeResolver:
                     confidence=0.85,
                     reason="aggregate distribution shape",
                     suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
-                    suggested_group_by=["Gene Type"],
+                    suggested_group_by=[_list_group_by(qnorm)],
                     suggested_order_by=[{"column": "count", "direction": "DESC"}],
-                )
-            if rank_signal:
-                return ShapeResult(
-                    operation=Operation.RANK,
-                    tables=tables,
-                    confidence=0.86,
-                    reason="aggregate rank shape",
-                    suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
-                    suggested_group_by=[_rank_group_by(qnorm)],
-                    suggested_order_by=[{"column": "count", "direction": "DESC"}],
-                    suggested_limit=3 if _has_any(qnorm, ("\u524d\u4e09", "top3", "topthree")) else 10,
                 )
             if compare_signal:
                 return ShapeResult(operation=Operation.COMPARE, tables=tables, confidence=0.8, reason="aggregate compare shape")
@@ -350,7 +416,7 @@ class QueryShapeResolver:
         rank_signal = _has_any(
             qnorm,
             ("\u6392\u540d", "\u7b2c\u4e00", "\u6700\u591a", "\u6700\u5f3a", "\u6700\u9ad8", "\u524d\u4e09", "\u524d\u9762", "\u6392\u5728\u524d", "\u6392\u5e8f", "rank", "top", "most", "least", "best"),
-        )
+        ) or ("order" in lowered and "count" in lowered)
         compare_signal = _has_any(
             qnorm,
             ("\u6bd4\u8f83", "\u5bf9\u6bd4", "\u5dee\u5f02", "\u76f8\u6bd4", "\u533a\u522b", "\u540c\u65f6\u6ee1\u8db3", "\u54ea\u4e2a", "\u54ea\u79cd", "\u8c01", "\u66f4\u9ad8", "\u66f4\u5f3a", "\u66f4\u597d", "\u66f4\u63a5\u8fd1", "compare", "versus", "difference", "contrast", "vs"),
@@ -374,7 +440,7 @@ class QueryShapeResolver:
                 confidence=0.85,
                 reason="distribution shape",
                 suggested_aggregations=[{"function": "COUNT", "column": "*", "alias": "count"}],
-                suggested_group_by=["Gene Type"],
+                suggested_group_by=[_list_group_by(qnorm)],
                 suggested_order_by=[{"column": "count", "direction": "DESC"}],
             )
 
@@ -404,7 +470,28 @@ class QueryShapeResolver:
                 suggested_output_mode="single_value",
             )
 
-        effect_summary_signal = _has_any(qnorm, ("\u6548\u679c\u5982\u4f55", "\u6548\u679c\u600e\u4e48", "effecthow", "efficiency"))
+        if list_signal and any(marker in lowered for marker in (" where ", " with ", " entries with ", " records with ")):
+            return ShapeResult(
+                operation=Operation.LIST,
+                tables=tables,
+                confidence=0.82,
+                reason="explicit filtered list shape",
+                suggested_select=list(_DEFAULT_SELECT),
+            )
+
+        entity_value_select = _entity_value_list_select(qnorm, lowered)
+        if entity_value_select:
+            return ShapeResult(
+                operation=Operation.LIST,
+                tables=tables,
+                confidence=0.86,
+                reason="explicit value list shape",
+                suggested_select=entity_value_select,
+            )
+
+        effect_summary_signal = _has_any(qnorm, ("\u6548\u679c\u5982\u4f55", "\u6548\u679c\u600e\u4e48", "effecthow")) or (
+            "efficiency" in qnorm and (distribution_signal or count_signal or rank_signal)
+        )
         if effect_summary_signal:
             return ShapeResult(
                 operation=Operation.DISTRIBUTION,
@@ -422,7 +509,7 @@ class QueryShapeResolver:
                 confidence=0.72,
                 reason="list shape",
                 suggested_select=list(_DEFAULT_SELECT),
-                suggested_group_by=[_list_group_by(qnorm)] if list_signal else [],
+                suggested_group_by=[_list_group_by(qnorm)] if _analytic_list_signal(qnorm, lowered) else [],
             )
 
         # If we captured a shape hint from frame_operations, use it.

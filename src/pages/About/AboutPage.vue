@@ -119,15 +119,29 @@
             <h2>Research team and contact</h2>
           </div>
         </div>
-        <div class="content-grid two-columns">
-          <article class="text-panel">
-            <h3>Maintained by Sun Yat-sen University researchers</h3>
-            <p>
-              The database is developed and maintained by the RNA pesticide database
-              team at Sun Yat-sen University, with domain support from researchers in
-              functional genomics, bioinformatics, insect chemical ecology, engineering
-              biology, and agricultural biotechnology.
-            </p>
+        <div class="team-grid">
+          <article v-for="member in teamMembers" :key="member.name" class="text-panel researcher-card">
+            <div class="researcher-icon">
+              <q-icon name="person" size="24px" />
+            </div>
+            <h3>{{ member.name }}</h3>
+            <p class="researcher-role">{{ member.role }}</p>
+            <p>{{ member.affiliation }}</p>
+            <div class="researcher-meta">
+              <a :href="`mailto:${member.email}`">
+                <q-icon name="mail" size="18px" />
+                {{ member.email }}
+              </a>
+              <a v-if="member.phone" :href="member.phoneHref">
+                <q-icon name="phone" size="18px" />
+                {{ member.phone }}
+              </a>
+            </div>
+            <div class="researcher-focus-list">
+              <span v-for="focus in member.focus" :key="focus" class="field-chip">
+                {{ focus }}
+              </span>
+            </div>
           </article>
           <article class="text-panel contact-panel">
             <h3>Contact</h3>
@@ -229,6 +243,32 @@ const missionItems = [
     icon: 'eco',
     title: 'Advance sustainable pest management',
     description: 'Provide an evidence base for targeted, sequence-guided pest control strategies.',
+  },
+]
+
+const teamMembers = [
+  {
+    name: 'Lingling Zheng',
+    role: 'Lead Supervisor',
+    affiliation: 'Professor and Vice Dean of the College of Agriculture and Biotechnology, Sun Yat-sen University',
+    email: 'zhengll33@mail.sysu.edu.cn',
+    focus: [
+      'Functional genomics and bioinformatics',
+      'Non-coding RNA regulatory networks and major diseases',
+      'High-throughput sequencing data analysis and application',
+    ],
+  },
+  {
+    name: 'Yi-Han Xia',
+    role: 'PhD',
+    affiliation: 'Associate Professor, School of Agriculture and Biotechnology, Sun Yat-sen University, Shenzhen 518107, P. R. China',
+    phone: '0086-18668467006',
+    phoneHref: 'tel:+8618668467006',
+    email: 'xiayh23@mail.sysu.edu.cn',
+    focus: [
+      'Insect chemical ecology',
+      'Engineering and synthetic biology',
+    ],
   },
 ]
 
@@ -363,6 +403,12 @@ h1 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .text-panel {
   padding: 24px;
 }
@@ -453,6 +499,57 @@ h1 {
   margin-bottom: 12px;
 }
 
+.researcher-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.researcher-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.researcher-role {
+  color: #2e7d32 !important;
+  font-weight: 800;
+}
+
+.researcher-meta {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.researcher-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: #1b5e20;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.researcher-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.researcher-focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
 .contact-panel a {
   display: block;
   width: fit-content;
@@ -481,6 +578,7 @@ h1 {
 @media (max-width: 1024px) {
   .about-hero,
   .two-columns,
+  .team-grid,
   .module-grid,
   .field-groups,
   .mission-list {

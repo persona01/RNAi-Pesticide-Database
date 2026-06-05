@@ -63,7 +63,7 @@
           </div>
           <div class="workspace-status">
             <span class="status-dot" :class="{ busy: isSearching }"></span>
-            <span>{{ isSearching ? 'Thinking' : 'Ready' }}</span>
+            <span>{{ isStreaming && progress.status ? progress.status : isSearching ? 'Thinking' : 'Ready' }}</span>
           </div>
         </header>
 
@@ -98,7 +98,7 @@
 <script setup>
 import { nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { sendAiChatMessage } from 'src/api/api.js'
+import { useAiChatStream } from 'src/composables/useAiChatStream.js'
 import AssistantComposer from 'src/components/AIassistant/AssistantComposer.vue'
 import AssistantHistoryPanel from 'src/components/AIassistant/AssistantHistoryPanel.vue'
 import AssistantMessageStream from 'src/components/AIassistant/AssistantMessageStream.vue'
@@ -110,6 +110,7 @@ import { useAssistantSessions } from 'src/components/AIassistant/useAssistantSes
 import { openRoutingIntents as openRoutingIntentsUtil, openAiContextTable as openAiContextTableUtil } from 'src/utils/assistantNavigation.js'
 
 const router = useRouter()
+const { sendMessage: sendStreamMessage, isStreaming, progress } = useAiChatStream()
 const inputQuery = ref('')
 const isSearching = ref(false)
 const messageStreamRef = ref(null)
@@ -236,16 +237,13 @@ const sendClarificationDirectly = async (query) => {
 
   try {
     const activeSession = sessions.value.find((item) => item.id === sessionId)
-    const response = await sendAiChatMessage(
-      (activeSession?.messages || []).map((message) => ({
+    const messages = (activeSession?.messages || []).map((message) => ({
         role: message.role,
         content: message.content,
         clarification_choice: Boolean(message.clarificationChoice),
-      })),
-      { sessionId }
-    )
-
-    appendMessageToSession(sessionId, buildAssistantMessage(response))
+      }))
+    const assistantMsg = await sendStreamMessage(messages, { sessionId })
+    appendMessageToSession(sessionId, assistantMsg)
     await nextTick(scrollToBottom)
   } catch (error) {
     appendMessageToSession(sessionId, {
@@ -280,16 +278,13 @@ const handleSearch = async () => {
 
   try {
     const activeSession = sessions.value.find((item) => item.id === sessionId)
-    const response = await sendAiChatMessage(
-      (activeSession?.messages || []).map((message) => ({
+    const messages = (activeSession?.messages || []).map((message) => ({
         role: message.role,
         content: message.content,
         clarification_choice: Boolean(message.clarificationChoice),
-      })),
-      { sessionId }
-    )
-
-    appendMessageToSession(sessionId, buildAssistantMessage(response))
+      }))
+    const assistantMsg = await sendStreamMessage(messages, { sessionId })
+    appendMessageToSession(sessionId, assistantMsg)
     await nextTick(scrollToBottom)
   } catch (error) {
     appendMessageToSession(sessionId, {

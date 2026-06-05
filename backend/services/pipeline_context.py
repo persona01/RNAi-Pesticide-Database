@@ -64,6 +64,14 @@ class PipelineContext:
     llm_plan_errors: list[str] = field(default_factory=list)  # Stage 6: errors
     validated_plan: dict | None = None                        # Stage 7: SlotValidator
     slot_fixes: list[dict] = field(default_factory=list)      # Stage 7: fixes applied
+    route_prior: dict = field(default_factory=dict)            # Transaction: soft route prior
+    trusted_constraints: dict = field(default_factory=dict)    # Transaction: invariant inputs
+    validation_errors: list[dict] = field(default_factory=list)  # Transaction: submit errors
+    repair_attempted: bool = False                             # Transaction: repair pass marker
+    repair_status: str = ""                                    # Transaction: accept/repair/reject state
+    repaired_plan: dict | None = None                          # Transaction: repaired LLM plan
+    rejected_llm_edits: list[dict] = field(default_factory=list)  # Transaction: unsafe changes
+    sql_compile_status: dict = field(default_factory=dict)     # Transaction: SQL compile/execute status
     execution_result: Any = None                              # Stage 8: ToolExecutor
     response: dict | None = None                              # Stage 9: ResponseSynthesizer
     sub_questions: list[str] = field(default_factory=list)  # Multi-task decomposed

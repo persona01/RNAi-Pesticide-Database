@@ -11,6 +11,7 @@ import re
 from config import VALID_TABLES
 from .ai_indexes import EntityIndex, SchemaIndex, ValueIndex
 from .ai_indexes.shared import get_shared_entity_index, get_shared_schema_index, get_shared_value_index
+from .column_contract import resolve_logical_column, resolve_physical_column
 
 
 class ValidationError(ValueError):
@@ -198,14 +199,17 @@ class PlanValidator:
         if not column:
             return None
         for table in tables:
+            physical = resolve_physical_column(self.schema_index, table, column)
+            if physical:
+                return resolve_logical_column(physical)
             resolved = self.schema_index.resolve_column(column, table=table)
             if resolved:
-                return resolved
+                return resolve_logical_column(resolved)
         return None
 
     def _table_for_column(self, column: str, tables: list[str]) -> str | None:
         for table in tables:
-            if column in self.schema_index.columns_for_table(table):
+            if resolve_physical_column(self.schema_index, table, column):
                 return table
         return None
 
@@ -237,11 +241,22 @@ class PlanValidator:
         tables = plan.get("tables") or []
         if not tables or any(table not in VALID_TABLES for table in tables):
             raise ValidationError("Plan contains invalid or missing tables.")
-        permitted = set.intersection(*(set(self.schema_index.columns_for_table(table)) for table in tables)) if len(tables) > 1 else set(self.schema_index.columns_for_table(tables[0]))
+        permitted = self._permitted_columns(tables)
+        aggregation_aliases = {
+            str(item.get("alias", "")).strip()
+            for item in plan.get("aggregations", [])
+            if isinstance(item, dict) and str(item.get("alias", "")).strip()
+        }
 
         for field in plan.get("select", []) + plan.get("group_by", []):
             if field not in permitted:
                 raise ValidationError(f"Unknown column: {field}")
+        for item in plan.get("order_by", []):
+            if not isinstance(item, dict):
+                continue
+            column = item.get("column")
+            if column not in permitted and column not in aggregation_aliases:
+                raise ValidationError(f"Unknown order_by column: {column}")
         for condition in plan.get("filters", []):
             if condition.get("column") not in permitted:
                 raise ValidationError(f"Unknown filter column: {condition.get('column')}")
@@ -271,9 +286,19 @@ class PlanValidator:
                         "Use COUNT or filter by canonical values (High, Medium, Low, N/A) instead."
                     )
                 resolved = self.schema_index.get_field(column, table=tables[0] if len(tables) == 1 else None)
+                if not resolved and len(tables) > 1:
+                    resolved = next((self.schema_index.get_field(column, table=table) for table in tables if self.schema_index.get_field(column, table=table)), None)
                 if not resolved or resolved.data_type != "integer":
                     raise ValidationError(f"Aggregation {function} requires a numeric column.")
         return True, []
+
+    def _permitted_columns(self, tables: list[str]) -> set[str]:
+        permitted: set[str] = set()
+        for table in tables:
+            for column in self.schema_index.columns_for_table(table):
+                permitted.add(column)
+                permitted.add(resolve_logical_column(column))
+        return permitted
 
     def _validate_semantic_filters(self, plan: dict) -> None:
         metadata = plan.get("metadata") or {}

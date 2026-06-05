@@ -18,6 +18,8 @@ from .ai_indexes.shared import (
     get_shared_schema_index,
     get_shared_value_index,
 )
+from .column_contract import resolve_logical_column, resolve_physical_column
+from .filter_contract import canonicalize_filter, dedupe_filters
 from .pipeline_context import PipelineContext
 
 log = logging.getLogger(__name__)
@@ -44,6 +46,10 @@ _RNA_TYPE_VALUES = {"dsRNA", "siRNA", "hpRNA", "miRNA", "shRNA", "ds-siRNA"}
 _CATEGORICAL_COLUMNS = {
     "Knockdown Efficiency", "RNAi Efficiency on Phenotype",
 }
+
+
+def _dedupe_filter_dicts(filters: list[dict]) -> list[dict]:
+    return dedupe_filters(filters)
 
 
 class SlotValidator:
@@ -82,6 +88,8 @@ class SlotValidator:
 
         # 2. task_type
         task_type = (fixed.get("task_type") or "list").strip().lower()
+        if task_type.startswith("operation."):
+            task_type = task_type.split(".", 1)[1]
         if task_type not in _VALID_TASK_TYPES:
             fixes.append({"slot": "task_type", "original": task_type, "fixed": "list"})
             task_type = "list"
@@ -96,15 +104,40 @@ class SlotValidator:
             fixes.append({"slot": "tables", "original": raw_tables, "fixed": tables, "action": "fallback"})
         fixed["tables"] = tables
 
-        # 4. filters �?per-filter validation
+        # 3b. trusted filters - preserve bound slots as the source of truth
+        trusted_filters = []
+        if ctx.bound and getattr(ctx.bound, "filters", None):
+            trusted_filters = [
+                dict(item)
+                for item in ctx.bound.filters
+                if isinstance(item, dict)
+            ]
+        raw_filters = [dict(item) for item in (fixed.get("filters") or []) if isinstance(item, dict)]
+        merged_filters = _dedupe_filter_dicts(trusted_filters + raw_filters)
+        if trusted_filters and merged_filters != raw_filters:
+            fixes.append({
+                "slot": "filters",
+                "action": "merged_trusted_filters",
+                "trusted_count": len(trusted_filters),
+                "original_count": len(raw_filters),
+                "result_count": len(merged_filters),
+            })
+
+        # 4. filters - per-filter validation
         fixed_filters = []
-        for f in (fixed.get("filters") or []):
+        for f in merged_filters:
             resolved = self._fix_filter(f, fixed["tables"])
             if resolved:
                 fixed_filters.append(resolved)
             else:
                 fixes.append({"slot": "filter", "original": f, "action": "dropped"})
         fixed["filters"] = fixed_filters
+        trusted_fixed = [
+            resolved
+            for item in trusted_filters
+            for resolved in [self._fix_filter(item, fixed["tables"])]
+            if resolved
+        ]
 
         # 5. select
         fixed["select"] = self._fix_columns(fixed.get("select") or [], fixed["tables"])
@@ -113,10 +146,20 @@ class SlotValidator:
         fixed["group_by"] = self._fix_columns(fixed.get("group_by") or [], fixed["tables"])
 
         # 7. order_by
-        fixed["order_by"] = self._fix_order_by(fixed.get("order_by") or [], fixed["tables"])
-
         # 8. aggregations
         fixed["aggregations"] = self._fix_aggregations(fixed.get("aggregations") or [])
+        if fixed["aggregations"] and fixed["group_by"] and fixed.get("task_type") in {"count", "list", "lookup"}:
+            fixes.append({"slot": "task_type", "original": fixed.get("task_type"), "fixed": "distribution"})
+            fixed["task_type"] = "distribution"
+
+        # 7. order_by
+        fixed["order_by"] = self._fix_order_by(
+            fixed.get("order_by") or [],
+            fixed["tables"],
+            task_type=fixed.get("task_type", ""),
+            group_by=fixed.get("group_by") or [],
+            aggregations=fixed["aggregations"],
+        )
 
         # 9. limit
         limit = fixed.get("limit")
@@ -126,10 +169,12 @@ class SlotValidator:
         # 10. distinct
         fixed["distinct"] = bool(fixed.get("distinct", False))
 
-        # 11. metadata �?preserve existing, inject bound_slots
+        # 11. metadata - preserve existing, inject bound_slots
         meta = dict(fixed.get("metadata") or {})
         if ctx.bound and hasattr(ctx.bound, "to_metadata"):
             meta["bound_slots"] = ctx.bound.to_metadata()
+        if trusted_fixed:
+            meta["trusted_filters"] = _dedupe_filter_dicts(trusted_fixed)
         fixed["metadata"] = meta
 
         # Pass through non-SQL fields
@@ -144,7 +189,7 @@ class SlotValidator:
             log.info("[SlotValidator] %d fix(es) applied: %s",
                      len(fixes), [f.get("slot") for f in fixes])
 
-    # ── Filter validation ─────────────────────────────────────────────
+    # Filter validation
 
     def _fix_filter(self, f: dict, tables: list[str]) -> dict | None:
         """Validate and fix a single filter.  Returns fixed dict or None."""
@@ -162,31 +207,21 @@ class SlotValidator:
         if op not in _VALID_OPERATORS:
             op = "="
 
-        # Resolve column name
-        resolved_col = None
-        for table in tables:
-            resolved_col = self.schema_index.resolve_column(col, table)
-            if resolved_col:
-                break
-        if not resolved_col:
-            resolved_col = self.schema_index.resolve_column(col)
-        if not resolved_col:
+        resolved = canonicalize_filter(
+            {"column": col, "operator": op, "value": val},
+            self.schema_index,
+            tables,
+            entity_index=self.entity_index,
+            gene_index=self.gene_index,
+        )
+        if not resolved:
             log.debug("[SlotValidator] dropping filter: column '%s' not found", col)
             return None
-
-        # Resolve value
-        resolved_val = self._resolve_value(resolved_col, val, tables)
-        if resolved_val is None:
-            log.debug("[SlotValidator] dropping filter: value '%s' not valid for column '%s'",
-                      val, resolved_col)
-            return None
-
-        result = {"column": resolved_col, "operator": op, "value": resolved_val}
         # Preserve provenance metadata
         for k in ("_confidence", "_source"):
             if k in f:
-                result[k] = f[k]
-        return result
+                resolved[k] = f[k]
+        return resolved
 
     def _resolve_value(self, column: str, value: Any, tables: list[str]) -> Any:
         """Resolve a filter value to its canonical form."""
@@ -197,7 +232,7 @@ class SlotValidator:
         if not val_str:
             return None
 
-        # Species column �?fuzzy match via entity_index
+        # Species column - fuzzy match via entity_index
         if column == "Target Pest":
             matches = self.entity_index.search(val_str, top_k=1, entity_type="species")
             if matches and matches[0]["score"] >= 0.6:
@@ -205,14 +240,14 @@ class SlotValidator:
             # Accept as-is if it looks like a valid species name
             return val_str if len(val_str) > 2 else None
 
-        # Gene column �?fuzzy match via gene_index
+        # Gene column - fuzzy match via gene_index
         if column == "Target Gene":
             matches = self.gene_index.search(val_str, top_k=1)
             if matches and matches[0]["score"] >= 0.6:
                 return matches[0]["canonical_name"]
             return val_str if len(val_str) > 1 else None
 
-        # Categorical efficiency �?exact enum match
+        # Categorical efficiency - exact enum match
         if column in _CATEGORICAL_COLUMNS:
             val_lower = val_str.lower()
             for ev in _EFFICIENCY_VALUES:
@@ -220,7 +255,7 @@ class SlotValidator:
                     return ev
             return None
 
-        # RNA Type �?exact enum match
+        # RNA Type - exact enum match
         if column == "RNA Type":
             val_lower = val_str.lower()
             for rt in _RNA_TYPE_VALUES:
@@ -228,10 +263,10 @@ class SlotValidator:
                     return rt
             return None
 
-        # Generic value �?pass through
+        # Generic value - pass through
         return val_str
 
-    # ── Column list validation ────────────────────────────────────────
+    # Column list validation
 
     def _fix_columns(self, columns: list, tables: list[str]) -> list[str]:
         """Validate a list of column names."""
@@ -239,17 +274,31 @@ class SlotValidator:
         for col in columns:
             resolved = None
             for table in tables:
-                resolved = self.schema_index.resolve_column(str(col), table)
+                resolved = resolve_physical_column(self.schema_index, table, str(col))
                 if resolved:
                     break
             if not resolved:
                 resolved = self.schema_index.resolve_column(str(col))
             if resolved:
-                fixed.append(resolved)
+                logical = resolve_logical_column(resolved)
+                if logical not in fixed:
+                    fixed.append(logical)
         return fixed
 
-    def _fix_order_by(self, order_by: list, tables: list[str]) -> list:
+    def _fix_order_by(self, order_by: list, tables: list[str], *, task_type: str = "", group_by: list[str] | None = None, aggregations: list[dict] | None = None) -> list:
         """Validate order_by entries."""
+        aggregation_aliases = [
+            str(item.get("alias") or "").strip()
+            for item in (aggregations or [])
+            if isinstance(item, dict) and str(item.get("alias") or "").strip()
+        ]
+        if task_type in {"rank", "distribution"} and aggregation_aliases:
+            for entry in order_by:
+                if isinstance(entry, dict) and str(entry.get("column") or "").strip() in aggregation_aliases:
+                    direction = str(entry.get("direction", "DESC")).strip().upper()
+                    return [{"column": str(entry.get("column")).strip(), "direction": "ASC" if direction == "ASC" else "DESC"}]
+            return [{"column": aggregation_aliases[0], "direction": "DESC"}]
+
         fixed = []
         for entry in order_by:
             if not isinstance(entry, dict):
@@ -260,13 +309,13 @@ class SlotValidator:
                 direction = "ASC"
             resolved = None
             for table in tables:
-                resolved = self.schema_index.resolve_column(col, table)
+                resolved = resolve_physical_column(self.schema_index, table, col)
                 if resolved:
                     break
             if not resolved:
                 resolved = self.schema_index.resolve_column(col)
             if resolved:
-                fixed.append({"column": resolved, "direction": direction})
+                fixed.append({"column": resolve_logical_column(resolved), "direction": direction})
         return fixed
 
     def _fix_aggregations(self, aggs: list) -> list:

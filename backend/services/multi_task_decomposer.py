@@ -77,6 +77,22 @@ _COMPARE_MARKERS = ("compare", "versus", "vs", "difference", "contrast", "比较
 _LOOKUP_MARKERS = ("what is", "define", "explain", "describe", "definition", "是什么", "定义", "解释", "说明")
 _NAVIGATE_MARKERS = ("open", "navigate", "go to", "show me the page", "pull up", "打开", "跳转", "页面", "表格")
 _SINGLE_TASK_HINTS = ("高效靶基因", "high efficiency", "target gene", "target pest", "efficiency", "within", "among")
+_SCHEMA_FILTER_COLUMNS = (
+    "target pest",
+    "target gene",
+    "rna type",
+    "knockdown efficiency",
+    "rnai efficiency on phenotype",
+    "pest developmental stage",
+    "rna length",
+    "gc content",
+    "application method",
+    "delivery material",
+    "vector",
+    "microbe category",
+    "relative mrna level",
+    "transgenic site",
+)
 
 
 _GROUNDED_MARKERS = _COUNT_MARKERS + _LIST_MARKERS + _DISTRIBUTION_MARKERS + _RANK_MARKERS + _COMPARE_MARKERS
@@ -132,8 +148,27 @@ def _result_shape_count(query: str) -> int:
 def _is_single_task(query: str) -> bool:
     """Return True if the query is very likely a compound single task."""
     lowered = query.lower()
+    if any(marker in lowered for marker in ("do not explain", "don't explain", "do not describe", "don't describe")):
+        return True
+    if _looks_like_schema_filter_conjunction(lowered):
+        return True
     return any(hint in lowered for hint in _SINGLE_TASK_HINTS) and any(
         marker in lowered for marker in (" in ", " among ", " within ", " of ")
+    )
+
+
+def _looks_like_schema_filter_conjunction(lowered_query: str) -> bool:
+    if " and " not in lowered_query:
+        return False
+    column_hits = sum(1 for column in _SCHEMA_FILTER_COLUMNS if column in lowered_query)
+    table_hits = sum(1 for table in ("sigs", "higs", "migs", "vigs", "others") if table in lowered_query)
+    if column_hits >= 1 and table_hits >= 2 and " across " in lowered_query:
+        return True
+    if column_hits < 2:
+        return False
+    return any(
+        marker in lowered_query
+        for marker in (" where ", " with ", " entries with ", " records with ", "show ", "list ", "display ")
     )
 
 

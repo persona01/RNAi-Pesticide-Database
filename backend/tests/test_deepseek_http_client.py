@@ -56,13 +56,22 @@ class DeepSeekHttpClientTests(unittest.TestCase):
         self.assertEqual(2, len(sessions))
         self.assertIsNot(sessions[0], sessions[1])
 
-        self.assertEqual(response_payload, result)
+    def test_ai_service_answer_llm_uses_pooled_client(self):
+        response_payload = {"choices": [{"message": {"content": "answer"}}]}
+        with patch.object(ai_service, "_api_config", return_value=("key", "https://api.deepseek.test/v1", "model")), patch.object(
+            ai_service,
+            "post_chat_completions",
+            return_value=FakeResponse(response_payload),
+        ) as post:
+            result = ai_service._call_answer_llm("question", {"context": "value"})
+
+        self.assertEqual("answer", result)
         post.assert_called_once()
-        base_url, api_key, payload = post.call_args.args
+        base_url, api_key, payload = post.call_args.kwargs["base_url"], post.call_args.kwargs["api_key"], post.call_args.kwargs["payload"]
         self.assertEqual("https://api.deepseek.test/v1", base_url)
         self.assertEqual("key", api_key)
         self.assertEqual("model", payload["model"])
-        self.assertEqual(60, post.call_args.kwargs["timeout"])
+        self.assertEqual(ai_service._LLM_REQUEST_TIMEOUT_SECONDS, post.call_args.kwargs["timeout"])
 
     def test_answer_summarizer_uses_pooled_client(self):
         response_payload = {"choices": [{"message": {"content": "answer"}}]}
@@ -77,7 +86,7 @@ class DeepSeekHttpClientTests(unittest.TestCase):
 
         self.assertEqual(response_payload, result)
         post.assert_called_once()
-        self.assertEqual(120, post.call_args.kwargs["timeout"])
+        self.assertEqual(60, post.call_args.kwargs["timeout"])
 
     def test_multi_task_decomposer_uses_pooled_client(self):
         response_payload = {"choices": [{"message": {"content": '{"questions": ["one", "two"]}'}}]}

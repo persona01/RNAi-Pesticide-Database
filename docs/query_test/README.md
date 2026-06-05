@@ -35,6 +35,8 @@ This directory groups all AI assistant probe sets used for regression, latency, 
 - `ai_assistant_pressure_probe_cases_v7.json`
 - `ai_assistant_slot_coverage_plan_v8.md`
 - `ai_assistant_slot_coverage_cases_v8.json`
+- `ai_assistant_accuracy_probe_plan_v13.md`
+- `ai_assistant_accuracy_probe_cases_v13.json`
 
 ## Branch test bundle
 

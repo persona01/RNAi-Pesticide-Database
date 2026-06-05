@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 
 import requests
@@ -144,6 +145,39 @@ _GENERATE_QUERY_PLAN_TOOL = {
                     "type": "string",
                     "description": "Brief explanation of why this plan was chosen.",
                 },
+                "reasoning_tags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Short tags explaining route, shape, table, and slot choices.",
+                },
+                "evidence": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "field": {"type": "string"},
+                            "source": {"type": "string"},
+                            "value": {"type": "string"},
+                        },
+                    },
+                    "description": "Evidence for plan fields from user text, route prior, schema hints, or trusted constraints.",
+                },
+                "unresolved_slots": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Missing slots that prevent a safe query; use with tool='clarify'.",
+                },
+                "assumptions": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Assumptions made while planning.",
+                },
+                "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Planner confidence in the structured plan.",
+                },
             },
             "required": ["tool", "task_type", "tables"],
         },
@@ -186,6 +220,9 @@ def _build_system_prompt(ctx: PipelineContext) -> str:
     table_hints = ctx.retrieval.table_hints or list(VALID_TABLES)
     table_section = ", ".join(sorted(table_hints))
 
+    route_prior = json.dumps(ctx.route_prior or {}, ensure_ascii=False)
+    trusted_constraints = json.dumps(ctx.trusted_constraints or {}, ensure_ascii=False)
+
     # Species hints from bound
     species_lines = []
     if ctx.bound and hasattr(ctx.bound, "trusted_species"):
@@ -225,6 +262,12 @@ def _build_system_prompt(ctx: PipelineContext) -> str:
 {history_section}
 If the user references a number or result from a previous message, treat it as context for choosing filters/tables, not as a literal constraint. Focus on the current question's data intent.
 
+## Route Prior
+{route_prior}
+
+## Trusted Constraints
+{trusted_constraints}
+
 ## Decision Rules
 The database stores RNAi gene silencing experiment results. Each record answers:
 "For pest X and gene Y, using method Z, what was the knockdown efficiency?"
@@ -245,6 +288,9 @@ It does NOT contain: definitions, mechanisms, explanations, comparisons to other
 ## Important
 - Use EXACT column names from the schema section above.
 - For Target Pest / Target Gene filters, use the canonical names from Detected Species / Detected Genes.
+- Preserve every Trusted Constraint in the plan. Do not drop trusted filters, tables, species, genes, or value constraints.
+- If you disagree with the Route Prior, still return the best plan and cite evidence for the conflict.
+- Every important table/filter/select/aggregation choice should have evidence.
 - Knockdown Efficiency is categorical: High, Medium, Low, N/A. Do NOT use numeric comparisons.
 - Do NOT request clarification unless truly ambiguous.
 - Return only the function call, no extra text.
@@ -324,6 +370,64 @@ class LlmPlanGenerator:
             ctx.llm_plan_errors.append("no_plan_extracted")
             log.warning("[LlmPlanGenerator] no plan extracted from response")
 
+    def repair(self, ctx: PipelineContext, validation_errors: list[dict]) -> dict | None:
+        """Ask the LLM to repair an invalid plan without changing user intent."""
+        if not self.api_key or not ctx.llm_plan:
+            ctx.llm_plan_errors.append("repair_unavailable")
+            return None
+
+        system_prompt = _build_system_prompt(ctx) + """
+
+## Repair Mode
+You are repairing a previously generated plan. Return ONLY a generate_query_plan function call.
+Preserve user intent and trusted constraints. Fix validator errors. Do not answer in prose.
+"""
+        repair_payload = {
+            "original_plan": ctx.llm_plan,
+            "route_prior": ctx.route_prior,
+            "trusted_constraints": ctx.trusted_constraints,
+            "validator_errors": validation_errors,
+        }
+        start = time.perf_counter()
+        try:
+            response = post_chat_completions(
+                base_url=self.api_base,
+                api_key=self.api_key,
+                payload={
+                    "model": self.model,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": json.dumps(repair_payload, ensure_ascii=False)},
+                    ],
+                    "tools": [_GENERATE_QUERY_PLAN_TOOL],
+                    "tool_choice": {"type": "function", "function": {"name": "generate_query_plan"}},
+                    "temperature": 0.0,
+                    "max_tokens": 900,
+                },
+                timeout=_LLM_TIMEOUT,
+            )
+            response.raise_for_status()
+        except (requests.Timeout, requests.ConnectionError):
+            ctx.llm_plan_errors.append("repair_llm_timeout")
+            return None
+        except requests.RequestException as exc:
+            ctx.llm_plan_errors.append(f"repair_llm_request_error: {exc}")
+            return None
+        finally:
+            elapsed_ms = (time.perf_counter() - start) * 1000
+            ctx.timings["llm"] = round(ctx.timings.get("llm", 0) + elapsed_ms, 2)
+
+        try:
+            plan = self._extract_plan(response.json())
+        except Exception as exc:
+            ctx.llm_plan_errors.append(f"repair_json_parse_error: {exc}")
+            return None
+        if not plan:
+            ctx.llm_plan_errors.append("repair_no_plan_extracted")
+            return None
+        ctx.repaired_plan = plan
+        return plan
+
     def _extract_plan(self, data: dict) -> dict | None:
         """Extract plan dict from DeepSeek response."""
         choices = data.get("choices") or []
@@ -389,6 +493,11 @@ class LlmPlanGenerator:
             "distinct": bool(args.get("distinct", False)),
             "metadata": {
                 "llm_reasoning": args.get("reasoning", ""),
+                "reasoning_tags": list(args.get("reasoning_tags") or []),
+                "evidence": list(args.get("evidence") or []),
+                "unresolved_slots": list(args.get("unresolved_slots") or []),
+                "assumptions": list(args.get("assumptions") or []),
+                "confidence": args.get("confidence"),
             },
         }
 

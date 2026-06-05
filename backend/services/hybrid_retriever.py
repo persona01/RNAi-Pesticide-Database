@@ -78,6 +78,20 @@ _EFFICIENCY_CONTEXT_TERMS = frozenset({
 })
 
 
+def _table_hints(query: str) -> list[str]:
+    lowered = str(query or "").lower()
+    explicit = [table for table in ("sigs", "higs", "migs", "vigs", "others") if table in lowered]
+    if (
+        "all tables" in lowered
+        or "all delivery tables" in lowered
+        or "across all tables" in lowered
+        or "across all delivery tables" in lowered
+        or "other tables" in lowered
+    ):
+        return ["sigs", "higs", "migs", "vigs", "others"]
+    return explicit
+
+
 def _has_efficiency_context(query, value):
     q = (query or "").lower()
     v = (value or "").lower()
@@ -175,7 +189,7 @@ class HybridRetriever:
         surface = normalize_query_surface(query)
         hint_query = surface.hint_text
         lowered = hint_query.lower()
-        table_hints = [table for table in ("sigs", "higs", "migs", "vigs", "others") if table in lowered]
+        table_hints = _table_hints(hint_query)
         schema_matches = self.schema_index.search(hint_query, top_k=12)
         entity_hints = self.entity_index.extract_hints(hint_query)
         gene_candidates = self.gene_index.search(hint_query, top_k=8)

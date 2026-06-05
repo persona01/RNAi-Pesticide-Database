@@ -6,12 +6,27 @@ import { searchColumns } from './home-static-data';
 export function useHomeSearch() {
     const router = useRouter();
 
+    const CATEGORY_ROUTES = {
+        sigs: { label: 'SIGS', routeName: 'sigs' },
+        higs: { label: 'HIGS', routeName: 'higs' },
+        migs: { label: 'MIGS', routeName: 'migs' },
+        vigs: { label: 'VIGS', routeName: 'vigs' },
+        others: { label: 'Others', routeName: 'others' },
+    };
+
+    const normalizeCategory = (category) => {
+        const key = String(category || '').toLowerCase().trim();
+        return CATEGORY_ROUTES[key] ? { key, ...CATEGORY_ROUTES[key] } : null;
+    };
+
     // 1. State
     const searchKeyword = ref('');
     const selectedColumn = ref(searchColumns[0]);
+    const selectedCategory = ref(null);
     const inputOptions = ref([]);
     const isSearchHovered = ref(false);
     const isLoading = ref(false);
+    const isDropdownSuppressed = ref(false);
 
     const searchCountsData = ref({});
 
@@ -44,6 +59,7 @@ export function useHomeSearch() {
 
     watch(searchKeyword, (val) => {
         if (searchTimer) clearTimeout(searchTimer);
+        isDropdownSuppressed.value = false;
 
         if (!val) {
             searchCountsData.value = {};
@@ -78,7 +94,7 @@ export function useHomeSearch() {
 
     const showDropdown = computed(() => {
         const hasInput = !!searchKeyword.value.trim();
-        return hasSearchResults.value && (isSearchHovered.value || hasInput);
+        return hasSearchResults.value && !isDropdownSuppressed.value && (isSearchHovered.value || hasInput);
     });
 
     // 5. Methods
@@ -90,45 +106,56 @@ export function useHomeSearch() {
     };
 
     const selectCategory = (category) => {
-        const cat = category.toLowerCase().trim();
-        let routeName = '';
+        const normalized = normalizeCategory(category);
+        if (!normalized) return;
 
-        if (cat === 'sigs') {
-            routeName = 'sigs';
-        } else if (cat === 'higs') {
-            routeName = 'higs';
-        } else if (cat === 'migs') {
-            routeName = 'migs';
-        } else if (cat === 'vigs') {
-            routeName = 'vigs';
-        } else if (cat === 'others' || cat === 'others') {
-            routeName = 'others';
+        selectedCategory.value = normalized;
+        isDropdownSuppressed.value = true;
+    };
+
+    const clearSelectedCategory = () => {
+        selectedCategory.value = null;
+        isDropdownSuppressed.value = false;
+    };
+
+    const showSearchDropdown = () => {
+        isSearchHovered.value = true;
+        isDropdownSuppressed.value = false;
+    };
+
+    const hideSearchDropdown = () => {
+        isSearchHovered.value = false;
+    };
+
+    const goToSearchPage = () => {
+        const trimmedKeyword = searchKeyword.value.trim();
+
+        if (selectedCategory.value) {
+            router.push({
+                name: selectedCategory.value.routeName,
+                query: trimmedKeyword ? { search: trimmedKeyword } : {},
+            });
+            return;
         }
 
-        if (routeName) {
-            router.push({
-                name: routeName,
-                query: { search: searchKeyword.value.trim() }
-            });
-        } else {
-            // Fallback to Others or just do nothing if unknown
-            router.push({
-                path: '/others',
-                query: { search: searchKeyword.value.trim() }
-            });
-        }
+        router.push(trimmedKeyword ? `/others?search=${encodeURIComponent(trimmedKeyword)}` : '/others');
     };
 
     return {
         searchKeyword,
         selectedColumn,
+        selectedCategory,
         inputOptions,
         isSearchHovered,
         completionSuggestion,
         searchCounts,
         showDropdown,
         handleTab,
-        selectCategory
+        selectCategory,
+        clearSelectedCategory,
+        showSearchDropdown,
+        hideSearchDropdown,
+        goToSearchPage
     };
 }
 

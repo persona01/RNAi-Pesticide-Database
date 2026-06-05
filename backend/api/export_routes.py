@@ -60,7 +60,7 @@ def _build_filter_clause(all_columns, filters):
 
 @export_bp.route('/download/all', methods=['GET'])
 def download_all_csv():
-    """灏嗘暣涓暟鎹簱瀵煎嚭涓?CSV 骞舵墦鍖呬负 ZIP 涓嬭浇"""
+    """将整个数据库导出?CSV 并打包为 ZIP 下载"""
     conn = get_db()
     try:
         memory_file = io.BytesIO()
@@ -107,7 +107,7 @@ def download_all_csv():
 @export_bp.route('/download/<table_name>/<fmt>', methods=['GET'])
 def download_table(table_name, fmt):
     """
-    涓嬭浇鎸囧畾琛ㄧ殑鏁版嵁
+    下载指定表的数据
     """
     if table_name not in VALID_TABLES:
         return jsonify({'error': f'Invalid table: {table_name}'}), 400

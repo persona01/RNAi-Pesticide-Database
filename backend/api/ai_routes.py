@@ -6,10 +6,11 @@ return unified results from multiple sub-questions.
 
 import logging
 import os
+import json
 from concurrent.futures import TimeoutError
 from concurrent.futures.thread import ThreadPoolExecutor
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, Response, jsonify, request, stream_with_context
 
 from config import (
     AI_CHAT_MAX_REQUESTS_PER_DAY,
@@ -20,7 +21,7 @@ from config import (
     APP_ENV,
 )
 from services.request_limiter import RATE_LIMITER
-from services.ai_service import get_ai_response
+from services.ai_service import get_ai_response, get_ai_response_stream
 from services.error_recovery_advisor import BUSY_MESSAGE
 
 ai_bp = Blueprint("ai", __name__)
@@ -101,6 +102,38 @@ def ai_chat():
     except Exception as exc:
         logging.getLogger(__name__).exception("ai_chat failed")
         return jsonify({"error": BUSY_MESSAGE, "code": "model_busy", "message": BUSY_MESSAGE, "detail": str(exc)[:500]}), 500
+
+
+
+@ai_bp.route("/ai/chat/stream", methods=["POST"])
+def ai_chat_stream():
+    """SSE streaming endpoint for AI chat."""
+    actor_key = f"ip:{_client_ip()}"
+    rate_limit_error = _apply_rate_limit(actor_key)
+    if rate_limit_error:
+        return rate_limit_error
+
+    data = request.json or {}
+    messages = data.get("messages", [])
+    if not messages:
+        return jsonify({"error": "No messages provided"}), 400
+    session_id = str(data.get("session_id") or "").strip()
+    session_key = f"session:{session_id}" if session_id else actor_key
+
+    def generate():
+        try:
+            for event in get_ai_response_stream(messages, session_key):
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        except Exception as exc:
+            logging.getLogger(__name__).exception("ai_chat_stream generator failed")
+            yield f'data: {json.dumps({"type": "error", "content": str(exc)[:300]}, ensure_ascii=False)}\n\n'
+        yield "data: [DONE]\n\n"
+
+    return Response(
+        stream_with_context(generate()),
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @ai_bp.route("/sql/execute", methods=["POST"])

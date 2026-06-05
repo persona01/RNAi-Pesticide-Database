@@ -54,6 +54,27 @@ class EmptyResultRecovery:
             return False
 
         filters = list(plan.get("filters") or [])
+        if self._is_trusted_empty_result(ctx, filters):
+            columns = list(getattr(result, "columns", None) or plan.get("select") or [])
+            sql_query = (ctx.sql_compile_status or {}).get("sql_query", "")
+            ctx.response = {
+                "intent": "chat_qa",
+                "mode": "sql_result",
+                "content": "No matching records were found for your query.",
+                "markdown": "## Query result\n\nNo matching records were found.",
+                "sources": [],
+                "sql_query": sql_query,
+                "sql_result": {"columns": columns, "rows": [], "row_count": 0},
+                "data": {"columns": columns, "rows": []},
+                "metadata": {
+                    "answer_mode": "sql_result",
+                    "row_count": 0,
+                    "display_limit": 0,
+                    "truncated": False,
+                    "empty_result_recovery": "trusted_empty_sql_result",
+                },
+            }
+            return True
 
         # Step 1: Relax lowest-confidence filter
         if len(filters) > 1:
@@ -122,3 +143,23 @@ class EmptyResultRecovery:
             "metadata": {"answer_mode": "empty_result"},
         }
         return True
+
+    @staticmethod
+    def _is_trusted_empty_result(ctx: PipelineContext, filters: list[dict]) -> bool:
+        trusted_filters = set()
+        metadata = (ctx.validated_plan or {}).get("metadata") or {}
+        for item in metadata.get("trusted_filters") or []:
+            if isinstance(item, dict):
+                trusted_filters.add((item.get("column"), str(item.get("operator", "=")).upper(), str(item.get("value"))))
+        if not trusted_filters and getattr(ctx, "trusted_constraints", None):
+            for item in (ctx.trusted_constraints or {}).get("filters") or []:
+                if isinstance(item, dict):
+                    trusted_filters.add((item.get("column"), str(item.get("operator", "=")).upper(), str(item.get("value"))))
+        if not filters:
+            return False
+        actual = {
+            (item.get("column"), str(item.get("operator", "=")).upper(), str(item.get("value")))
+            for item in filters
+            if isinstance(item, dict)
+        }
+        return bool(actual) and actual.issubset(trusted_filters)
