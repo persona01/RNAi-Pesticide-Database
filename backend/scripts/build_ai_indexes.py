@@ -13,6 +13,7 @@ Output:
 """
 from __future__ import annotations
 
+import csv
 import json
 import logging
 import os
@@ -21,19 +22,20 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-# Ensure backend/ is on sys.path so we can import database, config, etc.
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _BACKEND_DIR = _SCRIPT_DIR.parent
 sys.path.insert(0, str(_BACKEND_DIR))
 
 from config import VALID_TABLES  # noqa: E402
 from database import get_db  # noqa: E402
+from services.ai_indexes.gene_filters import should_exclude_gene_record  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.getLogger(__name__)
 
 _CACHE_DIR = _BACKEND_DIR / "ai_indexes_cache"
 _ALIAS_CACHE_PATH = _BACKEND_DIR / "backend_operator" / "species_alias_cache.json"
+_CSV_SPECIES_PATH = _BACKEND_DIR / "outer_reference" / "data" / "species_chinese_names.csv"
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -43,7 +45,6 @@ def _now_iso() -> str:
 
 
 def _load_species_aliases() -> dict:
-    """Load species_alias_cache.json (same logic as EntityIndex._load_alias_cache)."""
     if not _ALIAS_CACHE_PATH.exists():
         log.warning("[alias] species_alias_cache.json not found at %s", _ALIAS_CACHE_PATH)
         return {}
@@ -69,57 +70,46 @@ def _unique_sorted(items: list[str]) -> list[str]:
 
 # ── GeneIndex builder ────────────────────────────────────────────────────────
 
-# Split on "and", ";" always; split on "," only when ALL parts look like gene names.
 _AND_SEMI_RE = re.compile(r"\s*(?:;|\band\b)\s*", re.IGNORECASE)
 _DNA_RE = re.compile(r"^[ATCGatcg\s]{20,}$")
 _MAX_GENE_LEN = 80
 
 
 def _looks_like_gene(name: str) -> bool:
-    """Heuristic: a gene name is typically short (1-4 tokens), alphanumeric."""
     if not name or len(name) > _MAX_GENE_LEN:
         return False
     tokens = name.split()
     if len(tokens) > 4:
         return False
-    # Reject if it looks like a DNA sequence
     if _DNA_RE.match(name):
         return False
     return True
 
 
 def _split_gene_entry(raw: str) -> list[str]:
-    """Split a raw Target Gene value into individual gene names."""
     text = raw.strip()
     if not text:
         return []
-    # Multiline: split lines first, then recurse
     if "\n" in text:
         results = []
         for line in text.split("\n"):
             results.extend(_split_gene_entry(line))
         return results
-    # Too long: likely a sequence or description, skip entirely
     if len(text) > _MAX_GENE_LEN:
         return []
-    # For comma splits: only split if ALL resulting parts look like genes
     comma_parts = [p.strip() for p in text.split(",") if p.strip()]
     if len(comma_parts) > 1 and all(_looks_like_gene(p) for p in comma_parts):
-        # Recursively split each comma part (handles "a,b and c")
         results = []
         for p in comma_parts:
             results.extend(_split_gene_entry(p))
         return results
-    # Split on "and" and ";"
     parts = _AND_SEMI_RE.split(text)
     return [p.strip() for p in parts if _looks_like_gene(p.strip())]
 
 
 def build_gene_cache(conn) -> dict:
-    """Build gene cache with filtering: single-gene names only."""
-    # Phase 1: collect raw entries with table_scope
-    raw_entries: dict[str, set[str]] = {}  # gene_lower -> {table_scope}
-    raw_canonical: dict[str, str] = {}  # gene_lower -> best-case canonical name
+    raw_entries: dict[str, set[str]] = {}
+    raw_canonical: dict[str, str] = {}
     tables = sorted(VALID_TABLES)
     for table in tables:
         try:
@@ -133,6 +123,8 @@ def build_gene_cache(conn) -> dict:
                     continue
                 genes = _split_gene_entry(raw)
                 for gene in genes:
+                    if should_exclude_gene_record(gene):
+                        continue
                     key = gene.lower()
                     if key not in raw_entries:
                         raw_entries[key] = set()
@@ -141,7 +133,6 @@ def build_gene_cache(conn) -> dict:
         except Exception as exc:
             log.error("[gene] failed to query table %s: %s", table, exc)
 
-    # Phase 2: build records
     records = []
     for key, table_set in raw_entries.items():
         canonical = raw_canonical[key]
@@ -198,7 +189,6 @@ def build_entity_cache(conn) -> dict:
                     _merge(pest, "species", [pest], table)
         except Exception as exc:
             log.error("[entity] failed to query Target Pest from %s: %s", table, exc)
-
         try:
             rows = conn.execute(
                 'SELECT DISTINCT "Pest Order" FROM "{}" '
@@ -211,7 +201,7 @@ def build_entity_cache(conn) -> dict:
         except Exception as exc:
             log.error("[entity] failed to query Pest Order from %s: %s", table, exc)
 
-    # Source 2: species_alias_cache.json
+    # Source 2: species_alias_cache.json (NCBI + GBIF aliases)
     alias_cache = _load_species_aliases()
     alias_count = 0
     for name, payload in alias_cache.items():
@@ -227,6 +217,41 @@ def build_entity_cache(conn) -> dict:
                taxonomy_id=payload.get("tax_id"))
         alias_count += 1
     log.info("[entity] merged %d species from alias cache", alias_count)
+
+    # Source 2b: species_chinese_names.csv (human-curated Chinese names)
+    csv_merged = 0
+    if _CSV_SPECIES_PATH.exists():
+        try:
+            csv_zh_map: dict[str, list[str]] = {}
+            with open(_CSV_SPECIES_PATH, encoding="gbk") as f:
+                for row in csv.DictReader(f):
+                    name = row.get("\u5b66\u540d", "").strip()
+                    zh_names = [
+                        row.get(k, "").strip()
+                        for k in ("\u4e2d\u6587\u540d1", "\u4e2d\u6587\u540d2", "\u4e2d\u6587\u540d3")
+                        if row.get(k, "").strip()
+                    ]
+                    if name and zh_names:
+                        csv_zh_map[name.lower()] = zh_names
+            for key, rec in records.items():
+                if rec.get("entity_type") != "species":
+                    continue
+                canonical_lower = rec["canonical_name"].lower()
+                # Exact match first, then try prefix match (handles "T. urticae" vs "T. urticae Koch")
+                zh = csv_zh_map.get(canonical_lower)
+                if zh is None:
+                    for csv_key, csv_zh in csv_zh_map.items():
+                        if canonical_lower.startswith(csv_key) or csv_key.startswith(canonical_lower):
+                            zh = csv_zh
+                            break
+                if zh:
+                    rec["aliases"] = _unique_sorted(rec["aliases"] + zh)
+                    csv_merged += 1
+            log.info("[entity] merged Chinese names for %d species from CSV", csv_merged)
+        except Exception as exc:
+            log.warning("[entity] failed to read species_chinese_names.csv: %s", exc)
+    else:
+        log.info("[entity] species_chinese_names.csv not found, skipping")
 
     # Source 3: entity_normalization_latest (optional)
     normalization_available = False
@@ -273,6 +298,20 @@ def build_entity_cache(conn) -> dict:
     except Exception as exc:
         log.warning("[entity] failed to query entity_normalization_latest: %s", exc)
 
+    # Remove compound species entries (multiple species in one field)
+    _COMPOUND_DELIMS = {",", "\u3001"}
+    compound_keys = [
+        key for key, rec in list(records.items())
+        if rec.get("entity_type") == "species"
+        and any(d in rec["canonical_name"] for d in _COMPOUND_DELIMS)
+    ]
+    for key in compound_keys:
+        name = records[key]["canonical_name"]
+        del records[key]
+        log.info("[entity] removed compound species: %s", name)
+    if compound_keys:
+        log.info("[entity] removed %d compound species entries", len(compound_keys))
+
     return {
         "built_at": _now_iso(),
         "source_tables": tables,
@@ -295,21 +334,19 @@ def main():
         sys.exit(1)
 
     try:
-        # GeneIndex
         log.info("Building gene index cache...")
         gene_data = build_gene_cache(conn)
         gene_path = _CACHE_DIR / "gene_index_cache.json"
         gene_path.write_text(json.dumps(gene_data, ensure_ascii=False, indent=2), encoding="utf-8")
-        log.info("  → %d gene records written to %s", len(gene_data["records"]), gene_path)
+        log.info("  \u2192 %d gene records written to %s", len(gene_data["records"]), gene_path)
 
-        # EntityIndex
         log.info("Building entity index cache...")
         entity_data = build_entity_cache(conn)
         entity_path = _CACHE_DIR / "entity_index_cache.json"
         entity_path.write_text(json.dumps(entity_data, ensure_ascii=False, indent=2), encoding="utf-8")
         species_count = sum(1 for r in entity_data["records"] if r["entity_type"] == "species")
         order_count = sum(1 for r in entity_data["records"] if r["entity_type"] == "pest_order")
-        log.info("  → %d records written (%d species, %d pest_order) to %s",
+        log.info("  \u2192 %d records written (%d species, %d pest_order) to %s",
                  len(entity_data["records"]), species_count, order_count, entity_path)
     finally:
         try:
