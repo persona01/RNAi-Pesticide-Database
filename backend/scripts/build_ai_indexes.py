@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,8 +69,57 @@ def _unique_sorted(items: list[str]) -> list[str]:
 
 # ── GeneIndex builder ────────────────────────────────────────────────────────
 
+# Split on "and", ";" always; split on "," only when ALL parts look like gene names.
+_AND_SEMI_RE = re.compile(r"\s*(?:;|\band\b)\s*", re.IGNORECASE)
+_DNA_RE = re.compile(r"^[ATCGatcg\s]{20,}$")
+_MAX_GENE_LEN = 80
+
+
+def _looks_like_gene(name: str) -> bool:
+    """Heuristic: a gene name is typically short (1-4 tokens), alphanumeric."""
+    if not name or len(name) > _MAX_GENE_LEN:
+        return False
+    tokens = name.split()
+    if len(tokens) > 4:
+        return False
+    # Reject if it looks like a DNA sequence
+    if _DNA_RE.match(name):
+        return False
+    return True
+
+
+def _split_gene_entry(raw: str) -> list[str]:
+    """Split a raw Target Gene value into individual gene names."""
+    text = raw.strip()
+    if not text:
+        return []
+    # Multiline: split lines first, then recurse
+    if "\n" in text:
+        results = []
+        for line in text.split("\n"):
+            results.extend(_split_gene_entry(line))
+        return results
+    # Too long: likely a sequence or description, skip entirely
+    if len(text) > _MAX_GENE_LEN:
+        return []
+    # For comma splits: only split if ALL resulting parts look like genes
+    comma_parts = [p.strip() for p in text.split(",") if p.strip()]
+    if len(comma_parts) > 1 and all(_looks_like_gene(p) for p in comma_parts):
+        # Recursively split each comma part (handles "a,b and c")
+        results = []
+        for p in comma_parts:
+            results.extend(_split_gene_entry(p))
+        return results
+    # Split on "and" and ";"
+    parts = _AND_SEMI_RE.split(text)
+    return [p.strip() for p in parts if _looks_like_gene(p.strip())]
+
+
 def build_gene_cache(conn) -> dict:
-    records: dict[str, dict] = {}
+    """Build gene cache with filtering: single-gene names only."""
+    # Phase 1: collect raw entries with table_scope
+    raw_entries: dict[str, set[str]] = {}  # gene_lower -> {table_scope}
+    raw_canonical: dict[str, str] = {}  # gene_lower -> best-case canonical name
     tables = sorted(VALID_TABLES)
     for table in tables:
         try:
@@ -78,27 +128,33 @@ def build_gene_cache(conn) -> dict:
                 'WHERE "Target Gene" IS NOT NULL AND "Target Gene" != \'\''.format(table)
             ).fetchall()
             for row in rows:
-                gene = str(row[0]).strip()
-                if not gene:
+                raw = str(row[0]).strip()
+                if not raw:
                     continue
-                if gene in records:
-                    rec = records[gene]
-                    if table not in rec["table_scope"]:
-                        rec["table_scope"].append(table)
-                        rec["table_scope"].sort()
-                else:
-                    records[gene] = {
-                        "canonical_name": gene,
-                        "aliases": [gene],
-                        "table_scope": [table],
-                    }
+                genes = _split_gene_entry(raw)
+                for gene in genes:
+                    key = gene.lower()
+                    if key not in raw_entries:
+                        raw_entries[key] = set()
+                        raw_canonical[key] = gene
+                    raw_entries[key].add(table)
         except Exception as exc:
             log.error("[gene] failed to query table %s: %s", table, exc)
+
+    # Phase 2: build records
+    records = []
+    for key, table_set in raw_entries.items():
+        canonical = raw_canonical[key]
+        records.append({
+            "canonical_name": canonical,
+            "aliases": [canonical],
+            "table_scope": sorted(table_set),
+        })
 
     return {
         "built_at": _now_iso(),
         "source_tables": tables,
-        "records": sorted(records.values(), key=lambda r: r["canonical_name"].lower()),
+        "records": sorted(records, key=lambda r: r["canonical_name"].lower()),
     }
 
 
