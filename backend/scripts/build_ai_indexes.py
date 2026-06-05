@@ -47,7 +47,7 @@ def _load_species_aliases() -> dict:
         log.warning("[alias] species_alias_cache.json not found at %s", _ALIAS_CACHE_PATH)
         return {}
     try:
-        data = json.loads(_ALIAS_CACHE_PATH.read_text(encoding="utf-8"))
+        data = json.loads(_ALIAS_CACHE_PATH.read_text(encoding="utf-8-sig"))
         return data if isinstance(data, dict) else {}
     except Exception as exc:
         log.warning("[alias] failed to read species_alias_cache.json: %s", exc)
