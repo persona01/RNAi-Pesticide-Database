@@ -70,16 +70,6 @@ class FakeSynthesizer:
         }
 
 
-class FakeSkeleton:
-    def merge_llm_plan(self, plan):
-        return dict(plan)
-
-
-class FakeSkeletonBuilder:
-    def build(self, *_args, **_kwargs):
-        return FakeSkeleton()
-
-
 class FakePrototypePipeline:
     def __init__(self, *, success=True):
         self.success = success
@@ -155,26 +145,6 @@ class FakeUnifiedMultiPipeline:
         return SimpleNamespace(success=True, plan_type="multi", implemented_subplans=plans, failure_reason="")
 
 
-class FakeLegacyPlanGenerator:
-    def generate(self, ctx):
-        ctx.llm_plan = {
-            "tool": "sql_query",
-            "task_type": "list",
-            "tables": ["higs"],
-            "filters": [],
-            "select": ["Target Gene"],
-            "group_by": [],
-            "aggregations": [],
-            "order_by": [],
-            "limit": 50,
-        }
-
-
-class FakeSlotValidator:
-    def validate_and_fix(self, ctx):
-        ctx.validated_plan = dict(ctx.llm_plan)
-
-
 class AiSingleTaskPlanPipelineTests(unittest.TestCase):
     def _patch_common(self, pipeline):
         decision = SimpleNamespace(
@@ -197,14 +167,11 @@ class AiSingleTaskPlanPipelineTests(unittest.TestCase):
             patch.object(ai_service._analytic_intent_resolver, "resolve", return_value=SimpleNamespace(shape="list", tables=["higs"])),
             patch.object(ai_service, "_gene_extractor", SimpleNamespace(extract=lambda _ctx: None)),
             patch.object(ai_service, "_empty_recovery", SimpleNamespace(recover=lambda _ctx: False)),
-            patch.object(ai_service, "_cross_validator", SimpleNamespace(validate=lambda _ctx: None)),
-            patch.object(ai_service, "_slot_validator", FakeSlotValidator()),
-            patch.object(ai_service, "_llm_plan_gen", FakeLegacyPlanGenerator()),
         ]
 
     def test_execute_single_task_uses_prototype_pipeline(self):
         patches = self._patch_common(FakePrototypePipeline(success=True))
-        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9]:
+        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6]:
             response = _collect_stream_result(
                 query="List HIGS records.",
                 session_key="test",
@@ -212,18 +179,17 @@ class AiSingleTaskPlanPipelineTests(unittest.TestCase):
                 validator=SimpleNamespace(),
                 executor=FakeExecutor(),
                 synthesizer=FakeSynthesizer(),
-                skeleton_builder=FakeSkeletonBuilder(),
+                result_normalizer=ai_service.ResultNormalizer(),
                 timings=ai_service._new_timings(),
             )
 
         trace = response["metadata"]["pipeline_trace"]
         self.assertEqual("prototype_v1", trace["plan_generation"]["planner_source"])
-        self.assertEqual("raw_plan", trace["plan_generation"]["recovery_source"])
         self.assertEqual("sql_query", response["metadata"]["plan_summary"]["tool"])
 
-    def test_execute_single_task_falls_back_to_legacy_on_prototype_failure(self):
+    def test_execute_single_task_returns_validation_error_on_pipeline_failure(self):
         patches = self._patch_common(FakePrototypePipeline(success=False))
-        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9]:
+        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6]:
             response = _collect_stream_result(
                 query="List HIGS records.",
                 session_key="test",
@@ -231,23 +197,23 @@ class AiSingleTaskPlanPipelineTests(unittest.TestCase):
                 validator=SimpleNamespace(),
                 executor=FakeExecutor(),
                 synthesizer=FakeSynthesizer(),
-                skeleton_builder=FakeSkeletonBuilder(),
+                result_normalizer=ai_service.ResultNormalizer(),
                 timings=ai_service._new_timings(),
             )
 
         trace = response["metadata"]["pipeline_trace"]
-        self.assertEqual("legacy_fallback", trace["plan_generation"]["planner_source"])
-        self.assertEqual("contract_error", trace["plan_generation"]["new_planner_failure_reason"])
-        self.assertEqual("sql_query", response["metadata"]["plan_summary"]["tool"])
+        self.assertEqual("llm_tool_plan_v1", trace["plan_generation"]["planner_source"])
+        self.assertEqual("contract_error", trace["plan_generation"]["failure_reason"])
+        self.assertEqual("validation_error", response["metadata"]["answer_mode"])
 
     def test_unified_multi_task_preserves_response_contract(self):
         patches = self._patch_common(FakeUnifiedMultiPipeline())
-        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9]:
-            response = ai_service._execute_unified_multi_task(
+        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6]:
+            response = _collect_stream_result(
                 query="Show first and second.",
-                sub_questions=[SimpleNamespace(text="first"), SimpleNamespace(text="second")],
                 session_key="test",
                 retriever=FakeRetriever(),
+                validator=SimpleNamespace(),
                 executor=FakeExecutor(),
                 synthesizer=FakeSynthesizer(),
                 result_normalizer=ai_service.ResultNormalizer(),

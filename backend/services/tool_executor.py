@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from database import get_db, get_timed_db, rows_to_dicts
 
 from .sql_builder import SqlBuilder
+from .tool_registry import ToolRegistry
 
 
 @dataclass
@@ -46,19 +47,29 @@ class ToolResult:
 
 
 class ToolExecutor:
+    def __init__(self, tool_registry: ToolRegistry | None = None):
+        self.tool_registry = tool_registry or ToolRegistry()
+
     def execute(self, plan: dict):
         tool = plan.get("tool")
-        if tool == "sql_query":
-            query, params = SqlBuilder().build(plan)
+        resolved_tool = self.tool_registry.resolve_name(tool) or tool
+        if resolved_tool in {"data.query_records", "data.aggregate_records", "data.compare_records"}:
+            sql_plan = _to_legacy_sql_plan(plan)
+            query, params = SqlBuilder().build(sql_plan)
             result = self._query(query, params)
             result.extra["generated_sql"] = query
+            result.tool = tool or resolved_tool
             return result
-        if tool == "open_table":
-            return ToolResult(tool="open_table", rows=plan.get("routes", []), extra={"routes": plan.get("routes", [])})
-        if tool == "answer":
-            return ToolResult(tool="answer", extra={"text": plan.get("text", ""), "domain_concepts": []})
-        if tool == "clarify":
-            return ToolResult(tool="clarify", extra={"message": plan.get("message", "Please provide more information to continue.")})
+        if resolved_tool == "ui.open_table":
+            input_obj = _input_obj(plan)
+            routes = input_obj.get("routes", plan.get("routes", []))
+            return ToolResult(tool=tool or resolved_tool, rows=routes, extra={"routes": routes})
+        if resolved_tool in {"assistant.answer_concept", "assistant.summarize_results"}:
+            input_obj = _input_obj(plan)
+            return ToolResult(tool=tool or resolved_tool, extra={"text": input_obj.get("text", plan.get("text", "")), "domain_concepts": []})
+        if resolved_tool == "assistant.clarify":
+            input_obj = _input_obj(plan)
+            return ToolResult(tool=tool or resolved_tool, extra={"message": input_obj.get("message", plan.get("message", "Please provide more information to continue."))})
         raise ValueError(f"Unsupported tool execution: {tool}")
 
     def execute_raw_sql(self, query: str):
@@ -84,3 +95,27 @@ class ToolExecutor:
             return result
         finally:
             conn.close()
+
+
+def _input_obj(plan: dict) -> dict:
+    value = plan.get("input")
+    return value if isinstance(value, dict) else {}
+
+
+def _to_legacy_sql_plan(plan: dict) -> dict:
+    input_obj = _input_obj(plan)
+    if not input_obj:
+        fixed = dict(plan)
+        fixed["tool"] = "sql_query"
+        return fixed
+    return {
+        "tool": "sql_query",
+        "task_type": input_obj.get("task_type") or plan.get("task_type") or plan.get("intent"),
+        "tables": list(input_obj.get("tables") or []),
+        "filters": list(input_obj.get("filters") or []),
+        "select": list(input_obj.get("select") or []),
+        "group_by": list(input_obj.get("group_by") or []),
+        "aggregations": list(input_obj.get("aggregations") or []),
+        "order_by": list(input_obj.get("order_by") or []),
+        "limit": input_obj.get("limit"),
+    }

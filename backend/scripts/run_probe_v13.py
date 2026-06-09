@@ -19,7 +19,10 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from sse_client import stream_ai_chat
+try:
+    from sse_client import stream_ai_chat
+except ImportError:
+    from scripts.sse_client import stream_ai_chat
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -684,16 +687,12 @@ def _summarize_plan_only(results: list[dict[str, Any]]) -> dict[str, Any]:
     plan_cases = [r for r in results if r.get("plan_generation_applicable") and not r.get("environment_error")]
     errors = [r for r in results if r.get("environment_error")]
     prototype = [r for r in plan_cases if r.get("planner_source") == "prototype_v1"]
-    legacy = [r for r in plan_cases if r.get("planner_source") == "legacy_fallback"]
-    other = [r for r in plan_cases if r.get("planner_source") not in {"prototype_v1", "legacy_fallback"}]
+    other = [r for r in plan_cases if r.get("planner_source") not in {"prototype_v1"}]
     return {
         "plan_generation_case_count": len(plan_cases),
         "plan_generation_applicable_count": len(plan_cases),
         "prototype_v1_count": len(prototype),
-        "legacy_fallback_count": len(legacy),
         "other_planner_source_count": len(other),
-        "legacy_fallback_rate_among_plan_cases_pct": round(len(legacy) / max(len(plan_cases), 1) * 100, 1),
-        "legacy_fallback_rate_overall_pct": round(len(legacy) / max(len(results), 1) * 100, 1),
         "not_applicable_count": len(results) - len(plan_cases) - len(errors),
         "environment_error_count": len(errors),
         "planner_failure_reasons": {
@@ -720,7 +719,7 @@ def _summarize_plan_only(results: list[dict[str, Any]]) -> dict[str, Any]:
                 "elapsed_ms": r.get("elapsed_ms"),
             }
             for r in results
-            if r.get("planner_source") == "legacy_fallback" or r.get("environment_error")
+            if r.get("environment_error")
         ],
     }
 
@@ -811,9 +810,8 @@ def main() -> int:
         print(f"Saved {out_path}")
     if ns.plan_only:
         print(
-            "Legacy fallback rate: "
-            f"{summary['legacy_fallback_rate_among_plan_cases_pct']}% "
-            f"({summary['legacy_fallback_count']}/{summary['plan_generation_case_count']})"
+            "Plan generation cases: "
+            f"{summary['plan_generation_applicable_count']}/{summary['plan_generation_case_count']}"
         )
     else:
         print(f"Business pass rate: {summary['pass_rate_pct']}% ({summary['pass_count']}/{summary['business_case_count']})")

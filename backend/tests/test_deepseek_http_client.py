@@ -11,7 +11,6 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
 from services import answer_summarizer, ai_service, deepseek_http_client
-from services.multi_task_decomposer import MultiTaskDecomposer
 
 
 class FakeResponse:
@@ -87,21 +86,6 @@ class DeepSeekHttpClientTests(unittest.TestCase):
         self.assertEqual(response_payload, result)
         post.assert_called_once()
         self.assertEqual(60, post.call_args.kwargs["timeout"])
-
-    def test_multi_task_decomposer_uses_pooled_client(self):
-        response_payload = {"choices": [{"message": {"content": '{"questions": ["one", "two"]}'}}]}
-        with patch("config.DEEPSEEK_API_KEY", "key"), patch(
-            "config.DEEPSEEK_API_BASE", "https://api.deepseek.test/v1"
-        ), patch("config.DEEPSEEK_MODEL", "model"), patch(
-            "services.multi_task_decomposer.post_chat_completions",
-            return_value=FakeResponse(response_payload),
-        ) as post:
-            result = MultiTaskDecomposer()._llm_decompose("one and two")
-
-        self.assertEqual(["one", "two"], result)
-        post.assert_called_once()
-        self.assertEqual(60, post.call_args.kwargs["timeout"])
-
 
 if __name__ == "__main__":
     unittest.main()

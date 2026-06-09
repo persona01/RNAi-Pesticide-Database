@@ -64,6 +64,22 @@ class PlanGraphExecutorTests(unittest.TestCase):
         self.assertEqual("success", results[0].status)
         self.assertEqual("postprocess", results[1].status)
 
+    def test_new_tool_name_executes_through_callback(self):
+        calls = []
+
+        def execute(plan):
+            calls.append(plan["tool"])
+            return SimpleNamespace(tool=plan["tool"], rows=[], columns=[], row_count=0, warnings=[])
+
+        plans = [
+            {"id": "p1", "question": "clarify", "dependency": "independent", "tool": "assistant.clarify"},
+        ]
+
+        results = PlanGraphExecutor(max_workers=1).execute(plans, execute)
+
+        self.assertEqual(["assistant.clarify"], calls)
+        self.assertEqual("success", results[0].status)
+
 
 if __name__ == "__main__":
     unittest.main()

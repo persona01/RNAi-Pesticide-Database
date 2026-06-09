@@ -9,7 +9,10 @@ os.chdir(ROOT)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from sse_client import stream_ai_chat
+try:
+    from sse_client import stream_ai_chat
+except ImportError:
+    from scripts.sse_client import stream_ai_chat
 
 BASE_URL = os.environ.get("AI_BASE_URL", "http://localhost:5000")
 

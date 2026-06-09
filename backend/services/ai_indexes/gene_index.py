@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from ._common import normalize_text, unique_sorted, _word_boundary_in
+from .gene_filters import should_exclude_gene_record
 
 log = logging.getLogger(__name__)
 
@@ -78,6 +79,8 @@ class GeneIndex:
                 continue
             name = str(entry.get("canonical_name") or "").strip()
             if not name:
+                continue
+            if should_exclude_gene_record(name):
                 continue
             try:
                 self._add_record(GeneRecord(

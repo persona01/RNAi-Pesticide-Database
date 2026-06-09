@@ -10,6 +10,15 @@ from dotenv import load_dotenv
 _TRUTHY = {"1", "true", "yes", "on"}
 
 
+def _normalize_deepseek_base(base_url: str) -> str:
+    base = (base_url or "").strip().rstrip("/")
+    if not base:
+        return "https://api.deepseek.com/v1"
+    if base.endswith("/v1"):
+        return base
+    return f"{base}/v1"
+
+
 def load_backend_env() -> None:
     """Load the canonical backend env file if it exists.
 
@@ -21,6 +30,18 @@ def load_backend_env() -> None:
     env_file = backend_dir / ".env"
     if env_file.exists():
         load_dotenv(env_file, override=False)
+
+
+def get_llm_runtime_settings() -> dict[str, str | bool]:
+    """Return current LLM settings without relying on cached config constants."""
+    load_backend_env()
+    api_key = os.getenv("DEEPSEEK_API_KEY", os.getenv("OPENAI_API_KEY", "")).strip()
+    return {
+        "api_key": api_key,
+        "api_key_present": bool(api_key),
+        "base_url": _normalize_deepseek_base(os.getenv("DEEPSEEK_API_BASE", "https://api.deepseek.com/v1")),
+        "model": os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash").strip() or "deepseek-v4-flash",
+    }
 
 
 def is_production_runtime() -> bool:

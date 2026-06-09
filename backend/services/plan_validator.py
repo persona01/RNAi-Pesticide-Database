@@ -1,8 +1,4 @@
-"""Validation boundary for LLM-produced structured plans and raw SQL.
-
-Enforces that skeleton-locked fields are not overwritten by the LLM planner.
-Validates canonicalization of entities, values, columns, and aggregations.
-"""
+"""Validation boundary for LLM-produced structured plans and raw SQL."""
 
 from __future__ import annotations
 
@@ -42,54 +38,6 @@ class PlanValidator:
         self.schema_index = schema_index or get_shared_schema_index()
         self.entity_index = entity_index or get_shared_entity_index()
         self.value_index = value_index or get_shared_value_index()
-
-    def validate_and_fix_plan(self, plan: dict, skeleton_locked_fields: set | None = None) -> dict:
-        """Validate and fix a plan dict.
-
-        Args:
-            plan: The plan dict from LLM or skeleton builder.
-            skeleton_locked_fields: Set of field names that must NOT be
-                overwritten (e.g. {"operation", "tables", "aggregations"}).
-        """
-        if not isinstance(plan, dict):
-            raise ValidationError("Planner response is not an object.")
-        fixed = dict(plan)
-
-        # Preserve skeleton-locked fields
-        skeleton_locked = skeleton_locked_fields or set()
-        original_tool = fixed.get("tool")
-        original_tables = list(fixed.get("tables") or [])
-        original_aggregations = list(fixed.get("aggregations") or [])
-        original_select = list(fixed.get("select") or [])
-        original_group_by = list(fixed.get("group_by") or [])
-
-        tool = (fixed.get("tool") or fixed.get("task_type") or "").strip()
-        tool = self.TOOL_ALIASES.get(tool, tool)
-        if tool:
-            fixed["tool"] = tool
-        fixed["tables"] = list(fixed.get("tables") or [])
-        fixed["tables"] = [str(table).strip().lower() for table in fixed["tables"] if str(table).strip()]
-        fixed["tables"] = [table for table in fixed["tables"] if table in VALID_TABLES]
-        fixed["filters"] = list(fixed.get("filters") or [])
-        fixed["select"] = list(fixed.get("select") or [])
-        fixed["aggregations"] = list(fixed.get("aggregations") or [])
-        fixed["group_by"] = list(fixed.get("group_by") or [])
-        fixed["order_by"] = list(fixed.get("order_by") or [])
-        fixed["limit"] = int(fixed.get("limit") or 50)
-
-        # Restore skeleton-locked fields
-        if "tables" in skeleton_locked and original_tables:
-            fixed["tables"] = original_tables
-        if "aggregations" in skeleton_locked and original_aggregations:
-            fixed["aggregations"] = original_aggregations
-        if "select" in skeleton_locked and original_select:
-            fixed["select"] = original_select
-        if "group_by" in skeleton_locked and original_group_by:
-            fixed["group_by"] = original_group_by
-
-        if fixed.get("tool") == "sql_query" and fixed.get("tables"):
-            fixed = self._canonicalize_sql_plan(fixed)
-        return fixed
 
     def _canonicalize_sql_plan(self, plan: dict) -> dict:
         tables = plan.get("tables") or []

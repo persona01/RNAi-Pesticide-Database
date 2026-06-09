@@ -565,7 +565,7 @@ class CapabilityRouter:
         """Compatibility route for database sub-capabilities.
 
         Use decide() for top-level SQL-vs-answer routing. This method preserves
-        existing skeleton-builder behavior after database_query has been chosen.
+        existing database-query behavior after database_query has been chosen.
         """
         hints = {} if hints is None else hints
         frame = None

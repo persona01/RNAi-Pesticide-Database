@@ -6,7 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -83,41 +83,70 @@ class AiAssistantResponseContractTests(unittest.TestCase):
         self.assertFalse(payload["has_data"])
 
     def test_multi_task_pipeline_accepts_conversation_history(self):
-        retriever = Mock(
-            extract_hints=Mock(return_value={
-                "table_hints": ["sigs"],
-                "entity_hints": {},
-                "value_mappings": [],
-                "schema_matches": [],
-            })
+        plan = {
+            "id": "p1",
+            "question": "first",
+            "dependency": "independent",
+            "tool": "sql_query",
+            "task_type": "list",
+            "tables": ["sigs"],
+            "filters": [],
+            "select": ["Target Gene"],
+            "group_by": [],
+            "aggregations": [],
+            "order_by": [],
+            "limit": 50,
+            "metadata": {},
+        }
+        ctx = SimpleNamespace(
+            query="Show one thing and then another.",
+            plan_generation_trace={
+                "planning_trace_version": 2,
+                "plan_type": "multi",
+                "validated_subplans": [plan],
+                "subplans": [plan],
+                "merge_plan": {"mode": "sections", "order": ["p1"]},
+            },
+            bound=None,
+            semantic_ir=None,
+            llm_plan=plan,
+            validated_plan=plan,
+            trusted_constraints={},
+            route_prior={},
+            validation_errors=[],
+            repair_attempted=False,
+            repair_status="",
+            repaired_plan=None,
+            rejected_llm_edits=[],
+            sql_compile_status={},
+            slot_fixes=[],
         )
-        validator = Mock()
-        executor = Mock()
+        executor = Mock(
+            execute=Mock(return_value=ToolResult(tool="sql_query", columns=["Target Gene"], rows=[{"Target Gene": "abc"}]))
+        )
         synthesizer = Mock()
-        skeleton_builder = Mock(
-            resolve_scope=Mock(return_value=SimpleNamespace(tables=["sigs"], reason="scope", provenance=[]))
+        synthesizer.synthesize_multi.return_value = {
+            "intent": "chat_qa",
+            "mode": "sql_result",
+            "content": "multi ok",
+            "markdown": "multi ok",
+            "sources": [],
+            "metadata": {"answer_mode": "multi_sql_result"},
+        }
+
+        response = ai_service._execute_planned_multi_task(
+            ctx=ctx,
+            executor=executor,
+            synthesizer=synthesizer,
+            result_normalizer=ai_service.ResultNormalizer(),
+            conversation_history=["prior turn"],
+            timings=ai_service._new_timings(),
         )
-        result_normalizer = Mock()
-        scheduler = Mock(execute_serial=Mock(side_effect=lambda ctx, *_args, **_kwargs: ctx))
-        decision = SimpleNamespace(capability="database_query", tables=["sigs"], confidence=1.0, reason="test", requires_sql=True)
 
-        with patch.object(ai_service._capability_router, "decide", return_value=decision):
-            response = ai_service._execute_multi_task(
-                query="Show one thing and then another.",
-                sub_questions=[SimpleNamespace(text="first"), SimpleNamespace(text="second")],
-                session_key="session-1",
-                retriever=retriever,
-                validator=validator,
-                executor=executor,
-                synthesizer=synthesizer,
-                skeleton_builder=skeleton_builder,
-                result_normalizer=result_normalizer,
-                scheduler=scheduler,
-                conversation_history=["prior turn"],
-            )
-
-        self.assertEqual("chat_qa", response["mode"])
-        self.assertIn("could not process", response["content"].lower())
+        self.assertEqual("sql_result", response["mode"])
+        self.assertTrue(response["metadata"]["multi_task"])
+        synthesizer.synthesize_multi.assert_called_once()
+        self.assertEqual(["prior turn"], synthesizer.synthesize_multi.call_args.kwargs["conversation_history"])
 
 
 if __name__ == "__main__":

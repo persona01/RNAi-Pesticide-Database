@@ -59,7 +59,7 @@ class PipelineContext:
 
     # ── LLM-First pipeline stages ─────────────────────────────────────
     query_genes: list[dict] = field(default_factory=list)     # Stage 5: GeneExtractor
-    llm_plan: dict | None = None                              # Stage 6: LlmPlanGenerator
+    llm_plan: dict | None = None                              # Stage 6: LLM plan proposal
     llm_plan_errors: list[str] = field(default_factory=list)  # Stage 6: errors
     validated_plan: dict | None = None                        # Stage 7: SlotValidator
     slot_fixes: list[dict] = field(default_factory=list)      # Stage 7: fixes applied
@@ -148,10 +148,10 @@ class PipelineContext:
             if cap == "database_query" and self.bound and not getattr(self.bound, "tables", None):
                 errors.append("bound.tables is empty for database_query")
 
-        elif stage == "pre_skeleton":
+        elif stage == "pre_plan_generation":
             req = getattr(self.decision, "requires_sql", False)
             if req and self.bound and not getattr(self.bound, "filters", None):
-                errors.append("FILTER LOSS: bound.filters not propagated to skeleton")
+                errors.append("FILTER LOSS: bound.filters not propagated to plan generation")
 
         elif stage == "pre_execution":
             if not self.validated_plan:

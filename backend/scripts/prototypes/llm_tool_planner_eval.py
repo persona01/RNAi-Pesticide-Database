@@ -71,7 +71,6 @@ class ToolImpactConfig:
     resolve_route_prior: bool = False
     resolve_semantic_ir: bool = False
     resolve_intent: bool = False
-    build_reference_plan: bool = False
     validate_plan_contract: bool = False
     repair: bool = False
 
@@ -222,14 +221,14 @@ class EvidencePackBuilder:
 
         needs_route = config.resolve_route_prior or config.resolve_semantic_ir or config.resolve_intent
         needs_semantic = config.resolve_semantic_ir or config.resolve_intent
-        if config.extract_evidence or config.bind_trusted_slots or needs_route or config.build_reference_plan:
+        if config.extract_evidence or config.bind_trusted_slots or needs_route:
             from services.hybrid_retriever import HybridRetriever
 
             hints = HybridRetriever().extract_hints(query)
             if config.extract_evidence:
                 evidence["retrieval_hints"] = _compact_hints(hints)
 
-        if needs_route or config.bind_trusted_slots or config.build_reference_plan:
+        if needs_route or config.bind_trusted_slots:
             from services.capability_router import CapabilityRouter
 
             capability = CapabilityRouter().decide(query, hints)
@@ -243,7 +242,7 @@ class EvidencePackBuilder:
                 evidence["semantic_ir"] = _semantic_ir_to_dict(semantic_ir)
                 hints["semantic_ir"] = semantic_ir
 
-        if config.bind_trusted_slots or config.build_reference_plan:
+        if config.bind_trusted_slots:
             from services.trusted_slot_binder import TrustedSlotBinder
 
             bound = TrustedSlotBinder().bind(query, hints, capability)
@@ -255,12 +254,6 @@ class EvidencePackBuilder:
                     "filters": _compact_trusted_filters((evidence.get("trusted_slots") or {}).get("filters") or []),
                     "compare_contract": (evidence.get("trusted_slots") or {}).get("compare_contract") or {},
                 }
-
-        if config.build_reference_plan:
-            from services.plan_skeleton_builder import PlanSkeletonBuilder
-
-            plan = PlanSkeletonBuilder().build(query, hints).to_plan_dict()
-            evidence["reference_plan"] = plan
 
         return evidence
 
@@ -481,25 +474,7 @@ class ToolImpactAblationRunner:
             repair_details: dict[str, Any] = {}
             if repair_mode != "off":
                 repair_errors = list(first_errors)
-                if repair_mode == "skeleton-adjudicate":
-                    skeleton_plan = _ensure_reference_plan(case, evidence)
-                    risk = _plan_conflict_risk(first_plan, skeleton_plan, trusted, first_errors)
-                    repair_details["skeleton_candidate"] = _skeleton_candidate(skeleton_plan, risk)
-                    repair_details["adjudication_risk"] = risk
-                    if skeleton_plan:
-                        evidence["reference_plan"] = skeleton_plan
-                        evidence["skeleton_candidate"] = repair_details["skeleton_candidate"]
-                    should_repair = bool(
-                        skeleton_plan
-                        and repair_details["skeleton_candidate"].get("status") == "eligible"
-                        and risk.get("risk_score", 0.0) >= 0.8
-                    )
-                    repair_errors = list(first_errors) + [
-                        {"code": code, "type": "plan_conflict", "path": ["adjudication"]}
-                        for code in risk.get("risk_codes", [])
-                    ]
-                else:
-                    should_repair = repair_mode == "always" or _should_repair(case, first_plan, first_errors, trusted)
+                should_repair = repair_mode == "always" or _should_repair(case, first_plan, first_errors, trusted)
                 if should_repair:
                     repair_attempted = True
                     repaired_raw = self.repair_adapter(case, config, evidence, first_plan, repair_errors)
@@ -568,7 +543,6 @@ class ToolImpactAblationRunner:
                 "extractable_plan": extractable_plan,
                 "raw_plan_empty": not extractable_plan,
                 "planner_failed": planner_failed,
-                "reference_plan": evidence.get("reference_plan") or {},
             }
         return case_result, first_pass_scores, repaired_scores
 
@@ -583,119 +557,6 @@ def _extract_sql_plan(raw: dict[str, Any]) -> dict[str, Any]:
     if raw.get("tool") in VALID_TOOLS:
         return raw
     return {}
-
-
-def _ensure_reference_plan(case: dict[str, Any], evidence: dict[str, Any]) -> dict[str, Any]:
-    if isinstance(evidence.get("reference_plan"), dict) and evidence["reference_plan"]:
-        return evidence["reference_plan"]
-    try:
-        from services.plan_skeleton_builder import PlanSkeletonBuilder
-
-        query = str(case.get("question") or evidence.get("query") or "")
-        plan = PlanSkeletonBuilder().build(query, {}).to_plan_dict()
-        evidence["reference_plan"] = plan
-        return plan
-    except Exception:
-        return {}
-
-
-def _skeleton_candidate(plan: dict[str, Any], risk: dict[str, Any]) -> dict[str, Any]:
-    status = "eligible" if _skeleton_eligible(plan) else "ineligible"
-    return {
-        "source": "skeleton",
-        "status": status,
-        "confidence": 0.72 if status == "eligible" else 0.0,
-        "confidence_reasons": _skeleton_confidence_reasons(plan),
-        "plan": plan,
-        "locked_fields": list((plan.get("metadata") or {}).get("locked_fields") or []),
-        "known_weaknesses": ["select may be broad", "rule may over-detect shape"],
-        "risk_score": risk.get("risk_score", 0.0),
-        "risk_codes": list(risk.get("risk_codes") or []),
-    }
-
-
-def _skeleton_eligible(plan: dict[str, Any]) -> bool:
-    if not isinstance(plan, dict) or not plan:
-        return False
-    if plan.get("tool") not in {"sql_query", "open_table", "clarify"}:
-        return False
-    if plan.get("task_type") in {"unknown", "clarify", "explain", "navigate"}:
-        return False
-    return bool(plan.get("tables") or plan.get("filters") or plan.get("group_by") or plan.get("aggregations"))
-
-
-def _skeleton_confidence_reasons(plan: dict[str, Any]) -> list[str]:
-    reasons = []
-    if plan.get("task_type") in HIGH_VALUE_SHAPES:
-        reasons.append(f"shape:{plan.get('task_type')}")
-    if plan.get("tables"):
-        reasons.append("tables_present")
-    if plan.get("filters"):
-        reasons.append("filters_present")
-    if plan.get("group_by") or plan.get("aggregations"):
-        reasons.append("aggregation_shape_present")
-    return reasons
-
-
-def _plan_conflict_risk(
-    llm_plan: dict[str, Any],
-    skeleton_plan: dict[str, Any],
-    trusted_filters: list[dict[str, Any]],
-    first_errors: list[dict[str, Any]],
-) -> dict[str, Any]:
-    risk = 0.0
-    codes: list[str] = []
-    fields: list[str] = []
-    if first_errors:
-        risk += 1.0
-        codes.append("hard_validator_error")
-
-    if not skeleton_plan:
-        return {"risk_score": round(risk, 4), "risk_codes": codes, "conflict_fields": fields}
-
-    if llm_plan.get("tool") != skeleton_plan.get("tool"):
-        risk += 0.8
-        codes.append("tool_conflict")
-        fields.append("tool")
-
-    llm_shape = str(llm_plan.get("task_type") or "")
-    skeleton_shape = str(skeleton_plan.get("task_type") or "")
-    if llm_shape != skeleton_shape and (llm_shape in HIGH_VALUE_SHAPES or skeleton_shape in HIGH_VALUE_SHAPES):
-        risk += 0.8
-        codes.append("shape_conflict")
-        fields.append("task_type")
-
-    if set(llm_plan.get("tables") or []) != set(skeleton_plan.get("tables") or []):
-        risk += 0.6
-        codes.append("table_conflict")
-        fields.append("tables")
-
-    for trusted in trusted_filters:
-        if not _contains_filter(list(llm_plan.get("filters") or []), trusted):
-            risk += 1.0
-            codes.append("trusted_filter_missing")
-            fields.append("filters")
-            break
-
-    if (
-        llm_shape == "list"
-        and (skeleton_plan.get("group_by") or skeleton_plan.get("aggregations"))
-        and skeleton_shape in HIGH_VALUE_SHAPES
-    ):
-        risk += 0.8
-        codes.append("aggregation_degraded_to_list")
-        fields.append("group_by")
-
-    if not codes and set(llm_plan.get("select") or []) != set(skeleton_plan.get("select") or []):
-        risk += 0.1
-        codes.append("select_only_diff")
-        fields.append("select")
-
-    return {
-        "risk_score": round(risk, 4),
-        "risk_codes": list(dict.fromkeys(codes)),
-        "conflict_fields": list(dict.fromkeys(fields)),
-    }
 
 
 def _should_repair(
@@ -950,8 +811,6 @@ def heuristic_repair_adapter(
     _validation_errors: list[dict[str, Any]],
 ) -> dict[str, Any]:
     repaired_plan = dict(first_plan or {})
-    if not repaired_plan and evidence.get("reference_plan"):
-        repaired_plan = dict(evidence.get("reference_plan") or {})
     return {"goal": repaired_plan.get("task_type", ""), "tool_chain": [], "sql_plan": repaired_plan, "confidence": 1.0}
 
 
@@ -979,7 +838,6 @@ You are the main planner. Evidence is context, not a forced answer.
 Preserve trusted_slots.filters exactly when generating SQL plans.
 Use hard_constraints_for_sql_only only when sql_plan.tool is sql_query. If hard_constraints_for_sql_only.tables_required is true, sql plans must include tables.
 Ignore those constraints for answer, open_table, and clarify.
-If reference_plan is present, use it as a suggestion only; disagree when query evidence supports another plan.
 Do not generate SQL text. Generate only the structured plan."""
 
 
@@ -993,7 +851,6 @@ def _build_live_planner_prompt(case: dict[str, Any], config: ToolImpactConfig, e
             "resolve_route_prior": config.resolve_route_prior,
             "resolve_semantic_ir": config.resolve_semantic_ir,
             "resolve_intent": config.resolve_intent,
-            "build_reference_plan": config.build_reference_plan,
         },
         "available_compose_tools": sorted(VALID_COMPOSE_TOOLS),
         "evidence_pack": evidence,
@@ -1003,7 +860,6 @@ def _build_live_planner_prompt(case: dict[str, Any], config: ToolImpactConfig, e
 
 _REPAIR_SYSTEM_PROMPT = """You are repairing an LLM-led SQL plan for an RNAi database assistant.
 Return ONLY JSON.
-When a skeleton_candidate is present, adjudicate field by field. Do not copy the whole skeleton plan.
 Return field_decisions for tool, task_type, tables, filters, group_by, aggregations, and order_by.
 Return final_plan with the repaired structured plan.
 Preserve user intent, trusted slots, and locked shape fields.
@@ -1027,13 +883,12 @@ def _build_live_repair_prompt(
             "resolve_route_prior": config.resolve_route_prior,
             "resolve_semantic_ir": config.resolve_semantic_ir,
             "resolve_intent": config.resolve_intent,
-            "build_reference_plan": config.build_reference_plan,
         },
         "available_compose_tools": sorted(VALID_COMPOSE_TOOLS),
         "evidence_pack": evidence,
         "first_pass_plan": first_plan,
         "validator_errors": validation_errors,
-        "repair_goal": "fix plan only; field-level adjudication when skeleton candidate exists; do not change user intent",
+        "repair_goal": "fix plan only; do not change user intent",
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
@@ -1116,8 +971,7 @@ def _default_configs() -> list[ToolImpactConfig]:
         ToolImpactConfig(name="semantic_ir_plus_slots", extract_evidence=True, bind_trusted_slots=True, resolve_semantic_ir=True),
         ToolImpactConfig(name="resolve_intent_full", extract_evidence=True, bind_trusted_slots=True, resolve_route_prior=True, resolve_semantic_ir=True),
         ToolImpactConfig(name="resolve_intent", extract_evidence=True, bind_trusted_slots=True, resolve_intent=True),
-        ToolImpactConfig(name="reference_plan", extract_evidence=True, bind_trusted_slots=True, resolve_intent=True, build_reference_plan=True),
-        ToolImpactConfig(name="validate_contract", extract_evidence=True, bind_trusted_slots=True, resolve_intent=True, build_reference_plan=True, validate_plan_contract=True),
+        ToolImpactConfig(name="validate_contract", extract_evidence=True, bind_trusted_slots=True, resolve_intent=True, validate_plan_contract=True),
     ]
     return configs
 
@@ -1294,7 +1148,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--configs", default="llm_only,semantic_ir_plus_slots,resolve_intent_full")
     parser.add_argument("--limit", type=int, default=10, help="Optional first N selected cases for smoke runs")
     parser.add_argument("--workers", type=int, default=16)
-    parser.add_argument("--repair-mode", default="off", choices=["off", "errors", "always", "skeleton-adjudicate"])
+    parser.add_argument("--repair-mode", default="off", choices=["off", "errors", "always"])
     parser.add_argument("--repeat", type=int, default=1, help="Number of repeated runs for stability evaluation")
     parser.add_argument("--no-write", action="store_true")
     parser.add_argument("--out", type=Path, default=None)

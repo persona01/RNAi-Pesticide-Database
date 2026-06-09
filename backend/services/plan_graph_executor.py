@@ -36,7 +36,7 @@ class PlanGraphExecutionResult:
 
 
 class PlanGraphExecutor:
-    """Execute implemented subplans without rebuilding skeletons."""
+    """Execute implemented subplans without rebuilding plans."""
 
     def __init__(self, executor=None, *, max_workers: int = 4):
         self.executor = executor

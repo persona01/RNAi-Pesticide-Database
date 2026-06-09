@@ -10,7 +10,10 @@ import sys
 import time
 
 import requests
-from sse_client import stream_ai_chat
+try:
+    from sse_client import stream_ai_chat
+except ImportError:
+    from scripts.sse_client import stream_ai_chat
 
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:5000").rstrip("/")
 PROXY_URL = os.getenv("PROXY_URL", "").rstrip("/")

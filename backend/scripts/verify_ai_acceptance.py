@@ -9,7 +9,10 @@ BACKEND_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(BACKEND_DIR)
 
 from runtime_env import load_backend_env
-from sse_client import stream_ai_chat
+try:
+    from sse_client import stream_ai_chat
+except ImportError:
+    from scripts.sse_client import stream_ai_chat
 
 
 CASES_PATH = os.path.join(SCRIPT_DIR, 'ai_acceptance_cases.json')

@@ -1,7 +1,7 @@
 """Hybrid RAG orchestrator for the RNAi database assistant.
-Multi-task pipeline:
-  user message → multi-task gate → decompose → build skeletons →
-  schedule → execute → collect results → unified synthesize → frontend
+
+PlanGenerationPipeline owns request planning, including single-vs-multi
+decomposition. Runtime execution dispatches validated plans only.
 """
 from __future__ import annotations
 import json
@@ -31,14 +31,8 @@ from .response_synthesizer import ResponseSynthesizer
 from .error_recovery_advisor import correction_response, build_database_context
 from .result_normalizer import ResultNormalizer
 from .tool_executor import ToolExecutor
-from .multi_task_decomposer import MultiTaskDecomposer
-from .subtask_scheduler import MultiTaskContext, SubTaskScheduler
-from .plan_skeleton_builder import PlanSkeletonBuilder
 from .trusted_slot_binder import TrustedSlotBinder
 from .gene_extractor import GeneExtractor
-from .llm_plan_generator import LlmPlanGenerator
-from .cross_validator import CrossValidator
-from .slot_validator import SlotValidator
 from .empty_result_recovery import EmptyResultRecovery
 from .pipeline_context import PipelineContext
 from .plan_generation_pipeline import PlanGenerationPipeline, SingleTaskPlanPipeline
@@ -54,17 +48,11 @@ _synthesizer = None
 _followup_summarizer = None
 _pending_store = PendingClarificationStore()
 log = logging.getLogger(__name__)
-_skeleton_builder = None
-_multi_task_decomposer = None
-_subtask_scheduler = None
 _result_normalizer = None
 _capability_router = CapabilityRouter()
 _slot_binder = TrustedSlotBinder()
 _analytic_intent_resolver = AnalyticIntentResolver()
 _gene_extractor = None
-_llm_plan_gen = None
-_cross_validator = None
-_slot_validator = None
 _empty_recovery = None
 _error_recovery_advisor = None
 _single_task_plan_pipeline = None
@@ -440,24 +428,6 @@ def _is_product_help_query(query: str) -> bool:
     if _has_navigation_language(query):
         return False
     return any(compact_text(term) in query_norm for term in _PRODUCT_HELP_TERMS)
-def _fallback_plan(query: str) -> dict | None:
-    lowered = query.lower()
-    count_intents = ("how many", "count", "数量", "多少")
-    if not any(token in lowered for token in count_intents):
-        return None
-    table = next((name for name in ("sigs", "higs", "migs", "vigs", "others") if name in lowered), None)
-    if not table:
-        return None
-    return {
-        "tool": "sql_query",
-        "tables": [table],
-        "filters": [],
-        "select": [],
-        "aggregations": [{"function": "COUNT", "column": "*", "alias": "count"}],
-        "group_by": [],
-        "order_by": [],
-        "limit": 1,
-    }
 def _is_continue_query(query: str) -> bool:
     normalized = re.sub(r"\s+", "", str(query or "").strip().lower())
     return normalized in {"继续", "continue", "goon", "proceed", "next"} or normalized.endswith("继续")
@@ -574,21 +544,6 @@ def _attach_followup_questions(response: dict, question: str, context: dict | No
         response["followup_questions"] = result["followup_questions"]
     return response
 
-def _fallback_sql_plan_from_skeleton(query: str, hints: dict, skeleton_builder, ctx: PipelineContext) -> dict | None:
-    try:
-        skeleton = skeleton_builder.build(query, hints, ctx=ctx)
-        plan = skeleton.to_plan_dict()
-    except Exception:
-        log.warning("[ai_service] deterministic fallback plan failed", exc_info=True)
-        return None
-    if plan.get("tool") not in {"sql_query", "answer"}:
-        return None
-    metadata = dict(plan.get("metadata") or {})
-    metadata["planner_fallback"] = "deterministic_skeleton"
-    metadata["planner_errors"] = list(ctx.llm_plan_errors or [])
-    plan["metadata"] = metadata
-    return plan
-
 def _call_answer_llm(query: str, context: dict) -> str:
     key, base, model = _api_config()
     if not key:
@@ -619,7 +574,7 @@ def _call_answer_llm(query: str, context: dict) -> str:
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip()
 def _components():
-    global _retriever, _validator, _executor, _synthesizer, _skeleton_builder, _multi_task_decomposer, _subtask_scheduler, _result_normalizer, _gene_extractor, _llm_plan_gen, _cross_validator, _slot_validator, _empty_recovery, _single_task_plan_pipeline, _plan_graph_executor
+    global _retriever, _validator, _executor, _synthesizer, _result_normalizer, _gene_extractor, _empty_recovery, _single_task_plan_pipeline, _plan_graph_executor
     schema_index = get_shared_schema_index()
     entity_index = get_shared_entity_index()
     value_index = get_shared_value_index()
@@ -636,24 +591,7 @@ def _components():
     _executor = _executor or ToolExecutor()
     _synthesizer = _synthesizer or ResponseSynthesizer()
     _result_normalizer = _result_normalizer or ResultNormalizer()
-    _skeleton_builder = _skeleton_builder or PlanSkeletonBuilder(
-        schema_index=schema_index,
-        entity_index=entity_index,
-        value_index=value_index,
-    )
-    _multi_task_decomposer = _multi_task_decomposer or MultiTaskDecomposer()
-    _subtask_scheduler = _subtask_scheduler or SubTaskScheduler(
-        skeleton_builder=_skeleton_builder,
-        validator=_validator,
-        executor=_executor,
-    )
     _gene_extractor = _gene_extractor or GeneExtractor()
-    _llm_plan_gen = _llm_plan_gen or LlmPlanGenerator()
-    _cross_validator = _cross_validator or CrossValidator()
-    _slot_validator = _slot_validator or SlotValidator(
-        schema_index=schema_index,
-        entity_index=entity_index,
-    )
     _empty_recovery = _empty_recovery or EmptyResultRecovery(
         executor=_executor,
         error_recovery=_synthesizer._error_recovery,
@@ -665,35 +603,78 @@ def _components():
         _validator,
         _executor,
         _synthesizer,
-        _skeleton_builder,
-        _multi_task_decomposer,
-        _subtask_scheduler,
         _result_normalizer,
         _gene_extractor,
-        _llm_plan_gen,
-        _cross_validator,
-        _slot_validator,
         _empty_recovery,
+        _single_task_plan_pipeline,
+        _plan_graph_executor,
     )
 
 
 def _unpack_components(components):
-    """Accept both the current 13-item tuple and older 8-item test doubles."""
-    if len(components) == 13:
+    """Accept current component tuple and older test doubles."""
+    if len(components) == 9:
         return components
-    if len(components) == 8:
-        retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer = components
+    if len(components) == 11:
+        (
+            retriever,
+            validator,
+            executor,
+            synthesizer,
+            result_normalizer,
+            gene_extractor,
+            _old_cross_validator,
+            _old_slot_validator,
+            empty_recovery,
+            plan_pipeline,
+            graph_executor,
+        ) = components
         return (
             retriever,
             validator,
             executor,
             synthesizer,
-            skeleton_builder,
-            decomposer,
-            scheduler,
             result_normalizer,
+            gene_extractor,
+            empty_recovery,
+            plan_pipeline,
+            graph_executor,
+        )
+    if len(components) == 13:
+        (
+            retriever,
+            validator,
+            executor,
+            synthesizer,
+            _old_component_5,
+            _old_component_6,
+            _old_component_7,
+            result_normalizer,
+            gene_extractor,
+            _old_component_10,
+            _old_cross_validator,
+            _old_slot_validator,
+            empty_recovery,
+        ) = components
+        return (
+            retriever,
+            validator,
+            executor,
+            synthesizer,
+            result_normalizer,
+            gene_extractor,
+            empty_recovery,
             None,
             None,
+        )
+    if len(components) == 8:
+        retriever, validator, executor, synthesizer, _old_component_5, _old_component_6, _old_component_7, result_normalizer = components
+        return (
+            retriever,
+            validator,
+            executor,
+            synthesizer,
+            result_normalizer,
             None,
             None,
             None,
@@ -742,9 +723,8 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False):
     yield {"type": "status", "status": "Analyzing question", "detail": "Checking intent and preparing retrieval."}
 
     (
-        retriever, validator, executor, synthesizer, skeleton_builder,
-        decomposer, scheduler, result_normalizer, gene_extractor,
-        llm_plan_gen, cross_validator, slot_validator, empty_recovery,
+        retriever, validator, executor, synthesizer, result_normalizer,
+        gene_extractor, empty_recovery, _plan_pipeline, _request_graph_executor,
     ) = _unpack_components(_components())
 
     try:
@@ -754,7 +734,7 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False):
             yielded_any = False
             for event in _handle_pending_clarification_stream(
                 query, pending, session_key, retriever, validator,
-                executor, synthesizer, skeleton_builder, timings=timings,
+                executor, synthesizer, result_normalizer, timings=timings,
             ):
                 yielded_any = True
                 yield event
@@ -810,55 +790,18 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False):
             yield {"type": "result", "data": response}
             return
 
-        # -- Phase 1: Multi-task gate --
-        if decomposer.is_multi_task(query):
-            sub_questions = decomposer.decompose(query)
-            if len(sub_questions) > 1:
-                yield {"type": "status", "status": "Decomposing question", "detail": f"Splitting into {len(sub_questions)} sub-tasks."}
-                unified = _execute_unified_multi_task(
-                    query=query, sub_questions=sub_questions, session_key=session_key,
-                    retriever=retriever, executor=executor, synthesizer=synthesizer,
-                    result_normalizer=result_normalizer, conversation_history=conversation_history,
-                    timings=timings, plan_only=plan_only,
-                )
-                if unified:
-                    yield {"type": "content", "content": unified.get("markdown") or unified.get("content", "")}
-                    yield {"type": "result", "data": _attach_timings(unified, timings, total_start)}
-                    return
-                result = _execute_multi_task(
-                    query=query, sub_questions=sub_questions, session_key=session_key,
-                    retriever=retriever, validator=validator, executor=executor,
-                    synthesizer=synthesizer, skeleton_builder=skeleton_builder,
-                    result_normalizer=result_normalizer, scheduler=scheduler,
-                    conversation_history=conversation_history, timings=timings,
-                )
-                yield {"type": "content", "content": result.get("markdown") or result.get("content", "")}
-                yield {"type": "result", "data": _attach_timings(result, timings, total_start)}
-                return
-
-        # -- Phase 2: Single-task pipeline --
+        # -- Unified request planning pipeline --
         yield {"type": "status", "status": "Routing request", "detail": "Determining the best capability for your question."}
         for event in _execute_single_task_stream(
             query=query, session_key=session_key,
             retriever=retriever, validator=validator, executor=executor,
-            synthesizer=synthesizer, skeleton_builder=skeleton_builder,
+            synthesizer=synthesizer, result_normalizer=result_normalizer,
             conversation_history=conversation_history, timings=timings,
             plan_only=plan_only,
         ):
             yield event
 
     except ValidationError as exc:
-        fallback_plan = _fallback_plan(query)
-        if fallback_plan:
-            try:
-                fallback_plan = validator.validate_and_fix_plan(fallback_plan)
-                validator.validate(fallback_plan)
-                resp = synthesizer.synthesize(fallback_plan, executor.execute(fallback_plan), query, conversation_history=conversation_history)
-                yield {"type": "content", "content": resp.get("markdown") or resp.get("content", "")}
-                yield {"type": "result", "data": resp}
-                return
-            except Exception:
-                log.warning("[ai_service] fallback plan failed", exc_info=True)
         err = _attach_timings({
             "intent": "chat_qa", "mode": "error",
             "content": "I could not build a valid database query for this request.",
@@ -883,7 +826,7 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False):
 
 def _execute_single_task_stream(
     query, session_key, retriever, validator, executor, synthesizer,
-    skeleton_builder, selected_entity=None, forced_capability=None,
+    result_normalizer, selected_entity=None, forced_capability=None,
     conversation_history=None, timings=None, plan_only=False,
 ):
     """Generator version of _execute_single_task that yields SSE events."""
@@ -973,14 +916,7 @@ def _execute_single_task_stream(
         log.warning("[ai_service] streaming gene extraction failed", exc_info=True)
     _record_timing(timings, "retrieval", semantic_start)
 
-    skeleton_start = time.perf_counter()
-    try:
-        skeleton = skeleton_builder.build(query, ctx.to_hints())
-    except Exception:
-        skeleton = None
-    _record_timing(timings, "retrieval", skeleton_start)
-
-    _run_single_task_planning_with_fallback(ctx, hints, skeleton_builder, timings)
+    _run_request_planning(ctx, hints, timings)
 
     if ctx.llm_plan:
         plan_summary = _plan_summary_from_plan(ctx.llm_plan)
@@ -994,6 +930,24 @@ def _execute_single_task_stream(
         response = _validation_error_response(query, ctx, timings, "LLM plan generation failed")
         yield {"type": "error", "content": response.get("content", "")}
         yield {"type": "result", "data": response}
+        return
+
+    if (getattr(ctx, "plan_generation_trace", {}) or {}).get("plan_type") == "multi":
+        response = _execute_planned_multi_task(
+            ctx=ctx,
+            executor=executor,
+            synthesizer=synthesizer,
+            result_normalizer=result_normalizer,
+            conversation_history=conversation_history,
+            timings=timings,
+        )
+        if response:
+            yield {"type": "content", "content": response.get("markdown") or response.get("content", "")}
+            yield {"type": "result", "data": response}
+            return
+        err = _validation_error_response(query, ctx, timings, "Multi-plan generation produced no executable subplans.")
+        yield {"type": "error", "content": err.get("content", "")}
+        yield {"type": "result", "data": err}
         return
 
     if ctx.llm_plan.get("tool") == "answer":
@@ -1029,20 +983,8 @@ def _execute_single_task_stream(
         yield {"type": "result", "data": _attach_timings(response, timings)}
         return
 
-    if (getattr(ctx, "plan_generation_trace", {}) or {}).get("planner_source") != "prototype_v1":
-        # Stage 7a: Cross-validate
-        yield {"type": "status", "status": "Validating plan", "detail": "Cross-validating gene/pest constraints."}
-        retrieval_start = time.perf_counter()
-        _cross_validator.validate(ctx)
-        _record_timing(timings, "retrieval", retrieval_start)
-
-        # Stage 7b: Slot-level validation
-        retrieval_start = time.perf_counter()
-        _slot_validator.validate_and_fix(ctx)
-        _record_timing(timings, "retrieval", retrieval_start)
-
     if not ctx.validated_plan:
-        err = _validation_error_response(query, ctx, timings, "SlotValidator produced no valid plan.")
+        err = _validation_error_response(query, ctx, timings, "Planner produced no valid plan.")
         yield {"type": "error", "content": err.get("content", "")}
         yield {"type": "result", "data": err}
         return
@@ -1090,7 +1032,7 @@ def _execute_single_task_stream(
 
 
 def _handle_pending_clarification_stream(
-    query, pending, session_key, retriever, validator, executor, synthesizer, skeleton_builder, timings=None
+    query, pending, session_key, retriever, validator, executor, synthesizer, result_normalizer, timings=None
 ):
     """Generator version of _handle_pending_clarification. Yields events for resolved clarification."""
     choice = _match_clarification_choice(query, pending)
@@ -1100,13 +1042,13 @@ def _handle_pending_clarification_stream(
         if getattr(pending, "clarification_type", "slot") == "capability":
             yield from _execute_single_task_stream(
                 pending.original_query, session_key, retriever, validator,
-                executor, synthesizer, skeleton_builder,
+                executor, synthesizer, result_normalizer,
                 forced_capability=choice_value, timings=timings,
             )
         else:
             yield from _execute_single_task_stream(
                 pending.original_query, session_key, retriever, validator,
-                executor, synthesizer, skeleton_builder,
+                executor, synthesizer, result_normalizer,
                 selected_entity=choice, timings=timings,
             )
         return
@@ -1131,13 +1073,12 @@ def _handle_pending_clarification_stream(
     # None means continue normal flow - no yield
 
 
-def _run_single_task_planning_with_fallback(
+def _run_request_planning(
     ctx: PipelineContext,
     hints: dict,
-    skeleton_builder,
     timings: dict | None,
 ) -> None:
-    """Run prototype_v1 single-task planning, then legacy planner on hard failure."""
+    """Run LLM tool-plan pipeline. No legacy runtime fallback."""
     global _single_task_plan_pipeline
     _single_task_plan_pipeline = _single_task_plan_pipeline or SingleTaskPlanPipeline()
     llm_start = time.perf_counter()
@@ -1146,157 +1087,79 @@ def _run_single_task_planning_with_fallback(
     if result.success:
         return
 
-    prototype_failure = result.failure_reason or "prototype_v1_failed"
-    ctx.llm_plan_errors.append(f"prototype_v1_failed:{prototype_failure}")
+    failure = result.failure_reason or "llm_tool_plan_failed"
+    ctx.llm_plan_errors.append(f"llm_tool_plan_failed:{failure}")
     ctx.llm_plan = None
     ctx.validated_plan = None
-    ctx.validation_errors = []
-
-    _llm_plan_gen.generate(ctx)
-    if not ctx.llm_plan:
-        ctx.llm_plan = _fallback_sql_plan_from_skeleton(ctx.query, hints, skeleton_builder, ctx)
-        if not ctx.llm_plan:
-            ctx.plan_generation_trace = {
-                "planner_source": "legacy_fallback",
-                "new_planner_failure_reason": prototype_failure,
-                "legacy_failure_reason": "; ".join(ctx.llm_plan_errors or ["unknown"]),
-            }
-            return
-    else:
-        try:
-            skeleton_hints = ctx.to_hints()
-            skeleton_hints["semantic_ir"] = None
-            skeleton = skeleton_builder.build(ctx.query, skeleton_hints)
-            merged_plan = skeleton.merge_llm_plan(ctx.llm_plan) if hasattr(skeleton, "merge_llm_plan") else None
-            if isinstance(merged_plan, dict):
-                ctx.llm_plan = merged_plan
-        except Exception:
-            log.warning("[ai_service] deterministic plan lock merge failed", exc_info=True)
-
-    ctx.validation_errors = _plan_transaction_errors(ctx)
-    repairable_errors = [
-        error for error in ctx.validation_errors
-        if error.get("type") in {"plan_conflict", "missing_trusted_constraint"}
-    ]
-    if repairable_errors:
-        if os.environ.get("ENABLE_LLM_PLAN_REPAIR", "").lower() in {"1", "true", "yes"}:
-            ctx.repair_attempted = True
-            repaired_plan = _llm_plan_gen.repair(ctx, repairable_errors)
-            if isinstance(repaired_plan, dict) and repaired_plan:
-                ctx.llm_plan = repaired_plan
-                ctx.repair_status = "repaired"
-                ctx.validation_errors = _plan_transaction_errors(ctx)
-            else:
-                ctx.repair_status = "repair_failed"
-        else:
-            ctx.repair_status = "disabled"
+    ctx.validation_errors = list(getattr(ctx, "validation_errors", None) or getattr(result, "contract_errors", None) or [])
+    ctx.repair_attempted = False
+    ctx.repair_status = "not_applicable"
     ctx.plan_generation_trace = {
         **dict(getattr(ctx, "plan_generation_trace", None) or {}),
-        "planner_source": "legacy_fallback",
-        "new_planner_failure_reason": prototype_failure,
+        "planner_source": getattr(result, "planner_source", "llm_tool_plan_v1"),
+        "failure_reason": failure,
     }
 
 
-
-def _execute_multi_task(
-    query,
-    sub_questions,
-    session_key,
-    retriever,
-    validator,
+def _execute_planned_multi_task(
+    *,
+    ctx: PipelineContext,
     executor,
     synthesizer,
-    skeleton_builder,
     result_normalizer,
-    scheduler,
     conversation_history=None,
     timings=None,
-) -> dict:
-    """Multi-task pipeline: decompose, schedule, execute, unify."""
-    ctx = MultiTaskContext(
-        original_query=query,
-        sub_questions=sub_questions,
-        session_key=session_key,
-        conversation_history=conversation_history,
-    )
-    route_start = time.perf_counter()
-    hints = retriever.extract_hints(query)
-    capability_decision = _capability_router.decide(query, hints)
-    intent = _intent_for_decision(capability_decision)
-    _record_timing(timings, "route", route_start)
-    retrieval_start = time.perf_counter()
-    hints["capability_decision"] = capability_decision
-    resolved_scope = skeleton_builder.resolve_scope(query, hints)
-    _record_timing(timings, "retrieval", retrieval_start)
-    ctx.shared_scope = {
-        "table_hints": resolved_scope.tables or hints.get("table_hints", []),
-        "entity_hints": hints.get("entity_hints", {}),
-        "value_mappings": hints.get("value_mappings", []),
-        "schema_matches": hints.get("schema_matches", []),
-        "scope_reason": resolved_scope.reason,
-        "scope_provenance": resolved_scope.provenance,
-    }
-    def build_skeleton_fn(q: str, h: dict) -> "PlanSkeleton":
-        merged_hints = {**ctx.shared_scope, **h}
-        merged_hints["semantic_ir"] = _analytic_intent_resolver.resolve(q, merged_hints)
-        return skeleton_builder.build(q, merged_hints)
-    def execute_plan_fn(plan: dict):
-        db_start = time.perf_counter()
-        result = executor.execute(plan)
-        _record_timing(timings, "db", db_start)
-        return result
-    ctx = scheduler.execute_serial(ctx, build_skeleton_fn, execute_plan_fn)
-    synth_start = time.perf_counter()
-    response = _unify_multi_task_results(ctx, synthesizer, result_normalizer)
-    _record_timing(timings, "synthesis", synth_start)
-    plan_summary = {}
-    for result in ctx.results:
-        if result.plan:
-            plan_summary = _plan_summary_from_plan(result.plan)
-            break
-    response = _response_pipeline_metadata(
-        response=response,
-        last_stage="multi_task",
-        status="success",
-        plan_summary=plan_summary,
-    )
-    return _attach_timings(response, timings)
-def _unify_multi_task_results(ctx: MultiTaskContext, synthesizer, result_normalizer) -> dict:
-    """Merge multi-task results into a single unified response."""
-    payloads = []
-    for result in ctx.results:
-        payloads.append(
-            {
-                "question": result.subquestion.text,
-                "plan": result.plan or {},
-                "tool_result": result.execution_result,
-                "status": result.status,
-                "error": result.error,
-            }
-        )
-    if not payloads:
-        response = {
-            "intent": "chat_qa",
-            "mode": "chat_qa",
-            "content": "I could not process any of your questions.",
-            "sources": [],
-        }
-        return _attach_followup_questions(
-            response,
-            ctx.original_query,
-            {"multi_task": True, "subtask_count": len(ctx.sub_questions), "sub_questions": [item.text for item in ctx.sub_questions]},
-        )
+) -> dict | None:
+    """Execute validated multi-plan subplans produced by PlanGenerationPipeline."""
+    trace = dict(getattr(ctx, "plan_generation_trace", None) or {})
+    subplans = list(trace.get("validated_subplans") or trace.get("implemented_subplans") or [])
+    if not subplans:
+        return None
+
+    global _plan_graph_executor
+    _plan_graph_executor = _plan_graph_executor or PlanGraphExecutor(executor, max_workers=4)
+
+    db_start = time.perf_counter()
+    graph_results = _plan_graph_executor.execute(subplans)
+    _record_timing(timings, "db", db_start)
+
+    payloads = [item.to_normalizer_payload() for item in graph_results]
     normalized = result_normalizer.normalize_multi(payloads)
-    response = synthesizer.synthesize_multi(normalized, conversation_history=ctx.conversation_history)
+
+    synth_start = time.perf_counter()
+    response = synthesizer.synthesize_multi(normalized, conversation_history=conversation_history)
+    _record_timing(timings, "synthesis", synth_start)
+
     response.setdefault("metadata", {})
     response["metadata"].update(
         {
             "multi_task": True,
-            "subtask_count": normalized.get("subtask_count", len(ctx.sub_questions)),
+            "subtask_count": normalized.get("subtask_count", len(subplans)),
             "success_count": normalized.get("success_count", 0),
             "failed_count": normalized.get("failed_count", 0),
             "row_count": normalized.get("row_count", 0),
         }
     )
-    return response
+    ctx.plan_generation_trace = {
+        **trace,
+        "executor_source": "plan_graph_executor",
+        "graph_results": [
+            {
+                "subplan_id": item.subplan_id,
+                "status": item.status,
+                "error": item.error,
+                "row_count": item.row_count,
+                "sql_compile_status": item.sql_compile_status,
+            }
+            for item in graph_results
+        ],
+    }
+    response = _response_pipeline_metadata(
+        response=response,
+        last_stage="plan_graph_executor",
+        status="success",
+        ctx=ctx,
+        plan_summary=_plan_summary_from_plan(subplans[0] if subplans else None),
+    )
+    return _attach_timings(response, timings)
 
