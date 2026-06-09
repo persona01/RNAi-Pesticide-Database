@@ -68,6 +68,16 @@ def _shared_hints():
     }
 
 
+
+
+def _collect_stream_result(*args, **kwargs):
+    """Collect the final result from _execute_single_task_stream."""
+    result = None
+    for event in ai_service._execute_single_task_stream(*args, **kwargs):
+        if event.get("type") == "result":
+            result = event.get("data")
+    return result
+
 class ScopePlanningTests(unittest.TestCase):
     def setUp(self):
         self.builder = PlanSkeletonBuilder(entity_index=_EntityMarker(), value_index=object())
@@ -586,7 +596,7 @@ class ScopePlanningTests(unittest.TestCase):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
              patch("services.ai_service._fallback_plan", return_value=None), \
-             patch("services.ai_service._execute_single_task", side_effect=ValidationError("Plan contains invalid or missing tables.")):
+             patch("services.ai_service._execute_single_task_stream", side_effect=lambda *a, **k: (_ for _ in ()).throw(ValidationError("Plan contains invalid or missing tables."))):
             response = get_ai_response([{"content": "How many SIGS records are there?"}])
         self.assertEqual("error", response["mode"])
         self.assertEqual("invalid_query_plan", response["error_code"])
@@ -622,7 +632,7 @@ class ScopePlanningTests(unittest.TestCase):
              patch.object(ai_service, "_cross_validator", Mock(validate=Mock(return_value=None))), \
              patch.object(ai_service, "_slot_validator", Mock(validate_and_fix=Mock(side_effect=lambda ctx: setattr(ctx, "validated_plan", ctx.llm_plan)))), \
              patch.object(ai_service, "_empty_recovery", Mock(recover=Mock(return_value=False))):
-            actual = ai_service._execute_single_task(
+            actual = _collect_stream_result(
                 query="How many records are in SIGS?",
                 session_key="test",
                 retriever=Mock(extract_hints=Mock(return_value={"table_hints": ["sigs"], "entity_hints": {}, "value_mappings": [], "schema_matches": []})),
@@ -650,7 +660,7 @@ class ScopePlanningTests(unittest.TestCase):
              patch.object(ai_service, "_gene_extractor", Mock(extract=Mock(return_value=None))), \
              patch.object(ai_service, "_llm_plan_gen", Mock(generate=Mock(side_effect=answer_plan))), \
              patch.object(ai_service, "_get_followup_summarizer", return_value=Mock(generate_followup_questions=Mock(return_value={"followup_questions": []}))):
-            response = ai_service._execute_single_task(
+            response = _collect_stream_result(
                 query="What is this database about?",
                 session_key="test",
                 retriever=Mock(extract_hints=Mock(return_value={"table_hints": [], "entity_hints": {}, "value_mappings": [], "schema_matches": []})),
@@ -711,7 +721,7 @@ class ScopePlanningTests(unittest.TestCase):
 
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
-             patch("services.ai_service._execute_single_task", side_effect=RuntimeError("boom")):
+             patch("services.ai_service._execute_single_task_stream", side_effect=lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom"))):
             response = get_ai_response([{"content": "How many SIGS records are there?"}])
 
         self.assertEqual("error", response["mode"])

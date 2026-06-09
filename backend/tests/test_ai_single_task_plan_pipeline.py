@@ -14,6 +14,16 @@ from services import ai_service  # noqa: E402
 from services.tool_executor import ToolResult  # noqa: E402
 
 
+
+
+def _collect_stream_result(*args, **kwargs):
+    """Collect the final result from _execute_single_task_stream."""
+    result = None
+    for event in ai_service._execute_single_task_stream(*args, **kwargs):
+        if event.get("type") == "result":
+            result = event.get("data")
+    return result
+
 class FakeRetriever:
     def extract_hints(self, _query):
         return {"table_hints": ["higs"], "schema_matches": [], "entity_hints": {}}
@@ -195,7 +205,7 @@ class AiSingleTaskPlanPipelineTests(unittest.TestCase):
     def test_execute_single_task_uses_prototype_pipeline(self):
         patches = self._patch_common(FakePrototypePipeline(success=True))
         with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9]:
-            response = ai_service._execute_single_task(
+            response = _collect_stream_result(
                 query="List HIGS records.",
                 session_key="test",
                 retriever=FakeRetriever(),
@@ -214,7 +224,7 @@ class AiSingleTaskPlanPipelineTests(unittest.TestCase):
     def test_execute_single_task_falls_back_to_legacy_on_prototype_failure(self):
         patches = self._patch_common(FakePrototypePipeline(success=False))
         with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9]:
-            response = ai_service._execute_single_task(
+            response = _collect_stream_result(
                 query="List HIGS records.",
                 session_key="test",
                 retriever=FakeRetriever(),

@@ -32,6 +32,13 @@ def _components():
     )
 
 
+def _stream_result(response_dict):
+    """Helper: returns a generator that yields a single result event."""
+    def _gen(*args, **kwargs):
+        yield {"type": "result", "data": response_dict}
+    return _gen
+
+
 class ClarificationPendingTests(unittest.TestCase):
     def setUp(self):
         ai_service._pending_store = PendingClarificationStore()
@@ -61,13 +68,13 @@ class ClarificationPendingTests(unittest.TestCase):
         }
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()), \
-             patch("services.ai_service._execute_single_task", return_value=resumed) as execute_single:
+             patch("services.ai_service._execute_single_task_stream", side_effect=_stream_result(resumed)) as execute_stream:
             response = get_ai_response([{"role": "user", "content": "database_query"}], "session-a")
 
         self.assertEqual(resumed, response)
-        _, kwargs = execute_single.call_args
+        _, kwargs = execute_stream.call_args
         self.assertEqual("database_query", kwargs["forced_capability"])
-        self.assertEqual("SIGS", execute_single.call_args.args[0])
+        self.assertEqual("SIGS", execute_stream.call_args.args[0])
 
     def test_pending_state_is_session_scoped(self):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
@@ -76,10 +83,10 @@ class ClarificationPendingTests(unittest.TestCase):
 
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()), \
-             patch("services.ai_service._execute_single_task", return_value={"mode": "answer"}) as execute_single:
+             patch("services.ai_service._execute_single_task_stream", side_effect=_stream_result({"mode": "answer"})) as execute_stream:
             get_ai_response([{"role": "user", "content": "database_query"}], "session-b")
 
-        _, kwargs = execute_single.call_args
+        _, kwargs = execute_stream.call_args
         self.assertIsNone(kwargs.get("forced_capability"))
 
     def test_expired_or_missing_pending_choice_returns_clarification_expired(self):

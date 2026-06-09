@@ -896,7 +896,7 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False):
 def _execute_single_task_stream(
     query, session_key, retriever, validator, executor, synthesizer,
     skeleton_builder, selected_entity=None, forced_capability=None,
-    conversation_history=None, timings=None,
+    conversation_history=None, timings=None, plan_only=False,
 ):
     """Generator version of _execute_single_task that yields SSE events."""
     route_start = time.perf_counter()
