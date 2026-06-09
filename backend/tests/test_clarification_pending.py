@@ -10,8 +10,17 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
 from services import ai_service
-from services.ai_service import get_ai_response
+from services import ai_service
 from services.pending_clarification_store import PendingClarificationStore
+
+def _get_ai_response(messages, session_key="default", plan_only=False):
+    """Collect final result from run_ai_pipeline (replaces deleted get_ai_response)."""
+    result = None
+    for event in ai_service.run_ai_pipeline(messages, session_key, plan_only):
+        if event.get("type") == "result":
+            result = event.get("data")
+    return result or {"intent": "chat_qa", "mode": "error", "content": "No response generated.", "sources": []}
+
 
 
 def _components():
@@ -46,7 +55,7 @@ class ClarificationPendingTests(unittest.TestCase):
     def test_ambiguous_capability_returns_structured_options(self):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()):
-            response = get_ai_response([{"role": "user", "content": "SIGS"}], "session-a")
+            response = _get_ai_response([{"role": "user", "content": "SIGS"}], "session-a")
 
         self.assertEqual("clarify", response["mode"])
         self.assertEqual("capability", response["clarification_type"])
@@ -58,7 +67,7 @@ class ClarificationPendingTests(unittest.TestCase):
     def test_capability_choice_resumes_original_query_with_forced_database_route(self):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()):
-            get_ai_response([{"role": "user", "content": "SIGS"}], "session-a")
+            _get_ai_response([{"role": "user", "content": "SIGS"}], "session-a")
 
         resumed = {
             "intent": "answer",
@@ -69,7 +78,7 @@ class ClarificationPendingTests(unittest.TestCase):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()), \
              patch("services.ai_service._execute_single_task_stream", side_effect=_stream_result(resumed)) as execute_stream:
-            response = get_ai_response([{"role": "user", "content": "database_query"}], "session-a")
+            response = _get_ai_response([{"role": "user", "content": "database_query"}], "session-a")
 
         self.assertEqual(resumed, response)
         _, kwargs = execute_stream.call_args
@@ -79,12 +88,12 @@ class ClarificationPendingTests(unittest.TestCase):
     def test_pending_state_is_session_scoped(self):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()):
-            get_ai_response([{"role": "user", "content": "SIGS"}], "session-a")
+            _get_ai_response([{"role": "user", "content": "SIGS"}], "session-a")
 
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()), \
              patch("services.ai_service._execute_single_task_stream", side_effect=_stream_result({"mode": "answer"})) as execute_stream:
-            get_ai_response([{"role": "user", "content": "database_query"}], "session-b")
+            _get_ai_response([{"role": "user", "content": "database_query"}], "session-b")
 
         _, kwargs = execute_stream.call_args
         self.assertIsNone(kwargs.get("forced_capability"))
@@ -92,7 +101,7 @@ class ClarificationPendingTests(unittest.TestCase):
     def test_expired_or_missing_pending_choice_returns_clarification_expired(self):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=_components()):
-            response = get_ai_response(
+            response = _get_ai_response(
                 [{"role": "user", "content": "database_query", "clarification_choice": True}],
                 "session-a",
             )

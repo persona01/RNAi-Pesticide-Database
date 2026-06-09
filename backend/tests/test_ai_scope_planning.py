@@ -13,7 +13,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from services.multi_task_decomposer import DependencyType, SubQuestion
 import services.ai_service as ai_service
-from services.ai_service import get_ai_response
+from services import ai_service
 from services.capability_router import CapabilityRouter
 from services.clarification_gate import ClarificationGate
 from services.column_contract import projection_contract, resolve_logical_column, resolve_physical_column
@@ -35,6 +35,15 @@ from services.trusted_slot_binder import TrustedSlotBinder
 from services.tool_executor import ToolExecutor, ToolResult
 from services.pipeline_context import PipelineContext
 from scripts.run_probe_v13 import _sql_columns_valid
+
+def _get_ai_response(messages, session_key="default", plan_only=False):
+    """Collect final result from run_ai_pipeline (replaces deleted get_ai_response)."""
+    result = None
+    for event in ai_service.run_ai_pipeline(messages, session_key, plan_only):
+        if event.get("type") == "result":
+            result = event.get("data")
+    return result or {"intent": "chat_qa", "mode": "error", "content": "No response generated.", "sources": []}
+
 
 
 class _EntityMarker:
@@ -597,7 +606,7 @@ class ScopePlanningTests(unittest.TestCase):
              patch("services.ai_service._components", return_value=components), \
              patch("services.ai_service._fallback_plan", return_value=None), \
              patch("services.ai_service._execute_single_task_stream", side_effect=lambda *a, **k: (_ for _ in ()).throw(ValidationError("Plan contains invalid or missing tables."))):
-            response = get_ai_response([{"content": "How many SIGS records are there?"}])
+            response = _get_ai_response([{"content": "How many SIGS records are there?"}])
         self.assertEqual("error", response["mode"])
         self.assertEqual("invalid_query_plan", response["error_code"])
         self.assertEqual("I could not build a valid database query for this request.", response["content"])
@@ -690,7 +699,7 @@ class ScopePlanningTests(unittest.TestCase):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
              patch("services.ai_service._call_answer_llm", return_value="help answer"):
-            response = get_ai_response([{"content": "如何下载数据？"}])
+            response = _get_ai_response([{"content": "如何下载数据？"}])
         self.assertEqual("answer", response["mode"])
         self.assertEqual("product_help", response["metadata"]["answer_mode"])
         self.assertEqual("help answer", response["content"])
@@ -722,7 +731,7 @@ class ScopePlanningTests(unittest.TestCase):
         with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
              patch("services.ai_service._components", return_value=components), \
              patch("services.ai_service._execute_single_task_stream", side_effect=lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom"))):
-            response = get_ai_response([{"content": "How many SIGS records are there?"}])
+            response = _get_ai_response([{"content": "How many SIGS records are there?"}])
 
         self.assertEqual("error", response["mode"])
         self.assertEqual("internal_error", response["metadata"]["answer_mode"])

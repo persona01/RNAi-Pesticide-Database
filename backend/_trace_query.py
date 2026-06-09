@@ -2,10 +2,13 @@
 import sys
 sys.path.insert(0, '/app')
 
-from services.ai_service import get_ai_response
+from services.ai_service import get_ai_response_stream
 
 messages = [{'role': 'user', 'content': 'Can you pull up the SIGS data for Spodoptera exigua?'}]
-result = get_ai_response(messages)
+result = None
+for event in get_ai_response_stream(messages):
+    if event.get("type") == "result":
+        result = event.get("data")
 
 print('=== RESPONSE ===')
 print('Intent:', result.get('intent'))

@@ -15,11 +15,20 @@ sys.path.insert(0, str(BACKEND_DIR))
 from services.capability_router import CapabilityRouter
 from services.clarification_gate import ClarificationGate
 from services.hybrid_retriever import HybridRetriever, IntentRoute
-from services.ai_service import get_ai_response
+from services import ai_service
 from services.plan_skeleton_builder import PlanSkeletonBuilder
 from services.query_shape_resolver import Operation
 from services.scope_resolver import DEFAULT_RESEARCH_TABLES
 from services.trusted_slot_binder import TrustedSlotBinder
+
+def _get_ai_response(messages, session_key="default", plan_only=False):
+    """Collect final result from run_ai_pipeline (replaces deleted get_ai_response)."""
+    result = None
+    for event in ai_service.run_ai_pipeline(messages, session_key, plan_only):
+        if event.get("type") == "result":
+            result = event.get("data")
+    return result or {"intent": "chat_qa", "mode": "error", "content": "No response generated.", "sources": []}
+
 
 
 CASES_PATH = ROOT_DIR / "docs" / "query_test" / "simple_conflict_probe_cases.json"
@@ -141,7 +150,7 @@ class SimpleConflictProbeTests(unittest.TestCase):
                     with patch("services.ai_service._api_config", return_value=("key", "base", "model")), \
                          patch("services.ai_service._components", return_value=(retriever, Mock(), Mock(), Mock(), Mock(), Mock(is_multi_task=Mock(return_value=False)), Mock(), Mock())), \
                          patch("services.ai_service._call_answer_llm", return_value="help answer"):
-                        response = get_ai_response([{"content": case["question"]}])
+                        response = _get_ai_response([{"content": case["question"]}])
                     self.assertEqual("answer", response["mode"])
                     self.assertEqual("product_help", response["metadata"]["answer_mode"])
                     self.assertEqual("help answer", response["content"])

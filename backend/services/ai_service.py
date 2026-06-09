@@ -700,18 +700,6 @@ def _unpack_components(components):
         )
     raise ValueError(f"Unsupported component bundle size: {len(components)}")
 
-def get_ai_response(messages, session_key="default", plan_only=False):
-    """Synchronous version. Collects events from run_ai_pipeline() and returns final result.data."""
-    result = None
-    for event in run_ai_pipeline(messages, session_key, plan_only):
-        if event.get("type") == "result":
-            result = event.get("data")
-    if result is not None:
-        return result
-    # Fallback if pipeline yielded no result (should not happen)
-    return {"intent": "chat_qa", "mode": "error", "content": "No response generated.", "sources": []}
-
-
 def get_ai_response_stream(messages, session_key="default", plan_only=False):
     """SSE streaming version. Delegates to run_ai_pipeline()."""
     yield from run_ai_pipeline(messages, session_key, plan_only)
