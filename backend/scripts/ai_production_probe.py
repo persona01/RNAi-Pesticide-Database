@@ -10,6 +10,7 @@ import sys
 import time
 
 import requests
+from sse_client import stream_ai_chat
 
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:5000").rstrip("/")
 PROXY_URL = os.getenv("PROXY_URL", "").rstrip("/")
@@ -24,12 +25,10 @@ payload = {
 
 
 def probe_once(base_url, label):
-    url = f"{base_url}/api/ai/chat"
     t0 = time.perf_counter()
     try:
-        resp = requests.post(url, json=payload, timeout=30)
+        data = stream_ai_chat(payload["messages"], session_id=payload.get("session_id", ""), base_url=base_url, timeout=30)
         dt = round((time.perf_counter() - t0) * 1000, 1)
-        data = resp.json() if resp.ok else {}
         meta = data.get("metadata") or {}
         timings = meta.get("timings_ms", {})
         db_break = meta.get("db_breakdown_ms")

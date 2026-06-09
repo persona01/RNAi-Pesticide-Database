@@ -9,26 +9,33 @@ os.chdir(ROOT)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from app import app
+from sse_client import stream_ai_chat
 
-client = app.test_client()
-payload = {
-    "messages": [
-        {"role": "user", "content": "What is SIGS?"}
-    ],
-    "session_id": "diag-1",
-}
+BASE_URL = os.environ.get("AI_BASE_URL", "http://localhost:5000")
 
-# Warm up route/service/indexes to separate cold start from steady state.
-_ = client.post('/api/ai/chat', json=payload)
+payload_messages = [
+    {"role": "user", "content": "What is SIGS?"}
+]
+
+# Warm up
+try:
+    _ = stream_ai_chat(payload_messages, session_id="diag-warmup", base_url=BASE_URL, timeout=60)
+except Exception as exc:
+    print(f"Warmup failed: {exc}")
 
 times = []
 for i in range(3):
     t0 = time.perf_counter()
-    resp = client.post('/api/ai/chat', json=payload)
-    dt = (time.perf_counter() - t0) * 1000
-    data = resp.get_json(silent=True) or {}
-    times.append(dt)
-    print(f"run {i+1}: status={resp.status_code} total_ms={dt:.1f} total_agent_ms={data.get('metadata', {}).get('total_agent_ms')} timings={json.dumps(data.get('metadata', {}).get('timings_ms', {}), ensure_ascii=False)}")
+    try:
+        data = stream_ai_chat(payload_messages, session_id=f"diag-{i+1}", base_url=BASE_URL, timeout=60)
+        dt = (time.perf_counter() - t0) * 1000
+        times.append(dt)
+        meta = data.get("metadata") or {}
+        print(f"run {i+1}: total_ms={dt:.1f} total_agent_ms={meta.get('total_agent_ms')} timings={json.dumps(meta.get('timings_ms', {}), ensure_ascii=False)}")
+    except Exception as exc:
+        dt = (time.perf_counter() - t0) * 1000
+        times.append(dt)
+        print(f"run {i+1}: ERROR after {dt:.1f}ms: {exc}")
 
-print(f"avg_ms={statistics.mean(times):.1f} p50_ms={statistics.median(times):.1f}")
+if times:
+    print(f"avg_ms={statistics.mean(times):.1f} p50_ms={statistics.median(times):.1f}")

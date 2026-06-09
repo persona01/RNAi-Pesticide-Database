@@ -1,4 +1,3 @@
-
 import axios from 'axios'
 
 export const api = axios.create({
@@ -151,12 +150,6 @@ export async function downloadTableData(table, format, { q = '', column = '', so
 
     document.body.removeChild(link)
     window.URL.revokeObjectURL(url)
-}
-
-export async function sendAiChatMessage(messages, { sessionId } = {}) {
-
-    const res = await api.post('/ai/chat', { messages, session_id: sessionId }, { timeout: 60000 })
-    return res.data
 }
 
 

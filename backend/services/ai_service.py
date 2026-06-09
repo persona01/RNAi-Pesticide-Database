@@ -41,6 +41,8 @@ from .cross_validator import CrossValidator
 from .slot_validator import SlotValidator
 from .empty_result_recovery import EmptyResultRecovery
 from .pipeline_context import PipelineContext
+from .plan_generation_pipeline import PlanGenerationPipeline, SingleTaskPlanPipeline
+from .plan_graph_executor import PlanGraphExecutor
 from .ai_indexes.shared import get_shared_gene_index
 from .analytic_intent import AnalyticIntentResolver
 from .filter_contract import missing_filters
@@ -65,6 +67,8 @@ _cross_validator = None
 _slot_validator = None
 _empty_recovery = None
 _error_recovery_advisor = None
+_single_task_plan_pipeline = None
+_plan_graph_executor = None
 _HELP_DOC_PATH = Path(__file__).resolve().parents[2] / "public" / "RAGdictionary" / "text-to-structure.md"
 _LLM_REQUEST_TIMEOUT_SECONDS = 30
 def compact_text(text: str | None) -> str:
@@ -311,6 +315,7 @@ def _response_pipeline_metadata(
         trace["route_prior"] = dict(getattr(ctx, "route_prior", None) or {})
         trace["trusted_constraints"] = dict(getattr(ctx, "trusted_constraints", None) or {})
         trace["validation_errors"] = list(getattr(ctx, "validation_errors", None) or [])
+        trace["plan_generation"] = dict(getattr(ctx, "plan_generation_trace", None) or {})
         trace["repair_attempted"] = bool(getattr(ctx, "repair_attempted", False))
         trace["repair_status"] = getattr(ctx, "repair_status", "") or ""
         trace["repaired_plan"] = _plan_summary_from_plan(getattr(ctx, "repaired_plan", None))
@@ -331,6 +336,7 @@ def _response_pipeline_metadata(
         meta["route_prior"] = trace["route_prior"]
         meta["trusted_constraints"] = trace["trusted_constraints"]
         meta["validation_errors"] = trace["validation_errors"]
+        meta["plan_generation"] = trace["plan_generation"]
         meta["repair_attempted"] = trace["repair_attempted"]
         meta["repair_status"] = trace["repair_status"]
         meta["repaired_plan"] = trace["repaired_plan"]
@@ -345,6 +351,7 @@ def _response_pipeline_metadata(
         trace.setdefault("route_prior", {})
         trace.setdefault("trusted_constraints", {})
         trace.setdefault("validation_errors", [])
+        trace.setdefault("plan_generation", {})
         trace.setdefault("repair_attempted", False)
         trace.setdefault("repair_status", "")
         trace.setdefault("repaired_plan", {})
@@ -360,6 +367,25 @@ def _response_pipeline_metadata(
     meta["pipeline_trace"] = trace
     response["metadata"] = meta
     return response
+
+
+def _plan_only_response(ctx: PipelineContext, query: str, timings: dict | None, status: str = "success") -> dict:
+    response = _response_pipeline_metadata(
+        response={
+            "intent": "chat_qa",
+            "mode": "plan_only",
+            "content": "Plan generation complete.",
+            "sources": [],
+            "metadata": {"answer_mode": "plan_only"},
+        },
+        last_stage="plan_generate",
+        status=status,
+        ctx=ctx,
+        plan_summary=_plan_summary_from_plan(getattr(ctx, "llm_plan", None)),
+    )
+    return _attach_timings(response, timings)
+
+
 _PRODUCT_HELP_TERMS = (
     "\u5982\u4f55\u68c0\u7d22\u6570\u636e",
     "\u5982\u4f55\u4e0b\u8f7d\u6570\u636e",
@@ -593,7 +619,7 @@ def _call_answer_llm(query: str, context: dict) -> str:
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip()
 def _components():
-    global _retriever, _validator, _executor, _synthesizer, _skeleton_builder, _multi_task_decomposer, _subtask_scheduler, _result_normalizer, _gene_extractor, _llm_plan_gen, _cross_validator, _slot_validator, _empty_recovery
+    global _retriever, _validator, _executor, _synthesizer, _skeleton_builder, _multi_task_decomposer, _subtask_scheduler, _result_normalizer, _gene_extractor, _llm_plan_gen, _cross_validator, _slot_validator, _empty_recovery, _single_task_plan_pipeline, _plan_graph_executor
     schema_index = get_shared_schema_index()
     entity_index = get_shared_entity_index()
     value_index = get_shared_value_index()
@@ -632,6 +658,8 @@ def _components():
         executor=_executor,
         error_recovery=_synthesizer._error_recovery,
     )
+    _single_task_plan_pipeline = _single_task_plan_pipeline or PlanGenerationPipeline()
+    _plan_graph_executor = _plan_graph_executor or PlanGraphExecutor(_executor, max_workers=4)
     return (
         _retriever,
         _validator,
@@ -671,188 +699,43 @@ def _unpack_components(components):
             None,
         )
     raise ValueError(f"Unsupported component bundle size: {len(components)}")
-def get_ai_response(messages: list[dict], session_key: str = "default") -> dict:
-    total_start = time.perf_counter()
-    timings = _new_timings()
-    key, _, _ = _api_config()
-    if not key:
-        return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": "Please configure the AI API key.", "sources": []}, timings, total_start)
-    current_message = messages[-1] if messages else {}
-    query = str(current_message.get("content", "")).strip()
-    is_clarification_choice = bool(current_message.get("clarification_choice"))
-    conversation_history = [m for m in (messages[:-1] if len(messages) > 1 else []) if m.get("role") and m.get("content")]
-    if not query:
-        return _attach_timings({"intent": "chat_qa", "mode": "chat_qa", "content": "I did not receive a question.", "sources": []}, timings, total_start)
-    retriever, validator, executor, synthesizer, skeleton_builder, decomposer, scheduler, result_normalizer, gene_extractor, llm_plan_gen, cross_validator, slot_validator, empty_recovery = _unpack_components(_components())
-    try:
-        # ── Phase 0: Handle pending clarification ──
-        pending = _pending_store.get_open(session_key)
-        if pending:
-            result = _handle_pending_clarification(
-                query, pending, session_key, retriever, validator, executor, synthesizer, skeleton_builder, timings=timings
-            )
-            if result:
-                return _attach_timings(result, timings, total_start)
-            _pending_store.clear(session_key)
-        elif is_clarification_choice:
-            message = "The clarification request has expired. Please ask the original question again."
-            response = _response_pipeline_metadata(
-                response={
-                "intent": "chat_qa",
-                "mode": "clarify",
-                "content": message,
-                "markdown": message,
-                "sources": [],
-                "clarification_needed": True,
-                "clarification_reason": "pending_clarification_expired",
-            },
-                last_stage="clarify",
-                status="clarify",
-                plan_summary={
-                    "tool": "clarify",
-                    "task_type": "clarify",
-                    "tables": [],
-                    "filters": [],
-                },
-            )
-            return _attach_timings(response, timings, total_start)
-        if _is_product_help_query(query):
-            route_start = time.perf_counter()
-            route_result = retriever.route_intent(query)
-            if isinstance(route_result, (list, tuple)):
-                help_intent = route_result[0] if route_result else "database_query"
-            else:
-                help_intent = str(route_result or "database_query")
-            _record_timing(timings, "route", route_start)
-            retrieval_start = time.perf_counter()
-            hints = retriever.extract_hints(query)
-            context = retriever.retrieve(query, help_intent, hints)
-            _record_timing(timings, "retrieval", retrieval_start)
-            if not isinstance(context, dict):
-                context = {}
-            context["help_reference"] = _load_help_reference()
-            try:
-                llm_start = time.perf_counter()
-                text = _call_answer_llm(query, context)
-                _record_timing(timings, "llm", llm_start)
-            except Exception as exc:
-                text = f"I could not generate a help answer right now. ({str(exc)[:100]})"
-            response = {
-                "intent": "chat_qa",
-                "mode": "answer",
-                "content": text,
-                "markdown": text,
-                "sources": [],
-                "metadata": {"answer_mode": "product_help"},
-            }
-            response = _response_pipeline_metadata(
-                response=response,
-                last_stage="product_help",
-                status="success",
-                capability_decision={
-                    "capability": "product_help",
-                    "reason": "product help language",
-                    "requires_sql": False,
-                    "tables": list(context.get("table_hints") or []),
-                },
-                plan_summary={
-                    "tool": "answer",
-                    "task_type": "explain",
-                    "tables": list(context.get("table_hints") or []),
-                    "filters": [],
-                },
-            )
-            return _attach_timings(_attach_followup_questions(response, query, context), timings, total_start)
-        # ── Phase 1: Multi-task gate ──
-        if decomposer.is_multi_task(query):
-            sub_questions = decomposer.decompose(query)
-            if len(sub_questions) > 1:
-                return _execute_multi_task(
-                    query=query,
-                    sub_questions=sub_questions,
-                    session_key=session_key,
-                    retriever=retriever,
-                    validator=validator,
-                    executor=executor,
-                    synthesizer=synthesizer,
-                    skeleton_builder=skeleton_builder,
-                    result_normalizer=result_normalizer,
-                    scheduler=scheduler,
-                    conversation_history=conversation_history,
-                    timings=timings,
-                )
-        # ── Phase 2: Single-task skeleton-first flow ──
-        return _execute_single_task(
-            query=query,
-            session_key=session_key,
-            retriever=retriever,
-            validator=validator,
-            executor=executor,
-            synthesizer=synthesizer,
-            skeleton_builder=skeleton_builder,
-            conversation_history=conversation_history,
-            timings=timings,
-        )
-    except ValidationError as exc:
-        fallback_plan = _fallback_plan(query)
-        if fallback_plan:
-            try:
-                fallback_plan = validator.validate_and_fix_plan(fallback_plan)
-                validator.validate(fallback_plan)
-                return synthesizer.synthesize(fallback_plan, executor.execute(fallback_plan), query, conversation_history=conversation_history)
-            except Exception as exc:
-                log.warning("[ai_service] fallback plan failed: %s", exc)
-        return _attach_timings({
-            "intent": "chat_qa",
-            "mode": "error",
-            "content": "I could not build a valid database query for this request.",
-            "sources": [],
-            "error_code": "invalid_query_plan",
-            "retry_query": query,
-            "validation_error": str(exc),
-            "metadata": {
-                "answer_mode": "invalid_query_plan",
-                "pipeline_trace": {
-                    "last_stage": "validation_error",
-                    "execution_status": "error",
-                    "failure_reason": str(exc),
-                },
-            },
-        }, timings, total_start)
-    except Exception as exc:
-        log.exception("[ai_service] get_ai_response failed")
-        return _attach_timings({
-            "intent": "chat_qa",
-            "mode": "error",
-            "content": "I encountered an error while processing your request.",
-            "sources": [],
-            "retry_query": query,
-            "error_code": "internal_error",
-            "detail": str(exc)[:500],
-            "metadata": {
-                "answer_mode": "internal_error",
-                "pipeline_trace": {
-                    "last_stage": "internal_error",
-                    "execution_status": "error",
-                    "failure_reason": str(exc)[:500],
-                },
-            },
-        }, timings, total_start)
-def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
-    """SSE streaming version of get_ai_response.
 
-    Yields dicts representing SSE events:
+def get_ai_response(messages, session_key="default", plan_only=False):
+    """Synchronous version. Collects events from run_ai_pipeline() and returns final result.data."""
+    result = None
+    for event in run_ai_pipeline(messages, session_key, plan_only):
+        if event.get("type") == "result":
+            result = event.get("data")
+    if result is not None:
+        return result
+    # Fallback if pipeline yielded no result (should not happen)
+    return {"intent": "chat_qa", "mode": "error", "content": "No response generated.", "sources": []}
+
+
+def get_ai_response_stream(messages, session_key="default", plan_only=False):
+    """SSE streaming version. Delegates to run_ai_pipeline()."""
+    yield from run_ai_pipeline(messages, session_key, plan_only)
+
+
+
+def run_ai_pipeline(messages, session_key="default", plan_only=False):
+    """Unified pipeline generator. Yields PipelineEvent dicts.
+
+    Events:
       {"type": "status", "status": ..., "detail": ...}
       {"type": "tool",    "tool": ...,    "summary": ...}
+      {"type": "judge",   "summary": ...}
       {"type": "content", "content": ...}
-      {"type": "result",  "data": ...}      # final complete response
       {"type": "error",   "content": ...}
+      {"type": "result",  "data": ...}      # always emitted on completion
     """
     total_start = time.perf_counter()
     timings = _new_timings()
     key, _, _ = _api_config()
     if not key:
-        yield {"type": "error", "content": "Please configure the AI API key."}
+        err = {"intent": "chat_qa", "mode": "chat_qa", "content": "Please configure the AI API key.", "sources": []}
+        yield {"type": "error", "content": err["content"]}
+        yield {"type": "result", "data": _attach_timings(err, timings, total_start)}
         return
 
     current_message = messages[-1] if messages else {}
@@ -863,7 +746,9 @@ def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
         if m.get("role") and m.get("content")
     ]
     if not query:
-        yield {"type": "error", "content": "I did not receive a question."}
+        err = {"intent": "chat_qa", "mode": "chat_qa", "content": "I did not receive a question.", "sources": []}
+        yield {"type": "error", "content": err["content"]}
+        yield {"type": "result", "data": _attach_timings(err, timings, total_start)}
         return
 
     yield {"type": "status", "status": "Analyzing question", "detail": "Checking intent and preparing retrieval."}
@@ -878,12 +763,14 @@ def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
         # -- Phase 0: Handle pending clarification --
         pending = _pending_store.get_open(session_key)
         if pending:
-            result = _handle_pending_clarification(
+            yielded_any = False
+            for event in _handle_pending_clarification_stream(
                 query, pending, session_key, retriever, validator,
                 executor, synthesizer, skeleton_builder, timings=timings,
-            )
-            if result:
-                yield {"type": "result", "data": _attach_timings(result, timings, total_start)}
+            ):
+                yielded_any = True
+                yield event
+            if yielded_any:
                 return
             _pending_store.clear(session_key)
         elif is_clarification_choice:
@@ -940,6 +827,16 @@ def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
             sub_questions = decomposer.decompose(query)
             if len(sub_questions) > 1:
                 yield {"type": "status", "status": "Decomposing question", "detail": f"Splitting into {len(sub_questions)} sub-tasks."}
+                unified = _execute_unified_multi_task(
+                    query=query, sub_questions=sub_questions, session_key=session_key,
+                    retriever=retriever, executor=executor, synthesizer=synthesizer,
+                    result_normalizer=result_normalizer, conversation_history=conversation_history,
+                    timings=timings, plan_only=plan_only,
+                )
+                if unified:
+                    yield {"type": "content", "content": unified.get("markdown") or unified.get("content", "")}
+                    yield {"type": "result", "data": _attach_timings(unified, timings, total_start)}
+                    return
                 result = _execute_multi_task(
                     query=query, sub_questions=sub_questions, session_key=session_key,
                     retriever=retriever, validator=validator, executor=executor,
@@ -958,6 +855,7 @@ def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
             retriever=retriever, validator=validator, executor=executor,
             synthesizer=synthesizer, skeleton_builder=skeleton_builder,
             conversation_history=conversation_history, timings=timings,
+            plan_only=plan_only,
         ):
             yield event
 
@@ -983,15 +881,17 @@ def get_ai_response_stream(messages: list[dict], session_key: str = "default"):
         yield {"type": "error", "content": err.get("content", "")}
         yield {"type": "result", "data": err}
     except Exception as exc:
-        log.exception("[ai_service] get_ai_response_stream failed")
+        log.exception("[ai_service] run_ai_pipeline failed")
         err = _attach_timings({
             "intent": "chat_qa", "mode": "error",
             "content": "I encountered an error while processing your request.",
             "sources": [], "error_code": "internal_error", "detail": str(exc)[:500],
+            "retry_query": query,
             "metadata": {"answer_mode": "internal_error", "pipeline_trace": {"last_stage": "internal_error", "execution_status": "error", "failure_reason": str(exc)[:500]}},
         }, timings, total_start)
         yield {"type": "error", "content": err.get("content", "")}
         yield {"type": "result", "data": err}
+
 
 def _execute_single_task_stream(
     query, session_key, retriever, validator, executor, synthesizer,
@@ -1060,16 +960,30 @@ def _execute_single_task_stream(
     hints["capability_decision"] = capability_decision
     ctx = PipelineContext.from_hints(query, hints)
     ctx.decision = capability_decision
+    ctx.route_prior = _capability_summary(capability_decision)
     ctx.conversation_history = conversation_history or []
 
     try:
         bound = _slot_binder.bind(query, hints)
+        hints["bound_slots"] = bound
         ctx.bound = bound
         ctx.trusted_constraints = _trusted_constraints_from_bound(bound)
+        hints["trusted_constraints"] = ctx.trusted_constraints
     except Exception:
         pass
 
     _record_timing(timings, "retrieval", retrieval_start)
+
+    semantic_start = time.perf_counter()
+    hints["capability_decision"] = capability_decision
+    hints["capability_result"] = capability_decision
+    ctx.semantic_ir = _analytic_intent_resolver.resolve(query, hints)
+    hints["semantic_ir"] = ctx.semantic_ir
+    try:
+        _gene_extractor.extract(ctx)
+    except Exception:
+        log.warning("[ai_service] streaming gene extraction failed", exc_info=True)
+    _record_timing(timings, "retrieval", semantic_start)
 
     skeleton_start = time.perf_counter()
     try:
@@ -1078,17 +992,15 @@ def _execute_single_task_stream(
         skeleton = None
     _record_timing(timings, "retrieval", skeleton_start)
 
-    llm_start = time.perf_counter()
-    try:
-        ctx.llm_plan = llm_plan_gen.generate(query, ctx.to_hints(), skeleton=skeleton)
-    except Exception as exc:
-        ctx.llm_plan_errors.append(str(exc)[:200])
-        ctx.llm_plan = None
-    _record_timing(timings, "llm", llm_start)
+    _run_single_task_planning_with_fallback(ctx, hints, skeleton_builder, timings)
 
     if ctx.llm_plan:
         plan_summary = _plan_summary_from_plan(ctx.llm_plan)
         yield {"type": "tool", "tool": ctx.llm_plan.get("tool", "plan"), "summary": f"Plan: {plan_summary.get('task_type', 'query')} on {', '.join(plan_summary.get('tables', []))}"}
+
+    if plan_only:
+        yield {"type": "result", "data": _plan_only_response(ctx, query, timings)}
+        return
 
     if not ctx.llm_plan or not ctx.llm_plan.get("tool"):
         response = _validation_error_response(query, ctx, timings, "LLM plan generation failed")
@@ -1129,16 +1041,17 @@ def _execute_single_task_stream(
         yield {"type": "result", "data": _attach_timings(response, timings)}
         return
 
-    # Stage 7a: Cross-validate
-    yield {"type": "status", "status": "Validating plan", "detail": "Cross-validating gene/pest constraints."}
-    retrieval_start = time.perf_counter()
-    _cross_validator.validate(ctx)
-    _record_timing(timings, "retrieval", retrieval_start)
+    if (getattr(ctx, "plan_generation_trace", {}) or {}).get("planner_source") != "prototype_v1":
+        # Stage 7a: Cross-validate
+        yield {"type": "status", "status": "Validating plan", "detail": "Cross-validating gene/pest constraints."}
+        retrieval_start = time.perf_counter()
+        _cross_validator.validate(ctx)
+        _record_timing(timings, "retrieval", retrieval_start)
 
-    # Stage 7b: Slot-level validation
-    retrieval_start = time.perf_counter()
-    _slot_validator.validate_and_fix(ctx)
-    _record_timing(timings, "retrieval", retrieval_start)
+        # Stage 7b: Slot-level validation
+        retrieval_start = time.perf_counter()
+        _slot_validator.validate_and_fix(ctx)
+        _record_timing(timings, "retrieval", retrieval_start)
 
     if not ctx.validated_plan:
         err = _validation_error_response(query, ctx, timings, "SlotValidator produced no valid plan.")
@@ -1187,286 +1100,85 @@ def _execute_single_task_stream(
 
 
 
-def _handle_pending_clarification(
+
+def _handle_pending_clarification_stream(
     query, pending, session_key, retriever, validator, executor, synthesizer, skeleton_builder, timings=None
-) -> dict | None:
-    """Handle pending clarification state. Returns response dict or None to continue."""
+):
+    """Generator version of _handle_pending_clarification. Yields events for resolved clarification."""
     choice = _match_clarification_choice(query, pending)
     if choice:
         choice_value = str(choice.get("value") or choice.get("label") or "").strip()
         _pending_store.resolve_with_choice(session_key, choice_value)
         if getattr(pending, "clarification_type", "slot") == "capability":
-            return _execute_single_task(
-                pending.original_query,
-                session_key,
-                retriever,
-                validator,
-                executor,
-                synthesizer,
-                skeleton_builder,
-                forced_capability=choice_value,
-                timings=timings,
+            yield from _execute_single_task_stream(
+                pending.original_query, session_key, retriever, validator,
+                executor, synthesizer, skeleton_builder,
+                forced_capability=choice_value, timings=timings,
             )
-        return _execute_single_task(
-            pending.original_query,
-            session_key,
-            retriever,
-            validator,
-            executor,
-            synthesizer,
-            skeleton_builder,
-            selected_entity=choice,
-            timings=timings,
-        )
+        else:
+            yield from _execute_single_task_stream(
+                pending.original_query, session_key, retriever, validator,
+                executor, synthesizer, skeleton_builder,
+                selected_entity=choice, timings=timings,
+            )
+        return
     if _is_continue_query(query):
-        return {
-            "intent": "chat_qa",
-            "mode": "clarify",
+        response = {
+            "intent": "chat_qa", "mode": "clarify",
             "content": _pending_message({"candidates": pending.candidates}),
-            "sources": [],
-            "clarification_needed": True,
+            "sources": [], "clarification_needed": True,
             "clarification_candidates": pending.candidates,
             "suggestion_groups": _build_suggestion_groups(pending.candidates),
             "metadata": {
                 "answer_mode": "clarify",
                 "pipeline_trace": {
-                    "last_stage": "clarify",
-                    "execution_status": "clarify",
+                    "last_stage": "clarify", "execution_status": "clarify",
                     "failure_reason": "pending clarification requested",
                 },
-                "plan_summary": {
-                    "tool": "clarify",
-                    "task_type": "clarify",
-                    "tables": [],
-                    "filters": [],
-                },
+                "plan_summary": {"tool": "clarify", "task_type": "clarify", "tables": [], "filters": []},
             },
         }
-    return None
-def _execute_single_task(
-    query,
-    session_key,
-    retriever,
-    validator,
-    executor,
-    synthesizer,
+        yield {"type": "result", "data": response}
+        return
+    # None means continue normal flow - no yield
+
+
+def _run_single_task_planning_with_fallback(
+    ctx: PipelineContext,
+    hints: dict,
     skeleton_builder,
-    selected_entity=None,
-    forced_capability=None,
-    conversation_history=None,
-    timings=None,
-) -> dict:
-    """Single-task pipeline — LLM-first plan generation."""
-    route_start = time.perf_counter()
-    hints = retriever.extract_hints(query)
-    capability_decision = _capability_router.decide(query, hints)
-    if forced_capability in {"database_query", "concept_answer"}:
-        capability_decision.capability = forced_capability
-        capability_decision.requires_sql = forced_capability == "database_query"
-        capability_decision.reason = f"user clarified {forced_capability}"
-        hints.pop("capability_policy", None)
-    intent = _intent_for_decision(capability_decision)
-    _record_timing(timings, "route", route_start)
+    timings: dict | None,
+) -> None:
+    """Run prototype_v1 single-task planning, then legacy planner on hard failure."""
+    global _single_task_plan_pipeline
+    _single_task_plan_pipeline = _single_task_plan_pipeline or SingleTaskPlanPipeline()
+    llm_start = time.perf_counter()
+    result = _single_task_plan_pipeline.run(ctx, hints)
+    _record_timing(timings, "llm", llm_start)
+    if result.success:
+        return
 
-    # -- Non-database paths (unchanged) --------------------------------
-    if capability_decision.capability in {"product_help"}:
-        retrieval_start = time.perf_counter()
-        hints["capability_decision"] = capability_decision
-        context = retriever.retrieve(query, intent, hints)
-        if capability_decision.capability == "product_help":
-            context["help_reference"] = _load_help_reference()
-        _record_timing(timings, "retrieval", retrieval_start)
-        try:
-            llm_start = time.perf_counter()
-            text = _call_answer_llm(query, context)
-            _record_timing(timings, "llm", llm_start)
-        except Exception as exc:
-            text = f"I could not generate an answer right now. ({str(exc)[:100]})"
-        answer_mode = "product_help" if capability_decision.capability == "product_help" else "concept_answer"
-        response = {
-            "intent": "chat_qa", "mode": "answer",
-            "content": text, "markdown": text, "sources": [],
-            "metadata": {
-                "answer_mode": answer_mode,
-                "capability": capability_decision.capability,
-                "capability_reason": capability_decision.reason,
-                "requires_sql": capability_decision.requires_sql,
-            },
-        }
-        response = _response_pipeline_metadata(
-            response=response,
-            last_stage="route",
-            status="success",
-            capability_decision={
-                "capability": capability_decision.capability,
-                "reason": capability_decision.reason,
-                "requires_sql": capability_decision.requires_sql,
-                "tables": list(capability_decision.tables or []),
-            },
-            plan_summary={
-                "tool": "answer",
-                "task_type": "explain",
-                "tables": list(capability_decision.tables or []),
-                "filters": [],
-            },
-        )
-        return _attach_timings(_attach_followup_questions(response, query, context), timings)
+    prototype_failure = result.failure_reason or "prototype_v1_failed"
+    ctx.llm_plan_errors.append(f"prototype_v1_failed:{prototype_failure}")
+    ctx.llm_plan = None
+    ctx.validated_plan = None
+    ctx.validation_errors = []
 
-    if capability_decision.capability == "frontend_navigation":
-        routes = capability_decision.tables or hints.get("table_hints", [])
-        response = _response_pipeline_metadata(
-            response={
-            "intent": "ui_route", "mode": "ui_route",
-            "content": "Opening " + ", ".join(routes) + " page." if routes else "Opening the requested page.",
-            "route_intents": routes, "sources": [],
-            "metadata": {
-                "capability": capability_decision.capability,
-                "capability_reason": capability_decision.reason,
-                "requires_sql": capability_decision.requires_sql,
-            },
-        },
-            last_stage="route",
-            status="success",
-            capability_decision={
-                "capability": capability_decision.capability,
-                "reason": capability_decision.reason,
-                "requires_sql": capability_decision.requires_sql,
-                "tables": list(routes or []),
-            },
-            plan_summary={
-                "tool": "open_table",
-                "task_type": "navigate",
-                "tables": list(routes or []),
-                "filters": [],
-            },
-        )
-        return _attach_timings(response, timings)
-
-    if capability_decision.capability == "ambiguous_capability":
-        options = _capability_clarification_options()
-        _pending_store.set_open(
-            session_key, original_query=query, ambiguous_slot="capability",
-            candidates=[], clarification_type="capability", options=options,
-            resume_strategy="forced_capability", pending_slot="capability",
-            continuation_context={"reason_code": "ambiguous_capability"},
-        )
-        response = _capability_clarification_response("ambiguous_capability", options)
-        response.setdefault("metadata", {}).update({
-            "capability": capability_decision.capability,
-            "capability_reason": capability_decision.reason,
-            "requires_sql": capability_decision.requires_sql,
-        })
-        response = _response_pipeline_metadata(
-            response=response,
-            last_stage="route",
-            status="clarify",
-            capability_decision={
-                "capability": capability_decision.capability,
-                "reason": capability_decision.reason,
-                "requires_sql": capability_decision.requires_sql,
-                "tables": list(capability_decision.tables or []),
-            },
-            plan_summary={
-                "tool": "clarify",
-                "task_type": "clarify",
-                "tables": list(capability_decision.tables or []),
-                "filters": [],
-            },
-        )
-        return _attach_timings(response, timings)
-
-    # -- Database query path: LLM-First Pipeline -----------------------
-
-    # Handle selected entity from clarification
-    if selected_entity:
-        selected = dict(selected_entity)
-        selected["score"] = 1.0
-        selected["matched_alias"] = selected.get("value") or selected.get("label")
-        selected.setdefault("source", "user_clarification")
-        hints.setdefault("entity_hints", {})["species_candidates"] = [selected]
-        hints["entity_hints"]["resolved_entities"] = [selected]
-        hints.pop("semantic_frame", None)
-        hints.pop("capability_policy", None)
-        hints.pop("bound_slots", None)
-
-    # Build PipelineContext
-    ctx = PipelineContext(query=query)
-    ctx.retrieval.table_hints = list(hints.get("table_hints") or [])
-    ctx.retrieval.schema_matches = list(hints.get("schema_matches") or [])
-    ctx.retrieval.entity_hints = dict(hints.get("entity_hints") or {})
-    ctx.retrieval.gene_candidates = list(hints.get("gene_candidates") or [])
-    ctx.retrieval.value_mappings = list(hints.get("value_mappings") or [])
-    ctx.retrieval.index_candidates = list(hints.get("index_candidates") or [])
-    ctx.retrieval.query_surface = dict(hints.get("query_surface") or {})
-    ctx.decision = capability_decision
-    ctx.route_prior = _capability_summary(capability_decision)
-    ctx.conversation_history = conversation_history or []
-    ctx.timings = timings or _new_timings()
-
-    # Stage 2b: CapabilityRouter.route (for internal routing)
-    retrieval_start = time.perf_counter()
-    capability = _capability_router.route(query, hints)
-    _record_timing(timings, "retrieval", retrieval_start)
-
-    # Stage 3: Slot binding
-    retrieval_start = time.perf_counter()
-    bound_slots = hints.get("bound_slots") or _slot_binder.bind(query, hints, capability_decision)
-    hints["bound_slots"] = bound_slots
-    ctx.bound = bound_slots
-    ctx.trusted_constraints = _trusted_constraints_from_bound(bound_slots)
-    hints["trusted_constraints"] = ctx.trusted_constraints
-    if bound_slots.trusted_species:
-        hints.setdefault("entity_hints", {})["species_candidates"] = list(bound_slots.trusted_species)
-        hints["entity_hints"]["resolved_entities"] = list(bound_slots.trusted_species)
-    else:
-        hints.setdefault("entity_hints", {})["species_candidates"] = []
-        hints["entity_hints"]["resolved_entities"] = []
-    ctx.retrieval.entity_hints = dict(hints.get("entity_hints") or {})
-    _record_timing(timings, "retrieval", retrieval_start)
-
-    # Stage 4: Semantic IR
-    retrieval_start = time.perf_counter()
-    hints["capability_decision"] = capability_decision
-    hints["capability_result"] = capability_decision
-    ctx.semantic_ir = _analytic_intent_resolver.resolve(query, hints)
-    hints["semantic_ir"] = ctx.semantic_ir
-    _record_timing(timings, "retrieval", retrieval_start)
-
-    # Stage 5: Gene extraction
-    retrieval_start = time.perf_counter()
-    _gene_extractor.extract(ctx)
-    _record_timing(timings, "retrieval", retrieval_start)
-
-    # Stage 6: LLM plan generation
     _llm_plan_gen.generate(ctx)
     if not ctx.llm_plan:
-        ctx.llm_plan = _fallback_sql_plan_from_skeleton(query, hints, skeleton_builder, ctx)
+        ctx.llm_plan = _fallback_sql_plan_from_skeleton(ctx.query, hints, skeleton_builder, ctx)
         if not ctx.llm_plan:
-            response = _response_pipeline_metadata(
-                response={
-                "intent": "chat_qa", "mode": "error",
-                "content": "I could not build a database query plan for this request.",
-                "markdown": "I could not build a database query plan for this request.",
-                "sources": [],
-                "retry_query": query,
-                "error_code": "planner_error",
-                "metadata": {
-                    "answer_mode": "planner_error",
-                    "reason": "; ".join(ctx.llm_plan_errors or ["unknown"]),
-                },
-            },
-                last_stage="planner_error",
-                status="error",
-                reason="; ".join(ctx.llm_plan_errors or ["unknown"]),
-                ctx=ctx,
-                plan_summary=_plan_summary_from_plan(ctx.llm_plan),
-            )
-            return _attach_timings(response, timings)
+            ctx.plan_generation_trace = {
+                "planner_source": "legacy_fallback",
+                "new_planner_failure_reason": prototype_failure,
+                "legacy_failure_reason": "; ".join(ctx.llm_plan_errors or ["unknown"]),
+            }
+            return
     else:
         try:
             skeleton_hints = ctx.to_hints()
             skeleton_hints["semantic_ir"] = None
-            skeleton = skeleton_builder.build(query, skeleton_hints)
+            skeleton = skeleton_builder.build(ctx.query, skeleton_hints)
             merged_plan = skeleton.merge_llm_plan(ctx.llm_plan) if hasattr(skeleton, "merge_llm_plan") else None
             if isinstance(merged_plan, dict):
                 ctx.llm_plan = merged_plan
@@ -1490,144 +1202,13 @@ def _execute_single_task(
                 ctx.repair_status = "repair_failed"
         else:
             ctx.repair_status = "disabled"
+    ctx.plan_generation_trace = {
+        **dict(getattr(ctx, "plan_generation_trace", None) or {}),
+        "planner_source": "legacy_fallback",
+        "new_planner_failure_reason": prototype_failure,
+    }
 
-    blocking_conflicts = [
-        error for error in ctx.validation_errors
-        if error.get("type") == "plan_conflict"
-        and error.get("expected") == "sql_query"
-        and error.get("actual") != "sql_query"
-    ]
-    has_trusted_constraints = bool((ctx.trusted_constraints or {}).get("filters"))
-    if blocking_conflicts and (_has_blocking_sql_action(query) or has_trusted_constraints):
-        return _validation_error_response(
-            query,
-            ctx,
-            timings,
-            "route prior requires sql_query but LLM plan returned a non-SQL tool",
-        )
 
-    # Handle non-SQL plans from LLM
-    if ctx.llm_plan.get("tool") == "answer":
-        context = None
-        text = str(ctx.llm_plan.get("text") or "").strip()
-        if not text:
-            retrieval_start = time.perf_counter()
-            context = retriever.retrieve(query, intent, hints)
-            _record_timing(timings, "retrieval", retrieval_start)
-            try:
-                llm_start = time.perf_counter()
-                text = _call_answer_llm(query, context)
-                _record_timing(timings, "llm", llm_start)
-            except Exception as exc:
-                text = f"I could not generate a conceptual answer right now. ({str(exc)[:100]})"
-        response = {
-            "intent": "chat_qa", "mode": "answer",
-            "content": text, "markdown": text, "sources": [],
-            "metadata": {
-                "answer_mode": "concept_answer"
-                if (ctx.route_prior or {}).get("capability") == "concept_answer"
-                else "llm_plan_text"
-            },
-        }
-        response = _response_pipeline_metadata(
-            response=response,
-            last_stage="llm_plan",
-            status="success",
-            ctx=ctx,
-            plan_summary=_plan_summary_from_plan(ctx.llm_plan),
-        )
-        return _attach_timings(_attach_followup_questions(response, query, context), timings)
-
-    if ctx.llm_plan.get("tool") == "open_table":
-        routes = ctx.llm_plan.get("routes") or ctx.llm_plan.get("tables") or []
-        response = _response_pipeline_metadata(
-            response={
-            "intent": "ui_route", "mode": "ui_route",
-            "content": "Opening " + ", ".join(routes) + " page." if routes else "Opening the requested page.",
-            "route_intents": routes, "sources": [],
-        },
-            last_stage="llm_plan",
-            status="success",
-            ctx=ctx,
-            plan_summary=_plan_summary_from_plan(ctx.llm_plan),
-        )
-        return _attach_timings(response, timings)
-
-    if ctx.llm_plan.get("tool") == "clarify":
-        message = ctx.llm_plan.get("message") or "Could you clarify your question?"
-        response = _response_pipeline_metadata(
-            response={
-            "intent": "chat_qa", "mode": "clarify",
-            "content": message, "markdown": message, "sources": [],
-            "clarification_needed": True,
-        },
-            last_stage="llm_plan",
-            status="clarify",
-            ctx=ctx,
-            plan_summary=_plan_summary_from_plan(ctx.llm_plan),
-        )
-        return _attach_timings(response, timings)
-
-    # Stage 7a: Cross-validate (gene/pest reconciliation)
-    retrieval_start = time.perf_counter()
-    _cross_validator.validate(ctx)
-    _record_timing(timings, "retrieval", retrieval_start)
-
-    # Stage 7b: Slot-level validation and fixing
-    retrieval_start = time.perf_counter()
-    _slot_validator.validate_and_fix(ctx)
-    _record_timing(timings, "retrieval", retrieval_start)
-
-    if not ctx.validated_plan:
-        raise ValidationError("SlotValidator produced no valid plan.")
-
-    # Stage 8: Execute SQL
-    db_start = time.perf_counter()
-    try:
-        ctx.sql_compile_status = {"status": "started", "tool": ctx.validated_plan.get("tool")}
-        tool_result = executor.execute(ctx.validated_plan)
-        ctx.sql_compile_status = {
-            "status": "executed",
-            "tool": ctx.validated_plan.get("tool"),
-            "sql_query": getattr(tool_result, "extra", {}).get("generated_sql"),
-        }
-    except Exception as exc:
-        ctx.sql_compile_status = {
-            "status": "failed",
-            "tool": ctx.validated_plan.get("tool"),
-            "error": str(exc)[:300],
-        }
-        return _validation_error_response(query, ctx, timings, str(exc)[:300])
-    ctx.execution_result = tool_result
-    _record_timing(timings, "db", db_start)
-
-    # Empty result recovery
-    if _empty_recovery.recover(ctx):
-        if ctx.response:
-            ctx.response = _response_pipeline_metadata(
-                response=ctx.response,
-                last_stage="empty_result_recovery",
-                status="success",
-                ctx=ctx,
-                plan_summary=_plan_summary_from_plan(ctx.validated_plan),
-            )
-        return _attach_timings(ctx.response, timings)
-
-    # Stage 9: Synthesize response
-    synth_start = time.perf_counter()
-    response = synthesizer.synthesize(ctx.validated_plan, tool_result, query, conversation_history=ctx.conversation_history)
-    _record_timing(timings, "synthesis", synth_start)
-
-    # Attach plan metadata
-    response = _response_pipeline_metadata(
-        response=response,
-        last_stage="synthesis",
-        status="success",
-        ctx=ctx,
-        plan_summary=_plan_summary_from_plan(ctx.validated_plan),
-    )
-
-    return _attach_timings(_attach_followup_questions(response, query), timings)
 
 def _execute_multi_task(
     query,

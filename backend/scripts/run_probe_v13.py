@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from sse_client import stream_ai_chat
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -133,30 +134,76 @@ def _case_messages(case: dict[str, Any]) -> list[dict[str, str]]:
     return [{"role": "user", "content": str(case.get("question") or "")}]
 
 
-def _post_case(case: dict[str, Any], base_url: str, timeout: int, actor_prefix: str) -> dict[str, Any]:
+def _post_case(
+    case: dict[str, Any],
+    base_url: str,
+    timeout: int,
+    actor_prefix: str,
+    *,
+    plan_only: bool = False,
+) -> dict[str, Any]:
     case_id = case["id"]
     session_id = f"probe-v13-{case_id}"
     actor_key = f"{actor_prefix}-{case_id}" if actor_prefix else ""
     headers = {"X-Forwarded-For": actor_key} if actor_key else None
-    payload = {"messages": _case_messages(case), "session_id": session_id}
+    messages = _case_messages(case)
     start = time.perf_counter()
     try:
-        resp = requests.post(f"{base_url}/api/ai/chat", json=payload, headers=headers, timeout=timeout)
+        body = stream_ai_chat(
+            messages, session_id=session_id, plan_only=plan_only,
+            base_url=base_url, timeout=timeout, headers=headers,
+        )
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-        body = resp.json() if resp.content else {}
         return {
-            "http_status": resp.status_code,
+            "http_status": 200,
             "elapsed_ms": elapsed_ms,
             "body": body if isinstance(body, dict) else {},
-            "environment_error": "rate_limited" if resp.status_code == 429 else None,
+            "environment_error": None,
             "exception": None,
         }
+    except requests.HTTPError as exc:
+        elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+        status = exc.response.status_code if exc.response is not None else 0
+        return {"http_status": status, "elapsed_ms": elapsed_ms, "body": {}, "environment_error": "rate_limited" if status == 429 else "http_error", "exception": str(exc)[:200]}
     except requests.Timeout as exc:
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
         return {"http_status": 0, "elapsed_ms": elapsed_ms, "body": {}, "environment_error": "timeout", "exception": str(exc)[:200]}
     except Exception as exc:
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
         return {"http_status": 0, "elapsed_ms": elapsed_ms, "body": {}, "environment_error": "exception", "exception": str(exc)[:200]}
+
+
+def _plan_generation_result(case: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any]:
+    body = raw.get("body") or {}
+    metadata = body.get("metadata") or {}
+    plan_generation = metadata.get("plan_generation") or {}
+    planner_source = str(plan_generation.get("planner_source") or "").strip() or None
+    failure_reason = str(plan_generation.get("failure_reason") or "").strip() or None
+    subplans = list(plan_generation.get("subplans") or [])
+    actual_mode = _normalize_answer_mode(metadata.get("answer_mode") or body.get("mode"))
+    applicable = bool(plan_generation)
+    return {
+        "id": case["id"],
+        "group": case.get("group"),
+        "layer": case.get("layer"),
+        "question": case.get("question"),
+        "fault_targets": case.get("fault_targets") or [],
+        "http_status": raw.get("http_status"),
+        "elapsed_ms": raw.get("elapsed_ms"),
+        "environment_error": raw.get("environment_error"),
+        "exception": raw.get("exception"),
+        "actual_mode": actual_mode,
+        "plan_generation_applicable": applicable,
+        "planner_source": planner_source,
+        "planner_failure_reason": failure_reason,
+        "plan_type": plan_generation.get("plan_type"),
+        "subplan_count": len(subplans),
+        "executor_source": plan_generation.get("executor_source"),
+        "plan_generation": plan_generation,
+        "route": metadata.get("capability"),
+        "last_stage": ((metadata.get("pipeline_trace") or {}).get("last_stage")),
+        "raw_answer_mode": metadata.get("answer_mode"),
+    }
 
 
 def _dry_case(case: dict[str, Any]) -> dict[str, Any]:
@@ -537,7 +584,15 @@ def _score_case(case: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any]:
 
 def run_case(args: tuple[int, dict[str, Any], argparse.Namespace]) -> tuple[int, dict[str, Any]]:
     index, case, ns = args
-    raw = _dry_case(case) if ns.dry_run else _post_case(case, ns.base_url, ns.timeout, ns.actor_prefix)
+    raw = _dry_case(case) if ns.dry_run else _post_case(
+        case,
+        ns.base_url,
+        ns.timeout,
+        ns.actor_prefix,
+        plan_only=ns.plan_only,
+    )
+    if ns.plan_only:
+        return index, _plan_generation_result(case, raw)
     score = _score_case(case, raw)
     body = raw.get("body") or {}
     metadata = body.get("metadata") or {}
@@ -625,6 +680,51 @@ def _summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _summarize_plan_only(results: list[dict[str, Any]]) -> dict[str, Any]:
+    plan_cases = [r for r in results if r.get("plan_generation_applicable") and not r.get("environment_error")]
+    errors = [r for r in results if r.get("environment_error")]
+    prototype = [r for r in plan_cases if r.get("planner_source") == "prototype_v1"]
+    legacy = [r for r in plan_cases if r.get("planner_source") == "legacy_fallback"]
+    other = [r for r in plan_cases if r.get("planner_source") not in {"prototype_v1", "legacy_fallback"}]
+    return {
+        "plan_generation_case_count": len(plan_cases),
+        "plan_generation_applicable_count": len(plan_cases),
+        "prototype_v1_count": len(prototype),
+        "legacy_fallback_count": len(legacy),
+        "other_planner_source_count": len(other),
+        "legacy_fallback_rate_among_plan_cases_pct": round(len(legacy) / max(len(plan_cases), 1) * 100, 1),
+        "legacy_fallback_rate_overall_pct": round(len(legacy) / max(len(results), 1) * 100, 1),
+        "not_applicable_count": len(results) - len(plan_cases) - len(errors),
+        "environment_error_count": len(errors),
+        "planner_failure_reasons": {
+            reason: sum(1 for r in plan_cases if r.get("planner_failure_reason") == reason)
+            for reason in sorted({r.get("planner_failure_reason") for r in plan_cases if r.get("planner_failure_reason")})
+        },
+        "by_plan_type": {
+            plan_type: sum(1 for r in plan_cases if r.get("plan_type") == plan_type)
+            for plan_type in sorted({r.get("plan_type") for r in plan_cases if r.get("plan_type")})
+        },
+        "by_executor_source": {
+            source: sum(1 for r in plan_cases if r.get("executor_source") == source)
+            for source in sorted({r.get("executor_source") for r in plan_cases if r.get("executor_source")})
+        },
+        "failures": [
+            {
+                "id": r["id"],
+                "layer": r.get("layer"),
+                "planner_source": r.get("planner_source"),
+                "planner_failure_reason": r.get("planner_failure_reason"),
+                "plan_type": r.get("plan_type"),
+                "subplan_count": r.get("subplan_count"),
+                "actual_mode": r.get("actual_mode"),
+                "elapsed_ms": r.get("elapsed_ms"),
+            }
+            for r in results
+            if r.get("planner_source") == "legacy_fallback" or r.get("environment_error")
+        ],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run AI assistant accuracy probe v13")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
@@ -639,6 +739,7 @@ def main() -> int:
     parser.add_argument("--fault-target", default="", help="Comma-separated fault target tags")
     parser.add_argument("--out", type=Path, default=None, help="Output JSON path. Defaults to a temp smoke file.")
     parser.add_argument("--no-write", action="store_true", help="Run without writing a result JSON file")
+    parser.add_argument("--plan-only", action="store_true", help="Stop after plan generation and only report planner source")
     ns = parser.parse_args()
 
     suite = load_suite(ns.cases)
@@ -656,7 +757,8 @@ def main() -> int:
         print("No cases selected.", file=sys.stderr)
         return 2
 
-    print(f"v13 accuracy probe: {len(cases)} cases, workers={ns.workers}, dry_run={ns.dry_run}")
+    mode_label = "plan-only" if ns.plan_only else "full-chain"
+    print(f"v13 accuracy probe: {len(cases)} cases, workers={ns.workers}, dry_run={ns.dry_run}, mode={mode_label}")
     results: list[dict[str, Any] | None] = [None] * len(cases)
     start = time.perf_counter()
     with ThreadPoolExecutor(max_workers=ns.workers) as pool:
@@ -669,17 +771,25 @@ def main() -> int:
             idx, result = future.result()
             results[idx] = result
             done += 1
-            status = "PASS" if result.get("overall_pass") else "FAIL"
-            if result.get("environment_error"):
-                status = f"ENV:{result['environment_error']}"
-            print(
-                f"[{done}/{len(cases)}] {result['id']} {result['elapsed_ms']}ms {status} "
-                f"route={result.get('actual_route')} shape={result.get('actual_shape')} "
-                f"first={result.get('first_failure_layer')}"
-            )
+            if ns.plan_only:
+                status = result.get("planner_source") or ("ENV:" + str(result.get("environment_error")) if result.get("environment_error") else "NA")
+                print(
+                    f"[{done}/{len(cases)}] {result['id']} {result['elapsed_ms']}ms {status} "
+                    f"type={result.get('plan_type')} subplans={result.get('subplan_count')} "
+                    f"stage={result.get('last_stage')} reason={result.get('planner_failure_reason')}"
+                )
+            else:
+                status = "PASS" if result.get("overall_pass") else "FAIL"
+                if result.get("environment_error"):
+                    status = f"ENV:{result['environment_error']}"
+                print(
+                    f"[{done}/{len(cases)}] {result['id']} {result['elapsed_ms']}ms {status} "
+                    f"route={result.get('actual_route')} shape={result.get('actual_shape')} "
+                    f"first={result.get('first_failure_layer')}"
+                )
 
     final_results = [r for r in results if r is not None]
-    summary = _summarize(final_results)
+    summary = _summarize_plan_only(final_results) if ns.plan_only else _summarize(final_results)
     output = {
         "version": suite.get("version", "v13"),
         "generated_at": datetime.now(timezone(timedelta(hours=8))).isoformat(),
@@ -687,6 +797,7 @@ def main() -> int:
         "workers": ns.workers,
         "actor_prefix": ns.actor_prefix,
         "dry_run": ns.dry_run,
+        "plan_only": ns.plan_only,
         "elapsed_seconds": round(time.perf_counter() - start, 2),
         **summary,
         "results": final_results,
@@ -698,7 +809,14 @@ def main() -> int:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Saved {out_path}")
-    print(f"Business pass rate: {summary['pass_rate_pct']}% ({summary['pass_count']}/{summary['business_case_count']})")
+    if ns.plan_only:
+        print(
+            "Legacy fallback rate: "
+            f"{summary['legacy_fallback_rate_among_plan_cases_pct']}% "
+            f"({summary['legacy_fallback_count']}/{summary['plan_generation_case_count']})"
+        )
+    else:
+        print(f"Business pass rate: {summary['pass_rate_pct']}% ({summary['pass_count']}/{summary['business_case_count']})")
     return 0
 
 

@@ -9,9 +9,7 @@ BACKEND_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.append(BACKEND_DIR)
 
 from runtime_env import load_backend_env
-
-from services.ai_service import classify_intent, get_ai_response
-from api.ai_routes import run_select_query
+from sse_client import stream_ai_chat
 
 
 CASES_PATH = os.path.join(SCRIPT_DIR, 'ai_acceptance_cases.json')
@@ -27,19 +25,10 @@ def contains_any(candidates: List[str], actual: str) -> bool:
     return any(candidate.lower() in lowered_actual for candidate in candidates)
 
 
-def check_case(case: Dict[str, Any]) -> Dict[str, Any]:
+def check_case(case: Dict[str, Any], base_url: str) -> Dict[str, Any]:
     messages = [{"role": "user", "content": case["question"]}]
-    response = get_ai_response(messages)
+    response = stream_ai_chat(messages, session_id=f"acceptance-{case['id']}", base_url=base_url)
     detected_intent = response.get("intent", "chat_qa")
-
-    # Align acceptance with production behavior in /api/ai/chat.
-    if response.get("intent") == "sql_generation" and response.get("sql_query"):
-        try:
-            response["mode"] = "sql_result"
-            response["sql_result"] = run_select_query(response["sql_query"])
-        except Exception as exc:
-            response["mode"] = "sql_error"
-            response["sql_error"] = str(exc)
 
     actual_mode = response.get("mode")
     actual_content = response.get("content", "") or ""
@@ -115,8 +104,9 @@ def main() -> int:
         print("Error: DEEPSEEK_API_KEY or OPENAI_API_KEY is required.")
         return 1
 
+    base_url = os.environ.get("AI_BASE_URL", "http://localhost:5000")
     cases = load_cases()
-    results = [check_case(case) for case in cases]
+    results = [check_case(case, base_url) for case in cases]
 
     passed = sum(1 for result in results if result["pass"])
     total = len(results)

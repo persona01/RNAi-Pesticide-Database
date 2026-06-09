@@ -27,7 +27,10 @@ from services.error_recovery_advisor import BUSY_MESSAGE
 ai_bp = Blueprint("ai", __name__)
 AI_SQL_ENABLED = os.getenv("AI_SQL_ENABLED", "true").strip().lower() == "true"
 AI_SQL_MAX_ROWS = int(os.getenv("AI_SQL_MAX_ROWS", "200"))
+AI_CHAT_SYNC_ENABLED = os.getenv("AI_CHAT_SYNC_ENABLED", "true").strip().lower() == "true"
 AI_EXECUTOR = ThreadPoolExecutor(max_workers=4)
+
+_sync_retired_logger = logging.getLogger("ai_sync_retired")
 
 
 def _client_ip() -> str:
@@ -66,6 +69,17 @@ def _apply_rate_limit(actor_key: str):
 @ai_bp.route("/ai/chat", methods=["POST"])
 def ai_chat():
     actor_key = f"ip:{_client_ip()}"
+
+    if not AI_CHAT_SYNC_ENABLED:
+        _sync_retired_logger.info(
+            "Sync AI chat endpoint hit (disabled) from %s", actor_key,
+        )
+        return jsonify({
+            "error": "Synchronous AI chat endpoint has been retired.",
+            "code": "ai_sync_endpoint_retired",
+            "stream_endpoint": "/api/ai/chat/stream",
+        }), 410
+
     rate_limit_error = _apply_rate_limit(actor_key)
     if rate_limit_error:
         return rate_limit_error
@@ -171,4 +185,3 @@ def execute_sql():
     except Exception as exc:
         logging.getLogger(__name__).exception("execute_sql failed")
         return jsonify({"error": "An internal error occurred."}), 500
-

@@ -1,6 +1,6 @@
 ﻿import json, time, requests, sys
 
-API_URL = 'http://localhost:5000/api/ai/chat'
+# API_URL removed - now using stream_ai_chat from sse_client
 TIMEOUT = 90
 
 test_files = [

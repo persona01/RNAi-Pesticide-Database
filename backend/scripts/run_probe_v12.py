@@ -2,7 +2,7 @@
 os.environ['PYTHONUNBUFFERED'] = '1'
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-API_URL = 'http://localhost:5000/api/ai/chat'
+# API_URL removed - now using stream_ai_chat from sse_client
 TIMEOUT = 90
 WORKERS = 4
 OUT_PATH = 'docs/query_test/probe_results_v12.json'

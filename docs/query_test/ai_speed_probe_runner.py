@@ -16,6 +16,9 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import requests
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'backend', 'scripts'))
+from sse_client import stream_ai_chat
 
 _CASES_PATH = Path(__file__).resolve().parent / "ai_speed_probe_cases_v2.json"
 _DEFAULT_BASE = "http://127.0.0.1:5000"
@@ -98,18 +101,13 @@ def _route_check(case: dict, result: dict | None) -> tuple[bool, str]:
 
 def run_single(case: dict, base_url: str, session_id: str, actor_key: str = "") -> dict:
     """POST a single question and return the raw response + timing."""
-    url = f"{base_url}/api/ai/chat"
-    payload = {
-        "messages": [{"role": "user", "content": case["question"]}],
-        "session_id": session_id,
-    }
+    messages = [{"role": "user", "content": case["question"]}]
     headers = {"X-Forwarded-For": actor_key} if actor_key else None
     start = time.perf_counter()
     try:
-        resp = requests.post(url, json=payload, headers=headers, timeout=60)
+        body = stream_ai_chat(messages, session_id=session_id, base_url=base_url, timeout=60, headers=headers)
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-        body = resp.json() if resp.status_code == 200 else {}
-        error = _body_error(body, resp.status_code)
+        error = _body_error(body, 200)
     except Exception as e:
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
         body = {}
@@ -120,7 +118,7 @@ def run_single(case: dict, base_url: str, session_id: str, actor_key: str = "") 
     plan_summary = meta.get("plan_summary", {})
 
     return {
-        "http_status": resp.status_code if "resp" in dir() else 0,
+        "http_status": 200 if body else 0,
         "elapsed_ms": elapsed_ms,
         "response_mode": body.get("mode"),
         "response_intent": body.get("intent"),

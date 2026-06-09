@@ -1,11 +1,9 @@
-ï»¿import { ref } from 'vue'
-import { api } from 'src/api/api.js'
+import { ref } from 'vue'
 import { buildAssistantMessage } from 'src/components/AIassistant/assistantResponseAdapter.js'
-import { sendAiChatMessage } from 'src/api/api.js'
 
 /**
  * Composable for SSE streaming AI chat.
- * Provides sendMessage with auto-degradation to sync endpoint.
+ * sendMessage exclusively uses /ai/chat/stream ¡ª no sync fallback.
  *
  * @returns {{
  *   sendMessage: (messages: Array<{role: string, content: string}>, opts: {sessionId?: string, onMessage?: (event: object) => void}) => Promise<object>,
@@ -52,16 +50,7 @@ export function useAiChatStream() {
   }
 
   /**
-   * Fallback to synchronous /ai/chat endpoint.
-   */
-  async function fallbackToSync(messages, sessionId) {
-    progress.value = { status: 'Processing...', detail: '' }
-    const response = await sendAiChatMessage(messages, { sessionId })
-    return buildAssistantMessage(response)
-  }
-
-  /**
-   * Send a message via SSE streaming, with auto-degradation to sync.
+   * Send a message via SSE streaming (/ai/chat/stream).
    *
    * @param {Array<{role: string, content: string}>} messages
    * @param {{sessionId?: string, onMessage?: (event: {type: string, content?: string}) => void}} opts
@@ -73,7 +62,6 @@ export function useAiChatStream() {
     streamedContent.value = ''
 
     try {
-      // Try SSE stream endpoint
       const response = await fetch('/api/ai/chat/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -81,8 +69,12 @@ export function useAiChatStream() {
       })
 
       if (!response.ok) {
-        console.warn('[useAiChatStream] Stream endpoint returned', response.status, '- falling back to sync')
-        return await fallbackToSync(messages, sessionId)
+        console.error('[useAiChatStream] Stream endpoint returned', response.status)
+        return {
+          role: 'assistant',
+          content: `Stream request failed (HTTP ${response.status}). Please try again.`,
+          error: true,
+        }
       }
 
       const reader = response.body.getReader()
@@ -131,8 +123,12 @@ export function useAiChatStream() {
         error: true,
       }
     } catch (err) {
-      console.warn('[useAiChatStream] Stream failed:', err.message, '- falling back to sync')
-      return await fallbackToSync(messages, sessionId)
+      console.error('[useAiChatStream] Stream failed:', err.message)
+      return {
+        role: 'assistant',
+        content: `Stream connection failed: ${err.message}. Please try again.`,
+        error: true,
+      }
     } finally {
       isStreaming.value = false
     }
