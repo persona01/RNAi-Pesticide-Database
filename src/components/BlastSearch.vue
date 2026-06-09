@@ -199,6 +199,7 @@
 import { ref, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 import { runBlastn } from '../api/api';
+import { measureAsync } from 'src/utils/perfTracker.js'
 
 interface BlastResult {
   database: string
@@ -330,7 +331,7 @@ const runBlastSearch = async () => {
       dbsToSearch = ['sigs', 'migs', 'higs', 'vigs', 'others'];
     }
 
-    const response = await runBlastn({
+    const response = await measureAsync('BLAST search', () => runBlastn({
       querySequence: querySequence.value,
       selectedDatabases: dbsToSearch,
       matchScore: matchScore.value,
@@ -339,6 +340,12 @@ const runBlastSearch = async () => {
       gapExtendPenalty: gapExtendPenalty.value,
       resultsCount: resultsCount.value,
       sequenceTarget: sequenceTarget.value,
+    }), {
+      metric: 'dataRequest',
+      route: '/blast',
+      scope: 'blast-page',
+      label: 'BLAST search',
+      detail: 'blast request completed',
     });
 
     blastResults.value = response.data || [];

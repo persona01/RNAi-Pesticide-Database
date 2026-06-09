@@ -46,6 +46,7 @@
 import { ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { downloadTableData } from 'src/api/api.js'
+import { measureAsync } from 'src/utils/perfTracker.js'
 
 const $q = useQuasar()
 
@@ -71,7 +72,13 @@ const downloadFile = async (datasetName, format) => {
   if (!tableName) return
 
   try {
-    await downloadTableData(tableName, format)
+    await measureAsync('download export', () => downloadTableData(tableName, format), {
+      metric: 'dataRequest',
+      route: '/download',
+      scope: 'download-page',
+      label: 'download export',
+      detail: `${datasetName} ${format} export requested`,
+    })
   } catch (err) {
     const errorText = err?.response?.data?.error || err?.message || 'Download failed'
     $q.notify({

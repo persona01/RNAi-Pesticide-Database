@@ -1,5 +1,11 @@
 # AI Assistant 问题诊断、重构规划与验收问题集
 
+> Historical note (2026-06-09): this document is retained as a diagnosis and
+> requirements record. References to legacy runtime modules such as
+> `PlanSkeletonBuilder`, `QueryShapeResolver`, `MultiTaskDecomposer`, and
+> `SubTaskScheduler` describe the architecture at the time of diagnosis and are
+> not current production entry points after the tool-plan cleanup.
+
 ## 1. 结论摘要
 
 当前故障不是单一“词面没覆盖”的问题，而是路由、计划约束、数据库契约、回答契约四层同时缺少边界：

@@ -11,6 +11,8 @@ sys.path.insert(0, str(BACKEND_DIR))
 from services.capability_router import CapabilityRouter  # noqa: E402
 from services.sql_builder import SqlBuilder  # noqa: E402
 from services.trusted_slot_binder import TrustedSlotBinder  # noqa: E402
+from services.contracts.plan import FilterSpec  # noqa: E402
+from backend.tests.contract_fixtures import query_plan  # noqa: E402
 
 
 class AiScopePlanningTests(unittest.TestCase):
@@ -55,22 +57,22 @@ class AiScopePlanningTests(unittest.TestCase):
         self.assertIn({"column": "Target Gene", "operator": "=", "value": "CHS1"}, filters)
 
     def test_sql_builder_compiles_explicit_plan_without_shape_fallback(self):
-        sql, params = SqlBuilder().build(
-            {
-                "tool": "sql_query",
-                "task_type": "list",
-                "tables": ["sigs"],
-                "filters": [{"column": "Target Pest", "operator": "=", "value": "Spodoptera exigua"}],
-                "select": ["Target Pest", "Target Gene"],
-                "group_by": [],
-                "aggregations": [],
-                "order_by": [],
-                "limit": 50,
-            }
+        compiled = SqlBuilder().build(
+            query_plan(
+                filters=(
+                    FilterSpec(
+                        column="Target Pest",
+                        operator="=",
+                        value="Spodoptera exigua",
+                        source_candidate_id="candidate-pest-1",
+                    ),
+                )
+            )
         )
 
-        self.assertIn("Target Pest", sql)
-        self.assertEqual(["Spodoptera exigua"], params)
+        self.assertIn("Target Gene", compiled.sql)
+        self.assertEqual(("Spodoptera exigua",), compiled.params)
+        self.assertEqual("p1", compiled.source_plan_id)
 
 
 if __name__ == "__main__":

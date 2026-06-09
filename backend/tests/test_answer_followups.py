@@ -9,8 +9,9 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
 from services.answer_summarizer import AnswerSummarizer
+from services.contracts import ToolSuccess
 from services.response_synthesizer import ResponseSynthesizer
-from services.tool_executor import ToolResult
+from backend.tests.contract_fixtures import REQUEST_ID, answer_plan, clarify_plan, query_plan
 
 
 class AnswerFollowupTests(unittest.TestCase):
@@ -89,26 +90,46 @@ class AnswerFollowupTests(unittest.TestCase):
         synthesizer._summarizer = FakeSummarizer()
 
         sql_response = synthesizer.synthesize(
-            {"tool": "sql_query", "tables": ["sigs"], "filters": [], "limit": 10},
-            ToolResult(tool="sql_query", columns=["Target Pest"], rows=[{"Target Pest": "A"}]),
+            query_plan(),
+            ToolSuccess(
+                contract_version="2.0",
+                request_id=REQUEST_ID,
+                tool="data.query_records",
+                result_kind="rows",
+                subplan_id="p1",
+                columns=("Target Pest",),
+                rows=({"Target Pest": "A"},),
+            ),
             "show records",
         )
         answer_response = synthesizer.synthesize(
-            {"tool": "answer"},
-            ToolResult(tool="answer", extra={"text": "SIGS is spray-induced gene silencing."}),
+            answer_plan("SIGS is spray-induced gene silencing."),
+            ToolSuccess(
+                contract_version="2.0",
+                request_id=REQUEST_ID,
+                tool="assistant.answer_concept",
+                result_kind="text",
+                subplan_id="p1",
+                metadata={"text": "SIGS is spray-induced gene silencing."},
+            ),
             "what is sigs",
         )
         clarify_response = synthesizer.synthesize(
-            {"tool": "clarify"},
-            ToolResult(tool="clarify", extra={"message": "Please clarify."}),
+            clarify_plan("Please clarify."),
+            ToolSuccess(
+                contract_version="2.0",
+                request_id=REQUEST_ID,
+                tool="assistant.clarify",
+                result_kind="clarification",
+                subplan_id="p1",
+                metadata={"message": "Please clarify."},
+            ),
             "sigs",
         )
 
-        self.assertEqual([], sql_response["followup_questions"])
-        self.assertEqual("skipped", sql_response["metadata"]["followup_policy"])
-        self.assertEqual("skipped", sql_response["metadata"]["followup_llm"])
-        self.assertEqual(["Ask a grounded follow-up?"], answer_response["followup_questions"])
-        self.assertNotIn("followup_questions", clarify_response)
+        self.assertEqual((), sql_response.followup_questions)
+        self.assertEqual(("Ask a grounded follow-up?",), answer_response.followup_questions)
+        self.assertEqual("clarification", clarify_response.kind)
 
     def test_response_synthesizer_adds_followups_when_multi_task_has_no_results(self):
         class FakeSummarizer:
@@ -127,10 +148,12 @@ class AnswerFollowupTests(unittest.TestCase):
         synthesizer = ResponseSynthesizer()
         synthesizer._summarizer = FakeSummarizer()
 
-        response = synthesizer.synthesize_multi({"multi_task": True, "sub_results": []})
+        response = synthesizer.synthesize_multi(
+            {"request_id": REQUEST_ID, "multi_task": True, "sub_results": []}
+        )
 
-        self.assertEqual("answer", response["mode"])
-        self.assertEqual(["Try a simpler database query?"], response["followup_questions"])
+        self.assertEqual("error", response.kind)
+        self.assertEqual("NO_GROUNDED_RESULTS", response.code)
 
 
 

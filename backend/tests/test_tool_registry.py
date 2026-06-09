@@ -12,11 +12,11 @@ from services.tool_registry import ToolRegistry  # noqa: E402
 
 
 class ToolRegistryTests(unittest.TestCase):
-    def test_registry_resolves_new_tool_and_legacy_alias(self):
+    def test_registry_accepts_only_formal_tool_names(self):
         registry = ToolRegistry()
 
         self.assertEqual("data.query_records", registry.resolve_name("data.query_records"))
-        self.assertEqual("data.query_records", registry.resolve_name("sql_query"))
+        self.assertIsNone(registry.resolve_name("sql_query"))
         self.assertTrue(registry.get("data.query_records").requires_sql_compile)
         self.assertFalse(registry.get("assistant.clarify").requires_sql_compile)
 

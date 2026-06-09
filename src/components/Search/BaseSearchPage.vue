@@ -317,6 +317,7 @@ import 'element-plus/es/components/select/style/css'
 import 'element-plus/es/components/option/style/css'
 import '../../boot/search.css'
 import { useTableData } from '../../utils/useTableData.js'
+import { measureAsync } from 'src/utils/perfTracker.js'
 import VueEasyLightbox from 'vue-easy-lightbox'
 import { useRouter, useRoute } from 'vue-router'
 import { clearCache } from '../../utils/cacheManager.js'
@@ -400,7 +401,13 @@ export default defineComponent({
 
     const syncColumnsFromSchema = async () => {
       try {
-        const schema = await fetchTableSchema(props.tableName)
+        const schema = await measureAsync('schema sync', () => fetchTableSchema(props.tableName), {
+          metric: 'dataRequest',
+          route: props.tableName,
+          scope: 'search-init',
+          label: 'schema sync',
+          detail: 'table schema loaded',
+        })
         const schemaColumns = Array.isArray(schema?.columns) ? schema.columns : []
         const searchColumns = Array.isArray(schema?.search_columns) && schema.search_columns.length
           ? schema.search_columns
@@ -433,7 +440,13 @@ export default defineComponent({
 
       if (dynamicFacetColumns.length) {
         try {
-          const response = await fetchTableFacets(props.tableName, dynamicFacetColumns)
+          const response = await measureAsync('facet sync', () => fetchTableFacets(props.tableName, dynamicFacetColumns), {
+            metric: 'dataRequest',
+            route: props.tableName,
+            scope: 'search-init',
+            label: 'facet sync',
+            detail: 'facet metadata loaded',
+          })
           facetMap = response?.data || {}
         } catch (error) {
           console.warn(`[BaseSearchPage] Failed to load dynamic facets for ${props.tableName}:`, error)
@@ -490,13 +503,31 @@ export default defineComponent({
         return
       }
       showCharts.value = true
-      await loadHeatmapData()
+      await measureAsync('visible chart load', () => loadHeatmapData(), {
+        metric: 'dataRequest',
+        route: props.tableName,
+        scope: 'search-chart',
+        label: 'visible chart load',
+        detail: 'heatmap became visible',
+      })
     }
 
     const refreshResults = async () => {
-      await loadTableData()
+      await measureAsync('refresh table load', () => loadTableData(), {
+        metric: 'dataRequest',
+        route: props.tableName,
+        scope: 'search-table',
+        label: 'refresh table load',
+        detail: 'search table refreshed',
+      })
       if (showCharts.value) {
-        await loadHeatmapData()
+        await measureAsync('refresh heatmap load', () => loadHeatmapData(), {
+          metric: 'dataRequest',
+          route: props.tableName,
+          scope: 'search-chart',
+          label: 'refresh heatmap load',
+          detail: 'search chart refreshed',
+        })
       }
     }
 
@@ -889,7 +920,13 @@ export default defineComponent({
 
       await nextTick()
 
-      await loadTableData()
+      await measureAsync('initial table load', () => loadTableData(), {
+        metric: 'dataRequest',
+        route: props.tableName,
+        scope: 'search-init',
+        label: 'initial table load',
+        detail: 'initial search results loaded',
+      })
       window.setTimeout(() => {
         void syncFacetListsFromBackend()
       }, 0)

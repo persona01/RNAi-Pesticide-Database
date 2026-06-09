@@ -47,12 +47,12 @@
 <script>
 import { useRouter } from 'vue-router'
 import { onMounted, nextTick } from 'vue'
+import { measureAsync } from 'src/utils/perfTracker.js'
 
 export default {
   name: 'CardSwitch',
   setup() {
     const router = useRouter()
-    const start = typeof performance !== 'undefined' ? performance.now() : Date.now()
     
     const goToRoute = (path) => {
       router.push(path)
@@ -92,9 +92,14 @@ export default {
     ]
 
     onMounted(() => {
-      nextTick(() => {
-        const end = typeof performance !== 'undefined' ? performance.now() : Date.now()
-        console.log(`[CardSwitch][perf] card section rendered: ${(end - start).toFixed(1)}ms`)
+      void measureAsync('card section rendered', async () => {
+        await nextTick()
+      }, {
+        metric: 'pageRender',
+        route: '/',
+        scope: 'home-card',
+        label: 'card section rendered',
+        detail: 'home card section ready',
       })
     })
 

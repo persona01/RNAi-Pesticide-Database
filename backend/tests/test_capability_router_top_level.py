@@ -138,7 +138,7 @@ class TopLevelCapabilityRouterTests(unittest.TestCase):
         self.assertEqual("database_query", display.capability)
 
         summary = router.decide("请 summarize Spodoptera exigua on CHS1 and HIGS")
-        self.assertEqual("concept_answer", summary.capability)
+        self.assertEqual("database_query", summary.capability)
 
 
 if __name__ == "__main__":

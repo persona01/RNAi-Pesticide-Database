@@ -56,7 +56,9 @@ export const normalizeSearchableFocus = (items) => {
 }
 
 export const buildAiNavigation = (response) => {
-  const tables = response?.metadata?.tables || response?.metadata?.plan_summary?.tables
+  const tables = response?.kind === 'navigation'
+    ? response.routes
+    : response?.metadata?.tables || response?.metadata?.plan_summary?.tables
   if (!Array.isArray(tables)) return []
   return [...new Set(tables.map((table) => String(table || '').trim()).filter(Boolean))]
     .map((table) => ({ table }))
@@ -112,37 +114,39 @@ export const normalizeSuggestionGroups = (items) => {
 }
 
 export const buildAssistantMessage = (response) => {
-  const content = response?.content || response?.answer || response?.text || response?.choices?.[0]?.message?.content || ''
+  const content = response?.content || response?.message || ''
   const markdown = typeof response?.markdown === 'string' ? response.markdown : ''
   const parts = []
   const searchableFocus = normalizeSearchableFocus(response?.searchable_focus)
   const aiNavigation = buildAiNavigation(response)
-  const followupQuestions = response?.mode === 'query_correction' ? [] : normalizeFollowupQuestions(response?.followup_questions)
-  const clarificationOptions = normalizeClarificationOptions(response?.clarification_options)
-  const correctionCandidates = normalizeCorrectionCandidates(response?.correction_candidates)
-  const suggestionGroups = normalizeSuggestionGroups(response?.suggestion_groups)
-  const sqlPayload = response?.sql_result || response?.data || null
-  const hasSqlPayload = response?.mode === 'sql_result' || response?.mode === 'sql_error' || Boolean(response?.sql_query || sqlPayload)
+  const followupQuestions = normalizeFollowupQuestions(response?.followup_questions)
+  const clarificationOptions = normalizeClarificationOptions(response?.options)
 
-  if (response?.mode === 'error') {
+  if (response?.kind === 'error') {
     return {
       role: 'assistant',
-      content,
+      content: response.message,
       error: true,
-      retryQuery: response?.retry_query || '',
+      errorCode: response.code,
+      retryable: response.retryable,
     }
   }
 
-  if (hasSqlPayload) {
+  if (response?.kind === 'data_result') {
     if (content) {
       parts.push({ type: 'text', content })
     }
     parts.push({
       type: 'sql',
-      content: response?.sql_query || '',
+      content: response.sql || '',
       loading: false,
-      error: response?.mode === 'sql_error' ? (response?.sql_error || 'SQL execution failed') : null,
-      data: response?.mode === 'sql_error' ? null : sqlPayload ? markRaw(sqlPayload) : null,
+      error: null,
+      data: markRaw({
+        columns: response.columns,
+        rows: response.rows,
+        row_count: response.row_count,
+        warnings: response.warnings,
+      }),
     })
 
     return {
@@ -154,12 +158,32 @@ export const buildAssistantMessage = (response) => {
       aiNavigation,
       followupQuestions,
       clarificationOptions,
-      correctionCandidates,
-      suggestionGroups,
     }
   }
 
-  if (markdown) {
+  if (response?.kind === 'navigation') {
+    return {
+      role: 'assistant',
+      content: response.message,
+      parts: [{ type: 'text', content: response.message }],
+      aiNavigation,
+      followupQuestions: [],
+      clarificationOptions: [],
+    }
+  }
+
+  if (response?.kind === 'clarification') {
+    return {
+      role: 'assistant',
+      content: response.message,
+      parts: [{ type: 'text', content: response.message }],
+      aiNavigation: [],
+      followupQuestions: [],
+      clarificationOptions,
+    }
+  }
+
+  if (response?.kind === 'answer' && markdown) {
     return {
       role: 'assistant',
       content,
@@ -169,11 +193,10 @@ export const buildAssistantMessage = (response) => {
       aiNavigation,
       followupQuestions,
       clarificationOptions,
-      correctionCandidates,
-      suggestionGroups,
     }
   }
 
+  if (!response?.kind) throw new Error('AssistantResponse.kind is required')
   parts.push(...parseMessageContent(content))
 
   return {
@@ -184,8 +207,6 @@ export const buildAssistantMessage = (response) => {
     aiNavigation,
     followupQuestions,
     clarificationOptions,
-    correctionCandidates,
-    suggestionGroups,
   }
 }
 

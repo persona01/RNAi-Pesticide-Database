@@ -85,9 +85,10 @@
 </template>
 
 <script setup>
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { api } from 'src/api/api'
+import { timedAsyncComponent } from 'src/utils/perfTracker.js'
 import {
   AI_ARTICLE_SEARCH_SESSION_HEADER as SESSION_HEADER,
   getAIArticleSearchSessionId as getSessionId,
@@ -95,7 +96,10 @@ import {
 import AIArticleSearchUploader from 'src/components/AIArticleSearch/AIArticleSearchUploader.vue'
 import AIArticleSearchResultTable from 'src/components/AIArticleSearch/AIArticleSearchResultTable.vue'
 
-const AsyncPdfViewer = defineAsyncComponent(() => import('src/components/PdfViewer/PdfViewer.vue'))
+const AsyncPdfViewer = timedAsyncComponent('PdfViewer', () => import('src/components/PdfViewer/PdfViewer.vue'), {
+  route: '/AI_article_search',
+  scope: 'document-extraction',
+})
 
 const $q = useQuasar()
 const isExtracting = ref(false)

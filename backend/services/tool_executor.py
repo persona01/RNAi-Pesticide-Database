@@ -7,115 +7,140 @@ from __future__ import annotations
 
 import logging
 import os
+from uuid import uuid4
 
-from dataclasses import dataclass, field
+from database import get_timed_db, rows_to_dicts
 
-from database import get_db, get_timed_db, rows_to_dicts
-
+from .ai_indexes import SchemaIndex
+from .contracts import CompiledQuery, ToolFailure, ToolResult, ToolSuccess, ValidatedPlan
 from .sql_builder import SqlBuilder
 from .tool_registry import ToolRegistry
 
 
-@dataclass
-class ToolResult:
-    tool: str
-    columns: list[str] = field(default_factory=list)
-    rows: list[dict] = field(default_factory=list)
-    warnings: list[str] = field(default_factory=list)
-    extra: dict = field(default_factory=dict)
-    # Multi-task metadata
-    subquestion_id: str | None = None
-    subquestion_index: int | None = None
-
-    @property
-    def row_count(self):
-        return len(self.rows)
-
-    def to_dict(self):
-        result = {
-            "tool": self.tool,
-            "columns": self.columns,
-            "rows": self.rows,
-            "row_count": self.row_count,
-            "warnings": self.warnings,
-        }
-        if self.subquestion_id:
-            result["subquestion_id"] = self.subquestion_id
-        if self.subquestion_index is not None:
-            result["subquestion_index"] = self.subquestion_index
-        return result
-
-
 class ToolExecutor:
-    def __init__(self, tool_registry: ToolRegistry | None = None):
+    def __init__(
+        self,
+        tool_registry: ToolRegistry | None = None,
+        sql_builder: SqlBuilder | None = None,
+        schema_index: SchemaIndex | None = None,
+    ):
         self.tool_registry = tool_registry or ToolRegistry()
+        self.sql_builder = sql_builder or SqlBuilder()
+        self.schema_index = schema_index or SchemaIndex()
 
-    def execute(self, plan: dict):
-        tool = plan.get("tool")
-        resolved_tool = self.tool_registry.resolve_name(tool) or tool
-        if resolved_tool in {"data.query_records", "data.aggregate_records", "data.compare_records"}:
-            sql_plan = _to_legacy_sql_plan(plan)
-            query, params = SqlBuilder().build(sql_plan)
-            result = self._query(query, params)
-            result.extra["generated_sql"] = query
-            result.tool = tool or resolved_tool
-            return result
-        if resolved_tool == "ui.open_table":
-            input_obj = _input_obj(plan)
-            routes = input_obj.get("routes", plan.get("routes", []))
-            return ToolResult(tool=tool or resolved_tool, rows=routes, extra={"routes": routes})
-        if resolved_tool in {"assistant.answer_concept", "assistant.summarize_results"}:
-            input_obj = _input_obj(plan)
-            return ToolResult(tool=tool or resolved_tool, extra={"text": input_obj.get("text", plan.get("text", "")), "domain_concepts": []})
-        if resolved_tool == "assistant.clarify":
-            input_obj = _input_obj(plan)
-            return ToolResult(tool=tool or resolved_tool, extra={"message": input_obj.get("message", plan.get("message", "Please provide more information to continue."))})
+    def execute(self, plan: ValidatedPlan) -> ToolResult:
+        if not isinstance(plan, ValidatedPlan):
+            raise TypeError("ToolExecutor.execute requires a ValidatedPlan")
+
+        subplan = plan.subplan
+        tool = subplan.tool
+        if not self.tool_registry.resolve_name(tool):
+            raise ValueError(f"Unsupported tool execution: {tool}")
+
+        try:
+            if tool in {"data.query_records", "data.aggregate_records", "data.compare_records"}:
+                return self._query(self.sql_builder.build(plan))
+
+            input_obj = subplan.input
+            if tool == "data.lookup_schema":
+                known_tables = set(self.schema_index.all_tables())
+                tables = list(input_obj.tables or known_tables)
+                rows = tuple(
+                    {"table": table, "columns": self.schema_index.columns_for_table(table)}
+                    for table in tables
+                    if table in known_tables
+                )
+                return ToolSuccess(
+                    contract_version=plan.contract_version,
+                    request_id=plan.request_id,
+                    tool=tool,
+                    result_kind="schema",
+                    subplan_id=subplan.subplan_id,
+                    rows=rows,
+                )
+            if tool == "ui.open_table":
+                return ToolSuccess(
+                    contract_version=plan.contract_version,
+                    request_id=plan.request_id,
+                    tool=tool,
+                    result_kind="navigation",
+                    subplan_id=subplan.subplan_id,
+                    metadata={"routes": list(input_obj.routes)},
+                )
+            if tool in {"assistant.answer_concept", "assistant.summarize_results"}:
+                return ToolSuccess(
+                    contract_version=plan.contract_version,
+                    request_id=plan.request_id,
+                    tool=tool,
+                    result_kind="text",
+                    subplan_id=subplan.subplan_id,
+                    metadata={"text": input_obj.text, "domain_concepts": []},
+                )
+            if tool == "assistant.clarify":
+                return ToolSuccess(
+                    contract_version=plan.contract_version,
+                    request_id=plan.request_id,
+                    tool=tool,
+                    result_kind="clarification",
+                    subplan_id=subplan.subplan_id,
+                    metadata={"message": input_obj.message, "options": list(input_obj.options)},
+                )
+        except Exception as exc:
+            logging.getLogger(__name__).exception("Tool execution failed at %s", tool)
+            return ToolFailure(
+                contract_version=plan.contract_version,
+                request_id=plan.request_id,
+                tool=tool,
+                subplan_id=subplan.subplan_id,
+                code="TOOL_EXECUTION_FAILED",
+                retryable=False,
+                stage="execute",
+                message=str(exc),
+            )
         raise ValueError(f"Unsupported tool execution: {tool}")
 
-    def execute_raw_sql(self, query: str):
-        return self._query(query, ())
+    def execute_raw_sql(self, query: str) -> ToolSuccess:
+        compiled = CompiledQuery(
+            contract_version="2.0",
+            request_id=str(uuid4()),
+            source_plan_id="raw-sql",
+            sql=query,
+            params=(),
+            tables=(),
+            applied_filter_fingerprints=(),
+            limit=500,
+        )
+        return self._query(compiled)
 
-    def _query(self, query: str, params):
+    def _query(self, compiled: CompiledQuery) -> ToolSuccess:
         conn, db_timings = get_timed_db()
         try:
             import time as _time
             _t0 = _time.perf_counter()
-            cursor = conn.execute(query, params)
+            cursor = conn.execute(compiled.sql, compiled.params)
             columns = [item.name for item in cursor.description] if cursor.description else []
             rows_raw = cursor.fetchall()
             rows = rows_to_dicts(rows_raw)
             _mem_limit = int(os.environ.get("MEMORY_SAFETY_LIMIT", "50000"))
+            warnings = []
             if len(rows_raw) > _mem_limit:
                 logging.getLogger(__name__).warning("Query returned %d rows, exceeds safety limit %d", len(rows_raw), _mem_limit)
-                result = ToolResult(tool="sql_query", columns=columns, rows=rows, warnings=[f"Result set has {len(rows_raw)} rows. Consider adding filters."])
-            else:
-                result = ToolResult(tool="sql_query", columns=columns, rows=rows)
+                warnings.append(f"Result set has {len(rows_raw)} rows. Consider adding filters.")
             db_timings["query_ms"] = round((_time.perf_counter() - _t0) * 1000, 2)
-            result.extra["db_timings"] = db_timings
-            return result
+            return ToolSuccess(
+                contract_version=compiled.contract_version,
+                request_id=compiled.request_id,
+                tool="data.query_records",
+                result_kind="rows",
+                subplan_id=compiled.source_plan_id,
+                columns=tuple(columns),
+                rows=tuple(rows),
+                warnings=tuple(warnings),
+                metadata={
+                    "compiled_query_fingerprint": compiled.fingerprint(),
+                    "generated_sql": compiled.sql,
+                    "db_timings": db_timings,
+                },
+            )
         finally:
             conn.close()
-
-
-def _input_obj(plan: dict) -> dict:
-    value = plan.get("input")
-    return value if isinstance(value, dict) else {}
-
-
-def _to_legacy_sql_plan(plan: dict) -> dict:
-    input_obj = _input_obj(plan)
-    if not input_obj:
-        fixed = dict(plan)
-        fixed["tool"] = "sql_query"
-        return fixed
-    return {
-        "tool": "sql_query",
-        "task_type": input_obj.get("task_type") or plan.get("task_type") or plan.get("intent"),
-        "tables": list(input_obj.get("tables") or []),
-        "filters": list(input_obj.get("filters") or []),
-        "select": list(input_obj.get("select") or []),
-        "group_by": list(input_obj.get("group_by") or []),
-        "aggregations": list(input_obj.get("aggregations") or []),
-        "order_by": list(input_obj.get("order_by") or []),
-        "limit": input_obj.get("limit"),
-    }

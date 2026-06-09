@@ -5,11 +5,24 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from pydantic import BaseModel
+
+from .contracts.execution import ToolSuccess
+from .contracts.plan import (
+    AnswerInput,
+    ClarifyInput,
+    DataAggregateInput,
+    DataCompareInput,
+    DataQueryInput,
+    OpenTableInput,
+    SchemaLookupInput,
+    SummarizeInput,
+)
+
 
 @dataclass(frozen=True)
 class ToolSpec:
     name: str
-    legacy_aliases: tuple[str, ...] = ()
     requires_sql_compile: bool = False
     can_parallel: bool = True
     allowed_dependencies: tuple[str, ...] = (
@@ -20,27 +33,25 @@ class ToolSpec:
         "postprocess_dependent",
         "clarification_dependent",
     )
-    required_input_fields: tuple[str, ...] = ()
+    input_contract: type[BaseModel] | None = None
+    output_contract: type[BaseModel] = ToolSuccess
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
 class ToolRegistry:
-    """Single source of truth for production tool names and legacy aliases."""
+    """Single source of truth for production tool names."""
 
     def __init__(self, specs: list[ToolSpec] | None = None):
         self._specs: dict[str, ToolSpec] = {}
-        self._aliases: dict[str, str] = {}
         for spec in specs or _default_specs():
             self.register(spec)
 
     def register(self, spec: ToolSpec) -> None:
         self._specs[spec.name] = spec
-        self._aliases[spec.name] = spec.name
-        for alias in spec.legacy_aliases:
-            self._aliases[alias] = spec.name
 
     def resolve_name(self, name: str | None) -> str | None:
-        return self._aliases.get(str(name or "").strip())
+        text = str(name or "").strip()
+        return text if text in self._specs else None
 
     def get(self, name: str | None) -> ToolSpec | None:
         resolved = self.resolve_name(name)
@@ -48,33 +59,26 @@ class ToolRegistry:
             return None
         return self._specs.get(resolved)
 
-    def is_legacy_alias(self, name: str | None) -> bool:
-        text = str(name or "").strip()
-        resolved = self._aliases.get(text)
-        return bool(resolved and resolved != text)
-
-
 def _default_specs() -> list[ToolSpec]:
     return [
         ToolSpec(
             name="data.query_records",
-            legacy_aliases=("sql_query",),
             requires_sql_compile=True,
-            required_input_fields=("tables",),
+            input_contract=DataQueryInput,
         ),
         ToolSpec(
             name="data.aggregate_records",
             requires_sql_compile=True,
-            required_input_fields=("tables", "aggregations"),
+            input_contract=DataAggregateInput,
         ),
         ToolSpec(
             name="data.compare_records",
             requires_sql_compile=True,
-            required_input_fields=("tables",),
+            input_contract=DataCompareInput,
         ),
-        ToolSpec(name="data.lookup_schema"),
-        ToolSpec(name="assistant.answer_concept", legacy_aliases=("answer",), can_parallel=True),
-        ToolSpec(name="assistant.clarify", legacy_aliases=("clarify",), can_parallel=False),
-        ToolSpec(name="assistant.summarize_results", can_parallel=False),
-        ToolSpec(name="ui.open_table", legacy_aliases=("open_table",), can_parallel=True),
+        ToolSpec(name="data.lookup_schema", input_contract=SchemaLookupInput),
+        ToolSpec(name="assistant.answer_concept", can_parallel=True, input_contract=AnswerInput),
+        ToolSpec(name="assistant.clarify", can_parallel=False, input_contract=ClarifyInput),
+        ToolSpec(name="assistant.summarize_results", can_parallel=False, input_contract=SummarizeInput),
+        ToolSpec(name="ui.open_table", can_parallel=True, input_contract=OpenTableInput),
     ]

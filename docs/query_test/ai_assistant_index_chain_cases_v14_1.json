@@ -1,0 +1,366 @@
+{
+  "version": "14.1",
+  "suite": "AI Assistant index-chain contracts",
+  "cases": [
+    {
+      "id": "V14.1-001",
+      "category": "cache_missing",
+      "index": "entity",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-002",
+      "category": "cache_missing",
+      "index": "entity",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-003",
+      "category": "cache_missing",
+      "index": "gene",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-004",
+      "category": "cache_missing",
+      "index": "gene",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-005",
+      "category": "cache_corrupt",
+      "index": "entity",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-006",
+      "category": "cache_corrupt",
+      "index": "entity",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-007",
+      "category": "cache_corrupt",
+      "index": "gene",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-008",
+      "category": "cache_corrupt",
+      "index": "gene",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": true,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-009",
+      "category": "cache_stale",
+      "index": "entity",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": true,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-010",
+      "category": "cache_stale",
+      "index": "entity",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": true,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-011",
+      "category": "cache_stale",
+      "index": "gene",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": true,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-012",
+      "category": "cache_stale",
+      "index": "gene",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": true,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-013",
+      "category": "alias_conflict",
+      "index": "entity",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": true,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-014",
+      "category": "alias_conflict",
+      "index": "entity",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": true,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-015",
+      "category": "gene_pollution",
+      "index": "gene",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": true,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-016",
+      "category": "gene_pollution",
+      "index": "gene",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": true,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-017",
+      "category": "table_scope",
+      "index": "entity",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": true,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-018",
+      "category": "table_scope",
+      "index": "entity",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": true,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-019",
+      "category": "schema_evolution",
+      "index": "schema",
+      "variant": 1,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": true
+      }
+    },
+    {
+      "id": "V14.1-020",
+      "category": "schema_evolution",
+      "index": "schema",
+      "variant": 2,
+      "concurrency": 1,
+      "repetitions": 1,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": false,
+        "pollution_rejected": false,
+        "new_field_visible": true
+      }
+    },
+    {
+      "id": "V14.1-021",
+      "category": "concurrent_read",
+      "index": "entity",
+      "variant": 1,
+      "concurrency": 8,
+      "repetitions": 20,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": true,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-022",
+      "category": "concurrent_read",
+      "index": "entity",
+      "variant": 2,
+      "concurrency": 8,
+      "repetitions": 20,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": true,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-023",
+      "category": "concurrent_read",
+      "index": "gene",
+      "variant": 1,
+      "concurrency": 8,
+      "repetitions": 20,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": true,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    },
+    {
+      "id": "V14.1-024",
+      "category": "concurrent_read",
+      "index": "gene",
+      "variant": 2,
+      "concurrency": 8,
+      "repetitions": 20,
+      "expected": {
+        "fail_closed": false,
+        "provenance_preserved": false,
+        "deterministic": true,
+        "pollution_rejected": false,
+        "new_field_visible": false
+      }
+    }
+  ]
+}

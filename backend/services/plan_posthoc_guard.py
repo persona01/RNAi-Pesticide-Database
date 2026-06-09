@@ -9,11 +9,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from .contracts import SubplanProposal, TrustedSlots, ValidatedPlan
 from .filter_contract import missing_filters
 from .tool_registry import ToolRegistry
 
 
-_SQL_LEGACY_TOOL = "sql_query"
 _DATA_TOOLS = {"data.query_records", "data.aggregate_records", "data.compare_records"}
 
 
@@ -28,7 +28,7 @@ class GuardResult:
     bounded_slot_coverage: dict[str, Any] = field(default_factory=dict)
     tool_schema_errors: list[dict[str, Any]] = field(default_factory=list)
     sql_compile_status: dict[str, Any] = field(default_factory=dict)
-    accepted_plan: dict[str, Any] = field(default_factory=dict)
+    accepted_plan: ValidatedPlan | None = None
 
     def to_regeneration_payload(self) -> dict[str, Any]:
         return {
@@ -49,16 +49,20 @@ class PlanPosthocGuard:
         *,
         tool_registry: ToolRegistry | None = None,
         sql_builder=None,
-        regenerate_threshold: float = 0.15,
-        reject_threshold: float = 0.35,
     ):
         self.tool_registry = tool_registry or ToolRegistry()
         self.sql_builder = sql_builder
-        self.regenerate_threshold = regenerate_threshold
-        self.reject_threshold = reject_threshold
 
-    def validate(self, plan: dict[str, Any], evidence: dict[str, Any], *, second_pass: bool = False) -> GuardResult:
-        fixed = _normalize_plan_shape(plan)
+    def validate(
+        self,
+        plan: SubplanProposal,
+        trusted_slots: TrustedSlots,
+        *,
+        request_id: str,
+        second_pass: bool = False,
+    ) -> GuardResult:
+        if not isinstance(trusted_slots, TrustedSlots):
+            raise TypeError("PlanPosthocGuard.validate requires TrustedSlots")
         hard_missing: list[dict[str, Any]] = []
         soft_missing: list[dict[str, Any]] = []
         conflicts: list[dict[str, Any]] = []
@@ -66,57 +70,63 @@ class PlanPosthocGuard:
         schema_errors: list[dict[str, Any]] = []
         sql_compile_status: dict[str, Any] = {}
 
-        tool = fixed.get("tool")
+        tool = plan.tool
         spec = self.tool_registry.get(tool)
         if not spec:
             hard_missing.append({"field": "tool", "code": "unknown_tool", "actual": tool})
-        else:
-            fixed["tool"] = spec.name if not self.tool_registry.is_legacy_alias(tool) else tool
-
-        route_prior = dict(evidence.get("route_prior") or {})
-        requires_sql = bool(route_prior.get("requires_sql"))
-        is_data_tool = _is_data_tool(tool, self.tool_registry)
-        if requires_sql and not is_data_tool:
-            conflicts.append({"field": "tool", "code": "route_prior_tool_mismatch", "expected": "data tool", "actual": tool})
-
-        trusted = _normalize_trusted_slots(evidence.get("trusted_slots") or {})
-        semantic_ir = dict(evidence.get("semantic_ir") or {})
-        input_obj = _input_obj(fixed)
+        is_data_tool = tool in _DATA_TOOLS
+        input_obj = plan.input.model_dump(mode="python")
 
         if is_data_tool:
-            if not input_obj.get("task_type"):
-                hard_missing.append({"field": "task_type", "code": "missing_task_type"})
-            if not input_obj.get("tables"):
-                hard_missing.append({"field": "tables", "code": "missing_tables"})
-            trusted_tables = [str(item).strip().lower() for item in trusted.get("tables") or [] if str(item).strip()]
+            trusted_tables = [item.strip().lower() for item in trusted_slots.tables if item.strip()]
             plan_tables = [str(item).strip().lower() for item in input_obj.get("tables") or [] if str(item).strip()]
             if trusted_tables and plan_tables and not set(plan_tables).intersection(trusted_tables):
                 conflicts.append({"field": "tables", "code": "trusted_table_conflict", "expected": trusted_tables, "actual": plan_tables})
-            semantic_shape = str(semantic_ir.get("shape") or "").strip().lower()
-            task_type = str(input_obj.get("task_type") or "").strip().lower()
-            if semantic_shape and task_type and semantic_shape != task_type:
-                conflicts.append({"field": "task_type", "code": "semantic_shape_conflict", "expected": semantic_shape, "actual": task_type})
 
-        coverage = _bounded_slot_coverage(trusted.get("filters") or [], input_obj.get("filters") or [])
+        trusted_filters = [item.model_dump(mode="python") for item in trusted_slots.filters]
+        coverage = _bounded_slot_coverage(trusted_filters, input_obj.get("filters") or [])
         for item in coverage["missing_slots"]:
             hard_missing.append({"field": "filters", "code": "missing_trusted_filter", "expected": item})
+        for conflict in trusted_slots.conflicts:
+            conflicts.append(
+                {
+                    "field": conflict.field,
+                    "code": "trusted_slot_conflict",
+                    "reason": conflict.reason,
+                    "candidate_ids": list(conflict.candidate_ids),
+                }
+            )
 
+        accepted_plan = None
         if is_data_tool:
-            soft_missing.extend(_soft_missing(input_obj))
-            if self.sql_builder and not hard_missing and not conflicts:
+            if not hard_missing and not conflicts:
+                accepted_plan = ValidatedPlan.from_subplan(
+                    request_id=request_id,
+                    subplan=plan,
+                    trusted_slot_coverage=coverage["coverage_rate"],
+                    trusted_filters=trusted_filters,
+                )
+            if self.sql_builder and accepted_plan:
                 try:
-                    self.sql_builder.build(_legacy_sql_plan(fixed))
-                    sql_compile_status = {"status": "compiled"}
+                    compiled = self.sql_builder.build(accepted_plan)
+                    sql_compile_status = {"status": "compiled", "fingerprint": compiled.fingerprint()}
                 except Exception as exc:
                     schema_errors.append({"field": "sql", "code": "sql_compile_failure", "message": str(exc)[:300]})
                     sql_compile_status = {"status": "failed", "error": str(exc)[:300]}
+                    accepted_plan = None
+        elif not hard_missing and not conflicts:
+            accepted_plan = ValidatedPlan.from_subplan(
+                request_id=request_id,
+                subplan=plan,
+                trusted_slot_coverage=coverage["coverage_rate"],
+                trusted_filters=trusted_filters,
+            )
 
+        # Quality observation only. It must never decide acceptance.
         missing_score = _missing_score(soft_missing)
         if schema_errors or conflicts:
             status = "reject" if second_pass else "regenerate"
         elif hard_missing:
-            status = "reject" if second_pass else "regenerate"
-        elif missing_score > (self.reject_threshold if second_pass else self.regenerate_threshold):
             status = "reject" if second_pass else "regenerate"
         else:
             status = "accept"
@@ -131,45 +141,8 @@ class PlanPosthocGuard:
             bounded_slot_coverage=coverage,
             tool_schema_errors=schema_errors,
             sql_compile_status=sql_compile_status,
-            accepted_plan=fixed if status == "accept" else {},
+            accepted_plan=accepted_plan if status == "accept" else None,
         )
-
-
-def _normalize_plan_shape(plan: dict[str, Any]) -> dict[str, Any]:
-    fixed = dict(plan or {})
-    if "input" not in fixed:
-        fixed["input"] = {
-            "tables": list(fixed.get("tables") or []),
-            "filters": list(fixed.get("filters") or []),
-            "select": list(fixed.get("select") or []),
-            "group_by": list(fixed.get("group_by") or []),
-            "aggregations": list(fixed.get("aggregations") or []),
-            "order_by": list(fixed.get("order_by") or []),
-            "limit": fixed.get("limit"),
-            "task_type": fixed.get("task_type") or fixed.get("intent"),
-        }
-    return fixed
-
-
-def _input_obj(plan: dict[str, Any]) -> dict[str, Any]:
-    input_value = plan.get("input")
-    if isinstance(input_value, dict):
-        return input_value
-    return {}
-
-
-def _is_data_tool(tool: str | None, registry: ToolRegistry) -> bool:
-    resolved = registry.resolve_name(tool)
-    return tool == _SQL_LEGACY_TOOL or resolved in _DATA_TOOLS
-
-
-def _normalize_trusted_slots(value: dict[str, Any]) -> dict[str, Any]:
-    slots = dict(value or {})
-    return {
-        **slots,
-        "tables": list(slots.get("tables") or slots.get("trusted_tables") or []),
-        "filters": [dict(item) for item in list(slots.get("filters") or slots.get("trusted_filters") or []) if isinstance(item, dict)],
-    }
 
 
 def _bounded_slot_coverage(expected_filters: list[dict[str, Any]], plan_filters: list[dict[str, Any]]) -> dict[str, Any]:
@@ -189,40 +162,6 @@ def _bounded_slot_coverage(expected_filters: list[dict[str, Any]], plan_filters:
     }
 
 
-def _soft_missing(input_obj: dict[str, Any]) -> list[dict[str, Any]]:
-    result = []
-    task_type = str(input_obj.get("task_type") or "").strip().lower()
-    fields = [("limit", 1)]
-    if task_type in {"list", "lookup"}:
-        fields.append(("select", 2))
-    if task_type in {"rank", "distribution"}:
-        fields.extend((("group_by", 2), ("aggregations", 3), ("order_by", 1)))
-    if task_type == "count":
-        fields.append(("aggregations", 3))
-    for field, weight in fields:
-        value = input_obj.get(field)
-        if value in (None, "", []) and field != "limit":
-            result.append({"field": field, "weight": weight, "code": f"missing_{field}"})
-        elif field == "limit" and not isinstance(value, int):
-            result.append({"field": field, "weight": weight, "code": "missing_limit"})
-    return result
-
-
 def _missing_score(items: list[dict[str, Any]]) -> float:
     total_weight = 9
     return sum(int(item.get("weight") or 0) for item in items) / total_weight
-
-
-def _legacy_sql_plan(plan: dict[str, Any]) -> dict[str, Any]:
-    input_obj = _input_obj(plan)
-    return {
-        "tool": "sql_query",
-        "task_type": input_obj.get("task_type") or plan.get("task_type") or plan.get("intent"),
-        "tables": list(input_obj.get("tables") or []),
-        "filters": list(input_obj.get("filters") or []),
-        "select": list(input_obj.get("select") or []),
-        "group_by": list(input_obj.get("group_by") or []),
-        "aggregations": list(input_obj.get("aggregations") or []),
-        "order_by": list(input_obj.get("order_by") or []),
-        "limit": input_obj.get("limit"),
-    }

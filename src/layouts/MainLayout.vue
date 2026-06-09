@@ -103,6 +103,12 @@
             label="Download"
             to="/download"
           />
+          <q-btn
+            flat
+            label="Perf Audit"
+            to="/perf-audit"
+            class="perf-audit-button"
+          />
         </div>
 
 
@@ -112,7 +118,11 @@
 
     <div class="page-shell">
       <q-page-container>
-        <router-view />
+        <router-view v-slot="{ Component, route }">
+          <RoutePerfFrame :key="`page:${route.fullPath}`" scope="page">
+            <component :is="Component" />
+          </RoutePerfFrame>
+        </router-view>
       </q-page-container>
     </div>
     
@@ -134,9 +144,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import RoutePerfFrame from 'src/components/perf/RoutePerfFrame.vue'
+import { timedAsyncComponent } from 'src/utils/perfTracker.js'
 
-const ChatWidget = defineAsyncComponent(() => import('src/components/AIassistant/ChatWidget.vue'))
+const ChatWidget = timedAsyncComponent('ChatWidget', () => import('src/components/AIassistant/ChatWidget.vue'), {
+  route: 'layout',
+  scope: 'shell-widget',
+})
 
 const toolbarVisible = ref(true)
 const chatWidgetRequested = ref(false)
@@ -374,6 +389,11 @@ onBeforeUnmount(() => {
 
 .blast-menu-item {
   color: #000 !important;
+}
+
+.perf-audit-button {
+  color: #1b5e20;
+  font-weight: 700;
 }
 
 

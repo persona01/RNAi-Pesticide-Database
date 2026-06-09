@@ -268,7 +268,6 @@ import { useAiChatStream } from 'src/composables/useAiChatStream.js'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import {
   ERROR_MESSAGE,
-  buildAssistantMessage,
   parseMessageContent,
 } from 'src/components/AIassistant/assistantResponseAdapter.js'
 

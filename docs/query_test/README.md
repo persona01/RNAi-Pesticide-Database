@@ -1,54 +1,43 @@
-# Query Test Index
+# AI Assistant Test Assets
 
-This directory groups all AI assistant probe sets used for regression, latency, and coverage testing.
+## Current architecture
 
-## Existing probe sets
+- Cases: `ai_assistant_new_arch_stress_cases_v14.json`
+- Design: `ai_assistant_new_arch_stress_plan_v14.md`
+- Generator: `backend/scripts/generate_ai_assistant_new_arch_stress_v14.py`
+- Runner: `backend/scripts/run_ai_assistant_stress_v14.py`
 
-- `ai_assistant_speed_probe_plan.md`
-- `ai_speed_probe_cases.json`
-- `ai_assistant_overfitting_probe_plan.md`
-- `ai_overfitting_probe_cases.json`
-- `ai_assistant_full_chain_probe_plan_v6.md`
-- `ai_assistant_full_chain_probe_cases_v6.json`
+Validate all 128 cases without a running service:
 
-## New probe sets
+```powershell
+python backend\scripts\run_ai_assistant_stress_v14.py --dry-run
+```
 
-- `complex_logic_probe_plan.md`
-- `complex_logic_probe_cases.json`
-- `complex_logic_probe_plan_v2.md`
-- `complex_logic_probe_cases_v2.json`
-- `complex_logic_probe_plan_v3.md`
-- `complex_logic_probe_cases_v3.json`
-- `complex_logic_probe_plan_v4.md`
-- `complex_logic_probe_cases_v4.json`
-- `complex_logic_probe_plan_v5.md`
-- `complex_logic_probe_cases_v5.json`
-- `rare_pest_gene_probe_plan.md`
-- `rare_pest_gene_probe_cases.json`
-- `rare_pest_gene_probe_plan_v2.md`
-- `rare_pest_gene_probe_cases_v2.json`
-- `simple_conflict_probe_plan.md`
-- `simple_conflict_probe_cases.json`
-- `database_connection_pool_speed_probe_plan.md`
-- `database_connection_pool_speed_probe_cases.json`
-- `ai_assistant_pressure_probe_plan_v7.md`
-- `ai_assistant_pressure_probe_cases_v7.json`
-- `ai_assistant_slot_coverage_plan_v8.md`
-- `ai_assistant_slot_coverage_cases_v8.json`
-- `ai_assistant_accuracy_probe_plan_v13.md`
-- `ai_assistant_accuracy_probe_cases_v13.json`
+Run one live entry against the SSE endpoint:
 
-## Branch test bundle
+```powershell
+python backend\scripts\run_ai_assistant_stress_v14.py --entry http_sse --base-url http://localhost:5000
+```
 
-The semantic-frame policy evaluation bundle now lives in the main tree:
+The runner supports `component`, `http_sse`, `fault_harness`, and `full_pipeline`
+entries. Use `--workers` and `--repetitions` for concurrent performance runs.
 
-- Module: `backend/services/semantic_frame_policy.py`
-- Probe scripts: `backend/scripts/evaluate_semantic_frame_policy.py`, `backend/scripts/calibrate_semantic_policy_weights.py`, `backend/scripts/generate_semantic_frame_policy_v10.py`
-- Probe data: `semantic_frame_policy_probe_cases_v9.json`, `semantic_frame_policy_probe_cases_v10.json`, `semantic_frame_policy_probe_plan_v9.md`, `semantic_frame_policy_probe_plan_v10.md`, `semantic_frame_policy_probe_results_v9.json`, `semantic_frame_policy_probe_results_v10.json`, `semantic_frame_policy_deepseek_review_v9.json`, `semantic_policy_weight_calibration_v9.json`, `semantic_policy_weight_calibration_report_v9.md`
+## Semantic-frame assets
 
-## Usage notes
+The semantic-frame v9/v10 cases, plans, results, review, and calibration files are
+retained because these independent tools still consume them:
 
-- Keep each probe file focused on one validation axis.
-- Update the matching plan document whenever a probe set changes materially.
-- For pool-speed probes, compare cold boot vs warm reuse, and keep the same dataset when you rerun the benchmark.
-- Prefer scientific names for rare species when Chinese aliases are not stable in the dictionary.
+- `backend/scripts/evaluate_semantic_frame_policy.py`
+- `backend/scripts/generate_semantic_frame_policy_v10.py`
+- `backend/scripts/calibrate_semantic_policy_weights.py`
+
+These assets test semantic-frame policy behavior, not the retired assistant
+pipeline.
+# Current assistant suites
+
+- `ai_assistant_new_arch_stress_cases_v14.json`: 128 Tool-Plan architecture cases.
+- `ai_assistant_index_chain_cases_v14_1.json`: 24 cache/index-chain cases covering missing, corrupt and stale caches, alias conflicts, gene pollution, table scope, schema evolution, and concurrent reads.
+- `backend/scripts/run_ai_assistant_stress_v14.py`: component, SSE, real fault injection, multi-turn, and case-level concurrency runner.
+- `backend/scripts/run_ai_assistant_index_chain_v14_1.py`: real cache-file and index implementation runner.
+
+The active public contract is documented in `docs/ai_assistant_data_contract_v2.md`.

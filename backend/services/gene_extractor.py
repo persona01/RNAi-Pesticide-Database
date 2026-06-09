@@ -7,7 +7,6 @@ import logging
 
 from .ai_indexes.gene_index import GeneIndex
 from .ai_indexes.shared import get_shared_gene_index
-from .pipeline_context import PipelineContext
 
 log = logging.getLogger(__name__)
 
@@ -18,13 +17,9 @@ class GeneExtractor:
     def __init__(self, gene_index: GeneIndex | None = None):
         self.gene_index = gene_index or get_shared_gene_index()
 
-    def extract(self, ctx: PipelineContext) -> None:
-        """Search the gene index for matches in the query.
-
-        Results are written to ``ctx.query_genes`` as a list of dicts
-        with keys: canonical_name, score, matched_alias, table_scope.
-        """
-        results = self.gene_index.search(ctx.query, top_k=5)
+    def extract(self, query: str) -> list[dict]:
+        """Return grounded gene candidates without mutating orchestrator state."""
+        results = self.gene_index.search(query, top_k=5)
         genes = [
             {
                 "canonical_name": r["canonical_name"],
@@ -35,7 +30,7 @@ class GeneExtractor:
             for r in results
             if r.get("score", 0) >= _MIN_SCORE
         ]
-        ctx.query_genes = genes
         if genes:
             log.info("[GeneExtractor] found %d gene(s): %s",
                      len(genes), [g["canonical_name"] for g in genes])
+        return genes

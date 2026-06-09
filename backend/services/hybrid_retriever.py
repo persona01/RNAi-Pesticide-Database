@@ -17,7 +17,6 @@ from .ai_indexes.shared import (
     get_shared_value_index,
 )
 from .capability_router import CapabilityRouter
-from .pipeline_context import PipelineContext
 from .query_surface import normalize_query_surface
 from .trusted_slot_binder import IndexCandidate
 
@@ -225,24 +224,12 @@ class HybridRetriever:
             "query_surface": surface.to_metadata(),
         }
 
-    def extract_ctx(self, query: str) -> PipelineContext:
-        """Convenience wrapper that returns a PipelineContext instead of a dict."""
-        hints = self.extract_hints(query)
-        return PipelineContext.from_hints(query, hints)
-
-    def retrieve(self, query: str, intent: IntentRoute, hints: dict, *, ctx: PipelineContext | None = None):
+    def retrieve(self, query: str, intent: IntentRoute, hints: dict):
         table_columns = self.schema_index.table_columns
-        # PipelineContext takes precedence when provided.
-        if ctx is not None:
-            schema_matches = ctx.retrieval.schema_matches or self.schema_index.search(query, top_k=12)
-            entity_hints = ctx.retrieval.entity_hints or self.entity_index.extract_hints(query)
-            gene_candidates = ctx.retrieval.gene_candidates or self.gene_index.search(query, top_k=8)
-            value_mappings = ctx.retrieval.value_mappings or self.value_index.search(query, top_k=12)
-        else:
-            schema_matches = hints.get("schema_matches") or self.schema_index.search(query, top_k=12)
-            entity_hints = hints.get("entity_hints") or self.entity_index.extract_hints(query)
-            gene_candidates = hints.get("gene_candidates") or self.gene_index.search(query, top_k=8)
-            value_mappings = hints.get("value_mappings") or self.value_index.search(query, top_k=12)
+        schema_matches = hints.get("schema_matches") or self.schema_index.search(query, top_k=12)
+        entity_hints = hints.get("entity_hints") or self.entity_index.extract_hints(query)
+        gene_candidates = hints.get("gene_candidates") or self.gene_index.search(query, top_k=8)
+        value_mappings = hints.get("value_mappings") or self.value_index.search(query, top_k=12)
 
         context = {
             "schema_fields": [

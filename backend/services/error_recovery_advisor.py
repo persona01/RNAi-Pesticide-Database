@@ -6,12 +6,14 @@ import json
 import re
 from dataclasses import dataclass, field
 from typing import Any
+from uuid import uuid4
 
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
 from .ai_indexes.shared import get_shared_schema_index
 from .answer_summarizer import _OBVIOUS_CLARIFICATION_RE
 from .deepseek_http_client import post_chat_completions
+from .contracts import ClarificationResponse, ErrorResponse, ValidatedPlan
 
 
 BUSY_MESSAGE = "The model is busy. Please try again later."
@@ -35,50 +37,49 @@ def correction_response(
     error_code: str,
     candidates: list[str],
     metadata: dict[str, Any] | None = None,
-) -> dict[str, Any]:
+    request_id: str | None = None,
+) -> ClarificationResponse:
     language = _message_language(original_query)
     normalized = _normalize_candidates(candidates)
-    return {
-        "intent": "chat_qa",
-        "mode": "query_correction",
-        "content": ZH_CORRECTION_MESSAGE if language == "zh" else EN_CORRECTION_MESSAGE,
-        "markdown": ZH_CORRECTION_MESSAGE if language == "zh" else EN_CORRECTION_MESSAGE,
-        "correction_candidates": [
+    return ClarificationResponse(
+        contract_version="2.0",
+        request_id=str(request_id or uuid4()),
+        message=ZH_CORRECTION_MESSAGE if language == "zh" else EN_CORRECTION_MESSAGE,
+        options=tuple(
             {"label": candidate, "value": candidate}
             for candidate in normalized
-        ],
-        "error_code": error_code,
-        "metadata": dict(metadata or {}),
-        "sources": [],
-    }
+        ),
+        metadata={"error_code": error_code, **dict(metadata or {})},
+    )
 
 
-def busy_response(original_query: str | None = None, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
-    response = {
-        "intent": "chat_qa",
-        "mode": "error",
-        "content": BUSY_MESSAGE,
-        "markdown": BUSY_MESSAGE,
-        "sources": [],
-        "error_code": "model_busy",
-        "metadata": dict(metadata or {}),
-    }
-    if original_query:
-        response["retry_query"] = original_query
-    return response
+def busy_response(
+    original_query: str | None = None,
+    metadata: dict[str, Any] | None = None,
+    request_id: str | None = None,
+) -> ErrorResponse:
+    return ErrorResponse(
+        contract_version="2.0",
+        request_id=str(request_id or uuid4()),
+        code="MODEL_BUSY",
+        message=BUSY_MESSAGE,
+        retryable=True,
+        metadata=dict(metadata or {}),
+    )
 
 
 def build_database_context(
     *,
     hints: dict[str, Any] | None = None,
-    plan: dict[str, Any] | None = None,
+    plan: ValidatedPlan | dict[str, Any] | None = None,
     max_tables: int = 5,
     max_fields_per_table: int = 18,
 ) -> dict[str, Any]:
     """Return schema-level context only; never include executed SQL rows."""
     hints = hints or {}
+    plan_summary = _safe_plan_summary(plan)
     schema_index = get_shared_schema_index()
-    tables = list(hints.get("table_hints") or (plan or {}).get("tables") or schema_index.all_tables())[:max_tables]
+    tables = list(hints.get("table_hints") or plan_summary.get("tables") or schema_index.all_tables())[:max_tables]
     table_context = []
     for table in tables:
         fields = []
@@ -99,7 +100,7 @@ def build_database_context(
         "recognized_schema_matches": _safe_schema_matches(hints.get("schema_matches") or []),
         "recognized_values": _safe_value_mappings(hints.get("value_mappings") or []),
         "bound_slots": bound_slots.to_metadata() if hasattr(bound_slots, "to_metadata") else {},
-        "plan_summary": _safe_plan_summary(plan or {}),
+        "plan_summary": plan_summary,
     }
 
 
@@ -231,16 +232,42 @@ def _safe_value_mappings(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return safe
 
 
-def _safe_plan_summary(plan: dict[str, Any]) -> dict[str, Any]:
-    if not isinstance(plan, dict):
+def _safe_plan_summary(plan: ValidatedPlan | dict[str, Any] | None) -> dict[str, Any]:
+    plan_payload = _plan_payload(plan)
+    if not plan_payload:
         return {}
+    input_obj = plan_payload.get("input") if isinstance(plan_payload.get("input"), dict) else {}
     return {
-        "tool": plan.get("tool"),
-        "task_type": plan.get("task_type"),
-        "tables": list(plan.get("tables") or []),
-        "filters": list(plan.get("filters") or []),
-        "select": list(plan.get("select") or []),
-        "aggregations": list(plan.get("aggregations") or []),
-        "group_by": list(plan.get("group_by") or []),
-        "order_by": list(plan.get("order_by") or []),
+        "tool": plan_payload.get("tool"),
+        "intent": plan_payload.get("intent"),
+        "tables": list(input_obj.get("tables") or []),
+        "filters": list(input_obj.get("filters") or []),
+        "select": list(input_obj.get("select") or []),
+        "aggregations": list(input_obj.get("aggregations") or []),
+        "group_by": list(input_obj.get("group_by") or []),
+        "order_by": list(input_obj.get("order_by") or []),
     }
+
+
+def _plan_payload(plan: ValidatedPlan | dict[str, Any] | None) -> dict[str, Any]:
+    if isinstance(plan, ValidatedPlan):
+        subplan = plan.subplan
+        return {
+            "tool": subplan.tool,
+            "intent": subplan.intent,
+            "input": subplan.input.model_dump(mode="python"),
+        }
+    if isinstance(plan, dict):
+        if isinstance(plan.get("input"), dict):
+            return plan
+        legacy_input = {
+            key: plan.get(key)
+            for key in ("tables", "filters", "select", "aggregations", "group_by", "order_by", "limit")
+            if key in plan
+        }
+        return {
+            "tool": plan.get("tool"),
+            "intent": plan.get("intent") or plan.get("task_type"),
+            "input": legacy_input,
+        }
+    return {}

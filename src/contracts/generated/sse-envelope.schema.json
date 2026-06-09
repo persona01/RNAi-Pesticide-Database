@@ -1,0 +1,636 @@
+{
+  "$defs": {
+    "AnswerResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "followup_questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Followup Questions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "answer",
+          "default": "answer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "markdown": {
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "content",
+        "markdown"
+      ],
+      "title": "AnswerResponse",
+      "type": "object"
+    },
+    "ClarificationResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "clarification",
+          "default": "clarification",
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "options": {
+          "default": [],
+          "items": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "message"
+      ],
+      "title": "ClarificationResponse",
+      "type": "object"
+    },
+    "CompleteEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "event": {
+          "const": "complete",
+          "default": "complete",
+          "title": "Event",
+          "type": "string"
+        },
+        "payload": {
+          "discriminator": {
+            "mapping": {
+              "answer": "#/$defs/AnswerResponse",
+              "clarification": "#/$defs/ClarificationResponse",
+              "data_result": "#/$defs/DataResultResponse",
+              "error": "#/$defs/ErrorResponse",
+              "navigation": "#/$defs/NavigationResponse"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AnswerResponse"
+            },
+            {
+              "$ref": "#/$defs/ClarificationResponse"
+            },
+            {
+              "$ref": "#/$defs/DataResultResponse"
+            },
+            {
+              "$ref": "#/$defs/NavigationResponse"
+            },
+            {
+              "$ref": "#/$defs/ErrorResponse"
+            }
+          ],
+          "title": "Payload"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "sequence",
+        "payload"
+      ],
+      "title": "CompleteEvent",
+      "type": "object"
+    },
+    "ContentDeltaEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "event": {
+          "const": "content_delta",
+          "default": "content_delta",
+          "title": "Event",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ContentDeltaPayload"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "sequence",
+        "payload"
+      ],
+      "title": "ContentDeltaEvent",
+      "type": "object"
+    },
+    "ContentDeltaPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "title": "ContentDeltaPayload",
+      "type": "object"
+    },
+    "DataResultResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "followup_questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Followup Questions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "data_result",
+          "default": "data_result",
+          "title": "Kind",
+          "type": "string"
+        },
+        "markdown": {
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "row_count": {
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "searchable_focus": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Searchable Focus",
+          "type": "array"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql"
+        },
+        "subplan_id": {
+          "title": "Subplan Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "content",
+        "markdown",
+        "tool",
+        "subplan_id",
+        "columns",
+        "rows",
+        "row_count"
+      ],
+      "title": "DataResultResponse",
+      "type": "object"
+    },
+    "ErrorResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "error",
+          "default": "error",
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ErrorResponse",
+      "type": "object"
+    },
+    "FailedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "event": {
+          "const": "failed",
+          "default": "failed",
+          "title": "Event",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/FailurePayload"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "sequence",
+        "payload"
+      ],
+      "title": "FailedEvent",
+      "type": "object"
+    },
+    "FailurePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "FailurePayload",
+      "type": "object"
+    },
+    "NavigationResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "navigation",
+          "default": "navigation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "routes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "routes",
+        "message"
+      ],
+      "title": "NavigationResponse",
+      "type": "object"
+    },
+    "StatusEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "event": {
+          "const": "status",
+          "default": "status",
+          "title": "Event",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/StatusPayload"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "sequence",
+        "payload"
+      ],
+      "title": "StatusEvent",
+      "type": "object"
+    },
+    "StatusPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "StatusPayload",
+      "type": "object"
+    },
+    "ToolStartedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "event": {
+          "const": "tool_started",
+          "default": "tool_started",
+          "title": "Event",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ToolStartedPayload"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "sequence",
+        "payload"
+      ],
+      "title": "ToolStartedEvent",
+      "type": "object"
+    },
+    "ToolStartedPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "subplan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subplan Id"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "ToolStartedPayload",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "complete": "#/$defs/CompleteEvent",
+      "content_delta": "#/$defs/ContentDeltaEvent",
+      "failed": "#/$defs/FailedEvent",
+      "status": "#/$defs/StatusEvent",
+      "tool_started": "#/$defs/ToolStartedEvent"
+    },
+    "propertyName": "event"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/StatusEvent"
+    },
+    {
+      "$ref": "#/$defs/ToolStartedEvent"
+    },
+    {
+      "$ref": "#/$defs/ContentDeltaEvent"
+    },
+    {
+      "$ref": "#/$defs/CompleteEvent"
+    },
+    {
+      "$ref": "#/$defs/FailedEvent"
+    }
+  ]
+}

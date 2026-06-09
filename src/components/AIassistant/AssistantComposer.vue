@@ -1,5 +1,5 @@
 <template>
-  <form class="assistant-composer" @submit.prevent="$emit('send')">
+  <form class="assistant-composer" :class="`composer-${variant}`" @submit.prevent="$emit('send')">
     <q-input
       :model-value="modelValue"
       type="textarea"
@@ -39,6 +39,11 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  variant: {
+    type: String,
+    default: 'compact',
+    validator: (value) => ['hero', 'compact'].includes(value),
+  },
 })
 
 defineEmits(['update:modelValue', 'send'])
@@ -46,20 +51,33 @@ defineEmits(['update:modelValue', 'send'])
 
 <style scoped>
 .assistant-composer {
-  border: 1px solid #dfe5df;
-  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #d9e1e3;
+  border-radius: 22px;
   background: #ffffff;
-  box-shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
-  padding: 10px 12px 12px;
+  box-shadow: 0 18px 46px rgba(17, 24, 39, 0.08);
+}
+
+.composer-hero {
+  border: 2px solid #245f63;
+  border-radius: 16px;
+  box-shadow: 0 18px 36px rgba(36, 95, 99, 0.14);
 }
 
 .composer-input {
   max-height: 190px;
   min-height: 58px;
-  padding: 2px 6px;
+  padding: 2px 14px;
   color: #111827;
   font-size: 0.98rem;
   line-height: 1.6;
+}
+
+.composer-hero .composer-input {
+  min-height: 160px;
+  max-height: 210px;
+  padding: 14px 22px 4px;
+  font-size: 1.04rem;
 }
 
 .composer-footer {
@@ -67,11 +85,31 @@ defineEmits(['update:modelValue', 'send'])
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 4px 2px 0 8px;
+  padding: 4px 14px 12px 18px;
+  border-top: 1px solid #edf1f2;
+  background: #fbfcfc;
+}
+
+.composer-hero .composer-footer {
+  padding: 10px 14px 12px;
 }
 
 .composer-tip {
-  color: #7a827c;
+  color: #6b7280;
   font-size: 0.78rem;
+}
+
+@media (max-width: 780px) {
+  .composer-hero .composer-input {
+    min-height: 144px;
+    padding: 12px 16px 4px;
+  }
+
+  .composer-tip {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 </style>

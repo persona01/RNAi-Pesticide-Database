@@ -413,6 +413,7 @@ for title, question, shape, tools in perf:
         route="concept_answer" if tools == ["assistant.answer_concept"] else "database_query",
         tools=tools,
         shape=shape,
+        entry="full_pipeline",
         assertions=[
             "semantic_equivalence_to_canonical_query",
             "tool_choice_stable",

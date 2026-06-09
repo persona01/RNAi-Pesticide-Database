@@ -35,7 +35,7 @@ def probe_once(base_url, label):
         meta = data.get("metadata") or {}
         timings = meta.get("timings_ms", {})
         db_break = meta.get("db_breakdown_ms")
-        print(f"[{label}] status={resp.status_code} wall_ms={dt} total_agent_ms={meta.get('total_agent_ms')} timings={json.dumps(timings)} db_breakdown={json.dumps(db_break)}")
+        print(f"[{label}] wall_ms={dt} total_agent_ms={meta.get('total_agent_ms')} timings={json.dumps(timings)} db_breakdown={json.dumps(db_break)}")
         return dt
     except Exception as exc:
         dt = round((time.perf_counter() - t0) * 1000, 1)

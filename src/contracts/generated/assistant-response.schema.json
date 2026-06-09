@@ -1,0 +1,336 @@
+{
+  "$defs": {
+    "AnswerResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "followup_questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Followup Questions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "answer",
+          "default": "answer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "markdown": {
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "content",
+        "markdown"
+      ],
+      "title": "AnswerResponse",
+      "type": "object"
+    },
+    "ClarificationResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "clarification",
+          "default": "clarification",
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "options": {
+          "default": [],
+          "items": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "message"
+      ],
+      "title": "ClarificationResponse",
+      "type": "object"
+    },
+    "DataResultResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "followup_questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Followup Questions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "data_result",
+          "default": "data_result",
+          "title": "Kind",
+          "type": "string"
+        },
+        "markdown": {
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "row_count": {
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "searchable_focus": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Searchable Focus",
+          "type": "array"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql"
+        },
+        "subplan_id": {
+          "title": "Subplan Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "content",
+        "markdown",
+        "tool",
+        "subplan_id",
+        "columns",
+        "rows",
+        "row_count"
+      ],
+      "title": "DataResultResponse",
+      "type": "object"
+    },
+    "ErrorResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "error",
+          "default": "error",
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ErrorResponse",
+      "type": "object"
+    },
+    "NavigationResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "navigation",
+          "default": "navigation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "routes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "routes",
+        "message"
+      ],
+      "title": "NavigationResponse",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "answer": "#/$defs/AnswerResponse",
+      "clarification": "#/$defs/ClarificationResponse",
+      "data_result": "#/$defs/DataResultResponse",
+      "error": "#/$defs/ErrorResponse",
+      "navigation": "#/$defs/NavigationResponse"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/AnswerResponse"
+    },
+    {
+      "$ref": "#/$defs/ClarificationResponse"
+    },
+    {
+      "$ref": "#/$defs/DataResultResponse"
+    },
+    {
+      "$ref": "#/$defs/NavigationResponse"
+    },
+    {
+      "$ref": "#/$defs/ErrorResponse"
+    }
+  ]
+}

@@ -309,10 +309,11 @@
 </template>
 
 <script>
-import { ref, onMounted, onBeforeUnmount, computed, defineAsyncComponent, nextTick } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed, nextTick } from 'vue';
 import CardSwitch from '../../components/CardSwitch.vue';
 import { useHomeSearch } from './useHomeSearch';
 import { fetchHomeStats, fetchPestStats, fetchGeneStats } from '../../api/api.js';
+import { measureAsync, timedAsyncComponent } from 'src/utils/perfTracker.js'
 import {
   stats,
   species as staticSpecies,
@@ -327,31 +328,20 @@ import {
   searchColumns,
 } from './home-static-data';
 
-const createTimedAsyncComponent = (name, loader) =>
-  defineAsyncComponent(async () => {
-    const start = now();
-    console.log(`[HomePage][perf] ${name} chunk load started`);
-    try {
-      const component = await loader();
-      logPerf(`${name} chunk loaded`, start);
-      return component;
-    } catch (error) {
-      logPerf(`${name} chunk failed`, start);
-      throw error;
-    }
-  });
-
-const PestDistributionChart = createTimedAsyncComponent(
+const PestDistributionChart = timedAsyncComponent(
   'PestDistributionChart',
   () => import('../../components/charts/sunburst.vue'),
+  { route: '/', scope: 'home-chart' },
 );
-const GeneDistributionChart = createTimedAsyncComponent(
+const GeneDistributionChart = timedAsyncComponent(
   'GeneDistributionChart',
   () => import('../../components/charts/sunburst.vue'),
+  { route: '/', scope: 'home-chart' },
 );
-const PestSankeyChart = createTimedAsyncComponent(
+const PestSankeyChart = timedAsyncComponent(
   'PestSankeyChart',
   () => import('../../components/charts/sankey.vue'),
+  { route: '/', scope: 'home-chart' },
 );
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -454,9 +444,14 @@ export default {
 
     const loadHomeStats = async () => {
       const start = now();
-      console.log('[HomePage][perf] homepage stats request started');
       try {
-        const data = await fetchHomeStats();
+        const data = await measureAsync('homepage stats request', () => fetchHomeStats(), {
+          metric: 'dataRequest',
+          route: '/',
+          scope: 'home-init',
+          label: 'homepage stats request',
+          detail: 'homepage stats loaded',
+        });
         applyHomeStats(data);
         logPerf('homepage stats request finished', start);
       } catch (err) {
@@ -491,7 +486,6 @@ export default {
     const species = ref(staticSpecies.map(s => ({ ...s })));
 
     onMounted(() => {
-      console.log('[HomePage][perf] home page mounted');
       loadHomeStats();
       observeOnce(speciesSectionRef, speciesSectionReady);
       observeOnce(speciesSectionRef, distributionChartReady);

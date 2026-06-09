@@ -10,6 +10,9 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from typing import Any
+from uuid import uuid4
+
+from .contracts import AssistantResponse, PlanProposal, ToolResult, ValidatedPlan
 
 log = logging.getLogger(__name__)
 
@@ -50,6 +53,7 @@ class PipelineContext:
     these types once all consumers are updated.
     """
 
+    request_id: str = field(default_factory=lambda: str(uuid4()))
     query: str = ""
     retrieval: RetrievalHints = field(default_factory=RetrievalHints)
     signals: SemanticSignals = field(default_factory=SemanticSignals)
@@ -59,21 +63,16 @@ class PipelineContext:
 
     # ── LLM-First pipeline stages ─────────────────────────────────────
     query_genes: list[dict] = field(default_factory=list)     # Stage 5: GeneExtractor
-    llm_plan: dict | None = None                              # Stage 6: LLM plan proposal
+    llm_plan: PlanProposal | None = None                      # Stage 6: LLM plan proposal
     llm_plan_errors: list[str] = field(default_factory=list)  # Stage 6: errors
-    validated_plan: dict | None = None                        # Stage 7: SlotValidator
-    slot_fixes: list[dict] = field(default_factory=list)      # Stage 7: fixes applied
+    validated_plan: ValidatedPlan | None = None               # PlanGenerationPipeline accepted plan
+    validated_plans: list[ValidatedPlan] = field(default_factory=list)
     route_prior: dict = field(default_factory=dict)            # Transaction: soft route prior
     trusted_constraints: dict = field(default_factory=dict)    # Transaction: invariant inputs
     validation_errors: list[dict] = field(default_factory=list)  # Transaction: submit errors
-    repair_attempted: bool = False                             # Transaction: repair pass marker
-    repair_status: str = ""                                    # Transaction: accept/repair/reject state
-    repaired_plan: dict | None = None                          # Transaction: repaired LLM plan
-    rejected_llm_edits: list[dict] = field(default_factory=list)  # Transaction: unsafe changes
     sql_compile_status: dict = field(default_factory=dict)     # Transaction: SQL compile/execute status
-    execution_result: Any = None                              # Stage 8: ToolExecutor
-    response: dict | None = None                              # Stage 9: ResponseSynthesizer
-    sub_questions: list[str] = field(default_factory=list)  # Multi-task decomposed
+    execution_result: ToolResult | None = None                # Stage 8: ToolExecutor
+    response: AssistantResponse | None = None                 # Stage 9: ResponseSynthesizer
     conversation_history: list[dict] = field(default_factory=list)  # Recent messages for context
 
     # ── Timing support ────────────────────────────────────────────────

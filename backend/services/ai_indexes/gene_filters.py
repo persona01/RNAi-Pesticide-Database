@@ -4,6 +4,7 @@ import re
 
 _LIST_MARKER_ONLY_RE = re.compile(r"^\s*(?:\(\d+\)|\d+\)|\d+\.)\s*$")
 _LIST_MARKER_PREFIX_RE = re.compile(r"^\s*(?:\(\d+\)|\d+\)|\d+\.)\s*")
+_DOCUMENT_LABEL_RE = re.compile(r"^\s*(?:table|figure|fig\.?|supplementary\s+table)\s*\d+\s*$", re.IGNORECASE)
 _HIGH_RISK_SHORT_TERMS = {
     "v",
     "s",
@@ -92,6 +93,7 @@ def should_exclude_gene_record(text: str) -> bool:
     """Return True when a record should be dropped from GeneIndex."""
     return (
         is_numbered_list_artifact(text)
+        or bool(_DOCUMENT_LABEL_RE.fullmatch(str(text or "")))
         or is_multi_gene_merge(text)
         or contains_high_risk_short_term(text)
     )

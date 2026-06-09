@@ -1,138 +1,179 @@
 import { ref } from 'vue'
 import { buildAssistantMessage } from 'src/components/AIassistant/assistantResponseAdapter.js'
+import { AssistantSseParser } from 'src/contracts/sseParser.js'
 
-/**
- * Composable for SSE streaming AI chat.
- * sendMessage exclusively uses /ai/chat/stream ¡ª no sync fallback.
- *
- * @returns {{
- *   sendMessage: (messages: Array<{role: string, content: string}>, opts: {sessionId?: string, onMessage?: (event: object) => void}) => Promise<object>,
- *   isStreaming: import('vue').Ref<boolean>,
- *   progress: import('vue').Ref<{status: string, detail: string}>,
- *   streamedContent: import('vue').Ref<string>,
- * }}
- */
+const DEFAULT_TIMEOUT_MS = 60_000
+
+export async function consumeSSEStream(reader, onEvent) {
+  const decoder = new TextDecoder()
+  const parser = new AssistantSseParser()
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    const text = decoder.decode(value, { stream: true })
+    for (const event of parser.push(text)) onEvent(event)
+  }
+
+  const tail = decoder.decode()
+  if (tail) {
+    for (const event of parser.push(tail)) onEvent(event)
+  }
+  for (const event of parser.finish()) onEvent(event)
+}
+
 export function useAiChatStream() {
   const isStreaming = ref(false)
   const progress = ref({ status: '', detail: '' })
   const streamedContent = ref('')
+  const activeStreamingSessionId = ref('')
+  const streamStatus = ref({
+    sessionId: '',
+    phase: '',
+    detail: '',
+    tool: '',
+    summary: '',
+    preview: '',
+    error: '',
+    completed: false,
+  })
+  let activeController = null
 
-  /**
-   * Parse SSE text chunks from a ReadableStream reader.
-   * Calls onEvent for each complete SSE data frame.
-   */
-  async function consumeSSEStream(reader, onEvent) {
-    const decoder = new TextDecoder()
-    let buffer = ''
-
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-
-      buffer += decoder.decode(value, { stream: true })
-      const lines = buffer.split('\n')
-      buffer = lines.pop() || ''
-
-      for (const line of lines) {
-        const trimmed = line.trim()
-        if (!trimmed.startsWith('data: ')) continue
-        const payload = trimmed.slice(6)
-        if (payload === '[DONE]') return
-
-        try {
-          const event = JSON.parse(payload)
-          onEvent(event)
-        } catch {
-          // ignore parse errors for partial frames
-        }
-      }
-    }
+  const buildSummary = (primary, secondary) => {
+    const main = String(primary || '').trim()
+    const detail = String(secondary || '').trim()
+    if (main && detail) return `${main} Â· ${detail}`
+    return main || detail
   }
 
-  /**
-   * Send a message via SSE streaming (/ai/chat/stream).
-   *
-   * @param {Array<{role: string, content: string}>} messages
-   * @param {{sessionId?: string, onMessage?: (event: {type: string, content?: string}) => void}} opts
-   * @returns {Promise<object>} The final assistant message (buildAssistantMessage output)
-   */
-  async function sendMessage(messages, { sessionId, onMessage } = {}) {
+  const updateStreamStatus = (patch) => {
+    streamStatus.value = { ...streamStatus.value, ...patch }
+  }
+
+  const cancel = () => {
+    activeController?.abort(new DOMException('Assistant request cancelled', 'AbortError'))
+  }
+
+  async function sendMessage(messages, { sessionId, onMessage, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+    const streamSessionId = String(sessionId || '')
+    activeController?.abort()
+    activeController = new AbortController()
+    const timeoutId = setTimeout(
+      () => activeController?.abort(new DOMException('Assistant stream timed out', 'TimeoutError')),
+      timeoutMs,
+    )
+
     isStreaming.value = true
+    activeStreamingSessionId.value = streamSessionId
     progress.value = { status: 'Sending...', detail: '' }
     streamedContent.value = ''
+    streamStatus.value = {
+      sessionId: streamSessionId,
+      phase: 'Sending...',
+      detail: '',
+      tool: '',
+      summary: 'Sending...',
+      preview: '',
+      error: '',
+      completed: false,
+    }
 
     try {
       const response = await fetch('/api/ai/chat/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages, session_id: sessionId }),
+        signal: activeController.signal,
       })
+      if (!response.ok) throw new Error(`Stream request failed with HTTP ${response.status}`)
+      if (!response.body) throw new Error('Stream response body is unavailable')
 
-      if (!response.ok) {
-        console.error('[useAiChatStream] Stream endpoint returned', response.status)
-        return {
-          role: 'assistant',
-          content: `Stream request failed (HTTP ${response.status}). Please try again.`,
-          error: true,
-        }
-      }
-
-      const reader = response.body.getReader()
       let finalMessage = null
-      let errorContent = null
+      let failure = null
+      let lastUsefulSummary = ''
 
-      await consumeSSEStream(reader, (event) => {
-        switch (event.type) {
+      await consumeSSEStream(response.body.getReader(), (envelope) => {
+        const payload = envelope.payload
+        switch (envelope.event) {
           case 'status':
-            progress.value = { status: event.status || '', detail: event.detail || '' }
+            progress.value = { status: payload.status, detail: payload.detail }
+            updateStreamStatus({
+              phase: payload.status,
+              detail: payload.detail,
+              summary: buildSummary(payload.status, payload.detail),
+              error: '',
+            })
             break
-          case 'tool':
-            progress.value = { status: event.tool || 'tool', detail: event.summary || '' }
+          case 'tool_started':
+            lastUsefulSummary = buildSummary(payload.tool, payload.summary)
+            progress.value = { status: payload.tool, detail: payload.summary }
+            updateStreamStatus({
+              phase: payload.tool,
+              detail: payload.summary,
+              tool: payload.tool,
+              summary: lastUsefulSummary,
+              error: '',
+            })
             break
-          case 'judge':
-            progress.value = { status: 'Evaluating evidence', detail: event.summary || '' }
-            break
-          case 'content':
-            streamedContent.value += event.content || ''
+          case 'content_delta':
+            streamedContent.value += payload.content
+            updateStreamStatus({ preview: streamedContent.value.slice(-800), error: '' })
             onMessage?.({ type: 'content', content: streamedContent.value })
             break
-          case 'result':
-            finalMessage = buildAssistantMessage(event.data)
+          case 'complete':
+            finalMessage = buildAssistantMessage(payload)
+            if (lastUsefulSummary) finalMessage.streamSummary = lastUsefulSummary
+            updateStreamStatus({ completed: true })
             break
-          case 'error':
-            errorContent = event.content || 'An error occurred.'
+          case 'failed':
+            failure = payload
+            updateStreamStatus({
+              phase: 'Error',
+              detail: payload.message,
+              summary: buildSummary('Error', payload.message),
+              error: payload.message,
+              completed: true,
+            })
             break
         }
       })
 
       if (finalMessage) return finalMessage
-
-      // Stream ended without a result event - build from accumulated content
-      if (streamedContent.value) {
-        return {
-          role: 'assistant',
-          content: streamedContent.value,
-          parts: [{ type: 'text', content: streamedContent.value }],
-        }
-      }
-
-      // Error or empty
       return {
         role: 'assistant',
-        content: errorContent || 'An error occurred.',
+        content: failure?.message || 'Assistant stream failed.',
         error: true,
+        errorCode: failure?.code || 'STREAM_FAILURE',
+        retryable: Boolean(failure?.retryable),
       }
-    } catch (err) {
-      console.error('[useAiChatStream] Stream failed:', err.message)
-      return {
-        role: 'assistant',
-        content: `Stream connection failed: ${err.message}. Please try again.`,
-        error: true,
-      }
+    } catch (error) {
+      const content = error?.name === 'AbortError'
+        ? 'Assistant request was cancelled.'
+        : error?.name === 'TimeoutError'
+          ? 'Assistant request timed out.'
+          : `Stream connection failed: ${error.message}`
+      updateStreamStatus({
+        phase: 'Error',
+        detail: content,
+        summary: buildSummary('Error', content),
+        error: content,
+        completed: true,
+      })
+      return { role: 'assistant', content, error: true }
     } finally {
+      clearTimeout(timeoutId)
+      activeController = null
       isStreaming.value = false
     }
   }
 
-  return { sendMessage, isStreaming, progress, streamedContent }
+  return {
+    sendMessage,
+    cancel,
+    isStreaming,
+    progress,
+    streamedContent,
+    streamStatus,
+    activeStreamingSessionId,
+  }
 }

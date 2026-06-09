@@ -9,7 +9,34 @@
         @delete="deleteSession"
       />
 
-      <section class="assistant-workspace">
+      <section class="assistant-workspace" :class="{ 'is-hero-mode': isHeroMode }">
+        <template v-if="isHeroMode">
+          <div class="assistant-hero">
+            <div class="hero-composer-wrap">
+              <AssistantComposer
+                v-model="inputQuery"
+                variant="hero"
+                :loading="isSearching"
+                @send="handleSearch"
+              />
+
+              <div class="hero-suggestions" aria-label="Suggested questions">
+                <button
+                  v-for="item in suggestedQuestions"
+                  :key="item"
+                  type="button"
+                  class="hero-suggestion-chip"
+                  @click="useSuggestion(item)"
+                >
+                  <q-icon name="lightbulb" size="15px" />
+                  <span>{{ item }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <template v-else>
         <header class="workspace-header">
           <div class="workspace-title-wrap">
             <div class="workspace-eyebrow">RNAi Database</div>
@@ -72,6 +99,10 @@
           :messages="currentMessages"
           :active-session-id="activeSessionId"
           :loading="isSearching"
+          :is-streaming="isStreaming"
+          :active-streaming-session-id="activeStreamingSessionId"
+          :stream-status="streamStatus"
+          :streamed-content="streamedContent"
           :suggestions="suggestedQuestions"
           :error-message="ERROR_MESSAGE"
           @use-suggestion="useSuggestion"
@@ -86,31 +117,37 @@
         <div class="composer-dock">
           <AssistantComposer
             v-model="inputQuery"
+            variant="compact"
             :loading="isSearching"
             @send="handleSearch"
           />
         </div>
+        </template>
       </section>
     </div>
   </q-page>
 </template>
 
 <script setup>
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAiChatStream } from 'src/composables/useAiChatStream.js'
 import AssistantComposer from 'src/components/AIassistant/AssistantComposer.vue'
 import AssistantHistoryPanel from 'src/components/AIassistant/AssistantHistoryPanel.vue'
 import AssistantMessageStream from 'src/components/AIassistant/AssistantMessageStream.vue'
-import {
-  ERROR_MESSAGE,
-  buildAssistantMessage,
-} from 'src/components/AIassistant/assistantResponseAdapter.js'
+import { ERROR_MESSAGE } from 'src/components/AIassistant/assistantResponseAdapter.js'
 import { useAssistantSessions } from 'src/components/AIassistant/useAssistantSessions.js'
 import { openRoutingIntents as openRoutingIntentsUtil, openAiContextTable as openAiContextTableUtil } from 'src/utils/assistantNavigation.js'
 
 const router = useRouter()
-const { sendMessage: sendStreamMessage, isStreaming, progress } = useAiChatStream()
+const {
+  sendMessage: sendStreamMessage,
+  isStreaming,
+  progress,
+  streamedContent,
+  streamStatus,
+  activeStreamingSessionId,
+} = useAiChatStream()
 const inputQuery = ref('')
 const isSearching = ref(false)
 const messageStreamRef = ref(null)
@@ -136,9 +173,9 @@ const suggestedQuestions = [
   'What is SIGS?',
   'How is VIGS different from HIGS?',
   'Can you pull up the SIGS data for Spodoptera exigua?',
-  'Show me the HIGS records with High efficiency.',
-  'How many entries do we have in MIGS?',
 ]
+
+const isHeroMode = computed(() => currentMessages.value.length === 0 && !isSearching.value)
 
 const scrollToBottom = () => {
   messageStreamRef.value?.scrollToBottom?.()
@@ -304,8 +341,9 @@ const handleSearch = async () => {
 <style scoped>
 .assistant-page {
   min-height: 100vh;
-  background: #f4f6f5;
+  background: #ffffff;
   color: #111827;
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .assistant-shell {
@@ -313,6 +351,7 @@ const handleSearch = async () => {
   grid-template-columns: 276px minmax(0, 1fr);
   height: 100vh;
   overflow: hidden;
+  background: #ffffff;
 }
 
 .assistant-workspace {
@@ -320,9 +359,57 @@ const handleSearch = async () => {
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 18% 0%, rgba(27, 94, 32, 0.07), transparent 26%),
-    linear-gradient(180deg, #fbfcfb 0%, #f4f6f5 100%);
+  background: #ffffff;
+}
+
+.assistant-workspace.is-hero-mode {
+  justify-content: center;
+}
+
+.assistant-hero {
+  display: grid;
+  min-height: 100%;
+  align-items: center;
+  justify-items: center;
+  padding: 28px 28px 64px;
+  background: #ffffff;
+}
+
+.hero-composer-wrap {
+  width: min(920px, 100%);
+}
+
+.hero-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  max-width: 320px;
+  padding: 9px 14px;
+  border: 1px solid #d9e1e3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.hero-suggestion-chip:hover {
+  transform: translateY(-1px);
+  border-color: #147c82;
+  background: #f4fbfa;
 }
 
 .workspace-header {
@@ -331,8 +418,8 @@ const handleSearch = async () => {
   justify-content: space-between;
   gap: 18px;
   padding: 18px 28px;
-  border-bottom: 1px solid #e7ebe7;
-  background: rgba(251, 252, 251, 0.86);
+  border-bottom: 1px solid #d9e1e3;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
 }
 
@@ -363,7 +450,6 @@ const handleSearch = async () => {
   color: #101815;
   font-size: clamp(1.1rem, 2vw, 1.55rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: text;
@@ -390,7 +476,6 @@ const handleSearch = async () => {
   font-weight: 800;
   line-height: 1.2;
   color: #101815;
-  letter-spacing: -0.03em;
 }
 
 .workspace-title-input :deep(.q-field__native) {
@@ -409,7 +494,7 @@ const handleSearch = async () => {
   align-items: center;
   gap: 9px;
   padding: 8px 12px;
-  border: 1px solid #e0e8e0;
+  border: 1px solid #d9e1e3;
   border-radius: 999px;
   background: #ffffff;
   color: #374151;
@@ -421,8 +506,8 @@ const handleSearch = async () => {
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: #1b5e20;
-  box-shadow: 0 0 0 5px rgba(27, 94, 32, 0.08);
+  background: #147c82;
+  box-shadow: 0 0 0 5px rgba(20, 124, 130, 0.09);
 }
 
 .status-dot.busy {
@@ -431,7 +516,7 @@ const handleSearch = async () => {
 
 .composer-dock {
   padding: 12px max(28px, calc((100% - 980px) / 2)) 22px;
-  background: linear-gradient(180deg, rgba(244, 246, 245, 0), #f4f6f5 24%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #ffffff 24%);
 }
 
 @keyframes status-pulse {
@@ -454,6 +539,21 @@ const handleSearch = async () => {
 
   .assistant-workspace {
     min-height: 0;
+  }
+
+  .assistant-hero {
+    padding: 18px 16px 40px;
+  }
+
+  .hero-suggestions {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 18px;
+  }
+
+  .hero-suggestion-chip {
+    max-width: none;
+    justify-content: flex-start;
   }
 
   .workspace-header {

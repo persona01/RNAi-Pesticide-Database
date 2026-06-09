@@ -4,28 +4,38 @@ from __future__ import annotations
 
 from .ai_indexes.schema_index import SchemaIndex
 from .column_contract import ColumnProjection, projection_contract
+from .contracts import CompiledQuery, ValidatedPlan
 
 
 class SqlBuilder:
     def __init__(self, schema_index=None):
         self.schema_index = schema_index or SchemaIndex()
 
-    def build(self, plan: dict):
-        columns = list(plan.get("select", []))
-        aggregates = list(plan.get("aggregations", []))
-        group_by = list(plan.get("group_by", []))
-        order_by = list(plan.get("order_by", []))
-        filters = list(plan.get("filters", []))
-        tables = list(plan["tables"])
-        distinct = bool(plan.get("distinct"))
-        compare_contract = (plan.get("metadata") or {}).get("compare_contract") or {}
+    def build(self, plan: ValidatedPlan) -> CompiledQuery:
+        if not isinstance(plan, ValidatedPlan):
+            raise TypeError("SqlBuilder.build requires a ValidatedPlan")
+
+        subplan = plan.subplan
+        tool = subplan.tool
+        if tool not in {"data.query_records", "data.aggregate_records", "data.compare_records"}:
+            raise ValueError(f"Unsupported SQL tool: {tool}")
+        input_obj = subplan.input.model_dump(mode="python")
+
+        columns = list(input_obj.get("select", []))
+        aggregates = list(input_obj.get("aggregations", []))
+        group_by = list(input_obj.get("group_by", []))
+        order_by = list(input_obj.get("order_by", []))
+        filters = list(input_obj.get("filters", []))
+        tables = list(input_obj["tables"])
+        distinct = bool(input_obj.get("distinct"))
+        compare_contract = input_obj.get("compare_contract") or {}
         if aggregates and columns and not group_by:
             group_by = list(columns)
 
         params = []
         if compare_contract.get("cohorts") and compare_contract.get("compare_axis"):
             sql = self._build_compare_query(tables, columns or group_by, filters, compare_contract, params, aggregates, group_by, order_by)
-            return sql, params
+            return self._compiled_query(plan, sql, params, tables, input_obj["limit"])
 
         multi_table = len(tables) > 1
         needs_union_wrap = multi_table and (aggregates or group_by or distinct)
@@ -35,7 +45,20 @@ class SqlBuilder:
         else:
             sql = self._build_flat_query(tables, columns, aggregates, group_by, order_by, filters, distinct, params)
 
-        return sql, params
+        return self._compiled_query(plan, sql, params, tables, input_obj["limit"])
+
+    @staticmethod
+    def _compiled_query(plan: ValidatedPlan, sql: str, params: list, tables: list[str], limit: int) -> CompiledQuery:
+        return CompiledQuery(
+            contract_version=plan.contract_version,
+            request_id=plan.request_id,
+            source_plan_id=plan.subplan.subplan_id,
+            sql=sql,
+            params=tuple(params),
+            tables=tuple(tables),
+            applied_filter_fingerprints=plan.validation.trusted_filter_fingerprints,
+            limit=limit,
+        )
 
     def _build_flat_query(self, tables, columns, aggregates, group_by, order_by, filters, distinct, params):
         projected_columns = list(columns)

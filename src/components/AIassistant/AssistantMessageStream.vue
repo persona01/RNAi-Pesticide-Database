@@ -28,8 +28,12 @@
         <div class="assistant-avatar">
           <q-icon name="smart_toy" size="18px" />
         </div>
-        <div class="assistant-content">
+          <div class="assistant-content">
           <div class="assistant-label">Assistant</div>
+          <div v-if="msg.streamSummary" class="stream-status-bar stream-status-complete">
+            <span class="status-pulse-dot complete"></span>
+            <span class="stream-status-text">{{ msg.streamSummary }}</span>
+          </div>
 
           <div v-if="msg.error" class="assistant-error-card">
             <div class="assistant-error-text">{{ msg.content || errorMessage }}</div>
@@ -282,7 +286,23 @@
       </article>
     </template>
 
-    <article v-if="loading" class="message-turn assistant-turn loading-turn">
+    <article v-if="showStreamingCard" class="message-turn assistant-turn streaming-turn">
+      <div class="assistant-avatar">
+        <q-icon name="smart_toy" size="18px" />
+      </div>
+      <div class="assistant-content">
+        <div class="assistant-label">Assistant</div>
+        <div class="streaming-card">
+          <div class="stream-status-bar" :class="{ 'has-error': streamStatus?.error }">
+            <span class="status-pulse-dot"></span>
+            <span class="stream-status-text">{{ streamingSummary }}</span>
+          </div>
+          <div v-if="streamingPreview" class="stream-preview">{{ streamingPreview }}</div>
+        </div>
+      </div>
+    </article>
+
+    <article v-if="loading && !showStreamingCard" class="message-turn assistant-turn loading-turn">
       <div class="assistant-avatar">
         <q-icon name="smart_toy" size="18px" />
       </div>
@@ -297,11 +317,11 @@
 </template>
 
 <script setup>
-import { ref, nextTick } from 'vue'
+import { computed, ref, nextTick } from 'vue'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import { parseMessageContent } from 'src/components/AIassistant/assistantResponseAdapter.js'
 
-defineProps({
+const props = defineProps({
   messages: {
     type: Array,
     required: true,
@@ -322,6 +342,22 @@ defineProps({
     type: String,
     required: true,
   },
+  isStreaming: {
+    type: Boolean,
+    default: false,
+  },
+  activeStreamingSessionId: {
+    type: String,
+    default: '',
+  },
+  streamStatus: {
+    type: Object,
+    default: () => ({}),
+  },
+  streamedContent: {
+    type: String,
+    default: '',
+  },
 })
 
 const emit = defineEmits(['use-suggestion', 'retry', 'open-routing-intents', 'open-ai-context-table', 'ask-followup', 'answer-clarification', 'customize-clarification'])
@@ -330,6 +366,27 @@ const scrollContainer = ref(null)
 const customizingGroup = ref(null)
 const customQuery = ref('')
 const customizeInputRef = ref(null)
+
+const showStreamingCard = computed(() => (
+  props.loading &&
+  props.isStreaming &&
+  props.activeStreamingSessionId &&
+  props.activeStreamingSessionId === props.activeSessionId
+))
+
+const streamingSummary = computed(() => {
+  const summary = String(props.streamStatus?.summary || '').trim()
+  if (summary) return summary
+  const phase = String(props.streamStatus?.phase || '').trim()
+  const detail = String(props.streamStatus?.detail || '').trim()
+  if (phase && detail) return `${phase} · ${detail}`
+  return phase || detail || 'Working on your answer'
+})
+
+const streamingPreview = computed(() => {
+  const preview = String(props.streamStatus?.preview || props.streamedContent || '').trim()
+  return preview.slice(-800)
+})
 
 const startCustomize = (label) => {
   customizingGroup.value = label
@@ -769,6 +826,88 @@ defineExpose({ scrollToBottom })
   opacity: 0.55;
 }
 
+.streaming-card {
+  overflow: hidden;
+  width: min(760px, 100%);
+  border: 1px solid #d9e1e3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.stream-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #eef7f3;
+  color: #245f63;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.streaming-card .stream-status-bar {
+  border-radius: 16px 16px 0 0;
+}
+
+.stream-status-bar.has-error {
+  background: #fff5f5;
+  color: #9f1239;
+}
+
+.stream-status-complete {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 7px 11px;
+}
+
+.stream-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-pulse-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 999px;
+  background: #147c82;
+  box-shadow: 0 0 0 5px rgba(20, 124, 130, 0.1);
+  animation: stream-pulse 1.2s infinite ease-in-out;
+}
+
+.status-pulse-dot.complete {
+  animation: none;
+}
+
+.stream-preview {
+  max-height: 156px;
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  color: #111827;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@keyframes stream-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.24);
+    opacity: 0.62;
+  }
+}
+
 .thinking-row {
   width: fit-content;
   padding: 10px 14px;
@@ -789,6 +928,15 @@ defineExpose({ scrollToBottom })
 
   .user-bubble {
     max-width: 88%;
+  }
+
+  .stream-status-bar {
+    min-height: 36px;
+    padding: 8px 10px;
+  }
+
+  .stream-preview {
+    max-height: 130px;
   }
 }
 </style>

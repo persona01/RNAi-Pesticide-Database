@@ -1,6 +1,7 @@
 import { defineRouter } from '#q-app/wrappers'
 import { createRouter, createMemoryHistory, createWebHistory, createWebHashHistory } from 'vue-router'
 import routes from './routes'
+import { markRouteTransitionEnd, markRouteTransitionStart } from 'src/utils/perfTracker.js'
 
 /*
  * If not building with SSR mode, you can
@@ -28,6 +29,8 @@ export default defineRouter(function (/* { store, ssrContext } */) {
 
   // Add a router guard to clear cached timers/state
   Router.beforeEach((to, from, next) => {
+    markRouteTransitionStart(to, from)
+
     // Trigger garbage collection on route changes
     if (window.gc) {
       window.gc()
@@ -39,6 +42,12 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     }
 
     next()
+  })
+
+  Router.afterEach((to, from, failure) => {
+    if (!failure) {
+      markRouteTransitionEnd(to)
+    }
   })
 
   return Router

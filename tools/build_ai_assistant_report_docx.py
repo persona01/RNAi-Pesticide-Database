@@ -168,11 +168,11 @@ def make_layers_image(out_path: Path):
         ("3. 能力路由层", "识别 product_help / concept_answer / database_query\n先判定问题类型，再决定是否进入数据库链路。", fill_a),
         ("4. 混合检索层", "检索 schema、entity、value、gene 与相似 query 模式\n为后续规划提供上下文。", fill_b),
         ("5. 槽位绑定层", "TrustedSlotBinder 把上下文变成可信 BoundSlot\n把模糊文本收敛为安全 SQL 条件。", fill_a),
-        ("6. 计划骨架层", "PlanSkeleton 固定 operation / tables / filters / output_mode\n把 LLM 放到补全结构的位置。", fill_b),
-        ("7. 澄清与保护层", "clarify / rarity gate / pending clarification\n边界不清时先问，再查。", fill_a),
-        ("8. 计划校验与 SQL 层", "PlanValidator + SqlBuilder\n拒绝非法表列，生成参数化 PostgreSQL 查询。", fill_b),
+        ("6. Tool-Plan 规划层", "PlanGenerationPipeline 生成 single/multi subplans\nLLM 写 proposal，后端 guard 只验证和拒绝。", fill_b),
+        ("7. 后置保护层", "PlanPosthocGuard / rarity gate / pending clarification\n缺字段或冲突时再生成或返回校验错误。", fill_a),
+        ("8. 计划校验与 SQL 层", "PlanPosthocGuard + SqlBuilder\n拒绝非法表列，生成参数化 PostgreSQL 查询。", fill_b),
         ("9. 执行与合成层", "ToolExecutor / ResultNormalizer / ResponseSynthesizer\n输出 Markdown、表格、metadata 和 searchable_focus。", fill_a),
-        ("10. 多任务编排层", "MultiTaskDecomposer / SubTaskScheduler\n把复杂问题拆成多个可控子任务。", fill_b),
+        ("10. 计划图执行层", "PlanGraphExecutor\n执行 planner 返回的多 subplan 图。", fill_b),
     ]
 
     top = 128
@@ -436,29 +436,29 @@ def build_docx():
             "技术思路：这是模糊检索到 SQL 过滤条件之间的安全边界。TrustedSlotBinder 只把可信实体来源、schema 字段模式、上下文模式和规范值映射转换成 BoundSlot。每个槽位带 column、value、operator、source、confidence、slot_type 和 table_scope。后续 SQL filter 只能来自这些可信槽位，从而降低把普通文本误绑定成数据库条件的风险。",
         ),
         (
-            "3.6 计划骨架层",
-            "对应文件：backend/services/plan_skeleton_builder.py、backend/services/query_shape_resolver.py、backend/services/scope_resolver.py。",
-            "技术思路：系统先生成确定性的 PlanSkeleton，锁定 operation、tables、select、aggregations、group_by、filters、output_mode 等关键字段。对于常见 list、lookup、rank、distribution、compare、count 等形态，骨架可以直接生成可执行计划；只有骨架不足时才调用 LLM 生成补充 plan，并通过 merge_llm_plan 保留骨架锁定字段。这个设计把 LLM 放在“补全结构”的位置，而不是“自由生成 SQL”的位置。",
+            "3.6 Tool-Plan 规划层",
+            "对应文件：backend/services/plan_generation_pipeline.py、backend/services/tool_registry.py。",
+            "技术思路：系统把 CapabilityRouter、TrustedSlotBinder、SemanticIR 和检索提示作为 PlanningEvidence 交给 PlanGenerationPipeline。LLM 必须显式返回 plan_type、subplans、tool、intent、input 和 evidence_refs；后端不再生成 deterministic skeleton，也不静默补全缺失字段。",
         ),
         (
-            "3.7 澄清与稀有实体保护层",
-            "对应文件：backend/services/clarification_gate.py、backend/services/rarity_gate.py、backend/services/pending_clarification_store.py。",
-            "技术思路：当物种、目标或能力边界不明确时，系统不会强行查询，而是返回 mode=clarify 并保存 pending clarification。用户后续选择候选项后，系统用原始问题加选定实体继续执行。稀有实体保护用于避免低置信实体被当作确定对象查询，优先转入说明或澄清路径。",
+            "3.7 后置保护与澄清层",
+            "对应文件：backend/services/plan_posthoc_guard.py、backend/services/rarity_gate.py、backend/services/pending_clarification_store.py。",
+            "技术思路：PlanPosthocGuard 检查 trusted slot 覆盖、能力路由冲突、工具合同和 SQL 可编译性。首次缺字段时可触发一次 planner regeneration；二次仍不合格则返回 validation error。边界不清时通过 assistant.clarify 或 pending clarification 处理，而不是用后端修复器静默改 plan。",
         ),
         (
             "3.8 计划校验与 SQL 生成层",
             "对应文件：backend/services/plan_validator.py、backend/services/sql_builder.py。",
-            "技术思路：PlanValidator 负责把工具、表、列、过滤条件、聚合和排序做规范化，并拒绝非法表、非法列、非法操作符、分类效率字段上的数值聚合，以及未由可信槽位支持的 SQL filter。SqlBuilder 只根据通过校验的 plan 生成参数化 PostgreSQL 查询；多表查询使用 UNION ALL，聚合/分组场景会包一层 source 子查询。SQL 字符串不是由 LLM 直接输出。",
+            "技术思路：PlanPosthocGuard 和 SqlBuilder 共同构成 SQL 前边界，拒绝非法表、非法列、非法操作符、分类效率字段上的数值聚合，以及未由可信槽位支持的 SQL filter。SqlBuilder 只根据通过校验的 tool-plan input 生成参数化 PostgreSQL 查询；多表查询使用 UNION ALL，聚合/分组场景会包一层 source 子查询。SQL 字符串不是由 LLM 直接输出。",
         ),
         (
             "3.9 执行与答案合成层",
             "对应文件：backend/services/tool_executor.py、backend/services/result_normalizer.py、backend/services/response_synthesizer.py、backend/services/answer_summarizer.py。",
-            "技术思路：ToolExecutor 只执行白名单工具：sql_query、open_table、answer、clarify。SQL 执行后返回 columns、rows、row_count 和 generated_sql。ResultNormalizer 统一单任务或多任务结果形态；ResponseSynthesizer 生成 Markdown、表格 payload、metadata、searchable_focus 和多任务统计。前端因此可以同时展示自然语言总结、结构化表格和“打开搜索页”的动作。",
+            "技术思路：ToolExecutor 只执行 ToolRegistry 白名单工具，例如 data.query_records、data.aggregate_records、data.compare_records、assistant.answer_concept、assistant.clarify 和 ui.open_table。SQL 执行后返回 columns、rows、row_count 和 generated_sql。ResultNormalizer 统一单任务或多任务结果形态；ResponseSynthesizer 生成 Markdown、表格 payload、metadata、searchable_focus 和多任务统计。前端因此可以同时展示自然语言总结、结构化表格和“打开搜索页”的动作。",
         ),
         (
-            "3.10 多任务编排层",
-            "对应文件：backend/services/multi_task_decomposer.py、backend/services/subtask_scheduler.py。",
-            "技术思路：get_ai_response 先判断是否为多任务问题。若是，MultiTaskDecomposer 拆分子问题，SubTaskScheduler 以共享 scope 执行每个子任务，再由 ResultNormalizer.normalize_multi 和 ResponseSynthesizer.synthesize_multi 合并结果。当前调度使用 serial 执行，重点是保证每个子任务都走同一套槽位、校验和执行边界。",
+            "3.10 计划图执行层",
+            "对应文件：backend/services/plan_graph_executor.py。",
+            "技术思路：多任务不再由前置拆分器分流。PlanGenerationPipeline 统一决定 single 或 multi，并返回带 dependency、depends_on、tool、intent 和 input 的 subplans。PlanGraphExecutor 只执行已经通过 guard 的计划图；planner 失败返回 validation error，不回落到旧 scheduler。",
         ),
     ]
     for title_text, refs, body in layer_sections:

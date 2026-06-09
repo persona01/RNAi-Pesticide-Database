@@ -10,6 +10,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import Timeline from 'src/components/Timeline.vue'
+import { measureAsync } from 'src/utils/perfTracker.js'
 
 const PALETTE = [
   '#00897B',
@@ -45,7 +46,13 @@ const historyData = computed(() => {
 
 const loadTimelineData = async () => {
   try {
-    const response = await fetch('/data/RNAi_Pesticide_Timeline.json')
+    const response = await measureAsync('timeline data load', () => fetch('/data/RNAi_Pesticide_Timeline.json'), {
+      metric: 'dataRequest',
+      route: '/history',
+      scope: 'history-init',
+      label: 'timeline data load',
+      detail: 'timeline JSON fetched',
+    })
     if (!response.ok) {
       throw new Error(`Failed to load timeline data: ${response.status}`)
     }

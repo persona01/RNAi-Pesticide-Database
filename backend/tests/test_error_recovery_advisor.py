@@ -8,13 +8,15 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
-from services.error_recovery_advisor import (
+from services.error_recovery_advisor import (  # noqa: E402
     BUSY_MESSAGE,
     ErrorRecoveryAdvisor,
     build_database_context,
     busy_response,
     correction_response,
 )
+from services.contracts.plan import FilterSpec  # noqa: E402
+from tests.contract_fixtures import query_plan  # noqa: E402
 
 
 class ErrorRecoveryAdvisorTests(unittest.TestCase):
@@ -36,43 +38,54 @@ class ErrorRecoveryAdvisorTests(unittest.TestCase):
             "Plan contains invalid or missing tables.",
             {"tables": []},
         )
-
-        self.assertEqual("en", result.language)
         self.assertEqual(
             ["Show SIGS records for Spodoptera exigua.", "Compare RNA Type by Knockdown Efficiency."],
             result.candidates,
         )
 
-    def test_correction_response_language_policy(self):
-        zh = correction_response("查询小菜蛾记录", "invalid_query_plan", ["列出小菜蛾的 SIGS 记录。"])
-        en = correction_response("查询 dsRNA records", "invalid_query_plan", ["Show dsRNA records."])
+    def test_correction_response_is_v2_clarification(self):
+        response = correction_response("query records", "invalid_query_plan", ["Show dsRNA records."])
 
-        self.assertEqual("query_correction", zh["mode"])
-        self.assertIn("你提出的问题不够精确", zh["content"])
-        self.assertIn("Your question is not specific enough", en["content"])
-        self.assertNotIn("followup_questions", zh)
+        self.assertEqual("clarification", response.kind)
+        self.assertEqual("2.0", response.contract_version)
+        self.assertEqual("Show dsRNA records.", response.options[0]["value"])
+        self.assertEqual("invalid_query_plan", response.metadata["error_code"])
 
-    def test_busy_response_exposes_retry_query_without_internal_error_text(self):
-        response = busy_response("original query", {"error": "internal detail"})
+    def test_busy_response_is_retryable_v2_error(self):
+        response = busy_response("original query", {"source": "test"})
 
-        self.assertEqual("error", response["mode"])
-        self.assertEqual(BUSY_MESSAGE, response["content"])
-        self.assertEqual("original query", response["retry_query"])
-        self.assertNotIn("Traceback", response["content"])
+        self.assertEqual("error", response.kind)
+        self.assertEqual(BUSY_MESSAGE, response.message)
+        self.assertEqual("MODEL_BUSY", response.code)
+        self.assertTrue(response.retryable)
+        self.assertNotIn("Traceback", response.message)
 
     def test_database_context_is_schema_only(self):
+        plan = query_plan(
+            filters=(
+                FilterSpec(
+                    column="RNA Type",
+                    operator="=",
+                    value="dsRNA",
+                    source_candidate_id="trusted-rna-type",
+                ),
+            )
+        )
+
         context = build_database_context(
             hints={
                 "table_hints": ["sigs"],
                 "value_mappings": [{"column": "RNA Type", "value": "dsRNA", "matched_alias": "dsRNA"}],
             },
-            plan={"tables": ["sigs"], "filters": [{"column": "RNA Type", "operator": "=", "value": "dsRNA"}]},
+            plan=plan,
         )
 
         self.assertIn("tables", context)
         self.assertNotIn("rows", context)
         self.assertNotIn("sql_result", context)
         self.assertEqual(["sigs"], context["recognized_tables"])
+        self.assertEqual(["sigs"], context["plan_summary"]["tables"])
+        self.assertEqual("data.query_records", context["plan_summary"]["tool"])
 
 
 if __name__ == "__main__":

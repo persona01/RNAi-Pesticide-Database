@@ -6,11 +6,12 @@ The synchronous /ai/chat route has been retired.
 
 import logging
 import os
-import json
+from uuid import uuid4
 from concurrent.futures import TimeoutError
 from concurrent.futures.thread import ThreadPoolExecutor
 
 from flask import Blueprint, Response, jsonify, request, stream_with_context
+from pydantic import TypeAdapter
 
 from config import (
     AI_CHAT_MAX_REQUESTS_PER_DAY,
@@ -21,11 +22,24 @@ from config import (
 )
 from services.request_limiter import RATE_LIMITER
 from services.ai_service import get_ai_response_stream
+from services.contracts.response import AssistantResponse
+from services.contracts.sse import (
+    CompleteEvent,
+    ContentDeltaEvent,
+    FailedEvent,
+    FailurePayload,
+    StatusEvent,
+    StatusPayload,
+    ToolStartedEvent,
+    ToolStartedPayload,
+    ContentDeltaPayload,
+)
 
 ai_bp = Blueprint("ai", __name__)
 AI_SQL_ENABLED = os.getenv("AI_SQL_ENABLED", "true").strip().lower() == "true"
 AI_SQL_MAX_ROWS = int(os.getenv("AI_SQL_MAX_ROWS", "200"))
 AI_EXECUTOR = ThreadPoolExecutor(max_workers=4)
+ASSISTANT_RESPONSE_ADAPTER = TypeAdapter(AssistantResponse)
 
 
 def _client_ip() -> str:
@@ -76,15 +90,98 @@ def ai_chat_stream():
     plan_only = bool(data.get("plan_only"))
     session_id = str(data.get("session_id") or "").strip()
     session_key = f"session:{session_id}" if session_id else actor_key
+    request_id = str(uuid4())
 
     def generate():
+        sequence = 0
+        terminal_emitted = False
+
+        def encode(event):
+            return f"data: {event.model_dump_json()}\n\n"
+
         try:
-            for event in get_ai_response_stream(messages, session_key, plan_only):
-                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            for internal in get_ai_response_stream(messages, session_key, plan_only, request_id=request_id):
+                event_type = internal.get("type")
+                if event_type == "status":
+                    envelope = StatusEvent(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        sequence=sequence,
+                        payload=StatusPayload(status=str(internal.get("status") or ""), detail=str(internal.get("detail") or "")),
+                    )
+                elif event_type == "tool":
+                    envelope = ToolStartedEvent(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        sequence=sequence,
+                        payload=ToolStartedPayload(
+                            tool=str(internal.get("tool") or ""),
+                            subplan_id=internal.get("subplan_id"),
+                            summary=str(internal.get("summary") or ""),
+                        ),
+                    )
+                elif event_type == "content":
+                    envelope = ContentDeltaEvent(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        sequence=sequence,
+                        payload=ContentDeltaPayload(content=str(internal.get("content") or "")),
+                    )
+                elif event_type == "result":
+                    response = ASSISTANT_RESPONSE_ADAPTER.validate_python(internal.get("data"))
+                    if response.kind == "error":
+                        envelope = FailedEvent(
+                            contract_version="2.0",
+                            request_id=request_id,
+                            sequence=sequence,
+                            payload=FailurePayload(
+                                code=response.code,
+                                message=response.message,
+                                retryable=response.retryable,
+                            ),
+                        )
+                    else:
+                        envelope = CompleteEvent(
+                            contract_version="2.0",
+                            request_id=request_id,
+                            sequence=sequence,
+                            payload=response,
+                        )
+                    terminal_emitted = True
+                elif event_type == "error":
+                    continue
+                else:
+                    continue
+                yield encode(envelope)
+                sequence += 1
+                if terminal_emitted:
+                    return
         except Exception as exc:
             logging.getLogger(__name__).exception("ai_chat_stream generator failed")
-            yield f'data: {json.dumps({"type": "error", "content": str(exc)[:300]}, ensure_ascii=False)}\n\n'
-        yield "data: [DONE]\n\n"
+            envelope = FailedEvent(
+                contract_version="2.0",
+                request_id=request_id,
+                sequence=sequence,
+                payload=FailurePayload(
+                    code="STREAM_FAILURE",
+                    message=str(exc)[:300],
+                    retryable=False,
+                ),
+            )
+            yield encode(envelope)
+            return
+        if not terminal_emitted:
+            envelope = FailedEvent(
+                contract_version="2.0",
+                request_id=request_id,
+                sequence=sequence,
+                payload=FailurePayload(
+                    code="MISSING_TERMINAL_EVENT",
+                    message="Assistant stream ended without a terminal response.",
+                    retryable=False,
+                ),
+            )
+            yield encode(envelope)
 
     return Response(
         stream_with_context(generate()),

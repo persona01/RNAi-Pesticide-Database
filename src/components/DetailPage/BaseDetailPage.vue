@@ -234,6 +234,7 @@ import {
 } from 'vue'
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router'
 import { fetchRecord, fetchTableSchema, highlightSequence } from '../../api/api.js'
+import { measureAsync } from 'src/utils/perfTracker.js'
 import RNAStructureTable from './RNAStructureTable.vue'
 import RNAStructureGraph from './RNAStructureGraph.vue'
 import SequenceHighlightText from './SequenceHighlightText.vue'
@@ -374,15 +375,27 @@ export default defineComponent({
 
     onMounted(async () => {
       try {
-        const schemaResult = await fetchTableSchema(props.tableName).catch((schemaErr) => {
+        const schemaResult = await measureAsync('detail schema', () => fetchTableSchema(props.tableName).catch((schemaErr) => {
           console.error(`[BaseDetailPage] Failed to load schema for ${props.tableName}:`, schemaErr)
           return null
+        }), {
+          metric: 'dataRequest',
+          route: `${props.tableName}-detail`,
+          scope: 'detail-init',
+          label: 'detail schema',
+          detail: 'detail schema loaded',
         })
         if (schemaResult?.sections?.length) {
           schemaSections.value = schemaResult.sections
         }
 
-        const result = await fetchRecord(props.tableName, parseInt(key))
+        const result = await measureAsync('detail record', () => fetchRecord(props.tableName, parseInt(key)), {
+          metric: 'dataRequest',
+          route: `${props.tableName}-detail`,
+          scope: 'detail-init',
+          label: 'detail record',
+          detail: 'detail record loaded',
+        })
         if (result.data) {
           record.value = { key, ...result.data }
 

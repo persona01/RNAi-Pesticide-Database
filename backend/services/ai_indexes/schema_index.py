@@ -110,19 +110,20 @@ class SchemaIndex:
         try:
             for table, columns in _SEARCH_COLUMN_TEMPLATES.items():
                 template_columns[table] = unique_sorted([str(column.get("key", "")).strip() for column in columns if str(column.get("key", "")).strip()])
-            if template_columns:
-                return template_columns
         except Exception:
             pass
 
-        try:
-            table_columns = get_table_columns()
-            if isinstance(table_columns, dict) and table_columns:
-                return table_columns
-        except Exception:
-            pass
+        table_columns: dict[str, list[str]] = dict(template_columns)
+        if not table_columns:
+            try:
+                discovered = get_table_columns()
+                if isinstance(discovered, dict) and discovered:
+                    table_columns = discovered
+            except Exception:
+                pass
 
-        table_columns: dict[str, list[str]] = {table: [] for table in VALID_TABLES}
+        for table in VALID_TABLES:
+            table_columns.setdefault(table, [])
         for field_name, meta in self.registry.get("base_fields", {}).items():
             column = meta.get("db_column", field_name)
             for table in VALID_TABLES:

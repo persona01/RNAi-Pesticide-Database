@@ -17,11 +17,13 @@ class SearchableFocusBuilder:
     chip is the most contextually appropriate default search target.
     """
 
-    def build(self, plan: dict | None, original_query: str = "") -> list[dict]:
-        if not isinstance(plan, dict) or plan.get("tool") != "sql_query":
+    def build(self, plan, original_query: str = "") -> list[dict]:
+        plan_payload = _plan_payload(plan)
+        if not plan_payload or plan_payload.get("tool") not in {"data.query_records", "data.aggregate_records", "data.compare_records"}:
             return []
 
-        candidates = self._positive_filter_candidates(plan.get("filters", []))
+        input_obj = plan_payload.get("input") if isinstance(plan_payload.get("input"), dict) else {}
+        candidates = self._positive_filter_candidates(input_obj.get("filters", []))
         if not candidates:
             return []
 
@@ -29,7 +31,7 @@ class SearchableFocusBuilder:
         return self._sort_by_relevance(deduped, original_query)
 
     def _positive_filter_candidates(self, filters: object) -> list[dict]:
-        if not isinstance(filters, list):
+        if not isinstance(filters, (list, tuple)):
             return []
 
         candidates: list[dict] = []
@@ -89,3 +91,30 @@ class SearchableFocusBuilder:
             return candidates
         q = query.lower()
         return sorted(candidates, key=lambda c: self._score(c, q), reverse=True)
+
+
+def _plan_payload(plan) -> dict:
+    subplan = getattr(plan, "subplan", None)
+    if subplan is not None:
+        input_obj = getattr(subplan, "input", None)
+        if hasattr(input_obj, "model_dump"):
+            input_payload = input_obj.model_dump(mode="python")
+        elif isinstance(input_obj, dict):
+            input_payload = dict(input_obj)
+        else:
+            input_payload = {}
+        return {
+            "tool": getattr(subplan, "tool", None),
+            "intent": getattr(subplan, "intent", None),
+            "input": input_payload,
+        }
+    if isinstance(plan, dict):
+        if isinstance(plan.get("input"), dict):
+            return plan
+        legacy_input = {
+            key: plan.get(key)
+            for key in ("tables", "filters", "select", "aggregations", "group_by", "order_by", "limit")
+            if key in plan
+        }
+        return {"tool": plan.get("tool"), "intent": plan.get("intent") or plan.get("task_type"), "input": legacy_input}
+    return {}

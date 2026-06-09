@@ -19,6 +19,7 @@ const OthersDetail = () => import('src/pages/Search/OthersDetail.vue')
 const DocumentExtractionPage = () => import('src/pages/Tools/DocumentExtractionPage.vue')
 const AssistantPage = () => import('src/pages/Tools/AssistantPage.vue')
 const DownloadPage = () => import('src/pages/download/DownloadPage.vue')
+const PerfAuditPage = () => import('src/pages/Tools/PerfAuditPage.vue')
 
 const routes = [
   {
@@ -195,6 +196,15 @@ const routes = [
         component: DownloadPage,
         meta: {
           title: 'Download',
+          showMenu: true,
+        },
+      },
+      {
+        path: 'perf-audit',
+        name: 'perf-audit',
+        component: PerfAuditPage,
+        meta: {
+          title: 'Perf Audit',
           showMenu: true,
         },
       },

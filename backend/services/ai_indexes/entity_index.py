@@ -284,6 +284,7 @@ class EntityIndex:
                     "aliases": list(record.aliases),
                     "taxonomy_id": record.taxonomy_id,
                     "source": record.source,
+                    "table_scope": list(record.table_scope),
                     "score": round(min(score, 1.0), 4),
                     "matched_alias": matched_alias,
                 }
@@ -309,6 +310,7 @@ class EntityIndex:
                     "aliases": [canonical],
                     "taxonomy_id": None,
                     "source": "literal_query",
+                    "table_scope": [],
                     "score": 0.97,
                     "matched_alias": canonical,
                 }
