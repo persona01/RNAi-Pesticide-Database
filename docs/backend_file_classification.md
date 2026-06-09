@@ -1,121 +1,116 @@
-# Backend File Classification
+# 后端文件分类
 
-Date: 2026-06-09
+日期：2026-06-09
 
-Scope: `backend/`, excluding `backend/backend_operator/`. The
-`backend/backend_operator/` directory is treated as database maintenance
-surface and is intentionally not modified by this cleanup plan.
+范围：`backend/`，但排除 `backend/backend_operator/`。`backend/backend_operator/` 视为数据库维护面，本次清理计划有意不修改该目录。
 
-## Surviving Backend Behaviors
+## 必须保留的后端行为
 
-- Flask runtime entrypoint and deployment startup.
-- Data/search/stats/sequence/export APIs used by the Vue frontend.
-- AI assistant v2 SSE chain: route, contracts, planning, guard, execution,
-  synthesis, and frontend response compatibility.
-- AI article search pipeline: upload route, queue database, worker, PDF parser,
-  LLM extraction, schema mapping, and task cancellation.
-- PostgreSQL data access, schema registry, search index, and table metadata.
-- AI index cache loading and reproducible index-build scripts.
-- Contract/test/probe scripts used to verify the current AI assistant chain.
-- Diagnostic scripts under `backend/scripts/diagnostics/`.
+- Flask 运行入口和部署启动流程。
+- Vue 前端使用的 data/search/stats/sequence/export API。
+- AI assistant v2 SSE 链路：路由、合约、规划、守卫、执行、答案合成和前端响应兼容。
+- AI article search 链路：上传路由、队列数据库、worker、PDF 解析器、LLM 抽取、schema 映射和任务取消。
+- PostgreSQL 数据访问、schema registry、搜索索引和表元数据。
+- AI index 缓存加载和可复现的索引构建脚本。
+- 用于验证当前 AI assistant 链路的合约、测试和 probe 脚本。
+- `backend/scripts/diagnostics/` 下的诊断脚本。
 
-## Runtime Entrypoints
+## 运行入口
 
-| Path | Classification | Action |
+| 路径 | 分类 | 动作 |
 | --- | --- | --- |
-| `backend/app.py` | Flask entrypoint; registers all API blueprints and local worker startup | Keep |
-| `backend/Dockerfile` | Production container entrypoint via supervisord | Keep |
-| `backend/docker-compose.yml` | Runtime service composition | Keep |
-| `backend/docker-compose.override.yml` | Local runtime override | Keep |
-| `backend/config/supervisord.conf` | Starts Flask/Gunicorn and AI article worker | Keep |
-| `backend/config.py` | Runtime settings and required directories | Keep |
-| `backend/runtime_env.py` | Environment loading/validation | Keep |
-| `backend/requirements.txt` | Python dependency manifest | Keep |
+| `backend/app.py` | Flask 入口；注册所有 API blueprint，并在本地运行时启动 worker | 保留 |
+| `backend/Dockerfile` | 通过 supervisord 启动的生产容器入口 | 保留 |
+| `backend/docker-compose.yml` | 运行时服务编排 | 保留 |
+| `backend/docker-compose.override.yml` | 本地运行覆盖配置 | 保留 |
+| `backend/config/supervisord.conf` | 启动 Flask/Gunicorn 和 AI article worker | 保留 |
+| `backend/config.py` | 运行时配置和必需目录 | 保留 |
+| `backend/runtime_env.py` | 环境变量加载与校验 | 保留 |
+| `backend/requirements.txt` | Python 依赖清单 | 保留 |
 
-## API Routes
+## API 路由
 
-| Path | Evidence | Action |
+| 路径 | 证据 | 动作 |
 | --- | --- | --- |
-| `backend/api/data_routes.py` | Registered by `app.py`; frontend table/search pages call table endpoints | Keep |
-| `backend/api/search_routes.py` | Registered by `app.py`; frontend global search calls `/api/search` and `/api/fuzzy-search` | Keep |
-| `backend/api/stats_routes.py` | Registered by `app.py`; homepage/charts call stats endpoints | Keep |
-| `backend/api/sequence_routes.py` | Registered by `app.py`; BLAST/sequence tools call sequence endpoints | Keep |
-| `backend/api/export_routes.py` | Registered by `app.py`; download page calls export endpoints | Keep |
-| `backend/api/ai_routes.py` | Registered by `app.py`; frontend assistant calls `/api/ai/chat/stream` | Keep |
-| `backend/api/ai_article_search_routes.py` | Registered by `app.py`; document extraction UI calls AI article endpoints | Keep |
+| `backend/api/data_routes.py` | 由 `app.py` 注册；前端表格/搜索页面调用表数据端点 | 保留 |
+| `backend/api/search_routes.py` | 由 `app.py` 注册；前端全局搜索调用 `/api/search` 和 `/api/fuzzy-search` | 保留 |
+| `backend/api/stats_routes.py` | 由 `app.py` 注册；首页和图表调用统计端点 | 保留 |
+| `backend/api/sequence_routes.py` | 由 `app.py` 注册；BLAST/sequence 工具调用序列端点 | 保留 |
+| `backend/api/export_routes.py` | 由 `app.py` 注册；下载页调用导出端点 | 保留 |
+| `backend/api/ai_routes.py` | 由 `app.py` 注册；前端 assistant 调用 `/api/ai/chat/stream` | 保留 |
+| `backend/api/ai_article_search_routes.py` | 由 `app.py` 注册；文档抽取 UI 调用 AI article 端点 | 保留 |
 
-## Database And Search Infrastructure
+## 数据库与搜索基础设施
 
-| Path | Evidence | Action |
+| 路径 | 证据 | 动作 |
 | --- | --- | --- |
-| `backend/database.py` | Used by app, routes, scripts, and worker | Keep |
-| `backend/schema_service.py` | Used by data/search routes and AI schema index | Keep |
-| `backend/search_index.py` | Used by data/search routes | Keep |
-| `backend/search_text.py` | Used by search index and SQL utilities | Keep |
-| `backend/table_metadata.py` | Used by data route for data versioning | Keep |
-| `backend/sql_utils.py` | Used by data/export/search/schema helpers and SQL builder | Keep |
-| `backend/analytics.py` | Used by `backend/api/data_routes.py` heatmap endpoints | Keep |
-| `backend/config/schema_registry.json` | Used by data route, schema index, AI article mapping | Keep |
+| `backend/database.py` | 被 app、路由、脚本和 worker 使用 | 保留 |
+| `backend/schema_service.py` | 被 data/search 路由和 AI schema index 使用 | 保留 |
+| `backend/search_index.py` | 被 data/search 路由使用 | 保留 |
+| `backend/search_text.py` | 被 search index 和 SQL 工具函数使用 | 保留 |
+| `backend/table_metadata.py` | 被 data 路由用于数据版本信息 | 保留 |
+| `backend/sql_utils.py` | 被 data/export/search/schema helper 和 SQL builder 使用 | 保留 |
+| `backend/analytics.py` | 被 `backend/api/data_routes.py` 的 heatmap 端点使用 | 保留 |
+| `backend/config/schema_registry.json` | 被 data 路由、schema index 和 AI article 映射使用 | 保留 |
 
 ## AI Assistant V2
 
-| Path Group | Evidence | Action |
+| 路径组 | 证据 | 动作 |
 | --- | --- | --- |
-| `backend/services/ai_service.py` | Main SSE pipeline orchestration | Keep, later refactor only |
-| `backend/services/assistant_help.py` | Product-help detection and LLM answer helper extracted from `ai_service.py` | Keep |
-| `backend/services/assistant_clarification.py` | Pending clarification helper extracted from `ai_service.py` | Keep |
-| `backend/services/contracts/` | Backend v2 Pydantic contracts and schema generation source | Keep |
-| `backend/services/plan_*`, `tool_*`, `sql_builder.py` | Tool-plan generation, guard, execution, SQL compile | Keep |
-| `backend/services/*router*`, `trusted_slot_binder.py`, `analytic_intent.py`, `scope_resolver.py` | Capability routing and semantic planning | Keep |
-| `backend/services/response_synthesizer.py`, `answer_summarizer.py`, `result_*`, `searchable_focus.py` | Response building and UI-support metadata | Keep |
-| `backend/services/ai_indexes/` | Assistant entity/schema/value/gene indexes | Keep |
-| `backend/ai_indexes_cache/*.json` | Runtime index cache consumed by AI indexes | Keep |
+| `backend/services/ai_service.py` | SSE pipeline 主编排 | 保留，后续只做重构 |
+| `backend/services/assistant_help.py` | 从 `ai_service.py` 拆出的产品帮助识别和 LLM 回答 helper | 保留 |
+| `backend/services/assistant_clarification.py` | 从 `ai_service.py` 拆出的 pending clarification helper | 保留 |
+| `backend/services/contracts/` | 后端 v2 Pydantic 合约和 schema 生成源 | 保留 |
+| `backend/services/plan_*`、`tool_*`、`sql_builder.py` | tool-plan 生成、守卫、执行和 SQL 编译 | 保留 |
+| `backend/services/*router*`、`trusted_slot_binder.py`、`analytic_intent.py`、`scope_resolver.py` | 能力路由和语义规划 | 保留 |
+| `backend/services/response_synthesizer.py`、`answer_summarizer.py`、`result_*`、`searchable_focus.py` | 响应构建和前端辅助元数据 | 保留 |
+| `backend/services/ai_indexes/` | Assistant entity/schema/value/gene indexes | 保留 |
+| `backend/ai_indexes_cache/*.json` | AI indexes 消费的运行时索引缓存 | 保留 |
 
 ## AI Article Search
 
-| Path Group | Evidence | Action |
+| 路径组 | 证据 | 动作 |
 | --- | --- | --- |
-| `backend/services/ai_article_search_*` | Processor, parser, LLM, database normalization for AI article search | Keep |
-| `backend/scripts/ai_article_search_worker.py` | Started by app in local runs and supervisord in container | Keep |
-| `backend/scripts/db_sync.py` | Used by worker and AI article database service | Keep |
-| `backend/backend_operator/` | Database maintenance and AI article queue DB helpers | Excluded from this cleanup; do not modify |
+| `backend/services/ai_article_search_*` | AI article search 的处理器、解析器、LLM 和数据库标准化逻辑 | 保留 |
+| `backend/scripts/ai_article_search_worker.py` | 本地运行时由 app 启动，容器中由 supervisord 启动 | 保留 |
+| `backend/scripts/db_sync.py` | 被 worker 和 AI article database service 使用 | 保留 |
+| `backend/backend_operator/` | 数据库维护和 AI article 队列数据库 helper | 排除在本次清理之外；不要修改 |
 
-## Scripts
+## 脚本
 
-| Path | Classification | Evidence | Action |
+| 路径 | 分类 | 证据 | 动作 |
 | --- | --- | --- | --- |
-| `backend/scripts/generate_ai_contract_schemas.py` | Contract generator | Package script `contracts:check` and tests | Keep |
-| `backend/scripts/run_ai_assistant_stress_v14.py` | Current assistant stress runner | Referenced by cleanup audit; imports current v2 contracts/tools | Keep |
-| `backend/scripts/run_ai_assistant_index_chain_v14_1.py` | Current index-chain probe | Uses current AI index modules | Keep |
-| `backend/scripts/generate_ai_assistant_new_arch_stress_v14.py` | Current v14 case generator | Produces current stress cases | Keep |
-| `backend/scripts/generate_ai_assistant_index_chain_v14_1.py` | Current index-chain case generator | Produces current index-chain cases | Keep |
-| `backend/scripts/sse_client.py` | Shared SSE probe client | Used by latency/prod probes | Keep |
-| `backend/scripts/diag_ai_latency.py` | Production latency diagnostic | References current SSE endpoint | Keep |
-| `backend/scripts/diag_ai_latency_suite.py` | Production latency diagnostic suite | References current SSE endpoint | Keep |
-| `backend/scripts/ai_production_probe.py` | Production probe | References `sse_client.py` | Keep |
-| `backend/scripts/build_ai_indexes.py` | Rebuilds runtime AI index cache | Required cache producer | Keep |
-| `backend/scripts/build_species_alias_cache.py` | Maintenance script for species alias cache | Keep as maintenance |
-| `backend/scripts/fill_chinese_names.py` | Maintenance script for curated species Chinese names | Keep as maintenance |
-| `backend/scripts/evaluate_semantic_frame_policy.py` | Semantic policy evaluator | Referenced by docs/query_test | Keep |
-| `backend/scripts/calibrate_semantic_policy_weights.py` | Semantic policy calibration | Referenced by docs/query_test | Keep |
-| `backend/scripts/generate_semantic_frame_policy_v10.py` | Semantic policy case generator | Referenced by docs/query_test | Keep |
-| `backend/scripts/diagnostics/` | Reusable diagnostics created in cleanup | Keep |
-| `backend/scripts/investigate_doi.py` | Obsolete one-off DOI comparison | Inputs `zoteroData.csv` and `missing_references.txt` are absent; no runtime references | Delete |
-| `backend/check_csv_counts.py` | Obsolete one-off CSV count script | Hard-codes absent `*_update_1.csv` files; no references | Delete |
+| `backend/scripts/generate_ai_contract_schemas.py` | 合约生成器 | package script `contracts:check` 和测试使用 | 保留 |
+| `backend/scripts/run_ai_assistant_stress_v14.py` | 当前 assistant stress runner | 清理审计文档引用；导入当前 v2 contracts/tools | 保留 |
+| `backend/scripts/run_ai_assistant_index_chain_v14_1.py` | 当前 index-chain probe | 使用当前 AI index 模块 | 保留 |
+| `backend/scripts/generate_ai_assistant_new_arch_stress_v14.py` | 当前 v14 case generator | 生成当前 stress cases | 保留 |
+| `backend/scripts/generate_ai_assistant_index_chain_v14_1.py` | 当前 index-chain case generator | 生成当前 index-chain cases | 保留 |
+| `backend/scripts/sse_client.py` | 共享 SSE probe client | 被 latency/prod probes 使用 | 保留 |
+| `backend/scripts/diag_ai_latency.py` | 生产延迟诊断 | 引用当前 SSE 端点 | 保留 |
+| `backend/scripts/diag_ai_latency_suite.py` | 生产延迟诊断套件 | 引用当前 SSE 端点 | 保留 |
+| `backend/scripts/ai_production_probe.py` | 生产 probe | 引用 `sse_client.py` | 保留 |
+| `backend/scripts/build_ai_indexes.py` | 重建运行时 AI index 缓存 | 必需的缓存生成器 | 保留 |
+| `backend/scripts/build_species_alias_cache.py` | 物种别名缓存维护脚本 | 作为维护脚本保留 | 保留 |
+| `backend/scripts/fill_chinese_names.py` | 人工整理物种中文名维护脚本 | 作为维护脚本保留 | 保留 |
+| `backend/scripts/evaluate_semantic_frame_policy.py` | semantic policy evaluator | 被 docs/query_test 引用 | 保留 |
+| `backend/scripts/calibrate_semantic_policy_weights.py` | semantic policy calibration | 被 docs/query_test 引用 | 保留 |
+| `backend/scripts/generate_semantic_frame_policy_v10.py` | semantic policy case generator | 被 docs/query_test 引用 | 保留 |
+| `backend/scripts/diagnostics/` | 清理过程中创建的可复用诊断脚本 | 保留 |
+| `backend/scripts/investigate_doi.py` | 过时的一次性 DOI 对比脚本 | 输入 `zoteroData.csv` 和 `missing_references.txt` 不存在；无运行时引用 | 删除 |
+| `backend/check_csv_counts.py` | 过时的一次性 CSV 计数脚本 | 硬编码不存在的 `*_update_1.csv` 文件；无引用 | 删除 |
 
-## Data And Cache Assets
+## 数据与缓存资产
 
-| Path Group | Classification | Action |
+| 路径组 | 分类 | 动作 |
 | --- | --- | --- |
-| `backend/outer_reference/data/` | Source/reference data for maintenance and index builders | Keep |
-| `backend/outer_reference/RAGdictionary/` | Assistant help/reference context | Keep |
-| `backend/ai_indexes_cache/` | Runtime cache consumed by AI assistant indexes | Keep |
-| `backend/scripts/cols.json` | Script support data; not removed in this pass | Keep until a script-specific audit proves non-use |
+| `backend/outer_reference/data/` | 维护和索引构建使用的源/参考数据 | 保留 |
+| `backend/outer_reference/RAGdictionary/` | Assistant 帮助/参考上下文 | 保留 |
+| `backend/ai_indexes_cache/` | AI assistant indexes 消费的运行时缓存 | 保留 |
+| `backend/scripts/cols.json` | 脚本支撑数据；本轮未删除 | 保留到脚本专项审计证明其无用为止 |
 
-## Deletion Allowlist Executed In This Pass
+## 本轮已执行的删除白名单
 
 - `backend/check_csv_counts.py`
 - `backend/scripts/investigate_doi.py`
 
-No files under `backend/backend_operator/` were read, moved, edited, or deleted
-as part of this pass.
+本轮没有读取、移动、编辑或删除 `backend/backend_operator/` 下的任何文件。
