@@ -1,14 +1,10 @@
 """Hybrid RAG pipeline endpoints.
 
-Exposes /ai/chat/stream (SSE) and /sql/execute.
-The synchronous /ai/chat route has been retired.
+Exposes /ai/chat/stream (SSE). The synchronous /ai/chat route has been retired.
 """
 
 import logging
-import os
 from uuid import uuid4
-from concurrent.futures import TimeoutError
-from concurrent.futures.thread import ThreadPoolExecutor
 
 from flask import Blueprint, Response, jsonify, request, stream_with_context
 from pydantic import TypeAdapter
@@ -17,8 +13,6 @@ from config import (
     AI_CHAT_MAX_REQUESTS_PER_DAY,
     AI_CHAT_MAX_REQUESTS_PER_WINDOW,
     AI_CHAT_RATE_LIMIT_WINDOW_SECONDS,
-    AI_SQL_ALLOW_DIRECT_EXECUTION,
-    APP_ENV,
 )
 from services.request_limiter import RATE_LIMITER
 from services.ai_service import get_ai_response_stream
@@ -36,9 +30,6 @@ from services.contracts.sse import (
 )
 
 ai_bp = Blueprint("ai", __name__)
-AI_SQL_ENABLED = os.getenv("AI_SQL_ENABLED", "true").strip().lower() == "true"
-AI_SQL_MAX_ROWS = int(os.getenv("AI_SQL_MAX_ROWS", "200"))
-AI_EXECUTOR = ThreadPoolExecutor(max_workers=4)
 ASSISTANT_RESPONSE_ADAPTER = TypeAdapter(AssistantResponse)
 
 
@@ -189,36 +180,3 @@ def ai_chat_stream():
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
 
-
-@ai_bp.route("/sql/execute", methods=["POST"])
-def execute_sql():
-    if not AI_SQL_ENABLED or APP_ENV == "production" or not AI_SQL_ALLOW_DIRECT_EXECUTION:
-        return jsonify({"error": "SQL query mode is temporarily disabled."}), 503
-
-    query = ((request.json or {}).get("query", "") or "").strip()
-    if not query:
-        return jsonify({"error": "No SQL query provided"}), 400
-
-    try:
-        from services.plan_validator import PlanValidator
-        from services.tool_executor import ToolExecutor
-
-        validator = PlanValidator()
-        valid, reason = validator.validate_sql_string(query)
-        if not valid:
-            return jsonify({"error": reason}), 422
-
-        executor = ToolExecutor()
-        future = AI_EXECUTOR.submit(executor.execute_raw_sql, query)
-        result = future.result(timeout=30)
-        return jsonify({
-            "columns": result.columns,
-            "rows": result.rows,
-            "row_count": result.row_count,
-            "warnings": result.warnings,
-        })
-    except TimeoutError:
-        return jsonify({"error": "SQL query timed out after 30 seconds."}), 504
-    except Exception as exc:
-        logging.getLogger(__name__).exception("execute_sql failed")
-        return jsonify({"error": "An internal error occurred."}), 500

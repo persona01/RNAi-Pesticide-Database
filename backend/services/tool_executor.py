@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import logging
 import os
-from uuid import uuid4
 
 from database import get_timed_db, rows_to_dicts
 
@@ -98,19 +97,6 @@ class ToolExecutor:
                 message=str(exc),
             )
         raise ValueError(f"Unsupported tool execution: {tool}")
-
-    def execute_raw_sql(self, query: str) -> ToolSuccess:
-        compiled = CompiledQuery(
-            contract_version="2.0",
-            request_id=str(uuid4()),
-            source_plan_id="raw-sql",
-            sql=query,
-            params=(),
-            tables=(),
-            applied_filter_fingerprints=(),
-            limit=500,
-        )
-        return self._query(compiled)
 
     def _query(self, compiled: CompiledQuery) -> ToolSuccess:
         conn, db_timings = get_timed_db()

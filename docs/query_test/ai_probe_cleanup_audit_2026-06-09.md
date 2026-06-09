@@ -29,9 +29,9 @@ Date: 2026-06-09
 
 ## Retained
 
-- Public response fields and modes: `answer`, `clarify`, `sql_result`, and
-  `sql_query`.
-- Raw read-only SQL validation for `/sql/execute`.
+- Public v2 response kinds: `answer`, `clarification`, `data_result`,
+  `navigation`, and `error`.
+- Structured tool-plan SQL execution through validated data tools.
 - Semantic-frame v9/v10 evaluator and calibration assets.
 - Production SSE diagnostics: `diag_ai_latency.py`,
   `diag_ai_latency_suite.py`, `ai_production_probe.py`, and `sse_client.py`.

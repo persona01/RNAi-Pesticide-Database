@@ -164,7 +164,7 @@ def make_layers_image(out_path: Path):
 
     layers = [
         ("1. 前端交互层", "AssistantPage / ChatWidget / MarkdownAnswer\n负责收集对话、展示 Markdown / 表格 / 跳转动作。", fill_a),
-        ("2. API 保护层", "POST /ai/chat、线程池、超时与限流\n先保护服务，再进入 LLM 编排。", fill_b),
+        ("2. API 保护层", "POST /ai/chat/stream、SSE 合约与限流\n先保护服务，再进入 LLM 编排。", fill_b),
         ("3. 能力路由层", "识别 product_help / concept_answer / database_query\n先判定问题类型，再决定是否进入数据库链路。", fill_a),
         ("4. 混合检索层", "检索 schema、entity、value、gene 与相似 query 模式\n为后续规划提供上下文。", fill_b),
         ("5. 槽位绑定层", "TrustedSlotBinder 把上下文变成可信 BoundSlot\n把模糊文本收敛为安全 SQL 条件。", fill_a),
@@ -418,7 +418,7 @@ def build_docx():
         (
             "3.2 API 保护层",
             "对应文件：backend/api/ai_routes.py、backend/services/request_limiter.py。",
-            "技术思路：POST /ai/chat 是主入口。它先按客户端 IP 做窗口限流和日限额控制，然后用 ThreadPoolExecutor(max_workers=4) 执行 get_ai_response，并用 AI_CHAT_TIMEOUT_SECONDS 做整体超时保护。SQL 模式关闭时，接口会剥离 SQL 查询、SQL 结果和数据字段，避免前端继续展示数据库执行细节。/sql/execute 只允许在非生产、显式开启直连执行时使用，并通过 PlanValidator.validate_sql_string 限制为只读 SELECT/WITH。",
+            "技术思路：POST /ai/chat/stream 是主入口。它先按客户端 IP 做窗口限流和日限额控制，然后把后端内部事件封装为 v2 SSE envelope。数据库访问只允许通过经过合约校验、posthoc guard 和 tool executor 的结构化 data tools 进入，不再暴露 raw SQL 执行接口。",
         ),
         (
             "3.3 能力路由层",

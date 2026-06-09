@@ -10,7 +10,7 @@ from unittest.mock import patch
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
-from services import answer_summarizer, ai_service, deepseek_http_client
+from services import answer_summarizer, assistant_help, deepseek_http_client
 
 
 class FakeResponse:
@@ -55,14 +55,14 @@ class DeepSeekHttpClientTests(unittest.TestCase):
         self.assertEqual(2, len(sessions))
         self.assertIsNot(sessions[0], sessions[1])
 
-    def test_ai_service_answer_llm_uses_pooled_client(self):
+    def test_assistant_help_answer_llm_uses_pooled_client(self):
         response_payload = {"choices": [{"message": {"content": "answer"}}]}
-        with patch.object(ai_service, "_api_config", return_value=("key", "https://api.deepseek.test/v1", "model")), patch.object(
-            ai_service,
+        with patch.object(assistant_help, "api_config", return_value=("key", "https://api.deepseek.test/v1", "model")), patch.object(
+            assistant_help,
             "post_chat_completions",
             return_value=FakeResponse(response_payload),
         ) as post:
-            result = ai_service._call_answer_llm("question", {"context": "value"})
+            result = assistant_help.call_answer_llm("question", {"context": "value"})
 
         self.assertEqual("answer", result)
         post.assert_called_once()
@@ -70,7 +70,7 @@ class DeepSeekHttpClientTests(unittest.TestCase):
         self.assertEqual("https://api.deepseek.test/v1", base_url)
         self.assertEqual("key", api_key)
         self.assertEqual("model", payload["model"])
-        self.assertEqual(ai_service._LLM_REQUEST_TIMEOUT_SECONDS, post.call_args.kwargs["timeout"])
+        self.assertEqual(assistant_help.LLM_REQUEST_TIMEOUT_SECONDS, post.call_args.kwargs["timeout"])
 
     def test_answer_summarizer_uses_pooled_client(self):
         response_payload = {"choices": [{"message": {"content": "answer"}}]}

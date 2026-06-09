@@ -4,21 +4,19 @@ PlanGenerationPipeline owns request planning, including single-vs-multi
 decomposition. Runtime execution dispatches validated plans only.
 """
 from __future__ import annotations
-import json
-import os
-import re
 import logging
 import time
 from uuid import uuid4
-from functools import lru_cache
-from pathlib import Path
-import requests
 from runtime_env import load_backend_env
-from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
-from .capability_router import CapabilityRouter, _has_navigation_language, _has_sql_data_action, _is_response_contract_data_request
-from .deepseek_http_client import post_chat_completions
+from .capability_router import CapabilityRouter
+from .assistant_clarification import (
+    capability_clarification_options,
+    is_continue_query,
+    match_clarification_choice,
+    pending_message,
+)
+from .assistant_help import api_config, call_answer_llm, is_product_help_query, load_help_reference
 from .hybrid_retriever import HybridRetriever, IntentRoute
-from .ai_indexes._common import normalize_text
 from .ai_indexes.shared import (
     get_shared_entity_index,
     get_shared_schema_index,
@@ -35,7 +33,6 @@ from .empty_result_recovery import EmptyResultRecovery
 from .pipeline_context import PipelineContext
 from .plan_generation_pipeline import PlanGenerationPipeline
 from .plan_graph_executor import PlanGraphExecutor
-from .ai_indexes.shared import get_shared_gene_index
 from .analytic_intent import AnalyticIntentResolver
 from .contracts import (
     AnswerResponse,
@@ -46,6 +43,12 @@ from .contracts import (
     ValidatedPlan,
 )
 load_backend_env()
+
+
+def _api_config():
+    return api_config()
+
+
 _retriever = None
 _executor = None
 _synthesizer = None
@@ -60,10 +63,6 @@ _empty_recovery = None
 _error_recovery_advisor = None
 _plan_generation_pipeline = None
 _plan_graph_executor = None
-_HELP_DOC_PATH = Path(__file__).resolve().parents[2] / "public" / "RAGdictionary" / "text-to-structure.md"
-_LLM_REQUEST_TIMEOUT_SECONDS = 30
-def compact_text(text: str | None) -> str:
-    return normalize_text(text).replace(" ", "")
 def _new_timings() -> dict[str, float]:
     return {
         "route": 0.0,
@@ -227,112 +226,6 @@ def _plan_only_response(ctx: PipelineContext, query: str, timings: dict | None, 
     )
 
 
-_PRODUCT_HELP_TERMS = (
-    "\u5982\u4f55\u68c0\u7d22\u6570\u636e",
-    "\u5982\u4f55\u4e0b\u8f7d\u6570\u636e",
-    "\u68c0\u7d22\u6570\u636e",
-    "\u4e0b\u8f7d\u6570\u636e",
-    "\u4e0b\u8f7d",
-    "\u5bfc\u51fa",
-    "\u641c\u7d22",
-    "\u6d4f\u89c8",
-    "\u5e2e\u52a9",
-    "\u4f7f\u7528\u8bf4\u660e",
-    "how to search",
-    "how to download",
-    "search data",
-    "download data",
-    "export",
-    "browse",
-    "help",
-    "usage",
-    "\u600e\u4e48\u4e0b\u8f7d",
-    "\u4e0b\u8f7d\u65b9\u5f0f",
-    "\u5bfc\u51fa\u65b9\u5f0f",
-    "\u5bfc\u51fa\u7ed3\u679c",
-    "csv",
-    "xlsx",
-    "\u683c\u5f0f",
-    "\u5168\u90e8",
-    "\u6ca1\u6709\u7ed3\u679c",
-    "\u7b5b\u9009\u540e\u6ca1\u6709\u7ed3\u679c",
-    "\u7ed3\u679c\u5f88\u591a",
-    "\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
-    "\u54ea\u4e9b\u95ee\u9898\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
-)
-_help_reference_cache: str | None = None
-
-def _load_help_reference() -> str:
-    global _help_reference_cache
-    if _help_reference_cache is not None:
-        return _help_reference_cache
-    if not _HELP_DOC_PATH.exists():
-        _help_reference_cache = ""
-        return ""
-    try:
-        _help_reference_cache = _HELP_DOC_PATH.read_text(encoding="utf-8", errors="ignore")
-    except Exception:
-        _help_reference_cache = ""
-    return _help_reference_cache
-def _is_product_help_query(query: str) -> bool:
-    query_norm = compact_text(query)
-    if not query_norm:
-        return False
-    if _has_navigation_language(query):
-        return False
-    return any(compact_text(term) in query_norm for term in _PRODUCT_HELP_TERMS)
-def _is_continue_query(query: str) -> bool:
-    normalized = re.sub(r"\s+", "", str(query or "").strip().lower())
-    return normalized in {"继续", "continue", "goon", "proceed", "next"} or normalized.endswith("继续")
-def _match_clarification_choice(query: str, pending) -> dict | None:
-    query_norm = re.sub(r"\s+", "", str(query or "").strip().lower())
-    options = pending.get("options", []) if isinstance(pending, dict) else getattr(pending, "options", [])
-    candidates = pending.get("candidates", []) if isinstance(pending, dict) else getattr(pending, "candidates", [])
-    for candidate in [*options, *candidates]:
-        terms = [candidate.get("label"), candidate.get("value"), *(candidate.get("aliases") or [])]
-        for term in terms:
-            term_norm = re.sub(r"\s+", "", str(term or "").strip().lower())
-            if term_norm and term_norm in query_norm:
-                return candidate
-    return None
-def _pending_message(pending) -> str:
-    candidates = pending.get("candidates", []) if isinstance(pending, dict) else pending.candidates
-    options = [candidate.get("label") or candidate.get("value") for candidate in candidates[:3]]
-    if options:
-        return "我识别到多个可能的目标害虫，请选择一个：" + " / ".join(options) + "。"
-    return "请补充一个必要条件，以便继续查询。"
-def _clarification_options_from_candidates(candidates: list[dict] | None) -> list[dict]:
-    options = []
-    for candidate in candidates or []:
-        label = candidate.get("label") or candidate.get("value")
-        value = candidate.get("value") or candidate.get("label")
-        if not label or not value:
-            continue
-        options.append({
-            "label": str(label),
-            "value": str(value),
-            "aliases": list(candidate.get("aliases") or []),
-        })
-    return options
-def _capability_clarification_options() -> list[dict]:
-    return [
-        {
-            "label": "Conceptual explanation",
-            "value": "concept_answer",
-            "aliases": ["concept", "conceptual", "explanation", "answer"],
-        },
-        {
-            "label": "Database query",
-            "value": "database_query",
-            "aliases": ["database", "query", "sql", "data"],
-        },
-    ]
-def _api_config():
-    return (
-        DEEPSEEK_API_KEY or os.environ.get("OPENAI_API_KEY"),
-        DEEPSEEK_API_BASE,
-        DEEPSEEK_MODEL,
-    )
 def _intent_for_decision(decision) -> IntentRoute:
     mapping = {
         "product_help": IntentRoute.HELP,
@@ -342,35 +235,6 @@ def _intent_for_decision(decision) -> IntentRoute:
         "ambiguous_capability": IntentRoute.ANSWER,
     }
     return mapping.get(getattr(decision, "capability", ""), IntentRoute.ANSWER)
-def _call_answer_llm(query: str, context: dict) -> str:
-    key, base, model = _api_config()
-    if not key:
-        raise ValueError("API Key not configured.")
-    response = post_chat_completions(
-        base_url=base,
-        api_key=key,
-        payload={
-            "model": model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You answer conceptual questions about the RNAi pesticide database. "
-                        "Use the provided context and general domain knowledge. "
-                        "Return a concise Markdown answer. Do not mention internal planning or SQL."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": f"Question: {query}\n\nContext: {json.dumps(context, ensure_ascii=False)}",
-                },
-            ],
-            "temperature": 0.2,
-        },
-        timeout=_LLM_REQUEST_TIMEOUT_SECONDS,
-    )
-    response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"].strip()
 def _components():
     global _retriever, _executor, _synthesizer, _result_normalizer, _gene_extractor, _empty_recovery, _plan_generation_pipeline, _plan_graph_executor
     schema_index = get_shared_schema_index()
@@ -476,7 +340,7 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id
             return
 
         # -- Product help fast path --
-        if _is_product_help_query(query):
+        if is_product_help_query(query):
             yield {"type": "status", "status": "Generating help answer", "detail": "Retrieving documentation."}
             route_start = time.perf_counter()
             route_result = retriever.route_intent(query)
@@ -489,11 +353,11 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id
             _record_timing(timings, "retrieval", retrieval_start)
             if not isinstance(context, dict):
                 context = {}
-            context["help_reference"] = _load_help_reference()
+            context["help_reference"] = load_help_reference()
 
             try:
                 llm_start = time.perf_counter()
-                text = _call_answer_llm(query, context)
+                text = call_answer_llm(query, context)
                 _record_timing(timings, "llm", llm_start)
             except Exception as exc:
                 text = f"I could not generate a help answer right now. ({str(exc)[:100]})"
@@ -554,11 +418,11 @@ def _execute_single_task_stream(
         hints["capability_decision"] = capability_decision
         context = retriever.retrieve(query, intent, hints)
         if capability_decision.capability == "product_help":
-            context["help_reference"] = _load_help_reference()
+            context["help_reference"] = load_help_reference()
         _record_timing(timings, "retrieval", retrieval_start)
         try:
             llm_start = time.perf_counter()
-            text = _call_answer_llm(query, context)
+            text = call_answer_llm(query, context)
             _record_timing(timings, "llm", llm_start)
         except Exception as exc:
             text = f"I could not generate an answer right now. ({str(exc)[:100]})"
@@ -586,7 +450,7 @@ def _execute_single_task_stream(
         return
 
     if capability_decision.capability == "ambiguous_capability":
-        options = _capability_clarification_options()
+        options = capability_clarification_options()
         _pending_store.set_open(session_key, original_query=query, ambiguous_slot="capability", candidates=[], clarification_type="capability", options=options, resume_strategy="forced_capability", pending_slot="capability", continuation_context={"reason_code": "ambiguous_capability"})
         response = ClarificationResponse(
             contract_version="2.0",
@@ -733,7 +597,7 @@ def _handle_pending_clarification_stream(
     query, pending, session_key, retriever, executor, synthesizer, result_normalizer, timings=None, request_id=None
 ):
     """Generator version of _handle_pending_clarification. Yields events for resolved clarification."""
-    choice = _match_clarification_choice(query, pending)
+    choice = match_clarification_choice(query, pending)
     if choice:
         choice_value = str(choice.get("value") or choice.get("label") or "").strip()
         _pending_store.resolve_with_choice(session_key, choice_value)
@@ -750,11 +614,11 @@ def _handle_pending_clarification_stream(
                 selected_entity=choice, timings=timings, request_id=request_id,
             )
         return
-    if _is_continue_query(query):
+    if is_continue_query(query):
         response = ClarificationResponse(
             contract_version="2.0",
             request_id=str(request_id or uuid4()),
-            message=_pending_message({"candidates": pending.candidates}),
+            message=pending_message({"candidates": pending.candidates}),
             options=tuple(pending.options or ()),
             metadata={"reason": "pending_clarification_requested"},
         )
