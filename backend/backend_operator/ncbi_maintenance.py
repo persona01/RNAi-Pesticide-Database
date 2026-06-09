@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import re
 import sys
@@ -270,6 +270,47 @@ class NcbiEutilsClient:
         except Exception:
             pass
 
+    def fetch_aliases(self, taxid: str) -> dict | None:
+        """Fetch English synonyms and common names for a species via NCBI efetch.
+
+        Parses <OtherNames> nodes from the taxonomy XML for <Synonym> and
+        <CommonName> elements.  Results are cached under the
+        ``aliases_by_taxid`` namespace.
+
+        Returns ``{"synonyms": [...], "common_names": [...]}`` or *None* on
+        failure.
+        """
+        if not taxid:
+            return None
+        cache_key = str(taxid).strip()
+        if self.cache:
+            cached = self.cache.get("aliases_by_taxid", cache_key)
+            if cached:
+                return cached
+
+        url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+        params = {"db": "taxonomy", "id": taxid, "retmode": "xml", **self.params}
+        root = self._request_xml(url, params)
+        if root is None:
+            return None
+
+        synonyms: list[str] = []
+        common_names: list[str] = []
+        for other_names in root.findall(".//OtherNames"):
+            for name_elem in other_names:
+                if name_elem.tag == "Synonym" and name_elem.text:
+                    synonyms.append(name_elem.text.strip())
+                elif name_elem.tag == "CommonName" and name_elem.text:
+                    common_names.append(name_elem.text.strip())
+
+        result = {
+            "synonyms": dedupe_preserve_order(synonyms),
+            "common_names": dedupe_preserve_order(common_names),
+        }
+        if self.cache:
+            self.cache.set("aliases_by_taxid", cache_key, result)
+        return result
+
 
 def extract_unique_taxon_names(rows, column_name):
     unique = []
@@ -281,6 +322,59 @@ def extract_unique_taxon_names(rows, column_name):
             seen.add(clean)
             unique.append(clean)
     return unique
+
+
+def fetch_chinese_names_gbif(
+    scientific_name: str,
+    session: requests.Session | None = None,
+    timeout: int = 15,
+) -> list[str]:
+    """Fetch Chinese vernacular names for *scientific_name* via the GBIF API.
+
+    Flow:
+      1. ``GET /v1/species/match?name={name}`` -> ``usageKey``
+      2. ``GET /v1/species/{usageKey}/vernacularNames?language=zho``
+
+    GBIF is free, requires no API key, and has no strict rate limit.
+    Returns a deduplicated list of Chinese names, or ``[]`` on failure.
+    """
+    close_session = session is None
+    if session is None:
+        session = requests.Session()
+    try:
+        # Step 1: resolve scientific name -> GBIF usage key
+        resp = session.get(
+            "https://api.gbif.org/v1/species/match",
+            params={"name": scientific_name},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return []
+        data = resp.json()
+        usage_key = data.get("usageKey")
+        if not usage_key:
+            return []
+
+        # Step 2: fetch Chinese vernacular names
+        resp = session.get(
+            f"https://api.gbif.org/v1/species/{usage_key}/vernacularNames",
+            params={"language": "zho"},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return []
+        data = resp.json()
+        zh_names: list[str] = []
+        for record in data.get("results", []):
+            name = str(record.get("vernacularName") or "").strip()
+            if name:
+                zh_names.append(name)
+        return dedupe_preserve_order(zh_names)
+    except Exception:
+        return []
+    finally:
+        if close_session:
+            session.close()
 
 
 def resolve_names_concurrently(names, resolver, limiter, max_workers=DEFAULT_MAX_WORKERS, desc="Resolving"):

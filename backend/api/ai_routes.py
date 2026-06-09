@@ -74,11 +74,12 @@ def ai_chat():
     messages = data.get("messages", [])
     if not messages:
         return jsonify({"error": "No messages provided"}), 400
+    plan_only = bool(data.get("plan_only"))
     session_id = str(data.get("session_id") or "").strip()
     session_key = f"session:{session_id}" if session_id else actor_key
 
     try:
-        future = AI_EXECUTOR.submit(get_ai_response, messages, session_key)
+        future = AI_EXECUTOR.submit(get_ai_response, messages, session_key, plan_only)
         result = future.result(timeout=AI_CHAT_TIMEOUT_SECONDS)
 
         # Sanitize: strip SQL details when SQL mode is disabled
@@ -117,12 +118,13 @@ def ai_chat_stream():
     messages = data.get("messages", [])
     if not messages:
         return jsonify({"error": "No messages provided"}), 400
+    plan_only = bool(data.get("plan_only"))
     session_id = str(data.get("session_id") or "").strip()
     session_key = f"session:{session_id}" if session_id else actor_key
 
     def generate():
         try:
-            for event in get_ai_response_stream(messages, session_key):
+            for event in get_ai_response_stream(messages, session_key, plan_only):
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
         except Exception as exc:
             logging.getLogger(__name__).exception("ai_chat_stream generator failed")

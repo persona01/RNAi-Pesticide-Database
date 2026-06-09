@@ -44,7 +44,9 @@ backend/*.db.bak
 backend/*.bak
 
 # PostgreSQL local data
+postgres_data/
 backend/postgres_data/
+backend/postgres_data (2)/
 
 # Database dump files
 *.sql
@@ -54,3 +56,8 @@ backend/postgres_data/
 
 # Archives
 *.zip
+
+# Debug / throwaway scripts
+backend/_debug*.py
+backend/_smoke_test.py
+backend/_test_split.py
