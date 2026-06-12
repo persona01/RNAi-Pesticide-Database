@@ -16,24 +16,12 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from services.contracts import (  # noqa: E402
     AssistantResponse,
-    CompiledQuery,
-    PlanProposal,
-    RetrievalEvidence,
     SseEnvelope,
-    ToolResult,
-    TrustedSlots,
-    ValidatedPlan,
 )
 
 
 OUTPUT_DIR = ROOT_DIR / "src" / "contracts" / "generated"
 CONTRACTS = {
-    "retrieval-evidence": RetrievalEvidence,
-    "trusted-slots": TrustedSlots,
-    "plan-proposal": PlanProposal,
-    "validated-plan": ValidatedPlan,
-    "compiled-query": CompiledQuery,
-    "tool-result": ToolResult,
     "assistant-response": AssistantResponse,
     "sse-envelope": SseEnvelope,
 }

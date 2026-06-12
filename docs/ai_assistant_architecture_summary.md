@@ -1,49 +1,34 @@
 # AI Assistant Architecture Summary
 
-Updated: 2026-06-09
+Updated: 2026-06-13
 
-## Current Runtime Contract
+## Current Runtime
 
-Production request planning uses one unified path:
+Production assistant requests are routed through the V16 evidence workflow:
 
 ```text
 query
--> RetrievalHints
--> CapabilityRouter
--> TrustedSlotBinder
--> SemanticIR
--> PlanningEvidence
--> PlanGenerationPipeline
--> PlanPosthocGuard
--> PlanValidator/SqlBuilder
--> PlanGraphExecutor/ToolExecutor
+-> V16Router
+-> EvidenceWorkflowV16
+-> Planner
+-> CanonicalIntentValidator
+-> Compiler
+-> DB tools
+-> Judge
+-> Composer/SSE response
 ```
 
-`PlanGenerationPipeline` owns both single-task planning and multi-task decomposition. The LLM must return `plan_type: single|multi` plus explicit subplans. Backend validation detects missing fields, trusted-slot coverage gaps, conflicts, and SQL compile failures. Backend code must not silently complete a planner proposal from deterministic templates.
+`backend/services/ai_service.py` is the public SSE orchestrator. It delegates database-answer requests to `backend/services/v16/` and keeps product-help answer handling in `backend/services/assistant_help.py`.
 
-## Evidence Boundary
+## Runtime Boundaries
 
-Planning evidence contains:
-
-- `route_prior`
-- `trusted_slots`
-- `semantic_ir`
-- `retrieval_hints`
-- `tool_registry`
-
-Evidence is context for the planner and guard. It is not an executable plan and must not be merged into the proposal as hidden repair.
-
-## Guard And Execution
-
-`PlanPosthocGuard` checks each data subplan for:
-
-- required tool/task/table fields
-- trusted filter coverage
-- route/semantic conflicts
-- SQL compilation
-
-First-pass gaps can request one regeneration. Second-pass gaps return planner validation errors. Valid `multi` plans execute through `PlanGraphExecutor`; valid `single` plans execute through `ToolExecutor`.
+- Planner selects tools and emits canonical `argument_intent`.
+- Canonical validation rejects non-canonical shape before compilation.
+- Compiler only adapts validated canonical intents into executable parameters.
+- Tool execution returns evidence, including advisory warnings when needed.
+- Judge owns coverage decisions and partial retry feedback.
+- Composer and SSE responses must not treat binding-only evidence as answer evidence.
 
 ## Removed Legacy Runtime
 
-The production runtime no longer uses deterministic plan builders, pre-planner multi-task gates, or post-planner field repair. Legacy probe outputs may still exist as historical artifacts, but they are not runtime contracts.
+V14/V15 and the older tool-plan stack were removed from the active codebase. The runtime no longer uses `CapabilityRouter`, `PlanGenerationPipeline`, `PlanPosthocGuard`, `ToolExecutor`, `ResponseSynthesizer`, or V15 `EvidenceWorkflow`.

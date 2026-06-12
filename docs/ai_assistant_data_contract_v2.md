@@ -1,51 +1,33 @@
-# AI Assistant segmented data contract v2
+# AI Assistant Data Contract
 
 ## Decision
 
-The assistant uses one contract specification split across adjacent pipeline seams. Pydantic v2 models under `backend/services/contracts/` are the source of truth. Generated JSON Schemas under `src/contracts/generated/` are committed and validated by AJV v8.
+The active assistant runtime is V16. Public SSE response models remain in `backend/services/contracts/response.py`; V16 internal contracts live under `backend/services/v16/`.
 
-`PipelineContext` is private orchestrator state. Module boundaries accept explicit contract models, not the context object.
+## Runtime Rules
 
-## Contracts
-
-1. `RetrievalEvidence`: query surface, table hints, candidates, source, score, table scope, and index version.
-2. `TrustedSlots`: trusted tables, filters, entities, conflicts, and candidate provenance.
-3. `PlanProposal`: strict request plan with tool-discriminated subplans.
-4. `ValidatedPlan`: guarded subplan, trusted-slot coverage, filter fingerprints, and contract fingerprint.
-5. `CompiledQuery`: read-only SQL, parameters, source plan, tables, applied filter fingerprints, and limit.
-6. `ToolResult`: `success | failure`, with stable result and error shapes.
-7. `AssistantResponse` and `SSE envelope`: five response kinds and five stream event kinds.
-
-Every top-level contract requires `contract_version="2.0"` and `request_id`. Multi-task objects use `subplan_id`. Unknown fields are rejected.
-
-## Runtime rules
-
-- Planner JSON is validated before Guard.
-- Data-tool contract failure permits one full-plan regeneration.
-- Concept, navigation, clarification, and schema lookup do not regenerate.
-- Guard never fills semantic fields.
-- Executor only accepts `ValidatedPlan`.
-- SQL builder only returns `CompiledQuery`.
-- Trusted filters are linked to SQL through fingerprints.
-- Contract failure stops the seam and emits one `failed` SSE terminal event.
-- SSE sequence starts at zero, increases by one, and ends with exactly one `complete` or `failed`.
-- `[DONE]`, `mode`, `sql_query`, and `sql_result` are not public v2 fields.
+- The public endpoint is `/api/ai/chat/stream`.
+- `backend/services/ai_service.py` is the only backend assistant orchestrator used by the route.
+- Database-answer requests run through `EvidenceWorkflowV16`.
+- Planner output is validated as canonical V16 intent shape before compilation.
+- Compiler receives only validated canonical intents.
+- Judge decides task coverage and owns partial retry feedback.
+- SSE output ends with exactly one terminal `result` or `error` payload.
+- Legacy V14/V15 plan contracts and runners are not part of the active contract.
 
 ## Commands
 
 ```text
 python backend/scripts/generate_ai_contract_schemas.py
 python backend/scripts/generate_ai_contract_schemas.py --check
-python -m unittest discover -s backend/tests -p "test_*.py"
+python -m unittest backend.tests.test_evidence_workflow_v16_smoke backend.tests.test_run_ai_assistant_evidence_v16_runner backend.tests.test_deepseek_http_client
+python backend/scripts/run_ai_assistant_evidence_v16.py --help
+python backend/scripts/run_ai_assistant_evidence_v16_smoke.py --help
 pnpm test
 pnpm lint
 pnpm build
-python backend/scripts/run_ai_assistant_stress_v14.py --dry-run
-python backend/scripts/run_ai_assistant_stress_v14.py --entry component
-python backend/scripts/run_ai_assistant_stress_v14.py --entry fault_harness --enable-faults
-python backend/scripts/run_ai_assistant_index_chain_v14_1.py
 ```
 
-## Release rule
+## Release Rule
 
-Backend and frontend v2 changes ship atomically. There is no dual-format response adapter or parallel endpoint.
+Backend and frontend assistant contract changes ship atomically. There is no V14/V15 compatibility adapter.

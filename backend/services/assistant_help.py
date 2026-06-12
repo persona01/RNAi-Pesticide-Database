@@ -9,7 +9,6 @@ from pathlib import Path
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
 from .ai_indexes._common import normalize_text
-from .capability_router import _has_navigation_language
 from .assistant_runtime_guards import llm_gate
 from .deepseek_http_client import post_chat_completions
 
@@ -56,6 +55,14 @@ _help_reference_cache: str | None = None
 
 def compact_text(text: str | None) -> str:
     return normalize_text(text).replace(" ", "")
+
+
+def _has_navigation_language(query: str) -> bool:
+    lowered = str(query or "").lower()
+    q = compact_text(query)
+    return any(token in lowered for token in ("open", "go to", "jump to", "navigate", "take me to")) or any(
+        token in q for token in ("\u6253\u5f00", "\u8df3\u8f6c", "\u9875\u9762")
+    )
 
 
 def load_help_reference() -> str:
