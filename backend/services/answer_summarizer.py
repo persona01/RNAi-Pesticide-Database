@@ -12,6 +12,7 @@ from collections import Counter
 from typing import Callable, Optional
 
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
+from .assistant_runtime_guards import AssistantCapacityError, llm_gate
 from .deepseek_http_client import post_chat_completions
 
 MAX_FOLLOWUP_QUESTIONS = 3
@@ -67,12 +68,13 @@ def _call_llm(messages, temperature=0.2):
     import requests as _req
     for _attempt in range(2):
         try:
-            response = post_chat_completions(
-                base,
-                key,
-                {"model": model, "messages": messages, "temperature": temperature},
-                timeout=60,
-            )
+            with llm_gate("synthesis", timeout_seconds=60):
+                response = post_chat_completions(
+                    base,
+                    key,
+                    {"model": model, "messages": messages, "temperature": temperature},
+                    timeout=60,
+                )
             response.raise_for_status()
             return response.json()
         except (_req.Timeout, _req.ConnectionError):
@@ -188,6 +190,8 @@ class AnswerSummarizer:
         try:
             llm_body = self._generate_markdown(normalized_result, conversation_history)
             error = None
+        except AssistantCapacityError:
+            raise
         except Exception as exc:
             llm_body = self._structured_markdown(normalized_result)
             error = str(exc)
@@ -219,6 +223,8 @@ class AnswerSummarizer:
         try:
             markdown = self._generate_multi_markdown(multi_result, conversation_history)
             error = None
+        except AssistantCapacityError:
+            raise
         except Exception as exc:
             markdown = self._fallback_multi_markdown(multi_result)
             error = str(exc)

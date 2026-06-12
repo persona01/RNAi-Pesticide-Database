@@ -142,9 +142,13 @@ class BoundSlot:
     slot_type: str = "field"
     table_scope: list[str] = field(default_factory=list)
     conflict_status: str = "accepted"
+    source_candidate_id: str | None = None
 
     def to_filter(self) -> dict:
-        return {"column": self.column, "operator": self.operator, "value": self.value}
+        result = {"column": self.column, "operator": self.operator, "value": self.value}
+        if self.source_candidate_id:
+            result["source_candidate_id"] = self.source_candidate_id
+        return result
 
     def to_metadata(self) -> dict:
         return {
@@ -157,6 +161,7 @@ class BoundSlot:
             "slot_type": self.slot_type,
             "table_scope": list(self.table_scope),
             "conflict_status": self.conflict_status,
+            "source_candidate_id": self.source_candidate_id,
         }
 
 
@@ -183,6 +188,18 @@ class BoundSlots:
                     "canonical_name": item.get("canonical_name"),
                     "source": item.get("source"),
                     "score": item.get("score"),
+                    "source_candidate_id": item.get("candidate_id") or _candidate_id("species", "Target Pest", item.get("canonical_name")),
+                    "required_filter": {
+                        "column": "Target Pest",
+                        "operator": "=",
+                        "value": item.get("canonical_name"),
+                        "source_candidate_id": item.get("candidate_id") or _candidate_id("species", "Target Pest", item.get("canonical_name")),
+                    },
+                    "scope_hint": {
+                        "tables": list(item.get("table_scope") or []),
+                        "reason": "species_candidate_table_scope",
+                        "confidence": item.get("score"),
+                    },
                 }
                 for item in self.trusted_species
             ],
@@ -205,6 +222,8 @@ def _trusted_species(candidate: dict) -> bool:
     source = str(candidate.get("source") or "")
     if source == "literal_query":
         return _valid_literal_species(candidate)
+    if source == "db_extract":
+        return _valid_literal_species(candidate)
     return source in {
         "pest_name_mapping",
         "common_aliases",
@@ -218,7 +237,7 @@ def _species_source_rank(candidate: dict) -> int:
     source = str(candidate.get("source") or "")
     if source == "user_clarification":
         return 0
-    if source in {"pest_name_mapping", "common_aliases", "ncbi_cache", "entity_normalization_latest"}:
+    if source in {"pest_name_mapping", "common_aliases", "ncbi_cache", "entity_normalization_latest", "db_extract"}:
         return 1
     if source == "literal_query":
         return 2
@@ -227,6 +246,11 @@ def _species_source_rank(candidate: dict) -> int:
 
 def _dedupe_filters(filters: list[dict]) -> list[dict]:
     return dedupe_filters(filters)
+
+
+def _candidate_id(source: str, column: str, value) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", "-", f"{source}-{column}-{value}".lower()).strip("-")
+    return cleaned[:96] or "candidate"
 
 
 def _regex_for_alias(alias: str) -> str:
@@ -285,7 +309,7 @@ class TrustedSlotBinder:
         if species:
             selected = species[0]
             bound.trusted_species = species
-            self._append_slot(bound, BoundSlot("Target Pest", selected.get("canonical_name"), role="entity", source=selected.get("source") or "entity_index", confidence=float(selected.get("score") or 1.0), slot_type="species"))
+            self._append_slot(bound, BoundSlot("Target Pest", selected.get("canonical_name"), role="entity", source=selected.get("source") or "entity_index", confidence=float(selected.get("score") or 1.0), slot_type="species", table_scope=list(selected.get("table_scope") or []), source_candidate_id=selected.get("candidate_id") or _candidate_id("species", "Target Pest", selected.get("canonical_name"))))
             bound.provenance.append({"slot": "Target Pest", "source": selected.get("source"), "value": selected.get("canonical_name")})
 
         order_candidates = sorted(
@@ -304,6 +328,7 @@ class TrustedSlotBinder:
                         source=selected_order.get("source") or "entity_index",
                         confidence=float(selected_order.get("score") or 1.0),
                         slot_type="enum",
+                        source_candidate_id=selected_order.get("candidate_id") or _candidate_id("order", "Pest Order", selected_order.get("canonical_name")),
                     ),
                     compare_mode=compare_mode,
                 )
@@ -352,7 +377,7 @@ class TrustedSlotBinder:
         gene = self._bind_target_gene(hints, query)
         if gene:
             bound.target_gene = gene
-            self._append_slot(bound, BoundSlot("Target Gene", gene["value"], role="entity", source=gene.get("source") or "gene_index", confidence=float(gene.get("score") or 1.0), slot_type="gene"))
+            self._append_slot(bound, BoundSlot("Target Gene", gene["value"], role="entity", source=gene.get("source") or "gene_index", confidence=float(gene.get("score") or 1.0), slot_type="gene", source_candidate_id=gene.get("candidate_id") or _candidate_id("gene", "Target Gene", gene["value"])))
             bound.provenance.append({"slot": "Target Gene", "source": gene.get("source"), "value": gene["value"]})
 
         bound.filters = _dedupe_filters(bound.filters)
@@ -483,6 +508,7 @@ class TrustedSlotBinder:
                 slot_type=slot.slot_type,
                 table_scope=list(slot.table_scope),
                 conflict_status=slot.conflict_status,
+                source_candidate_id=slot.source_candidate_id or _candidate_id(slot.source, logical_column, canonical_value),
             )
         if logical_column != slot.column:
             slot = BoundSlot(
@@ -495,6 +521,7 @@ class TrustedSlotBinder:
                 slot_type=slot.slot_type,
                 table_scope=list(slot.table_scope),
                 conflict_status=slot.conflict_status,
+                source_candidate_id=slot.source_candidate_id or _candidate_id(slot.source, logical_column, slot.value),
             )
         if not bound.tables and slot.table_scope:
             bound.tables = list(slot.table_scope)
@@ -566,6 +593,7 @@ class TrustedSlotBinder:
                     source="value_index",
                     confidence=float(item.get("score") or 0.9),
                     slot_type=_slot_type_for_column(column),
+                    source_candidate_id=item.get("candidate_id") or _candidate_id("value", column, value),
                 ),
                 compare_mode=compare_mode,
             )

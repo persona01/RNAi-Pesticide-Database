@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .contracts import SubplanProposal, TrustedSlots, ValidatedPlan
-from .filter_contract import missing_filters
+from .filter_contract import filters_match, missing_filters
 from .tool_registry import ToolRegistry
 
 
@@ -87,6 +87,12 @@ class PlanPosthocGuard:
         coverage = _bounded_slot_coverage(trusted_filters, input_obj.get("filters") or [])
         for item in coverage["missing_slots"]:
             hard_missing.append({"field": "filters", "code": "missing_trusted_filter", "expected": item})
+        if is_data_tool:
+            entity_consumption = _required_entity_consumption(trusted_slots, input_obj.get("filters") or [])
+            for item in entity_consumption["missing_entities"]:
+                hard_missing.append({"field": "filters", "code": "missing_required_entity_filter", "expected": item})
+            for item in entity_consumption["scope_hint_misuse"]:
+                conflicts.append({"field": "tables", "code": "scope_hint_used_as_constraint", **item})
         for conflict in trusted_slots.conflicts:
             conflicts.append(
                 {
@@ -160,6 +166,40 @@ def _bounded_slot_coverage(expected_filters: list[dict[str, Any]], plan_filters:
         "extra_untrusted_filters": [],
         "conflicts": [],
     }
+
+
+def _required_entity_consumption(trusted_slots: TrustedSlots, plan_filters: list[dict[str, Any]]) -> dict[str, Any]:
+    missing = []
+    scope_hint_misuse = []
+    actual = [dict(item) for item in plan_filters if isinstance(item, dict)]
+    for entity in trusted_slots.entities:
+        required = entity.required_filter.model_dump(mode="python") if entity.required_filter else None
+        if not required:
+            continue
+        if any(filters_match(required, item) for item in actual):
+            continue
+        hint_tables = {
+            str(item).strip().lower()
+            for item in list((entity.scope_hint or {}).get("tables") or [])
+            if str(item).strip()
+        }
+        plan_tables = {
+            str(item).strip().lower()
+            for item in list(getattr(trusted_slots, "tables", ()) or [])
+            if str(item).strip()
+        }
+        if hint_tables and plan_tables and hint_tables.intersection(plan_tables):
+            scope_hint_misuse.append(
+                {
+                    "entity_type": entity.entity_type,
+                    "canonical_name": entity.canonical_name,
+                    "source_candidate_id": entity.source_candidate_id,
+                    "hint_tables": sorted(hint_tables),
+                    "plan_tables": sorted(plan_tables),
+                }
+            )
+        missing.append(required)
+    return {"missing_entities": missing, "scope_hint_misuse": scope_hint_misuse}
 
 
 def _missing_score(items: list[dict[str, Any]]) -> float:

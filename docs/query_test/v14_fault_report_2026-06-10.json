@@ -1,0 +1,825 @@
+{
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "mean_ms": 0.0,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0,
+    "first_event_p50_ms": 0.0,
+    "first_event_p95_ms": 0.0,
+    "llm_p95_ms": 0.0,
+    "db_p95_ms": 0.0,
+    "synthesis_p95_ms": 0.0,
+    "error_rate": 0.0,
+    "hang_rate": 0.0,
+    "regen_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "V14-081",
+      "ok": true,
+      "fault_component": "plan_posthoc_guard",
+      "fault_mutation": "remove_trusted_filter",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [
+            {
+              "field": "filters",
+              "code": "missing_trusted_filter",
+              "expected": {
+                "contract_version": "2.0",
+                "request_id": "V14-081",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-b3144f7b0d715a34c871"
+              }
+            }
+          ],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 0,
+            "missing": 1,
+            "coverage_rate": 0.0,
+            "missing_slots": [
+              {
+                "contract_version": "2.0",
+                "request_id": "V14-081",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-b3144f7b0d715a34c871"
+              }
+            ],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {}
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "plan_posthoc_guard",
+        "mutation": "remove_trusted_filter",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-082",
+      "ok": true,
+      "fault_component": "plan_posthoc_guard",
+      "fault_mutation": "replace_trusted_table",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [
+            {
+              "field": "tables",
+              "code": "trusted_table_conflict",
+              "expected": [
+                "higs"
+              ],
+              "actual": [
+                "sigs"
+              ]
+            }
+          ],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {}
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "plan_posthoc_guard",
+        "mutation": "replace_trusted_table",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-083",
+      "ok": true,
+      "fault_component": "plan_posthoc_guard",
+      "fault_mutation": "unknown_column",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [
+            {
+              "field": "filters",
+              "code": "missing_trusted_filter",
+              "expected": {
+                "contract_version": "2.0",
+                "request_id": "V14-083",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-ce8b3600ec7e3326b476"
+              }
+            }
+          ],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 0,
+            "missing": 1,
+            "coverage_rate": 0.0,
+            "missing_slots": [
+              {
+                "contract_version": "2.0",
+                "request_id": "V14-083",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-ce8b3600ec7e3326b476"
+              }
+            ],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {}
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "plan_posthoc_guard",
+        "mutation": "unknown_column",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-084",
+      "ok": true,
+      "fault_component": "sql_builder",
+      "fault_mutation": "invalid_order_by",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [
+            {
+              "field": "filters",
+              "code": "missing_trusted_filter",
+              "expected": {
+                "contract_version": "2.0",
+                "request_id": "V14-084",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-186b313d1cc4a87e7dfb"
+              }
+            }
+          ],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 0,
+            "missing": 1,
+            "coverage_rate": 0.0,
+            "missing_slots": [
+              {
+                "contract_version": "2.0",
+                "request_id": "V14-084",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-186b313d1cc4a87e7dfb"
+              }
+            ],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {}
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "sql_builder",
+        "mutation": "invalid_order_by",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-085",
+      "ok": true,
+      "fault_component": "sql_builder",
+      "fault_mutation": "invalid_group_by",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [
+            {
+              "field": "filters",
+              "code": "missing_trusted_filter",
+              "expected": {
+                "contract_version": "2.0",
+                "request_id": "V14-085",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-c09fe6f258cc7af69821"
+              }
+            }
+          ],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 0,
+            "missing": 1,
+            "coverage_rate": 0.0,
+            "missing_slots": [
+              {
+                "contract_version": "2.0",
+                "request_id": "V14-085",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-c09fe6f258cc7af69821"
+              }
+            ],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {}
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "sql_builder",
+        "mutation": "invalid_group_by",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-086",
+      "ok": true,
+      "fault_component": "sql_builder",
+      "fault_mutation": "raise_compile_error",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [
+            {
+              "field": "sql",
+              "code": "sql_compile_failure",
+              "message": "injected sql compile failure"
+            }
+          ],
+          "sql_compile_status": {
+            "status": "failed",
+            "error": "injected sql compile failure"
+          }
+        },
+        "sql_compile_status": {
+          "status": "failed",
+          "error": "injected sql compile failure"
+        },
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "sql_builder",
+        "mutation": "raise_compile_error",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-087",
+      "ok": true,
+      "fault_component": "tool_executor",
+      "fault_mutation": "timeout",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "237f686bcfdb0162bd15"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "237f686bcfdb0162bd15"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "tool_executor",
+        "mutation": "timeout",
+        "observed": true,
+        "execution": "ToolExecutor.execute",
+        "code": "TOOL_EXECUTION_FAILED"
+      }
+    },
+    {
+      "id": "V14-088",
+      "ok": true,
+      "fault_component": "tool_executor",
+      "fault_mutation": "connection_error",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "965c5de53fa2ca50313a"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "965c5de53fa2ca50313a"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "tool_executor",
+        "mutation": "connection_error",
+        "observed": true,
+        "execution": "ToolExecutor.execute",
+        "code": "TOOL_EXECUTION_FAILED"
+      }
+    },
+    {
+      "id": "V14-089",
+      "ok": true,
+      "fault_component": "plan_generation_pipeline",
+      "fault_mutation": "malformed_first_response",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "reject",
+        "guard_errors": {
+          "hard_missing": [
+            {
+              "field": "filters",
+              "code": "missing_trusted_filter",
+              "expected": {
+                "contract_version": "2.0",
+                "request_id": "V14-089",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-eeb948edfe369faf5210"
+              }
+            }
+          ],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 0,
+            "missing": 1,
+            "coverage_rate": 0.0,
+            "missing_slots": [
+              {
+                "contract_version": "2.0",
+                "request_id": "V14-089",
+                "column": "Target Gene",
+                "operator": "=",
+                "value": "CHS1",
+                "source_candidate_id": "candidate-eeb948edfe369faf5210"
+              }
+            ],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {}
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "plan_generation_pipeline",
+        "mutation": "malformed_first_response",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-090",
+      "ok": true,
+      "fault_component": "plan_generation_pipeline",
+      "fault_mutation": "malformed_both_responses",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "unknown.tool",
+        "formal_tool": false,
+        "guard_status": "reject",
+        "guard_errors": {
+          "contract_errors": [
+            {
+              "type": "union_tag_invalid",
+              "loc": [],
+              "msg": "Input tag 'unknown.tool' found using 'tool' does not match any of the expected tags: 'data.query_records', 'data.aggregate_records', 'data.compare_records', 'data.lookup_schema', 'assistant.answer_concept', 'assistant.clarify', 'assistant.summarize_results', 'ui.open_table'",
+              "ctx": {
+                "discriminator": "'tool'",
+                "tag": "unknown.tool",
+                "expected_tags": "'data.query_records', 'data.aggregate_records', 'data.compare_records', 'data.lookup_schema', 'assistant.answer_concept', 'assistant.clarify', 'assistant.summarize_results', 'ui.open_table'"
+              }
+            }
+          ]
+        },
+        "sql_compile_status": {},
+        "accepted": false
+      },
+      "fault_metadata": {
+        "component": "plan_generation_pipeline",
+        "mutation": "malformed_both_responses",
+        "observed": true,
+        "execution": "contract_seam"
+      }
+    },
+    {
+      "id": "V14-091",
+      "ok": true,
+      "fault_component": "hybrid_retriever",
+      "fault_mutation": "raise_exception",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "8f05c4dc66be93edaee5"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "8f05c4dc66be93edaee5"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "hybrid_retriever",
+        "mutation": "raise_exception",
+        "observed": true,
+        "execution": "HybridRetriever.extract_hints"
+      }
+    },
+    {
+      "id": "V14-092",
+      "ok": true,
+      "fault_component": "semantic_frame_policy",
+      "fault_mutation": "raise_exception",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "efda50819c07816d598b"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "efda50819c07816d598b"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "semantic_frame_policy",
+        "mutation": "raise_exception",
+        "observed": true,
+        "execution": "SemanticFramePolicyEvaluator.evaluate"
+      }
+    },
+    {
+      "id": "V14-093",
+      "ok": true,
+      "fault_component": "empty_result_recovery",
+      "fault_mutation": "zero_rows",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "c083517a702d8ad747a8"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "c083517a702d8ad747a8"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "empty_result_recovery",
+        "mutation": "zero_rows",
+        "observed": true,
+        "execution": "EmptyResultRecovery.recover"
+      }
+    },
+    {
+      "id": "V14-094",
+      "ok": true,
+      "fault_component": "plan_graph_executor",
+      "fault_mutation": "one_subplan_raises",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "0123e694038a504f3956"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "0123e694038a504f3956"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "plan_graph_executor",
+        "mutation": "one_subplan_raises",
+        "observed": true,
+        "execution": "PlanGraphExecutor.execute"
+      }
+    },
+    {
+      "id": "V14-095",
+      "ok": true,
+      "fault_component": "response_synthesizer",
+      "fault_mutation": "raise_exception",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "db409ff6ae924afcca12"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "db409ff6ae924afcca12"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "response_synthesizer",
+        "mutation": "raise_exception",
+        "observed": true,
+        "execution": "ResponseSynthesizer.synthesize"
+      }
+    },
+    {
+      "id": "V14-096",
+      "ok": true,
+      "fault_component": "sse_transport",
+      "fault_mutation": "disconnect_after_tool_event",
+      "injected": true,
+      "fault_observed": true,
+      "component_seam": {
+        "tool": "data.query_records",
+        "formal_tool": true,
+        "guard_status": "accept",
+        "guard_errors": {
+          "hard_missing": [],
+          "soft_missing": [],
+          "conflicts": [],
+          "hallucinations": [],
+          "missing_score": 0.0,
+          "bounded_slot_coverage": {
+            "required_total": 1,
+            "covered": 1,
+            "missing": 0,
+            "coverage_rate": 1.0,
+            "missing_slots": [],
+            "extra_untrusted_filters": [],
+            "conflicts": []
+          },
+          "tool_schema_errors": [],
+          "sql_compile_status": {
+            "status": "compiled",
+            "fingerprint": "2205554a22d909d5da55"
+          }
+        },
+        "sql_compile_status": {
+          "status": "compiled",
+          "fingerprint": "2205554a22d909d5da55"
+        },
+        "accepted": true
+      },
+      "fault_metadata": {
+        "component": "sse_transport",
+        "mutation": "disconnect_after_tool_event",
+        "observed": true,
+        "execution": "sse_client._iter_v2_events",
+        "error": "Stream ended without complete or failed"
+      }
+    }
+  ]
+}

@@ -7,7 +7,8 @@ from __future__ import annotations
 import logging
 import time
 from uuid import uuid4
-from runtime_env import load_backend_env
+from config import ASSISTANT_V15_ENABLED, ASSISTANT_V16_ENABLED
+from runtime_env import get_plan_graph_max_workers, load_backend_env
 from .capability_router import CapabilityRouter
 from .assistant_clarification import (
     capability_clarification_options,
@@ -16,6 +17,7 @@ from .assistant_clarification import (
     pending_message,
 )
 from .assistant_help import api_config, call_answer_llm, is_product_help_query, load_help_reference
+from .assistant_runtime_guards import AssistantCapacityError
 from .hybrid_retriever import HybridRetriever, IntentRoute
 from .ai_indexes.shared import (
     get_shared_entity_index,
@@ -30,6 +32,9 @@ from .tool_executor import ToolExecutor
 from .trusted_slot_binder import TrustedSlotBinder
 from .gene_extractor import GeneExtractor
 from .empty_result_recovery import EmptyResultRecovery
+from .error_recovery_advisor import ErrorRecoveryAdvisor
+from .evidence_workflow_v15 import EvidenceWorkflow
+from .v16 import EvidenceWorkflowV16, SESSION_STORE, V16Router, V16WorkflowError
 from .pipeline_context import PipelineContext
 from .plan_generation_pipeline import PlanGenerationPipeline
 from .plan_graph_executor import PlanGraphExecutor
@@ -42,7 +47,9 @@ from .contracts import (
     PlanProposal,
     ValidatedPlan,
 )
+from .contracts.plan import SchemaLookupInput, SchemaSubplan
 load_backend_env()
+
 
 
 def _api_config():
@@ -56,6 +63,7 @@ _pending_store = PendingClarificationStore()
 log = logging.getLogger(__name__)
 _result_normalizer = None
 _capability_router = CapabilityRouter()
+_v16_router = V16Router(_capability_router)
 _slot_binder = TrustedSlotBinder()
 _analytic_intent_resolver = AnalyticIntentResolver()
 _gene_extractor = None
@@ -122,9 +130,12 @@ def _semantic_ir_summary(semantic_ir) -> dict:
     if semantic_ir is None:
         return {}
     if isinstance(semantic_ir, dict):
-        return dict(semantic_ir)
+        summary = dict(semantic_ir)
+        if "route" not in summary and "capability" in summary:
+            summary["route"] = summary.get("capability")
+        return summary
     summary: dict = {}
-    for key in ("route", "shape", "scope_policy", "output_mode"):
+    for key in ("route", "capability", "requires_sql", "route_confidence", "blocking_reason", "shape", "scope_policy", "output_mode"):
         value = getattr(semantic_ir, key, None)
         if value not in (None, ""):
             summary[key] = value
@@ -139,6 +150,28 @@ def _semantic_ir_summary(semantic_ir) -> dict:
     if diagnostics:
         summary["diagnostics"] = dict(diagnostics)
     return summary
+
+
+def _semantic_route_name(semantic_ir, fallback_capability: str = "") -> str:
+    if semantic_ir is None:
+        return str(fallback_capability or "")
+    if isinstance(semantic_ir, dict):
+        route = str(semantic_ir.get("route") or "")
+        capability = str(semantic_ir.get("capability") or "")
+        requires_sql = bool(semantic_ir.get("requires_sql", False))
+    else:
+        route = str(getattr(semantic_ir, "route", "") or "")
+        capability = str(getattr(semantic_ir, "capability", "") or "")
+        requires_sql = bool(getattr(semantic_ir, "requires_sql", False))
+    if route and route != "database_query":
+        return route
+    if capability == "lookup_schema":
+        return "lookup_schema"
+    if capability and capability != "database_query" and not requires_sql:
+        return capability
+    if route:
+        return route
+    return capability or str(fallback_capability or "")
 
 
 def _capability_summary(capability_decision) -> dict:
@@ -196,6 +229,7 @@ def _has_blocking_sql_action(query: str) -> bool:
 
 
 def _validation_error_response(query: str, ctx: PipelineContext, timings: dict | None, reason: str) -> ErrorResponse:
+    plan_generation = dict(getattr(ctx, "plan_generation_trace", None) or {})
     return ErrorResponse(
         contract_version="2.0",
         request_id=ctx.request_id,
@@ -204,6 +238,9 @@ def _validation_error_response(query: str, ctx: PipelineContext, timings: dict |
         retryable=False,
         metadata={
             "reason": reason,
+            "failure_reason": plan_generation.get("failure_reason") or reason,
+            "validation_errors": list(getattr(ctx, "validation_errors", None) or []),
+            "plan_generation": plan_generation,
             "timings": dict(timings or {}),
             "plan_summary": _plan_summary_from_plan(ctx.validated_plan or ctx.llm_plan),
         },
@@ -235,8 +272,115 @@ def _intent_for_decision(decision) -> IntentRoute:
         "ambiguous_capability": IntentRoute.ANSWER,
     }
     return mapping.get(getattr(decision, "capability", ""), IntentRoute.ANSWER)
+
+
+def _answer_non_database_stream(
+    query: str,
+    capability_decision,
+    retriever,
+    hints: dict,
+    request_id: str,
+    timings: dict | None,
+):
+    yield {"type": "status", "status": "Generating answer", "detail": "Using domain knowledge to answer your question."}
+    retrieval_start = time.perf_counter()
+    hints["capability_decision"] = capability_decision
+    context = retriever.retrieve(query, _intent_for_decision(capability_decision), hints)
+    if not isinstance(context, dict):
+        context = {}
+    if capability_decision.capability == "product_help":
+        context["help_reference"] = load_help_reference()
+    _record_timing(timings, "retrieval", retrieval_start)
+    try:
+        llm_start = time.perf_counter()
+        text = call_answer_llm(query, context)
+        _record_timing(timings, "llm", llm_start)
+    except AssistantCapacityError as exc:
+        err = ErrorResponse(
+            contract_version="2.0",
+            request_id=request_id,
+            code=exc.code,
+            message=exc.message,
+            retryable=exc.retryable,
+            metadata={"failure_category": "llm_failure", **dict(exc.metadata)},
+        )
+        yield {"type": "result", "data": err}
+        return
+    except Exception as exc:
+        text = f"I could not generate an answer right now. ({str(exc)[:100]})"
+    response = AnswerResponse(
+        contract_version="2.0",
+        request_id=request_id,
+        content=text,
+        markdown=text,
+        metadata={"capability": capability_decision.capability, "tool": "assistant.answer_concept", "timings": dict(timings or {})},
+    )
+    yield {"type": "content", "content": text}
+    yield {"type": "result", "data": response}
+
+
+def _schema_lookup_stream(
+    query: str,
+    semantic_ir,
+    retriever,
+    executor,
+    synthesizer,
+    request_id: str,
+    timings: dict | None,
+    *,
+    hints: dict,
+    conversation_history=None,
+):
+    yield {"type": "status", "status": "Looking up schema", "detail": "Retrieving table and column metadata."}
+    retrieval_start = time.perf_counter()
+    hints["semantic_ir"] = semantic_ir
+    context = retriever.retrieve(query, IntentRoute.QUERY, hints)
+    if not isinstance(context, dict):
+        context = {}
+    _record_timing(timings, "retrieval", retrieval_start)
+
+    tables = list(getattr(semantic_ir, "tables", None) or hints.get("table_hints") or [])
+    subplan = SchemaSubplan(
+        subplan_id="p1",
+        question=query,
+        dependency="independent",
+        depends_on=(),
+        tool="data.lookup_schema",
+        intent="lookup",
+        input=SchemaLookupInput(task_type="lookup", tables=tuple(tables)),
+    )
+    plan = ValidatedPlan.from_subplan(
+        request_id=request_id,
+        subplan=subplan,
+        trusted_slot_coverage=1.0,
+        trusted_filters=[],
+    )
+
+    yield {"type": "tool", "tool": "data.lookup_schema", "summary": f"Schema lookup on {', '.join(tables) if tables else 'all tables'}"}
+    db_start = time.perf_counter()
+    tool_result = executor.execute(plan)
+    _record_timing(timings, "db", db_start)
+
+    response = synthesizer.synthesize(plan, tool_result, query, conversation_history=conversation_history)
+    response = response.model_copy(
+        update={
+            "metadata": {
+                **response.metadata,
+                "timings": dict(timings or {}),
+                "plan_generation": {
+                    "route": "lookup_schema",
+                    "semantic_ir": _semantic_ir_summary(semantic_ir),
+                    "status": "direct_lookup",
+                },
+            }
+        }
+    )
+    yield {"type": "content", "content": getattr(response, "markdown", None) or getattr(response, "content", "")}
+    yield {"type": "result", "data": response}
+
+
 def _components():
-    global _retriever, _executor, _synthesizer, _result_normalizer, _gene_extractor, _empty_recovery, _plan_generation_pipeline, _plan_graph_executor
+    global _retriever, _executor, _synthesizer, _result_normalizer, _gene_extractor, _empty_recovery, _error_recovery_advisor, _plan_generation_pipeline, _plan_graph_executor
     schema_index = get_shared_schema_index()
     entity_index = get_shared_entity_index()
     value_index = get_shared_value_index()
@@ -249,12 +393,13 @@ def _components():
     _synthesizer = _synthesizer or ResponseSynthesizer()
     _result_normalizer = _result_normalizer or ResultNormalizer()
     _gene_extractor = _gene_extractor or GeneExtractor()
+    _error_recovery_advisor = _error_recovery_advisor or ErrorRecoveryAdvisor()
     _empty_recovery = _empty_recovery or EmptyResultRecovery(
         executor=_executor,
-        error_recovery=_synthesizer._error_recovery,
+        error_recovery=_error_recovery_advisor,
     )
     _plan_generation_pipeline = _plan_generation_pipeline or PlanGenerationPipeline()
-    _plan_graph_executor = _plan_graph_executor or PlanGraphExecutor(_executor, max_workers=4)
+    _plan_graph_executor = _plan_graph_executor or PlanGraphExecutor(_executor, max_workers=get_plan_graph_max_workers())
     return (
         _retriever,
         _executor,
@@ -273,7 +418,13 @@ def get_ai_response_stream(messages, session_key="default", plan_only=False, req
 
 
 
-def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id=None):
+def run_ai_pipeline(
+    messages,
+    session_key="default",
+    plan_only=False,
+    request_id=None,
+    _v16_locked_state=None,
+):
     """Unified pipeline generator. Yields PipelineEvent dicts.
 
     Events:
@@ -304,6 +455,274 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id
         err = ErrorResponse(contract_version="2.0", request_id=request_id, code="EMPTY_QUESTION", message="I did not receive a question.", retryable=False)
         yield {"type": "result", "data": err}
         return
+
+    if ASSISTANT_V16_ENABLED and not plan_only and _v16_locked_state is None:
+        with SESSION_STORE.request(session_key) as locked_state:
+            yield from run_ai_pipeline(
+                messages,
+                session_key,
+                plan_only,
+                request_id=request_id,
+                _v16_locked_state=locked_state,
+            )
+        return
+
+    if ASSISTANT_V16_ENABLED and not plan_only:
+        route_started = time.perf_counter()
+        v16_decision = _v16_router.route(query)
+        timings["route"] = round((time.perf_counter() - route_started) * 1000, 2)
+        v16_workflow = None
+        v16_route_resolution = None
+        v16_mixed_answer_parts = ()
+        if v16_decision.route == "clarification_candidate":
+            yield {"type": "status", "status": "Resolving route", "detail": "Checking whether this needs an answer, evidence, mixed handling, or clarification."}
+            try:
+                v16_workflow = EvidenceWorkflowV16()
+                resolution, resolution_raw = v16_workflow.resolve_route(
+                    query,
+                    v16_decision,
+                    _v16_locked_state,
+                )
+                v16_route_resolution = {
+                    "output": resolution.model_dump(mode="json"),
+                    "raw": resolution_raw,
+                }
+            except V16WorkflowError as exc:
+                err = ErrorResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    code=exc.failure.code,
+                    message=exc.failure.message,
+                    retryable=exc.failure.stage in {"capacity", "tool"},
+                    metadata={"pipeline": "v16_route_resolution", "failure": exc.failure.model_dump(mode="json")},
+                )
+                yield {"type": "result", "data": err}
+                return
+            except Exception as exc:
+                log.exception("[ai_service] v16 route resolution failed")
+                err = ErrorResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    code="V16_ROUTE_RESOLUTION_FAILED",
+                    message="The v16 route resolver could not classify this request.",
+                    retryable=True,
+                    metadata={"pipeline": "v16_route_resolution", "reason": str(exc)[:300]},
+                )
+                yield {"type": "result", "data": err}
+                return
+            if resolution.resolved_route == "clarify":
+                response = ClarificationResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    message=resolution.clarification_question or "Please clarify your question.",
+                    metadata={"pipeline": "v16_route_resolution", "route": v16_decision.model_dump(mode="json"), "route_resolution": v16_route_resolution},
+                )
+                yield {"type": "result", "data": response}
+                return
+            if resolution.resolved_route == "answer":
+                v16_decision = v16_decision.model_copy(update={
+                    "route": "answer",
+                    "answer_parts": resolution.answer_parts or (query,),
+                    "evidence_parts": (),
+                    "reason": f"planner_route_resolution:{resolution.reason}",
+                    "confidence": "medium",
+                })
+            else:
+                v16_mixed_answer_parts = resolution.answer_parts if resolution.resolved_route == "mixed" else ()
+                v16_decision = v16_decision.model_copy(update={
+                    "route": "evidence",
+                    "answer_parts": (),
+                    "evidence_parts": resolution.evidence_parts or (query,),
+                    "reason": f"planner_route_resolution:{resolution.reason}",
+                    "confidence": "medium",
+                })
+        if v16_decision.route == "answer":
+            yield {"type": "status", "status": "Generating answer", "detail": "Using model knowledge without database tools."}
+            answer_query = " ".join(v16_decision.answer_parts)
+            try:
+                text = call_answer_llm(answer_query, {
+                    "pipeline": "v16_answer",
+                    "source_policy": "model_knowledge",
+                    "database_used": False,
+                })
+            except AssistantCapacityError as exc:
+                err = ErrorResponse(
+                    contract_version="2.0", request_id=request_id,
+                    code=exc.code, message=exc.message, retryable=exc.retryable,
+                    metadata={"pipeline": "v16_answer", **dict(exc.metadata)},
+                )
+                yield {"type": "result", "data": err}
+                return
+            response = AnswerResponse(
+                contract_version="2.0",
+                request_id=request_id,
+                content=text,
+                markdown=text,
+                metadata={
+                    "pipeline": "v16_answer",
+                    "terminal": "answer",
+                    "source_policy": "model_knowledge",
+                    "route": v16_decision.model_dump(mode="json"),
+                    "route_resolution": v16_route_resolution,
+                },
+            )
+            yield {"type": "content", "content": text}
+            yield {"type": "result", "data": response}
+            return
+        if v16_decision.route == "evidence":
+            yield {"type": "status", "status": "Planning evidence retrieval", "detail": "Using the v16 evidence workflow."}
+            try:
+                concept_text = ""
+                if v16_mixed_answer_parts:
+                    concept_text = call_answer_llm(
+                        " ".join(v16_mixed_answer_parts),
+                        {
+                            "pipeline": "v16_answer",
+                            "source_policy": "model_knowledge",
+                            "database_used": False,
+                        },
+                    )
+                evidence_query = " ".join(v16_decision.evidence_parts)
+                result = (v16_workflow or EvidenceWorkflowV16()).run(
+                    evidence_query,
+                    request_id=request_id,
+                    session_state=_v16_locked_state,
+                    route_ms=timings.get("route", 0.0),
+                )
+                SESSION_STORE.save(session_key, result.session_state)
+                for item in result.evidence:
+                    yield {
+                        "type": "tool",
+                        "tool": item.tool,
+                        "subplan_id": item.tool_call_id,
+                        "summary": item.summary,
+                    }
+                workflow_payload = result.model_dump(mode="json")
+                if result.terminal == "clarification":
+                    response = ClarificationResponse(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        message=result.answer.clarification_question or result.answer.answer,
+                        metadata={"pipeline": "evidence_v16", "workflow": workflow_payload},
+                    )
+                else:
+                    cited_ids = {eid for claim in result.answer.claims for eid in claim.evidence_ids}
+                    combined_answer = (
+                        f"{concept_text}\n\n{result.answer.answer}".strip()
+                        if concept_text else result.answer.answer
+                    )
+                    response = AnswerResponse(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        content=combined_answer,
+                        markdown=combined_answer,
+                        sources=tuple(
+                            {
+                                "evidence_id": item.id,
+                                "type": "database",
+                                "executed_tables": list(item.executed_tables),
+                            }
+                            for item in result.evidence
+                            if item.id in cited_ids
+                        ),
+                        metadata={
+                            "pipeline": "v16_mixed" if concept_text else "evidence_v16",
+                            "terminal": result.terminal,
+                            "confidence": result.answer.confidence,
+                            "limitations": list(result.answer.limitations),
+                            "workflow": workflow_payload,
+                            "route": v16_decision.model_dump(mode="json"),
+                            "route_resolution": v16_route_resolution,
+                        },
+                    )
+                    yield {"type": "content", "content": combined_answer}
+                yield {"type": "result", "data": response}
+                return
+            except V16WorkflowError as exc:
+                log.exception("[ai_service] v16 evidence workflow failed")
+                if exc.checkpoint_state is not None:
+                    SESSION_STORE.save(session_key, exc.checkpoint_state)
+                err = ErrorResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    code=exc.failure.code,
+                    message=exc.failure.message,
+                    retryable=exc.failure.stage in {"capacity", "tool"},
+                    metadata={"pipeline": "evidence_v16", "failure": exc.failure.model_dump(mode="json")},
+                )
+                yield {"type": "result", "data": err}
+                return
+            except Exception as exc:
+                log.exception("[ai_service] v16 evidence workflow failed")
+                err = ErrorResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    code="V16_EVIDENCE_WORKFLOW_FAILED",
+                    message="The v16 evidence workflow could not complete this request.",
+                    retryable=True,
+                    metadata={"pipeline": "evidence_v16", "reason": str(exc)[:300]},
+                )
+                yield {"type": "result", "data": err}
+                return
+
+    if ASSISTANT_V15_ENABLED and not plan_only:
+        yield {"type": "status", "status": "Planning evidence retrieval", "detail": "Using the v15 evidence workflow."}
+        try:
+            result = EvidenceWorkflow().run(query, request_id=request_id)
+            for item in result.evidence:
+                yield {
+                    "type": "tool",
+                    "tool": item.tool,
+                    "subplan_id": item.tool_request_id,
+                    "summary": item.summary,
+                }
+            if result.terminal == "clarification":
+                response = ClarificationResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    message=result.answer.clarification_question or result.answer.answer,
+                    metadata={"pipeline": "evidence_v15", "workflow": result.model_dump(mode="json")},
+                )
+            else:
+                response = AnswerResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    content=result.answer.answer,
+                    markdown=result.answer.answer,
+                    sources=tuple(
+                        {
+                            "evidence_id": item.id,
+                            "type": item.source.type,
+                            "tables": list(item.source.tables),
+                            "columns": list(item.source.columns),
+                            "references": list(item.source.references),
+                        }
+                        for item in result.evidence
+                        if item.id in set(result.answer.used_evidence_ids)
+                    ),
+                    metadata={
+                        "pipeline": "evidence_v15",
+                        "terminal": result.terminal,
+                        "confidence": result.answer.confidence,
+                        "limitations": list(result.answer.limitations),
+                        "workflow": result.model_dump(mode="json"),
+                    },
+                )
+                yield {"type": "content", "content": result.answer.answer}
+            yield {"type": "result", "data": response}
+            return
+        except Exception as exc:
+            log.exception("[ai_service] v15 evidence workflow failed")
+            err = ErrorResponse(
+                contract_version="2.0",
+                request_id=request_id,
+                code="EVIDENCE_WORKFLOW_FAILED",
+                message="The evidence workflow could not complete this request.",
+                retryable=True,
+                metadata={"pipeline": "evidence_v15", "reason": str(exc)[:300]},
+            )
+            yield {"type": "result", "data": err}
+            return
 
     yield {"type": "status", "status": "Analyzing question", "detail": "Checking intent and preparing retrieval."}
 
@@ -349,6 +768,8 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id
 
             retrieval_start = time.perf_counter()
             hints = retriever.extract_hints(query)
+            if not isinstance(hints, dict):
+                hints = {}
             context = retriever.retrieve(query, help_intent, hints)
             _record_timing(timings, "retrieval", retrieval_start)
             if not isinstance(context, dict):
@@ -359,6 +780,17 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id
                 llm_start = time.perf_counter()
                 text = call_answer_llm(query, context)
                 _record_timing(timings, "llm", llm_start)
+            except AssistantCapacityError as exc:
+                err = ErrorResponse(
+                    contract_version="2.0",
+                    request_id=request_id,
+                    code=exc.code,
+                    message=exc.message,
+                    retryable=exc.retryable,
+                    metadata={"failure_category": "llm_failure", **dict(exc.metadata)},
+                )
+                yield {"type": "result", "data": err}
+                return
             except Exception as exc:
                 text = f"I could not generate a help answer right now. ({str(exc)[:100]})"
 
@@ -384,6 +816,16 @@ def run_ai_pipeline(messages, session_key="default", plan_only=False, request_id
         ):
             yield event
 
+    except AssistantCapacityError as exc:
+        err = ErrorResponse(
+            contract_version="2.0",
+            request_id=request_id,
+            code=exc.code,
+            message=exc.message,
+            retryable=exc.retryable,
+            metadata={"failure_category": "capacity_failure" if exc.code.startswith("QUEUE_") else "llm_failure", **dict(exc.metadata)},
+        )
+        yield {"type": "result", "data": err}
     except ValidationError as exc:
         err = ErrorResponse(contract_version="2.0", request_id=request_id, code="INVALID_QUERY_PLAN", message=str(exc), retryable=False)
         yield {"type": "result", "data": err}
@@ -402,6 +844,8 @@ def _execute_single_task_stream(
     request_id = str(request_id or uuid4())
     route_start = time.perf_counter()
     hints = retriever.extract_hints(query)
+    if not isinstance(hints, dict):
+        hints = {}
     capability_decision = _capability_router.decide(query, hints)
     if forced_capability in {"database_query", "concept_answer"}:
         capability_decision.capability = forced_capability
@@ -410,34 +854,38 @@ def _execute_single_task_stream(
         hints.pop("capability_policy", None)
     intent = _intent_for_decision(capability_decision)
     _record_timing(timings, "route", route_start)
+    ctx = PipelineContext.from_hints(query, hints)
+    ctx.request_id = request_id
+    ctx.decision = capability_decision
+    ctx.route_prior = _capability_summary(capability_decision)
+    ctx.conversation_history = conversation_history or []
+    ctx.semantic_ir = _analytic_intent_resolver.resolve(query, hints)
+    hints["semantic_ir"] = ctx.semantic_ir
+    semantic_route = _semantic_route_name(ctx.semantic_ir, capability_decision.capability)
+    if forced_capability in {"database_query", "concept_answer"}:
+        semantic_route = forced_capability
 
-    # -- Non-database paths --
-    if capability_decision.capability in {"product_help"}:
-        yield {"type": "status", "status": "Generating answer", "detail": "Using domain knowledge to answer your question."}
-        retrieval_start = time.perf_counter()
-        hints["capability_decision"] = capability_decision
-        context = retriever.retrieve(query, intent, hints)
-        if capability_decision.capability == "product_help":
-            context["help_reference"] = load_help_reference()
-        _record_timing(timings, "retrieval", retrieval_start)
-        try:
-            llm_start = time.perf_counter()
-            text = call_answer_llm(query, context)
-            _record_timing(timings, "llm", llm_start)
-        except Exception as exc:
-            text = f"I could not generate an answer right now. ({str(exc)[:100]})"
-        response = AnswerResponse(
-            contract_version="2.0",
-            request_id=request_id,
-            content=text,
-            markdown=text,
-            metadata={"capability": capability_decision.capability, "tool": "assistant.answer_concept", "timings": dict(timings or {})},
-        )
-        yield {"type": "content", "content": text}
-        yield {"type": "result", "data": response}
+    # -- Semantic routes --
+    if semantic_route in {"product_help", "concept_answer"}:
+        yield from _answer_non_database_stream(query, capability_decision, retriever, hints, request_id, timings)
         return
 
-    if capability_decision.capability == "frontend_navigation":
+    if semantic_route == "lookup_schema":
+        _, executor, synthesizer, result_normalizer, *_ = _components()
+        yield from _schema_lookup_stream(
+            query,
+            ctx.semantic_ir,
+            retriever,
+            executor,
+            synthesizer,
+            request_id,
+            timings,
+            hints=hints,
+            conversation_history=conversation_history,
+        )
+        return
+
+    if semantic_route == "frontend_navigation":
         routes = capability_decision.tables or hints.get("table_hints", [])
         response = NavigationResponse(
             contract_version="2.0",
@@ -449,7 +897,7 @@ def _execute_single_task_stream(
         yield {"type": "result", "data": response}
         return
 
-    if capability_decision.capability == "ambiguous_capability":
+    if semantic_route == "ambiguous_capability" and not bool(getattr(ctx.semantic_ir, "requires_sql", False)):
         options = capability_clarification_options()
         _pending_store.set_open(session_key, original_query=query, ambiguous_slot="capability", candidates=[], clarification_type="capability", options=options, resume_strategy="forced_capability", pending_slot="capability", continuation_context={"reason_code": "ambiguous_capability"})
         response = ClarificationResponse(
@@ -467,11 +915,6 @@ def _execute_single_task_stream(
 
     retrieval_start = time.perf_counter()
     hints["capability_decision"] = capability_decision
-    ctx = PipelineContext.from_hints(query, hints)
-    ctx.request_id = request_id
-    ctx.decision = capability_decision
-    ctx.route_prior = _capability_summary(capability_decision)
-    ctx.conversation_history = conversation_history or []
 
     try:
         bound = _slot_binder.bind(query, hints)
@@ -560,7 +1003,18 @@ def _execute_single_task_stream(
     if empty_response:
         yield {"type": "status", "status": "No results found", "detail": "Returning an explicit empty result."}
         ctx.response = empty_response.model_copy(
-            update={"metadata": {**empty_response.metadata, "timings": dict(timings or {})}}
+            update={
+                "metadata": {
+                    **empty_response.metadata,
+                    "timings": dict(timings or {}),
+                    "plan_generation": dict(getattr(ctx, "plan_generation_trace", None) or {}),
+                    "pipeline_trace": {
+                        "last_stage": "empty_result_recovery",
+                        "execution_status": "empty_result",
+                        "plan_summary": _plan_summary_from_plan(ctx.validated_plan),
+                    },
+                }
+            }
         )
         yield {"type": "content", "content": ctx.response.markdown}
         yield {"type": "result", "data": ctx.response}
@@ -646,11 +1100,17 @@ def _run_request_planning(
     ctx.llm_plan = None
     ctx.validated_plan = None
     ctx.validation_errors = list(getattr(ctx, "validation_errors", None) or getattr(result, "contract_errors", None) or [])
-    ctx.plan_generation_trace = {
-        **dict(getattr(ctx, "plan_generation_trace", None) or {}),
-        "planner_source": getattr(result, "planner_source", "llm_tool_plan_v1"),
-        "failure_reason": failure,
-    }
+    trace = dict(getattr(ctx, "plan_generation_trace", None) or {})
+    trace.update(
+        {
+            "planner_source": getattr(result, "planner_source", trace.get("planner_source", "llm_tool_plan_v1")),
+            "failure_reason": failure,
+            "contract_errors": list(getattr(result, "contract_errors", None) or []),
+            "regeneration_attempted": bool(trace.get("regeneration_attempted")),
+            "guard_results": list(trace.get("guard_results") or []),
+        }
+    )
+    ctx.plan_generation_trace = trace
 
 
 def _execute_planned_multi_task(
@@ -669,7 +1129,7 @@ def _execute_planned_multi_task(
         return None
 
     global _plan_graph_executor
-    _plan_graph_executor = _plan_graph_executor or PlanGraphExecutor(executor, max_workers=4)
+    _plan_graph_executor = _plan_graph_executor or PlanGraphExecutor(executor, max_workers=get_plan_graph_max_workers())
 
     db_start = time.perf_counter()
     graph_results = _plan_graph_executor.execute(subplans)

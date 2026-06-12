@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 import time
@@ -21,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from services.contracts import ToolFailure, ToolSuccess, TrustedSlots, fingerprint  # noqa: E402
 from services.contracts.plan import SubplanProposal  # noqa: E402
 from services.empty_result_recovery import EmptyResultRecovery  # noqa: E402
+from services.filter_contract import missing_filters  # noqa: E402
 from services.hybrid_retriever import HybridRetriever  # noqa: E402
 from services.plan_graph_executor import PlanGraphExecutor  # noqa: E402
 from services.response_synthesizer import ResponseSynthesizer  # noqa: E402
@@ -46,6 +48,106 @@ FORMAL_TOOLS = {
 LEGACY_TOOLS = {"sql_query", "answer", "open_table", "clarify", "query_database", "navigate"}
 ENTRIES = {"component", "http_sse", "fault_harness", "full_pipeline"}
 SUBPLAN_ADAPTER = TypeAdapter(SubplanProposal)
+PROFILE_ENTRIES = {
+    "smoke": {"component", "fault_harness"},
+    "standard": {"component", "fault_harness", "http_sse"},
+    "stress": set(ENTRIES),
+}
+TEST_RUNNER_HEADER = {"X-Assistant-Test-Run": "v14"}
+
+
+def _log_case_start(case: dict) -> None:
+    print(f"[V14] start {case['id']}", flush=True)
+
+
+def _report_payload(results: list[dict]) -> dict:
+    return {"summary": summarize(results), "results": results}
+
+
+def _checkpoint_path(output: Path | None) -> Path | None:
+    if not output:
+        return None
+    return output.with_suffix(output.suffix + ".jsonl")
+
+
+def _load_checkpoint(checkpoint: Path | None) -> list[dict]:
+    if not checkpoint or not checkpoint.exists():
+        return []
+    results: list[dict] = []
+    for line in checkpoint.read_text(encoding="utf-8").splitlines():
+        item = line.strip()
+        if not item:
+            continue
+        try:
+            results.append(json.loads(item))
+        except json.JSONDecodeError:
+            break
+    return results
+
+
+def _append_checkpoint(checkpoint: Path | None, result: dict) -> None:
+    if not checkpoint:
+        return
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    line = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+    with checkpoint.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(line + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def _result_key(result: dict) -> str:
+    return str(result.get("run_key") or result.get("id") or "")
+
+
+def _failure_category(result: dict) -> str:
+    if result.get("ok"):
+        return "passed"
+    if result.get("skipped"):
+        return "skipped"
+    response_metadata = result.get("response_metadata") if isinstance(result.get("response_metadata"), dict) else {}
+    plan_generation = result.get("plan_generation") if isinstance(result.get("plan_generation"), dict) else {}
+    stream_error = str(result.get("stream_error") or "")
+    failure_reason = str(result.get("failure_reason") or response_metadata.get("failure_reason") or response_metadata.get("reason") or "")
+    code = str(result.get("error") or "")
+    combined = " ".join(
+        part for part in (
+            code,
+            stream_error,
+            failure_reason,
+            str(response_metadata.get("code") or ""),
+            str(response_metadata.get("error_code") or ""),
+            str(result.get("kind") or ""),
+        )
+        if part
+    ).lower()
+    if response_metadata.get("failure_category"):
+        return str(response_metadata.get("failure_category"))
+    if any(token in combined for token in ("too many requests", "429", "queue_full", "queue_timeout", "admission_rejected", "capacity_failure")):
+        return "capacity_failure"
+    if any(token in combined for token in ("llm_capacity_timeout", "planner", "adapter_error")) and "validation_error" not in combined:
+        if "llm_capacity_timeout" in combined or "llm failure" in combined:
+            return "llm_failure"
+    if code == "VALIDATION_ERROR" or "validation_error" in combined or plan_generation.get("contract_errors"):
+        return "planner_validation_failure"
+    if "timeout" in combined or "timed out" in combined:
+        return "stream_failure"
+    if result.get("final_response_seen") and not result.get("ok"):
+        return "accuracy_failure"
+    return "stream_failure" if not result.get("final_response_seen") else "accuracy_failure"
+
+
+def _write_report(output: Path | None, results: list[dict]) -> None:
+    if not output:
+        return
+    output.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = output.with_name(output.name + ".tmp")
+    payload = json.dumps(_report_payload(results), ensure_ascii=False, indent=2)
+    tmp_path.write_text(payload + "\n", encoding="utf-8")
+    try:
+        tmp_path.replace(output)
+    except PermissionError:
+        output.write_text(payload + "\n", encoding="utf-8")
 
 
 def load_cases(path: Path = CASES_PATH) -> list[dict]:
@@ -105,6 +207,81 @@ def _response_tools(response: dict) -> set[str]:
         if isinstance(item, dict) and item.get("tool"):
             tools.add(str(item["tool"]))
     return tools
+
+
+def _data_tools(tools: set[str]) -> set[str]:
+    return {tool for tool in tools if tool.startswith("data.")}
+
+
+def _allows_empty_result(case: dict) -> bool:
+    assertions = {str(item) for item in case.get("assertions") or []}
+    target_seams = {str(item) for item in case.get("target_seams") or []}
+    fault = case.get("fault_injection") if isinstance(case.get("fault_injection"), dict) else {}
+    return (
+        "outcome=grounded_empty_response" in assertions
+        or "empty_result_recovery" in target_seams
+        or fault.get("component") == "empty_result_recovery"
+    )
+
+
+def _collect_filters_from_plan_generation(plan_generation: dict) -> list[dict]:
+    filters: list[dict] = []
+
+    def collect_input(input_obj):
+        if isinstance(input_obj, dict):
+            filters.extend(item for item in input_obj.get("filters") or [] if isinstance(item, dict))
+
+    def collect_subplans(items):
+        for item in items or []:
+            if not isinstance(item, dict):
+                continue
+            subplan = item.get("subplan") if isinstance(item.get("subplan"), dict) else item
+            collect_input(subplan.get("input") if isinstance(subplan, dict) else None)
+
+    collect_subplans(plan_generation.get("subplans"))
+    collect_subplans(plan_generation.get("validated_subplans"))
+    for item in plan_generation.get("guard_results") or []:
+        if not isinstance(item, dict):
+            continue
+        coverage = item.get("bounded_slot_coverage")
+        if isinstance(coverage, dict):
+            filters.extend(expected for expected in coverage.get("missing_slots") or [] if isinstance(expected, dict))
+    return filters
+
+
+def _collect_response_filters(response_metadata: dict, plan_generation: dict) -> list[dict]:
+    filters = _collect_filters_from_plan_generation(plan_generation)
+    pipeline_trace = response_metadata.get("pipeline_trace") if isinstance(response_metadata.get("pipeline_trace"), dict) else {}
+    summary = pipeline_trace.get("plan_summary") if isinstance(pipeline_trace.get("plan_summary"), dict) else {}
+    filters.extend(item for item in summary.get("filters") or [] if isinstance(item, dict))
+    plan_summary = response_metadata.get("plan_summary") if isinstance(response_metadata.get("plan_summary"), dict) else {}
+    filters.extend(item for item in plan_summary.get("filters") or [] if isinstance(item, dict))
+    return filters
+
+
+def _expectation_failures(case: dict, response: dict, actual_tools: set[str]) -> tuple[list[str], list[dict]]:
+    expected = case.get("expected") or {}
+    expected_tools = set(expected.get("tools") or [])
+    expected_filters = [dict(item) for item in expected.get("filters") or [] if isinstance(item, dict)]
+    response_metadata = response.get("metadata") if isinstance(response.get("metadata"), dict) else {}
+    plan_generation = response_metadata.get("plan_generation") if isinstance(response_metadata.get("plan_generation"), dict) else {}
+    actual_filters = _collect_response_filters(response_metadata, plan_generation)
+    failures: list[str] = []
+
+    if response_metadata.get("empty_result_recovery") and not _allows_empty_result(case):
+        failures.append("unexpected_empty_result_recovery")
+
+    if _data_tools(expected_tools) and not plan_generation:
+        failures.append("missing_plan_generation")
+
+    missing = missing_filters(expected_filters, actual_filters)
+    if missing:
+        failures.append("missing_expected_filters")
+
+    if expected_tools and not (actual_tools & expected_tools):
+        failures.append("missing_expected_tool")
+
+    return failures, actual_filters
 
 
 def _expected_plan(case: dict, *, mutation: dict | None = None) -> dict:
@@ -269,6 +446,7 @@ def _extract_pipeline_metrics(response: dict) -> dict:
 
 
 def run_sse_case(case: dict, base_url: str, timeout: float) -> dict:
+    _log_case_start(case)
     started = time.perf_counter()
     first_event_ms = None
     event_count = 0
@@ -284,6 +462,7 @@ def run_sse_case(case: dict, base_url: str, timeout: float) -> dict:
                 session_id=f"stress-{case['id'].lower()}",
                 base_url=base_url,
                 timeout=timeout,
+                headers=TEST_RUNNER_HEADER,
             ):
                 event_count += 1
                 if first_event_ms is None:
@@ -295,6 +474,7 @@ def run_sse_case(case: dict, base_url: str, timeout: float) -> dict:
                     final_response_seen = True
                     failure = event.get("payload") or {}
                     stream_error = str(failure.get("message") or "stream_error")
+                    details = failure.get("details") if isinstance(failure.get("details"), dict) else {}
                     response = {
                         "contract_version": "2.0",
                         "request_id": event.get("request_id"),
@@ -302,6 +482,7 @@ def run_sse_case(case: dict, base_url: str, timeout: float) -> dict:
                         "code": failure.get("code"),
                         "message": stream_error,
                         "retryable": bool(failure.get("retryable")),
+                        "metadata": details,
                     }
         except Exception as exc:
             stream_error = str(exc)[:300]
@@ -311,11 +492,16 @@ def run_sse_case(case: dict, base_url: str, timeout: float) -> dict:
     actual_tools = _response_tools(response)
     expected_tools = set(case["expected"]["tools"])
     forbidden = actual_tools & LEGACY_TOOLS
-    ok = not forbidden and (not expected_tools or bool(actual_tools & expected_tools))
     metrics = _extract_pipeline_metrics(response)
+    response_metadata = response.get("metadata") if isinstance(response.get("metadata"), dict) else {}
+    plan_generation = response_metadata.get("plan_generation") if isinstance(response_metadata.get("plan_generation"), dict) else {}
+    expectation_failures, actual_filters = _expectation_failures(case, response, actual_tools)
+    ok = not forbidden and not expectation_failures
+    final_ok = ok and final_response_seen and not stream_error
     return {
         "id": case["id"],
-        "ok": ok and final_response_seen and not stream_error,
+        "run_key": str(case.get("run_key") or case["id"]),
+        "ok": final_ok,
         "elapsed_ms": round(elapsed_ms, 2),
         "total_ms": round(elapsed_ms, 2),
         "first_event_ms": round(first_event_ms, 2) if first_event_ms is not None else None,
@@ -325,16 +511,46 @@ def run_sse_case(case: dict, base_url: str, timeout: float) -> dict:
         "timeout": "timeout" in stream_error.lower() or "timed out" in stream_error.lower(),
         "expected_tools": sorted(expected_tools),
         "actual_tools": sorted(actual_tools),
+        "expected_filters": list(case.get("expected", {}).get("filters") or []),
+        "actual_filters": actual_filters,
+        "expectation_failures": expectation_failures,
         "regeneration_attempted": metrics["regeneration_attempted"],
         "plan_type": metrics["plan_type"],
         "contract_errors": metrics["contract_errors"],
         "timings_ms": metrics["timings_ms"],
+        "failure_reason": str(response_metadata.get("failure_reason") or response_metadata.get("reason") or ""),
+        "plan_generation": plan_generation,
+        "response_metadata": response_metadata,
+        "failure_category": _failure_category({
+            "skipped": False,
+            "ok": final_ok,
+            "stream_error": stream_error,
+            "final_response_seen": final_response_seen,
+            "error": response.get("code"),
+            "kind": response.get("kind"),
+            "failure_reason": str(response_metadata.get("failure_reason") or response_metadata.get("reason") or ""),
+            "plan_generation": plan_generation,
+            "response_metadata": response_metadata,
+        }),
         "kind": response.get("kind"),
         "error": response.get("code"),
     }
 
 
+def run_sse_cases(cases: list[dict], base_url: str, timeout: float, workers: int, on_result=None) -> list[dict]:
+    results: list[dict] = []
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        futures = [pool.submit(run_sse_case, case, base_url, timeout) for case in cases]
+        for future in as_completed(futures):
+            result = future.result()
+            results.append(result)
+            if on_result:
+                on_result(result)
+    return results
+
+
 def run_component_case(case: dict) -> dict:
+    _log_case_start(case)
     registry = ToolRegistry()
     expected_tools = case["expected"]["tools"]
     unknown = [tool for tool in expected_tools if registry.get(tool) is None]
@@ -351,6 +567,7 @@ def run_component_case(case: dict) -> dict:
         ok = ok and (rejected_mutation or registry.get(mutation_tool) is not None)
     return {
         "id": case["id"],
+        "run_key": str(case.get("run_key") or case["id"]),
         "ok": ok,
         "unknown_tools": unknown,
         "mutation_rejected": bool(rejected_mutation),
@@ -359,11 +576,12 @@ def run_component_case(case: dict) -> dict:
 
 
 def run_fault_case(case: dict, enabled: bool) -> dict:
+    _log_case_start(case)
     injection = case.get("fault_injection") or {}
     component = injection.get("component")
     mutation = injection.get("mutation")
     if not enabled:
-        return {"id": case["id"], "ok": True, "skipped": True, "reason": "pass --enable-faults"}
+        return {"id": case["id"], "run_key": str(case.get("run_key") or case["id"]), "ok": True, "skipped": True, "reason": "pass --enable-faults"}
     supported = bool(component and mutation)
     seam = _run_guard_sql_seam(case, component=component, mutation=mutation) if supported else {}
     guard_errors = seam.get("guard_errors") if isinstance(seam.get("guard_errors"), dict) else {}
@@ -377,6 +595,7 @@ def run_fault_case(case: dict, enabled: bool) -> dict:
     )
     return {
         "id": case["id"],
+        "run_key": str(case.get("run_key") or case["id"]),
         "ok": supported and observable,
         "fault_component": component,
         "fault_mutation": mutation,
@@ -469,7 +688,15 @@ def _run_real_fault(case: dict, component: str, mutation) -> dict:
     return {"observed": False, "execution": component}
 
 
-def run_performance(cases: list[dict], base_url: str, timeout: float, workers: int, repetitions: int) -> list[dict]:
+def run_performance(
+    cases: list[dict],
+    base_url: str,
+    timeout: float,
+    workers: int,
+    repetitions: int,
+    completed_keys: set[str] | None = None,
+    on_result=None,
+) -> list[dict]:
     jobs = []
     max_workers = workers
     for case in cases:
@@ -477,12 +704,20 @@ def run_performance(cases: list[dict], base_url: str, timeout: float, workers: i
         case_repetitions = int(perf.get("repetitions") or repetitions)
         case_workers = int(perf.get("concurrency") or workers)
         max_workers = max(max_workers, case_workers)
-        jobs.extend(case for _ in range(max(1, case_repetitions)))
+        for repeat_index in range(max(1, case_repetitions)):
+            job = dict(case)
+            job["run_key"] = f"{case['id']}#perf#{repeat_index + 1}"
+            if completed_keys and job["run_key"] in completed_keys:
+                continue
+            jobs.append(job)
     results: list[dict] = []
     with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
         futures = [pool.submit(run_sse_case, case, base_url, timeout) for case in jobs]
         for future in as_completed(futures):
-            results.append(future.result())
+            result = future.result()
+            results.append(result)
+            if on_result:
+                on_result(result)
     return results
 
 
@@ -511,11 +746,20 @@ def summarize(results: list[dict]) -> dict:
     total = len(results)
     failed = sum(not bool(item.get("ok")) for item in results)
     stream_results = [item for item in results if "final_response_seen" in item]
+    categories = {}
+    for item in results:
+        if item.get("ok") or item.get("skipped"):
+            continue
+        category = str(item.get("failure_category") or _failure_category(item))
+        if category == "passed":
+            continue
+        categories[category] = categories.get(category, 0) + 1
     return {
         "total": total,
         "passed": sum(bool(item.get("ok")) for item in results),
         "failed": failed,
         "skipped": sum(bool(item.get("skipped")) for item in results),
+        "completion_rate": round(sum(bool(item.get("final_response_seen")) and not item.get("skipped") for item in results) / total, 4) if total else 0.0,
         "mean_ms": round(statistics.fmean(latencies), 2) if latencies else 0.0,
         "p50_ms": round(percentile(latencies, 0.50), 2),
         "p95_ms": round(percentile(latencies, 0.95), 2),
@@ -527,6 +771,11 @@ def summarize(results: list[dict]) -> dict:
         "error_rate": round(failed / total, 4) if total else 0.0,
         "hang_rate": round(sum(not item.get("final_response_seen") and not item.get("skipped") for item in stream_results) / len(stream_results), 4) if stream_results else 0.0,
         "regen_rate": round(sum(bool(item.get("regeneration_attempted")) for item in results) / total, 4) if total else 0.0,
+        "failure_categories": categories,
+        "capacity_error_rate": round(categories.get("capacity_failure", 0) / total, 4) if total else 0.0,
+        "llm_error_rate": round(categories.get("llm_failure", 0) / total, 4) if total else 0.0,
+        "planner_error_rate": round(categories.get("planner_validation_failure", 0) / total, 4) if total else 0.0,
+        "accuracy_pass_rate": round(sum(bool(item.get("ok")) for item in results) / total, 4) if total else 0.0,
     }
 
 
@@ -534,11 +783,12 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cases", type=Path, default=CASES_PATH)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--profile", choices=sorted(PROFILE_ENTRIES))
     parser.add_argument("--entry", choices=sorted(ENTRIES))
     parser.add_argument("--case-id", action="append", default=[])
     parser.add_argument("--base-url", default="http://localhost:5000")
     parser.add_argument("--timeout", type=float, default=30.0)
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--enable-faults", action="store_true")
     parser.add_argument("--output", type=Path)
@@ -557,25 +807,47 @@ def main() -> int:
         case
         for case in cases
         if (not args.entry or case["entry"] == args.entry)
+        and (not args.profile or case["entry"] in PROFILE_ENTRIES[args.profile])
         and (not args.case_id or case["id"] in args.case_id)
     ]
-    results: list[dict] = []
+    checkpoint = _checkpoint_path(args.output)
+    results: list[dict] = _load_checkpoint(checkpoint)
+    completed_keys = {_result_key(item) for item in results if _result_key(item)}
+    if completed_keys:
+        selected = [case for case in selected if str(case.get("id")) not in completed_keys]
     component = [case for case in selected if case["entry"] == "component"]
     faults = [case for case in selected if case["entry"] == "fault_harness"]
     sse = [case for case in selected if case["entry"] == "http_sse"]
     performance = [case for case in selected if case["entry"] == "full_pipeline"]
-    results.extend(run_component_case(case) for case in component)
-    results.extend(run_fault_case(case, args.enable_faults) for case in faults)
-    results.extend(run_sse_case(case, args.base_url, args.timeout) for case in sse)
-    results.extend(
-        run_performance(performance, args.base_url, args.timeout, args.workers, args.repetitions)
-    )
-    report = {"summary": summarize(results), "results": results}
-    text = json.dumps(report, ensure_ascii=False, indent=2)
+    def persist(result: dict | None = None) -> None:
+        if result is not None:
+            _append_checkpoint(checkpoint, result)
+        _write_report(args.output, results)
+    def append_result(result: dict) -> None:
+        results.append(result)
+        persist(result)
+
+    for case in component:
+        append_result(run_component_case(case))
+    for case in faults:
+        append_result(run_fault_case(case, args.enable_faults))
+    if sse:
+        run_sse_cases(sse, args.base_url, args.timeout, args.workers, on_result=append_result)
+    if performance:
+        run_performance(
+            performance,
+            args.base_url,
+            args.timeout,
+            args.workers,
+            args.repetitions,
+            completed_keys=completed_keys,
+            on_result=append_result,
+        )
+    report = _report_payload(results)
+    final_text = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(text + "\n", encoding="utf-8")
-    print(text)
+        _write_report(args.output, results)
+    print(final_text)
     return 0 if report["summary"]["failed"] == 0 else 1
 
 

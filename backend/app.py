@@ -51,9 +51,12 @@ if __name__ == '__main__':
     # In local Flask runs there is no supervisor-managed worker, so we start one
     # in-process. With the Werkzeug reloader enabled, only the reloader child
     # should own the worker thread.
-    if os.environ.get('WERKZEUG_RUN_MAIN') == 'true' or os.environ.get('WERKZEUG_RUN_MAIN') is None:
+    app_env = os.getenv('APP_ENV', os.getenv('FLASK_ENV', 'development')).strip().lower()
+    debug_enabled = os.getenv('FLASK_DEBUG', '0').strip().lower() in {'1', 'true', 'yes', 'on'} or app_env in {'development', 'dev'}
+    if not debug_enabled or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
         start_ai_article_search_workers()
 
     host = os.getenv('BACKEND_HOST', '127.0.0.1')
     port = int(os.getenv('BACKEND_PORT', '5001'))
-    app.run(debug=True, host=host, port=port, use_reloader=False)
+    print(f"[INFO] backend starting | env={app_env} | debug={debug_enabled} | reload={debug_enabled}")
+    app.run(debug=debug_enabled, host=host, port=port, use_reloader=debug_enabled)

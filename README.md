@@ -29,7 +29,7 @@ quasar dev
 cd backend
 docker compose up -d
 ```
-This loads `docker-compose.override.yml` automatically, switches the backend to Flask dev mode, and mounts local source code so most Python edits take effect without `--build`.
+This loads `docker-compose.override.yml` automatically, switches the backend to Flask dev mode, and mounts local source code so Python edits take effect without rebuilding the image. If you change `Dockerfile` or `requirements.txt`, run `docker compose up -d --build` once.
 
 ### Lint the files
 ```bash

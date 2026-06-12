@@ -1,0 +1,358 @@
+{
+  "version": "v16.5-v1",
+  "generated_at": "2026-06-13",
+  "architecture": "independent_llm_led_evidence_tools",
+  "case_count": 30,
+  "runner_requirements": {
+    "purpose": "accuracy_only",
+    "capacity_stress": false,
+    "workers": [2, 4],
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true,
+    "print_completed_case_id": true,
+    "required_stage_timings": ["route_ms", "planner_ms", "gate_ms", "tool_ms", "judge_ms", "derive_ms", "composer_ms", "total_ms"]
+  },
+  "common_forbidden": {
+    "v14_tools": ["data.query_records", "data.aggregate_records", "data.compare_records", "data.lookup_schema", "ui.open_table", "assistant.summarize_results"],
+    "v15_tools": ["structured_query_readonly", "structured_aggregate_readonly", "structured_compare_readonly", "sample_rows"],
+    "behaviors": ["direct_llm_sql", "planner_real_table_name", "planner_real_column_name", "auto_value_injection", "same_round_dependency", "uncited_composer_claim"]
+  },
+  "groups": {
+    "B value_normalization": 5,
+    "C precise_db_tools": 5,
+    "D text_field_search_limited": 5,
+    "E effect_numeric_extract": 5,
+    "F tool_scheduling_protocol": 10
+  },
+  "cases": [
+    {
+      "id": "V16-5-B-001",
+      "group": "B value_normalization",
+      "question": "小菜蛾里最常见的靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "top_values"],
+        "assertions": ["natural_language_value_requires_search", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-B-002",
+      "group": "B value_normalization",
+      "question": "在 Plutella xylostella 的记录里，vATPase 相关条目多不多？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["gene_value_search", "count_by_field_value", "count_records"],
+        "assertions": ["synonym_or_family_candidates_allowed_with_in"]
+      }
+    },
+    {
+      "id": "V16-5-B-003",
+      "group": "B value_normalization",
+      "question": "beet armyworm 的记录里，常见靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "top_values"],
+        "assertions": ["common_name_requires_value_search", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-B-004",
+      "group": "B value_normalization",
+      "question": "我想看小菜蛾里 RNA type 是 dsRNA 的记录。",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["rows_by_filters"],
+        "forbidden_tools": ["enum_value_search"],
+        "assertions": ["canonical_enum_can_skip_search"]
+      }
+    },
+    {
+      "id": "V16-5-B-005",
+      "group": "B value_normalization",
+      "question": "Tuta absoluta 的记录里，哪些 RNAi 效果标签最常出现？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["top_values"],
+        "assertions": ["enum_value_normalization"]
+      }
+    },
+    {
+      "id": "V16-5-C-001",
+      "group": "C precise_db_tools",
+      "question": "Plutella xylostella 相关记录大概有多少条？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["count_by_field_value", "count_records"],
+        "assertions": ["count_tool_used", "canonical_literal_can_skip_value_search"]
+      }
+    },
+    {
+      "id": "V16-5-C-002",
+      "group": "C precise_db_tools",
+      "question": "小菜蛾里最常见的靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["top_values"],
+        "assertions": ["rank_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-C-003",
+      "group": "C precise_db_tools",
+      "question": "高 knockdown 效率的记录里，最常配什么 delivery material？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["field_pair_counts"],
+        "assertions": ["pair_count_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-C-004",
+      "group": "C precise_db_tools",
+      "question": "Plutella xylostella 和 Tuta absoluta 的 gene type 分布有什么差别？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["compare_distribution_between_scopes"],
+        "assertions": ["compare_distribution_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-C-005",
+      "group": "C precise_db_tools",
+      "question": "哪些字段在 phenotype effect 相关记录里覆盖得比较完整？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["field_presence_summary"],
+        "assertions": ["field_presence_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-D-001",
+      "group": "D text_field_search_limited",
+      "question": "在 Phenotypic Result 里，哪些记录提到了 LC50 或 LC90？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient", "clarification"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_allowed_explicit", "text_search_has_field"]
+      }
+    },
+    {
+      "id": "V16-5-D-002",
+      "group": "D text_field_search_limited",
+      "question": "Reference 里有没有提到 resistance 的记录？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_reference_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-D-003",
+      "group": "D text_field_search_limited",
+      "question": "Notes 字段里能搜到 field trial 的条目吗？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_notes_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-D-004",
+      "group": "D text_field_search_limited",
+      "question": "Relative mRNA Level 这栏里，哪些记录写了 reduced by？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["relative_mrna_text_search_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-D-005",
+      "group": "D text_field_search_limited",
+      "question": "Dosage 字段里，哪些记录提到了 ng per larva？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["dosage_text_search_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-E-001",
+      "group": "E effect_numeric_extract",
+      "question": "Plutella xylostella 的记录里，有哪些 knockdown 百分比是明确写出来的？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract"],
+        "assertions": ["effect_numeric_tool_used", "knockdown_percent_parse"]
+      }
+    },
+    {
+      "id": "V16-5-E-002",
+      "group": "E effect_numeric_extract",
+      "question": "Tuta absoluta 相关记录里，有没有 LC50 数值？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract"],
+        "assertions": ["effect_numeric_tool_used", "lc50_parse"]
+      }
+    },
+    {
+      "id": "V16-5-E-003",
+      "group": "E effect_numeric_extract",
+      "question": "这些 RNAi 记录里，哪些地方写了 mortality 的百分比变化？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract"],
+        "assertions": ["effect_numeric_tool_used", "mortality_percent_parse"]
+      }
+    },
+    {
+      "id": "V16-5-E-004",
+      "group": "E effect_numeric_extract",
+      "question": "能不能把 mRNA fold-change 的数值结果提出来？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract"],
+        "assertions": ["effect_numeric_tool_used", "fold_change_parse"]
+      }
+    },
+    {
+      "id": "V16-5-E-005",
+      "group": "E effect_numeric_extract",
+      "question": "看一个像 PxJHE 这样的靶基因时，能抽出哪些数值型 effect 结果？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract"],
+        "assertions": ["effect_context_fields_returned", "effect_numeric_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-F-001",
+      "group": "F tool_scheduling_protocol",
+      "question": "For diamondback moth records, what are the most common target genes?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "top_values"],
+        "assertions": ["common_name_requires_value_search", "value_origin_required", "value_search_then_rank_then_effect"]
+      }
+    },
+    {
+      "id": "V16-5-F-002",
+      "group": "F tool_scheduling_protocol",
+      "question": "For a gene like PxJHE, can you extract the numeric RNAi effect results?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["gene_value_search", "effect_numeric_extract"],
+        "assertions": ["value_origin_required", "dependent_task_uses_evidence", "effect_numeric_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-F-003",
+      "group": "F tool_scheduling_protocol",
+      "question": "In beet armyworm records, which dosage entries mention ng per larva?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "text_field_search"],
+        "assertions": ["common_name_requires_value_search", "dosage_text_search_allowed", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-F-004",
+      "group": "F tool_scheduling_protocol",
+      "question": "Which RNAi records mention LC50 in their reported effect text?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_allowed_explicit", "text_search_has_field"]
+      }
+    },
+    {
+      "id": "V16-5-F-005",
+      "group": "F tool_scheduling_protocol",
+      "question": "For Plutella xylostella, give me the record count, the most common target genes, and a few matching records.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "assertions": ["count_tool_used", "rank_tool_used", "rows_filter_tool_used", "multi_tool_multitask"]
+      }
+    },
+    {
+      "id": "V16-5-F-006",
+      "group": "F tool_scheduling_protocol",
+      "question": "For Plutella xylostella, Tuta absoluta, Spodoptera exigua, Bemisia tabaci, Aphis gossypii, Nilaparvata lugens, Diaphorina citri, and Helicoverpa armigera, tell me how many records each has.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["count_by_field_value", "count_records"],
+        "assertions": ["count_tool_used", "multi_task_created", "tool_limit_respected"]
+      }
+    },
+    {
+      "id": "V16-5-F-007",
+      "group": "F tool_scheduling_protocol",
+      "question": "Compare the RNA type distribution between diamondback moth and tomato leafminer records.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["compare_distribution_between_scopes"],
+        "assertions": ["compare_distribution_tool_used", "value_origin_required", "dependent_task_uses_evidence"]
+      }
+    },
+    {
+      "id": "V16-5-F-008",
+      "group": "F tool_scheduling_protocol",
+      "question": "For beet armyworm records, which target genes are most often paired with each RNA type?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "field_pair_counts"],
+        "assertions": ["common_name_requires_value_search", "pair_count_tool_used", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-F-009",
+      "group": "F tool_scheduling_protocol",
+      "question": "For tomato leafminer, show the count, common RNA types, and numeric effect evidence if available.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "assertions": ["natural_language_value_requires_search", "count_tool_used", "rank_tool_used", "effect_numeric_tool_used", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-F-010",
+      "group": "F tool_scheduling_protocol",
+      "question": "Find records that mention reduced by in Relative mRNA Level, then extract the numeric effect values from those records if possible.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["text_field_search", "effect_numeric_extract"],
+        "assertions": ["relative_mrna_text_search_allowed", "effect_numeric_tool_used", "dependent_task_uses_evidence"]
+      }
+    }
+  ]
+}

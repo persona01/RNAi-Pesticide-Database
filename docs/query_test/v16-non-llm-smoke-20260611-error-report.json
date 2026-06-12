@@ -1,0 +1,35 @@
+{
+  "run_id": "v16-non-llm-smoke-20260611",
+  "environment_and_config": {
+    "runner": "python -m unittest backend.tests.test_evidence_workflow_v16_smoke -v",
+    "case_count": 16,
+    "passed": 15,
+    "failed": 1
+  },
+  "failures": [
+    {
+      "case_id": "test_15_session_evidence_ids_continue_across_turns",
+      "failed_stage": "test_expectation",
+      "expected": {
+        "judge_accepted_evidence_id": "s:e1"
+      },
+      "actual": {
+        "judge_accepted_evidence_id": "req:e1",
+        "workflow_evidence_id": "s:e1",
+        "exception_type": "V16WorkflowError",
+        "exception_message": "judge accepted unknown evidence"
+      },
+      "error_category": "test_expectation_failure",
+      "impact_and_policy_violation": "Session-stable evidence behavior was not disproven; scripted Judge fixture used request-scoped id instead of session-scoped id.",
+      "initial_hypotheses": [
+        "Smoke fixture retained pre-session evidence id format.",
+        "Workflow correctly generated session-stable id from SessionState.session_id."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay fixture with Judge accepting s:e1.",
+        "Assert first-turn SessionState.next_evidence_number and accepted evidence summary ids."
+      ],
+      "chain_modified_during_smoke": false
+    }
+  ]
+}

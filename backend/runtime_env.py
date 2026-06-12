@@ -44,6 +44,16 @@ def get_llm_runtime_settings() -> dict[str, str | bool]:
     }
 
 
+def get_plan_graph_max_workers(default: int = 2) -> int:
+    raw = os.getenv("PLAN_GRAPH_MAX_WORKERS", "").strip()
+    if not raw:
+        return max(1, int(default))
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return max(1, int(default))
+
+
 def is_production_runtime() -> bool:
     app_env = os.getenv("APP_ENV", os.getenv("FLASK_ENV", "development")).strip().lower()
     if app_env in {"prod", "production"}:

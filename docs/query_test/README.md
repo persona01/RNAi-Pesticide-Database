@@ -21,6 +21,11 @@ python backend\scripts\run_ai_assistant_stress_v14.py --entry http_sse --base-ur
 
 The runner supports `component`, `http_sse`, `fault_harness`, and `full_pipeline`
 entries. Use `--workers` and `--repetitions` for concurrent performance runs.
+Use `--profile smoke|standard|stress` to select tiered runs. The current
+stress tier is capped at 8 workers and is meant as a controlled capacity
+baseline, not a hard saturation run. When `--output` is set, the runner now
+appends a `*.jsonl` checkpoint alongside the final JSON report so interrupted
+runs keep partial results on disk and resume from them on the next invocation.
 
 ## Semantic-frame assets
 
@@ -37,6 +42,8 @@ pipeline.
 
 - `ai_assistant_new_arch_stress_cases_v14.json`: 128 Tool-Plan architecture cases.
 - `ai_assistant_index_chain_cases_v14_1.json`: 24 cache/index-chain cases covering missing, corrupt and stale caches, alias conflicts, gene pollution, table scope, schema evolution, and concurrent reads.
+- `ai_assistant_thinking_speed_cases_v15.json`: 35 thinking-speed cases covering fast routing, simple database lookup, aggregation, comparison, ambiguity handling, multi-turn continuation, and concurrent full-pipeline latency.
+- `ai_assistant_thinking_speed_plan_v15.md`: v15 speed-test metric definitions, case groups, and pass guidelines.
 - `backend/scripts/run_ai_assistant_stress_v14.py`: component, SSE, real fault injection, multi-turn, and case-level concurrency runner.
 - `backend/scripts/run_ai_assistant_index_chain_v14_1.py`: real cache-file and index implementation runner.
 

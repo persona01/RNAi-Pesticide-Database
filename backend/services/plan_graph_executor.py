@@ -37,7 +37,7 @@ class PlanGraphExecutionResult:
 
 
 class PlanGraphExecutor:
-    def __init__(self, executor=None, *, max_workers: int = 4):
+    def __init__(self, executor=None, *, max_workers: int = 2):
         self.executor = executor
         self.max_workers = max_workers
 

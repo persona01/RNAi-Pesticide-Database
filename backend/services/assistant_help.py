@@ -10,6 +10,7 @@ from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
 from .ai_indexes._common import normalize_text
 from .capability_router import _has_navigation_language
+from .assistant_runtime_guards import llm_gate
 from .deepseek_http_client import post_chat_completions
 
 
@@ -92,28 +93,29 @@ def call_answer_llm(query: str, context: dict) -> str:
     key, base, model = api_config()
     if not key:
         raise ValueError("API Key not configured.")
-    response = post_chat_completions(
-        base_url=base,
-        api_key=key,
-        payload={
-            "model": model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You answer conceptual questions about the RNAi pesticide database. "
-                        "Use the provided context and general domain knowledge. "
-                        "Return a concise Markdown answer. Do not mention internal planning or SQL."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": f"Question: {query}\n\nContext: {json.dumps(context, ensure_ascii=False)}",
-                },
-            ],
-            "temperature": 0.2,
-        },
-        timeout=LLM_REQUEST_TIMEOUT_SECONDS,
-    )
+    with llm_gate("answer", timeout_seconds=LLM_REQUEST_TIMEOUT_SECONDS):
+        response = post_chat_completions(
+            base_url=base,
+            api_key=key,
+            payload={
+                "model": model,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You answer conceptual questions about the RNAi pesticide database. "
+                            "Use the provided context and general domain knowledge. "
+                            "Return a concise Markdown answer. Do not mention internal planning or SQL."
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Question: {query}\n\nContext: {json.dumps(context, ensure_ascii=False)}",
+                    },
+                ],
+                "temperature": 0.2,
+            },
+            timeout=LLM_REQUEST_TIMEOUT_SECONDS,
+        )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip()

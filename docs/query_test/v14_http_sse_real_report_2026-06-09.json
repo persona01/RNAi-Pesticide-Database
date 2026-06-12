@@ -1,0 +1,1752 @@
+{
+  "summary": {
+    "total": 80,
+    "passed": 10,
+    "failed": 70,
+    "skipped": 0,
+    "mean_ms": 14969.13,
+    "p50_ms": 13924.79,
+    "p95_ms": 35433.76,
+    "first_event_p50_ms": 15.51,
+    "first_event_p95_ms": 32.08,
+    "llm_p95_ms": 2862.88,
+    "db_p95_ms": 0.0,
+    "synthesis_p95_ms": 0.0,
+    "error_rate": 0.875,
+    "hang_rate": 0.0,
+    "regen_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "V14-001",
+      "ok": false,
+      "elapsed_ms": 8663.31,
+      "total_ms": 8663.31,
+      "first_event_ms": 18.8,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-002",
+      "ok": true,
+      "elapsed_ms": 3775.22,
+      "total_ms": 3775.22,
+      "first_event_ms": 3.15,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [
+        "assistant.answer_concept"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {
+        "route": 432.17,
+        "retrieval": 476.25,
+        "db": 0.0,
+        "llm": 2862.88,
+        "synthesis": 0.0,
+        "followup_llm": 0.0,
+        "summary_llm": 0.0
+      },
+      "kind": "answer",
+      "error": null
+    },
+    {
+      "id": "V14-003",
+      "ok": true,
+      "elapsed_ms": 277.45,
+      "total_ms": 277.45,
+      "first_event_ms": 17.99,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "ui.open_table"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-004",
+      "ok": false,
+      "elapsed_ms": 8946.72,
+      "total_ms": 8946.72,
+      "first_event_ms": 19.72,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-005",
+      "ok": false,
+      "elapsed_ms": 17428.68,
+      "total_ms": 17428.68,
+      "first_event_ms": 15.8,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-006",
+      "ok": false,
+      "elapsed_ms": 18139.56,
+      "total_ms": 18139.56,
+      "first_event_ms": 12.29,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.compare_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-007",
+      "ok": false,
+      "elapsed_ms": 370.64,
+      "total_ms": 370.64,
+      "first_event_ms": 3.21,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "data.lookup_schema"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-008",
+      "ok": true,
+      "elapsed_ms": 1872.69,
+      "total_ms": 1872.69,
+      "first_event_ms": 16.18,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.clarify"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-009",
+      "ok": true,
+      "elapsed_ms": 2477.57,
+      "total_ms": 2477.57,
+      "first_event_ms": 12.15,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.clarify"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-010",
+      "ok": false,
+      "elapsed_ms": 3787.5,
+      "total_ms": 3787.5,
+      "first_event_ms": 2.15,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-011",
+      "ok": false,
+      "elapsed_ms": 15579.83,
+      "total_ms": 15579.83,
+      "first_event_ms": 12.3,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-012",
+      "ok": true,
+      "elapsed_ms": 383.35,
+      "total_ms": 383.35,
+      "first_event_ms": 3.83,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "ui.open_table"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-013",
+      "ok": false,
+      "elapsed_ms": 378.76,
+      "total_ms": 378.76,
+      "first_event_ms": 2.44,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-014",
+      "ok": false,
+      "elapsed_ms": 8558.34,
+      "total_ms": 8558.34,
+      "first_event_ms": 14.73,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-015",
+      "ok": false,
+      "elapsed_ms": 21504.77,
+      "total_ms": 21504.77,
+      "first_event_ms": 3.02,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-016",
+      "ok": false,
+      "elapsed_ms": 8709.21,
+      "total_ms": 8709.21,
+      "first_event_ms": 15.0,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-017",
+      "ok": false,
+      "elapsed_ms": 20127.66,
+      "total_ms": 20127.66,
+      "first_event_ms": 25.16,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-018",
+      "ok": false,
+      "elapsed_ms": 30093.63,
+      "total_ms": 30093.63,
+      "first_event_ms": 17.21,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-019",
+      "ok": false,
+      "elapsed_ms": 25414.23,
+      "total_ms": 25414.23,
+      "first_event_ms": 2.99,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-020",
+      "ok": false,
+      "elapsed_ms": 32275.88,
+      "total_ms": 32275.88,
+      "first_event_ms": 28.29,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-021",
+      "ok": false,
+      "elapsed_ms": 11759.57,
+      "total_ms": 11759.57,
+      "first_event_ms": 2.95,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-022",
+      "ok": false,
+      "elapsed_ms": 7728.07,
+      "total_ms": 7728.07,
+      "first_event_ms": 2.78,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-023",
+      "ok": false,
+      "elapsed_ms": 7879.07,
+      "total_ms": 7879.07,
+      "first_event_ms": 19.36,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-024",
+      "ok": false,
+      "elapsed_ms": 14187.98,
+      "total_ms": 14187.98,
+      "first_event_ms": 4.11,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-025",
+      "ok": false,
+      "elapsed_ms": 32572.92,
+      "total_ms": 32572.92,
+      "first_event_ms": 20.29,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-026",
+      "ok": false,
+      "elapsed_ms": 7149.38,
+      "total_ms": 7149.38,
+      "first_event_ms": 13.92,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.clarify"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-027",
+      "ok": false,
+      "elapsed_ms": 11713.99,
+      "total_ms": 11713.99,
+      "first_event_ms": 14.0,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-028",
+      "ok": false,
+      "elapsed_ms": 17816.94,
+      "total_ms": 17816.94,
+      "first_event_ms": 15.61,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-029",
+      "ok": false,
+      "elapsed_ms": 3928.7,
+      "total_ms": 3928.7,
+      "first_event_ms": 18.59,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-030",
+      "ok": false,
+      "elapsed_ms": 5254.45,
+      "total_ms": 5254.45,
+      "first_event_ms": 22.23,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-031",
+      "ok": false,
+      "elapsed_ms": 30799.03,
+      "total_ms": 30799.03,
+      "first_event_ms": 23.71,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-032",
+      "ok": false,
+      "elapsed_ms": 18699.34,
+      "total_ms": 18699.34,
+      "first_event_ms": 14.05,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-033",
+      "ok": false,
+      "elapsed_ms": 9644.34,
+      "total_ms": 9644.34,
+      "first_event_ms": 4.97,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-034",
+      "ok": false,
+      "elapsed_ms": 9173.13,
+      "total_ms": 9173.13,
+      "first_event_ms": 2.56,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-035",
+      "ok": false,
+      "elapsed_ms": 7707.96,
+      "total_ms": 7707.96,
+      "first_event_ms": 6.0,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-036",
+      "ok": false,
+      "elapsed_ms": 10868.05,
+      "total_ms": 10868.05,
+      "first_event_ms": 3.64,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-037",
+      "ok": false,
+      "elapsed_ms": 25892.33,
+      "total_ms": 25892.33,
+      "first_event_ms": 14.35,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.compare_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-038",
+      "ok": false,
+      "elapsed_ms": 26555.3,
+      "total_ms": 26555.3,
+      "first_event_ms": 19.01,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-039",
+      "ok": false,
+      "elapsed_ms": 5178.42,
+      "total_ms": 5178.42,
+      "first_event_ms": 24.36,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.lookup_schema"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-040",
+      "ok": false,
+      "elapsed_ms": 7396.06,
+      "total_ms": 7396.06,
+      "first_event_ms": 2.65,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-041",
+      "ok": false,
+      "elapsed_ms": 27882.41,
+      "total_ms": 27882.41,
+      "first_event_ms": 15.64,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-042",
+      "ok": false,
+      "elapsed_ms": 24950.4,
+      "total_ms": 24950.4,
+      "first_event_ms": 3.96,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-043",
+      "ok": false,
+      "elapsed_ms": 21800.36,
+      "total_ms": 21800.36,
+      "first_event_ms": 35.85,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-044",
+      "ok": false,
+      "elapsed_ms": 13924.79,
+      "total_ms": 13924.79,
+      "first_event_ms": 28.61,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-045",
+      "ok": false,
+      "elapsed_ms": 14569.92,
+      "total_ms": 14569.92,
+      "first_event_ms": 2.73,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-046",
+      "ok": false,
+      "elapsed_ms": 3567.64,
+      "total_ms": 3567.64,
+      "first_event_ms": 22.8,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-047",
+      "ok": false,
+      "elapsed_ms": 22341.9,
+      "total_ms": 22341.9,
+      "first_event_ms": 12.92,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.clarify"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-048",
+      "ok": true,
+      "elapsed_ms": 309.69,
+      "total_ms": 309.69,
+      "first_event_ms": 22.86,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "ui.open_table"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-065",
+      "ok": false,
+      "elapsed_ms": 10582.05,
+      "total_ms": 10582.05,
+      "first_event_ms": 3.2,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-066",
+      "ok": false,
+      "elapsed_ms": 14893.68,
+      "total_ms": 14893.68,
+      "first_event_ms": 18.64,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-067",
+      "ok": false,
+      "elapsed_ms": 16386.03,
+      "total_ms": 16386.03,
+      "first_event_ms": 2.54,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-068",
+      "ok": false,
+      "elapsed_ms": 35542.06,
+      "total_ms": 35542.06,
+      "first_event_ms": 2.51,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.summarize_results",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-069",
+      "ok": false,
+      "elapsed_ms": 21486.63,
+      "total_ms": 21486.63,
+      "first_event_ms": 13.79,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records",
+        "data.compare_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-070",
+      "ok": false,
+      "elapsed_ms": 19393.69,
+      "total_ms": 19393.69,
+      "first_event_ms": 3.29,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-071",
+      "ok": false,
+      "elapsed_ms": 33278.95,
+      "total_ms": 33278.95,
+      "first_event_ms": 3.08,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.clarify",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-072",
+      "ok": true,
+      "elapsed_ms": 374.09,
+      "total_ms": 374.09,
+      "first_event_ms": 15.89,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records",
+        "ui.open_table"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-073",
+      "ok": false,
+      "elapsed_ms": 17550.86,
+      "total_ms": 17550.86,
+      "first_event_ms": 15.51,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-074",
+      "ok": false,
+      "elapsed_ms": 18073.2,
+      "total_ms": 18073.2,
+      "first_event_ms": 2.86,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.lookup_schema",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-075",
+      "ok": false,
+      "elapsed_ms": 10392.35,
+      "total_ms": 10392.35,
+      "first_event_ms": 26.54,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-076",
+      "ok": false,
+      "elapsed_ms": 24551.82,
+      "total_ms": 24551.82,
+      "first_event_ms": 23.44,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-077",
+      "ok": false,
+      "elapsed_ms": 32655.8,
+      "total_ms": 32655.8,
+      "first_event_ms": 24.53,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.summarize_results",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-078",
+      "ok": true,
+      "elapsed_ms": 319.4,
+      "total_ms": 319.4,
+      "first_event_ms": 12.59,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept",
+        "data.query_records",
+        "ui.open_table"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-079",
+      "ok": false,
+      "elapsed_ms": 11823.95,
+      "total_ms": 11823.95,
+      "first_event_ms": 25.88,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-080",
+      "ok": false,
+      "elapsed_ms": 40046.8,
+      "total_ms": 40046.8,
+      "first_event_ms": 4.01,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept",
+        "assistant.summarize_results",
+        "data.aggregate_records",
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-097",
+      "ok": false,
+      "elapsed_ms": 10927.26,
+      "total_ms": 10927.26,
+      "first_event_ms": 7.49,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-098",
+      "ok": false,
+      "elapsed_ms": 4064.72,
+      "total_ms": 4064.72,
+      "first_event_ms": 24.03,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-099",
+      "ok": true,
+      "elapsed_ms": 290.8,
+      "total_ms": 290.8,
+      "first_event_ms": 24.04,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "ui.open_table"
+      ],
+      "actual_tools": [
+        "ui.open_table"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "navigation",
+      "error": null
+    },
+    {
+      "id": "V14-100",
+      "ok": true,
+      "elapsed_ms": 1853.0,
+      "total_ms": 1853.0,
+      "first_event_ms": 21.44,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.clarify"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-101",
+      "ok": false,
+      "elapsed_ms": 8171.22,
+      "total_ms": 8171.22,
+      "first_event_ms": 14.81,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-102",
+      "ok": false,
+      "elapsed_ms": 21946.74,
+      "total_ms": 21946.74,
+      "first_event_ms": 15.52,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-103",
+      "ok": false,
+      "elapsed_ms": 30490.97,
+      "total_ms": 30490.97,
+      "first_event_ms": 32.67,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-104",
+      "ok": false,
+      "elapsed_ms": 1786.77,
+      "total_ms": 1786.77,
+      "first_event_ms": 32.08,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-105",
+      "ok": false,
+      "elapsed_ms": 1928.96,
+      "total_ms": 1928.96,
+      "first_event_ms": 23.24,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-106",
+      "ok": false,
+      "elapsed_ms": 26762.2,
+      "total_ms": 26762.2,
+      "first_event_ms": 15.55,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-107",
+      "ok": false,
+      "elapsed_ms": 20441.47,
+      "total_ms": 20441.47,
+      "first_event_ms": 31.35,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-108",
+      "ok": false,
+      "elapsed_ms": 30829.79,
+      "total_ms": 30829.79,
+      "first_event_ms": 32.3,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-109",
+      "ok": false,
+      "elapsed_ms": 353.24,
+      "total_ms": 353.24,
+      "first_event_ms": 13.67,
+      "event_count": 3,
+      "final_response_seen": true,
+      "stream_error": "",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [
+        "assistant.clarify"
+      ],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "clarification",
+      "error": null
+    },
+    {
+      "id": "V14-110",
+      "ok": false,
+      "elapsed_ms": 25897.06,
+      "total_ms": 25897.06,
+      "first_event_ms": 15.06,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-111",
+      "ok": false,
+      "elapsed_ms": 35433.76,
+      "total_ms": 35433.76,
+      "first_event_ms": 25.11,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-112",
+      "ok": false,
+      "elapsed_ms": 38984.32,
+      "total_ms": 38984.32,
+      "first_event_ms": 18.74,
+      "event_count": 4,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.query_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": false,
+      "plan_type": "",
+      "contract_errors": [],
+      "timings_ms": {},
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    }
+  ]
+}

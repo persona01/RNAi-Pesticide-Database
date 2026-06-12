@@ -22,7 +22,7 @@
 | `backend/app.py` | Flask 入口；注册所有 API blueprint，并在本地运行时启动 worker | 保留 |
 | `backend/Dockerfile` | 通过 supervisord 启动的生产容器入口 | 保留 |
 | `backend/docker-compose.yml` | 运行时服务编排 | 保留 |
-| `backend/docker-compose.override.yml` | 本地运行覆盖配置 | 保留 |
+| `backend/docker-compose.override.yml` | 本地开发覆盖配置，挂载源码并启用 Flask 热重载 | 保留 |
 | `backend/config/supervisord.conf` | 启动 Flask/Gunicorn 和 AI article worker | 保留 |
 | `backend/config.py` | 运行时配置和必需目录 | 保留 |
 | `backend/runtime_env.py` | 环境变量加载与校验 | 保留 |

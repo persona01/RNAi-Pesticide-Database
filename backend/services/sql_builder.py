@@ -22,6 +22,8 @@ class SqlBuilder:
         input_obj = subplan.input.model_dump(mode="python")
 
         columns = list(input_obj.get("select", []))
+        if columns == ["*"]:
+            columns = []
         aggregates = list(input_obj.get("aggregations", []))
         group_by = list(input_obj.get("group_by", []))
         order_by = list(input_obj.get("order_by", []))

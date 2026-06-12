@@ -7,6 +7,7 @@
 # 首次部署/依赖或镜像变更时
 docker compose up -d --build
 ```
+生产环境建议保留这个流程，不要把开发态的源码挂载配置混进正式部署。
 
 ## 2. 使用 Tmux 分屏监控 (推荐)
 为了在关闭 SSH 窗口后依然能保持监控，请使用以下 `tmux` 组合：
@@ -52,7 +53,7 @@ docker exec -it rnai-backend supervisorctl status
 ```bash
 docker compose up -d
 ```
-修改后端代码后通常会自动重载，无需反复执行 `docker compose up -d --build`。
+修改后端 Python 代码后会自动重载，无需反复执行 `docker compose up -d --build`。
 
 仅在以下情况再使用 `--build`：
 - 修改了 `Dockerfile` 或 `requirements.txt`

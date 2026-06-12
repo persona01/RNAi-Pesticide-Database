@@ -27,10 +27,14 @@ class SemanticSlot:
 
 @dataclass
 class SemanticQueryIR:
-    route: str = "database_query"
-    shape: str = "list"
-    scope_policy: str = "default_research_scope"
-    tables: list[str] = field(default_factory=lambda: list(DEFAULT_RESEARCH_TABLES))
+    route: str = "ambiguous_capability"
+    capability: str = "ambiguous_capability"
+    requires_sql: bool = False
+    route_confidence: float = 0.0
+    blocking_reason: str | None = None
+    shape: str = "unknown"
+    scope_policy: str = "unresolved"
+    tables: list[str] = field(default_factory=list)
     slots: list[SemanticSlot] = field(default_factory=list)
     constraints: list[dict] = field(default_factory=list)
     negative_constraints: list[dict] = field(default_factory=list)
@@ -38,7 +42,7 @@ class SemanticQueryIR:
     aggregations: list[dict] = field(default_factory=list)
     group_by: list[str] = field(default_factory=list)
     order_by: list[dict] = field(default_factory=list)
-    output_mode: str = "table"
+    output_mode: str = "clarification"
     locked_fields: set[str] = field(default_factory=set)
     blocking_slots: list[str] = field(default_factory=list)
     compare_contract: dict[str, Any] = field(default_factory=dict)
@@ -122,6 +126,27 @@ _NON_SPECIES_LITERAL_STARTS = {
     "table",
 }
 
+_SCHEMA_LOOKUP_TERMS = (
+    "which columns can i query",
+    "what columns can i query",
+    "which fields can i query",
+    "what fields can i query",
+    "available columns",
+    "available fields",
+    "schema",
+    "table schema",
+    "column schema",
+    "field schema",
+)
+_NEGATIVE_NAVIGATION_TERMS = (
+    "do not open a page",
+    "do not open page",
+    "do not navigate",
+    "without opening a page",
+    "without navigating",
+    "do not browse",
+)
+
 
 def _compact(text: str | None) -> str:
     """Fast compact for in-memory fuzzy match. Not equivalent to compact_text (keeps punctuation)."""
@@ -132,6 +157,43 @@ def _contains_any(text: str, terms: tuple[str, ...]) -> bool:
     lowered = str(text or "").lower()
     compact = _compact(text)
     return any(term in lowered or term.replace(" ", "") in compact for term in terms)
+
+
+def _has_explicit_data_action(query: str) -> bool:
+    lowered = str(query or "").lower()
+    return any(
+        term in lowered
+        for term in (
+            "show",
+            "list",
+            "find",
+            "search",
+            "retrieve",
+            "compare",
+            "count",
+            "how many",
+            "table",
+            "record",
+            "records",
+            "data",
+            "result",
+            "results",
+            "column",
+            "columns",
+            "fields",
+            "schema",
+            "query",
+        )
+    )
+
+
+def _is_schema_lookup_query(query: str) -> bool:
+    lowered = str(query or "").lower()
+    return _contains_any(lowered, _SCHEMA_LOOKUP_TERMS) and any(term in lowered for term in ("column", "field", "schema"))
+
+
+def _is_negative_navigation_query(query: str) -> bool:
+    return _contains_any(query, _NEGATIVE_NAVIGATION_TERMS)
 
 
 def _explicit_tables(query: str) -> list[str]:
@@ -202,12 +264,17 @@ class AnalyticIntentResolver:
     """Resolve a database query into a stable semantic intent contract."""
 
     def resolve(self, query: str, hints: dict | None = None) -> SemanticQueryIR:
-        hints = hints or {}
+        hints = hints if isinstance(hints, dict) else {}
         capability_name = getattr(hints.get("capability_result"), "capability", "")
+        raw_confidence = getattr(hints.get("capability_result"), "confidence", 0.0)
+        try:
+            capability_confidence = float(raw_confidence or 0.0)
+        except (TypeError, ValueError):
+            capability_confidence = 0.0
         task_frame = self._task_frame(query, capability_name)
         shape = task_frame["primary_shape"]
         explicit_tables = _explicit_tables(query) or list(hints.get("table_hints") or [])
-        entity_hints = hints.get("entity_hints") or {}
+        entity_hints = hints.get("entity_hints") if isinstance(hints.get("entity_hints"), dict) else {}
         species_candidates = list(entity_hints.get("species_candidates") or [])
         valid_entities = bool(entity_hints.get("resolved_entities")) or any(
             str(item.get("source") or "") != "literal_query" for item in species_candidates
@@ -256,14 +323,75 @@ class AnalyticIntentResolver:
             tables = list(explicit_tables or DEFAULT_RESEARCH_TABLES)
             scope_policy = "explicit_table_scope" if explicit_tables else "default_research_scope"
 
+        route = "ambiguous_capability"
+        capability = "ambiguous_capability"
+        requires_sql = False
+        route_confidence = capability_confidence if capability_confidence > 0.0 else 0.0
+        blocking_reason: str | None = "insufficient_signal"
+        output_mode = "clarification"
+
+        if capability_name == "product_help":
+            route = capability = "product_help"
+            shape = "explain"
+            output_mode = "answer"
+            blocking_reason = None
+        elif _is_negative_navigation_query(query) and not _has_explicit_data_action(query):
+            route = capability = "concept_answer"
+            shape = "explain"
+            output_mode = "answer"
+            blocking_reason = "navigation_blocked"
+            route_confidence = max(route_confidence, 0.9)
+        elif _is_schema_lookup_query(query):
+            route = "lookup_schema"
+            capability = "database_query"
+            requires_sql = True
+            output_mode = "table"
+            blocking_reason = None
+            route_confidence = max(route_confidence, 0.9)
+            shape = "lookup"
+        elif capability_name == "frontend_navigation":
+            route = capability = "frontend_navigation"
+            shape = "navigate"
+            output_mode = "navigation"
+            blocking_reason = None
+            route_confidence = max(route_confidence, 0.86)
+        elif capability_name == "concept_answer" or (shape == "explain" and not _has_explicit_data_action(query)):
+            route = capability = "concept_answer"
+            shape = "explain"
+            output_mode = "answer"
+            blocking_reason = None
+            route_confidence = max(route_confidence, 0.78 if capability_name != "concept_answer" else 0.9)
+        elif capability_name == "ambiguous_capability" and not _has_explicit_data_action(query):
+            route = capability = "ambiguous_capability"
+            requires_sql = False
+            output_mode = "clarification"
+            blocking_reason = "insufficient_signal"
+        elif capability_name in {"database_query", "record_lookup", "aggregate_query", "evidence_lookup"} or _has_explicit_data_action(query):
+            route = capability = "database_query"
+            requires_sql = True
+            output_mode = "table"
+            blocking_reason = None
+            route_confidence = max(route_confidence, 0.86 if capability_name else 0.7)
+
         ir = SemanticQueryIR(
+            route=route,
+            capability=capability,
+            requires_sql=requires_sql,
+            route_confidence=route_confidence,
+            blocking_reason=blocking_reason,
             shape=shape,
             scope_policy=scope_policy,
             tables=tables,
+            output_mode=output_mode,
             diagnostics={
                 "explicit_tables": list(explicit_tables),
                 "shape_source": "typed_analytic_catalog",
                 "task_frame": task_frame,
+                "capability_name": capability_name,
+                "route": route,
+                "requires_sql": requires_sql,
+                "route_confidence": route_confidence,
+                "blocking_reason": blocking_reason,
             },
         )
         self._fill_shape_defaults(ir, query, hints)
@@ -271,7 +399,7 @@ class AnalyticIntentResolver:
         if self._needs_target_clarification(query, hints):
             ir.blocking_slots.append("Target Pest")
             ir.diagnostics["clarification_reason"] = "generic_target_slot"
-        ir.locked_fields.update({"shape", "tables", "scope_policy", "output_mode"})
+        ir.locked_fields.update({"route", "capability", "requires_sql", "shape", "tables", "scope_policy", "output_mode"})
         if ir.aggregations:
             ir.locked_fields.update({"aggregations", "group_by", "order_by"})
         return ir
@@ -625,6 +753,14 @@ class AnalyticIntentResolver:
             ir.compare_contract = self._build_compare_contract(query, ir, hints)
             if ir.compare_contract:
                 ir.diagnostics["compare_contract"] = dict(ir.compare_contract)
+            return
+
+        if ir.shape == "navigate":
+            ir.output_mode = "navigation"
+            return
+
+        if ir.shape == "lookup":
+            ir.output_mode = "table"
             return
 
         if ir.shape in {"rank", "distribution", "compare"}:

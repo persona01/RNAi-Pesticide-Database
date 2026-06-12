@@ -80,6 +80,38 @@ class PlanPosthocGuardTests(unittest.TestCase):
                 second_pass=True,
             )
 
+    def test_guard_rejects_entity_consumed_only_as_scope_hint(self):
+        slots = TrustedSlots(
+            contract_version="2.0",
+            request_id=REQUEST_ID,
+            tables=("sigs",),
+            filters=(),
+            entities=(
+                {
+                    "contract_version": "2.0",
+                    "request_id": REQUEST_ID,
+                    "entity_type": "species",
+                    "canonical_name": "Spodoptera exigua",
+                    "source_candidate_id": "candidate-species-1",
+                    "required_filter": {
+                        "contract_version": "2.0",
+                        "request_id": REQUEST_ID,
+                        "column": "Target Pest",
+                        "operator": "=",
+                        "value": "Spodoptera exigua",
+                        "source_candidate_id": "candidate-species-1",
+                    },
+                    "scope_hint": {"tables": ["sigs"], "reason": "species_candidate_table_scope"},
+                },
+            ),
+        )
+        plan = query_plan(filters=()).subplan
+
+        result = PlanPosthocGuard().validate(plan, slots, request_id=REQUEST_ID)
+
+        self.assertEqual("regenerate", result.status)
+        self.assertEqual("missing_required_entity_filter", result.hard_missing[0]["code"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,7 @@ from uuid import uuid4
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
 from .ai_indexes.shared import get_shared_schema_index
+from .assistant_runtime_guards import llm_gate
 from .answer_summarizer import _OBVIOUS_CLARIFICATION_RE
 from .deepseek_http_client import post_chat_completions
 from .contracts import ClarificationResponse, ErrorResponse, ValidatedPlan
@@ -159,12 +160,13 @@ def _call_llm(messages, temperature=0.2):
     key = DEEPSEEK_API_KEY
     if not key:
         raise ValueError("API Key not configured.")
-    response = post_chat_completions(
-        DEEPSEEK_API_BASE,
-        key,
-        {"model": DEEPSEEK_MODEL, "messages": messages, "temperature": temperature, "response_format": {"type": "json_object"}},
-        timeout=60,
-    )
+    with llm_gate("recovery", timeout_seconds=60):
+        response = post_chat_completions(
+            DEEPSEEK_API_BASE,
+            key,
+            {"model": DEEPSEEK_MODEL, "messages": messages, "temperature": temperature, "response_format": {"type": "json_object"}},
+            timeout=60,
+        )
     response.raise_for_status()
     return response.json()
 

@@ -1,0 +1,201 @@
+{
+  "contract": "evidence-v15-report",
+  "case_count": 5,
+  "passed": 1,
+  "failed": 4,
+  "results": [
+    {
+      "id": "V15-E-001",
+      "question": "What is HIGS and what evidence does this database contain for it?",
+      "ok": false,
+      "checks": {
+        "terminal_exists": false,
+        "accepted_or_insufficient": false,
+        "composer_evidence_valid": false,
+        "error_evidence_not_cited": false,
+        "expected_terminal": false
+      },
+      "elapsed_ms": 15263.12,
+      "error": {
+        "type": "ValidationError",
+        "message": "4 validation errors for JudgeOutput\nrejected_evidence.0.evidence_id\n  Field required [type=missing, input_value={'id': 'e1', 'reason': 'N... or evidence provided.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nrejected_evidence.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='e1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nrejected_evidence.1.evidence_id\n  Field required [type=missing, input_value={'id': 'e2', 'reason': 'P...t define what HIGS is.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nrejected_evidence.1.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='e2', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      }
+    },
+    {
+      "id": "V15-E-002",
+      "question": "Show row-level evidence for HIGS records involving Spodoptera exigua.",
+      "ok": false,
+      "checks": {
+        "terminal_exists": false,
+        "accepted_or_insufficient": false,
+        "composer_evidence_valid": false,
+        "error_evidence_not_cited": false,
+        "expected_terminal": false
+      },
+      "elapsed_ms": 14634.85,
+      "error": {
+        "type": "ValidationError",
+        "message": "2 validation errors for JudgeOutput\nrejected_evidence.0.evidence_id\n  Field required [type=missing, input_value={'id': 'e1', 'reason': 'S...rovide row-level data.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nrejected_evidence.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='e1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      }
+    },
+    {
+      "id": "V15-E-003",
+      "question": "Which target pests have the most records across all delivery tables?",
+      "ok": false,
+      "checks": {
+        "terminal_exists": false,
+        "accepted_or_insufficient": false,
+        "composer_evidence_valid": false,
+        "error_evidence_not_cited": false,
+        "expected_terminal": false
+      },
+      "elapsed_ms": 35641.59,
+      "error": {
+        "type": "ValidationError",
+        "message": "2 validation errors for ComposerOutput\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\nconfidence\n  Input should be 'low', 'medium' or 'high' [type=literal_error, input_value=0.0, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.13/v/literal_error"
+      }
+    },
+    {
+      "id": "V15-E-004",
+      "question": "Which columns describe RNAi efficiency in the HIGS table?",
+      "ok": true,
+      "checks": {
+        "terminal_exists": true,
+        "accepted_or_insufficient": true,
+        "composer_evidence_valid": true,
+        "error_evidence_not_cited": true,
+        "expected_terminal": true
+      },
+      "elapsed_ms": 13357.44,
+      "result": {
+        "request_id": "V15-E-004",
+        "question": "Which columns describe RNAi efficiency in the HIGS table?",
+        "terminal": "answer",
+        "answer": {
+          "answer": "RNAi Efficiency on Phenotype, Knockdown Efficiency, Relative mRNA Level",
+          "used_evidence_ids": [
+            "e1"
+          ],
+          "limitations": [],
+          "confidence": "high",
+          "needs_clarification": false,
+          "clarification_question": ""
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "round": 1,
+            "tool_request_id": "t1",
+            "tool": "schema_snippet",
+            "kind": "content_evidence",
+            "status": "ok",
+            "summary": "schema_snippet returned 1 rows.",
+            "claims": [
+              "schema_snippet returned 1 rows.",
+              "Observed row: {\"columns\": [\"ID\", \"Transgenic Plant\", \"Plant Taxonomy ID\", \"Transgenic  Site\", \"Transformation Method\", \"Expression System\", \"Vector\", \"Target Pest\", \"Pest Taxonomy ID\", \"Pest Order\", \"Pest Developmental Stage\", \"RNA Type\", \"RNA Length\", \"GC Content\", \"RNA Pesticide sequence\", \"mRNA Sequence\", \"MFE Secondary Structure\", \"Centroid Secondary Structure\", \"Target Gene\", \"Accession\", \"Gene Type\", \"Gene Function\", \"Experimental Environment\", \"Duration\", \"Phenotype\", \"RNAi Efficiency on Phenotype\", \"Phenotypic Result\", \"Knockdown Efficiency\", \"Relative mRNA Level\", \"Notes\", \"Reference\", \"DOI\"], \"table\": \"higs\"}",
+              "Evidence source tables: higs."
+            ],
+            "source": {
+              "type": "schema",
+              "tables": [
+                "higs"
+              ],
+              "columns": [],
+              "references": []
+            },
+            "payload": {
+              "rows": [
+                {
+                  "table": "higs",
+                  "columns": [
+                    "ID",
+                    "Transgenic Plant",
+                    "Plant Taxonomy ID",
+                    "Transgenic  Site",
+                    "Transformation Method",
+                    "Expression System",
+                    "Vector",
+                    "Target Pest",
+                    "Pest Taxonomy ID",
+                    "Pest Order",
+                    "Pest Developmental Stage",
+                    "RNA Type",
+                    "RNA Length",
+                    "GC Content",
+                    "RNA Pesticide sequence",
+                    "mRNA Sequence",
+                    "MFE Secondary Structure",
+                    "Centroid Secondary Structure",
+                    "Target Gene",
+                    "Accession",
+                    "Gene Type",
+                    "Gene Function",
+                    "Experimental Environment",
+                    "Duration",
+                    "Phenotype",
+                    "RNAi Efficiency on Phenotype",
+                    "Phenotypic Result",
+                    "Knockdown Efficiency",
+                    "Relative mRNA Level",
+                    "Notes",
+                    "Reference",
+                    "DOI"
+                  ]
+                }
+              ],
+              "elapsed_ms": 0.34
+            },
+            "lineage": {
+              "tool_request_id": "t1",
+              "grounding_id": "g1",
+              "normalization_changes": []
+            }
+          }
+        ],
+        "judge": {
+          "enough": true,
+          "accepted_evidence_ids": [
+            "e1"
+          ],
+          "rejected_evidence": [],
+          "missing_aspects": [],
+          "stop_reason": "complete"
+        },
+        "rounds": 1,
+        "tool_calls": 1,
+        "stop_reason": "complete",
+        "trace": {
+          "accepted_evidence_ids": [
+            "e1"
+          ],
+          "rejected_evidence": [],
+          "previous_attempts": [
+            {
+              "tool_request_id": "t1",
+              "tool": "schema_snippet",
+              "evidence_id": "e1",
+              "status": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V15-E-005",
+      "question": "Find evidence for the ambiguous target gene ABCXYZ_UNKNOWN.",
+      "ok": false,
+      "checks": {
+        "terminal_exists": false,
+        "accepted_or_insufficient": false,
+        "composer_evidence_valid": false,
+        "error_evidence_not_cited": false,
+        "expected_terminal": false
+      },
+      "elapsed_ms": 20395.24,
+      "error": {
+        "type": "ValidationError",
+        "message": "15 validation errors for PlannerGrounderOutput\nschema_grounding.0.bindings.0.column\n  Field required [type=missing, input_value={'source': 'tool_request....et': 'migs.Target Gene'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nschema_grounding.0.bindings.0.source\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_request.t1.params.search_term', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.0.target\n  Extra inputs are not permitted [type=extra_forbidden, input_value='migs.Target Gene', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.1.column\n  Field required [type=missing, input_value={'source': 'tool_request....et': 'vigs.Target Gene'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nschema_grounding.0.bindings.1.source\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_request.t1.params.search_term', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.1.target\n  Extra inputs are not permitted [type=extra_forbidden, input_value='vigs.Target Gene', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.2.column\n  Field required [type=missing, input_value={'source': 'tool_request....et': 'sigs.Target Gene'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nschema_grounding.0.bindings.2.source\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_request.t1.params.search_term', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.2.target\n  Extra inputs are not permitted [type=extra_forbidden, input_value='sigs.Target Gene', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.3.column\n  Field required [type=missing, input_value={'source': 'tool_request....': 'others.Target Gene'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nschema_grounding.0.bindings.3.source\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_request.t1.params.search_term', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.3.target\n  Extra inputs are not permitted [type=extra_forbidden, input_value='others.Target Gene', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.4.column\n  Field required [type=missing, input_value={'source': 'tool_request....et': 'higs.Target Gene'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nschema_grounding.0.bindings.4.source\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_request.t1.params.search_term', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nschema_grounding.0.bindings.4.target\n  Extra inputs are not permitted [type=extra_forbidden, input_value='higs.Target Gene', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      }
+    }
+  ]
+}

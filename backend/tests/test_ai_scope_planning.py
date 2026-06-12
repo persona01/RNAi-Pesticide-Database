@@ -9,6 +9,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
 from services.capability_router import CapabilityRouter  # noqa: E402
+from services.analytic_intent import AnalyticIntentResolver  # noqa: E402
 from services.sql_builder import SqlBuilder  # noqa: E402
 from services.trusted_slot_binder import TrustedSlotBinder  # noqa: E402
 from services.contracts.plan import FilterSpec  # noqa: E402
@@ -28,6 +29,23 @@ class AiScopePlanningTests(unittest.TestCase):
 
         self.assertEqual("database_query", decision.capability)
         self.assertTrue(decision.requires_sql)
+
+    def test_semantic_ir_routes_pure_concepts_to_answer(self):
+        ir = AnalyticIntentResolver().resolve("Do not open page. What is VIGS?", {"table_hints": ["sigs"]})
+
+        self.assertEqual("concept_answer", ir.route)
+        self.assertEqual("concept_answer", ir.capability)
+        self.assertFalse(ir.requires_sql)
+        self.assertEqual("answer", ir.output_mode)
+        self.assertEqual("navigation_blocked", ir.blocking_reason)
+
+    def test_semantic_ir_routes_schema_queries_to_lookup(self):
+        ir = AnalyticIntentResolver().resolve("Which columns can I query in the higs table?", {"table_hints": ["higs"]})
+
+        self.assertEqual("lookup_schema", ir.route)
+        self.assertEqual("database_query", ir.capability)
+        self.assertTrue(ir.requires_sql)
+        self.assertEqual("table", ir.output_mode)
 
     def test_trusted_slot_binder_extracts_species_and_gene_filters(self):
         bound = TrustedSlotBinder().bind(
@@ -53,8 +71,9 @@ class AiScopePlanningTests(unittest.TestCase):
         )
 
         filters = bound.to_metadata().get("filters") or []
-        self.assertIn({"column": "Target Pest", "operator": "=", "value": "Spodoptera exigua"}, filters)
-        self.assertIn({"column": "Target Gene", "operator": "=", "value": "CHS1"}, filters)
+        self.assertTrue(any(item.get("column") == "Target Pest" and item.get("value") == "Spodoptera exigua" for item in filters))
+        self.assertTrue(any(item.get("column") == "Target Gene" and item.get("value") == "CHS1" for item in filters))
+        self.assertTrue(all(item.get("source_candidate_id") for item in filters))
 
     def test_sql_builder_compiles_explicit_plan_without_shape_fallback(self):
         compiled = SqlBuilder().build(

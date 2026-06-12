@@ -1,0 +1,135 @@
+{
+  "contract": "evidence-v16-real-llm-smoke",
+  "run_id": "v16-smoke-20260611T061020Z",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "case_id": "V16-REAL-001",
+      "ok": false,
+      "elapsed_ms": 16527.64,
+      "actual": {
+        "elapsed_ms": 16527.59
+      }
+    },
+    {
+      "case_id": "V16-REAL-002",
+      "ok": false,
+      "elapsed_ms": 15514.16,
+      "actual": {
+        "elapsed_ms": 15514.04
+      }
+    },
+    {
+      "case_id": "V16-REAL-003",
+      "ok": false,
+      "elapsed_ms": 28450.9,
+      "actual": {
+        "elapsed_ms": 28450.85
+      }
+    },
+    {
+      "case_id": "V16-REAL-004",
+      "ok": false,
+      "elapsed_ms": 17535.15,
+      "actual": {
+        "elapsed_ms": 17535.1
+      }
+    },
+    {
+      "case_id": "V16-REAL-005",
+      "ok": false,
+      "elapsed_ms": 16137.48,
+      "actual": {
+        "elapsed_ms": 16137.42
+      }
+    },
+    {
+      "case_id": "V16-REAL-006",
+      "ok": false,
+      "elapsed_ms": 29983.92,
+      "actual": {
+        "elapsed_ms": 29983.71
+      }
+    },
+    {
+      "case_id": "V16-REAL-007",
+      "ok": false,
+      "elapsed_ms": 22902.07,
+      "actual": {
+        "elapsed_ms": 22902.04
+      }
+    },
+    {
+      "case_id": "V16-REAL-008",
+      "ok": true,
+      "elapsed_ms": 7171.91,
+      "actual": {
+        "checks": {
+          "terminal_allowed": true,
+          "citations_accepted": true,
+          "no_failed_evidence_cited": true,
+          "planner_schema_hidden": true
+        },
+        "result": {
+          "request_id": "V16-REAL-008",
+          "question": "Show me the best ones.",
+          "terminal": "clarification",
+          "answer": {
+            "answer": "What do you mean by 'the best ones'? Could you specify which entity or field you are referring to?",
+            "claims": [],
+            "limitations": [
+              "ambiguous_reference"
+            ],
+            "confidence": "low",
+            "needs_clarification": true,
+            "clarification_question": "What do you mean by 'the best ones'? Could you specify which entity or field you are referring to?"
+          },
+          "evidence": [],
+          "judge": {
+            "tasks": [],
+            "uncovered_question_parts": []
+          },
+          "rounds": [],
+          "timings": {
+            "route_ms": 0.0,
+            "planner_ms": 7171.74,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 7171.84
+          },
+          "stop_reason": "clarification",
+          "session_state": {
+            "last_question": "Show me the best ones.",
+            "tasks": [],
+            "accepted_evidence_summaries": [],
+            "answer_claims": [],
+            "canonical_values": [],
+            "ranked_values": []
+          }
+        },
+        "accepted_evidence": [],
+        "rejected_evidence": [],
+        "reason_codes": [],
+        "round_trace": [],
+        "stage_timings": {
+          "route_ms": 0.0,
+          "planner_ms": 7171.74,
+          "gate_ms": 0.0,
+          "tool_ms": 0.0,
+          "judge_ms": 0.0,
+          "derive_ms": 0.0,
+          "composer_ms": 0.0,
+          "total_ms": 7171.84
+        }
+      }
+    }
+  ],
+  "passed": 1,
+  "failed": 7
+}

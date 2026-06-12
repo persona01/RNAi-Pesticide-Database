@@ -1,0 +1,643 @@
+{
+  "summary": {
+    "total": 2,
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0,
+    "completion_rate": 1.0,
+    "mean_ms": 33092.13,
+    "p50_ms": 33245.13,
+    "p95_ms": 33245.13,
+    "first_event_p50_ms": 21066.91,
+    "first_event_p95_ms": 21066.91,
+    "llm_p95_ms": 12239.54,
+    "db_p95_ms": 0.0,
+    "synthesis_p95_ms": 0.0,
+    "error_rate": 1.0,
+    "hang_rate": 0.0,
+    "regen_rate": 1.0,
+    "failure_categories": {
+      "planner_validation_failure": 2
+    },
+    "capacity_error_rate": 0.0,
+    "llm_error_rate": 0.0,
+    "planner_error_rate": 1.0,
+    "accuracy_pass_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "V14-078",
+      "run_key": "V14-078",
+      "ok": false,
+      "elapsed_ms": 33245.13,
+      "total_ms": 33245.13,
+      "first_event_ms": 21066.91,
+      "event_count": 5,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "assistant.answer_concept",
+        "data.query_records",
+        "ui.open_table"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": true,
+      "plan_type": "single",
+      "contract_errors": [
+        {
+          "code": "missing",
+          "path": [
+            "subplans",
+            0,
+            "data.query_records",
+            "input",
+            "select"
+          ],
+          "message": "Field required"
+        },
+        {
+          "code": "missing",
+          "path": [
+            "subplans",
+            2,
+            "ui.open_table",
+            "input",
+            "routes"
+          ],
+          "message": "Field required"
+        },
+        {
+          "code": "extra_forbidden",
+          "path": [
+            "subplans",
+            2,
+            "ui.open_table",
+            "input",
+            "tables"
+          ],
+          "message": "Extra inputs are not permitted"
+        }
+      ],
+      "timings_ms": {
+        "route": 262.47,
+        "retrieval": 68.25,
+        "db": 0.0,
+        "llm": 12239.54,
+        "synthesis": 0.0,
+        "followup_llm": 0.0,
+        "summary_llm": 0.0
+      },
+      "failure_reason": "contract_error",
+      "plan_generation": {
+        "contract_version": "2.0",
+        "planner_source": "llm_tool_plan_v2",
+        "plan_type": "single",
+        "subplans": [],
+        "validated_subplans": [],
+        "merge_plan": {},
+        "failure_reason": "contract_error",
+        "raw_plan_hash_v1": "0876d4b7b7b5cb68b76b",
+        "raw_plan_hash_v2": "0876d4b7b7b5cb68b76b",
+        "regeneration_attempted": true,
+        "guard_results": [],
+        "normalization_applied": true,
+        "normalization_changes": [
+          {
+            "subplan_index": 0,
+            "changes": [
+              {
+                "field": "input.tables",
+                "action": "legacy_table_to_tables"
+              },
+              {
+                "field": "depends_on",
+                "action": "list_to_tuple"
+              }
+            ]
+          },
+          {
+            "subplan_index": 1,
+            "changes": [
+              {
+                "field": "input.text",
+                "action": "legacy_concept_to_text"
+              },
+              {
+                "field": "depends_on",
+                "action": "list_to_tuple"
+              }
+            ]
+          },
+          {
+            "subplan_index": 2,
+            "changes": [
+              {
+                "field": "input.tables",
+                "action": "legacy_table_to_tables"
+              },
+              {
+                "field": "depends_on",
+                "action": "list_to_tuple"
+              }
+            ]
+          }
+        ],
+        "normalization_unresolved": [
+          {
+            "subplan_index": 0,
+            "issues": [
+              {
+                "field": "input.select",
+                "reason": "missing_projection"
+              }
+            ]
+          }
+        ],
+        "contract_errors": [
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              0,
+              "data.query_records",
+              "input",
+              "select"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              2,
+              "ui.open_table",
+              "input",
+              "routes"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "extra_forbidden",
+            "path": [
+              "subplans",
+              2,
+              "ui.open_table",
+              "input",
+              "tables"
+            ],
+            "message": "Extra inputs are not permitted"
+          }
+        ]
+      },
+      "response_metadata": {
+        "reason": "LLM plan generation failed",
+        "failure_reason": "contract_error",
+        "validation_errors": [
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              0,
+              "data.query_records",
+              "input",
+              "select"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              2,
+              "ui.open_table",
+              "input",
+              "routes"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "extra_forbidden",
+            "path": [
+              "subplans",
+              2,
+              "ui.open_table",
+              "input",
+              "tables"
+            ],
+            "message": "Extra inputs are not permitted"
+          }
+        ],
+        "plan_generation": {
+          "contract_version": "2.0",
+          "planner_source": "llm_tool_plan_v2",
+          "plan_type": "single",
+          "subplans": [],
+          "validated_subplans": [],
+          "merge_plan": {},
+          "failure_reason": "contract_error",
+          "raw_plan_hash_v1": "0876d4b7b7b5cb68b76b",
+          "raw_plan_hash_v2": "0876d4b7b7b5cb68b76b",
+          "regeneration_attempted": true,
+          "guard_results": [],
+          "normalization_applied": true,
+          "normalization_changes": [
+            {
+              "subplan_index": 0,
+              "changes": [
+                {
+                  "field": "input.tables",
+                  "action": "legacy_table_to_tables"
+                },
+                {
+                  "field": "depends_on",
+                  "action": "list_to_tuple"
+                }
+              ]
+            },
+            {
+              "subplan_index": 1,
+              "changes": [
+                {
+                  "field": "input.text",
+                  "action": "legacy_concept_to_text"
+                },
+                {
+                  "field": "depends_on",
+                  "action": "list_to_tuple"
+                }
+              ]
+            },
+            {
+              "subplan_index": 2,
+              "changes": [
+                {
+                  "field": "input.tables",
+                  "action": "legacy_table_to_tables"
+                },
+                {
+                  "field": "depends_on",
+                  "action": "list_to_tuple"
+                }
+              ]
+            }
+          ],
+          "normalization_unresolved": [
+            {
+              "subplan_index": 0,
+              "issues": [
+                {
+                  "field": "input.select",
+                  "reason": "missing_projection"
+                }
+              ]
+            }
+          ],
+          "contract_errors": [
+            {
+              "code": "missing",
+              "path": [
+                "subplans",
+                0,
+                "data.query_records",
+                "input",
+                "select"
+              ],
+              "message": "Field required"
+            },
+            {
+              "code": "missing",
+              "path": [
+                "subplans",
+                2,
+                "ui.open_table",
+                "input",
+                "routes"
+              ],
+              "message": "Field required"
+            },
+            {
+              "code": "extra_forbidden",
+              "path": [
+                "subplans",
+                2,
+                "ui.open_table",
+                "input",
+                "tables"
+              ],
+              "message": "Extra inputs are not permitted"
+            }
+          ]
+        },
+        "timings": {
+          "route": 262.47,
+          "retrieval": 68.25,
+          "db": 0.0,
+          "llm": 12239.54,
+          "synthesis": 0.0,
+          "followup_llm": 0.0,
+          "summary_llm": 0.0
+        },
+        "plan_summary": {}
+      },
+      "failure_category": "planner_validation_failure",
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "id": "V14-079",
+      "run_key": "V14-079",
+      "ok": false,
+      "elapsed_ms": 32939.13,
+      "total_ms": 32939.13,
+      "first_event_ms": 21034.84,
+      "event_count": 5,
+      "final_response_seen": true,
+      "stream_error": "I could not produce a validated database plan for this request.",
+      "timeout": false,
+      "expected_tools": [
+        "data.aggregate_records"
+      ],
+      "actual_tools": [],
+      "regeneration_attempted": true,
+      "plan_type": "single",
+      "contract_errors": [
+        {
+          "code": "missing",
+          "path": [
+            "subplans",
+            0,
+            "data.aggregate_records",
+            "input",
+            "select"
+          ],
+          "message": "Field required"
+        },
+        {
+          "code": "missing",
+          "path": [
+            "subplans",
+            1,
+            "data.aggregate_records",
+            "input",
+            "select"
+          ],
+          "message": "Field required"
+        },
+        {
+          "code": "too_short",
+          "path": [
+            "subplans"
+          ],
+          "message": "Tuple should have at least 1 item after validation, not 0"
+        }
+      ],
+      "timings_ms": {
+        "route": 239.2,
+        "retrieval": 71.71,
+        "db": 0.0,
+        "llm": 11972.75,
+        "synthesis": 0.0,
+        "followup_llm": 0.0,
+        "summary_llm": 0.0
+      },
+      "failure_reason": "contract_error",
+      "plan_generation": {
+        "contract_version": "2.0",
+        "planner_source": "llm_tool_plan_v2",
+        "plan_type": "single",
+        "subplans": [],
+        "validated_subplans": [],
+        "merge_plan": {},
+        "failure_reason": "contract_error",
+        "raw_plan_hash_v1": "abcb7f6fe60c04fd05bb",
+        "raw_plan_hash_v2": "bd000c11c623e5218642",
+        "regeneration_attempted": true,
+        "guard_results": [],
+        "normalization_applied": true,
+        "normalization_changes": [
+          {
+            "subplan_index": 0,
+            "changes": [
+              {
+                "field": "input.tables",
+                "action": "legacy_table_to_tables"
+              },
+              {
+                "field": "input.aggregations",
+                "action": "derived_from_intent",
+                "value": [
+                  {
+                    "function": "count",
+                    "column": "*"
+                  }
+                ]
+              },
+              {
+                "field": "depends_on",
+                "action": "list_to_tuple"
+              }
+            ]
+          },
+          {
+            "subplan_index": 1,
+            "changes": [
+              {
+                "field": "input.tables",
+                "action": "legacy_table_to_tables"
+              },
+              {
+                "field": "input.aggregations",
+                "action": "derived_from_intent",
+                "value": [
+                  {
+                    "function": "count",
+                    "column": "*"
+                  }
+                ]
+              },
+              {
+                "field": "depends_on",
+                "action": "list_to_tuple"
+              }
+            ]
+          }
+        ],
+        "normalization_unresolved": [],
+        "contract_errors": [
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              0,
+              "data.aggregate_records",
+              "input",
+              "select"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              1,
+              "data.aggregate_records",
+              "input",
+              "select"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "too_short",
+            "path": [
+              "subplans"
+            ],
+            "message": "Tuple should have at least 1 item after validation, not 0"
+          }
+        ]
+      },
+      "response_metadata": {
+        "reason": "LLM plan generation failed",
+        "failure_reason": "contract_error",
+        "validation_errors": [
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              0,
+              "data.aggregate_records",
+              "input",
+              "select"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "missing",
+            "path": [
+              "subplans",
+              1,
+              "data.aggregate_records",
+              "input",
+              "select"
+            ],
+            "message": "Field required"
+          },
+          {
+            "code": "too_short",
+            "path": [
+              "subplans"
+            ],
+            "message": "Tuple should have at least 1 item after validation, not 0"
+          }
+        ],
+        "plan_generation": {
+          "contract_version": "2.0",
+          "planner_source": "llm_tool_plan_v2",
+          "plan_type": "single",
+          "subplans": [],
+          "validated_subplans": [],
+          "merge_plan": {},
+          "failure_reason": "contract_error",
+          "raw_plan_hash_v1": "abcb7f6fe60c04fd05bb",
+          "raw_plan_hash_v2": "bd000c11c623e5218642",
+          "regeneration_attempted": true,
+          "guard_results": [],
+          "normalization_applied": true,
+          "normalization_changes": [
+            {
+              "subplan_index": 0,
+              "changes": [
+                {
+                  "field": "input.tables",
+                  "action": "legacy_table_to_tables"
+                },
+                {
+                  "field": "input.aggregations",
+                  "action": "derived_from_intent",
+                  "value": [
+                    {
+                      "function": "count",
+                      "column": "*"
+                    }
+                  ]
+                },
+                {
+                  "field": "depends_on",
+                  "action": "list_to_tuple"
+                }
+              ]
+            },
+            {
+              "subplan_index": 1,
+              "changes": [
+                {
+                  "field": "input.tables",
+                  "action": "legacy_table_to_tables"
+                },
+                {
+                  "field": "input.aggregations",
+                  "action": "derived_from_intent",
+                  "value": [
+                    {
+                      "function": "count",
+                      "column": "*"
+                    }
+                  ]
+                },
+                {
+                  "field": "depends_on",
+                  "action": "list_to_tuple"
+                }
+              ]
+            }
+          ],
+          "normalization_unresolved": [],
+          "contract_errors": [
+            {
+              "code": "missing",
+              "path": [
+                "subplans",
+                0,
+                "data.aggregate_records",
+                "input",
+                "select"
+              ],
+              "message": "Field required"
+            },
+            {
+              "code": "missing",
+              "path": [
+                "subplans",
+                1,
+                "data.aggregate_records",
+                "input",
+                "select"
+              ],
+              "message": "Field required"
+            },
+            {
+              "code": "too_short",
+              "path": [
+                "subplans"
+              ],
+              "message": "Tuple should have at least 1 item after validation, not 0"
+            }
+          ]
+        },
+        "timings": {
+          "route": 239.2,
+          "retrieval": 71.71,
+          "db": 0.0,
+          "llm": 11972.75,
+          "synthesis": 0.0,
+          "followup_llm": 0.0,
+          "summary_llm": 0.0
+        },
+        "plan_summary": {}
+      },
+      "failure_category": "planner_validation_failure",
+      "kind": "error",
+      "error": "VALIDATION_ERROR"
+    }
+  ]
+}

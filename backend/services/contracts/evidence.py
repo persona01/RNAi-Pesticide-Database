@@ -23,6 +23,8 @@ class RetrievalEvidence(ContractModel):
     query_surface: dict[str, Any]
     table_hints: tuple[str, ...] = ()
     candidates: tuple[EvidenceCandidate, ...] = ()
+    required_constraints: tuple[TrustedFilter, ...] = ()
+    scope_hints: tuple[dict[str, Any], ...] = ()
 
 
 class TrustedFilter(ContractModel):
@@ -36,6 +38,8 @@ class TrustedEntity(ContractModel):
     entity_type: str
     canonical_name: str
     source_candidate_id: str
+    required_filter: TrustedFilter | None = None
+    scope_hint: dict[str, Any] = Field(default_factory=dict)
 
 
 class SlotConflict(ContractModel):

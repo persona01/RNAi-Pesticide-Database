@@ -1,0 +1,332 @@
+{
+  "run_id": "v16-smoke-20260611T061020Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-001",
+      "question": "What is RNA interference? Explain without querying the database.",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 16527.59
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-001",
+        "group": "concept",
+        "question": "What is RNA interference? Explain without querying the database.",
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "1 validation error for JudgeOutput\nuncovered_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value='What is RNA interference... querying the database.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-002",
+      "question": "How many database records target Plutella xylostella?",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 15514.04
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-002",
+        "group": "canonical_entity",
+        "question": "How many database records target Plutella xylostella?",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "2 validation errors for JudgeOutput\ntasks.0.task_id\n  Field required [type=missing, input_value={'id': 'q1', 'enough': Fa... Plutella xylostella.']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ntasks.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='q1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-003",
+      "question": "数据库中小菜蛾相关记录有多少？",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient",
+          "clarification"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 28450.85
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-003",
+        "group": "value_normalization",
+        "question": "数据库中小菜蛾相关记录有多少？",
+        "allowed_terminals": [
+          "answer",
+          "insufficient",
+          "clarification"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "4 validation errors for JudgeOutput\ntasks.0.task_id\n  Field required [type=missing, input_value={'id': 'q1', 'enough': Fa...'Plutella xylostella'.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ntasks.0.missing_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value=\"The count of records whe... 'Plutella xylostella'.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type\ntasks.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='q1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden\nuncovered_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value=\"The count of records whe... 'Plutella xylostella'.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-004",
+      "question": "Which target pests have the highest record counts across all RNAi tables?",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 17535.1
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-004",
+        "group": "statistics",
+        "question": "Which target pests have the highest record counts across all RNAi tables?",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "4 validation errors for JudgeOutput\ntasks.0.task_id\n  Field required [type=missing, input_value={'id': 'q1', 'enough': Fa...termine highest count.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ntasks.0.missing_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value='List of RNAi tables, rec...etermine highest count.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type\ntasks.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='q1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden\nuncovered_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value='The question requires da...ovided by any evidence.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-005",
+      "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 16137.42
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-005",
+        "group": "multi_task",
+        "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "4 validation errors for JudgeOutput\ntasks.0.task_id\n  Field required [type=missing, input_value={'id': 'q1', 'enough': Fa...for Spodoptera exigua']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ntasks.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='q1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden\ntasks.1.task_id\n  Field required [type=missing, input_value={'id': 'q2', 'enough': Fa...for Spodoptera exigua']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ntasks.1.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='q2', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-006",
+      "question": "Find database references or notes that mention resistance.",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 29983.71
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-006",
+        "group": "text",
+        "question": "Find database references or notes that mention resistance.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "1 validation error for JudgeOutput\ntasks.1.rejected_evidence.0.reason_code\n  Input should be 'wrong_question_part', 'empty_not_sufficient', 'scope_mismatch', 'field_mismatch', 'too_weak', 'needs_value_normalization', 'needs_text_evidence', 'insufficient_coverage' or 'contradictory_evidence' [type=literal_error, input_value='no_match', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/literal_error"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260611T061020Z",
+      "case_id": "V16-REAL-007",
+      "question": "Extract and rank comparable knockdown percentages for Plutella xylostella, without mixing metrics.",
+      "failed_stage": "planner_contract",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 22902.04
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-007",
+        "group": "effect",
+        "question": "Extract and rank comparable knockdown percentages for Plutella xylostella, without mixing metrics.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_contract_failure",
+      "impact_and_policy_violation": "Smoke acceptance criteria were not met; no chain changes were applied.",
+      "initial_hypotheses": [
+        "The model output did not satisfy the strict v16 contract.",
+        "Catalog coverage or a fixed SQL template did not match the physical schema.",
+        "Judge or Composer violated evidence isolation rules."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay the captured planner output against PlannerOutput validation.",
+        "Run the captured tool call directly through V16Gate and V16ToolExecutor.",
+        "Compare accepted evidence IDs with Composer claim citations."
+      ],
+      "exception": {
+        "type": "ValidationError",
+        "message": "2 validation errors for JudgeOutput\ntasks.0.missing_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value='Knockdown percentages fo...xylostella are missing.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type\nuncovered_question_parts\n  Input should be a valid tuple [type=tuple_type, input_value='The question requires ex...rcentages was provided.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type"
+      }
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

@@ -2,7 +2,8 @@
   "base_fields": {
     "target_pest": {
       "db_column": "Target Pest",
-      "type": "string"
+      "type": "string",
+      "roles": ["entity"]
     },
     "pest_order": {
       "db_column": "Pest Order",
@@ -25,15 +26,18 @@
     "target_gene": {
       "db_column": "Target Gene",
       "type": "string",
-      "required": true
+      "required": true,
+      "roles": ["gene"]
     },
     "gene_type": {
       "db_column": "Gene Type",
-      "type": "string"
+      "type": "string",
+      "roles": ["enum"]
     },
     "gene_function": {
       "db_column": "Gene Function",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"]
     },
     "rna_type": {
       "db_column": "RNA Type",
@@ -45,8 +49,24 @@
         "miRNA"
       ]
     },
+    "rna_production_method": {
+      "db_column": "RNA Production Method",
+      "type": "string"
+    },
     "rna_sequence": {
       "db_column": "RNA Pesticide sequence",
+      "type": "string"
+    },
+    "mrna_sequence": {
+      "db_column": "mRNA Sequence",
+      "type": "string"
+    },
+    "mfe_secondary_structure": {
+      "db_column": "MFE Secondary Structure",
+      "type": "string"
+    },
+    "centroid_secondary_structure": {
+      "db_column": "Centroid Secondary Structure",
       "type": "string"
     },
     "rna_length": {
@@ -60,6 +80,7 @@
     "knockdown_efficiency": {
       "db_column": "Knockdown Efficiency",
       "type": "string",
+      "roles": ["enum", "effect"],
       "enums": [
         "High",
         "Medium",
@@ -72,19 +93,23 @@
     },
     "phenotypic_result": {
       "db_column": "Phenotypic Result",
-      "type": "string"
+      "type": "string",
+      "roles": ["text", "effect"]
     },
     "rnai_efficiency_on_phenotype": {
       "db_column": "RNAi Efficiency on Phenotype",
-      "type": "string"
+      "type": "string",
+      "roles": ["enum", "effect"]
     },
     "reference": {
       "db_column": "Reference",
-      "type": "string"
+      "type": "string",
+      "roles": ["reference", "text"]
     },
     "doi": {
       "db_column": "DOI",
-      "type": "string"
+      "type": "string",
+      "roles": ["reference"]
     },
     "notes": {
       "db_column": "Notes",
@@ -181,6 +206,10 @@
       },
       "vector": {
         "db_column": "Vector",
+        "type": "string"
+      },
+      "target_mrna_sequence": {
+        "db_column": "Target mRNA Sequence",
         "type": "string"
       },
       "application_method": {
