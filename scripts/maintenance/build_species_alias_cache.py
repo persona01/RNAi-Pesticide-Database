@@ -6,8 +6,7 @@ Queries PostgreSQL for unique species, then enriches each with:
   - GBIF: Chinese vernacular names
 
 Usage:
-    cd backend
-    python scripts/build_species_alias_cache.py
+    python scripts/maintenance/build_species_alias_cache.py
 
 The script supports resume: existing entries in the cache are skipped
 unless older than EXPIRE_DAYS.

@@ -57,7 +57,13 @@ def main() -> int:
 
     # Reuse the established runner's authoritative summary function.
     import importlib.util
-    runner_path = Path(__file__).resolve().parents[2] / "test" / "scripts" / "run_ai_assistant_evidence_v16.py"
+    runner_path = (
+        Path(__file__).resolve().parents[2]
+        / "tools"
+        / "evaluation"
+        / "assistant"
+        / "run_ai_assistant_evidence_v16.py"
+    )
     spec = importlib.util.spec_from_file_location("v16_runner", runner_path)
     if not spec or not spec.loader:
         raise RuntimeError("cannot load V16 runner")

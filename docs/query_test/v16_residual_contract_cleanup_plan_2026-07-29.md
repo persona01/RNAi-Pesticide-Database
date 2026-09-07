@@ -269,7 +269,7 @@
 
 ### P0：评测Runner与指标错误
 
-1. `run_ai_assistant_evidence_v16.py`
+1. `tools/evaluation/assistant/run_ai_assistant_evidence_v16.py`
    - 删除`correction`合法终态；
    - 删除未实现assertion“无error即通过”的默认分支；
    - 空claims不能自动通过引用检查；

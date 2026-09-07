@@ -18,11 +18,11 @@ from pathlib import Path
 from typing import Any
 
 
-BACKEND_DIR = Path(__file__).resolve().parents[2] / "backend"
-ROOT_DIR = BACKEND_DIR.parent
+ROOT_DIR = Path(__file__).resolve().parents[3]
+BACKEND_DIR = ROOT_DIR / "backend"
+SSE_CLIENT_DIR = ROOT_DIR / "scripts" / "diagnostics"
 sys.path.insert(0, str(BACKEND_DIR))
-sys.path.insert(0, str(BACKEND_DIR / "scripts"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(SSE_CLIENT_DIR))
 
 from sse_client import stream_ai_chat_events  # noqa: E402
 

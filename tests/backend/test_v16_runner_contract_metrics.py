@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 
-TEST_SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+TEST_SCRIPTS = Path(__file__).resolve().parents[2] / "tools" / "evaluation" / "assistant"
 sys.path.insert(0, str(TEST_SCRIPTS))
 
 import run_ai_assistant_evidence_v16 as runner  # noqa: E402

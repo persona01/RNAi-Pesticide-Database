@@ -28,7 +28,8 @@ docs/
 tests/
 test/
 outer_reference/data/
-ai_indexes_cache/
+# ai_indexes_cache contains the runtime GeneIndex/EntityIndex source files;
+# keep it in the image so the assistant can resolve database terms at startup.
 *.csv
 *.xlsx
 *.jsonl

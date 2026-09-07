@@ -1,19 +1,21 @@
 """Production probe: compare backend-direct vs proxy-front latency.
 
 Usage:
-    python test/scripts/ai_production_probe.py
-    BACKEND_URL=http://host:5000 PROXY_URL=http://host:80 python test/scripts/ai_production_probe.py
+    python scripts/diagnostics/ai_production_probe.py
+    BACKEND_URL=http://host:5000 PROXY_URL=http://host:80 python scripts/diagnostics/ai_production_probe.py
 """
 import json
 import os
 import sys
 import time
+from pathlib import Path
 
 import requests
-try:
-    from sse_client import stream_ai_chat
-except ImportError:
-    from scripts.sse_client import stream_ai_chat
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from sse_client import stream_ai_chat  # noqa: E402
 
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:5000").rstrip("/")
 PROXY_URL = os.getenv("PROXY_URL", "").rstrip("/")

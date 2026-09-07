@@ -180,7 +180,7 @@ class EntityIndex:
     def _load_from_cache(self):
         """Load entity records from pre-built cache JSON.
 
-        Cache is produced by ``scripts/build_ai_indexes.py`` and already
+        Cache is produced by ``scripts/maintenance/build_ai_indexes.py`` and already
         contains merged data from PostgreSQL, species_alias_cache.json,
         and entity_normalization_latest.
         """

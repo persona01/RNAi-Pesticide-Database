@@ -249,7 +249,7 @@ Reader API、processor、worker、公共/内部结果、原任务状态及五类
 
 Reader 完成后，Discovery 读取不到 PDF、文献不可访问或视觉模型不可用，只影响新报告的范围或状态。原 `done`、原结果 JSON 和原实体保持不变。新任务取消也不取消 Reader，关闭模块即可恢复原产品使用方式。
 
-现有测试禁止把旧实验图/编排器塞回 Reader。新的实验关系与 Agent 工作流放在独立命名空间，不恢复旧模块。[架构边界测试](D:/Profession/RNAi_Database/project/quasar-main/test/tests/test_ai_reader_architecture_guard.py:12)。
+现有测试禁止把旧实验图/编排器塞回 Reader。新的实验关系与 Agent 工作流放在独立命名空间，不恢复旧模块。[架构边界测试](D:/Profession/RNAi_Database/project/quasar-main/tests/backend/test_ai_reader_architecture_guard.py:12)。
 
 ## 9. 验证科学收益
 

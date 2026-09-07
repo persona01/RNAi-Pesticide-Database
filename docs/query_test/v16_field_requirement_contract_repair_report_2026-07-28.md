@@ -70,7 +70,7 @@
 ### 3.1 自动测试
 
 - V16聚焦测试：182 passed，6 subtests passed。
-- 完整`test/tests`：416 passed，43 subtests passed。
+- 完整测试集（现位于 `tests/backend`）：416 passed，43 subtests passed。
 - Python compileall：通过。
 - `git diff --check`：通过；仅显示Windows换行转换提示。
 

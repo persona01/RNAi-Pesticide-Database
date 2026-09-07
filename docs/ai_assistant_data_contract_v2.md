@@ -31,10 +31,10 @@ The active assistant runtime is V16. Public SSE response models remain in `backe
 ## Commands
 
 ```text
-python test/scripts/generate_ai_contract_schemas.py
-python test/scripts/generate_ai_contract_schemas.py --check
-python -m unittest discover -s test/tests -p "test_*.py"
-python test/scripts/run_ai_assistant_evidence_v16.py --help
+python scripts/contracts/generate_ai_contract_schemas.py
+python scripts/contracts/generate_ai_contract_schemas.py --check
+python -m unittest discover -s tests/backend -p "test_*.py"
+python tools/evaluation/assistant/run_ai_assistant_evidence_v16.py --help
 pnpm test
 pnpm lint
 pnpm build

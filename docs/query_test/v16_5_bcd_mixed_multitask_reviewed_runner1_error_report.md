@@ -6,7 +6,7 @@ Generated: 2026-06-19
 
 - Case file: `docs/query_test/v16_5_bcd_mixed_multitask_reviewed_runner1.json`
 - Result file: `docs/query_test/v16_5_bcd_mixed_multitask_reviewed_runner1_result.json`
-- Runner: `test\scripts\run_ai_assistant_evidence_v16.py`
+- Runner: `tools\evaluation\assistant\run_ai_assistant_evidence_v16.py`
 - Entry: `http_sse`
 - Workers: `1`
 - Environment: `conda run -n rnai`
@@ -14,7 +14,7 @@ Generated: 2026-06-19
 Command:
 
 ```powershell
-conda run -n rnai python test\scripts\run_ai_assistant_evidence_v16.py --cases docs\query_test\v16_5_bcd_mixed_multitask_reviewed_runner1.json --entry http_sse --workers 1 --no-resume --output docs\query_test\v16_5_bcd_mixed_multitask_reviewed_runner1_result.json
+conda run -n rnai python tools\evaluation\assistant\run_ai_assistant_evidence_v16.py --cases docs\query_test\v16_5_bcd_mixed_multitask_reviewed_runner1.json --entry http_sse --workers 1 --no-resume --output docs\query_test\v16_5_bcd_mixed_multitask_reviewed_runner1_result.json
 ```
 
 ## Case Review Before Test

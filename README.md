@@ -10,6 +10,24 @@ All maintenance and deployment guides have been moved to the [`docs/`](docs/) di
 - [Debugging Guide](docs/bug_investigation.md): How to troubleshoot backend 500 errors.
 - [Search Normalization Guide](docs/search_normalization_guide.md): Search text cleanup rules and matching behavior.
 
+## Project layout
+
+- `src/` — Quasar/Vue frontend pages, components, API clients, and contracts.
+- `backend/` — Flask API, services, workers, database adapters, migrations, and runtime index data.
+- `scripts/` — maintenance, diagnostics, contract generation, and frontend asset helpers.
+- `tests/backend/` — executable Python tests; `test/` is retained for fixtures and frozen result data.
+- `tools/evaluation/` — evaluation runners and report tooling; `docs/` contains the versioned evidence outputs.
+
+Common verification commands:
+
+```bash
+pnpm test
+pnpm run lint
+pnpm run build
+pnpm run contracts:check
+python -m pytest -q tests/backend
+```
+
 ---
 
 ## Install the dependencies

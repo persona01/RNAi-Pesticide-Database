@@ -11,8 +11,8 @@
 ## Active runners
 
 ```powershell
-python test\scripts\run_ai_assistant_evidence_v16.py --help
-python test\scripts\run_ai_assistant_evidence_v16.py --cases docs\query_test\ai_assistant_evidence_smoke_cases_v16.json --entry live --help
+python tools\evaluation\assistant\run_ai_assistant_evidence_v16.py --help
+python tools\evaluation\assistant\run_ai_assistant_evidence_v16.py --cases docs\query_test\ai_assistant_evidence_smoke_cases_v16.json --entry live --help
 ```
 
 V14/V15 runners, cases, and historical reports were removed when the runtime was consolidated onto the V16 evidence workflow.

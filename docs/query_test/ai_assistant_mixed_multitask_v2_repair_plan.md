@@ -229,7 +229,7 @@ Failures addressed:
 
 Likely files:
 
-- `test/scripts/run_ai_assistant_evidence_v16.py`
+- `tools/evaluation/assistant/run_ai_assistant_evidence_v16.py`
 - LLM gateway / SSE client logging if needed.
 
 Plan:

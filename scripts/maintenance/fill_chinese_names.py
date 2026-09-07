@@ -7,8 +7,7 @@ Uses dual-prompt cross-validation to prevent hallucination:
   - Only write when both agree
 
 Usage:
-    cd backend
-    python scripts/fill_chinese_names.py
+    python scripts/maintenance/fill_chinese_names.py
 """
 from __future__ import annotations
 

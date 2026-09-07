@@ -3,16 +3,16 @@ import json
 import os
 import sys
 import statistics
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = str(Path(__file__).resolve().parents[2])
+SCRIPT_DIR = str(Path(__file__).resolve().parent)
 os.chdir(ROOT)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-
-try:
-    from sse_client import stream_ai_chat
-except ImportError:
-    from scripts.sse_client import stream_ai_chat
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from sse_client import stream_ai_chat  # noqa: E402
 
 BASE_URL = os.environ.get("AI_BASE_URL", "http://localhost:5000")
 

@@ -10,7 +10,7 @@
     "lint": "eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "format": "prettier --write \"**/*.{js,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "vitest run",
-    "contracts:check": "python test/scripts/generate_ai_contract_schemas.py --check",
+    "contracts:check": "python scripts/contracts/generate_ai_contract_schemas.py --check",
     "dev": "quasar dev",
     "build": "quasar build",
     "images:optimize": "node scripts/optimize-images.mjs",

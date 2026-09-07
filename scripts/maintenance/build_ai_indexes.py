@@ -4,8 +4,7 @@ Run this script whenever the database contents change (new genes, species, etc.)
 to refresh the cached indexes used by the AI assistant at runtime.
 
 Usage:
-    cd backend
-    python scripts/build_ai_indexes.py
+    python scripts/maintenance/build_ai_indexes.py
 
 Output:
     ai_indexes_cache/gene_index_cache.json

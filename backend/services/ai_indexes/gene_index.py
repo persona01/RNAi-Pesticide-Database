@@ -78,7 +78,7 @@ class GeneIndex:
     def _load_from_cache(self):
         """Load gene records from pre-built cache JSON.
 
-        Cache is produced by ``scripts/build_ai_indexes.py``.
+        Cache is produced by ``scripts/maintenance/build_ai_indexes.py``.
         On missing/corrupt file logs an error and leaves self.records empty.
         """
         if not _CACHE_PATH.exists():
