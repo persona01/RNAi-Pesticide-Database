@@ -57,7 +57,7 @@
 
 现有页面在 `done` 后会清空 `currentTaskId`，公共结果又不含任务 ID。新增入口需要在 UI 外壳保存收到的已完成 ID，例如 `completedSubmissionId`；这是新增展示态，不改变 Reader 抽取语义。也可提供独立研究页面，完全不触碰原页面。[完成处理](D:/Profession/RNAi_Database/project/quasar-main/src/pages/Tools/DocumentExtractionPage.vue:227)、[任务归属读取](D:/Profession/RNAi_Database/project/quasar-main/backend/backend_operator/ai_article_search_db.py:273)。
 
-后续若需要自动运行，可增加只读扫描已提交 `done` 任务的独立消费者，游标和去重状态放在新模块；本期不默认自动消耗模型额度。不在 Reader worker 尾部增加回调、事件发送或等待，也不增加 Reader stage。[现有提交位置](D:/Profession/RNAi_Database/project/quasar-main/backend/scripts/ai_article_search_worker.py:322)。
+后续若需要自动运行，可增加只读扫描已提交 `done` 任务的独立消费者，游标和去重状态放在新模块；本期不默认自动消耗模型额度。不在 Reader worker 尾部增加回调、事件发送或等待，也不增加 Reader stage。[现有提交位置](D:/Profession/RNAi_Database/project/quasar-main/backend/workers/ai_article_search_worker.py:322)。
 
 ## 3. 科学发现的核心结构
 

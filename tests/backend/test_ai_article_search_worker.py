@@ -9,7 +9,7 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parents[2] / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
-from scripts.ai_article_search_worker import _diagnostic_summary, _persist_result
+from workers.ai_article_search_worker import _diagnostic_summary, _persist_result
 from services.ai_article_search_processor import AIReaderProcessOutput
 
 

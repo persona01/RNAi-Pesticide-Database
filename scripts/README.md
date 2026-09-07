@@ -7,4 +7,6 @@ Scripts are grouped by the side effect they perform:
 - `contracts/` — generate or verify committed frontend/backend contract schemas.
 - `optimize-images.mjs` and `optimize-svgs.mjs` — frontend asset build helpers.
 
+The asynchronous AI Reader worker is an application component under `backend/workers/`, not a maintenance script.
+
 Run Python scripts from the repository root so their paths and imports remain stable.

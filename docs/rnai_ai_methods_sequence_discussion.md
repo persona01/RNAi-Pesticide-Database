@@ -181,6 +181,6 @@ description: Routes academic-writing tasks to local writing skills and upstream 
 | `backend/services/v16/workflow.py`、`contracts.py`、`catalog.py`、`gate.py`、`judge.py`、`composer.py` | AI 助手证据工作流、数据合同、字段目录、闸门校验、证据判断和回答组合实现。 |
 | `backend/api/ai_routes.py`、`backend/services/ai_service.py` | AI 助手流式接口、会话门控和路由入口。 |
 | `backend/api/ai_article_search_routes.py`、`backend/services/ai_article_search_processor.py`、`backend/services/ai_reader_pipeline/`、`ai_article_search_llm.py` | AI 阅读器上传、分类、证据窗口、LLM 抽取、证据图组装、数据库投影和模型调用实现。 |
-| `backend/scripts/ai_article_search_worker.py`、`backend/backend_operator/ai_article_search_db.py` | AI 阅读器任务队列、后台处理、重试、取消和持久化实现。 |
+| `backend/workers/ai_article_search_worker.py`、`backend/backend_operator/ai_article_search_db.py` | AI 阅读器任务队列、后台处理、重试、取消和持久化实现。 |
 | `tests/backend/test_v16_*.py`、`tests/backend/test_ai_reader_contract.py`、`tests/backend/test_ai_article_search_processor_contract.py`、`tests/backend/test_ai_reader_presenter.py` | 工作流、条目身份、证据变体、三级Gate和类别投影行为测试。 |
 | `academic-writing`、`ml-paper-writing`、`systems-paper-writing`、`writing-shape`、`paper-narrative` 技能说明 | 论文写作结构、可验证主张、禁止伪造引用、方法部分复现性和讨论边界要求。 |

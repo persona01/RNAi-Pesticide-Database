@@ -6,7 +6,7 @@ The runtime extraction entry is now:
 
 - `POST /api/AI_article_search/extract`
 - `backend/api/ai_article_search_routes.py`
-- `backend/scripts/ai_article_search_worker.py`
+- `backend/workers/ai_article_search_worker.py`
 
 The deprecated extraction chain used a dedicated document upload route and a separate worker.
 That old chain has been removed from the application runtime.
@@ -17,7 +17,7 @@ When debugging extraction failures, check the AI_article_search pipeline in this
 
 1. Request validation in `backend/api/ai_article_search_routes.py`
 2. Queue persistence in `backend/backend_operator/ai_article_search_db.py`
-3. Task execution in `backend/scripts/ai_article_search_worker.py`
+3. Task execution in `backend/workers/ai_article_search_worker.py`
 4. LLM and parsing logic in `backend/services/ai_article_search_processor.py`
 5. Error reporting in `backend/backend_operator/error_report.py`
 
