@@ -29,7 +29,7 @@ def load_backend_env() -> None:
     backend_dir = Path(__file__).resolve().parent
     env_file = backend_dir / ".env"
     if env_file.exists():
-        load_dotenv(env_file, override=False)
+        load_dotenv(env_file, override=False, encoding="utf-8-sig")
 
 
 def get_llm_runtime_settings() -> dict[str, str | bool]:
@@ -63,13 +63,15 @@ def is_production_runtime() -> bool:
 
 def validate_required_env(*, require_production_secrets: bool | None = None) -> None:
     require_secrets = is_production_runtime() if require_production_secrets is None else require_production_secrets
-    required = [
-        "POSTGRES_HOST",
-        "POSTGRES_PORT",
-        "POSTGRES_DB",
-        "POSTGRES_USER",
-        "POSTGRES_PASSWORD",
-    ]
+    required = []
+    if not os.getenv("POSTGRES_DSN", "").strip():
+        required.extend([
+            "POSTGRES_HOST",
+            "POSTGRES_PORT",
+            "POSTGRES_DB",
+            "POSTGRES_USER",
+            "POSTGRES_PASSWORD",
+        ])
     if require_secrets:
         required.extend(["DEEPSEEK_API_KEY", "DEEPSEEK_MODEL"])
 

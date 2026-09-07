@@ -1,0 +1,132 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "根据已有证据，未能识别出“甜菜夜蛾”的规范实体名称，因此无法列出其靶基因。数据库中没有找到相关条目。",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-B-010:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "empty",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 10,
+            "field_concept": "target_pest",
+            "query": "甜菜夜蛾"
+          },
+          "summary": "entity_value_search returned 0 evidence item(s). Role copy: binding_evidence.",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "甜菜夜蛾",
+            "candidates": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 24.31
+        },
+        {
+          "id": "session:v16-V16-B-010:e1:answer",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "empty",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 10,
+            "field_concept": "target_pest",
+            "query": "甜菜夜蛾"
+          },
+          "summary": "entity_value_search returned 0 evidence item(s). Role copy: answer_evidence.",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "甜菜夜蛾",
+            "candidates": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 24.31
+        },
+        {
+          "id": "session:v16-V16-B-010:e2",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "count_distinct_values",
+          "source_params": {
+            "limit": 200,
+            "field_concept": "target_gene",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-B-010:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                },
+                "value_origin": "session:v16-V16-B-010:e1"
+              }
+            ]
+          },
+          "summary": "count_distinct_values rejected by gate: dependency_empty_result",
+          "facts": {
+            "offending_path": "params.value_from",
+            "diagnostics": {
+              "depends_on_evidence_id": "session:v16-V16-B-010:e1",
+              "dependency_state": "empty"
+            }
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "t2",
+            "tool_call_id": "ti2",
+            "source_evidence_ids": []
+          },
+          "reason_code": "dependency_empty_result",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 29666.68
+    },
+    "no_tool": {
+      "answer": "作为没有数据库访问权限的助理，我无法从专门的RNAi靶标数据库或项目数据库中检索甜菜夜蛾（*Spodoptera exigua*）的确切靶基因列表。不过，根据一般知识，在针对甜菜夜蛾的RNAi研究中，常见的靶基因包括与生长发育、代谢、免疫相关的基因，例如几丁质酶（chitinase）、几丁质合成酶（chitin synthase）、细胞色素P450（CYP）、保幼激素酯酶（juvenile hormone esterase）、蜕皮激素受体（ecdysone receptor）、液泡型ATP酶（vacuolar ATPase）、精氨酸激酶（arginine kinase）、热休克蛋白（heat shock protein）等。但具体有哪些靶基因已被验证或记录，需要查询专门的数据库（如NCBI、RNAi靶标数据库等）才能获得权威且完整的清单。",
+      "latency_ms": 5446
+    }
+  }
+}

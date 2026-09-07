@@ -1,0 +1,1382 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-E-001",
+      "run_key": "V16-DG-E-001",
+      "group": "diagnostic single_entity",
+      "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "rows_by_filters"
+      ],
+      "executed_tools": [
+        "rows_by_filters"
+      ],
+      "attempted_tools": [
+        "rows_by_filters"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+          "terminal": "answer",
+          "tools": [
+            "rows_by_filters"
+          ],
+          "executed_tools": [
+            "rows_by_filters"
+          ],
+          "attempted_tools": [
+            "rows_by_filters"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 23996.99,
+            "route_ms": 0.06,
+            "planner_ms": 5679.41,
+            "gate_ms": 28.1,
+            "tool_ms": 12.55,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 9027.08,
+            "total_ms": 21899.68,
+            "planner_input_chars": 891,
+            "judge_input_chars": 0,
+            "composer_input_chars": 2183,
+            "planner_input_est_tokens": 222,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 545,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 1795,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 21834.29,
+            "llm_input_chars": 18793,
+            "llm_output_chars": 3021
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "a33c6b8c-bc67-4be7-85d3-f8ca35ec85ae",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "a33c6b8c-bc67-4be7-85d3-f8ca35ec85ae",
+                "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "1",
+                    "question": "What evidence exists for Plutella xylostella?",
+                    "goal": "Retrieve all evidence rows related to Plutella xylostella.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "1-1",
+                    "task_id": "1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "limit": 10,
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-E-001:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "rows_by_filters",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 10,
+                      "field_concepts": []
+                    },
+                    "summary": "rows_by_filters returned 10 evidence item(s).",
+                    "facts": {
+                      "rows": [
+                        {
+                          "id": "RNAI_SIGS_00001",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00032",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-40",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_VIGS_00078",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "vigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00002",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01229",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00033",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-56",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00031",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_00002",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        }
+                      ],
+                      "row_count": 10
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "1",
+                      "tool_call_id": "1-1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 12.5
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-E-001:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The evidence for Plutella xylostella consists of 10 records across five source tables: 3 in sigs, 2 in higs, 2 in migs, 1 in vigs, and 2 in others. The record IDs are: RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002, RNAI_HIGS_00032, RNAI_HIGS_00033, RP_ID: MIGS-40, RP_ID: MIGS-56, RNAI_VIGS_00078, RNAI_OTHERS_00002, RNAI_OTHERS_00031.",
+                  "claims": [
+                    {
+                      "claim": "There are 10 evidence rows for Plutella xylostella across source tables: sigs (3), higs (2), migs (2), vigs (1), others (2).",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-E-001:e1"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-DG-E-001:e1"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "1",
+                          "question": "What evidence exists for Plutella xylostella?",
+                          "goal": "Retrieve all evidence rows related to Plutella xylostella."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "1-1",
+                          "task_id": "1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "1",
+                          "question": "What evidence exists for Plutella xylostella?",
+                          "goal": "Retrieve all evidence rows related to Plutella xylostella.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "1-1",
+                          "task_id": "1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "1-1",
+                        "task_id": "1",
+                        "tool": "rows_by_filters",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Plutella xylostella"
+                            }
+                          ],
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "1-1",
+                        "task_id": "1",
+                        "tool": "rows_by_filters",
+                        "params": {
+                          "limit": 10,
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Plutella xylostella"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "1-1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "1-1",
+                          "task_id": "1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "limit": 10,
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "1-1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "1-1",
+                          "task_id": "1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ],
+                            "limit": 10,
+                            "field_concepts": []
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-E-001:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-DG-E-001:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 5679.41,
+                    "tool_ms": 12.55,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 891,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.06,
+                  "planner_ms": 5679.41,
+                  "gate_ms": 28.1,
+                  "tool_ms": 12.55,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 9027.08,
+                  "total_ms": 21899.68,
+                  "planner_input_chars": 891,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 2183,
+                  "planner_input_est_tokens": 222,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 545,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 1795,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 21834.29,
+                  "llm_input_chars": 18793,
+                  "llm_output_chars": 3021
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-E-001",
+                  "next_evidence_number": 2,
+                  "last_question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+                  "tasks": [
+                    {
+                      "id": "1",
+                      "question": "What evidence exists for Plutella xylostella?",
+                      "goal": "Retrieve all evidence rows related to Plutella xylostella.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-DG-E-001:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "rows_by_filters",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 10,
+                        "field_concepts": []
+                      },
+                      "summary": "rows_by_filters returned 10 evidence item(s).",
+                      "facts": {
+                        "rows": [
+                          {
+                            "id": "RNAI_SIGS_00001",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00032",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-40",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_VIGS_00078",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "vigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00002",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01229",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00033",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-56",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00031",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_00002",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          }
+                        ],
+                        "row_count": 10
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "1",
+                        "tool_call_id": "1-1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 12.5
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "There are 10 evidence rows for Plutella xylostella across source tables: sigs (3), higs (2), migs (2), vigs (1), others (2).",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-E-001:e1"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Return Plutella xylostella evidence without opening or navigating to another page."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The evidence for Plutella xylostella consists of 10 records across five source tables: 3 in sigs, 2 in higs, 2 in migs, 1 in vigs, and 2 in others. The record IDs are: RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002, RNAI_HIGS_00032, RNAI_HIGS_00033, RP_ID: MIGS-40, RP_ID: MIGS-56, RNAI_VIGS_00078, RNAI_OTHERS_00002, RNAI_OTHERS_00031.",
+            "markdown": "The evidence for Plutella xylostella consists of 10 records across five source tables: 3 in sigs, 2 in higs, 2 in migs, 1 in vigs, and 2 in others. The record IDs are: RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002, RNAI_HIGS_00032, RNAI_HIGS_00033, RP_ID: MIGS-40, RP_ID: MIGS-56, RNAI_VIGS_00078, RNAI_OTHERS_00002, RNAI_OTHERS_00031.",
+            "followup_questions": [
+              "Can you show more records for Plutella xylostella?",
+              "Can you narrow these results by Target Pest?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-DG-E-001:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [
+              {
+                "tool": "rows_by_filters",
+                "subplan_id": "1-1",
+                "columns": [
+                  "id",
+                  "target_pest",
+                  "source_table"
+                ],
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_00001",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00032",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-40",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00078",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00002",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01229",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00033",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-56",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00031",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00002",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  }
+                ],
+                "row_count": 10,
+                "warnings": [],
+                "sql": null
+              }
+            ],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Plutella xylostella",
+                "value": "Plutella xylostella",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 23997.06,
+        "route_ms": 0.06,
+        "planner_ms": 5679.41,
+        "gate_ms": 28.1,
+        "tool_ms": 12.55,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 9027.08,
+        "total_ms": 21899.68,
+        "planner_input_chars": 891,
+        "judge_input_chars": 0,
+        "composer_input_chars": 2183,
+        "planner_input_est_tokens": 222,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 545,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 1795,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 21834.29,
+        "llm_input_chars": 18793,
+        "llm_output_chars": 3021
+      },
+      "event_count": 27,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "a33c6b8c-bc67-4be7-85d3-f8ca35ec85ae",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "a33c6b8c-bc67-4be7-85d3-f8ca35ec85ae",
+            "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "1",
+                "question": "What evidence exists for Plutella xylostella?",
+                "goal": "Retrieve all evidence rows related to Plutella xylostella.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "1-1",
+                "task_id": "1",
+                "tool": "rows_by_filters",
+                "params": {
+                  "limit": 10,
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-E-001:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 10,
+                  "field_concepts": []
+                },
+                "summary": "rows_by_filters returned 10 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00001",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00032",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-40",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00078",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00002",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01229",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00033",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-56",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00031",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00002",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    }
+                  ],
+                  "row_count": 10
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "1",
+                  "tool_call_id": "1-1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 12.5
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-DG-E-001:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The evidence for Plutella xylostella consists of 10 records across five source tables: 3 in sigs, 2 in higs, 2 in migs, 1 in vigs, and 2 in others. The record IDs are: RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002, RNAI_HIGS_00032, RNAI_HIGS_00033, RP_ID: MIGS-40, RP_ID: MIGS-56, RNAI_VIGS_00078, RNAI_OTHERS_00002, RNAI_OTHERS_00031.",
+              "claims": [
+                {
+                  "claim": "There are 10 evidence rows for Plutella xylostella across source tables: sigs (3), higs (2), migs (2), vigs (1), others (2).",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-E-001:e1"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-DG-E-001:e1"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "1",
+                      "question": "What evidence exists for Plutella xylostella?",
+                      "goal": "Retrieve all evidence rows related to Plutella xylostella."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "1-1",
+                      "task_id": "1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "1",
+                      "question": "What evidence exists for Plutella xylostella?",
+                      "goal": "Retrieve all evidence rows related to Plutella xylostella.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "1-1",
+                      "task_id": "1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "1-1",
+                    "task_id": "1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ],
+                      "limit": 10
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "1-1",
+                    "task_id": "1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "limit": 10,
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "1-1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "1-1",
+                      "task_id": "1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "limit": 10,
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "1-1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "1-1",
+                      "task_id": "1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 10,
+                        "field_concepts": []
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-E-001:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-E-001:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 5679.41,
+                "tool_ms": 12.55,
+                "judge_ms": 0.0,
+                "planner_input_chars": 891,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.06,
+              "planner_ms": 5679.41,
+              "gate_ms": 28.1,
+              "tool_ms": 12.55,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 9027.08,
+              "total_ms": 21899.68,
+              "planner_input_chars": 891,
+              "judge_input_chars": 0,
+              "composer_input_chars": 2183,
+              "planner_input_est_tokens": 222,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 545,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 1795,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 21834.29,
+              "llm_input_chars": 18793,
+              "llm_output_chars": 3021
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-E-001",
+              "next_evidence_number": 2,
+              "last_question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+              "tasks": [
+                {
+                  "id": "1",
+                  "question": "What evidence exists for Plutella xylostella?",
+                  "goal": "Retrieve all evidence rows related to Plutella xylostella.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-DG-E-001:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "rows_by_filters",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "limit": 10,
+                    "field_concepts": []
+                  },
+                  "summary": "rows_by_filters returned 10 evidence item(s).",
+                  "facts": {
+                    "rows": [
+                      {
+                        "id": "RNAI_SIGS_00001",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00032",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-40",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00078",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00002",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01229",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00033",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-56",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00031",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00002",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      }
+                    ],
+                    "row_count": 10
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "1",
+                    "tool_call_id": "1-1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 12.5
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "There are 10 evidence rows for Plutella xylostella across source tables: sigs (3), higs (2), migs (2), vigs (1), others (2).",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-E-001:e1"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Return Plutella xylostella evidence without opening or navigating to another page."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The evidence for Plutella xylostella consists of 10 records across five source tables: 3 in sigs, 2 in higs, 2 in migs, 1 in vigs, and 2 in others. The record IDs are: RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002, RNAI_HIGS_00032, RNAI_HIGS_00033, RP_ID: MIGS-40, RP_ID: MIGS-56, RNAI_VIGS_00078, RNAI_OTHERS_00002, RNAI_OTHERS_00031.",
+        "markdown": "The evidence for Plutella xylostella consists of 10 records across five source tables: 3 in sigs, 2 in higs, 2 in migs, 1 in vigs, and 2 in others. The record IDs are: RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002, RNAI_HIGS_00032, RNAI_HIGS_00033, RP_ID: MIGS-40, RP_ID: MIGS-56, RNAI_VIGS_00078, RNAI_OTHERS_00002, RNAI_OTHERS_00031.",
+        "followup_questions": [
+          "Can you show more records for Plutella xylostella?",
+          "Can you narrow these results by Target Pest?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-DG-E-001:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [
+          {
+            "tool": "rows_by_filters",
+            "subplan_id": "1-1",
+            "columns": [
+              "id",
+              "target_pest",
+              "source_table"
+            ],
+            "rows": [
+              {
+                "id": "RNAI_SIGS_00001",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00032",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-40",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_VIGS_00078",
+                "target_pest": "Plutella xylostella",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00002",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01229",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00033",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-56",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_OTHERS_00031",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00002",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              }
+            ],
+            "row_count": 10,
+            "warnings": [],
+            "sql": null
+          }
+        ],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Plutella xylostella",
+            "value": "Plutella xylostella",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-E-001",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+      "answer": "As a no-tool baseline assistant, I cannot access or retrieve specific evidence records from the RNAi project database, including any entries for *Plutella xylostella*. I can only provide general scientific knowledge.\n\nThat said, *Plutella xylostella* (diamondback moth) is a well‑known pest in which RNA interference (RNAi) has been extensively studied. Evidence from published literature shows that RNAi can effectively silence target genes in this species, often via oral delivery of double‑stranded RNA (dsRNA) or through transgenic plants expressing dsRNA. For example, silencing of genes involved in detoxification or development has been demonstrated to increase larval mortality or reduce fecundity. However, I cannot verify or list specific database entries, counts, or evidence categories from the project’s internal system.\n\nIf you need precise evidence from the database (e.g., “RNAi efficacy” or “gene silencing” records), please note that I cannot access that information. For conceptual questions about RNAi mechanisms in *P. xylostella*, I am happy to help.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4600,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-
-from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
 from .ai_indexes._common import normalize_text
 from .assistant_runtime_guards import llm_gate
 from .deepseek_http_client import post_chat_completions
+from runtime_env import get_llm_runtime_settings
 
 
 HELP_DOC_PATH = Path(__file__).resolve().parents[2] / "public" / "RAGdictionary" / "text-to-structure.md"
@@ -89,10 +87,11 @@ def is_product_help_query(query: str) -> bool:
 
 
 def api_config() -> tuple[str, str, str]:
+    settings = get_llm_runtime_settings()
     return (
-        DEEPSEEK_API_KEY or os.environ.get("OPENAI_API_KEY"),
-        DEEPSEEK_API_BASE,
-        DEEPSEEK_MODEL,
+        settings["api_key"],
+        settings["base_url"],
+        settings["model"],
     )
 
 

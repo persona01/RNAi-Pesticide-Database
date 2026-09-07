@@ -1,0 +1,102 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 10,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 49,
+  "scored_gold_fact_count": 49,
+  "content_counts": {
+    "tp": 14,
+    "fp_unsupported": 2,
+    "fn": 35,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.875,
+    "recall": 0.2857142857142857,
+    "f1": 0.4307692307692308
+  },
+  "projection_eligibility": {
+    "unique_ineligible_context_count": 0,
+    "affected_public_rows": [],
+    "all_public_projections_eligible": true,
+    "reason": "All 10 public rows are framed as intended target or optimization RNAi treatments rather than controls or non-target contexts.",
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 0,
+  "semantic_match_override_count": 2,
+  "non_penalizing_diagnostic_count": 9,
+  "remaining_missing_gold_fact_ids": [
+    "p10_g003",
+    "p10_g004",
+    "p10_g005",
+    "p10_g006",
+    "p10_g007",
+    "p10_g009",
+    "p10_g010",
+    "p10_g013",
+    "p10_g014",
+    "p10_g015",
+    "p10_g016",
+    "p10_g017",
+    "p10_g018",
+    "p10_g019",
+    "p10_g020",
+    "p10_g025",
+    "p10_g029",
+    "p10_g031",
+    "p10_g032",
+    "p10_g033",
+    "p10_g034",
+    "p10_g035",
+    "p10_g036",
+    "p10_g037",
+    "p10_g038",
+    "p10_g039",
+    "p10_g041",
+    "p10_g042",
+    "p10_g043",
+    "p10_g044",
+    "p10_g045",
+    "p10_g046",
+    "p10_g047",
+    "p10_g048",
+    "p10_g049"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "projection_id": "projection_2734ef588b282e2f1794",
+      "field": "Phenotypic Result",
+      "value": "88.9% knockdown",
+      "reason": "This Hsp40 + CQD-only quantitative result is not retained in the independent Gold and is not supported as a required paper-grounded public fact under V4-r2.",
+      "disposition": "fp_unsupported",
+      "public_field": "Phenotypic Result",
+      "public_value": "88.9% knockdown"
+    },
+    {
+      "projection_id": "projection_2734ef588b282e2f1794",
+      "field": "Relative mRNA Level",
+      "value": "88.9% reduction",
+      "reason": "Same unsupported Hsp40 + CQD-only quantitative assertion as above, expressed in another field.",
+      "disposition": "fp_unsupported",
+      "public_field": "Relative mRNA Level",
+      "public_value": "88.9% reduction"
+    }
+  ],
+  "limits": [
+    "One frozen paper-10 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

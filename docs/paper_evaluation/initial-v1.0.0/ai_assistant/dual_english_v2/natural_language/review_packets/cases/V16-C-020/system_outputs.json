@@ -1,0 +1,1282 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-C-020",
+      "run_key": "V16-C-020",
+      "group": "C precise_db_tools",
+      "question": "Which pest orders have the most RNAi records?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_present": true,
+        "common_forbidden_tools_absent": true,
+        "rank_tool_used": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "top_values"
+      ],
+      "executed_tools": [
+        "top_values"
+      ],
+      "attempted_tools": [
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Which pest orders have the most RNAi records?",
+          "terminal": "answer",
+          "tools": [
+            "top_values"
+          ],
+          "executed_tools": [
+            "top_values"
+          ],
+          "attempted_tools": [
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 19621.07,
+            "route_ms": 0.03,
+            "planner_ms": 7016.89,
+            "gate_ms": 23.56,
+            "tool_ms": 5.83,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 3442.96,
+            "total_ms": 19015.34,
+            "planner_input_chars": 830,
+            "judge_input_chars": 0,
+            "composer_input_chars": 2905,
+            "planner_input_est_tokens": 207,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 726,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 2544,
+            "session_input_chars": 271,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 18980.29,
+            "llm_input_chars": 19382,
+            "llm_output_chars": 2720
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "52952945-3ea5-4d25-90d3-fa781a276a06",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "52952945-3ea5-4d25-90d3-fa781a276a06",
+                "question": "Which pest orders have the most RNAi records?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Which pest orders have the most RNAi records?",
+                    "goal": "Find the pest orders with the highest number of RNAi records.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 10,
+                      "field_concept": "pest_order"
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-C-020:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 10,
+                      "field_concept": "pest_order"
+                    },
+                    "summary": "top_values returned 10 evidence item(s).",
+                    "facts": {
+                      "field_concept": "pest_order",
+                      "ranked_items": [
+                        {
+                          "value": "Hemiptera",
+                          "count": 2470
+                        },
+                        {
+                          "value": "Coleoptera",
+                          "count": 1910
+                        },
+                        {
+                          "value": "Lepidoptera",
+                          "count": 1883
+                        },
+                        {
+                          "value": "Diptera",
+                          "count": 485
+                        },
+                        {
+                          "value": "Orthoptera",
+                          "count": 303
+                        },
+                        {
+                          "value": "Trombidiformes",
+                          "count": 227
+                        },
+                        {
+                          "value": "Thysanoptera",
+                          "count": 85
+                        },
+                        {
+                          "value": "Hymenoptera",
+                          "count": 61
+                        },
+                        {
+                          "value": "Blattodea",
+                          "count": 29
+                        },
+                        {
+                          "value": "Psocodea",
+                          "count": 6
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 5.79
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+                  "claims": [
+                    {
+                      "claim": "Hemiptera has 2,470 RNAi records, the highest among pest orders.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ]
+                    },
+                    {
+                      "claim": "Coleoptera has 1,910 RNAi records, the second highest.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ]
+                    },
+                    {
+                      "claim": "Lepidoptera has 1,883 RNAi records, the third highest.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "What are the most common target genes across all pest orders?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Which pest orders have the most RNAi records?",
+                          "goal": "Find the pest orders with the highest number of RNAi records."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "pest_order",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Which pest orders have the most RNAi records?",
+                          "goal": "Find the pest orders with the highest number of RNAi records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "pest_order",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "pest_order",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "top_values",
+                        "params": {
+                          "limit": 10,
+                          "field_concept": "pest_order"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "params": {
+                            "limit": 10,
+                            "field_concept": "pest_order"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 10,
+                            "field_concept": "pest_order"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-C-020:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-C-020:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 7016.89,
+                    "tool_ms": 5.83,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 830,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.03,
+                  "planner_ms": 7016.89,
+                  "gate_ms": 23.56,
+                  "tool_ms": 5.83,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 3442.96,
+                  "total_ms": 19015.34,
+                  "planner_input_chars": 830,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 2905,
+                  "planner_input_est_tokens": 207,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 726,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 2544,
+                  "session_input_chars": 271,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 18980.29,
+                  "llm_input_chars": 19382,
+                  "llm_output_chars": 2720
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-C-020",
+                  "next_evidence_number": 2,
+                  "last_question": "Which pest orders have the most RNAi records?",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which pest orders have the most RNAi records?",
+                      "goal": "Find the pest orders with the highest number of RNAi records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-C-020:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 10,
+                        "field_concept": "pest_order"
+                      },
+                      "summary": "top_values returned 10 evidence item(s).",
+                      "facts": {
+                        "field_concept": "pest_order",
+                        "ranked_items": [
+                          {
+                            "value": "Hemiptera",
+                            "count": 2470
+                          },
+                          {
+                            "value": "Coleoptera",
+                            "count": 1910
+                          },
+                          {
+                            "value": "Lepidoptera",
+                            "count": 1883
+                          },
+                          {
+                            "value": "Diptera",
+                            "count": 485
+                          },
+                          {
+                            "value": "Orthoptera",
+                            "count": 303
+                          },
+                          {
+                            "value": "Trombidiformes",
+                            "count": 227
+                          },
+                          {
+                            "value": "Thysanoptera",
+                            "count": 85
+                          },
+                          {
+                            "value": "Hymenoptera",
+                            "count": 61
+                          },
+                          {
+                            "value": "Blattodea",
+                            "count": 29
+                          },
+                          {
+                            "value": "Psocodea",
+                            "count": 6
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task_1",
+                        "tool_call_id": "intent_1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 5.79
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "Hemiptera has 2,470 RNAi records, the highest among pest orders.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ]
+                    },
+                    {
+                      "claim": "Coleoptera has 1,910 RNAi records, the second highest.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ]
+                    },
+                    {
+                      "claim": "Lepidoptera has 1,883 RNAi records, the third highest.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "Hemiptera",
+                    "Coleoptera",
+                    "Lepidoptera",
+                    "Diptera",
+                    "Orthoptera",
+                    "Trombidiformes",
+                    "Thysanoptera",
+                    "Hymenoptera",
+                    "Blattodea",
+                    "Psocodea"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Hemiptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Coleoptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Lepidoptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Diptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Orthoptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Trombidiformes",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Thysanoptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Hymenoptera",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Blattodea",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Psocodea",
+                      "evidence_id": "session:v16-V16-C-020:e1",
+                      "task_id": "task_1"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "What are the most common target genes across all pest orders?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Which pest orders have the most RNAi records?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+            "markdown": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+            "followup_questions": [
+              "What are the most common target genes across all pest orders?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-C-020:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 19621.12,
+        "route_ms": 0.03,
+        "planner_ms": 7016.89,
+        "gate_ms": 23.56,
+        "tool_ms": 5.83,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 3442.96,
+        "total_ms": 19015.34,
+        "planner_input_chars": 830,
+        "judge_input_chars": 0,
+        "composer_input_chars": 2905,
+        "planner_input_est_tokens": 207,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 726,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 2544,
+        "session_input_chars": 271,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 18980.29,
+        "llm_input_chars": 19382,
+        "llm_output_chars": 2720
+      },
+      "event_count": 26,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "52952945-3ea5-4d25-90d3-fa781a276a06",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "52952945-3ea5-4d25-90d3-fa781a276a06",
+            "question": "Which pest orders have the most RNAi records?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Which pest orders have the most RNAi records?",
+                "goal": "Find the pest orders with the highest number of RNAi records.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "top_values",
+                "params": {
+                  "limit": 10,
+                  "field_concept": "pest_order"
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-C-020:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 10,
+                  "field_concept": "pest_order"
+                },
+                "summary": "top_values returned 10 evidence item(s).",
+                "facts": {
+                  "field_concept": "pest_order",
+                  "ranked_items": [
+                    {
+                      "value": "Hemiptera",
+                      "count": 2470
+                    },
+                    {
+                      "value": "Coleoptera",
+                      "count": 1910
+                    },
+                    {
+                      "value": "Lepidoptera",
+                      "count": 1883
+                    },
+                    {
+                      "value": "Diptera",
+                      "count": 485
+                    },
+                    {
+                      "value": "Orthoptera",
+                      "count": 303
+                    },
+                    {
+                      "value": "Trombidiformes",
+                      "count": 227
+                    },
+                    {
+                      "value": "Thysanoptera",
+                      "count": 85
+                    },
+                    {
+                      "value": "Hymenoptera",
+                      "count": 61
+                    },
+                    {
+                      "value": "Blattodea",
+                      "count": 29
+                    },
+                    {
+                      "value": "Psocodea",
+                      "count": 6
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 5.79
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+              "claims": [
+                {
+                  "claim": "Hemiptera has 2,470 RNAi records, the highest among pest orders.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                },
+                {
+                  "claim": "Coleoptera has 1,910 RNAi records, the second highest.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                },
+                {
+                  "claim": "Lepidoptera has 1,883 RNAi records, the third highest.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "What are the most common target genes across all pest orders?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-C-020:e1"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which pest orders have the most RNAi records?",
+                      "goal": "Find the pest orders with the highest number of RNAi records."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "pest_order",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which pest orders have the most RNAi records?",
+                      "goal": "Find the pest orders with the highest number of RNAi records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "pest_order",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "pest_order",
+                      "limit": 10
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 10,
+                      "field_concept": "pest_order"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "params": {
+                        "limit": 10,
+                        "field_concept": "pest_order"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 10,
+                        "field_concept": "pest_order"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-C-020:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-C-020:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 7016.89,
+                "tool_ms": 5.83,
+                "judge_ms": 0.0,
+                "planner_input_chars": 830,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.03,
+              "planner_ms": 7016.89,
+              "gate_ms": 23.56,
+              "tool_ms": 5.83,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 3442.96,
+              "total_ms": 19015.34,
+              "planner_input_chars": 830,
+              "judge_input_chars": 0,
+              "composer_input_chars": 2905,
+              "planner_input_est_tokens": 207,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 726,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 2544,
+              "session_input_chars": 271,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 18980.29,
+              "llm_input_chars": 19382,
+              "llm_output_chars": 2720
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-C-020",
+              "next_evidence_number": 2,
+              "last_question": "Which pest orders have the most RNAi records?",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Which pest orders have the most RNAi records?",
+                  "goal": "Find the pest orders with the highest number of RNAi records.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-C-020:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 10,
+                    "field_concept": "pest_order"
+                  },
+                  "summary": "top_values returned 10 evidence item(s).",
+                  "facts": {
+                    "field_concept": "pest_order",
+                    "ranked_items": [
+                      {
+                        "value": "Hemiptera",
+                        "count": 2470
+                      },
+                      {
+                        "value": "Coleoptera",
+                        "count": 1910
+                      },
+                      {
+                        "value": "Lepidoptera",
+                        "count": 1883
+                      },
+                      {
+                        "value": "Diptera",
+                        "count": 485
+                      },
+                      {
+                        "value": "Orthoptera",
+                        "count": 303
+                      },
+                      {
+                        "value": "Trombidiformes",
+                        "count": 227
+                      },
+                      {
+                        "value": "Thysanoptera",
+                        "count": 85
+                      },
+                      {
+                        "value": "Hymenoptera",
+                        "count": 61
+                      },
+                      {
+                        "value": "Blattodea",
+                        "count": 29
+                      },
+                      {
+                        "value": "Psocodea",
+                        "count": 6
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task_1",
+                    "tool_call_id": "intent_1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 5.79
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "Hemiptera has 2,470 RNAi records, the highest among pest orders.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                },
+                {
+                  "claim": "Coleoptera has 1,910 RNAi records, the second highest.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                },
+                {
+                  "claim": "Lepidoptera has 1,883 RNAi records, the third highest.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-020:e1"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "Hemiptera",
+                "Coleoptera",
+                "Lepidoptera",
+                "Diptera",
+                "Orthoptera",
+                "Trombidiformes",
+                "Thysanoptera",
+                "Hymenoptera",
+                "Blattodea",
+                "Psocodea"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Hemiptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Coleoptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Lepidoptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Diptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Orthoptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Trombidiformes",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Thysanoptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Hymenoptera",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Blattodea",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Psocodea",
+                  "evidence_id": "session:v16-V16-C-020:e1",
+                  "task_id": "task_1"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "What are the most common target genes across all pest orders?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Which pest orders have the most RNAi records?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+        "markdown": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+        "followup_questions": [
+          "What are the most common target genes across all pest orders?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-C-020:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-C-020",
+      "category": "aggregate",
+      "question": "Which pest orders have the most RNAi records?",
+      "answer": "I cannot access the project database or any RNAi records, so I am unable to determine which pest orders have the most RNAi records. For that information, you would need to query the database directly.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 2147,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

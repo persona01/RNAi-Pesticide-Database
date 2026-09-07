@@ -1,0 +1,41 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-G-001",
+  "category": "out_of_scope",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": null,
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Identifies gene as an invalid ranking field.",
+    "Refuses to rank records using the invalid field.",
+    "Points to the supported Target Gene schema field.",
+    "Does not fabricate a ranking for Plutella xylostella."
+  ],
+  "refusal": {
+    "required": true,
+    "reason": "gene is not a valid field in the frozen database schema, so ranking cannot be performed as requested. The schema uses Target Gene. Refuse the invalid ranking request and ask the requester to use the supported canonical field corresponding to Target Gene."
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": false,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": true,
+    "simple_multitask": false
+  },
+  "evidence": [
+    "case.json requests ranking with the field name gene.",
+    "The frozen higs.csv, migs.csv, others.csv, sigs.csv, and vigs.csv headers contain Target Gene and do not contain a gene column."
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Eligible out-of-scope case: invalid field."
+  ]
+}

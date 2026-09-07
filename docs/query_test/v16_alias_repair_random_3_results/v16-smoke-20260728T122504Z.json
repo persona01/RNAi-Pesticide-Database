@@ -1,0 +1,3979 @@
+{
+  "contract": "evidence-v16-real-llm-smoke",
+  "run_id": "v16-smoke-20260728T122504Z",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "case_id": "V16-DG-E-005",
+      "ok": true,
+      "elapsed_ms": 63963.69,
+      "actual": {
+        "checks": {
+          "terminal_allowed": true,
+          "citations_accepted": true,
+          "no_error_evidence_cited": true,
+          "planner_schema_hidden": true
+        },
+        "result": {
+          "request_id": "V16-DG-E-005",
+          "question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+          "terminal": "answer",
+          "tasks": [
+            {
+              "id": "t1",
+              "question": "Find records with high phenotype effect.",
+              "goal": "Retrieve records filtered by high phenotype effect.",
+              "depends_on": [],
+              "requirements": {
+                "version": "2",
+                "task_id": "t1",
+                "answer_requirements": [
+                  {
+                    "id": "ar1",
+                    "kind": "record_set",
+                    "field_concepts": [],
+                    "scope": [],
+                    "requested_operation": "",
+                    "source_clause": "find records with high phenotype effect"
+                  }
+                ],
+                "grounding_requirements": [],
+                "optional_enrichments": [
+                  {
+                    "id": "oe1",
+                    "kind": "row_preview",
+                    "field_concepts": []
+                  }
+                ],
+                "validity_checks": [
+                  {
+                    "id": "valid:execution_success",
+                    "kind": "execution_success"
+                  },
+                  {
+                    "id": "valid:task_alignment",
+                    "kind": "task_alignment"
+                  },
+                  {
+                    "id": "valid:semantic_provenance",
+                    "kind": "semantic_provenance"
+                  },
+                  {
+                    "id": "valid:dependency_lineage",
+                    "kind": "dependency_lineage"
+                  },
+                  {
+                    "id": "valid:pagination_contract",
+                    "kind": "pagination_contract"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "t2",
+              "question": "Find records with high knockdown efficiency.",
+              "goal": "Retrieve records filtered by high knockdown efficiency.",
+              "depends_on": [],
+              "requirements": {
+                "version": "2",
+                "task_id": "t2",
+                "answer_requirements": [
+                  {
+                    "id": "ar2",
+                    "kind": "record_set",
+                    "field_concepts": [],
+                    "scope": [],
+                    "requested_operation": "",
+                    "source_clause": "high knockdown efficiency"
+                  }
+                ],
+                "grounding_requirements": [],
+                "optional_enrichments": [
+                  {
+                    "id": "oe2",
+                    "kind": "row_preview",
+                    "field_concepts": []
+                  }
+                ],
+                "validity_checks": [
+                  {
+                    "id": "valid:execution_success",
+                    "kind": "execution_success"
+                  },
+                  {
+                    "id": "valid:task_alignment",
+                    "kind": "task_alignment"
+                  },
+                  {
+                    "id": "valid:semantic_provenance",
+                    "kind": "semantic_provenance"
+                  },
+                  {
+                    "id": "valid:dependency_lineage",
+                    "kind": "dependency_lineage"
+                  },
+                  {
+                    "id": "valid:pagination_contract",
+                    "kind": "pagination_contract"
+                  }
+                ]
+              }
+            }
+          ],
+          "explain_detection": {
+            "requested": false,
+            "marks": [],
+            "reason_codes": []
+          },
+          "explanation_frame": null,
+          "compiled_tool_calls": [
+            {
+              "id": "ti1",
+              "task_id": "t1",
+              "tool": "rows_by_filters",
+              "params": {
+                "limit": 20,
+                "offset": 0,
+                "field_concepts": [
+                  "phenotypic_result",
+                  "rnai_efficiency_on_phenotype"
+                ],
+                "scope": [
+                  {
+                    "field_concept": "rnai_efficiency_on_phenotype",
+                    "operator": "eq",
+                    "value": "High"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ti2",
+              "task_id": "t2",
+              "tool": "rows_by_filters",
+              "params": {
+                "limit": 20,
+                "offset": 0,
+                "field_concepts": [
+                  "knockdown_efficiency"
+                ],
+                "scope": [
+                  {
+                    "field_concept": "knockdown_efficiency",
+                    "operator": "eq",
+                    "value": "High"
+                  }
+                ]
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "id": "smoke:V16-DG-E-005:e1",
+              "round": 1,
+              "origin": "executed",
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "rows_by_filters",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "rnai_efficiency_on_phenotype",
+                    "operator": "eq",
+                    "value": "High",
+                    "value_origin": null,
+                    "value_from_evidence": null
+                  }
+                ],
+                "limit": 20,
+                "offset": 0,
+                "field_concepts": [
+                  "phenotypic_result",
+                  "rnai_efficiency_on_phenotype"
+                ]
+              },
+              "summary": "rows_by_filters returned 20 evidence item(s).",
+              "facts": {
+                "row_count": 20,
+                "returned_count": 20,
+                "total_count": 1793,
+                "limit": 20,
+                "offset": 0,
+                "has_more": true,
+                "is_truncated": true,
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_00009",
+                    "phenotypic_result": "(1) Larval mortality reached 92% after 6d (Fig. 4D) (2) Larval weight reduced by 81% after 5d (Fig. 4C)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00003",
+                    "phenotypic_result": "(1) Aphid numbers reduced by 25-30.2% in greenhouse (Fig. 5) (2) Molting reduced by 25-35.7% (Fig. 6) (3) Field aphid numbers reduced by 31.4-59.4% (Figs. 7a, 8a) (4) 1000-grain weight increased by 13.2-22.1% (Figs. 7b, 8b)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-1",
+                    "phenotypic_result": "(1) Larval mortality reached 92% after 6 days.\n(2) Average larval weight reduced by 62% at 3 days, 77% at 4 days, and 81% at 5 days compared to control.",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00013",
+                    "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00002",
+                    "phenotypic_result": "(1) Larval mortality up to 90% (Table 3) (2) Reduced feeding by 56-57% compared to controls (Fig. 2)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00010",
+                    "phenotypic_result": "(1) Larval mortality reached 100% after 6d (Fig. 4D) (2) Larval weight reduced by 50% after 5d (Fig. 4C)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00011",
+                    "phenotypic_result": "(1) R. padi survival on RNAi lines >67% vs. 20% on controls after 72h (Figure 3C); (2) R. padi populations on RNAi lines reached 62±22 aphids/plant vs. minimal on controls (Figure 1); (3) Overexpression lines repelled >90% aphids (Figure 3C).",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-108",
+                    "phenotypic_result": "(1) 100% mortality in larvae on 20th day (Fig. 5A)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00014",
+                    "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00004",
+                    "phenotypic_result": "(1) Mortality reached 82% at 7 days (1000 ng/μL), significantly higher than control.\n(2) Gut tissue showed fragmented cells and larger lumen space compared to control.",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00018",
+                    "phenotypic_result": "Mortality of Aphis gossypii reached 86.0% at 5d post-inoculation on Arabidopsis thaliana plants with normal RdRP expression (Fig 4a)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00013",
+                    "phenotypic_result": "(1) Increased mortality to Bacillus thuringiensis-based insecticide Xentari™ (Fig. 7a-c); (2) Significant reduction in larval weight (Fig. 7d-f); (3) Impairment of encapsulation response (EI reduced to 16.7-18.0% vs. 87.0% in controls) (Fig. 4)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-110",
+                    "phenotypic_result": "(1) 100% mortality in larvae on 20th day (Fig. 5A)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00015",
+                    "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00005",
+                    "phenotypic_result": "(1)Mortality was 85.88%(40μg/mL, 6 days)\n(2) The detoxification ability of B biotype to nicotine was inhibited. Nicotine significantly influenced the mortality of dsRNA-treated B. tabaci B biotypes.",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00019",
+                    "phenotypic_result": "(1) 100% mortality at 1000 ng/diet plug by day 10 (Fig 1(a))\n(2) 93% mortality with a single 50 ng/diet plug exposure for 48 h (Supplementary Figure 1A)\n(3) 47% mortality with a single 50 ng/diet plug exposure for 3 h (Supplementary Figure 1B)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00015",
+                    "phenotypic_result": "(1) Reduced larval survival and growth inhibition (Fig. 4B, 6B) (2) Larval deformities including stunted bodies and molting issues (Fig. 6A)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-121",
+                    "phenotypic_result": "Corrected mortality of 95.6% after 5 days (Fig. 2e)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00025",
+                    "phenotypic_result": "(1) Adult survival reduced to 13.44±0.84 vs. controls ~17 (Fig 5).\n(2) Reduced crawler emergence: 34.44 crawlers vs 183.33 in control (Fig 6).\n(3) High mortality in crawlers and adults (Fig 4).",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00008",
+                    "phenotypic_result": "Mortality of 87.33% after dsRNA feeding and exposure to acetamiprid (Fig. 3B)",
+                    "rnai_efficiency_on_phenotype": "High",
+                    "source_table": "others"
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "t1",
+                "tool_call_id": "ti1",
+                "source_evidence_ids": [],
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "t1",
+                  "operation": "filtered_rows",
+                  "field_scope_mode": "semantic_domain",
+                  "requested_concepts": [],
+                  "requested_domains": [
+                    "organism_outcome"
+                  ],
+                  "mention_ids": [],
+                  "resolved_fields": [
+                    "phenotypic_result",
+                    "rnai_efficiency_on_phenotype"
+                  ],
+                  "effective_scope": [
+                    {
+                      "field_concept": "rnai_efficiency_on_phenotype",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              "reason_code": "",
+              "elapsed_ms": 30.32,
+              "validity": "valid",
+              "requirement_coverage": "complete",
+              "disposition": "accepted"
+            },
+            {
+              "id": "smoke:V16-DG-E-005:e2",
+              "round": 1,
+              "origin": "executed",
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "rows_by_filters",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "knockdown_efficiency",
+                    "operator": "eq",
+                    "value": "High",
+                    "value_origin": null,
+                    "value_from_evidence": null
+                  }
+                ],
+                "limit": 20,
+                "offset": 0,
+                "field_concepts": [
+                  "knockdown_efficiency"
+                ]
+              },
+              "summary": "rows_by_filters returned 20 evidence item(s).",
+              "facts": {
+                "row_count": 20,
+                "returned_count": 20,
+                "total_count": 2060,
+                "limit": 20,
+                "offset": 0,
+                "has_more": true,
+                "is_truncated": true,
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_00009",
+                    "knockdown_efficiency": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00001",
+                    "knockdown_efficiency": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-1",
+                    "knockdown_efficiency": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00012",
+                    "knockdown_efficiency": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00002",
+                    "knockdown_efficiency": "High",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00019",
+                    "knockdown_efficiency": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00005",
+                    "knockdown_efficiency": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-10",
+                    "knockdown_efficiency": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00013",
+                    "knockdown_efficiency": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00003",
+                    "knockdown_efficiency": "High",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00020",
+                    "knockdown_efficiency": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00010",
+                    "knockdown_efficiency": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-100",
+                    "knockdown_efficiency": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00014",
+                    "knockdown_efficiency": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00004",
+                    "knockdown_efficiency": "High",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00021",
+                    "knockdown_efficiency": "High",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00011",
+                    "knockdown_efficiency": "High",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-107",
+                    "knockdown_efficiency": "High",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00081",
+                    "knockdown_efficiency": "High",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00020",
+                    "knockdown_efficiency": "High",
+                    "source_table": "others"
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "t2",
+                "tool_call_id": "ti2",
+                "source_evidence_ids": [],
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "t2",
+                  "operation": "filtered_rows",
+                  "field_scope_mode": "explicit",
+                  "requested_concepts": [
+                    "knockdown_efficiency"
+                  ],
+                  "requested_domains": [],
+                  "mention_ids": [
+                    "fm1"
+                  ],
+                  "resolved_fields": [
+                    "knockdown_efficiency"
+                  ],
+                  "effective_scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              "reason_code": "",
+              "elapsed_ms": 17.07,
+              "validity": "valid",
+              "requirement_coverage": "complete",
+              "disposition": "accepted"
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "t1",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-DG-E-005:e1"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              },
+              {
+                "task_id": "t2",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-DG-E-005:e2"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              }
+            ],
+            "uncovered_question_parts": []
+          },
+          "answer": {
+            "answer": "I have two separate record sets: one filtered by high phenotype effect and one filtered by high knockdown efficiency. Each filter is kept separate as requested.",
+            "claims": [
+              {
+                "claim": "Records with high phenotype effect (rnai_efficiency_on_phenotype = 'High') are found in multiple tables. Example records include RNAI_SIGS_00009, RNAI_HIGS_00003, RP_ID: MIGS-1, RNAI_VIGS_00013, RNAI_OTHERS_00002, RNAI_SIGS_00010, RNAI_HIGS_00011, RP_ID: MIGS-108, RNAI_VIGS_00014, RNAI_OTHERS_00004, RNAI_SIGS_00018, RNAI_HIGS_00013, RP_ID: MIGS-110, RNAI_VIGS_00015, RNAI_OTHERS_00005, RNAI_SIGS_00019, RNAI_HIGS_00015, RP_ID: MIGS-121, RNAI_VIGS_00025, RNAI_OTHERS_00008. Total matching records: 1793.",
+                "evidence_ids": [
+                  "smoke:V16-DG-E-005:e1"
+                ]
+              },
+              {
+                "claim": "Records with high knockdown efficiency (knockdown_efficiency = 'High') are found in multiple tables. Example records include RNAI_SIGS_00009, RNAI_HIGS_00001, RP_ID: MIGS-1, RNAI_VIGS_00012, RNAI_OTHERS_00002, RNAI_SIGS_00019, RNAI_HIGS_00005, RP_ID: MIGS-10, RNAI_VIGS_00013, RNAI_OTHERS_00003, RNAI_SIGS_00020, RNAI_HIGS_00010, RP_ID: MIGS-100, RNAI_VIGS_00014, RNAI_OTHERS_00004, RNAI_SIGS_00021, RNAI_HIGS_00011, RP_ID: MIGS-107, RNAI_VIGS_00081, RNAI_OTHERS_00020. Total matching records: 2060.",
+                "evidence_ids": [
+                  "smoke:V16-DG-E-005:e2"
+                ]
+              }
+            ],
+            "limitations": [
+              "The evidence for each filter is paginated; only the first 20 records are shown. The full record sets contain 1793 and 2060 records respectively.",
+              "The exact fields shown for phenotype effect include phenotypic_result and rnai_efficiency_on_phenotype, while knockdown efficiency only shows knockdown_efficiency. The full schema may have additional fields not displayed."
+            ],
+            "confidence": "high",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [
+              "Show me the phenotypic results and knockdown efficiency for the records with high phenotype effect."
+            ],
+            "used_evidence_ids": [
+              "smoke:V16-DG-E-005:e1",
+              "smoke:V16-DG-E-005:e2"
+            ]
+          },
+          "bundle": {
+            "tasks": {
+              "t1": [
+                {
+                  "evidence_id": "smoke:V16-DG-E-005:e1",
+                  "summary": "rows_by_filters returned 20 evidence item(s).",
+                  "facts": {
+                    "row_count": 20,
+                    "returned_count": 20,
+                    "total_count": 1793,
+                    "limit": 20,
+                    "offset": 0,
+                    "has_more": true,
+                    "is_truncated": true,
+                    "rows": [
+                      {
+                        "id": "RNAI_SIGS_00009",
+                        "phenotypic_result": "(1) Larval mortality reached 92% after 6d (Fig. 4D) (2) Larval weight reduced by 81% after 5d (Fig. 4C)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00003",
+                        "phenotypic_result": "(1) Aphid numbers reduced by 25-30.2% in greenhouse (Fig. 5) (2) Molting reduced by 25-35.7% (Fig. 6) (3) Field aphid numbers reduced by 31.4-59.4% (Figs. 7a, 8a) (4) 1000-grain weight increased by 13.2-22.1% (Figs. 7b, 8b)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-1",
+                        "phenotypic_result": "(1) Larval mortality reached 92% after 6 days.\n(2) Average larval weight reduced by 62% at 3 days, 77% at 4 days, and 81% at 5 days compared to control.",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00013",
+                        "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00002",
+                        "phenotypic_result": "(1) Larval mortality up to 90% (Table 3) (2) Reduced feeding by 56-57% compared to controls (Fig. 2)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00010",
+                        "phenotypic_result": "(1) Larval mortality reached 100% after 6d (Fig. 4D) (2) Larval weight reduced by 50% after 5d (Fig. 4C)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00011",
+                        "phenotypic_result": "(1) R. padi survival on RNAi lines >67% vs. 20% on controls after 72h (Figure 3C); (2) R. padi populations on RNAi lines reached 62±22 aphids/plant vs. minimal on controls (Figure 1); (3) Overexpression lines repelled >90% aphids (Figure 3C).",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-108",
+                        "phenotypic_result": "(1) 100% mortality in larvae on 20th day (Fig. 5A)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00014",
+                        "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00004",
+                        "phenotypic_result": "(1) Mortality reached 82% at 7 days (1000 ng/μL), significantly higher than control.\n(2) Gut tissue showed fragmented cells and larger lumen space compared to control.",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00018",
+                        "phenotypic_result": "Mortality of Aphis gossypii reached 86.0% at 5d post-inoculation on Arabidopsis thaliana plants with normal RdRP expression (Fig 4a)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00013",
+                        "phenotypic_result": "(1) Increased mortality to Bacillus thuringiensis-based insecticide Xentari™ (Fig. 7a-c); (2) Significant reduction in larval weight (Fig. 7d-f); (3) Impairment of encapsulation response (EI reduced to 16.7-18.0% vs. 87.0% in controls) (Fig. 4)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-110",
+                        "phenotypic_result": "(1) 100% mortality in larvae on 20th day (Fig. 5A)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00015",
+                        "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00005",
+                        "phenotypic_result": "(1)Mortality was 85.88%(40μg/mL, 6 days)\n(2) The detoxification ability of B biotype to nicotine was inhibited. Nicotine significantly influenced the mortality of dsRNA-treated B. tabaci B biotypes.",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00019",
+                        "phenotypic_result": "(1) 100% mortality at 1000 ng/diet plug by day 10 (Fig 1(a))\n(2) 93% mortality with a single 50 ng/diet plug exposure for 48 h (Supplementary Figure 1A)\n(3) 47% mortality with a single 50 ng/diet plug exposure for 3 h (Supplementary Figure 1B)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00015",
+                        "phenotypic_result": "(1) Reduced larval survival and growth inhibition (Fig. 4B, 6B) (2) Larval deformities including stunted bodies and molting issues (Fig. 6A)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-121",
+                        "phenotypic_result": "Corrected mortality of 95.6% after 5 days (Fig. 2e)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00025",
+                        "phenotypic_result": "(1) Adult survival reduced to 13.44±0.84 vs. controls ~17 (Fig 5).\n(2) Reduced crawler emergence: 34.44 crawlers vs 183.33 in control (Fig 6).\n(3) High mortality in crawlers and adults (Fig 4).",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00008",
+                        "phenotypic_result": "Mortality of 87.33% after dsRNA feeding and exposure to acetamiprid (Fig. 3B)",
+                        "rnai_efficiency_on_phenotype": "High",
+                        "source_table": "others"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "t2": [
+                {
+                  "evidence_id": "smoke:V16-DG-E-005:e2",
+                  "summary": "rows_by_filters returned 20 evidence item(s).",
+                  "facts": {
+                    "row_count": 20,
+                    "returned_count": 20,
+                    "total_count": 2060,
+                    "limit": 20,
+                    "offset": 0,
+                    "has_more": true,
+                    "is_truncated": true,
+                    "rows": [
+                      {
+                        "id": "RNAI_SIGS_00009",
+                        "knockdown_efficiency": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00001",
+                        "knockdown_efficiency": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-1",
+                        "knockdown_efficiency": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00012",
+                        "knockdown_efficiency": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00002",
+                        "knockdown_efficiency": "High",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00019",
+                        "knockdown_efficiency": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00005",
+                        "knockdown_efficiency": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-10",
+                        "knockdown_efficiency": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00013",
+                        "knockdown_efficiency": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00003",
+                        "knockdown_efficiency": "High",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00020",
+                        "knockdown_efficiency": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00010",
+                        "knockdown_efficiency": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-100",
+                        "knockdown_efficiency": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00014",
+                        "knockdown_efficiency": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00004",
+                        "knockdown_efficiency": "High",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00021",
+                        "knockdown_efficiency": "High",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00011",
+                        "knockdown_efficiency": "High",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-107",
+                        "knockdown_efficiency": "High",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00081",
+                        "knockdown_efficiency": "High",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00020",
+                        "knockdown_efficiency": "High",
+                        "source_table": "others"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "coverage": {
+              "t1": [
+                "higs",
+                "migs",
+                "others",
+                "sigs",
+                "vigs"
+              ],
+              "t2": [
+                "higs",
+                "migs",
+                "others",
+                "sigs",
+                "vigs"
+              ]
+            },
+            "limitations": []
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "Find records with high phenotype effect.",
+                    "goal": "Retrieve records filtered by high phenotype effect.",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "t1",
+                      "answer_requirements": [
+                        {
+                          "id": "ar1",
+                          "kind": "record_set",
+                          "field_concepts": [],
+                          "scope": [],
+                          "requested_operation": "",
+                          "source_clause": "find records with high phenotype effect"
+                        }
+                      ],
+                      "grounding_requirements": [],
+                      "optional_enrichments": [
+                        {
+                          "id": "oe1",
+                          "kind": "row_preview",
+                          "field_concepts": []
+                        }
+                      ],
+                      "validity_checks": []
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "question": "Find records with high knockdown efficiency.",
+                    "goal": "Retrieve records filtered by high knockdown efficiency.",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "t2",
+                      "answer_requirements": [
+                        {
+                          "id": "ar2",
+                          "kind": "record_set",
+                          "field_concepts": [],
+                          "scope": [],
+                          "requested_operation": "",
+                          "source_clause": "high knockdown efficiency"
+                        }
+                      ],
+                      "grounding_requirements": [],
+                      "optional_enrichments": [
+                        {
+                          "id": "oe2",
+                          "kind": "row_preview",
+                          "field_concepts": []
+                        }
+                      ],
+                      "validity_checks": []
+                    }
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "rnai_efficiency_on_phenotype",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "filtered_rows",
+                      "field_scope": {
+                        "mode": "semantic_domain",
+                        "domains": [
+                          "organism_outcome"
+                        ]
+                      },
+                      "common_scope": []
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "filtered_rows",
+                      "field_scope": {
+                        "mode": "explicit",
+                        "concepts": [
+                          "knockdown_efficiency"
+                        ],
+                        "mention_ids": [
+                          "fm1"
+                        ]
+                      },
+                      "common_scope": []
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false
+                }
+              },
+              "planner_output": {
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "Find records with high phenotype effect.",
+                    "goal": "Retrieve records filtered by high phenotype effect.",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "t1",
+                      "answer_requirements": [
+                        {
+                          "id": "ar1",
+                          "kind": "record_set",
+                          "field_concepts": [],
+                          "scope": [],
+                          "requested_operation": "",
+                          "source_clause": "find records with high phenotype effect"
+                        }
+                      ],
+                      "grounding_requirements": [],
+                      "optional_enrichments": [
+                        {
+                          "id": "oe1",
+                          "kind": "row_preview",
+                          "field_concepts": []
+                        }
+                      ],
+                      "validity_checks": [
+                        {
+                          "id": "valid:execution_success",
+                          "kind": "execution_success"
+                        },
+                        {
+                          "id": "valid:task_alignment",
+                          "kind": "task_alignment"
+                        },
+                        {
+                          "id": "valid:semantic_provenance",
+                          "kind": "semantic_provenance"
+                        },
+                        {
+                          "id": "valid:dependency_lineage",
+                          "kind": "dependency_lineage"
+                        },
+                        {
+                          "id": "valid:pagination_contract",
+                          "kind": "pagination_contract"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "question": "Find records with high knockdown efficiency.",
+                    "goal": "Retrieve records filtered by high knockdown efficiency.",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "t2",
+                      "answer_requirements": [
+                        {
+                          "id": "ar2",
+                          "kind": "record_set",
+                          "field_concepts": [],
+                          "scope": [],
+                          "requested_operation": "",
+                          "source_clause": "high knockdown efficiency"
+                        }
+                      ],
+                      "grounding_requirements": [],
+                      "optional_enrichments": [
+                        {
+                          "id": "oe2",
+                          "kind": "row_preview",
+                          "field_concepts": []
+                        }
+                      ],
+                      "validity_checks": [
+                        {
+                          "id": "valid:execution_success",
+                          "kind": "execution_success"
+                        },
+                        {
+                          "id": "valid:task_alignment",
+                          "kind": "task_alignment"
+                        },
+                        {
+                          "id": "valid:semantic_provenance",
+                          "kind": "semantic_provenance"
+                        },
+                        {
+                          "id": "valid:dependency_lineage",
+                          "kind": "dependency_lineage"
+                        },
+                        {
+                          "id": "valid:pagination_contract",
+                          "kind": "pagination_contract"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "rnai_efficiency_on_phenotype",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "filtered_rows",
+                      "field_scope": {
+                        "mode": "semantic_domain",
+                        "concepts": [],
+                        "domains": [
+                          "organism_outcome"
+                        ],
+                        "mention_ids": []
+                      },
+                      "common_scope": []
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "filtered_rows",
+                      "field_scope": {
+                        "mode": "explicit",
+                        "concepts": [
+                          "knockdown_efficiency"
+                        ],
+                        "domains": [],
+                        "mention_ids": [
+                          "fm1"
+                        ]
+                      },
+                      "common_scope": []
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false,
+                  "question": "",
+                  "reason_code": "",
+                  "options": []
+                }
+              },
+              "explain_detection": {
+                "requested": false,
+                "marks": [],
+                "reason_codes": []
+              },
+              "explanation_frame": null,
+              "tool_intents": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "filtered_rows",
+                    "field_scope": {
+                      "mode": "semantic_domain",
+                      "concepts": [],
+                      "domains": [
+                        "organism_outcome"
+                      ],
+                      "mention_ids": []
+                    },
+                    "common_scope": []
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t2",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "filtered_rows",
+                    "field_scope": {
+                      "mode": "explicit",
+                      "concepts": [
+                        "knockdown_efficiency"
+                      ],
+                      "domains": [],
+                      "mention_ids": [
+                        "fm1"
+                      ]
+                    },
+                    "common_scope": []
+                  }
+                }
+              ],
+              "compiled_tool_calls": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "limit": 20,
+                    "offset": 0,
+                    "field_concepts": [
+                      "phenotypic_result",
+                      "rnai_efficiency_on_phenotype"
+                    ],
+                    "scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t2",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "limit": 20,
+                    "offset": 0,
+                    "field_concepts": [
+                      "knockdown_efficiency"
+                    ],
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "compiler_results": [
+                {
+                  "tool_intent_id": "ti1",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "limit": 20,
+                      "offset": 0,
+                      "field_concepts": [
+                        "phenotypic_result",
+                        "rnai_efficiency_on_phenotype"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "rnai_efficiency_on_phenotype",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {
+                    "semantic_contract": {
+                      "mode": "semantic_domain",
+                      "operation": "filtered_rows",
+                      "resolved_fields": [
+                        "phenotypic_result",
+                        "rnai_efficiency_on_phenotype"
+                      ],
+                      "field_source": "semantic_domain"
+                    }
+                  },
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "t1",
+                    "operation": "filtered_rows",
+                    "field_scope_mode": "semantic_domain",
+                    "requested_concepts": [],
+                    "requested_domains": [
+                      "organism_outcome"
+                    ],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "phenotypic_result",
+                      "rnai_efficiency_on_phenotype"
+                    ],
+                    "effective_scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                {
+                  "tool_intent_id": "ti2",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "ti2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "limit": 20,
+                      "offset": 0,
+                      "field_concepts": [
+                        "knockdown_efficiency"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {
+                    "semantic_contract": {
+                      "mode": "explicit",
+                      "operation": "filtered_rows",
+                      "resolved_fields": [
+                        "knockdown_efficiency"
+                      ],
+                      "field_source": "explicit"
+                    }
+                  },
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "t2",
+                    "operation": "filtered_rows",
+                    "field_scope_mode": "explicit",
+                    "requested_concepts": [
+                      "knockdown_efficiency"
+                    ],
+                    "requested_domains": [],
+                    "mention_ids": [
+                      "fm1"
+                    ],
+                    "resolved_fields": [
+                      "knockdown_efficiency"
+                    ],
+                    "effective_scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                }
+              ],
+              "gate_results": [
+                {
+                  "tool_call_id": "ti1",
+                  "allowed": true,
+                  "decision": "allow",
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "rnai_efficiency_on_phenotype",
+                          "operator": "eq",
+                          "value": "High",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 20,
+                      "offset": 0,
+                      "field_concepts": [
+                        "phenotypic_result",
+                        "rnai_efficiency_on_phenotype"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "ti2",
+                  "allowed": true,
+                  "decision": "allow",
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "ti2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 20,
+                      "offset": 0,
+                      "field_concepts": [
+                        "knockdown_efficiency"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "evidence_ids": [
+                "smoke:V16-DG-E-005:e1",
+                "smoke:V16-DG-E-005:e2"
+              ],
+              "judge_raw": {
+                "tasks": [
+                  {
+                    "task_id": "t1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "E1"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  },
+                  {
+                    "task_id": "t2",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "E2"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "t1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-DG-E-005:e1"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  },
+                  {
+                    "task_id": "t2",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-DG-E-005:e2"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "planner_ms": 34360.74,
+              "tool_ms": 47.480000000000004,
+              "judge_ms": 3052.83,
+              "planner_input_chars": 1080,
+              "judge_input_chars": 6787,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [],
+              "tool_path_warnings": []
+            }
+          ],
+          "timings": {
+            "route_ms": 0.12,
+            "planner_ms": 34360.74,
+            "gate_ms": 59.88,
+            "tool_ms": 47.480000000000004,
+            "judge_ms": 3052.83,
+            "derive_ms": 0.03,
+            "composer_ms": 10756.57,
+            "total_ms": 60240.22,
+            "planner_input_chars": 1080,
+            "judge_input_chars": 6787,
+            "composer_input_chars": 20331,
+            "planner_input_est_tokens": 270,
+            "judge_input_est_tokens": 1696,
+            "composer_input_est_tokens": 5082,
+            "catalog_input_chars": 6989,
+            "evidence_input_chars": 14823,
+            "session_input_chars": 297,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 60092.119999999995,
+            "llm_input_chars": 58922,
+            "llm_output_chars": 6330
+          },
+          "stop_reason": "judge_enough",
+          "session_state": {
+            "session_id": "smoke:V16-DG-E-005",
+            "next_evidence_number": 3,
+            "last_question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "Find records with high phenotype effect.",
+                "goal": "Retrieve records filtered by high phenotype effect.",
+                "depends_on": [],
+                "requirements": {
+                  "version": "2",
+                  "task_id": "t1",
+                  "answer_requirements": [
+                    {
+                      "id": "ar1",
+                      "kind": "record_set",
+                      "field_concepts": [],
+                      "scope": [],
+                      "requested_operation": "",
+                      "source_clause": "find records with high phenotype effect"
+                    }
+                  ],
+                  "grounding_requirements": [],
+                  "optional_enrichments": [
+                    {
+                      "id": "oe1",
+                      "kind": "row_preview",
+                      "field_concepts": []
+                    }
+                  ],
+                  "validity_checks": [
+                    {
+                      "id": "valid:execution_success",
+                      "kind": "execution_success"
+                    },
+                    {
+                      "id": "valid:task_alignment",
+                      "kind": "task_alignment"
+                    },
+                    {
+                      "id": "valid:semantic_provenance",
+                      "kind": "semantic_provenance"
+                    },
+                    {
+                      "id": "valid:dependency_lineage",
+                      "kind": "dependency_lineage"
+                    },
+                    {
+                      "id": "valid:pagination_contract",
+                      "kind": "pagination_contract"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "t2",
+                "question": "Find records with high knockdown efficiency.",
+                "goal": "Retrieve records filtered by high knockdown efficiency.",
+                "depends_on": [],
+                "requirements": {
+                  "version": "2",
+                  "task_id": "t2",
+                  "answer_requirements": [
+                    {
+                      "id": "ar2",
+                      "kind": "record_set",
+                      "field_concepts": [],
+                      "scope": [],
+                      "requested_operation": "",
+                      "source_clause": "high knockdown efficiency"
+                    }
+                  ],
+                  "grounding_requirements": [],
+                  "optional_enrichments": [
+                    {
+                      "id": "oe2",
+                      "kind": "row_preview",
+                      "field_concepts": []
+                    }
+                  ],
+                  "validity_checks": [
+                    {
+                      "id": "valid:execution_success",
+                      "kind": "execution_success"
+                    },
+                    {
+                      "id": "valid:task_alignment",
+                      "kind": "task_alignment"
+                    },
+                    {
+                      "id": "valid:semantic_provenance",
+                      "kind": "semantic_provenance"
+                    },
+                    {
+                      "id": "valid:dependency_lineage",
+                      "kind": "dependency_lineage"
+                    },
+                    {
+                      "id": "valid:pagination_contract",
+                      "kind": "pagination_contract"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence_checkpoints": [
+              {
+                "id": "smoke:V16-DG-E-005:e1",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "rnai_efficiency_on_phenotype",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 20,
+                  "offset": 0,
+                  "field_concepts": [
+                    "phenotypic_result",
+                    "rnai_efficiency_on_phenotype"
+                  ]
+                },
+                "summary": "rows_by_filters returned 20 evidence item(s).",
+                "facts": {
+                  "row_count": 20,
+                  "returned_count": 20,
+                  "total_count": 1793,
+                  "limit": 20,
+                  "offset": 0,
+                  "has_more": true,
+                  "is_truncated": true,
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00009",
+                      "phenotypic_result": "(1) Larval mortality reached 92% after 6d (Fig. 4D) (2) Larval weight reduced by 81% after 5d (Fig. 4C)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00003",
+                      "phenotypic_result": "(1) Aphid numbers reduced by 25-30.2% in greenhouse (Fig. 5) (2) Molting reduced by 25-35.7% (Fig. 6) (3) Field aphid numbers reduced by 31.4-59.4% (Figs. 7a, 8a) (4) 1000-grain weight increased by 13.2-22.1% (Figs. 7b, 8b)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-1",
+                      "phenotypic_result": "(1) Larval mortality reached 92% after 6 days.\n(2) Average larval weight reduced by 62% at 3 days, 77% at 4 days, and 81% at 5 days compared to control.",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00013",
+                      "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00002",
+                      "phenotypic_result": "(1) Larval mortality up to 90% (Table 3) (2) Reduced feeding by 56-57% compared to controls (Fig. 2)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00010",
+                      "phenotypic_result": "(1) Larval mortality reached 100% after 6d (Fig. 4D) (2) Larval weight reduced by 50% after 5d (Fig. 4C)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00011",
+                      "phenotypic_result": "(1) R. padi survival on RNAi lines >67% vs. 20% on controls after 72h (Figure 3C); (2) R. padi populations on RNAi lines reached 62±22 aphids/plant vs. minimal on controls (Figure 1); (3) Overexpression lines repelled >90% aphids (Figure 3C).",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-108",
+                      "phenotypic_result": "(1) 100% mortality in larvae on 20th day (Fig. 5A)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00014",
+                      "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00004",
+                      "phenotypic_result": "(1) Mortality reached 82% at 7 days (1000 ng/μL), significantly higher than control.\n(2) Gut tissue showed fragmented cells and larger lumen space compared to control.",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00018",
+                      "phenotypic_result": "Mortality of Aphis gossypii reached 86.0% at 5d post-inoculation on Arabidopsis thaliana plants with normal RdRP expression (Fig 4a)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00013",
+                      "phenotypic_result": "(1) Increased mortality to Bacillus thuringiensis-based insecticide Xentari™ (Fig. 7a-c); (2) Significant reduction in larval weight (Fig. 7d-f); (3) Impairment of encapsulation response (EI reduced to 16.7-18.0% vs. 87.0% in controls) (Fig. 4)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-110",
+                      "phenotypic_result": "(1) 100% mortality in larvae on 20th day (Fig. 5A)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00015",
+                      "phenotypic_result": "(1) By 10 days post-infection, none of the flies infected with the recombinant virus survived (0%) (Fig 6A).",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00005",
+                      "phenotypic_result": "(1)Mortality was 85.88%(40μg/mL, 6 days)\n(2) The detoxification ability of B biotype to nicotine was inhibited. Nicotine significantly influenced the mortality of dsRNA-treated B. tabaci B biotypes.",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00019",
+                      "phenotypic_result": "(1) 100% mortality at 1000 ng/diet plug by day 10 (Fig 1(a))\n(2) 93% mortality with a single 50 ng/diet plug exposure for 48 h (Supplementary Figure 1A)\n(3) 47% mortality with a single 50 ng/diet plug exposure for 3 h (Supplementary Figure 1B)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00015",
+                      "phenotypic_result": "(1) Reduced larval survival and growth inhibition (Fig. 4B, 6B) (2) Larval deformities including stunted bodies and molting issues (Fig. 6A)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-121",
+                      "phenotypic_result": "Corrected mortality of 95.6% after 5 days (Fig. 2e)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00025",
+                      "phenotypic_result": "(1) Adult survival reduced to 13.44±0.84 vs. controls ~17 (Fig 5).\n(2) Reduced crawler emergence: 34.44 crawlers vs 183.33 in control (Fig 6).\n(3) High mortality in crawlers and adults (Fig 4).",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00008",
+                      "phenotypic_result": "Mortality of 87.33% after dsRNA feeding and exposure to acetamiprid (Fig. 3B)",
+                      "rnai_efficiency_on_phenotype": "High",
+                      "source_table": "others"
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti1",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "t1",
+                    "operation": "filtered_rows",
+                    "field_scope_mode": "semantic_domain",
+                    "requested_concepts": [],
+                    "requested_domains": [
+                      "organism_outcome"
+                    ],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "phenotypic_result",
+                      "rnai_efficiency_on_phenotype"
+                    ],
+                    "effective_scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 30.32,
+                "validity": "valid",
+                "requirement_coverage": "complete",
+                "disposition": "accepted"
+              },
+              {
+                "id": "smoke:V16-DG-E-005:e2",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 20,
+                  "offset": 0,
+                  "field_concepts": [
+                    "knockdown_efficiency"
+                  ]
+                },
+                "summary": "rows_by_filters returned 20 evidence item(s).",
+                "facts": {
+                  "row_count": 20,
+                  "returned_count": 20,
+                  "total_count": 2060,
+                  "limit": 20,
+                  "offset": 0,
+                  "has_more": true,
+                  "is_truncated": true,
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00009",
+                      "knockdown_efficiency": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00001",
+                      "knockdown_efficiency": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-1",
+                      "knockdown_efficiency": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00012",
+                      "knockdown_efficiency": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00002",
+                      "knockdown_efficiency": "High",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00019",
+                      "knockdown_efficiency": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00005",
+                      "knockdown_efficiency": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-10",
+                      "knockdown_efficiency": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00013",
+                      "knockdown_efficiency": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00003",
+                      "knockdown_efficiency": "High",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00020",
+                      "knockdown_efficiency": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00010",
+                      "knockdown_efficiency": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-100",
+                      "knockdown_efficiency": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00014",
+                      "knockdown_efficiency": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00004",
+                      "knockdown_efficiency": "High",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00021",
+                      "knockdown_efficiency": "High",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00011",
+                      "knockdown_efficiency": "High",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-107",
+                      "knockdown_efficiency": "High",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00081",
+                      "knockdown_efficiency": "High",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00020",
+                      "knockdown_efficiency": "High",
+                      "source_table": "others"
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t2",
+                  "tool_call_id": "ti2",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "t2",
+                    "operation": "filtered_rows",
+                    "field_scope_mode": "explicit",
+                    "requested_concepts": [
+                      "knockdown_efficiency"
+                    ],
+                    "requested_domains": [],
+                    "mention_ids": [
+                      "fm1"
+                    ],
+                    "resolved_fields": [
+                      "knockdown_efficiency"
+                    ],
+                    "effective_scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 17.07,
+                "validity": "valid",
+                "requirement_coverage": "complete",
+                "disposition": "accepted"
+              }
+            ],
+            "requirement_contract_fingerprint": "42bc8a565b6ea97577e9aa3df7d67b66cafc99b78d8560adb9996625738a6721",
+            "answer_claims": [
+              {
+                "claim": "Records with high phenotype effect (rnai_efficiency_on_phenotype = 'High') are found in multiple tables. Example records include RNAI_SIGS_00009, RNAI_HIGS_00003, RP_ID: MIGS-1, RNAI_VIGS_00013, RNAI_OTHERS_00002, RNAI_SIGS_00010, RNAI_HIGS_00011, RP_ID: MIGS-108, RNAI_VIGS_00014, RNAI_OTHERS_00004, RNAI_SIGS_00018, RNAI_HIGS_00013, RP_ID: MIGS-110, RNAI_VIGS_00015, RNAI_OTHERS_00005, RNAI_SIGS_00019, RNAI_HIGS_00015, RP_ID: MIGS-121, RNAI_VIGS_00025, RNAI_OTHERS_00008. Total matching records: 1793.",
+                "evidence_ids": [
+                  "smoke:V16-DG-E-005:e1"
+                ]
+              },
+              {
+                "claim": "Records with high knockdown efficiency (knockdown_efficiency = 'High') are found in multiple tables. Example records include RNAI_SIGS_00009, RNAI_HIGS_00001, RP_ID: MIGS-1, RNAI_VIGS_00012, RNAI_OTHERS_00002, RNAI_SIGS_00019, RNAI_HIGS_00005, RP_ID: MIGS-10, RNAI_VIGS_00013, RNAI_OTHERS_00003, RNAI_SIGS_00020, RNAI_HIGS_00010, RP_ID: MIGS-100, RNAI_VIGS_00014, RNAI_OTHERS_00004, RNAI_SIGS_00021, RNAI_HIGS_00011, RP_ID: MIGS-107, RNAI_VIGS_00081, RNAI_OTHERS_00020. Total matching records: 2060.",
+                "evidence_ids": [
+                  "smoke:V16-DG-E-005:e2"
+                ]
+              }
+            ],
+            "canonical_values": [],
+            "ranked_values": [],
+            "reference_context": [],
+            "pending_clarification": {},
+            "pending_correction": {},
+            "pending_followups": [
+              {
+                "id": "fq1",
+                "question": "Show me the phenotypic results and knockdown efficiency for the records with high phenotype effect."
+              }
+            ]
+          },
+          "failure": null,
+          "correction": {
+            "needed": false,
+            "message": "",
+            "corrected_questions": [],
+            "issues": [],
+            "retryable": true
+          }
+        },
+        "accepted_evidence": [
+          "smoke:V16-DG-E-005:e1",
+          "smoke:V16-DG-E-005:e2"
+        ],
+        "rejected_evidence": [],
+        "reason_codes": [],
+        "round_trace": [
+          {
+            "round": 1,
+            "planner_raw": {
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "Find records with high phenotype effect.",
+                  "goal": "Retrieve records filtered by high phenotype effect.",
+                  "depends_on": [],
+                  "requirements": {
+                    "version": "2",
+                    "task_id": "t1",
+                    "answer_requirements": [
+                      {
+                        "id": "ar1",
+                        "kind": "record_set",
+                        "field_concepts": [],
+                        "scope": [],
+                        "requested_operation": "",
+                        "source_clause": "find records with high phenotype effect"
+                      }
+                    ],
+                    "grounding_requirements": [],
+                    "optional_enrichments": [
+                      {
+                        "id": "oe1",
+                        "kind": "row_preview",
+                        "field_concepts": []
+                      }
+                    ],
+                    "validity_checks": []
+                  }
+                },
+                {
+                  "id": "t2",
+                  "question": "Find records with high knockdown efficiency.",
+                  "goal": "Retrieve records filtered by high knockdown efficiency.",
+                  "depends_on": [],
+                  "requirements": {
+                    "version": "2",
+                    "task_id": "t2",
+                    "answer_requirements": [
+                      {
+                        "id": "ar2",
+                        "kind": "record_set",
+                        "field_concepts": [],
+                        "scope": [],
+                        "requested_operation": "",
+                        "source_clause": "high knockdown efficiency"
+                      }
+                    ],
+                    "grounding_requirements": [],
+                    "optional_enrichments": [
+                      {
+                        "id": "oe2",
+                        "kind": "row_preview",
+                        "field_concepts": []
+                      }
+                    ],
+                    "validity_checks": []
+                  }
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "filtered_rows",
+                    "field_scope": {
+                      "mode": "semantic_domain",
+                      "domains": [
+                        "organism_outcome"
+                      ]
+                    },
+                    "common_scope": []
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t2",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "filtered_rows",
+                    "field_scope": {
+                      "mode": "explicit",
+                      "concepts": [
+                        "knockdown_efficiency"
+                      ],
+                      "mention_ids": [
+                        "fm1"
+                      ]
+                    },
+                    "common_scope": []
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false
+              }
+            },
+            "planner_output": {
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "Find records with high phenotype effect.",
+                  "goal": "Retrieve records filtered by high phenotype effect.",
+                  "depends_on": [],
+                  "requirements": {
+                    "version": "2",
+                    "task_id": "t1",
+                    "answer_requirements": [
+                      {
+                        "id": "ar1",
+                        "kind": "record_set",
+                        "field_concepts": [],
+                        "scope": [],
+                        "requested_operation": "",
+                        "source_clause": "find records with high phenotype effect"
+                      }
+                    ],
+                    "grounding_requirements": [],
+                    "optional_enrichments": [
+                      {
+                        "id": "oe1",
+                        "kind": "row_preview",
+                        "field_concepts": []
+                      }
+                    ],
+                    "validity_checks": [
+                      {
+                        "id": "valid:execution_success",
+                        "kind": "execution_success"
+                      },
+                      {
+                        "id": "valid:task_alignment",
+                        "kind": "task_alignment"
+                      },
+                      {
+                        "id": "valid:semantic_provenance",
+                        "kind": "semantic_provenance"
+                      },
+                      {
+                        "id": "valid:dependency_lineage",
+                        "kind": "dependency_lineage"
+                      },
+                      {
+                        "id": "valid:pagination_contract",
+                        "kind": "pagination_contract"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "t2",
+                  "question": "Find records with high knockdown efficiency.",
+                  "goal": "Retrieve records filtered by high knockdown efficiency.",
+                  "depends_on": [],
+                  "requirements": {
+                    "version": "2",
+                    "task_id": "t2",
+                    "answer_requirements": [
+                      {
+                        "id": "ar2",
+                        "kind": "record_set",
+                        "field_concepts": [],
+                        "scope": [],
+                        "requested_operation": "",
+                        "source_clause": "high knockdown efficiency"
+                      }
+                    ],
+                    "grounding_requirements": [],
+                    "optional_enrichments": [
+                      {
+                        "id": "oe2",
+                        "kind": "row_preview",
+                        "field_concepts": []
+                      }
+                    ],
+                    "validity_checks": [
+                      {
+                        "id": "valid:execution_success",
+                        "kind": "execution_success"
+                      },
+                      {
+                        "id": "valid:task_alignment",
+                        "kind": "task_alignment"
+                      },
+                      {
+                        "id": "valid:semantic_provenance",
+                        "kind": "semantic_provenance"
+                      },
+                      {
+                        "id": "valid:dependency_lineage",
+                        "kind": "dependency_lineage"
+                      },
+                      {
+                        "id": "valid:pagination_contract",
+                        "kind": "pagination_contract"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "filtered_rows",
+                    "field_scope": {
+                      "mode": "semantic_domain",
+                      "concepts": [],
+                      "domains": [
+                        "organism_outcome"
+                      ],
+                      "mention_ids": []
+                    },
+                    "common_scope": []
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t2",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "filtered_rows",
+                    "field_scope": {
+                      "mode": "explicit",
+                      "concepts": [
+                        "knockdown_efficiency"
+                      ],
+                      "domains": [],
+                      "mention_ids": [
+                        "fm1"
+                      ]
+                    },
+                    "common_scope": []
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false,
+                "question": "",
+                "reason_code": "",
+                "options": []
+              }
+            },
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "tool_intents": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "rows_by_filters",
+                "argument_intent": {
+                  "scope": [
+                    {
+                      "field_concept": "rnai_efficiency_on_phenotype",
+                      "operator": "eq",
+                      "value": "High"
+                    }
+                  ]
+                },
+                "semantic": {
+                  "version": "1",
+                  "operation": "filtered_rows",
+                  "field_scope": {
+                    "mode": "semantic_domain",
+                    "concepts": [],
+                    "domains": [
+                      "organism_outcome"
+                    ],
+                    "mention_ids": []
+                  },
+                  "common_scope": []
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t2",
+                "tool": "rows_by_filters",
+                "argument_intent": {
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High"
+                    }
+                  ]
+                },
+                "semantic": {
+                  "version": "1",
+                  "operation": "filtered_rows",
+                  "field_scope": {
+                    "mode": "explicit",
+                    "concepts": [
+                      "knockdown_efficiency"
+                    ],
+                    "domains": [],
+                    "mention_ids": [
+                      "fm1"
+                    ]
+                  },
+                  "common_scope": []
+                }
+              }
+            ],
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "rows_by_filters",
+                "params": {
+                  "limit": 20,
+                  "offset": 0,
+                  "field_concepts": [
+                    "phenotypic_result",
+                    "rnai_efficiency_on_phenotype"
+                  ],
+                  "scope": [
+                    {
+                      "field_concept": "rnai_efficiency_on_phenotype",
+                      "operator": "eq",
+                      "value": "High"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t2",
+                "tool": "rows_by_filters",
+                "params": {
+                  "limit": 20,
+                  "offset": 0,
+                  "field_concepts": [
+                    "knockdown_efficiency"
+                  ],
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High"
+                    }
+                  ]
+                }
+              }
+            ],
+            "compiler_results": [
+              {
+                "tool_intent_id": "ti1",
+                "allowed": true,
+                "tool_call": {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "limit": 20,
+                    "offset": 0,
+                    "field_concepts": [
+                      "phenotypic_result",
+                      "rnai_efficiency_on_phenotype"
+                    ],
+                    "scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {
+                  "semantic_contract": {
+                    "mode": "semantic_domain",
+                    "operation": "filtered_rows",
+                    "resolved_fields": [
+                      "phenotypic_result",
+                      "rnai_efficiency_on_phenotype"
+                    ],
+                    "field_source": "semantic_domain"
+                  }
+                },
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "t1",
+                  "operation": "filtered_rows",
+                  "field_scope_mode": "semantic_domain",
+                  "requested_concepts": [],
+                  "requested_domains": [
+                    "organism_outcome"
+                  ],
+                  "mention_ids": [],
+                  "resolved_fields": [
+                    "phenotypic_result",
+                    "rnai_efficiency_on_phenotype"
+                  ],
+                  "effective_scope": [
+                    {
+                      "field_concept": "rnai_efficiency_on_phenotype",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              {
+                "tool_intent_id": "ti2",
+                "allowed": true,
+                "tool_call": {
+                  "id": "ti2",
+                  "task_id": "t2",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "limit": 20,
+                    "offset": 0,
+                    "field_concepts": [
+                      "knockdown_efficiency"
+                    ],
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High"
+                      }
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {
+                  "semantic_contract": {
+                    "mode": "explicit",
+                    "operation": "filtered_rows",
+                    "resolved_fields": [
+                      "knockdown_efficiency"
+                    ],
+                    "field_source": "explicit"
+                  }
+                },
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "t2",
+                  "operation": "filtered_rows",
+                  "field_scope_mode": "explicit",
+                  "requested_concepts": [
+                    "knockdown_efficiency"
+                  ],
+                  "requested_domains": [],
+                  "mention_ids": [
+                    "fm1"
+                  ],
+                  "resolved_fields": [
+                    "knockdown_efficiency"
+                  ],
+                  "effective_scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              }
+            ],
+            "gate_results": [
+              {
+                "tool_call_id": "ti1",
+                "allowed": true,
+                "decision": "allow",
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "limit": 20,
+                    "offset": 0,
+                    "field_concepts": [
+                      "phenotypic_result",
+                      "rnai_efficiency_on_phenotype"
+                    ]
+                  }
+                }
+              },
+              {
+                "tool_call_id": "ti2",
+                "allowed": true,
+                "decision": "allow",
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "ti2",
+                  "task_id": "t2",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "limit": 20,
+                    "offset": 0,
+                    "field_concepts": [
+                      "knockdown_efficiency"
+                    ]
+                  }
+                }
+              }
+            ],
+            "evidence_ids": [
+              "smoke:V16-DG-E-005:e1",
+              "smoke:V16-DG-E-005:e2"
+            ],
+            "judge_raw": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "E1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                },
+                {
+                  "task_id": "t2",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "E2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "judge_output": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "smoke:V16-DG-E-005:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                },
+                {
+                  "task_id": "t2",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "smoke:V16-DG-E-005:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "planner_ms": 34360.74,
+            "tool_ms": 47.480000000000004,
+            "judge_ms": 3052.83,
+            "planner_input_chars": 1080,
+            "judge_input_chars": 6787,
+            "deferred_intents_count": 0,
+            "db_tool_soft_limit_warnings": [],
+            "tool_path_warnings": []
+          }
+        ],
+        "stage_timings": {
+          "route_ms": 0.12,
+          "planner_ms": 34360.74,
+          "gate_ms": 59.88,
+          "tool_ms": 47.480000000000004,
+          "judge_ms": 3052.83,
+          "derive_ms": 0.03,
+          "composer_ms": 10756.57,
+          "total_ms": 60240.22,
+          "planner_input_chars": 1080,
+          "judge_input_chars": 6787,
+          "composer_input_chars": 20331,
+          "planner_input_est_tokens": 270,
+          "judge_input_est_tokens": 1696,
+          "composer_input_est_tokens": 5082,
+          "catalog_input_chars": 6989,
+          "evidence_input_chars": 14823,
+          "session_input_chars": 297,
+          "llm_queue_wait_ms": 0.0,
+          "llm_provider_ms": 60092.119999999995,
+          "llm_input_chars": 58922,
+          "llm_output_chars": 6330
+        }
+      }
+    },
+    {
+      "case_id": "V16-C-004",
+      "ok": true,
+      "elapsed_ms": 25459.23,
+      "actual": {
+        "checks": {
+          "terminal_allowed": true,
+          "citations_accepted": true,
+          "no_error_evidence_cited": true,
+          "planner_schema_hidden": true
+        },
+        "result": {
+          "request_id": "V16-C-004",
+          "question": "Which target genes are most common across RNAi records?",
+          "terminal": "answer",
+          "tasks": [
+            {
+              "id": "task_1",
+              "question": "Which target genes are most common across RNAi records?",
+              "goal": "Rank target genes by frequency of occurrence in RNAi records.",
+              "depends_on": [],
+              "requirements": {
+                "version": "2",
+                "task_id": "task_1",
+                "answer_requirements": [
+                  {
+                    "id": "req_1",
+                    "kind": "ranking",
+                    "field_concepts": [
+                      "target_gene"
+                    ],
+                    "scope": [],
+                    "requested_operation": "rank target genes by count",
+                    "source_clause": "Which target genes are most common across RNAi records?"
+                  }
+                ],
+                "grounding_requirements": [],
+                "optional_enrichments": [],
+                "validity_checks": [
+                  {
+                    "id": "valid:execution_success",
+                    "kind": "execution_success"
+                  },
+                  {
+                    "id": "valid:task_alignment",
+                    "kind": "task_alignment"
+                  },
+                  {
+                    "id": "valid:semantic_provenance",
+                    "kind": "semantic_provenance"
+                  },
+                  {
+                    "id": "valid:dependency_lineage",
+                    "kind": "dependency_lineage"
+                  },
+                  {
+                    "id": "valid:pagination_contract",
+                    "kind": "pagination_contract"
+                  }
+                ]
+              }
+            }
+          ],
+          "explain_detection": {
+            "requested": false,
+            "marks": [],
+            "reason_codes": []
+          },
+          "explanation_frame": null,
+          "compiled_tool_calls": [
+            {
+              "id": "intent_1",
+              "task_id": "task_1",
+              "tool": "top_values",
+              "params": {
+                "limit": 20,
+                "field_concept": "target_gene"
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "id": "smoke:V16-C-004:e1",
+              "round": 1,
+              "origin": "executed",
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "top_values",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [],
+                "limit": 20,
+                "field_concept": "target_gene"
+              },
+              "summary": "top_values returned 20 evidence item(s).",
+              "facts": {
+                "field_concept": "target_gene",
+                "ranked_items": [
+                  {
+                    "value": "EcR",
+                    "count": 52
+                  },
+                  {
+                    "value": "Snf7",
+                    "count": 47
+                  },
+                  {
+                    "value": "IAP",
+                    "count": 32
+                  },
+                  {
+                    "value": "β-Actin",
+                    "count": 28
+                  },
+                  {
+                    "value": "V-ATPase",
+                    "count": 26
+                  },
+                  {
+                    "value": "SNF7",
+                    "count": 25
+                  },
+                  {
+                    "value": "Actin",
+                    "count": 19
+                  },
+                  {
+                    "value": "Kr-h1",
+                    "count": 19
+                  },
+                  {
+                    "value": "Met",
+                    "count": 19
+                  },
+                  {
+                    "value": "Vacuolar-type H+-ATPase",
+                    "count": 18
+                  },
+                  {
+                    "value": "CHS1",
+                    "count": 17
+                  },
+                  {
+                    "value": "inhibitor of apoptosis",
+                    "count": 17
+                  },
+                  {
+                    "value": "v-ATPase subunit C",
+                    "count": 17
+                  },
+                  {
+                    "value": "vATPase A",
+                    "count": 17
+                  },
+                  {
+                    "value": "Ecdysone receptor",
+                    "count": 16
+                  },
+                  {
+                    "value": "Rop",
+                    "count": 16
+                  },
+                  {
+                    "value": "β-Actin (ACT)",
+                    "count": 15
+                  },
+                  {
+                    "value": "Sec23",
+                    "count": 14
+                  },
+                  {
+                    "value": "V-ATPase A",
+                    "count": 14
+                  },
+                  {
+                    "value": "N/A",
+                    "count": 13
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "task_1",
+                "tool_call_id": "intent_1",
+                "source_evidence_ids": [],
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "task_1",
+                  "operation": "rank",
+                  "field_scope_mode": "operation_only",
+                  "requested_concepts": [],
+                  "requested_domains": [],
+                  "mention_ids": [],
+                  "resolved_fields": [
+                    "target_gene"
+                  ],
+                  "effective_scope": [],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              "reason_code": "",
+              "elapsed_ms": 27.26,
+              "validity": "valid",
+              "requirement_coverage": "complete",
+              "disposition": "accepted"
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "task_1",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              }
+            ],
+            "uncovered_question_parts": []
+          },
+          "answer": {
+            "answer": "The most common target gene across RNAi records is EcR (52 records), followed by Snf7 (47), IAP (32), β-Actin (28), and V-ATPase (26). Additional frequent targets include SNF7 (25), Actin (19), Kr-h1 (19), Met (19), Vacuolar-type H+-ATPase (18), CHS1 (17), inhibitor of apoptosis (17), v-ATPase subunit C (17), vATPase A (17), Ecdysone receptor (16), Rop (16), β-Actin (ACT) (15), Sec23 (14), V-ATPase A (14), and N/A (13).",
+            "claims": [
+              {
+                "claim": "The most common target gene is EcR with 52 records.",
+                "evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ]
+              },
+              {
+                "claim": "The second most common target gene is Snf7 with 47 records.",
+                "evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ]
+              },
+              {
+                "claim": "Other top target genes include IAP (32), β-Actin (28), and V-ATPase (26).",
+                "evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ]
+              }
+            ],
+            "limitations": [
+              "The ranking includes only the top 20 target genes; there may be other target genes with lower counts not shown.",
+              "Some entries may represent synonyms or variants of the same gene (e.g., Snf7 and SNF7; β-Actin and β-Actin (ACT); V-ATPase and V-ATPase A) which could affect overall ranking if merged."
+            ],
+            "confidence": "high",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [
+              "List all RNAi records for Snf7 with their species and phenotypes."
+            ],
+            "used_evidence_ids": [
+              "smoke:V16-C-004:e1"
+            ]
+          },
+          "bundle": null,
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Which target genes are most common across RNAi records?",
+                    "goal": "Rank target genes by frequency of occurrence in RNAi records.",
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "task_1",
+                      "answer_requirements": [
+                        {
+                          "id": "req_1",
+                          "kind": "ranking",
+                          "field_concepts": [
+                            "target_gene"
+                          ],
+                          "scope": [],
+                          "requested_operation": "rank target genes by count",
+                          "source_clause": "Which target genes are most common across RNAi records?"
+                        }
+                      ],
+                      "grounding_requirements": [],
+                      "optional_enrichments": []
+                    }
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene"
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "rank"
+                    }
+                  }
+                ]
+              },
+              "planner_output": {
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Which target genes are most common across RNAi records?",
+                    "goal": "Rank target genes by frequency of occurrence in RNAi records.",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "task_1",
+                      "answer_requirements": [
+                        {
+                          "id": "req_1",
+                          "kind": "ranking",
+                          "field_concepts": [
+                            "target_gene"
+                          ],
+                          "scope": [],
+                          "requested_operation": "rank target genes by count",
+                          "source_clause": "Which target genes are most common across RNAi records?"
+                        }
+                      ],
+                      "grounding_requirements": [],
+                      "optional_enrichments": [],
+                      "validity_checks": [
+                        {
+                          "id": "valid:execution_success",
+                          "kind": "execution_success"
+                        },
+                        {
+                          "id": "valid:task_alignment",
+                          "kind": "task_alignment"
+                        },
+                        {
+                          "id": "valid:semantic_provenance",
+                          "kind": "semantic_provenance"
+                        },
+                        {
+                          "id": "valid:dependency_lineage",
+                          "kind": "dependency_lineage"
+                        },
+                        {
+                          "id": "valid:pagination_contract",
+                          "kind": "pagination_contract"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene"
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "rank",
+                      "field_scope": null,
+                      "common_scope": []
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false,
+                  "question": "",
+                  "reason_code": "",
+                  "options": []
+                }
+              },
+              "explain_detection": {
+                "requested": false,
+                "marks": [],
+                "reason_codes": []
+              },
+              "explanation_frame": null,
+              "tool_intents": [
+                {
+                  "id": "intent_1",
+                  "task_id": "task_1",
+                  "tool": "top_values",
+                  "argument_intent": {
+                    "field_concept": "target_gene"
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "rank",
+                    "field_scope": null,
+                    "common_scope": []
+                  }
+                }
+              ],
+              "compiled_tool_calls": [
+                {
+                  "id": "intent_1",
+                  "task_id": "task_1",
+                  "tool": "top_values",
+                  "params": {
+                    "limit": 20,
+                    "field_concept": "target_gene"
+                  }
+                }
+              ],
+              "compiler_results": [
+                {
+                  "tool_intent_id": "intent_1",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 20,
+                      "field_concept": "target_gene"
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {
+                    "semantic_contract": {
+                      "mode": "operation_only",
+                      "operation": "rank",
+                      "resolved_fields": [
+                        "target_gene"
+                      ],
+                      "field_source": "declared_argument"
+                    }
+                  },
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "task_1",
+                    "operation": "rank",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "target_gene"
+                    ],
+                    "effective_scope": [],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                }
+              ],
+              "gate_results": [
+                {
+                  "tool_call_id": "intent_1",
+                  "allowed": true,
+                  "decision": "allow",
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_gene"
+                    }
+                  }
+                }
+              ],
+              "evidence_ids": [
+                "smoke:V16-C-004:e1"
+              ],
+              "judge_raw": {
+                "tasks": [
+                  {
+                    "task_id": "task_1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "E1"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "task_1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-C-004:e1"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "planner_ms": 4411.18,
+              "tool_ms": 27.29,
+              "judge_ms": 2946.61,
+              "planner_input_chars": 917,
+              "judge_input_chars": 2497,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [],
+              "tool_path_warnings": []
+            }
+          ],
+          "timings": {
+            "route_ms": 0.03,
+            "planner_ms": 4411.18,
+            "gate_ms": 23.3,
+            "tool_ms": 27.29,
+            "judge_ms": 2946.61,
+            "derive_ms": 0.01,
+            "composer_ms": 4585.38,
+            "total_ms": 25447.36,
+            "planner_input_chars": 917,
+            "judge_input_chars": 2497,
+            "composer_input_chars": 5909,
+            "planner_input_est_tokens": 229,
+            "judge_input_est_tokens": 624,
+            "composer_input_est_tokens": 1477,
+            "catalog_input_chars": 6989,
+            "evidence_input_chars": 6024,
+            "session_input_chars": 294,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 25376.09,
+            "llm_input_chars": 38095,
+            "llm_output_chars": 3749
+          },
+          "stop_reason": "judge_enough",
+          "session_state": {
+            "session_id": "smoke:V16-C-004",
+            "next_evidence_number": 2,
+            "last_question": "Which target genes are most common across RNAi records?",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Which target genes are most common across RNAi records?",
+                "goal": "Rank target genes by frequency of occurrence in RNAi records.",
+                "depends_on": [],
+                "requirements": {
+                  "version": "2",
+                  "task_id": "task_1",
+                  "answer_requirements": [
+                    {
+                      "id": "req_1",
+                      "kind": "ranking",
+                      "field_concepts": [
+                        "target_gene"
+                      ],
+                      "scope": [],
+                      "requested_operation": "rank target genes by count",
+                      "source_clause": "Which target genes are most common across RNAi records?"
+                    }
+                  ],
+                  "grounding_requirements": [],
+                  "optional_enrichments": [],
+                  "validity_checks": [
+                    {
+                      "id": "valid:execution_success",
+                      "kind": "execution_success"
+                    },
+                    {
+                      "id": "valid:task_alignment",
+                      "kind": "task_alignment"
+                    },
+                    {
+                      "id": "valid:semantic_provenance",
+                      "kind": "semantic_provenance"
+                    },
+                    {
+                      "id": "valid:dependency_lineage",
+                      "kind": "dependency_lineage"
+                    },
+                    {
+                      "id": "valid:pagination_contract",
+                      "kind": "pagination_contract"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence_checkpoints": [
+              {
+                "id": "smoke:V16-C-004:e1",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_gene"
+                },
+                "summary": "top_values returned 20 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "ranked_items": [
+                    {
+                      "value": "EcR",
+                      "count": 52
+                    },
+                    {
+                      "value": "Snf7",
+                      "count": 47
+                    },
+                    {
+                      "value": "IAP",
+                      "count": 32
+                    },
+                    {
+                      "value": "β-Actin",
+                      "count": 28
+                    },
+                    {
+                      "value": "V-ATPase",
+                      "count": 26
+                    },
+                    {
+                      "value": "SNF7",
+                      "count": 25
+                    },
+                    {
+                      "value": "Actin",
+                      "count": 19
+                    },
+                    {
+                      "value": "Kr-h1",
+                      "count": 19
+                    },
+                    {
+                      "value": "Met",
+                      "count": 19
+                    },
+                    {
+                      "value": "Vacuolar-type H+-ATPase",
+                      "count": 18
+                    },
+                    {
+                      "value": "CHS1",
+                      "count": 17
+                    },
+                    {
+                      "value": "inhibitor of apoptosis",
+                      "count": 17
+                    },
+                    {
+                      "value": "v-ATPase subunit C",
+                      "count": 17
+                    },
+                    {
+                      "value": "vATPase A",
+                      "count": 17
+                    },
+                    {
+                      "value": "Ecdysone receptor",
+                      "count": 16
+                    },
+                    {
+                      "value": "Rop",
+                      "count": 16
+                    },
+                    {
+                      "value": "β-Actin (ACT)",
+                      "count": 15
+                    },
+                    {
+                      "value": "Sec23",
+                      "count": 14
+                    },
+                    {
+                      "value": "V-ATPase A",
+                      "count": 14
+                    },
+                    {
+                      "value": "N/A",
+                      "count": 13
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "task_1",
+                    "operation": "rank",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "target_gene"
+                    ],
+                    "effective_scope": [],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 27.26,
+                "validity": "valid",
+                "requirement_coverage": "complete",
+                "disposition": "accepted"
+              }
+            ],
+            "requirement_contract_fingerprint": "2c88dede7c6fbb06d1a38e3ab28275aa85af05affc0036304a10f3964d2f47ad",
+            "answer_claims": [
+              {
+                "claim": "The most common target gene is EcR with 52 records.",
+                "evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ]
+              },
+              {
+                "claim": "The second most common target gene is Snf7 with 47 records.",
+                "evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ]
+              },
+              {
+                "claim": "Other top target genes include IAP (32), β-Actin (28), and V-ATPase (26).",
+                "evidence_ids": [
+                  "smoke:V16-C-004:e1"
+                ]
+              }
+            ],
+            "canonical_values": [],
+            "ranked_values": [
+              "EcR",
+              "Snf7",
+              "IAP",
+              "β-Actin",
+              "V-ATPase",
+              "SNF7",
+              "Actin",
+              "Kr-h1",
+              "Met",
+              "Vacuolar-type H+-ATPase",
+              "CHS1",
+              "inhibitor of apoptosis",
+              "v-ATPase subunit C",
+              "vATPase A",
+              "Ecdysone receptor",
+              "Rop",
+              "β-Actin (ACT)",
+              "Sec23",
+              "V-ATPase A",
+              "N/A"
+            ],
+            "reference_context": [
+              {
+                "semantic_output": "ranked_value",
+                "value": "EcR",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Snf7",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "IAP",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "β-Actin",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "V-ATPase",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "SNF7",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Actin",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Kr-h1",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Met",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Vacuolar-type H+-ATPase",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "CHS1",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "inhibitor of apoptosis",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "v-ATPase subunit C",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "vATPase A",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Ecdysone receptor",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Rop",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "β-Actin (ACT)",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "Sec23",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "V-ATPase A",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              },
+              {
+                "semantic_output": "ranked_value",
+                "value": "N/A",
+                "evidence_id": "smoke:V16-C-004:e1",
+                "task_id": "task_1"
+              }
+            ],
+            "pending_clarification": {},
+            "pending_correction": {},
+            "pending_followups": [
+              {
+                "id": "fq1",
+                "question": "List all RNAi records for Snf7 with their species and phenotypes."
+              }
+            ]
+          },
+          "failure": null,
+          "correction": {
+            "needed": false,
+            "message": "",
+            "corrected_questions": [],
+            "issues": [],
+            "retryable": true
+          }
+        },
+        "accepted_evidence": [
+          "smoke:V16-C-004:e1"
+        ],
+        "rejected_evidence": [],
+        "reason_codes": [],
+        "round_trace": [
+          {
+            "round": 1,
+            "planner_raw": {
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Which target genes are most common across RNAi records?",
+                  "goal": "Rank target genes by frequency of occurrence in RNAi records.",
+                  "requirements": {
+                    "version": "2",
+                    "task_id": "task_1",
+                    "answer_requirements": [
+                      {
+                        "id": "req_1",
+                        "kind": "ranking",
+                        "field_concepts": [
+                          "target_gene"
+                        ],
+                        "scope": [],
+                        "requested_operation": "rank target genes by count",
+                        "source_clause": "Which target genes are most common across RNAi records?"
+                      }
+                    ],
+                    "grounding_requirements": [],
+                    "optional_enrichments": []
+                  }
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "intent_1",
+                  "task_id": "task_1",
+                  "tool": "top_values",
+                  "argument_intent": {
+                    "field_concept": "target_gene"
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "rank"
+                  }
+                }
+              ]
+            },
+            "planner_output": {
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Which target genes are most common across RNAi records?",
+                  "goal": "Rank target genes by frequency of occurrence in RNAi records.",
+                  "depends_on": [],
+                  "requirements": {
+                    "version": "2",
+                    "task_id": "task_1",
+                    "answer_requirements": [
+                      {
+                        "id": "req_1",
+                        "kind": "ranking",
+                        "field_concepts": [
+                          "target_gene"
+                        ],
+                        "scope": [],
+                        "requested_operation": "rank target genes by count",
+                        "source_clause": "Which target genes are most common across RNAi records?"
+                      }
+                    ],
+                    "grounding_requirements": [],
+                    "optional_enrichments": [],
+                    "validity_checks": [
+                      {
+                        "id": "valid:execution_success",
+                        "kind": "execution_success"
+                      },
+                      {
+                        "id": "valid:task_alignment",
+                        "kind": "task_alignment"
+                      },
+                      {
+                        "id": "valid:semantic_provenance",
+                        "kind": "semantic_provenance"
+                      },
+                      {
+                        "id": "valid:dependency_lineage",
+                        "kind": "dependency_lineage"
+                      },
+                      {
+                        "id": "valid:pagination_contract",
+                        "kind": "pagination_contract"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "intent_1",
+                  "task_id": "task_1",
+                  "tool": "top_values",
+                  "argument_intent": {
+                    "field_concept": "target_gene"
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "rank",
+                    "field_scope": null,
+                    "common_scope": []
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false,
+                "question": "",
+                "reason_code": "",
+                "options": []
+              }
+            },
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "tool_intents": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "top_values",
+                "argument_intent": {
+                  "field_concept": "target_gene"
+                },
+                "semantic": {
+                  "version": "1",
+                  "operation": "rank",
+                  "field_scope": null,
+                  "common_scope": []
+                }
+              }
+            ],
+            "compiled_tool_calls": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "top_values",
+                "params": {
+                  "limit": 20,
+                  "field_concept": "target_gene"
+                }
+              }
+            ],
+            "compiler_results": [
+              {
+                "tool_intent_id": "intent_1",
+                "allowed": true,
+                "tool_call": {
+                  "id": "intent_1",
+                  "task_id": "task_1",
+                  "tool": "top_values",
+                  "params": {
+                    "limit": 20,
+                    "field_concept": "target_gene"
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {
+                  "semantic_contract": {
+                    "mode": "operation_only",
+                    "operation": "rank",
+                    "resolved_fields": [
+                      "target_gene"
+                    ],
+                    "field_source": "declared_argument"
+                  }
+                },
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "task_1",
+                  "operation": "rank",
+                  "field_scope_mode": "operation_only",
+                  "requested_concepts": [],
+                  "requested_domains": [],
+                  "mention_ids": [],
+                  "resolved_fields": [
+                    "target_gene"
+                  ],
+                  "effective_scope": [],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              }
+            ],
+            "gate_results": [
+              {
+                "tool_call_id": "intent_1",
+                "allowed": true,
+                "decision": "allow",
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "intent_1",
+                  "task_id": "task_1",
+                  "tool": "top_values",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 20,
+                    "field_concept": "target_gene"
+                  }
+                }
+              }
+            ],
+            "evidence_ids": [
+              "smoke:V16-C-004:e1"
+            ],
+            "judge_raw": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "E1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "judge_output": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "smoke:V16-C-004:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "planner_ms": 4411.18,
+            "tool_ms": 27.29,
+            "judge_ms": 2946.61,
+            "planner_input_chars": 917,
+            "judge_input_chars": 2497,
+            "deferred_intents_count": 0,
+            "db_tool_soft_limit_warnings": [],
+            "tool_path_warnings": []
+          }
+        ],
+        "stage_timings": {
+          "route_ms": 0.03,
+          "planner_ms": 4411.18,
+          "gate_ms": 23.3,
+          "tool_ms": 27.29,
+          "judge_ms": 2946.61,
+          "derive_ms": 0.01,
+          "composer_ms": 4585.38,
+          "total_ms": 25447.36,
+          "planner_input_chars": 917,
+          "judge_input_chars": 2497,
+          "composer_input_chars": 5909,
+          "planner_input_est_tokens": 229,
+          "judge_input_est_tokens": 624,
+          "composer_input_est_tokens": 1477,
+          "catalog_input_chars": 6989,
+          "evidence_input_chars": 6024,
+          "session_input_chars": 294,
+          "llm_queue_wait_ms": 0.01,
+          "llm_provider_ms": 25376.09,
+          "llm_input_chars": 38095,
+          "llm_output_chars": 3749
+        }
+      }
+    },
+    {
+      "case_id": "V16-E-017",
+      "ok": false,
+      "elapsed_ms": 90753.08,
+      "actual": {
+        "elapsed_ms": 90753.08
+      }
+    }
+  ],
+  "passed": 2,
+  "failed": 1
+}

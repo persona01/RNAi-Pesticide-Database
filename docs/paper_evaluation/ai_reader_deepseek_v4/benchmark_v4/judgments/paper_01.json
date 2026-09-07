@@ -1,0 +1,128 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-launch-semantic",
+  "paper_index": 1,
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_v4/live_scheme_c_diag/runs/single_pass/paper_01.json",
+  "prediction_file_sha256": "6a551170c9e6f2eee06aba750e302e6263503fc7cf6a45346b79d053473599c2",
+  "gold_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/gold/paper_01.json",
+  "gold_file_sha256": "366dee605b4da75fdbbcb9e70c364caf610189e43eac081688ab382d123a3674",
+  "model_rerun": false,
+  "independent_gpt_judgment": false,
+  "judgment_method": "deterministic V4 policy migration and frozen-chain diagnosis",
+  "matched_gold_fact_ids": [
+    "p01_g001",
+    "p01_g002",
+    "p01_g003",
+    "p01_g004",
+    "p01_g005",
+    "p01_g007",
+    "p01_g008",
+    "p01_g009",
+    "p01_g010",
+    "p01_g012",
+    "p01_g013",
+    "p01_g014",
+    "p01_g015",
+    "p01_g016",
+    "p01_g017",
+    "p01_g020",
+    "p01_g021",
+    "p01_g024",
+    "p01_g025",
+    "p01_g026",
+    "p01_g027",
+    "p01_g028",
+    "p01_g029",
+    "p01_g031",
+    "p01_g032",
+    "p01_g033",
+    "p01_g034",
+    "p01_g044",
+    "p01_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p01_g018",
+    "p01_g023"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "unsupported_prediction_facts": [],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p01_g007",
+      "projection_id": "projection_1aa15646af8fe6ac8ead",
+      "public_field": "Gene Function",
+      "public_value": "ryanodine receptor; intracellular calcium channel",
+      "reason": "The prediction contains the supported core calcium-channel function; punctuation and omitted mechanistic detail are non-errors."
+    },
+    {
+      "gold_fact_id": "p01_g009",
+      "projection_id": "projection_1aa15646af8fe6ac8ead",
+      "public_field": "RNA Production Method",
+      "public_value": "in vitro transcription using T7 RNA polymerase",
+      "reason": "The production-method family is correct; vendor and kit details are optional."
+    },
+    {
+      "gold_fact_id": "p01_g013",
+      "projection_id": "projection_a88bf8a9ee4af1e1c6ae",
+      "public_field": "Notes",
+      "public_value": "Leaflet feeding via systemic uptake; naked dsRNA",
+      "reason": "The public result preserves the naked formulation status in a semantically appropriate field; bare dsRNA is correctly absent from Delivery Material because it is not a carrier."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "1.4",
+      "projection_id": "projection_7d962b49f690b7a957ce",
+      "public_field": "Gene Function",
+      "public_value": "ryanodine receptor",
+      "diagnostic": "field_specificity_warning",
+      "reason": "Source-supported low-specificity repetition of the target name; useful function is already matched elsewhere."
+    },
+    {
+      "issue_id": "1.5",
+      "projection_id": "projection_7d962b49f690b7a957ce",
+      "public_field": "Dosage",
+      "public_value": "1750 ng per leaflet per day",
+      "diagnostic": "supported_duplicate",
+      "reason": "Unit-equivalent supported dosage with a harmless application-object qualifier."
+    },
+    {
+      "issue_id": "1.6",
+      "projection_id": "projection_fdab8de3818e96818a81",
+      "public_field": "Feeding Material",
+      "public_value": "tomato plant leaf",
+      "diagnostic": "semantic_equivalent",
+      "reason": "User-readable equivalent of the supported whole-plant feeding context."
+    },
+    {
+      "issue_id": "1.7",
+      "projection_id": "projection_fdab8de3818e96818a81",
+      "public_field": "Dosage",
+      "public_value": "approximately 5000 ng per day",
+      "diagnostic": "context_resolved",
+      "reason": "The record identifies the RNA treatment unambiguously."
+    },
+    {
+      "issue_id": "1.8",
+      "projection_id": "projection_a88bf8a9ee4af1e1c6ae",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant reduction in RyR mRNA levels at 48 and 72 h",
+      "diagnostic": "supported_qualitative_summary",
+      "reason": "The source and structured fold-change values support the qualitative statement."
+    },
+    {
+      "issue_id": "1.9",
+      "projection_id": "projection_f9c54d521c34a0115a2c",
+      "public_field": "Phenotypic Result",
+      "public_value": "Greater reduction in RyR mRNA levels compared to naked dsRNA at 48 and 72 h",
+      "diagnostic": "supported_qualitative_summary",
+      "reason": "The frozen quantitative values deterministically support the comparison."
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0
+}

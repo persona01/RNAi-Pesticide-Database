@@ -1,0 +1,1285 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-B-002",
+  "category": "normalization",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "Using exact raw Target Gene labels: Cadherin 1 ranks first (6 records); AChE2 and EcR tie next (5 each); Acetylcholinesterase (AChE), fused, and PxAChE2 tie in the next frequency tier (4 each). See ranking for the exhaustive order.",
+  "record_ids": [
+    "higs|32|RNAI_HIGS_00032",
+    "higs|33|RNAI_HIGS_00033",
+    "higs|34|RNAI_HIGS_00034",
+    "higs|35|RNAI_HIGS_00035",
+    "higs|36|RNAI_HIGS_00036",
+    "higs|55|RNAI_HIGS_00055",
+    "higs|335|RNAI_HIGS_00335",
+    "higs|336|RNAI_HIGS_00336",
+    "higs|340|RNAI_HIGS_00340",
+    "migs|40|RP_ID: MIGS-40",
+    "migs|56|RP_ID: MIGS-56",
+    "migs|57|RP_ID: MIGS-57",
+    "migs|102|RP_ID: MIGS-102",
+    "migs|104|RP_ID: MIGS-104",
+    "migs|106|RP_ID: MIGS-106",
+    "migs|120|RP_ID: MIGS-120",
+    "migs|121|RP_ID: MIGS-121",
+    "migs|122|RP_ID: MIGS-122",
+    "migs|178|RP_ID: MIGS-178",
+    "migs|199|RP_ID: MIGS-199",
+    "migs|200|RP_ID: MIGS-200",
+    "migs|215|RP_ID: MIGS-215",
+    "migs|318|RP_ID: MIGS-318",
+    "others|2|RNAI_OTHERS_00002",
+    "others|31|RNAI_OTHERS_00031",
+    "others|32|RNAI_OTHERS_00032",
+    "others|45|RNAI_OTHERS_00045",
+    "others|46|RNAI_OTHERS_00046",
+    "others|58|RNAI_OTHERS_00058",
+    "others|59|RNAI_OTHERS_00059",
+    "others|60|RNAI_OTHERS_00060",
+    "others|125|RNAI_OTHERS_00125",
+    "others|126|RNAI_OTHERS_00126",
+    "others|127|RNAI_OTHERS_00127",
+    "others|128|RNAI_OTHERS_00128",
+    "others|129|RNAI_OTHERS_00129",
+    "others|201|RNAI_OTHERS_00201",
+    "others|304|RNAI_OTHERS_00304",
+    "others|334|RNAI_OTHERS_00334",
+    "others|475|RNAI_OTHERS_00475",
+    "others|476|RNAI_OTHERS_00476",
+    "others|501|RNAI_OTHERS_00501",
+    "others|502|RNAI_OTHERS_00502",
+    "others|578|RNAI_OTHERS_00578",
+    "others|704|RNAI_OTHERS_00704",
+    "others|705|RNAI_OTHERS_00705",
+    "others|706|RNAI_OTHERS_00706",
+    "others|889|RNAI_OTHERS_00889",
+    "others|890|RNAI_OTHERS_00890",
+    "others|891|RNAI_OTHERS_00891",
+    "others|892|RNAI_OTHERS_00892",
+    "others|893|RNAI_OTHERS_00893",
+    "others|894|RNAI_OTHERS_00894",
+    "others|954|RNAI_OTHERS_00954",
+    "others|955|RNAI_OTHERS_00955",
+    "others|1157|RNAI_OTHERS_01157",
+    "others|1158|RNAI_OTHERS_01158",
+    "others|1193|RNAI_OTHERS_01193",
+    "others|1194|RNAI_OTHERS_01194",
+    "others|1220|RNAI_OTHERS_01220",
+    "others|1221|RNAI_OTHERS_01221",
+    "others|1467|RNAI_OTHERS_01467",
+    "others|1468|RNAI_OTHERS_01468",
+    "others|1695|RNAI_OTHERS_01695",
+    "others|1936|RNAI_OTHERS_01936",
+    "others|1984|RNAI_OTHERS_01984",
+    "others|1985|RNAI_OTHERS_01985",
+    "others|1986|RNAI_OTHERS_01986",
+    "others|1987|RNAI_OTHERS_01987",
+    "others|1988|RNAI_OTHERS_01988",
+    "others|1989|RNAI_OTHERS_01989",
+    "others|1992|RNAI_OTHERS_01992",
+    "others|1993|RNAI_OTHERS_01993",
+    "others|1996|RNAI_OTHERS_01996",
+    "others|2042|RNAI_OTHERS_02042",
+    "others|2043|RNAI_OTHERS_02043",
+    "others|2155|RNAI_OTHERS_02155",
+    "others|2343|RNAI_OTHERS_02343",
+    "others|2377|RNAI_OTHERS_02377",
+    "others|2378|RNAI_OTHERS_02378",
+    "others|2379|RNAI_OTHERS_02379",
+    "others|2380|RNAI_OTHERS_02380",
+    "others|2453|RNAI_OTHERS_02453",
+    "others|2454|RNAI_OTHERS_02454",
+    "others|2578|RNAI_OTHERS_02578",
+    "others|2586|RNAI_OTHERS_02586",
+    "others|2587|RNAI_OTHERS_02587",
+    "others|2588|RNAI_OTHERS_02588",
+    "others|2589|RNAI_OTHERS_02589",
+    "others|2590|RNAI_OTHERS_02590",
+    "others|2591|RNAI_OTHERS_02591",
+    "others|2592|RNAI_OTHERS_02592",
+    "others|2613|RNAI_OTHERS_02613",
+    "others|2633|RNAI_OTHERS_02633",
+    "others|2634|RNAI_OTHERS_02634",
+    "others|2635|RNAI_OTHERS_02635",
+    "others|2636|RNAI_OTHERS_02636",
+    "others|2637|RNAI_OTHERS_02637",
+    "others|2650|RNAI_OTHERS_02650",
+    "others|2651|RNAI_OTHERS_02651",
+    "others|2688|RNAI_OTHERS_02688",
+    "others|2926|RNAI_OTHERS_02926",
+    "others|2927|RNAI_OTHERS_02927",
+    "others|2953|RNAI_OTHERS_02953",
+    "others|3041|RNAI_OTHERS_03041",
+    "others|3127|RNAI_OTHERS_03127",
+    "others|3140|RNAI_OTHERS_03140",
+    "others|3141|RNAI_OTHERS_03141",
+    "others|3142|RNAI_OTHERS_03142",
+    "others|3169|RNAI_OTHERS_03169",
+    "others|3170|RNAI_OTHERS_03170",
+    "others|3171|RNAI_OTHERS_03171",
+    "others|3217|RNAI_OTHERS_03217",
+    "others|3397|RNAI_OTHERS_03397",
+    "others|3406|RNAI_OTHERS_03406",
+    "others|3489|RNAI_OTHERS_03489",
+    "others|3677|RNAI_OTHERS_03677",
+    "others|3768|RNAI_OTHERS_03768",
+    "others|3770|RNAI_OTHERS_03770",
+    "others|4002|RNAI_OTHERS_04002",
+    "others|4161|RNAI_OTHERS_04161",
+    "others|4162|RNAI_OTHERS_04162",
+    "others|4397|RNAI_OTHERS_04397",
+    "others|4398|RNAI_OTHERS_04398",
+    "others|4399|RNAI_OTHERS_04399",
+    "others|4485|RNAI_OTHERS_04485",
+    "others|4486|RNAI_OTHERS_04486",
+    "others|4487|RNAI_OTHERS_04487",
+    "others|4519|RNAI_OTHERS_04519",
+    "others|4565|RNAI_OTHERS_04565",
+    "others|4566|RNAI_OTHERS_04566",
+    "others|4567|RNAI_OTHERS_04567",
+    "others|4576|RNAI_OTHERS_04576",
+    "others|4577|RNAI_OTHERS_04577",
+    "others|4578|RNAI_OTHERS_04578",
+    "others|4685|RNAI_OTHERS_04685",
+    "others|4809|RNAI_OTHERS_04809",
+    "others|4908|RNAI_OTHERS_04908",
+    "others|4914|RNAI_OTHERS_04914",
+    "others|4915|RNAI_OTHERS_04915",
+    "others|4916|RNAI_OTHERS_04916",
+    "others|4917|RNAI_OTHERS_04917",
+    "others|4918|RNAI_OTHERS_04918",
+    "others|4919|RNAI_OTHERS_04919",
+    "sigs|1|RNAI_SIGS_00001",
+    "sigs|2|RNAI_SIGS_00002",
+    "sigs|3|RNAI_SIGS_00003",
+    "sigs|164|RNAI_SIGS_00164",
+    "sigs|179|RNAI_SIGS_00179",
+    "sigs|309|RNAI_SIGS_00309",
+    "sigs|310|RNAI_SIGS_00310",
+    "sigs|311|RNAI_SIGS_00311",
+    "sigs|312|RNAI_SIGS_00312",
+    "sigs|313|RNAI_SIGS_00313",
+    "sigs|314|RNAI_SIGS_00314",
+    "sigs|315|RNAI_SIGS_00315",
+    "sigs|316|RNAI_SIGS_00316",
+    "sigs|392|RNAI_SIGS_00392",
+    "sigs|496|RNAI_SIGS_00496",
+    "sigs|497|RNAI_SIGS_00497",
+    "sigs|611|RNAI_SIGS_00611",
+    "sigs|612|RNAI_SIGS_00612",
+    "sigs|613|RNAI_SIGS_00613",
+    "sigs|614|RNAI_SIGS_00614",
+    "sigs|757|RNAI_SIGS_00757",
+    "sigs|976|RNAI_SIGS_00976",
+    "sigs|1109|RNAI_SIGS_01109",
+    "sigs|1204|RNAI_SIGS_01204",
+    "sigs|1205|RNAI_SIGS_01205",
+    "sigs|1225|RNAI_SIGS_01225",
+    "sigs|1226|RNAI_SIGS_01226",
+    "sigs|1227|RNAI_SIGS_01227",
+    "sigs|1228|RNAI_SIGS_01228",
+    "sigs|1229|RNAI_SIGS_01229",
+    "sigs|1230|RNAI_SIGS_01230",
+    "sigs|1231|RNAI_SIGS_01231",
+    "sigs|1232|RNAI_SIGS_01232",
+    "sigs|1268|RNAI_SIGS_01268",
+    "sigs|1378|RNAI_SIGS_01378",
+    "sigs|1379|RNAI_SIGS_01379",
+    "sigs|1396|RNAI_SIGS_01396",
+    "sigs|1636|RNAI_SIGS_01636",
+    "vigs|78|RNAI_VIGS_00078"
+  ],
+  "count": 183,
+  "ranking": [
+    {
+      "rank": 1,
+      "target_gene": "Cadherin 1",
+      "count": 6,
+      "record_ids": [
+        "others|1984|RNAI_OTHERS_01984",
+        "others|1985|RNAI_OTHERS_01985",
+        "others|1986|RNAI_OTHERS_01986",
+        "others|1987|RNAI_OTHERS_01987",
+        "others|1988|RNAI_OTHERS_01988",
+        "others|1989|RNAI_OTHERS_01989"
+      ]
+    },
+    {
+      "rank": 2,
+      "target_gene": "AChE2",
+      "count": 5,
+      "record_ids": [
+        "sigs|312|RNAI_SIGS_00312",
+        "sigs|313|RNAI_SIGS_00313",
+        "sigs|314|RNAI_SIGS_00314",
+        "sigs|315|RNAI_SIGS_00315",
+        "sigs|316|RNAI_SIGS_00316"
+      ]
+    },
+    {
+      "rank": 2,
+      "target_gene": "EcR",
+      "count": 5,
+      "record_ids": [
+        "migs|102|RP_ID: MIGS-102",
+        "others|1193|RNAI_OTHERS_01193",
+        "others|1194|RNAI_OTHERS_01194",
+        "sigs|496|RNAI_SIGS_00496",
+        "sigs|497|RNAI_SIGS_00497"
+      ]
+    },
+    {
+      "rank": 3,
+      "target_gene": "Acetylcholinesterase (AChE)",
+      "count": 4,
+      "record_ids": [
+        "sigs|611|RNAI_SIGS_00611",
+        "sigs|612|RNAI_SIGS_00612",
+        "sigs|613|RNAI_SIGS_00613",
+        "sigs|614|RNAI_SIGS_00614"
+      ]
+    },
+    {
+      "rank": 3,
+      "target_gene": "fused",
+      "count": 4,
+      "record_ids": [
+        "others|1157|RNAI_OTHERS_01157",
+        "others|1158|RNAI_OTHERS_01158",
+        "others|1467|RNAI_OTHERS_01467",
+        "others|1468|RNAI_OTHERS_01468"
+      ]
+    },
+    {
+      "rank": 3,
+      "target_gene": "PxAChE2",
+      "count": 4,
+      "record_ids": [
+        "others|892|RNAI_OTHERS_00892",
+        "others|893|RNAI_OTHERS_00893",
+        "others|894|RNAI_OTHERS_00894",
+        "sigs|179|RNAI_SIGS_00179"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "AChE1",
+      "count": 3,
+      "record_ids": [
+        "sigs|309|RNAI_SIGS_00309",
+        "sigs|310|RNAI_SIGS_00310",
+        "sigs|311|RNAI_SIGS_00311"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "CHS1",
+      "count": 3,
+      "record_ids": [
+        "higs|335|RNAI_HIGS_00335",
+        "higs|336|RNAI_HIGS_00336",
+        "migs|318|RP_ID: MIGS-318"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "Cht5",
+      "count": 3,
+      "record_ids": [
+        "others|2586|RNAI_OTHERS_02586",
+        "others|2587|RNAI_OTHERS_02587",
+        "others|2588|RNAI_OTHERS_02588"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "CYP6BG1",
+      "count": 3,
+      "record_ids": [
+        "others|45|RNAI_OTHERS_00045",
+        "others|954|RNAI_OTHERS_00954",
+        "others|3041|RNAI_OTHERS_03041"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+      "count": 3,
+      "record_ids": [
+        "migs|120|RP_ID: MIGS-120",
+        "migs|121|RP_ID: MIGS-121",
+        "migs|122|RP_ID: MIGS-122"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "PxABCG20",
+      "count": 3,
+      "record_ids": [
+        "others|4565|RNAI_OTHERS_04565",
+        "others|4566|RNAI_OTHERS_04566",
+        "others|4567|RNAI_OTHERS_04567"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "PxAChE1",
+      "count": 3,
+      "record_ids": [
+        "others|889|RNAI_OTHERS_00889",
+        "others|890|RNAI_OTHERS_00890",
+        "others|891|RNAI_OTHERS_00891"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "PxJHE",
+      "count": 3,
+      "record_ids": [
+        "others|4576|RNAI_OTHERS_04576",
+        "others|4577|RNAI_OTHERS_04577",
+        "others|4578|RNAI_OTHERS_04578"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "Rieske iron–sulfur protein",
+      "count": 3,
+      "record_ids": [
+        "others|704|RNAI_OTHERS_00704",
+        "others|705|RNAI_OTHERS_00705",
+        "others|706|RNAI_OTHERS_00706"
+      ]
+    },
+    {
+      "rank": 4,
+      "target_gene": "Rieske iron–sulfur protein(Pxly-RISP)",
+      "count": 3,
+      "record_ids": [
+        "others|58|RNAI_OTHERS_00058",
+        "others|59|RNAI_OTHERS_00059",
+        "others|60|RNAI_OTHERS_00060"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "ABCG14",
+      "count": 2,
+      "record_ids": [
+        "others|2635|RNAI_OTHERS_02635",
+        "others|4399|RNAI_OTHERS_04399"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "ABCG6",
+      "count": 2,
+      "record_ids": [
+        "others|2633|RNAI_OTHERS_02633",
+        "others|4397|RNAI_OTHERS_04397"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "ABCG9",
+      "count": 2,
+      "record_ids": [
+        "others|2634|RNAI_OTHERS_02634",
+        "others|4398|RNAI_OTHERS_04398"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "ABCH1",
+      "count": 2,
+      "record_ids": [
+        "others|31|RNAI_OTHERS_00031",
+        "others|32|RNAI_OTHERS_00032"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+      "count": 2,
+      "record_ids": [
+        "sigs|1378|RNAI_SIGS_01378",
+        "sigs|1379|RNAI_SIGS_01379"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "CYP6BF1v4",
+      "count": 2,
+      "record_ids": [
+        "others|46|RNAI_OTHERS_00046",
+        "others|955|RNAI_OTHERS_00955"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PBAN receptor",
+      "count": 2,
+      "record_ids": [
+        "others|1695|RNAI_OTHERS_01695",
+        "others|3127|RNAI_OTHERS_03127"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxAKT",
+      "count": 2,
+      "record_ids": [
+        "others|4914|RNAI_OTHERS_04914",
+        "others|4916|RNAI_OTHERS_04916"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxCDK5",
+      "count": 2,
+      "record_ids": [
+        "others|4915|RNAI_OTHERS_04915",
+        "others|4917|RNAI_OTHERS_04917"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxdsRNase1 and PxCht",
+      "count": 2,
+      "record_ids": [
+        "sigs|1225|RNAI_SIGS_01225",
+        "sigs|1229|RNAI_SIGS_01229"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxdsRNase2 and PxCht",
+      "count": 2,
+      "record_ids": [
+        "sigs|1226|RNAI_SIGS_01226",
+        "sigs|1230|RNAI_SIGS_01230"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxdsRNase3 and PxCht",
+      "count": 2,
+      "record_ids": [
+        "sigs|1227|RNAI_SIGS_01227",
+        "sigs|1231|RNAI_SIGS_01231"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxdsRNase4 and PxCht",
+      "count": 2,
+      "record_ids": [
+        "sigs|1228|RNAI_SIGS_01228",
+        "sigs|1232|RNAI_SIGS_01232"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxEcR",
+      "count": 2,
+      "record_ids": [
+        "higs|35|RNAI_HIGS_00035",
+        "higs|36|RNAI_HIGS_00036"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "PxGSTs1",
+      "count": 2,
+      "record_ids": [
+        "others|4161|RNAI_OTHERS_04161",
+        "others|4162|RNAI_OTHERS_04162"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "Pxwhite",
+      "count": 2,
+      "record_ids": [
+        "others|2343|RNAI_OTHERS_02343",
+        "others|4809|RNAI_OTHERS_04809"
+      ]
+    },
+    {
+      "rank": 5,
+      "target_gene": "shadow (sad)",
+      "count": 2,
+      "record_ids": [
+        "others|2636|RNAI_OTHERS_02636",
+        "others|2637|RNAI_OTHERS_02637"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ace1",
+      "count": 1,
+      "record_ids": [
+        "others|3140|RNAI_OTHERS_03140"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ace1 and ace2",
+      "count": 1,
+      "record_ids": [
+        "others|3142|RNAI_OTHERS_03142"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ace2",
+      "count": 1,
+      "record_ids": [
+        "others|3141|RNAI_OTHERS_03141"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "AChE1 and AChE2",
+      "count": 1,
+      "record_ids": [
+        "sigs|976|RNAI_SIGS_00976"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Adipokinetic hormone receptor",
+      "count": 1,
+      "record_ids": [
+        "others|304|RNAI_OTHERS_00304"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "AdoR",
+      "count": 1,
+      "record_ids": [
+        "others|578|RNAI_OTHERS_00578"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ae18",
+      "count": 1,
+      "record_ids": [
+        "others|2926|RNAI_OTHERS_02926"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ae28",
+      "count": 1,
+      "record_ids": [
+        "others|2927|RNAI_OTHERS_02927"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Aminopeptidase-N 2",
+      "count": 1,
+      "record_ids": [
+        "others|3677|RNAI_OTHERS_03677"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Antennapedia",
+      "count": 1,
+      "record_ids": [
+        "others|1936|RNAI_OTHERS_01936"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "arginine kinase (PxAK)",
+      "count": 1,
+      "record_ids": [
+        "higs|32|RNAI_HIGS_00032"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "arginine kinase and integrin β1 subunit",
+      "count": 1,
+      "record_ids": [
+        "higs|34|RNAI_HIGS_00034"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ATP-binding cassette sub-family C member 2",
+      "count": 1,
+      "record_ids": [
+        "others|1996|RNAI_OTHERS_01996"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "b1 integrin subunit",
+      "count": 1,
+      "record_ids": [
+        "sigs|392|RNAI_SIGS_00392"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CCAAT enhancer-binding protein alpha",
+      "count": 1,
+      "record_ids": [
+        "sigs|1636|RNAI_SIGS_01636"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "chitin synthase A",
+      "count": 1,
+      "record_ids": [
+        "sigs|164|RNAI_SIGS_00164"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "chorion-1",
+      "count": 1,
+      "record_ids": [
+        "others|2651|RNAI_OTHERS_02651"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Cht10",
+      "count": 1,
+      "record_ids": [
+        "others|2590|RNAI_OTHERS_02590"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Cht11",
+      "count": 1,
+      "record_ids": [
+        "others|2591|RNAI_OTHERS_02591"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Cht12",
+      "count": 1,
+      "record_ids": [
+        "others|2592|RNAI_OTHERS_02592"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Cht7",
+      "count": 1,
+      "record_ids": [
+        "others|2589|RNAI_OTHERS_02589"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CvesOBP17",
+      "count": 1,
+      "record_ids": [
+        "others|2377|RNAI_OTHERS_02377"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CvesOBP17, CvesOBP18, CvesOBP19",
+      "count": 1,
+      "record_ids": [
+        "others|2380|RNAI_OTHERS_02380"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CvesOBP18",
+      "count": 1,
+      "record_ids": [
+        "others|2378|RNAI_OTHERS_02378"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CvesOBP19",
+      "count": 1,
+      "record_ids": [
+        "others|2379|RNAI_OTHERS_02379"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CYP321E1",
+      "count": 1,
+      "record_ids": [
+        "others|2650|RNAI_OTHERS_02650"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CYP340W1",
+      "count": 1,
+      "record_ids": [
+        "others|2578|RNAI_OTHERS_02578"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "CYP6B7",
+      "count": 1,
+      "record_ids": [
+        "sigs|1396|RNAI_SIGS_01396"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "DDC",
+      "count": 1,
+      "record_ids": [
+        "others|4002|RNAI_OTHERS_04002"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Defensin",
+      "count": 1,
+      "record_ids": [
+        "others|2042|RNAI_OTHERS_02042"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Ecdysteroid receptor (PxEcR)",
+      "count": 1,
+      "record_ids": [
+        "others|129|RNAI_OTHERS_00129"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "FTZ-F1",
+      "count": 1,
+      "record_ids": [
+        "others|3489|RNAI_OTHERS_03489"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Glo",
+      "count": 1,
+      "record_ids": [
+        "others|2953|RNAI_OTHERS_02953"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "gnbp3",
+      "count": 1,
+      "record_ids": [
+        "migs|215|RP_ID: MIGS-215"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "GST2L",
+      "count": 1,
+      "record_ids": [
+        "others|3397|RNAI_OTHERS_03397"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "GSTs1",
+      "count": 1,
+      "record_ids": [
+        "others|3770|RNAI_OTHERS_03770"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "hatching enzyme-like 1 (PxHEL-1)",
+      "count": 1,
+      "record_ids": [
+        "others|127|RNAI_OTHERS_00127"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "HYD1",
+      "count": 1,
+      "record_ids": [
+        "higs|340|RNAI_HIGS_00340"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "IIM",
+      "count": 1,
+      "record_ids": [
+        "migs|104|RP_ID: MIGS-104"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Insulin-like peptide 1",
+      "count": 1,
+      "record_ids": [
+        "others|1992|RNAI_OTHERS_01992"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "integrin β1 subunit (Pxβ)",
+      "count": 1,
+      "record_ids": [
+        "higs|33|RNAI_HIGS_00033"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Juvenile Hormone Epoxide hydrolase (JHEH); Ecdysteroid receptor (EcR)",
+      "count": 1,
+      "record_ids": [
+        "sigs|757|RNAI_SIGS_00757"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Juvenile Hormone Epoxide hydrolase (PxJHEH)",
+      "count": 1,
+      "record_ids": [
+        "others|128|RNAI_OTHERS_00128"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Juvenile hormone esterase-like",
+      "count": 1,
+      "record_ids": [
+        "others|1993|RNAI_OTHERS_01993"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "L40",
+      "count": 1,
+      "record_ids": [
+        "migs|200|RP_ID: MIGS-200"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "MAP4K4",
+      "count": 1,
+      "record_ids": [
+        "sigs|1205|RNAI_SIGS_01205"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "MG753773",
+      "count": 1,
+      "record_ids": [
+        "migs|178|RP_ID: MIGS-178"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "myrosinase",
+      "count": 1,
+      "record_ids": [
+        "higs|55|RNAI_HIGS_00055"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "ORF301",
+      "count": 1,
+      "record_ids": [
+        "others|2688|RNAI_OTHERS_02688"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Peptidoglycan recognition protein S1",
+      "count": 1,
+      "record_ids": [
+        "others|201|RNAI_OTHERS_00201"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "POUM1",
+      "count": 1,
+      "record_ids": [
+        "sigs|1204|RNAI_SIGS_01204"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Px-en",
+      "count": 1,
+      "record_ids": [
+        "others|476|RNAI_OTHERS_00476"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Px-fng",
+      "count": 1,
+      "record_ids": [
+        "others|475|RNAI_OTHERS_00475"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Px-NPF1",
+      "count": 1,
+      "record_ids": [
+        "sigs|1|RNAI_SIGS_00001"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Px-NPF2",
+      "count": 1,
+      "record_ids": [
+        "sigs|2|RNAI_SIGS_00002"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Px-NPFR",
+      "count": 1,
+      "record_ids": [
+        "sigs|3|RNAI_SIGS_00003"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxAKT and PxCDK5",
+      "count": 1,
+      "record_ids": [
+        "others|4918|RNAI_OTHERS_04918"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxDor",
+      "count": 1,
+      "record_ids": [
+        "others|2043|RNAI_OTHERS_02043"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxGluCl",
+      "count": 1,
+      "record_ids": [
+        "others|4685|RNAI_OTHERS_04685"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxPGRP-S1",
+      "count": 1,
+      "record_ids": [
+        "migs|40|RP_ID: MIGS-40"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxPTEN, PxPI3K, PxPDK1, PxNFkB, PxAKT, PxJAK2, PxmTOR, PxIKKα, PxCDK5",
+      "count": 1,
+      "record_ids": [
+        "others|4919|RNAI_OTHERS_04919"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxSP1",
+      "count": 1,
+      "record_ids": [
+        "others|501|RNAI_OTHERS_00501"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxSP2",
+      "count": 1,
+      "record_ids": [
+        "others|502|RNAI_OTHERS_00502"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxVHA-G1",
+      "count": 1,
+      "record_ids": [
+        "others|4519|RNAI_OTHERS_04519"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Pxylace-1",
+      "count": 1,
+      "record_ids": [
+        "migs|56|RP_ID: MIGS-56"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxylGOBP1",
+      "count": 1,
+      "record_ids": [
+        "others|1221|RNAI_OTHERS_01221"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxylGOBP2",
+      "count": 1,
+      "record_ids": [
+        "others|1220|RNAI_OTHERS_01220"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxylGr34",
+      "count": 1,
+      "record_ids": [
+        "sigs|1268|RNAI_SIGS_01268"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Pxylinx4",
+      "count": 1,
+      "record_ids": [
+        "others|2613|RNAI_OTHERS_02613"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxylOR29",
+      "count": 1,
+      "record_ids": [
+        "others|4485|RNAI_OTHERS_04485"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxylOR31",
+      "count": 1,
+      "record_ids": [
+        "others|4486|RNAI_OTHERS_04486"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxylOR46",
+      "count": 1,
+      "record_ids": [
+        "others|4487|RNAI_OTHERS_04487"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Pxylsid-1",
+      "count": 1,
+      "record_ids": [
+        "migs|57|RP_ID: MIGS-57"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "PxαE8",
+      "count": 1,
+      "record_ids": [
+        "others|2155|RNAI_OTHERS_02155"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Rieske iron–sulfur protein (RISP)",
+      "count": 1,
+      "record_ids": [
+        "sigs|1109|RNAI_SIGS_01109"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "serpin-2",
+      "count": 1,
+      "record_ids": [
+        "others|3169|RNAI_OTHERS_03169"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "serpin-4",
+      "count": 1,
+      "record_ids": [
+        "others|3170|RNAI_OTHERS_03170"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "serpin-5",
+      "count": 1,
+      "record_ids": [
+        "others|3171|RNAI_OTHERS_03171"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "STP",
+      "count": 1,
+      "record_ids": [
+        "migs|106|RP_ID: MIGS-106"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "stromal cell-derived factor 2-like 1 (PxSDF2L1)",
+      "count": 1,
+      "record_ids": [
+        "others|126|RNAI_OTHERS_00126"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "sulfatase",
+      "count": 1,
+      "record_ids": [
+        "vigs|78|RNAI_VIGS_00078"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Transferrin",
+      "count": 1,
+      "record_ids": [
+        "others|4908|RNAI_OTHERS_04908"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Tryp_SPc1",
+      "count": 1,
+      "record_ids": [
+        "others|3217|RNAI_OTHERS_03217"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Tssor-3",
+      "count": 1,
+      "record_ids": [
+        "others|2453|RNAI_OTHERS_02453"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "Tssor-4",
+      "count": 1,
+      "record_ids": [
+        "others|2454|RNAI_OTHERS_02454"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "tyrosine hydroxylase",
+      "count": 1,
+      "record_ids": [
+        "others|3768|RNAI_OTHERS_03768"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "tyrosine hydroxylase (TH)",
+      "count": 1,
+      "record_ids": [
+        "others|2|RNAI_OTHERS_00002"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "UB",
+      "count": 1,
+      "record_ids": [
+        "migs|199|RP_ID: MIGS-199"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "UBL40",
+      "count": 1,
+      "record_ids": [
+        "others|3406|RNAI_OTHERS_03406"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "yclin-dependent kinase 5 regulatory subunit associated protein 1-like 1 (PxCDKAL1)",
+      "count": 1,
+      "record_ids": [
+        "others|125|RNAI_OTHERS_00125"
+      ]
+    },
+    {
+      "rank": 6,
+      "target_gene": "βGBP",
+      "count": 1,
+      "record_ids": [
+        "others|334|RNAI_OTHERS_00334"
+      ]
+    }
+  ],
+  "concept_criteria": [],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": true,
+    "count": false,
+    "ranking": true,
+    "concept": false,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "field": "Target Gene",
+      "matched_target_pest": "Plutella xylostella",
+      "total_records": 183,
+      "source_table_counts": {
+        "higs": 9,
+        "migs": 14,
+        "others": 121,
+        "sigs": 38,
+        "vigs": 1
+      }
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Species matching policy: exact trimmed Target Pest equality to Plutella xylostella.",
+    "Ranking policy: group by the exact trimmed raw Target Gene text; do not merge aliases, prefixes, multi-gene labels, punctuation variants, or semantically related genes without an explicit database canonical field. Sort by descending record count. Equal counts share a dense rank; labels within a tie are ordered case-insensitively for deterministic display.",
+    "Denominator: all 183 Plutella xylostella union rows (higs 9, migs 14, others 121, sigs 38, vigs 1), keyed by source_table|row_id|ID. Missing Target Gene values would form no rank group; none of the 183 are missing. Count is included as the ranking denominator but count scoring is not applicable."
+  ]
+}
+

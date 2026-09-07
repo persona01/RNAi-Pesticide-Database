@@ -1,0 +1,203 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "effective_benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 7,
+  "paper_doi": "10.1016/j.jinsphys.2025.104825",
+  "prediction_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/runs/single_pass/paper_07.json",
+  "prediction_public_result_pointer": "/public_result",
+  "prediction_file_sha256": "0af7bac6f9d994e047cd230703df63b2a7fc382ca95aaba1e52748f1143f7ff3",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_07.json",
+  "gold_file_sha256": "b602f7e121150a8e77af6bb3baca4350a11a126ce9f2b38cb1ad635598525f0e",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "matched_gold_fact_ids": [
+    "p07_g001",
+    "p07_g002",
+    "p07_g003",
+    "p07_g004",
+    "p07_g005",
+    "p07_g006",
+    "p07_g007",
+    "p07_g008",
+    "p07_g009",
+    "p07_g010",
+    "p07_g011",
+    "p07_g012",
+    "p07_g014",
+    "p07_g018",
+    "p07_g019",
+    "p07_g020",
+    "p07_g021",
+    "p07_g022",
+    "p07_g023",
+    "p07_g024",
+    "p07_g025",
+    "p07_g026",
+    "p07_g027",
+    "p07_g028",
+    "p07_g029",
+    "p07_g030",
+    "p07_g031",
+    "p07_g032",
+    "p07_g034",
+    "p07_g037",
+    "p07_g038",
+    "p07_g039",
+    "p07_g040",
+    "p07_g041",
+    "p07_g042",
+    "p07_g043",
+    "p07_g046",
+    "p07_g047",
+    "p07_g048",
+    "p07_g049",
+    "p07_g050",
+    "p07_g051",
+    "p07_g052",
+    "p07_g053",
+    "p07_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p07_g033",
+    "p07_g035",
+    "p07_g036",
+    "p07_g044",
+    "p07_g045",
+    "p07_g055",
+    "p07_g056"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p07_g013",
+    "p07_g015",
+    "p07_g016",
+    "p07_g017"
+  ],
+  "standard_exclusion_reasons": {
+    "p07_g013": "GAPDH here is only a name expansion, not a separately stated useful molecular role.",
+    "p07_g015": "CHS1 here is only a name expansion, not a separately stated useful molecular role.",
+    "p07_g016": "Sec23 here is only a name expansion, not a separately stated useful molecular role.",
+    "p07_g017": "AChE here is only a name expansion, not a separately stated useful molecular role."
+  },
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p07_g005",
+      "projection_id": "projection_42880c34ffa39b8d83c2",
+      "public_field": "pest_developmental_stage",
+      "public_value": "Larva/Nymph",
+      "reason": "Broad normalized stage preserves the last-instar nymph treatment context."
+    },
+    {
+      "gold_fact_id": "p07_g006",
+      "projection_id": "projection_c857554c41a466b22b16",
+      "public_field": "pest_developmental_stage",
+      "public_value": "Larva/Nymph",
+      "reason": "Broad normalized stage preserves the last-instar nymph treatment context."
+    },
+    {
+      "gold_fact_id": "p07_g019",
+      "projection_id": "projection_42880c34ffa39b8d83c2",
+      "public_field": "rna_production_method",
+      "public_value": "MEGAscript RNAi Kit",
+      "reason": "The public record preserves the in-vitro dsRNA synthesis method family."
+    },
+    {
+      "gold_fact_id": "p07_g025",
+      "projection_id": "projection_42880c34ffa39b8d83c2",
+      "public_field": "notes",
+      "public_value": "Application: direct injection.",
+      "reason": "The application route is preserved in notes rather than a dedicated application_method field."
+    },
+    {
+      "gold_fact_id": "p07_g030",
+      "projection_id": "projection_bee821e8bd3b9480b907",
+      "public_field": "notes",
+      "public_value": "Application: oral feeding.",
+      "reason": "The application route is preserved in notes rather than a dedicated application_method field."
+    },
+    {
+      "gold_fact_id": "p07_g046",
+      "projection_id": "projection_33a58ae22640e9cf782d",
+      "public_field": "delivery_material",
+      "public_value": "PLA-PEG nanoparticles",
+      "reason": "PLA-PEG is the public shorthand for the paper's poly(L-arginine)-polyethylene glycol nanoparticle carrier."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "paper07_np_001",
+      "projection_id": "projection_e160af436099b1b2436b",
+      "public_field": "relative_mrna_level",
+      "public_value": "Some level of knockdown; 1.64-fold change",
+      "reason": "Supported dsRNase2 time-course optimization detail outside the frozen Gold inventory."
+    },
+    {
+      "issue_id": "paper07_np_002",
+      "projection_id": "projection_81f13d429686927f24d8",
+      "public_field": "relative_mrna_level",
+      "public_value": "Significant knockdown; 25-fold change",
+      "reason": "Supported dsRNase2 time-course optimization detail outside the frozen Gold inventory."
+    },
+    {
+      "issue_id": "paper07_np_003",
+      "projection_id": "projection_eb65b5bd62979a3322f1",
+      "public_field": "relative_mrna_level",
+      "public_value": "Significant knockdown; 5.26-fold change",
+      "reason": "Supported dsRNase2 time-course optimization detail outside the frozen Gold inventory."
+    },
+    {
+      "issue_id": "paper07_np_004",
+      "projection_id": "projection_f12f6676a358fb2df2f0",
+      "public_field": "relative_mrna_level",
+      "public_value": "Significant knockdown; 50-fold change",
+      "reason": "Supported dsRNase2 time-course optimization detail outside the frozen Gold inventory."
+    }
+  ],
+  "unsupported_prediction_facts": [
+    {
+      "issue_id": "paper07_fp_001",
+      "projection_id": "projection_42880c34ffa39b8d83c2",
+      "public_field": "rna_length",
+      "public_value": 400,
+      "reason": "The paper reports 400 bp for M. sanguinipes dsGAPDH, not for the S. gregaria GAPDH owners; this is a cross-owner propagation error."
+    },
+    {
+      "issue_id": "paper07_fp_002",
+      "projection_id": "projection_c857554c41a466b22b16",
+      "public_field": "duration",
+      "public_value": "72 h after injection",
+      "reason": "The paper reports the M. sanguinipes dose series and its efficacy, but does not state this post-injection collection time; the same unsupported timing is repeated on the other dose rows and is counted once."
+    }
+  ],
+  "projection_eligibility": {
+    "eligible": true,
+    "reason": null,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 1,
+  "strict_owner_misbindings": [
+    {
+      "projection_id": "projection_42880c34ffa39b8d83c2",
+      "public_field": "rna_length",
+      "public_value": 400,
+      "reason": "The 400-bp length belongs to the exclusive M. sanguinipes GAPDH owner, not the S. gregaria GAPDH owner."
+    }
+  ],
+  "content_summary": {
+    "source_gold_fact_count": 56,
+    "scored_gold_fact_count": 52,
+    "tp": 45,
+    "fp_unsupported": 2,
+    "fn": 7,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 4,
+    "precision": 0.9574468085106383,
+    "recall": 0.8653846153846154,
+    "f1": 0.9090909090909091
+  }
+}

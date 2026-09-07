@@ -1,0 +1,109 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 6,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 31,
+  "scored_gold_fact_count": 31,
+  "content_counts": {
+    "tp": 24,
+    "fp_unsupported": 6,
+    "fn": 7,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.8,
+    "recall": 0.7741935483870968,
+    "f1": 0.7868852459016393
+  },
+  "projection_eligibility": {
+    "unique_ineligible_context_count": 0,
+    "affected_public_rows": [],
+    "notes": "No prediction was excluded on V4 eligibility grounds; the counted errors are unsupported content and strict owner misbinding instead.",
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 8,
+  "semantic_match_override_count": 3,
+  "non_penalizing_diagnostic_count": 3,
+  "remaining_missing_gold_fact_ids": [
+    "p06_g003",
+    "p06_g018",
+    "p06_g022",
+    "p06_g023",
+    "p06_g024",
+    "p06_g025",
+    "p06_g031"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "prediction_projection_id": "projection_3fea0813fc7cfe4daecd",
+      "physical_column": "Target Pest",
+      "predicted_value": "Aceria viennensis",
+      "reason": "Unsupported genus substitution; the paper's treated species is Amphitetranychus viennensis.",
+      "projection_id": "projection_3fea0813fc7cfe4daecd",
+      "public_field": "Target Pest",
+      "public_value": "Aceria viennensis"
+    },
+    {
+      "prediction_projection_id": "projection_3fea0813fc7cfe4daecd",
+      "physical_column": "Dosage",
+      "predicted_value": "375 ng/mite",
+      "reason": "This per-mite dosage is not reported in the paper.",
+      "projection_id": "projection_3fea0813fc7cfe4daecd",
+      "public_field": "Dosage",
+      "public_value": "375 ng/mite"
+    },
+    {
+      "prediction_projection_id": "projection_385a92d51a719108a64c",
+      "physical_column": "Target Pest",
+      "predicted_value": "Aceria viennensis",
+      "reason": "Unsupported genus substitution; the paper's treated species is Amphitetranychus viennensis.",
+      "projection_id": "projection_385a92d51a719108a64c",
+      "public_field": "Target Pest",
+      "public_value": "Aceria viennensis"
+    },
+    {
+      "prediction_projection_id": "projection_385a92d51a719108a64c",
+      "physical_column": "Dosage",
+      "predicted_value": "3.2 ng/mite",
+      "reason": "This per-mite dosage is not reported in the paper.",
+      "projection_id": "projection_385a92d51a719108a64c",
+      "public_field": "Dosage",
+      "public_value": "3.2 ng/mite"
+    },
+    {
+      "prediction_projection_id": "projection_ba4fa723dbc4fd2c2eb7",
+      "physical_column": "Phenotypic Result",
+      "predicted_value": "Reduced fecundity; higher mortality",
+      "reason": "The paper supports strong Belle fecundity reduction but not a higher-mortality claim for Belle.",
+      "projection_id": "projection_ba4fa723dbc4fd2c2eb7",
+      "public_field": "Phenotypic Result",
+      "public_value": "Reduced fecundity; higher mortality"
+    },
+    {
+      "prediction_projection_id": "projection_86f1dce663c248fdfdcc",
+      "physical_column": "Phenotypic Result",
+      "predicted_value": "Higher mortality (65.99%); lower fecundity",
+      "reason": "The paper supports CBP mortality, but the predicted lower-fecundity claim contradicts the reported increased fecundity.",
+      "projection_id": "projection_86f1dce663c248fdfdcc",
+      "public_field": "Phenotypic Result",
+      "public_value": "Higher mortality (65.99%); lower fecundity"
+    }
+  ],
+  "limits": [
+    "One frozen paper-06 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

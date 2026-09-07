@@ -1,0 +1,308 @@
+{
+  "schema_version": "real-user-review-v2",
+  "generated_at": "2026-07-29",
+  "review_basis": {
+    "scoring_standard": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/real_user_gold_standard.md",
+    "database_source": "current PostgreSQL rnai_prod snapshot",
+    "answer_scope": "final user-visible markdown plus visible data_results",
+    "runner_contract_is_not_answer_score": true,
+    "score_values": [0, 0.25, 0.5, 0.75, 1],
+    "usable_threshold": 0.5,
+    "strict_threshold": 0.75,
+    "fully_correct_threshold": 1
+  },
+  "run_integrity": {
+    "expected_cases": 21,
+    "observed_cases": 21,
+    "unique_cases": 21,
+    "natural_language_cases": 10,
+    "diagnostic_challenge_cases": 11,
+    "technical_failures": 0,
+    "runner_contract_passes": 19,
+    "runner_contract_failures": [
+      "V16-A-002",
+      "V16-E-002"
+    ],
+    "checkpoint_note": "The first natural-language controller stopped after preserving two cases. The official run resumed from that checkpoint, retained those two results, and persisted one official result for each of the remaining eight cases. Unpersisted requests from the interrupted controller are excluded from scoring.",
+    "deterministic_validation": "489 tests passed; 43 subtests passed",
+    "runtime_executable": true
+  },
+  "summary": {
+    "previous_21": {
+      "mean_user_score": 0.0476,
+      "usable_success": "0/21",
+      "strict_success": "0/21",
+      "fully_correct": "0/21"
+    },
+    "current_21": {
+      "mean_user_score": 0.4881,
+      "mean_score_change": 0.4405,
+      "usable_success": "12/21",
+      "usable_success_rate": 0.5714,
+      "strict_success": "8/21",
+      "strict_success_rate": 0.381,
+      "fully_correct": "6/21",
+      "fully_correct_rate": 0.2857,
+      "mean_wall_seconds": 59.21,
+      "median_wall_seconds": 53.71
+    },
+    "natural_language_10": {
+      "mean_user_score": 0.6,
+      "usable_success": "7/10",
+      "strict_success": "4/10",
+      "fully_correct": "4/10",
+      "mean_wall_seconds": 53.09,
+      "median_wall_seconds": 48.9
+    },
+    "diagnostic_challenge_11": {
+      "mean_user_score": 0.3864,
+      "usable_success": "5/11",
+      "strict_success": "4/11",
+      "fully_correct": "2/11",
+      "mean_wall_seconds": 64.78,
+      "median_wall_seconds": 62.43
+    },
+    "by_category": {
+      "aggregate": {"n": 2, "mean_user_score": 1.0, "strict_success": 2, "fully_correct": 2},
+      "concept": {"n": 1, "mean_user_score": 0.0, "strict_success": 0, "fully_correct": 0},
+      "cross_table": {"n": 3, "mean_user_score": 0.4167, "strict_success": 1, "fully_correct": 0},
+      "normalization": {"n": 2, "mean_user_score": 0.25, "strict_success": 0, "fully_correct": 0},
+      "simple_multitask": {"n": 2, "mean_user_score": 0.5, "strict_success": 0, "fully_correct": 0},
+      "single_entity": {"n": 6, "mean_user_score": 0.125, "strict_success": 0, "fully_correct": 0},
+      "single_field": {"n": 5, "mean_user_score": 0.95, "strict_success": 5, "fully_correct": 4}
+    }
+  },
+  "reviewed_cases": [
+    {
+      "suite": "natural_language",
+      "case_id": "V16-C-004",
+      "category": "aggregate",
+      "score": 1.0,
+      "usable": true,
+      "strict": true,
+      "fully_correct": true,
+      "reason": "The answer reports the PostgreSQL-backed canonical-index ranking and Top 10 counts. Snf7/SNF7 variants are merged before aggregation, producing Snf7=73.",
+      "error_tags": []
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-D-003",
+      "category": "single_field",
+      "score": 1.0,
+      "usable": true,
+      "strict": true,
+      "fully_correct": true,
+      "reason": "The answer reports the correct total of 7 and the visible result table contains all seven Notes matches and their evidence text.",
+      "error_tags": ["duplicate_visible_projection"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-D-007",
+      "category": "single_field",
+      "score": 1.0,
+      "usable": true,
+      "strict": true,
+      "fully_correct": true,
+      "reason": "The answer reports the current normalized-token PostgreSQL total of 1154, labels records as examples, and exposes 20 matching Phenotypic Result rows.",
+      "error_tags": ["duplicate_visible_projection"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-D-012",
+      "category": "single_field",
+      "score": 1.0,
+      "usable": true,
+      "strict": true,
+      "fully_correct": true,
+      "reason": "The answer distinguishes the total of 255 from the 20-row page, while the visible table supplies dosage descriptions such as '300 ng per larva'.",
+      "error_tags": ["duplicate_visible_projection"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-E-002",
+      "category": "single_entity",
+      "score": 0.25,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The response returns Plutella records, but the requested knockdown percentages are replaced by categorical Knockdown Efficiency values (Low/Medium/High).",
+      "error_tags": ["wrong_field_binding", "percentage_as_category", "missing_requested_values"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-NL-E-001",
+      "category": "single_entity",
+      "score": 0.0,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "It falsely reports no results. PostgreSQL contains four Tuta absoluta LC50 matches: two in Phenotypic Result and two in Notes.",
+      "error_tags": ["false_empty_result", "source_set_narrowed_to_dosage"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-NL-E-002",
+      "category": "single_entity",
+      "score": 0.5,
+      "usable": true,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "A visible page contains many relevant mortality-percentage records, but the request was split into separate searches and the answer gives two incompatible totals (1154 and 3710) instead of the required intersection.",
+      "error_tags": ["conjunctive_requirement_split", "irrelevant_extra_records", "conflicting_totals"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-NL-M-001",
+      "category": "simple_multitask",
+      "score": 0.5,
+      "usable": true,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The HIGS concept explanation is correct. The database half gives numeric effects but does not identify the HIGS records or retain enough context to answer 'which records'.",
+      "error_tags": ["record_identity_omitted", "effect_context_lost"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-NL-N-010",
+      "category": "normalization",
+      "score": 0.25,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The gene search finds 73 family candidates, including 43 positive PostgreSQL values totaling 90 records, but value_from_evidence.limit=10 truncates execution to the first ten values and produces the incorrect full-family count 51.",
+      "error_tags": ["dependency_projection_truncated", "family_count_incomplete", "incorrect_total"]
+    },
+    {
+      "suite": "natural_language",
+      "case_id": "V16-NL-X-002",
+      "category": "cross_table",
+      "score": 0.5,
+      "usable": true,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "Both distributions and counts are correct, but the answer loses the SIGS/HIGS source identities and explicitly presents them as unnamed sets.",
+      "error_tags": ["source_identity_lost", "comparison_labels_missing"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-A-002",
+      "category": "concept",
+      "score": 0.0,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The system honors the no-database constraint but emits an empty clarification instead of defining LC50.",
+      "error_tags": ["concept_route_failure", "empty_clarification"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-M-003",
+      "category": "simple_multitask",
+      "score": 0.5,
+      "usable": true,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The concept half is correct. The database half falsely reports no evidence because Planner searches only Relative mRNA Level and Phenotypic Result with the literal query 'off-target OR specificity'; PostgreSQL has relevant Notes and Reference matches.",
+      "error_tags": ["wrong_source_set", "boolean_query_literalized", "false_empty_result"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-N-010",
+      "category": "normalization",
+      "score": 0.25,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "Although the candidate search now expands the family, the dependent count still consumes only the first ten of 73 candidates and reports 51 rather than the complete 90-record family count.",
+      "error_tags": ["dependency_projection_truncated", "family_count_incomplete", "incorrect_total"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-E-002",
+      "category": "single_entity",
+      "score": 0.0,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "Only entity-binding evidence is produced; no answer evidence is planned, so the final response is an unsupported insufficiency message.",
+      "error_tags": ["answer_intent_missing", "binding_only", "false_insufficient"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-E-003",
+      "category": "single_entity",
+      "score": 0.0,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The final output is an empty clarification and does not return or group vATPase effects by metric.",
+      "error_tags": ["empty_clarification", "metric_grouping_not_planned"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-E-004",
+      "category": "single_entity",
+      "score": 0.0,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "Instead of a low-confidence raw-record fallback for parse failures, the response emits five unrelated parsed numbers without record context or confidence labels.",
+      "error_tags": ["fallback_semantics_ignored", "record_context_lost", "confidence_missing"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-F-005",
+      "category": "single_field",
+      "score": 1.0,
+      "usable": true,
+      "strict": true,
+      "fully_correct": true,
+      "reason": "The answer reports the total of 1154, explicitly labels the visible 20 rows as the first page, and supplies matching Phenotypic Result evidence.",
+      "error_tags": []
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-F-007",
+      "category": "single_field",
+      "score": 0.75,
+      "usable": true,
+      "strict": true,
+      "fully_correct": false,
+      "reason": "The correct total of 255 and visible matching dosage rows are returned, but Planner splits the page/total wording into two overlapping retrievals and reports a 200-row page plus a 1-row page.",
+      "error_tags": ["task_over_split", "overlapping_pages", "duplicate_visible_projection"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-A-003",
+      "category": "aggregate",
+      "score": 1.0,
+      "usable": true,
+      "strict": true,
+      "fully_correct": true,
+      "reason": "The answer correctly filters Plutella xylostella before splitting multi-label Gene Type values and matches the independently rerun PostgreSQL distribution.",
+      "error_tags": []
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-X-002",
+      "category": "cross_table",
+      "score": 0.75,
+      "usable": true,
+      "strict": true,
+      "fully_correct": false,
+      "reason": "SIGS and HIGS are correctly labelled and their percentages match PostgreSQL. The answer adds unnecessary uncertainty about whether a common missing-value rule was applied, rather than stating the shared rule clearly.",
+      "error_tags": ["missing_rule_explanation_ambiguous"]
+    },
+    {
+      "suite": "diagnostic_challenge",
+      "case_id": "V16-DG-X-003",
+      "category": "cross_table",
+      "score": 0.0,
+      "usable": false,
+      "strict": false,
+      "fully_correct": false,
+      "reason": "The two distributions are computed correctly but assigned to the wrong sources. PostgreSQL shows SIGS starts with Cellular function 20.0% and Metabolism 13.7%, while MIGS starts with Metabolism 19.4% and Cellular function 16.0%; the final answer reverses them and therefore reverses its comparison conclusions.",
+      "error_tags": ["source_identity_swapped", "comparison_conclusion_wrong"]
+    }
+  ]
+}

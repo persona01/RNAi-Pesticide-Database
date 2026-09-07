@@ -3,11 +3,22 @@ from __future__ import annotations
 import time
 from typing import Callable
 
+from pydantic import ValidationError
+
 from database import get_timed_db, rows_to_dicts
+from services.data_exposure_policy import safe_error_message
 
 from .catalog import V16EvidenceCatalog
-from .contracts import EvidenceCoverage, EvidenceItem, EvidenceLineage, ToolCall
-from .gate import requested_concepts
+from .contracts import (
+    EvidenceCoverage,
+    EvidenceItem,
+    EvidenceLineage,
+    SemanticProvenance,
+    ToolCall,
+    validate_tool_facts,
+)
+from .evidence_usage import EvidenceRole, default_evidence_role
+from .tool_specs import TOOL_SPEC_REGISTRY
 from .resource_budget import RESOURCE_BUDGET
 from .value_tools import ValueTools
 from .db_tools import DatabaseTools
@@ -34,13 +45,38 @@ class V16ToolExecutor:
                 conn.close()
 
     def execute(self, call: ToolCall, *, round_number: int, evidence_id: str) -> EvidenceItem:
+        return self.execute_many(
+            call, round_number=round_number, evidence_id=evidence_id
+        )[0]
+
+    def execute_many(
+        self,
+        call: ToolCall,
+        *,
+        round_number: int,
+        evidence_id: str,
+        evidence_role: EvidenceRole | None = None,
+        semantic_provenance: SemanticProvenance | None = None,
+    ) -> tuple[EvidenceItem, ...]:
         started = time.perf_counter()
         params = call.validated_params()
-        concepts = requested_concepts(params.model_dump(mode="json"))
-        tables = self.catalog.execution_tables(concepts, params.table_group)
+        params_json = params.model_dump(mode="json")
+        concepts = set(
+            TOOL_SPEC_REGISTRY.bound_field_concepts(call.tool, params_json)
+        ) or {"id"}
+        if call.tool == "text_field_search":
+            search_concepts = set(params.search_fields)
+            tables = self.catalog.text_execution_tables(
+                search_concepts,
+                concepts - search_concepts,
+                params.table_group,
+            )
+        else:
+            tables = self.catalog.execution_tables(concepts, params.table_group)
         lineage = EvidenceLineage(
             task_id=call.task_id, tool_call_id=call.id,
             source_evidence_ids=tuple(self._source_ids(params.model_dump(mode="json"))),
+            semantic_provenance=semantic_provenance,
         )
         try:
             with RESOURCE_BUDGET.acquire("tool"):
@@ -49,27 +85,41 @@ class V16ToolExecutor:
                     if call.tool in VALUE_TOOLS
                     else self.db_tools.execute(call.tool, params, tables)
                 )
-            empty = self._empty(facts)
-            return EvidenceItem(
+                facts = validate_tool_facts(call.tool, facts)
+            kind, status = self._evidence_state(facts)
+            role = evidence_role or default_evidence_role(call)
+            item = EvidenceItem(
                 id=evidence_id, round=round_number,
-                kind="empty_evidence" if empty else "content_evidence",
-                evidence_role="binding_evidence" if call.tool in VALUE_TOOLS else "answer_evidence",
-                status="empty" if empty else "ok", tool=call.tool,
+                kind=kind,
+                evidence_role=role,
+                status=status, tool=call.tool,
                 source_params=params.model_dump(mode="json"),
                 summary=f"{call.tool} returned {self._count(facts)} evidence item(s).",
                 facts=facts, coverage=EvidenceCoverage(executed_tables=tables), lineage=lineage,
                 elapsed_ms=round((time.perf_counter() - started) * 1000, 2),
             )
-        except Exception as exc:
-            return EvidenceItem(
+            return (item,)
+        except ValidationError as exc:
+            return (EvidenceItem(
                 id=evidence_id, round=round_number, kind="tool_error_evidence", status="failed",
                 evidence_role="rejected_evidence",
                 tool=call.tool, source_params=params.model_dump(mode="json"),
-                summary=f"{call.tool} failed: {str(exc)[:240]}", facts={},
+                summary=f"{call.tool} returned evidence that violated its output contract.",
+                facts={"contract_errors": len(exc.errors())},
+                coverage=EvidenceCoverage(executed_tables=tables), lineage=lineage,
+                reason_code="tool_contract_violation",
+                elapsed_ms=round((time.perf_counter() - started) * 1000, 2),
+            ),)
+        except Exception as exc:
+            return (EvidenceItem(
+                id=evidence_id, round=round_number, kind="tool_error_evidence", status="failed",
+                evidence_role="rejected_evidence",
+                tool=call.tool, source_params=params.model_dump(mode="json"),
+                summary=f"{call.tool} failed: {safe_error_message(exc, 'Tool execution failed.')[:240]}", facts={},
                 coverage=EvidenceCoverage(executed_tables=tables), lineage=lineage,
                 reason_code="tool_execution_failure",
                 elapsed_ms=round((time.perf_counter() - started) * 1000, 2),
-            )
+            ),)
 
     @staticmethod
     def gate_rejection(call, result, *, round_number, evidence_id):
@@ -78,7 +128,10 @@ class V16ToolExecutor:
             evidence_role="rejected_evidence",
             tool=call.tool, source_params=call.params,
             summary=f"{call.tool} rejected by gate: {result.reason_code}",
-            facts={"offending_path": result.offending_path},
+            facts={
+                "offending_path": result.offending_path,
+                "gate_decision": result.decision,
+            },
             lineage=EvidenceLineage(task_id=call.task_id, tool_call_id=call.id),
             reason_code=str(result.reason_code or ""),
         )
@@ -114,12 +167,25 @@ class V16ToolExecutor:
         return V16ToolExecutor._count(facts) == 0
 
     @staticmethod
+    def _evidence_state(facts):
+        if "returned_count" in facts and "total_count" in facts:
+            returned_count = int(facts["returned_count"])
+            total_count = int(facts["total_count"])
+            if total_count == 0:
+                return "empty_evidence", "empty"
+            if returned_count == 0:
+                return "content_evidence", "page_out_of_range"
+        if V16ToolExecutor._empty(facts):
+            return "empty_evidence", "empty"
+        return "content_evidence", "ok"
+
+    @staticmethod
     def _count(facts):
         for key in ("row_count", "total", "count"):
             if key in facts:
                 return int(facts[key])
         for key in (
-            "rows", "candidates", "ranked_items", "distribution_items", "pairs",
+            "rows", "candidates", "ranked_items", "distribution_items", "pairs", "tuple_items",
             "comparisons", "fields", "effect_records", "raw_effect_records",
         ):
             if facts.get(key):

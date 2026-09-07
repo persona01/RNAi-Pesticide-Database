@@ -182,11 +182,15 @@ def build_gc_len_heatmap_summary(records: list[dict]) -> dict:
         if gc_value:
             gc_numeric = _parse_numeric_value(gc_value)
             if gc_numeric is None:
-                gc_other_points.append((gc_value, efficiency))
-                gc_labels_set.add(gc_value)
-            else:
+                # GC Content is a percentage axis; non-numeric labels would
+                # pollute the heatmap x-axis and cannot be ordered reliably.
+                pass
+            elif 0 <= gc_numeric <= 100:
                 gc_numeric_values.append(gc_numeric)
                 gc_numeric_points.append((gc_numeric, efficiency))
+            else:
+                # Invalid GC percentages are excluded from the GC heatmap.
+                pass
             efficiency_labels_set.add(efficiency)
         if len_value:
             len_numeric = _parse_numeric_value(len_value)

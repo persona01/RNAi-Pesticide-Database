@@ -16,8 +16,7 @@ Updated: 2026-06-13
   - `backend/services/ai_indexes/`
   - `backend/services/contracts/`
   - `backend/services/v16/`
-  - `backend/scripts/run_ai_assistant_evidence_v16.py`
-  - `backend/scripts/run_ai_assistant_evidence_v16_smoke.py`
+  - `test/scripts/run_ai_assistant_evidence_v16.py`
 - AI article search files: `backend/services/ai_article_search_*`, worker scripts, and queue/database helpers.
 - Maintenance and diagnostic scripts that do not import removed V14/V15 assistant modules.
 

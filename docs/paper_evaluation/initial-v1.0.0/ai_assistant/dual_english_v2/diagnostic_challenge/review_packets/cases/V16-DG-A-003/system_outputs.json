@@ -1,0 +1,646 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-A-003",
+      "run_key": "V16-DG-A-003",
+      "group": "diagnostic aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "insufficient",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [
+        "planner"
+      ],
+      "compiler_rejections": [],
+      "gate_rejections": [
+        {
+          "tool": "planner",
+          "reason_code": "premature_clarification",
+          "offending_path": "clarification"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+          "terminal": "insufficient",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [
+            "planner"
+          ],
+          "compiler_rejections": [],
+          "gate_rejections": [
+            {
+              "tool": "planner",
+              "reason_code": "premature_clarification",
+              "offending_path": "clarification"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 12681.4,
+            "route_ms": 0.06,
+            "planner_ms": 10594.15,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 10594.62,
+            "planner_input_chars": 873,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 218,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 213,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 10587.97,
+            "llm_input_chars": 12745,
+            "llm_output_chars": 757
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "483ab5d1-83a8-4693-b53d-b18723f74a22",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "insufficient",
+              "confidence": "low",
+              "limitations": [
+                "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                "no_answer_evidence",
+                "no_accepted_answer_evidence"
+              ],
+              "tables": [],
+              "workflow": {
+                "request_id": "483ab5d1-83a8-4693-b53d-b18723f74a22",
+                "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                "terminal": "insufficient",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                    "goal": "answer with database evidence",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-A-003:e1",
+                    "round": 1,
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "planner",
+                    "source_params": {},
+                    "summary": "planner rejected before execution: premature_clarification",
+                    "facts": {
+                      "offending_path": "clarification",
+                      "diagnostics": {
+                        "question": "Could you clarify what distribution you want to calculate for Plutella xylostella? Are you interested in the distribution of gene_type values (after splitting m"
+                      },
+                      "tool_intent_id": "session:v16-V16-DG-A-003:e1"
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "session:v16-V16-DG-A-003:e1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "premature_clarification",
+                    "elapsed_ms": 0.0
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                  ]
+                },
+                "answer": {
+                  "answer": "The available database evidence is insufficient for a fully supported answer.",
+                  "claims": [],
+                  "limitations": [
+                    "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                    "no_answer_evidence",
+                    "no_accepted_answer_evidence"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [],
+                      "tool_intents": [],
+                      "clarification": {
+                        "needed": true,
+                        "question": "Could you clarify what distribution you want to calculate for Plutella xylostella? Are you interested in the distribution of gene_type values (after splitting multi-label entries) or some other field? Additionally, do you mean splitting gene_type values that may contain multiple labels separated by a delimiter?",
+                        "reason_code": "ambiguous_goal",
+                        "options": [
+                          {
+                            "label": "Gene type distribution",
+                            "value": "distribution of gene_type"
+                          },
+                          {
+                            "label": "Knockdown efficiency distribution",
+                            "value": "distribution of knockdown_efficiency"
+                          },
+                          {
+                            "label": "Phenotypic result distribution",
+                            "value": "distribution of phenotypic_result"
+                          }
+                        ]
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [],
+                      "tool_intents": [],
+                      "clarification": {
+                        "needed": true,
+                        "question": "Could you clarify what distribution you want to calculate for Plutella xylostella? Are you interested in the distribution of gene_type values (after splitting multi-label entries) or some other field? Additionally, do you mean splitting gene_type values that may contain multiple labels separated by a delimiter?",
+                        "reason_code": "ambiguous_goal",
+                        "options": [
+                          {
+                            "label": "Gene type distribution",
+                            "value": "distribution of gene_type"
+                          },
+                          {
+                            "label": "Knockdown efficiency distribution",
+                            "value": "distribution of knockdown_efficiency"
+                          },
+                          {
+                            "label": "Phenotypic result distribution",
+                            "value": "distribution of phenotypic_result"
+                          }
+                        ]
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [],
+                    "compiled_tool_calls": [],
+                    "compiler_results": [],
+                    "gate_results": [],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-A-003:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [],
+                          "missing_question_parts": [
+                            "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                      ]
+                    },
+                    "planner_ms": 10594.15,
+                    "tool_ms": 0.0,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 873,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.06,
+                  "planner_ms": 10594.15,
+                  "gate_ms": 0.0,
+                  "tool_ms": 0.0,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 10594.62,
+                  "planner_input_chars": 873,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 218,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 213,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 10587.97,
+                  "llm_input_chars": 12745,
+                  "llm_output_chars": 757
+                },
+                "stop_reason": "no_accepted_answer_evidence_pre_composer",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-A-003",
+                  "next_evidence_number": 2,
+                  "last_question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                      "goal": "answer with database evidence",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The available database evidence is insufficient for a fully supported answer.",
+            "markdown": "The available database evidence is insufficient for a fully supported answer.",
+            "followup_questions": [
+              "Can you show the supporting database records for Split multi-label gene types before calculating the Plutella xylostella distribution?",
+              "Can you narrow this to a more specific database filter for Split multi-label gene types before calculating the Plutella xylostella distribution?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 12681.45,
+        "route_ms": 0.06,
+        "planner_ms": 10594.15,
+        "gate_ms": 0.0,
+        "tool_ms": 0.0,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 10594.62,
+        "planner_input_chars": 873,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 218,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 213,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 10587.97,
+        "llm_input_chars": 12745,
+        "llm_output_chars": 757
+      },
+      "event_count": 15,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "483ab5d1-83a8-4693-b53d-b18723f74a22",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "insufficient",
+          "confidence": "low",
+          "limitations": [
+            "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+            "no_answer_evidence",
+            "no_accepted_answer_evidence"
+          ],
+          "tables": [],
+          "workflow": {
+            "request_id": "483ab5d1-83a8-4693-b53d-b18723f74a22",
+            "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+            "terminal": "insufficient",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                "goal": "answer with database evidence",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-A-003:e1",
+                "round": 1,
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "planner",
+                "source_params": {},
+                "summary": "planner rejected before execution: premature_clarification",
+                "facts": {
+                  "offending_path": "clarification",
+                  "diagnostics": {
+                    "question": "Could you clarify what distribution you want to calculate for Plutella xylostella? Are you interested in the distribution of gene_type values (after splitting m"
+                  },
+                  "tool_intent_id": "session:v16-V16-DG-A-003:e1"
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "session:v16-V16-DG-A-003:e1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "premature_clarification",
+                "elapsed_ms": 0.0
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [],
+                  "missing_question_parts": [
+                    "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "Split multi-label gene types before calculating the Plutella xylostella distribution."
+              ]
+            },
+            "answer": {
+              "answer": "The available database evidence is insufficient for a fully supported answer.",
+              "claims": [],
+              "limitations": [
+                "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                "no_answer_evidence",
+                "no_accepted_answer_evidence"
+              ],
+              "confidence": "low",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [],
+                  "tool_intents": [],
+                  "clarification": {
+                    "needed": true,
+                    "question": "Could you clarify what distribution you want to calculate for Plutella xylostella? Are you interested in the distribution of gene_type values (after splitting multi-label entries) or some other field? Additionally, do you mean splitting gene_type values that may contain multiple labels separated by a delimiter?",
+                    "reason_code": "ambiguous_goal",
+                    "options": [
+                      {
+                        "label": "Gene type distribution",
+                        "value": "distribution of gene_type"
+                      },
+                      {
+                        "label": "Knockdown efficiency distribution",
+                        "value": "distribution of knockdown_efficiency"
+                      },
+                      {
+                        "label": "Phenotypic result distribution",
+                        "value": "distribution of phenotypic_result"
+                      }
+                    ]
+                  }
+                },
+                "planner_output": {
+                  "tasks": [],
+                  "tool_intents": [],
+                  "clarification": {
+                    "needed": true,
+                    "question": "Could you clarify what distribution you want to calculate for Plutella xylostella? Are you interested in the distribution of gene_type values (after splitting multi-label entries) or some other field? Additionally, do you mean splitting gene_type values that may contain multiple labels separated by a delimiter?",
+                    "reason_code": "ambiguous_goal",
+                    "options": [
+                      {
+                        "label": "Gene type distribution",
+                        "value": "distribution of gene_type"
+                      },
+                      {
+                        "label": "Knockdown efficiency distribution",
+                        "value": "distribution of knockdown_efficiency"
+                      },
+                      {
+                        "label": "Phenotypic result distribution",
+                        "value": "distribution of phenotypic_result"
+                      }
+                    ]
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [],
+                "compiled_tool_calls": [],
+                "compiler_results": [],
+                "gate_results": [],
+                "evidence_ids": [
+                  "session:v16-V16-DG-A-003:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Split multi-label gene types before calculating the Plutella xylostella distribution."
+                  ]
+                },
+                "planner_ms": 10594.15,
+                "tool_ms": 0.0,
+                "judge_ms": 0.0,
+                "planner_input_chars": 873,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.06,
+              "planner_ms": 10594.15,
+              "gate_ms": 0.0,
+              "tool_ms": 0.0,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 10594.62,
+              "planner_input_chars": 873,
+              "judge_input_chars": 0,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 218,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 213,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 10587.97,
+              "llm_input_chars": 12745,
+              "llm_output_chars": 757
+            },
+            "stop_reason": "no_accepted_answer_evidence_pre_composer",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-A-003",
+              "next_evidence_number": 2,
+              "last_question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+                  "goal": "answer with database evidence",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Split multi-label gene types before calculating the Plutella xylostella distribution."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The available database evidence is insufficient for a fully supported answer.",
+        "markdown": "The available database evidence is insufficient for a fully supported answer.",
+        "followup_questions": [
+          "Can you show the supporting database records for Split multi-label gene types before calculating the Plutella xylostella distribution?",
+          "Can you narrow this to a more specific database filter for Split multi-label gene types before calculating the Plutella xylostella distribution?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "answer": "In the context of RNAi research or genomic data processing, “multi-label gene types” typically mean genes that are annotated with more than one functional category or class (e.g., both “transcription factor” and “kinase”). To calculate a meaningful distribution (such as the proportion of each gene type in the *Plutella xylostella* genome), you would need to split these multi‑label entries into separate, single‑label records. This ensures that each functional category is counted independently and avoids conflating the contributions of multi‑annotation genes.\n\nThe actual “distribution” you are after—whether it’s the frequency of gene types, expression levels, or any other metric for *Plutella xylostella*—cannot be computed or retrieved from my side because I do not have access to the project database, annotation files, or any specific data on this species. I can only explain the conceptual step: splitting multi‑label gene types is a necessary preprocessing step to produce a clean, single‑label dataset before distribution analysis.\n\nIf you need the numerical distribution, you would need to query the relevant database or run the analysis using the appropriate annotation files (e.g., GFF/GTF with multiple gene feature types) after splitting the multi‑label entries.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 6404,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

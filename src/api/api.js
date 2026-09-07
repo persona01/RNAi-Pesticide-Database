@@ -5,8 +5,15 @@ export const api = axios.create({
     timeout: 15000,
 })
 
-const DOWNLOAD_TIMEOUT = 120000
+export const downloadsEnabled = true
+
 const HEATMAP_TIMEOUT = 60000
+
+const normalizeApiSortOrder = (sortOrder) => {
+    if (sortOrder === 'ascend' || sortOrder === 'asc') return 'asc'
+    if (sortOrder === 'descend' || sortOrder === 'desc') return 'desc'
+    return ''
+}
 
 export async function fetchTableData(table, { page = 1, perPage = 20, q = '', column = '', searchColumns = [], sortBy = '', sortOrder = '', filters = {}, fields = [] } = {}) {
     const res = await api.get(`/${table}`, {
@@ -17,7 +24,7 @@ export async function fetchTableData(table, { page = 1, perPage = 20, q = '', co
             column,
             search_columns: Array.isArray(searchColumns) && searchColumns.length ? searchColumns.join(',') : undefined,
             sort_by: sortBy,
-            sort_order: sortOrder,
+            sort_order: normalizeApiSortOrder(sortOrder),
             filters: JSON.stringify(filters || {}),
             fields: Array.isArray(fields) && fields.length ? fields.join(',') : undefined,
         },
@@ -110,46 +117,47 @@ export async function runBlastn(params) {
     return res.data
 }
 
+const buildDownloadUrl = (path, params = {}) => {
+    const searchParams = new URLSearchParams()
 
-export async function downloadFullDatabase() {
-    const response = await api.get('/download/all', {
-        responseType: 'blob',
-        timeout: DOWNLOAD_TIMEOUT,
-    })
+    for (const [key, value] of Object.entries(params)) {
+        if (value === undefined || value === null || value === '') continue
+        searchParams.set(key, String(value))
+    }
 
-    const url = window.URL.createObjectURL(new Blob([response.data]))
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', 'RNAi_Database_Full_Export.zip')
-    document.body.appendChild(link)
-    link.click()
-
-    document.body.removeChild(link)
-    window.URL.revokeObjectURL(url)
+    const queryString = searchParams.toString()
+    return queryString ? `/api/download/${path}?${queryString}` : `/api/download/${path}`
 }
 
-export async function downloadTableData(table, format, { q = '', column = '', sortBy = '', sortOrder = '', filters = {} } = {}) {
-    const response = await api.get(`/download/${table}/${format}`, {
-        params: {
-            q,
-            column,
-            sort_by: sortBy,
-            sort_order: sortOrder,
-            filters: JSON.stringify(filters || {}),
-        },
-        responseType: 'blob',
-        timeout: DOWNLOAD_TIMEOUT,
-    })
+const triggerBrowserDownload = (url) => {
+    if (typeof document === 'undefined') {
+        return url
+    }
 
-    const url = window.URL.createObjectURL(new Blob([response.data]))
     const link = document.createElement('a')
     link.href = url
-    link.setAttribute('download', `${table}_data.${format}`)
+    link.rel = 'noopener'
+    link.style.display = 'none'
     document.body.appendChild(link)
     link.click()
-
     document.body.removeChild(link)
-    window.URL.revokeObjectURL(url)
+    return url
+}
+
+
+export function downloadFullDatabase() {
+    return triggerBrowserDownload(buildDownloadUrl('all'))
+}
+
+export function downloadTableData(table, format, { q = '', column = '', sortBy = '', sortOrder = '', filters = {} } = {}) {
+    const url = buildDownloadUrl(`${encodeURIComponent(table)}/${encodeURIComponent(format)}`, {
+        q,
+        column,
+        sort_by: sortBy,
+        sort_order: normalizeApiSortOrder(sortOrder),
+        filters: JSON.stringify(filters || {}),
+    })
+    return triggerBrowserDownload(url)
 }
 
 

@@ -1,0 +1,162 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "Here are 10 example records for Plutella xylostella target genes, covering multiple RNAi categories: RNAi_SIGS entries (RNAI_SIGS_00001, RNAI_SIGS_01229, RNAI_SIGS_00002), HIGS entries (RNAI_HIGS_00032, RNAI_HIGS_00033), MIGS entries (RP_ID: MIGS-40, RP_ID: MIGS-56), VIGS entry (RNAI_VIGS_00078), and Others entries (RNAI_OTHERS_00002, RNAI_OTHERS_00031).",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-008:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella"
+          },
+          "summary": "entity_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella",
+            "candidates": [
+              {
+                "value": "Plutella xylostella",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Plutella xylostella",
+                "field_concept": "target_pest",
+                "count": 183
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.8
+        },
+        {
+          "id": "session:v16-V16-C-008:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "rows_by_filters",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value": "Plutella xylostella",
+                "value_origin": "session:v16-V16-C-008:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-C-008:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 10,
+            "field_concepts": []
+          },
+          "summary": "rows_by_filters returned 10 evidence item(s).",
+          "facts": {
+            "rows": [
+              {
+                "id": "RNAI_SIGS_00001",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00032",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-40",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_VIGS_00078",
+                "target_pest": "Plutella xylostella",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00002",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01229",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00033",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-56",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_OTHERS_00031",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00002",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              }
+            ],
+            "row_count": 10
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent2",
+            "source_evidence_ids": [
+              "session:v16-V16-C-008:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 5.45
+        }
+      ],
+      "latency_ms": 23769.37
+    },
+    "no_tool": {
+      "answer": "I cannot access or retrieve specific records from the project database, so I am unable to show example records for Plutella xylostella target genes. If you have general conceptual questions about RNAi target genes in this species (such as common gene families or typical selection criteria), I can help with that, but I cannot provide any database-specific examples, counts, or verifications.",
+      "latency_ms": 4633
+    }
+  }
+}

@@ -1,0 +1,2702 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-N-005",
+      "run_key": "V16-NL-N-005",
+      "group": "natural normalization",
+      "question": "Which target genes are recorded for the South American tomato moth?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Which target genes are recorded for the South American tomato moth?",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 29713.13,
+            "route_ms": 0.12,
+            "planner_ms": 11987.85,
+            "gate_ms": 87.62,
+            "tool_ms": 383.08,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 5255.29,
+            "total_ms": 27571.21,
+            "planner_input_chars": 855,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4594,
+            "planner_input_est_tokens": 213,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1148,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 4174,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 27081.82,
+            "llm_input_chars": 21703,
+            "llm_output_chars": 2750
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "b92afd2c-b0b9-4988-9311-f63369474b9e",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "medium",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "b92afd2c-b0b9-4988-9311-f63369474b9e",
+                "question": "Which target genes are recorded for the South American tomato moth?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "Which target genes are recorded for the South American tomato moth?",
+                    "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "South American tomato moth"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 50,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-005:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-N-005:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "South American tomato moth"
+                    },
+                    "summary": "entity_value_search returned 11 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "South American tomato moth",
+                      "candidates": [
+                        {
+                          "value": "Tuta absoluta",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "South American Tomato Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Acrolepiopsis sapporensis",
+                          "confidence": 0.9292,
+                          "source": "entity_index",
+                          "matched_alias": "Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Grapholita molesta",
+                          "confidence": 0.9292,
+                          "source": "entity_index",
+                          "matched_alias": "Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Grapholitha molesta",
+                          "confidence": 0.9292,
+                          "source": "entity_index",
+                          "matched_alias": "Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Hyphantria cunea",
+                          "confidence": 0.5667,
+                          "source": "entity_index",
+                          "matched_alias": "American White Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Diatraea saccharalis",
+                          "confidence": 0.5174,
+                          "source": "entity_index",
+                          "matched_alias": "Sugarcane borer moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa armigera",
+                          "confidence": 0.5064,
+                          "source": "entity_index",
+                          "matched_alias": "African Bollworm Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Lygus lineolaris",
+                          "confidence": 0.4817,
+                          "source": "entity_index",
+                          "matched_alias": "North American Tarnished Plant Bug",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Diabrotica undecimpunctata",
+                          "confidence": 0.4604,
+                          "source": "entity_index",
+                          "matched_alias": "Southern Corn Rootworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Diabrotica undecimpunctata howardi",
+                          "confidence": 0.4604,
+                          "source": "entity_index",
+                          "matched_alias": "Southern Corn Rootworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Phthorimaea operculella",
+                          "confidence": 0.4595,
+                          "source": "entity_index",
+                          "matched_alias": "Potato Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 365.14
+                  },
+                  {
+                    "id": "session:v16-V16-NL-N-005:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Tuta absoluta",
+                          "value_origin": "session:v16-V16-NL-N-005:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 50,
+                      "field_concept": "target_gene"
+                    },
+                    "summary": "top_values returned 49 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "ranked_items": [
+                        {
+                          "value": "AChE",
+                          "count": 2
+                        },
+                        {
+                          "value": "Arginine kinase",
+                          "count": 2
+                        },
+                        {
+                          "value": "Arginine kinase (AK)",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chitin Deacetylase 1(TaCDA1)",
+                          "count": 2
+                        },
+                        {
+                          "value": "JHBP",
+                          "count": 2
+                        },
+                        {
+                          "value": "RyRs",
+                          "count": 2
+                        },
+                        {
+                          "value": "TaCDA1",
+                          "count": 2
+                        },
+                        {
+                          "value": "TaMet",
+                          "count": 2
+                        },
+                        {
+                          "value": "Vacuolar ATPase-A",
+                          "count": 2
+                        },
+                        {
+                          "value": "kr-h1",
+                          "count": 2
+                        },
+                        {
+                          "value": "nAChRs",
+                          "count": 2
+                        },
+                        {
+                          "value": "1360",
+                          "count": 1
+                        },
+                        {
+                          "value": "2594",
+                          "count": 1
+                        },
+                        {
+                          "value": "4303",
+                          "count": 1
+                        },
+                        {
+                          "value": "4623",
+                          "count": 1
+                        },
+                        {
+                          "value": "592",
+                          "count": 1
+                        },
+                        {
+                          "value": "Brahma",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYB5R",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP304F1",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP9A306",
+                          "count": 1
+                        },
+                        {
+                          "value": "Carboxylesterase (COE)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Chitin synthase A (CHI)",
+                          "count": 1
+                        },
+                        {
+                          "value": "DNA methylase 1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ecdysone receptor",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ecdysteroid 25-hydroxylase (PHM)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Imitation SWItch",
+                          "count": 1
+                        },
+                        {
+                          "value": "Juvenile hormone epoxide hydrolase protein (JHEH)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Juvenile hormone inducible protein (JHP)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Krüppel-homologue 1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Methoprene-tolerant",
+                          "count": 1
+                        },
+                        {
+                          "value": "Pain",
+                          "count": 1
+                        },
+                        {
+                          "value": "Pyx",
+                          "count": 1
+                        },
+                        {
+                          "value": "REPAT38",
+                          "count": 1
+                        },
+                        {
+                          "value": "RyR",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ryanodine receptor",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ryanodine receptor (RyR)",
+                          "count": 1
+                        },
+                        {
+                          "value": "TRPA1",
+                          "count": 1
+                        },
+                        {
+                          "value": "TaCPR",
+                          "count": 1
+                        },
+                        {
+                          "value": "TaNav",
+                          "count": 1
+                        },
+                        {
+                          "value": "TaPDK",
+                          "count": 1
+                        },
+                        {
+                          "value": "TaVg",
+                          "count": 1
+                        },
+                        {
+                          "value": "TaVg and TaVgR",
+                          "count": 1
+                        },
+                        {
+                          "value": "V-ATPase",
+                          "count": 1
+                        },
+                        {
+                          "value": "V‐ATPase A",
+                          "count": 1
+                        },
+                        {
+                          "value": "caspase-1",
+                          "count": 1
+                        },
+                        {
+                          "value": "ecdysone receptor (EcR)",
+                          "count": 1
+                        },
+                        {
+                          "value": "v-ATPase",
+                          "count": 1
+                        },
+                        {
+                          "value": "v-ATPase B",
+                          "count": 1
+                        },
+                        {
+                          "value": "αCOP",
+                          "count": 1
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-NL-N-005:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 17.83
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-005:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The recorded target genes for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+                  "claims": [
+                    {
+                      "claim": "The target genes recorded for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-005:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "medium",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "What are the known RNAi constructs targeting these genes?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-N-005:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "Which target genes are recorded for the South American tomato moth?",
+                          "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "South American tomato moth"
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 50
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "Which target genes are recorded for the South American tomato moth?",
+                          "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "South American tomato moth"
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 50
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "South American tomato moth"
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "ti1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ],
+                          "limit": 50
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "field_concept": "target_pest",
+                          "query": "South American tomato moth"
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "top_values",
+                        "params": {
+                          "limit": 50,
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-NL-N-005:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-NL-N-005:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "field_concept": "target_pest",
+                            "query": "South American tomato moth"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "ti2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "params": {
+                            "limit": 50,
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-005:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-NL-N-005:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "target_pest",
+                            "query": "South American tomato moth"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "ti2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-NL-N-005:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-005:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 50,
+                            "field_concept": "target_gene"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-N-005:e1",
+                      "session:v16-V16-NL-N-005:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "t1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-N-005:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 11987.85,
+                    "tool_ms": 383.08,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 855,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.12,
+                  "planner_ms": 11987.85,
+                  "gate_ms": 87.62,
+                  "tool_ms": 383.08,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 5255.29,
+                  "total_ms": 27571.21,
+                  "planner_input_chars": 855,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4594,
+                  "planner_input_est_tokens": 213,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1148,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 4174,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 27081.82,
+                  "llm_input_chars": 21703,
+                  "llm_output_chars": 2750
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-N-005",
+                  "next_evidence_number": 3,
+                  "last_question": "Which target genes are recorded for the South American tomato moth?",
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "Which target genes are recorded for the South American tomato moth?",
+                      "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-N-005:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Tuta absoluta",
+                            "value_origin": "session:v16-V16-NL-N-005:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 50,
+                        "field_concept": "target_gene"
+                      },
+                      "summary": "top_values returned 49 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_gene",
+                        "ranked_items": [
+                          {
+                            "value": "AChE",
+                            "count": 2
+                          },
+                          {
+                            "value": "Arginine kinase",
+                            "count": 2
+                          },
+                          {
+                            "value": "Arginine kinase (AK)",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chitin Deacetylase 1(TaCDA1)",
+                            "count": 2
+                          },
+                          {
+                            "value": "JHBP",
+                            "count": 2
+                          },
+                          {
+                            "value": "RyRs",
+                            "count": 2
+                          },
+                          {
+                            "value": "TaCDA1",
+                            "count": 2
+                          },
+                          {
+                            "value": "TaMet",
+                            "count": 2
+                          },
+                          {
+                            "value": "Vacuolar ATPase-A",
+                            "count": 2
+                          },
+                          {
+                            "value": "kr-h1",
+                            "count": 2
+                          },
+                          {
+                            "value": "nAChRs",
+                            "count": 2
+                          },
+                          {
+                            "value": "1360",
+                            "count": 1
+                          },
+                          {
+                            "value": "2594",
+                            "count": 1
+                          },
+                          {
+                            "value": "4303",
+                            "count": 1
+                          },
+                          {
+                            "value": "4623",
+                            "count": 1
+                          },
+                          {
+                            "value": "592",
+                            "count": 1
+                          },
+                          {
+                            "value": "Brahma",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYB5R",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP304F1",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP9A306",
+                            "count": 1
+                          },
+                          {
+                            "value": "Carboxylesterase (COE)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Chitin synthase A (CHI)",
+                            "count": 1
+                          },
+                          {
+                            "value": "DNA methylase 1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ecdysone receptor",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ecdysteroid 25-hydroxylase (PHM)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Imitation SWItch",
+                            "count": 1
+                          },
+                          {
+                            "value": "Juvenile hormone epoxide hydrolase protein (JHEH)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Juvenile hormone inducible protein (JHP)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Krüppel-homologue 1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Methoprene-tolerant",
+                            "count": 1
+                          },
+                          {
+                            "value": "Pain",
+                            "count": 1
+                          },
+                          {
+                            "value": "Pyx",
+                            "count": 1
+                          },
+                          {
+                            "value": "REPAT38",
+                            "count": 1
+                          },
+                          {
+                            "value": "RyR",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ryanodine receptor",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ryanodine receptor (RyR)",
+                            "count": 1
+                          },
+                          {
+                            "value": "TRPA1",
+                            "count": 1
+                          },
+                          {
+                            "value": "TaCPR",
+                            "count": 1
+                          },
+                          {
+                            "value": "TaNav",
+                            "count": 1
+                          },
+                          {
+                            "value": "TaPDK",
+                            "count": 1
+                          },
+                          {
+                            "value": "TaVg",
+                            "count": 1
+                          },
+                          {
+                            "value": "TaVg and TaVgR",
+                            "count": 1
+                          },
+                          {
+                            "value": "V-ATPase",
+                            "count": 1
+                          },
+                          {
+                            "value": "V‐ATPase A",
+                            "count": 1
+                          },
+                          {
+                            "value": "caspase-1",
+                            "count": 1
+                          },
+                          {
+                            "value": "ecdysone receptor (EcR)",
+                            "count": 1
+                          },
+                          {
+                            "value": "v-ATPase",
+                            "count": 1
+                          },
+                          {
+                            "value": "v-ATPase B",
+                            "count": 1
+                          },
+                          {
+                            "value": "αCOP",
+                            "count": 1
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "t1",
+                        "tool_call_id": "ti2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-NL-N-005:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 17.83
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "The target genes recorded for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-005:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "AChE",
+                    "Arginine kinase",
+                    "Arginine kinase (AK)",
+                    "Chitin Deacetylase 1(TaCDA1)",
+                    "JHBP",
+                    "RyRs",
+                    "TaCDA1",
+                    "TaMet",
+                    "Vacuolar ATPase-A",
+                    "kr-h1",
+                    "nAChRs",
+                    "1360",
+                    "2594",
+                    "4303",
+                    "4623",
+                    "592",
+                    "Brahma",
+                    "CYB5R",
+                    "CYP304F1",
+                    "CYP9A306",
+                    "Carboxylesterase (COE)",
+                    "Chitin synthase A (CHI)",
+                    "DNA methylase 1",
+                    "Ecdysone receptor",
+                    "Ecdysteroid 25-hydroxylase (PHM)",
+                    "Imitation SWItch",
+                    "Juvenile hormone epoxide hydrolase protein (JHEH)",
+                    "Juvenile hormone inducible protein (JHP)",
+                    "Krüppel-homologue 1",
+                    "Methoprene-tolerant",
+                    "Pain",
+                    "Pyx",
+                    "REPAT38",
+                    "RyR",
+                    "Ryanodine receptor",
+                    "Ryanodine receptor (RyR)",
+                    "TRPA1",
+                    "TaCPR",
+                    "TaNav",
+                    "TaPDK",
+                    "TaVg",
+                    "TaVg and TaVgR",
+                    "V-ATPase",
+                    "V‐ATPase A",
+                    "caspase-1",
+                    "ecdysone receptor (EcR)",
+                    "v-ATPase",
+                    "v-ATPase B",
+                    "αCOP"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "AChE",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Arginine kinase",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Arginine kinase (AK)",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chitin Deacetylase 1(TaCDA1)",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "JHBP",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "RyRs",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "TaCDA1",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "TaMet",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Vacuolar ATPase-A",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "kr-h1",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "nAChRs",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "1360",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "2594",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "4303",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "4623",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "592",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Brahma",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CYB5R",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CYP304F1",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CYP9A306",
+                      "evidence_id": "session:v16-V16-NL-N-005:e2",
+                      "task_id": "t1"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "What are the known RNAi constructs targeting these genes?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Which target genes are recorded for the South American tomato moth?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The recorded target genes for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+            "markdown": "The recorded target genes for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+            "followup_questions": [
+              "What are the known RNAi constructs targeting these genes?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-N-005:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Tuta absoluta",
+                "value": "Tuta absoluta",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 29713.19,
+        "route_ms": 0.12,
+        "planner_ms": 11987.85,
+        "gate_ms": 87.62,
+        "tool_ms": 383.08,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 5255.29,
+        "total_ms": 27571.21,
+        "planner_input_chars": 855,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4594,
+        "planner_input_est_tokens": 213,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1148,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 4174,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 27081.82,
+        "llm_input_chars": 21703,
+        "llm_output_chars": 2750
+      },
+      "event_count": 31,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "b92afd2c-b0b9-4988-9311-f63369474b9e",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "medium",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "b92afd2c-b0b9-4988-9311-f63369474b9e",
+            "question": "Which target genes are recorded for the South American tomato moth?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "Which target genes are recorded for the South American tomato moth?",
+                "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "params": {
+                  "field_concept": "target_pest",
+                  "query": "South American tomato moth"
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t1",
+                "tool": "top_values",
+                "params": {
+                  "limit": 50,
+                  "field_concept": "target_gene",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-NL-N-005:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-N-005:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_pest",
+                  "query": "South American tomato moth"
+                },
+                "summary": "entity_value_search returned 11 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "South American tomato moth",
+                  "candidates": [
+                    {
+                      "value": "Tuta absoluta",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "South American Tomato Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Acrolepiopsis sapporensis",
+                      "confidence": 0.9292,
+                      "source": "entity_index",
+                      "matched_alias": "Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Grapholita molesta",
+                      "confidence": 0.9292,
+                      "source": "entity_index",
+                      "matched_alias": "Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Grapholitha molesta",
+                      "confidence": 0.9292,
+                      "source": "entity_index",
+                      "matched_alias": "Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Hyphantria cunea",
+                      "confidence": 0.5667,
+                      "source": "entity_index",
+                      "matched_alias": "American White Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Diatraea saccharalis",
+                      "confidence": 0.5174,
+                      "source": "entity_index",
+                      "matched_alias": "Sugarcane borer moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Helicoverpa armigera",
+                      "confidence": 0.5064,
+                      "source": "entity_index",
+                      "matched_alias": "African Bollworm Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Lygus lineolaris",
+                      "confidence": 0.4817,
+                      "source": "entity_index",
+                      "matched_alias": "North American Tarnished Plant Bug",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Diabrotica undecimpunctata",
+                      "confidence": 0.4604,
+                      "source": "entity_index",
+                      "matched_alias": "Southern Corn Rootworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Diabrotica undecimpunctata howardi",
+                      "confidence": 0.4604,
+                      "source": "entity_index",
+                      "matched_alias": "Southern Corn Rootworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Phthorimaea operculella",
+                      "confidence": 0.4595,
+                      "source": "entity_index",
+                      "matched_alias": "Potato Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 365.14
+              },
+              {
+                "id": "session:v16-V16-NL-N-005:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Tuta absoluta",
+                      "value_origin": "session:v16-V16-NL-N-005:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 50,
+                  "field_concept": "target_gene"
+                },
+                "summary": "top_values returned 49 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "ranked_items": [
+                    {
+                      "value": "AChE",
+                      "count": 2
+                    },
+                    {
+                      "value": "Arginine kinase",
+                      "count": 2
+                    },
+                    {
+                      "value": "Arginine kinase (AK)",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chitin Deacetylase 1(TaCDA1)",
+                      "count": 2
+                    },
+                    {
+                      "value": "JHBP",
+                      "count": 2
+                    },
+                    {
+                      "value": "RyRs",
+                      "count": 2
+                    },
+                    {
+                      "value": "TaCDA1",
+                      "count": 2
+                    },
+                    {
+                      "value": "TaMet",
+                      "count": 2
+                    },
+                    {
+                      "value": "Vacuolar ATPase-A",
+                      "count": 2
+                    },
+                    {
+                      "value": "kr-h1",
+                      "count": 2
+                    },
+                    {
+                      "value": "nAChRs",
+                      "count": 2
+                    },
+                    {
+                      "value": "1360",
+                      "count": 1
+                    },
+                    {
+                      "value": "2594",
+                      "count": 1
+                    },
+                    {
+                      "value": "4303",
+                      "count": 1
+                    },
+                    {
+                      "value": "4623",
+                      "count": 1
+                    },
+                    {
+                      "value": "592",
+                      "count": 1
+                    },
+                    {
+                      "value": "Brahma",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYB5R",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP304F1",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP9A306",
+                      "count": 1
+                    },
+                    {
+                      "value": "Carboxylesterase (COE)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Chitin synthase A (CHI)",
+                      "count": 1
+                    },
+                    {
+                      "value": "DNA methylase 1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ecdysone receptor",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ecdysteroid 25-hydroxylase (PHM)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Imitation SWItch",
+                      "count": 1
+                    },
+                    {
+                      "value": "Juvenile hormone epoxide hydrolase protein (JHEH)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Juvenile hormone inducible protein (JHP)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Krüppel-homologue 1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Methoprene-tolerant",
+                      "count": 1
+                    },
+                    {
+                      "value": "Pain",
+                      "count": 1
+                    },
+                    {
+                      "value": "Pyx",
+                      "count": 1
+                    },
+                    {
+                      "value": "REPAT38",
+                      "count": 1
+                    },
+                    {
+                      "value": "RyR",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ryanodine receptor",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ryanodine receptor (RyR)",
+                      "count": 1
+                    },
+                    {
+                      "value": "TRPA1",
+                      "count": 1
+                    },
+                    {
+                      "value": "TaCPR",
+                      "count": 1
+                    },
+                    {
+                      "value": "TaNav",
+                      "count": 1
+                    },
+                    {
+                      "value": "TaPDK",
+                      "count": 1
+                    },
+                    {
+                      "value": "TaVg",
+                      "count": 1
+                    },
+                    {
+                      "value": "TaVg and TaVgR",
+                      "count": 1
+                    },
+                    {
+                      "value": "V-ATPase",
+                      "count": 1
+                    },
+                    {
+                      "value": "V‐ATPase A",
+                      "count": 1
+                    },
+                    {
+                      "value": "caspase-1",
+                      "count": 1
+                    },
+                    {
+                      "value": "ecdysone receptor (EcR)",
+                      "count": 1
+                    },
+                    {
+                      "value": "v-ATPase",
+                      "count": 1
+                    },
+                    {
+                      "value": "v-ATPase B",
+                      "count": 1
+                    },
+                    {
+                      "value": "αCOP",
+                      "count": 1
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-NL-N-005:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 17.83
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-N-005:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The recorded target genes for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+              "claims": [
+                {
+                  "claim": "The target genes recorded for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-005:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "medium",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "What are the known RNAi constructs targeting these genes?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-N-005:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "Which target genes are recorded for the South American tomato moth?",
+                      "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "South American tomato moth"
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 50
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "Which target genes are recorded for the South American tomato moth?",
+                      "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "South American tomato moth"
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 50
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "South American tomato moth"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      "limit": 50
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "South American tomato moth"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 50,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-005:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "field_concept": "target_pest",
+                        "query": "South American tomato moth"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "ti2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "params": {
+                        "limit": 50,
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-NL-N-005:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_pest",
+                        "query": "South American tomato moth"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "ti2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-NL-N-005:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 50,
+                        "field_concept": "target_gene"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-N-005:e1",
+                  "session:v16-V16-NL-N-005:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-005:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 11987.85,
+                "tool_ms": 383.08,
+                "judge_ms": 0.0,
+                "planner_input_chars": 855,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.12,
+              "planner_ms": 11987.85,
+              "gate_ms": 87.62,
+              "tool_ms": 383.08,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 5255.29,
+              "total_ms": 27571.21,
+              "planner_input_chars": 855,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4594,
+              "planner_input_est_tokens": 213,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1148,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 4174,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 27081.82,
+              "llm_input_chars": 21703,
+              "llm_output_chars": 2750
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-N-005",
+              "next_evidence_number": 3,
+              "last_question": "Which target genes are recorded for the South American tomato moth?",
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "Which target genes are recorded for the South American tomato moth?",
+                  "goal": "Retrieve the list of target genes associated with the South American tomato moth.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-N-005:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Tuta absoluta",
+                        "value_origin": "session:v16-V16-NL-N-005:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-NL-N-005:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 50,
+                    "field_concept": "target_gene"
+                  },
+                  "summary": "top_values returned 49 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_gene",
+                    "ranked_items": [
+                      {
+                        "value": "AChE",
+                        "count": 2
+                      },
+                      {
+                        "value": "Arginine kinase",
+                        "count": 2
+                      },
+                      {
+                        "value": "Arginine kinase (AK)",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chitin Deacetylase 1(TaCDA1)",
+                        "count": 2
+                      },
+                      {
+                        "value": "JHBP",
+                        "count": 2
+                      },
+                      {
+                        "value": "RyRs",
+                        "count": 2
+                      },
+                      {
+                        "value": "TaCDA1",
+                        "count": 2
+                      },
+                      {
+                        "value": "TaMet",
+                        "count": 2
+                      },
+                      {
+                        "value": "Vacuolar ATPase-A",
+                        "count": 2
+                      },
+                      {
+                        "value": "kr-h1",
+                        "count": 2
+                      },
+                      {
+                        "value": "nAChRs",
+                        "count": 2
+                      },
+                      {
+                        "value": "1360",
+                        "count": 1
+                      },
+                      {
+                        "value": "2594",
+                        "count": 1
+                      },
+                      {
+                        "value": "4303",
+                        "count": 1
+                      },
+                      {
+                        "value": "4623",
+                        "count": 1
+                      },
+                      {
+                        "value": "592",
+                        "count": 1
+                      },
+                      {
+                        "value": "Brahma",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYB5R",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP304F1",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP9A306",
+                        "count": 1
+                      },
+                      {
+                        "value": "Carboxylesterase (COE)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Chitin synthase A (CHI)",
+                        "count": 1
+                      },
+                      {
+                        "value": "DNA methylase 1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ecdysone receptor",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ecdysteroid 25-hydroxylase (PHM)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Imitation SWItch",
+                        "count": 1
+                      },
+                      {
+                        "value": "Juvenile hormone epoxide hydrolase protein (JHEH)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Juvenile hormone inducible protein (JHP)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Krüppel-homologue 1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Methoprene-tolerant",
+                        "count": 1
+                      },
+                      {
+                        "value": "Pain",
+                        "count": 1
+                      },
+                      {
+                        "value": "Pyx",
+                        "count": 1
+                      },
+                      {
+                        "value": "REPAT38",
+                        "count": 1
+                      },
+                      {
+                        "value": "RyR",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ryanodine receptor",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ryanodine receptor (RyR)",
+                        "count": 1
+                      },
+                      {
+                        "value": "TRPA1",
+                        "count": 1
+                      },
+                      {
+                        "value": "TaCPR",
+                        "count": 1
+                      },
+                      {
+                        "value": "TaNav",
+                        "count": 1
+                      },
+                      {
+                        "value": "TaPDK",
+                        "count": 1
+                      },
+                      {
+                        "value": "TaVg",
+                        "count": 1
+                      },
+                      {
+                        "value": "TaVg and TaVgR",
+                        "count": 1
+                      },
+                      {
+                        "value": "V-ATPase",
+                        "count": 1
+                      },
+                      {
+                        "value": "V‐ATPase A",
+                        "count": 1
+                      },
+                      {
+                        "value": "caspase-1",
+                        "count": 1
+                      },
+                      {
+                        "value": "ecdysone receptor (EcR)",
+                        "count": 1
+                      },
+                      {
+                        "value": "v-ATPase",
+                        "count": 1
+                      },
+                      {
+                        "value": "v-ATPase B",
+                        "count": 1
+                      },
+                      {
+                        "value": "αCOP",
+                        "count": 1
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "t1",
+                    "tool_call_id": "ti2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-NL-N-005:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 17.83
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "The target genes recorded for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-005:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "AChE",
+                "Arginine kinase",
+                "Arginine kinase (AK)",
+                "Chitin Deacetylase 1(TaCDA1)",
+                "JHBP",
+                "RyRs",
+                "TaCDA1",
+                "TaMet",
+                "Vacuolar ATPase-A",
+                "kr-h1",
+                "nAChRs",
+                "1360",
+                "2594",
+                "4303",
+                "4623",
+                "592",
+                "Brahma",
+                "CYB5R",
+                "CYP304F1",
+                "CYP9A306",
+                "Carboxylesterase (COE)",
+                "Chitin synthase A (CHI)",
+                "DNA methylase 1",
+                "Ecdysone receptor",
+                "Ecdysteroid 25-hydroxylase (PHM)",
+                "Imitation SWItch",
+                "Juvenile hormone epoxide hydrolase protein (JHEH)",
+                "Juvenile hormone inducible protein (JHP)",
+                "Krüppel-homologue 1",
+                "Methoprene-tolerant",
+                "Pain",
+                "Pyx",
+                "REPAT38",
+                "RyR",
+                "Ryanodine receptor",
+                "Ryanodine receptor (RyR)",
+                "TRPA1",
+                "TaCPR",
+                "TaNav",
+                "TaPDK",
+                "TaVg",
+                "TaVg and TaVgR",
+                "V-ATPase",
+                "V‐ATPase A",
+                "caspase-1",
+                "ecdysone receptor (EcR)",
+                "v-ATPase",
+                "v-ATPase B",
+                "αCOP"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "AChE",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Arginine kinase",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Arginine kinase (AK)",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chitin Deacetylase 1(TaCDA1)",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "JHBP",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "RyRs",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "TaCDA1",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "TaMet",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Vacuolar ATPase-A",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "kr-h1",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "nAChRs",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "1360",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "2594",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "4303",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "4623",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "592",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Brahma",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CYB5R",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CYP304F1",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CYP9A306",
+                  "evidence_id": "session:v16-V16-NL-N-005:e2",
+                  "task_id": "t1"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "What are the known RNAi constructs targeting these genes?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Which target genes are recorded for the South American tomato moth?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The recorded target genes for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+        "markdown": "The recorded target genes for the South American tomato moth include AChE, Arginine kinase, Arginine kinase (AK), Chitin Deacetylase 1(TaCDA1), JHBP, RyRs, TaCDA1, TaMet, Vacuolar ATPase-A, kr-h1, nAChRs, 1360, 2594, 4303, 4623, 592, Brahma, CYB5R, CYP304F1, and CYP9A306.",
+        "followup_questions": [
+          "What are the known RNAi constructs targeting these genes?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-N-005:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Tuta absoluta",
+            "value": "Tuta absoluta",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-N-005",
+      "category": "normalization",
+      "question": "Which target genes are recorded for the South American tomato moth?",
+      "answer": "I cannot access the project database or any records, so I cannot tell you which target genes are recorded for the South American tomato moth (Tuta absoluta) in that specific dataset. \n\nIf you are asking about general scientific knowledge, several genes have been studied in RNAi research for this pest, such as v‑ATPase subunits, chitin synthase, or juvenile hormone-related genes, but I cannot verify which ones are actually present in the benchmark database.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 3329,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

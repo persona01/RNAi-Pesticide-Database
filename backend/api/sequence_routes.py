@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from config import VALID_TABLES
 from database import get_db
 from services.sequence_service import smith_waterman
+from services.data_exposure_policy import append_visible_row_filter, safe_error_message
 
 sequence_bp = Blueprint('sequence', __name__)
 
@@ -71,8 +72,13 @@ def run_blastn():
                 if not seq_col:
                     continue
 
+                where_parts = [f'"{seq_col}" IS NOT NULL', f'"{seq_col}" != ""']
+                params = []
+                append_visible_row_filter(where_parts, params, table)
                 cursor = conn.execute(
-                    f'SELECT row_id, "{id_col}" as seq_id, "{seq_col}" as sequence FROM {table} WHERE "{seq_col}" IS NOT NULL AND "{seq_col}" != ""'
+                    f'SELECT row_id, "{id_col}" as seq_id, "{seq_col}" as sequence '
+                    f'FROM {table} WHERE {" AND ".join(where_parts)}',
+                    params,
                 )
 
                 def iter_rows(c):
@@ -133,6 +139,6 @@ def run_blastn():
 
         return jsonify({'data': results[:results_count]})
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': safe_error_message(e)}), 500
     finally:
         conn.close()

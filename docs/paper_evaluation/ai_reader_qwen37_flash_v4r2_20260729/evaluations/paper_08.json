@@ -1,0 +1,181 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 8,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 54,
+  "scored_gold_fact_count": 52,
+  "content_counts": {
+    "tp": 44,
+    "fp_unsupported": 12,
+    "fn": 8,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 2
+  },
+  "content_scores": {
+    "precision": 0.7857142857142857,
+    "recall": 0.8461538461538461,
+    "f1": 0.8148148148148148
+  },
+  "projection_eligibility": {
+    "eligible_projection_ids": [
+      "projection_07aed4a514a95ed64bcd",
+      "projection_7588a17d00b9d8f8fd8c",
+      "projection_4b2b81aa5150d85d7874",
+      "projection_7273253ea4d416ece9d5",
+      "projection_92ee87e018d30838f6fa",
+      "projection_e22515b41f8744b08e5c",
+      "projection_f65b5939482328137308",
+      "projection_4651982720c9976ef8b7",
+      "projection_4de666fbb2a555b8b994",
+      "projection_e2aa4f4e432d794f7ed6",
+      "projection_cc9446b1090f47ddc899",
+      "projection_9f3402a72d41e4519245"
+    ],
+    "ineligible_contexts": [],
+    "unique_ineligible_context_count": 0,
+    "affected_public_row_count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 3,
+  "semantic_match_override_count": 4,
+  "non_penalizing_diagnostic_count": 4,
+  "remaining_missing_gold_fact_ids": [
+    "p08_g027",
+    "p08_g029",
+    "p08_g030",
+    "p08_g031",
+    "p08_g033",
+    "p08_g043",
+    "p08_g045",
+    "p08_g049"
+  ],
+  "standard_excluded_gold_fact_ids": [
+    "p08_g021",
+    "p08_g022"
+  ],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "field": "Phenotypic Result",
+      "predicted_value": "Significantly elevated hemolymph osmotic pressure (~0.8 MPa)",
+      "reason": "Gold preserves aphid osmotic-pressure increase for MpSUC1, MpST4, and the three-gene combination, not for the MpAQP1 single-gene treatment.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_07aed4a514a95ed64bcd"
+    },
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "field": "Phenotypic Result",
+      "predicted_value": "reduced adult weight (~0.6 mg)",
+      "reason": "Gold states that adult aphid weight reduction was observed only when more than one osmoregulatory gene was targeted.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_07aed4a514a95ed64bcd"
+    },
+    {
+      "prediction_id": "projection_7588a17d00b9d8f8fd8c",
+      "field": "Phenotypic Result",
+      "predicted_value": "reduced adult weight (~0.65 mg)",
+      "reason": "Single-gene MpSUC1 treatment is not a supported owner for aphid weight reduction under the frozen gold.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_7588a17d00b9d8f8fd8c"
+    },
+    {
+      "prediction_id": "projection_4b2b81aa5150d85d7874",
+      "field": "Relative mRNA Level",
+      "predicted_value": "Reduced to ~0.8 relative to GFP control",
+      "reason": "Gold states that MpST4-only RNAi did not differ significantly from GFP control.",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Reduced to ~0.8 relative to GFP control",
+      "projection_id": "projection_4b2b81aa5150d85d7874"
+    },
+    {
+      "prediction_id": "projection_4b2b81aa5150d85d7874",
+      "field": "Phenotypic Result",
+      "predicted_value": "reduced adult weight (~0.65 mg)",
+      "reason": "Single-gene MpST4 treatment is not a supported owner for aphid weight reduction under the frozen gold.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_4b2b81aa5150d85d7874"
+    },
+    {
+      "prediction_id": "projection_7273253ea4d416ece9d5",
+      "field": "Relative mRNA Level",
+      "predicted_value": "Reduced to ~0.3-0.4 relative to GFP control",
+      "reason": "Gold states that the three-gene aphid treatment did not significantly reduce MpAQP1 expression.",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Reduced to ~0.3-0.4 relative to GFP control",
+      "projection_id": "projection_7273253ea4d416ece9d5"
+    },
+    {
+      "prediction_id": "projection_92ee87e018d30838f6fa",
+      "field": "Phenotypic Result",
+      "predicted_value": "No significant difference in hemolymph osmotic pressure",
+      "reason": "Gold preserves a day-4 psyllid osmotic-pressure increase across all tested target-RNAi treatments; the frozen prediction suppresses that positive result for the BcSUC1 treatment.",
+      "public_field": "Target Pest",
+      "public_value": "Bactericera cockerelli",
+      "projection_id": "projection_92ee87e018d30838f6fa"
+    },
+    {
+      "prediction_id": "projection_f65b5939482328137308",
+      "field": "Phenotypic Result",
+      "predicted_value": "No significant change in hemolymph osmotic pressure",
+      "reason": "Gold preserves a day-4 psyllid osmotic-pressure increase across all tested target-RNAi treatments; the frozen prediction suppresses that positive result for the BcAQP2 treatment.",
+      "public_field": "Target Pest",
+      "public_value": "Bactericera cockerelli",
+      "projection_id": "projection_f65b5939482328137308"
+    },
+    {
+      "prediction_id": "projection_4de666fbb2a555b8b994",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_4de666fbb2a555b8b994"
+    },
+    {
+      "prediction_id": "projection_e2aa4f4e432d794f7ed6",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_e2aa4f4e432d794f7ed6"
+    },
+    {
+      "prediction_id": "projection_cc9446b1090f47ddc899",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_cc9446b1090f47ddc899"
+    },
+    {
+      "prediction_id": "projection_9f3402a72d41e4519245",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_9f3402a72d41e4519245"
+    }
+  ],
+  "limits": [
+    "One frozen paper-08 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

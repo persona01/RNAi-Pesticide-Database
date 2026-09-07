@@ -15,21 +15,15 @@
 
 ## Assistant Pipeline Concepts
 
-- **Retrieval Layer** — multi-index semantic lookup (schema, entity, value, query-pattern indexes) that provides context to the LLM. Does not answer questions; enriches them.
-- **Capability Router** — decides which assistant capability owns a request: database_query, concept_answer, product_help, rontend_navigation, mbiguous_capability.
-- **Plan Proposal** — a structured JSON proposal produced by the LLM. It may describe tools, intent, subplans, filters, projections, and merge strategy, but it is not executable until accepted by backend guards.
-- **Trusted Slots** — high-confidence bounded constraints extracted before planning. SQL/data plans must explicitly cover required trusted filters; missing coverage is reported, not silently repaired.
-- **Semantic IR** — backend intent/shape evidence submitted to the LLM planner, including route, task shape, candidate tables, output shape, and compare contracts.
-- **Posthoc Guard** — backend validation layer that checks an LLM plan proposal against trusted slots, Semantic IR, route prior, tool schema, dependency graph, and SQL compile safety. It rejects or requests regeneration; it does not silently fill missing fields.
-- **Tool Registry** — the source of truth for production tool names, tool schemas, legacy aliases, SQL-compile requirements, and execution adapters.
-- **Validated Tool Call** — a tool call accepted by the Posthoc Guard and Plan Validator. Only validated tool calls may reach execution.
-- **Tool Executor** — deterministic backend that dispatches validated tool calls through the Tool Registry, compiles SQL/data tools, and runs them against PostgreSQL when needed.
-- **Response Synthesizer** — takes SQL results and produces Markdown answers grounded in real data.
-- **Pipeline Context** — a typed dataclass that flows through the entire pipeline, carrying query, hints, decisions, plans, and results.
-
-## Missing Concepts (Proposed)
-
-- **Evidence Gate** — post-execution check that detects missing evidence signals and auto-injects supplementary tool calls.
-- **Retrieval Judge** — an LLM instance that evaluates whether accumulated evidence is sufficient, and produces a verdict (enough / missing / stop) plus a follow-up plan.
-- **Conversation Router** — session-level intent routing that handles history_transform, clarify, direct_answer, and knowledge_retrieval before any database query.
-- **Tool Cache / Signals** — stateful dictionaries tracking executed tool results and statistical signals (row counts, PMID counts, etc.) across retrieval rounds.
+- **Capability Decision** — a deterministic entry check distinguishes model-knowledge questions from requests needing database evidence. It does not call an LLM or rewrite the question.
+- **Task Requirement** — the single user-semantic contract for answer kind, fields, domains, filters, comparison scopes, and source sets.
+- **Tool Intent** — a selected tool plus execution-only arguments and evidence references. It does not repeat task semantics or internal requirement identifiers.
+- **Catalog / ToolSpec** — the fixed schema directory for logical fields, table groups, operators, tool slots, and capabilities.
+- **Compiler** — the only execution preflight validator. It derives fields, scopes, table groups, operation provenance, and validated tool calls from Task Requirement, Catalog, and execution references.
+- **Runtime Gate** — checks only runtime constraints: dependency readiness, duplicate execution, task dependencies, and explicit no-database policy.
+- **Tool Executor** — runs validated calls against the current PostgreSQL source and emits immutable execution evidence.
+- **Binding Evidence** — value-search evidence used as a later call parameter. It cannot be promoted into answer evidence unless the task itself asks for canonical mapping.
+- **Answer Evidence** — execution evidence eligible to support the user-visible answer.
+- **LLM Judge** — the single semantic review stage; it checks task alignment and sufficiency without changing intrinsic evidence roles.
+- **Evidence Use** — one final role and disposition for each immutable evidence item.
+- **Composer** — writes from accepted answer evidence and does not mutate the evidence or its own output. Validation is read-only; no deterministic deletion or second LLM repair pass exists.

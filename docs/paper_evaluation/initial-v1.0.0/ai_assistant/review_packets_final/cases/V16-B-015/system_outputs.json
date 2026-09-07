@@ -1,0 +1,95 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The available database evidence is insufficient for a fully supported answer.",
+      "terminal": "insufficient",
+      "evidence": [
+        {
+          "id": "session:v16-V16-B-015:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "empty",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "beet armyworm"
+          },
+          "summary": "entity_value_search returned 0 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "beet armyworm",
+            "candidates": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "I1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.1
+        },
+        {
+          "id": "session:v16-V16-B-015:e2",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "top_values",
+          "source_params": {
+            "limit": 50,
+            "field_concept": "target_gene",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-B-015:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                },
+                "value_origin": "session:v16-V16-B-015:e1"
+              }
+            ]
+          },
+          "summary": "top_values rejected by gate: dependency_empty_result",
+          "facts": {
+            "offending_path": "params.value_from",
+            "diagnostics": {
+              "depends_on_evidence_id": "session:v16-V16-B-015:e1",
+              "dependency_state": "empty"
+            }
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "T2",
+            "tool_call_id": "I2",
+            "source_evidence_ids": []
+          },
+          "reason_code": "dependency_empty_result",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 9099.95
+    },
+    "no_tool": {
+      "answer": "I cannot access or search any project database, experimental records, or specific target gene lists for beet armyworm (Spodoptera exigua). \n\nIn general, RNAi target genes for beet armyworm are often selected from essential biological pathways such as chitin metabolism (e.g., chitin synthase), neurotransmitter synthesis or degradation (e.g., acetylcholinesterase), hormone regulation (e.g., juvenile hormone esterase), or developmental genes (e.g., v-ATPase subunits). However, I cannot verify which specific genes have been validated or are present in the benchmark you are referring to. For database-specific information, please consult the project’s internal records or an available search tool.",
+      "latency_ms": 4737
+    }
+  }
+}

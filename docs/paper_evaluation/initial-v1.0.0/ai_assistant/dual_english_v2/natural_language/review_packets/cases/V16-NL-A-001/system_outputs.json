@@ -1,0 +1,912 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-A-001",
+      "run_key": "V16-NL-A-001",
+      "group": "natural aggregate",
+      "question": "How many unique references are included in the database?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "count_distinct_values"
+      ],
+      "executed_tools": [
+        "count_distinct_values"
+      ],
+      "attempted_tools": [
+        "count_distinct_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "How many unique references are included in the database?",
+          "terminal": "answer",
+          "tools": [
+            "count_distinct_values"
+          ],
+          "executed_tools": [
+            "count_distinct_values"
+          ],
+          "attempted_tools": [
+            "count_distinct_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 15251.9,
+            "route_ms": 0.08,
+            "planner_ms": 4263.31,
+            "gate_ms": 134.69,
+            "tool_ms": 57.11,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 2351.99,
+            "total_ms": 13163.53,
+            "planner_input_chars": 854,
+            "judge_input_chars": 0,
+            "composer_input_chars": 1001,
+            "planner_input_est_tokens": 213,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 250,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 611,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.03,
+            "llm_provider_ms": 12933.24,
+            "llm_input_chars": 16939,
+            "llm_output_chars": 1860
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "74c27bc1-db31-4e17-93dc-12f68b263a13",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "74c27bc1-db31-4e17-93dc-12f68b263a13",
+                "question": "How many unique references are included in the database?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "How many unique references are included in the database?",
+                    "goal": "Count the number of distinct reference values across all records.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "count_distinct_values",
+                    "params": {
+                      "field_concept": "reference"
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-A-001:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "count_distinct_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "reference"
+                    },
+                    "summary": "count_distinct_values returned 2357 evidence item(s).",
+                    "facts": {
+                      "field_concept": "reference",
+                      "count": 2357
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 57.01
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-A-001:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "2357",
+                  "claims": [
+                    {
+                      "claim": "There are 2357 unique references in the database.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-A-001:e1"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "How many unique genes are included in the database?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-A-001:e1"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "How many unique references are included in the database?",
+                          "goal": "Count the number of distinct reference values across all records."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "count_distinct_values",
+                          "argument_intent": {
+                            "field_concept": "reference"
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "How many unique references are included in the database?",
+                          "goal": "Count the number of distinct reference values across all records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "count_distinct_values",
+                          "argument_intent": {
+                            "field_concept": "reference"
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "count_distinct_values",
+                        "argument_intent": {
+                          "field_concept": "reference"
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "count_distinct_values",
+                        "params": {
+                          "field_concept": "reference"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "count_distinct_values",
+                          "params": {
+                            "field_concept": "reference"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "count_distinct_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "reference"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-A-001:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-A-001:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 4263.31,
+                    "tool_ms": 57.11,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 854,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.08,
+                  "planner_ms": 4263.31,
+                  "gate_ms": 134.69,
+                  "tool_ms": 57.11,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 2351.99,
+                  "total_ms": 13163.53,
+                  "planner_input_chars": 854,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 1001,
+                  "planner_input_est_tokens": 213,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 250,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 611,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.03,
+                  "llm_provider_ms": 12933.24,
+                  "llm_input_chars": 16939,
+                  "llm_output_chars": 1860
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-A-001",
+                  "next_evidence_number": 2,
+                  "last_question": "How many unique references are included in the database?",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "How many unique references are included in the database?",
+                      "goal": "Count the number of distinct reference values across all records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-A-001:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "count_distinct_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "reference"
+                      },
+                      "summary": "count_distinct_values returned 2357 evidence item(s).",
+                      "facts": {
+                        "field_concept": "reference",
+                        "count": 2357
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task_1",
+                        "tool_call_id": "intent_1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 57.01
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "There are 2357 unique references in the database.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-A-001:e1"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "How many unique genes are included in the database?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "How many unique references are included in the database?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "2357",
+            "markdown": "2357",
+            "followup_questions": [
+              "How many unique genes are included in the database?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-A-001:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 15251.98,
+        "route_ms": 0.08,
+        "planner_ms": 4263.31,
+        "gate_ms": 134.69,
+        "tool_ms": 57.11,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 2351.99,
+        "total_ms": 13163.53,
+        "planner_input_chars": 854,
+        "judge_input_chars": 0,
+        "composer_input_chars": 1001,
+        "planner_input_est_tokens": 213,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 250,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 611,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.03,
+        "llm_provider_ms": 12933.24,
+        "llm_input_chars": 16939,
+        "llm_output_chars": 1860
+      },
+      "event_count": 25,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "74c27bc1-db31-4e17-93dc-12f68b263a13",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "74c27bc1-db31-4e17-93dc-12f68b263a13",
+            "question": "How many unique references are included in the database?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "How many unique references are included in the database?",
+                "goal": "Count the number of distinct reference values across all records.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "count_distinct_values",
+                "params": {
+                  "field_concept": "reference"
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-A-001:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_distinct_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "reference"
+                },
+                "summary": "count_distinct_values returned 2357 evidence item(s).",
+                "facts": {
+                  "field_concept": "reference",
+                  "count": 2357
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 57.01
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-A-001:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "2357",
+              "claims": [
+                {
+                  "claim": "There are 2357 unique references in the database.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-A-001:e1"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "How many unique genes are included in the database?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-A-001:e1"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "How many unique references are included in the database?",
+                      "goal": "Count the number of distinct reference values across all records."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "count_distinct_values",
+                      "argument_intent": {
+                        "field_concept": "reference"
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "How many unique references are included in the database?",
+                      "goal": "Count the number of distinct reference values across all records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "count_distinct_values",
+                      "argument_intent": {
+                        "field_concept": "reference"
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "count_distinct_values",
+                    "argument_intent": {
+                      "field_concept": "reference"
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "count_distinct_values",
+                    "params": {
+                      "field_concept": "reference"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "count_distinct_values",
+                      "params": {
+                        "field_concept": "reference"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "count_distinct_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "reference"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-A-001:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-A-001:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 4263.31,
+                "tool_ms": 57.11,
+                "judge_ms": 0.0,
+                "planner_input_chars": 854,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.08,
+              "planner_ms": 4263.31,
+              "gate_ms": 134.69,
+              "tool_ms": 57.11,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 2351.99,
+              "total_ms": 13163.53,
+              "planner_input_chars": 854,
+              "judge_input_chars": 0,
+              "composer_input_chars": 1001,
+              "planner_input_est_tokens": 213,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 250,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 611,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.03,
+              "llm_provider_ms": 12933.24,
+              "llm_input_chars": 16939,
+              "llm_output_chars": 1860
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-A-001",
+              "next_evidence_number": 2,
+              "last_question": "How many unique references are included in the database?",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "How many unique references are included in the database?",
+                  "goal": "Count the number of distinct reference values across all records.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-A-001:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "count_distinct_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 20,
+                    "field_concept": "reference"
+                  },
+                  "summary": "count_distinct_values returned 2357 evidence item(s).",
+                  "facts": {
+                    "field_concept": "reference",
+                    "count": 2357
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task_1",
+                    "tool_call_id": "intent_1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 57.01
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "There are 2357 unique references in the database.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-A-001:e1"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "How many unique genes are included in the database?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "How many unique references are included in the database?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "2357",
+        "markdown": "2357",
+        "followup_questions": [
+          "How many unique genes are included in the database?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-A-001:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-A-001",
+      "category": "aggregate",
+      "question": "How many unique references are included in the database?",
+      "answer": "I cannot access the project database, so I am unable to retrieve or verify the number of unique references it contains.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 1843,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "**RNAi efficiency on phenotype** 指RNA干扰（RNAi）技术影响生物体表型（如形态、发育、行为等）的程度。通常通过衡量目标基因沉默后表型变化的严重性、一致性或剂量-效应关系来评估，例如昆虫死亡率、发育停滞或抗性降低等指标。高RNAi效率意味着较低的dsRNA浓度即可引起显著且稳定的表型改变。\n\nThe target genes in Tuta absoluta with High phenotype effect are: RyRs, AChE, nAChRs, TRPA1, Pain, Pyx, RyR, and TaMet.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-MX-004:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "Tuta absoluta"
+          },
+          "summary": "entity_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "Tuta absoluta",
+            "candidates": [
+              {
+                "value": "Tuta absoluta",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Tuta absoluta",
+                "field_concept": "target_pest",
+                "count": 60
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t2",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 17.44
+        },
+        {
+          "id": "session:v16-V16-MX-004:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "rows_by_filters",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value": "Tuta absoluta",
+                "value_origin": "session:v16-V16-MX-004:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-MX-004:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              },
+              {
+                "field_concept": "rnai_efficiency_on_phenotype",
+                "operator": "eq",
+                "value": "High",
+                "value_origin": null,
+                "value_from_evidence": null
+              }
+            ],
+            "limit": 100,
+            "field_concepts": [
+              "target_gene"
+            ]
+          },
+          "summary": "rows_by_filters returned 10 evidence item(s).",
+          "facts": {
+            "rows": [
+              {
+                "id": "RNAI_OTHERS_00632",
+                "target_gene": "RyRs",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_00630",
+                "target_gene": "AChE",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_00631",
+                "target_gene": "nAChRs",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_00633",
+                "target_gene": "AChE",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_00634",
+                "target_gene": "nAChRs",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_02904",
+                "target_gene": "TRPA1",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_02905",
+                "target_gene": "Pain",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_02906",
+                "target_gene": "Pyx",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_03843",
+                "target_gene": "RyR",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_04641",
+                "target_gene": "TaMet",
+                "target_pest": "Tuta absoluta",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "others"
+              }
+            ],
+            "row_count": 10
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t2",
+            "tool_call_id": "ti2",
+            "source_evidence_ids": [
+              "session:v16-V16-MX-004:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 12.04
+        }
+      ],
+      "latency_ms": 36440.39
+    },
+    "no_tool": {
+      "answer": "**RNAi efficiency on phenotype** 是指通过 RNA 干扰（RNAi）技术沉默特定基因后，对生物体表型（如死亡率、生长发育、繁殖力、行为等）产生的影响程度。它通常用量化指标（如死亡率百分比、表型异常率、基因沉默效率等）来评估，反映了靶标基因在特定生理过程中的功能性重要性。高表型效应（High phenotype effect）意味着该基因被沉默后会引起显著的表型变化，例如高死亡率或严重的发育缺陷，因此这类基因常被视为潜在的 RNAi 害虫控制靶点。\n\n关于 **Tuta absoluta（番茄潜叶蛾）中 High phenotype effect 的目标基因**，我无法从数据库中直接检索或列出具体基因列表，因为这需要访问特定的项目数据库或文献记录。作为无工具基线助手，我没有权限获取该信息。建议你查询相关 RNAi 研究文献（如发表在《Pest Management Science》《Insects》等期刊上的文章），或参考公开的 RNAi 靶标数据库（如 iBeetle、RNAiDB 等）来获取具体基因名称。",
+      "latency_ms": 5398
+    }
+  }
+}

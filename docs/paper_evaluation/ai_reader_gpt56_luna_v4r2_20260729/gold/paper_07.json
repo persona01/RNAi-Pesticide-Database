@@ -1,0 +1,520 @@
+{
+  "schema_version": "ai-reader-semantic-gold-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 7,
+  "pdf_sha256": "cb3ab49d91c3f6e3670b944f72c4ef34a809b5306532e4d97191464c31ef0319",
+  "truth_boundary": "original_paper_only",
+  "construction": {
+    "selection_frozen_before_pdf_review": true,
+    "prediction_not_reviewed_before_gold_freeze": true,
+    "independent_gpt_judgment": false,
+    "scope": "V4 launch-core semantic facts"
+  },
+  "fact_count": 56,
+  "facts": [
+    {
+      "gold_fact_id": "p07_g001",
+      "physical_column": "Target Pest",
+      "canonical_value": "Schistocerca gregaria",
+      "accepted_variants": ["S. gregaria", "desert locust"],
+      "valid_bindings": [],
+      "source_evidence": [{"page": 1, "quote": "Schistocerca gregaria"}],
+      "semantic_class": "target_pest"
+    },
+    {
+      "gold_fact_id": "p07_g002",
+      "physical_column": "Target Pest",
+      "canonical_value": "Melanoplus sanguinipes",
+      "accepted_variants": ["M. sanguinipes", "migratory grasshopper"],
+      "valid_bindings": [],
+      "source_evidence": [{"page": 1, "quote": "Melanoplus sanguinipes"}],
+      "semantic_class": "target_pest"
+    },
+    {
+      "gold_fact_id": "p07_g003",
+      "physical_column": "Pest Order",
+      "canonical_value": "Orthoptera",
+      "accepted_variants": ["orthopteran", "Orthoptera"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}]}],
+      "source_evidence": [{"page": 1, "quote": "two orthopteran species"}],
+      "semantic_class": "pest_order"
+    },
+    {
+      "gold_fact_id": "p07_g004",
+      "physical_column": "Pest Order",
+      "canonical_value": "Orthoptera",
+      "accepted_variants": ["orthopteran", "Orthoptera"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 1, "quote": "two orthopteran species"}],
+      "semantic_class": "pest_order"
+    },
+    {
+      "gold_fact_id": "p07_g005",
+      "physical_column": "Pest Developmental Stage",
+      "canonical_value": "freshly molted last-instar nymph",
+      "accepted_variants": ["last-instar nymph", "final-instar nymph", "nymph"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}]}],
+      "source_evidence": [{"page": 3, "quote": "freshly molted last instar nymphs"}],
+      "semantic_class": "pest_developmental_stage"
+    },
+    {
+      "gold_fact_id": "p07_g006",
+      "physical_column": "Pest Developmental Stage",
+      "canonical_value": "freshly molted last-instar nymph",
+      "accepted_variants": ["last-instar nymph", "final-instar nymph", "nymph"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "freshly molted last instar nymphs"}],
+      "semantic_class": "pest_developmental_stage"
+    },
+    {
+      "gold_fact_id": "p07_g007",
+      "physical_column": "Target Gene",
+      "canonical_value": "GAPDH",
+      "accepted_variants": ["glyceraldehyde-3-phosphate dehydrogenase", "dsGAPDH"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Glyceraldehyde 3 phosphate dehydrogenase (GAPDH)"}],
+      "semantic_class": "target_gene"
+    },
+    {
+      "gold_fact_id": "p07_g008",
+      "physical_column": "Target Gene",
+      "canonical_value": "dsRNase2",
+      "accepted_variants": ["double-stranded RNase 2", "dsdsRNase2"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}]}],
+      "source_evidence": [{"page": 3, "quote": "knocking down dsRNase2 first"}],
+      "semantic_class": "target_gene"
+    },
+    {
+      "gold_fact_id": "p07_g009",
+      "physical_column": "Target Gene",
+      "canonical_value": "GAPDH",
+      "accepted_variants": ["glyceraldehyde-3-phosphate dehydrogenase", "dsGAPDH"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Glyceraldehyde 3 phosphate dehydrogenase (GAPDH)"}],
+      "semantic_class": "target_gene"
+    },
+    {
+      "gold_fact_id": "p07_g010",
+      "physical_column": "Target Gene",
+      "canonical_value": "CHS1",
+      "accepted_variants": ["chitin synthase 1", "dsCHS1"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Chitin synthase 1 (CHS1)"}],
+      "semantic_class": "target_gene"
+    },
+    {
+      "gold_fact_id": "p07_g011",
+      "physical_column": "Target Gene",
+      "canonical_value": "Sec23",
+      "accepted_variants": ["secretory 23", "dsSec23"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Secretory 23 (Sec23)"}],
+      "semantic_class": "target_gene"
+    },
+    {
+      "gold_fact_id": "p07_g012",
+      "physical_column": "Target Gene",
+      "canonical_value": "AChE",
+      "accepted_variants": ["acetylcholinesterase", "dsAChE"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Acetylcholinesterase (AChE)"}],
+      "semantic_class": "target_gene"
+    },
+    {
+      "gold_fact_id": "p07_g013",
+      "physical_column": "Gene Function",
+      "canonical_value": "glyceraldehyde-3-phosphate dehydrogenase",
+      "accepted_variants": ["GAPDH enzyme", "glycolytic GAPDH"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Glyceraldehyde 3 phosphate dehydrogenase"}],
+      "semantic_class": "gene_function"
+    },
+    {
+      "gold_fact_id": "p07_g014",
+      "physical_column": "Gene Function",
+      "canonical_value": "dsRNA-degrading nuclease",
+      "accepted_variants": ["double-stranded RNase", "dsRNA degradation enzyme"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["dsRNase2"]}]}],
+      "source_evidence": [{"page": 7, "quote": "dsRNA degrading activity in the midgut"}],
+      "semantic_class": "gene_function"
+    },
+    {
+      "gold_fact_id": "p07_g015",
+      "physical_column": "Gene Function",
+      "canonical_value": "chitin synthase 1",
+      "accepted_variants": ["chitin synthase", "CHS1 enzyme"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["CHS1"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Chitin synthase 1"}],
+      "semantic_class": "gene_function"
+    },
+    {
+      "gold_fact_id": "p07_g016",
+      "physical_column": "Gene Function",
+      "canonical_value": "secretory pathway protein Sec23",
+      "accepted_variants": ["secretory 23", "Sec23"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["Sec23"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Secretory 23"}],
+      "semantic_class": "gene_function"
+    },
+    {
+      "gold_fact_id": "p07_g017",
+      "physical_column": "Gene Function",
+      "canonical_value": "acetylcholinesterase",
+      "accepted_variants": ["AChE enzyme"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["AChE"]}]}],
+      "source_evidence": [{"page": 3, "quote": "Acetylcholinesterase"}],
+      "semantic_class": "gene_function"
+    },
+    {
+      "gold_fact_id": "p07_g018",
+      "physical_column": "RNA Type",
+      "canonical_value": "dsRNA",
+      "accepted_variants": ["double-stranded RNA"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["GAPDH", "dsRNase2", "CHS1", "Sec23", "AChE"]}]}],
+      "source_evidence": [{"page": 1, "quote": "double-stranded RNA (dsRNA)"}],
+      "semantic_class": "rna_type"
+    },
+    {
+      "gold_fact_id": "p07_g019",
+      "physical_column": "RNA Production Method",
+      "canonical_value": "in vitro transcription from purified PCR templates",
+      "accepted_variants": ["in vitro dsRNA synthesis", "T7 in vitro transcription", "MEGAscript RNAi synthesis"],
+      "valid_bindings": [{"claims": [{"physical_column": "RNA Type", "accepted_values": ["dsRNA"]}]}],
+      "source_evidence": [{"page": 3, "quote": "purified PCR products were then used as templates for dsRNA synthesis"}],
+      "semantic_class": "rna_production_method"
+    },
+    {
+      "gold_fact_id": "p07_g020",
+      "physical_column": "RNA Length",
+      "canonical_value": "400 bp",
+      "accepted_variants": ["400 nucleotides", "400-bp dsGAPDH"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "dsGAPDH ... 400"}],
+      "semantic_class": "administered_rna_length"
+    },
+    {
+      "gold_fact_id": "p07_g021",
+      "physical_column": "RNA Length",
+      "canonical_value": "400 bp",
+      "accepted_variants": ["400 nucleotides", "400-bp dsCHS1"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["CHS1"]}, {"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "dsCHS1 ... 400"}],
+      "semantic_class": "administered_rna_length"
+    },
+    {
+      "gold_fact_id": "p07_g022",
+      "physical_column": "RNA Length",
+      "canonical_value": "333 bp",
+      "accepted_variants": ["333 nucleotides", "333-bp dsSec23"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["Sec23"]}, {"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "dsSec23 ... 333"}],
+      "semantic_class": "administered_rna_length"
+    },
+    {
+      "gold_fact_id": "p07_g023",
+      "physical_column": "RNA Length",
+      "canonical_value": "222 bp",
+      "accepted_variants": ["222 nucleotides", "222-bp dsAChE"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Gene", "accepted_values": ["AChE"]}, {"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}]}],
+      "source_evidence": [{"page": 3, "quote": "dsAChE ... 222"}],
+      "semantic_class": "administered_rna_length"
+    },
+    {
+      "gold_fact_id": "p07_g024",
+      "physical_column": "Feeding Material",
+      "canonical_value": "lettuce discs",
+      "accepted_variants": ["lettuce leaf discs", "lettuce"],
+      "valid_bindings": [{"claims": [{"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 3, "quote": "applied onto lettuce discs"}],
+      "semantic_class": "feeding_material"
+    },
+    {
+      "gold_fact_id": "p07_g025",
+      "physical_column": "Application Method",
+      "canonical_value": "abdominal injection of naked dsRNA",
+      "accepted_variants": ["injection", "abdominal dsRNA injection"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}]}],
+      "source_evidence": [{"page": 3, "quote": "25 µg of dsGAPDH was injected"}],
+      "semantic_class": "application_method"
+    },
+    {
+      "gold_fact_id": "p07_g026",
+      "physical_column": "Dosage",
+      "canonical_value": "25 µg dsGAPDH, assessed 72 h after injection",
+      "accepted_variants": ["25 ug; 72 h", "25 µg dsGAPDH"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Application Method", "accepted_values": ["injection"]}]}],
+      "source_evidence": [{"page": 3, "quote": "25 µg of dsGAPDH was injected ... After 72 h"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g027",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "GAPDH reduced about 20-25-fold in head and thorax after injection",
+      "accepted_variants": ["significant GAPDH knockdown", "approximately 4-5% of control"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Application Method", "accepted_values": ["injection"]}]}],
+      "source_evidence": [{"page": 5, "quote": "20 to 25-fold reduction observed"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g028",
+      "physical_column": "Dosage",
+      "canonical_value": "10 µg dsdsRNase2 followed 24 h later by 25 µg dsGAPDH; assessed 72 h after the second injection",
+      "accepted_variants": ["10 µg then 25 µg after 24 h", "dsRNase2_GAPDH injection combination"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Application Method", "accepted_values": ["injection"]}]}],
+      "source_evidence": [{"page": 3, "quote": "initial injection of 10 µg ... After 24 h ... 25 µg of dsGAPDH"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g029",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "combined injection significantly knocked down GAPDH and dsRNase2 in their measured tissues",
+      "accepted_variants": ["GAPDH and dsRNase2 knockdown", "significant dual-target knockdown"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Application Method", "accepted_values": ["injection"]}]}],
+      "source_evidence": [{"page": 5, "quote": "significant knockdown of GAPDH ... injected nymphs showed a significant knockdown of dsRNase2"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g030",
+      "physical_column": "Application Method",
+      "canonical_value": "oral feeding of naked dsRNA on lettuce discs",
+      "accepted_variants": ["oral feeding", "lettuce-disc feeding"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}]}],
+      "source_evidence": [{"page": 3, "quote": "the same doses ... applied onto lettuce discs"}],
+      "semantic_class": "application_method"
+    },
+    {
+      "gold_fact_id": "p07_g031",
+      "physical_column": "Dosage",
+      "canonical_value": "25 µg naked dsGAPDH orally; assessed 72 h later",
+      "accepted_variants": ["25 µg dsGAPDH feeding; 72 h", "25 ug orally"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 3, "quote": "25 µg of dsGAPDH ... After 72 h from the second ... oral feeding"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g032",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "oral naked dsGAPDH caused no significant GAPDH knockdown",
+      "accepted_variants": ["no significant knockdown", "oral RNAi ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 7, "quote": "oral feeding of naked dsRNA did not produce any significant knockdown effects"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g033",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "head GAPDH expression significantly increased in the orally fed dsRNase2_GAPDH group",
+      "accepted_variants": ["significant GAPDH increase in head", "oral combination increased head GAPDH"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 7, "quote": "a significant increase in expression of GAPDH ... in the head tissue"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g034",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "orally fed dsdsRNase2 caused no significant dsRNase2 knockdown",
+      "accepted_variants": ["no significant dsRNase2 knockdown after feeding"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2"]}, {"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 7, "quote": "the fed nymphs did not show significant knockdown"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g035",
+      "physical_column": "Dosage",
+      "canonical_value": "10 µg dsdsRNase2 by injection followed 24 h later by 25 µg oral dsGAPDH; assessed 72 h after feeding",
+      "accepted_variants": ["10 µg injected then 25 µg fed after 24 h", "injection-followed-by-feeding regimen"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Application Method", "accepted_values": ["injection followed by oral feeding"]}]}],
+      "source_evidence": [{"page": 4, "quote": "10 µg ... by injection ... After 24 h, 25 µg ... was fed ... 72 h after feeding"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g036",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "injected dsRNase2 was knocked down, but subsequent oral dsGAPDH did not knock down GAPDH",
+      "accepted_variants": ["dsRNase2 knockdown with no GAPDH knockdown", "injection succeeded but feeding failed"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Application Method", "accepted_values": ["injection followed by oral feeding"]}]}],
+      "source_evidence": [{"page": 7, "quote": "injected nymphs showed a significant knockdown of dsRNase2 ... subsequent oral delivery ... no knockdown of GAPDH"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g037",
+      "physical_column": "Dosage",
+      "canonical_value": "50, 100, 500 and 1000 ng naked dsGAPDH in 5 µL by abdominal injection",
+      "accepted_variants": ["50-1000 ng dose-response; 5 µL", "50, 100, 500, 1000 ng"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Application Method", "accepted_values": ["injection"]}]}],
+      "source_evidence": [{"page": 3, "quote": "final doses of 50, 100, 500, and 1000 ng ... A volume of 5 µl"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g038",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "significant GAPDH knockdown at every injected dose, including 50 ng",
+      "accepted_variants": ["significant knockdown at all doses", "50 ng was effective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Application Method", "accepted_values": ["injection"]}]}],
+      "source_evidence": [{"page": 7, "quote": "significant knockdown effects were observed at all tested doses ... including ... 50 ng"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g039",
+      "physical_column": "Dosage",
+      "canonical_value": "1 µg naked dsGAPDH or dsCHS1 orally; assessed after 72 h",
+      "accepted_variants": ["1 µg oral dsRNA; 72 h", "1 ug GAPDH/CHS1 feeding"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "CHS1"]}, {"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 3, "quote": "feeding 1 µg of dsRNA targeting specific genes (GAPDH, CHS1) ... After 72 h"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g040",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "oral naked dsGAPDH and dsCHS1 caused no significant target-gene knockdown",
+      "accepted_variants": ["no significant knockdown of GAPDH or CHS1", "oral naked dsRNA ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "CHS1"]}, {"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 5, "quote": "Effect of oral feeding of naked dsRNA in M. sanguinipes"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g041",
+      "physical_column": "Delivery Material",
+      "canonical_value": "PLGA-encapsulated dsRNA nanoparticles",
+      "accepted_variants": ["PLGA-dsRNA", "PLGA nanoparticles"],
+      "valid_bindings": [{"claims": [{"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 4, "quote": "PLGA encapsulation ... oral delivery"}],
+      "semantic_class": "delivery_material"
+    },
+    {
+      "gold_fact_id": "p07_g042",
+      "physical_column": "Dosage",
+      "canonical_value": "10 µg injected dsdsRNase2, then after 48 h two oral 25 µg PLGA-dsGAPDH doses 24 h apart; assessed 96 h after the second feeding",
+      "accepted_variants": ["10 µg injection plus 25 µg PLGA-dsGAPDH twice", "PLGA RNAi-of-RNAi schedule"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLGA-dsRNA", "PLGA"]}]}],
+      "source_evidence": [{"page": 4, "quote": "After 48 h, 25 µg ... A second dose ... 24 h later ... 96 h after the second feeding"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g043",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "PLGA regimen knocked down injected dsRNase2 but did not knock down orally delivered GAPDH",
+      "accepted_variants": ["dsRNase2 knockdown; no GAPDH knockdown", "PLGA oral GAPDH ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["dsRNase2+GAPDH", "GAPDH+dsRNase2"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLGA-dsRNA", "PLGA"]}]}],
+      "source_evidence": [{"page": 7, "quote": "injection ... led to a significant knockdown of dsRNase2 ... PLGA-dsGAPDH did not lead to the knockdown of GAPDH"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g044",
+      "physical_column": "Application Method",
+      "canonical_value": "oral PLGA-dsGAPDH and PLGA-dsCHS1 feeding",
+      "accepted_variants": ["PLGA-dsRNA feeding", "oral PLGA nanoparticles"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "CHS1"]}]}],
+      "source_evidence": [{"page": 8, "quote": "M. sanguinipes PLGA-dsRNA feeding"}],
+      "semantic_class": "application_method"
+    },
+    {
+      "gold_fact_id": "p07_g045",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "oral PLGA-dsGAPDH and PLGA-dsCHS1 caused no significant knockdown",
+      "accepted_variants": ["no significant knockdown with PLGA", "PLGA oral RNAi ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "CHS1"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLGA-dsRNA", "PLGA"]}]}],
+      "source_evidence": [{"page": 7, "quote": "no significant knockdown was observed in either insect species"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g046",
+      "physical_column": "Delivery Material",
+      "canonical_value": "poly-L-arginine-PEG/dsRNA nanoparticles at a 10:1 weight ratio",
+      "accepted_variants": ["PLA-PEG-dsRNA 10:1 w/w", "poly-L-arginine-PEG nanoparticles"],
+      "valid_bindings": [{"claims": [{"physical_column": "Application Method", "accepted_values": ["oral feeding", "feeding"]}]}],
+      "source_evidence": [{"page": 4, "quote": "PLA-PEG and dsRNA were mixed in a 10:1 (W/W) ratio"}],
+      "semantic_class": "delivery_material"
+    },
+    {
+      "gold_fact_id": "p07_g047",
+      "physical_column": "Dosage",
+      "canonical_value": "10 µg PLA-PEG-dsGAPDH orally at 0, 24 and 48 h; assessed 72 h after first feeding",
+      "accepted_variants": ["10 µg three times over 48 h; assessed at 72 h", "10 ug initial plus two boosts"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 4, "quote": "10 µg ... After 24 and 48 h, additional doses ... at 72 h after the first feeding"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g048",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "short-course oral PLA-PEG-dsGAPDH caused no significant GAPDH knockdown",
+      "accepted_variants": ["no GAPDH knockdown", "PLA-PEG short regimen ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 7, "quote": "no knockdown of GAPDH was observed"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g049",
+      "physical_column": "Dosage",
+      "canonical_value": "5 µg PLA-PEG-dsGAPDH orally for 6 consecutive days; assessed 24 and 72 h after the last feeding",
+      "accepted_variants": ["5 µg daily for 6 days; 24/72 h endpoints", "long-term 5 ug regimen"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 4, "quote": "5 µg ... for 6 consecutive days ... at 24 and 72 h after the last feeding"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g050",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "long-course oral PLA-PEG-dsGAPDH caused no significant GAPDH knockdown at either endpoint",
+      "accepted_variants": ["no knockdown after 6-day regimen", "long-term PLA-PEG ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 7, "quote": "no knockdown ... in any tested tissues at two time points"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g051",
+      "physical_column": "Dosage",
+      "canonical_value": "10 µg PLA-PEG-dsGAPDH, dsCHS1, dsSec23 or dsAChE orally at 0, 24 and 48 h; assessed at 72 h",
+      "accepted_variants": ["10 µg three-dose PLA-PEG regimen", "10 ug initial plus 24/48 h boosts"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "CHS1", "Sec23", "AChE"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 4, "quote": "Initially, we fed 10 µg ... same dose ... after 24 and 48 h ... After 72 h"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g052",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "short-course PLA-PEG feeding caused no significant knockdown of GAPDH, CHS1, Sec23 or AChE",
+      "accepted_variants": ["no significant knockdown for any of four targets", "PLA-PEG short regimen ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "CHS1", "Sec23", "AChE"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 7, "quote": "no knockdown was observed for any of the targeted genes"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g053",
+      "physical_column": "Dosage",
+      "canonical_value": "5 µg PLA-PEG-dsGAPDH or dsSec23 orally for 5 consecutive days; assessed 24 and 48 h after the last feeding",
+      "accepted_variants": ["5 µg daily for 5 days; 24/48 h endpoints", "long-term 5 ug regimen"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "Sec23"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 4, "quote": "5 µg ... GAPDH and Sec23 for 5 consecutive days ... at 24 and 48 h"}],
+      "semantic_class": "treatment_schedule"
+    },
+    {
+      "gold_fact_id": "p07_g054",
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "long-course PLA-PEG feeding caused no significant GAPDH or Sec23 knockdown; Sec23 showed only a slight non-significant reduction",
+      "accepted_variants": ["no significant knockdown; slight non-significant Sec23 reduction", "long-term PLA-PEG ineffective"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Melanoplus sanguinipes", "M. sanguinipes"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH", "Sec23"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 7, "quote": "no significant knockdown ... except for a slight but non-significant reduction in Sec23 expression"}],
+      "semantic_class": "molecular_result"
+    },
+    {
+      "gold_fact_id": "p07_g055",
+      "physical_column": "Phenotypic Result",
+      "canonical_value": "naked dsGAPDH was fully degraded within 0.5 h in S. gregaria midgut juice, whereas PLA-PEG-dsGAPDH remained detectable up to 2 h",
+      "accepted_variants": ["PLA-PEG prolonged dsRNA stability to 2 h", "naked degraded by 30 min; complex detectable for 2 h"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "S. gregaria"]}, {"physical_column": "Target Gene", "accepted_values": ["GAPDH"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "PLA-PEG"]}]}],
+      "source_evidence": [{"page": 7, "quote": "naked dsRNA was completely degraded within 30 min ... remained detectable for up to 2 h"}],
+      "semantic_class": "delivery_stability_result"
+    },
+    {
+      "gold_fact_id": "p07_g056",
+      "physical_column": "Phenotypic Result",
+      "canonical_value": "orally delivered Cy3-PLA-PEG-dsRNA was detected in fat-body cells of both species after 24 h, with stronger fluorescence in S. gregaria",
+      "accepted_variants": ["24 h fat-body uptake in both species", "PLA-PEG-dsRNA permeated the gut and entered fat body"],
+      "valid_bindings": [{"claims": [{"physical_column": "Target Pest", "accepted_values": ["Schistocerca gregaria", "Melanoplus sanguinipes"]}, {"physical_column": "Delivery Material", "accepted_values": ["PLA-PEG-dsRNA", "Cy3-PLA-PEG-dsRNA"]}]}],
+      "source_evidence": [{"page": 7, "quote": "Cy3 fluorescence was clearly observed in the fat body cells of both ... particularly stronger in S. gregaria"}],
+      "semantic_class": "delivery_uptake_result"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-A-003",
+      "run_key": "V16-A-003",
+      "group": "A capability_no_db_clarify",
+      "question": "Explain HIGS in plain language.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true,
+        "concept_fast_path": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Explain HIGS in plain language.",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 3717.2
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "f9b4a3fa-36b4-4e8a-9644-6c732d31c232",
+            "metadata": {
+              "pipeline": "v16_answer",
+              "terminal": "answer",
+              "source_policy": "model_knowledge",
+              "route": {
+                "route": "answer",
+                "answer_parts": [
+                  "Explain HIGS in plain language."
+                ],
+                "evidence_parts": [],
+                "reason": "high_confidence_concept_answer",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "HIGS stands for **Host-Induced Gene Silencing**. In plain language: Scientists modify a crop plant so that it makes tiny RNA molecules that are harmless to the plant but deadly to specific pests. When a pest eats the plant, those RNA molecules enter the pest’s body and turn off a gene the pest needs to survive. This kills or stops the pest without using chemical sprays.",
+            "markdown": "HIGS stands for **Host-Induced Gene Silencing**. In plain language: Scientists modify a crop plant so that it makes tiny RNA molecules that are harmless to the plant but deadly to specific pests. When a pest eats the plant, those RNA molecules enter the pest’s body and turn off a gene the pest needs to survive. This kills or stops the pest without using chemical sprays.",
+            "followup_questions": [
+              "Can you show the supporting database records for HIGS in plain language?",
+              "Can you narrow this to a more specific database filter for HIGS in plain language?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 3717.26
+      },
+      "event_count": 5,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "f9b4a3fa-36b4-4e8a-9644-6c732d31c232",
+        "metadata": {
+          "pipeline": "v16_answer",
+          "terminal": "answer",
+          "source_policy": "model_knowledge",
+          "route": {
+            "route": "answer",
+            "answer_parts": [
+              "Explain HIGS in plain language."
+            ],
+            "evidence_parts": [],
+            "reason": "high_confidence_concept_answer",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "HIGS stands for **Host-Induced Gene Silencing**. In plain language: Scientists modify a crop plant so that it makes tiny RNA molecules that are harmless to the plant but deadly to specific pests. When a pest eats the plant, those RNA molecules enter the pest’s body and turn off a gene the pest needs to survive. This kills or stops the pest without using chemical sprays.",
+        "markdown": "HIGS stands for **Host-Induced Gene Silencing**. In plain language: Scientists modify a crop plant so that it makes tiny RNA molecules that are harmless to the plant but deadly to specific pests. When a pest eats the plant, those RNA molecules enter the pest’s body and turn off a gene the pest needs to survive. This kills or stops the pest without using chemical sprays.",
+        "followup_questions": [
+          "Can you show the supporting database records for HIGS in plain language?",
+          "Can you narrow this to a more specific database filter for HIGS in plain language?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-A-003",
+      "category": "concept",
+      "question": "Explain HIGS in plain language.",
+      "answer": "HIGS stands for **Host-Induced Gene Silencing**. In plain language, it's a way to protect plants from pests and diseases without using chemical pesticides.\n\nHere's how it works: Scientists modify the plant's DNA so that the plant itself makes tiny pieces of RNA (a molecule similar to DNA). When a pest—like an insect or a fungus—feeds on that plant, it swallows those tiny RNA pieces. Once inside the pest, the RNA pieces trick the pest's own cells into destroying a specific gene that the pest needs to survive. Without that gene working, the pest gets sick or dies.\n\nThink of it like this: The plant is turned into a \"secret weapon factory.\" It produces harmless-looking molecules that are actually instructions to sabotage the pest's own machinery. The pest eats the plant, and its own body turns against it.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 5296,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

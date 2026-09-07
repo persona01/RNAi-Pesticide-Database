@@ -1,0 +1,2856 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-M-001",
+      "run_key": "V16-DG-M-001",
+      "group": "diagnostic simple_multitask",
+      "question": "Explain why mortality is not knockdown, then return Plutella xylostella mortality numbers and target genes in the same response.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Explain why mortality is not knockdown, then return Plutella xylostella mortality numbers and target genes in the same response.",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 46583.41,
+            "route_ms": 0.05,
+            "planner_ms": 10725.03,
+            "gate_ms": 107.75,
+            "tool_ms": 348.3,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 12775.54,
+            "total_ms": 38805.57,
+            "planner_input_chars": 870,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4779,
+            "planner_input_est_tokens": 217,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1194,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 4335,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 41026.55,
+            "llm_input_chars": 25090,
+            "llm_output_chars": 7974
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "be7bf13b-d418-4890-822e-47d22cb8e89a",
+            "metadata": {
+              "pipeline": "v16_mixed",
+              "terminal": "answer",
+              "confidence": "medium",
+              "limitations": [
+                "Mortality numbers (e.g., percentages) are not provided; only qualitative phenotypes.",
+                "Some entries have phenotype 'N/A' and do not indicate lethality."
+              ],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "be7bf13b-d418-4890-822e-47d22cb8e89a",
+                "question": "return Plutella xylostella mortality numbers and target genes in the same response",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                    "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "field_concepts": [
+                        "target_gene",
+                        "phenotype"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-M-001:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-M-001:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-M-001:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    },
+                    "summary": "entity_value_search returned 1 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella",
+                      "candidates": [
+                        {
+                          "value": "Plutella xylostella",
+                          "confidence": 1.0,
+                          "source": "database_distinct_value+entity_index",
+                          "matched_alias": "Plutella xylostella",
+                          "field_concept": "target_pest",
+                          "count": 183
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 331.67
+                  },
+                  {
+                    "id": "session:v16-V16-DG-M-001:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "rows_by_filters",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value": [
+                            "Plutella xylostella"
+                          ],
+                          "value_origin": "session:v16-V16-DG-M-001:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-M-001:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concepts": [
+                        "target_gene",
+                        "phenotype"
+                      ]
+                    },
+                    "summary": "rows_by_filters returned 20 evidence item(s).",
+                    "facts": {
+                      "rows": [
+                        {
+                          "id": "RNAI_SIGS_00001",
+                          "target_gene": "Px-NPF1",
+                          "phenotype": "Growth Inhibition,Lethality",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00032",
+                          "target_gene": "arginine kinase (PxAK)",
+                          "phenotype": "Lethality, Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-40",
+                          "target_gene": "PxPGRP-S1",
+                          "phenotype": "Lethality",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_VIGS_00078",
+                          "target_gene": "sulfatase",
+                          "phenotype": "Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "vigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00002",
+                          "target_gene": "tyrosine hydroxylase (TH)",
+                          "phenotype": "Lethality,Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01229",
+                          "target_gene": "PxdsRNase1 and PxCht",
+                          "phenotype": "N/A",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00033",
+                          "target_gene": "integrin β1 subunit (Pxβ)",
+                          "phenotype": "Lethality, Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-56",
+                          "target_gene": "Pxylace-1",
+                          "phenotype": "Lethality",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00031",
+                          "target_gene": "ABCH1",
+                          "phenotype": "Lethality,Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_00002",
+                          "target_gene": "Px-NPF2",
+                          "phenotype": "Growth Inhibition,Lethality",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00034",
+                          "target_gene": "arginine kinase and integrin β1 subunit",
+                          "phenotype": "Lethality, Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-57",
+                          "target_gene": "Pxylsid-1",
+                          "phenotype": "N/A",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00032",
+                          "target_gene": "ABCH1",
+                          "phenotype": "Lethality,Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_00003",
+                          "target_gene": "Px-NPFR",
+                          "phenotype": "Growth Inhibition,Lethality",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00035",
+                          "target_gene": "PxEcR",
+                          "phenotype": "Lethality, Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-106",
+                          "target_gene": "STP",
+                          "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00045",
+                          "target_gene": "CYP6BG1",
+                          "phenotype": "Resistance Change,Metabolic Disruption",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_00164",
+                          "target_gene": "chitin synthase A",
+                          "phenotype": "Lethality,Growth Inhibition",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00036",
+                          "target_gene": "PxEcR",
+                          "phenotype": "Lethality",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-102",
+                          "target_gene": "EcR",
+                          "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                          "target_pest": "Plutella xylostella",
+                          "source_table": "migs"
+                        }
+                      ],
+                      "row_count": 20
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-DG-M-001:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 16.51
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The accepted evidence contains 20 rows for Plutella xylostella, listing target genes and phenotypes. Mortality is indicated by the 'Lethality' phenotype, but no numeric mortality rates are provided. Target genes with associated lethality include: Px-NPF1, arginine kinase (PxAK), PxPGRP-S1, tyrosine hydroxylase (TH), integrin β1 subunit (Pxβ), Pxylace-1, ABCH1, Px-NPF2, arginine kinase and integrin β1 subunit, Px-NPFR, PxEcR, STP, chitin synthase A, and EcR. Other target genes (sulfatase, PxdsRNase1 and PxCht, Pxylsid-1, CYP6BG1) show non-lethal or unknown phenotypes.",
+                  "claims": [
+                    {
+                      "claim": "Target gene Px-NPF1 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene arginine kinase (PxAK) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxPGRP-S1 is associated with phenotype Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene sulfatase is associated with phenotype Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene tyrosine hydroxylase (TH) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxdsRNase1 and PxCht has phenotype N/A in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene integrin β1 subunit (Pxβ) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Pxylace-1 is associated with phenotype Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene ABCH1 is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Px-NPF2 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene arginine kinase and integrin β1 subunit are associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Pxylsid-1 has phenotype N/A in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene ABCH1 (second occurrence) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Px-NPFR is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxEcR is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene STP is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene CYP6BG1 is associated with phenotypes Resistance Change and Metabolic Disruption in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene chitin synthase A is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxEcR (second occurrence) is associated with phenotype Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene EcR is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [
+                    "Mortality numbers (e.g., percentages) are not provided; only qualitative phenotypes.",
+                    "Some entries have phenotype 'N/A' and do not indicate lethality."
+                  ],
+                  "confidence": "medium",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                          "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella",
+                            "limit": 1
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_values"
+                                }
+                              }
+                            ],
+                            "field_concepts": [
+                              "target_gene",
+                              "phenotype"
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                          "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella",
+                            "limit": 1
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_values"
+                                }
+                              }
+                            ],
+                            "field_concepts": [
+                              "target_gene",
+                              "phenotype"
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "Plutella xylostella",
+                          "limit": 1
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "rows_by_filters",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "in",
+                              "value_from": {
+                                "tool_intent_id": "ti1",
+                                "output": "canonical_values"
+                              }
+                            }
+                          ],
+                          "field_concepts": [
+                            "target_gene",
+                            "phenotype"
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "limit": 1,
+                          "field_concept": "target_pest",
+                          "query": "Plutella xylostella"
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "rows_by_filters",
+                        "params": {
+                          "field_concepts": [
+                            "target_gene",
+                            "phenotype"
+                          ],
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "in",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-DG-M-001:e1",
+                                "path": "candidates.*.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-DG-M-001:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "limit": 1,
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "ti2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "field_concepts": [
+                              "target_gene",
+                              "phenotype"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-M-001:e1",
+                                  "path": "candidates.*.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-DG-M-001:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 1,
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "ti2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value": null,
+                                "value_origin": "session:v16-V16-DG-M-001:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-M-001:e1",
+                                  "path": "candidates.*.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 20,
+                            "field_concepts": [
+                              "target_gene",
+                              "phenotype"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-M-001:e1",
+                      "session:v16-V16-DG-M-001:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "t1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-DG-M-001:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 10725.03,
+                    "tool_ms": 348.3,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 870,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.05,
+                  "planner_ms": 10725.03,
+                  "gate_ms": 107.75,
+                  "tool_ms": 348.3,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 12775.54,
+                  "total_ms": 38805.57,
+                  "planner_input_chars": 870,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4779,
+                  "planner_input_est_tokens": 217,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1194,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 4335,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 41026.55,
+                  "llm_input_chars": 25090,
+                  "llm_output_chars": 7974
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-M-001",
+                  "next_evidence_number": 3,
+                  "last_question": "return Plutella xylostella mortality numbers and target genes in the same response",
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                      "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-DG-M-001:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "rows_by_filters",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value": [
+                              "Plutella xylostella"
+                            ],
+                            "value_origin": "session:v16-V16-DG-M-001:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-M-001:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concepts": [
+                          "target_gene",
+                          "phenotype"
+                        ]
+                      },
+                      "summary": "rows_by_filters returned 20 evidence item(s).",
+                      "facts": {
+                        "rows": [
+                          {
+                            "id": "RNAI_SIGS_00001",
+                            "target_gene": "Px-NPF1",
+                            "phenotype": "Growth Inhibition,Lethality",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00032",
+                            "target_gene": "arginine kinase (PxAK)",
+                            "phenotype": "Lethality, Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-40",
+                            "target_gene": "PxPGRP-S1",
+                            "phenotype": "Lethality",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_VIGS_00078",
+                            "target_gene": "sulfatase",
+                            "phenotype": "Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "vigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00002",
+                            "target_gene": "tyrosine hydroxylase (TH)",
+                            "phenotype": "Lethality,Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01229",
+                            "target_gene": "PxdsRNase1 and PxCht",
+                            "phenotype": "N/A",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00033",
+                            "target_gene": "integrin β1 subunit (Pxβ)",
+                            "phenotype": "Lethality, Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-56",
+                            "target_gene": "Pxylace-1",
+                            "phenotype": "Lethality",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00031",
+                            "target_gene": "ABCH1",
+                            "phenotype": "Lethality,Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_00002",
+                            "target_gene": "Px-NPF2",
+                            "phenotype": "Growth Inhibition,Lethality",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00034",
+                            "target_gene": "arginine kinase and integrin β1 subunit",
+                            "phenotype": "Lethality, Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-57",
+                            "target_gene": "Pxylsid-1",
+                            "phenotype": "N/A",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00032",
+                            "target_gene": "ABCH1",
+                            "phenotype": "Lethality,Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_00003",
+                            "target_gene": "Px-NPFR",
+                            "phenotype": "Growth Inhibition,Lethality",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00035",
+                            "target_gene": "PxEcR",
+                            "phenotype": "Lethality, Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-106",
+                            "target_gene": "STP",
+                            "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00045",
+                            "target_gene": "CYP6BG1",
+                            "phenotype": "Resistance Change,Metabolic Disruption",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_00164",
+                            "target_gene": "chitin synthase A",
+                            "phenotype": "Lethality,Growth Inhibition",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00036",
+                            "target_gene": "PxEcR",
+                            "phenotype": "Lethality",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-102",
+                            "target_gene": "EcR",
+                            "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                            "target_pest": "Plutella xylostella",
+                            "source_table": "migs"
+                          }
+                        ],
+                        "row_count": 20
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "t1",
+                        "tool_call_id": "ti2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-DG-M-001:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 16.51
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "Target gene Px-NPF1 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene arginine kinase (PxAK) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxPGRP-S1 is associated with phenotype Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene sulfatase is associated with phenotype Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene tyrosine hydroxylase (TH) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxdsRNase1 and PxCht has phenotype N/A in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene integrin β1 subunit (Pxβ) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Pxylace-1 is associated with phenotype Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene ABCH1 is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Px-NPF2 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene arginine kinase and integrin β1 subunit are associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Pxylsid-1 has phenotype N/A in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene ABCH1 (second occurrence) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene Px-NPFR is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxEcR is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene STP is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene CYP6BG1 is associated with phenotypes Resistance Change and Metabolic Disruption in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene chitin synthase A is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene PxEcR (second occurrence) is associated with phenotype Lethality in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Target gene EcR is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "return Plutella xylostella mortality numbers and target genes in the same response"
+                ],
+                "reason": "planner_route_resolution:The request has both a concept explanation part and a database evidence part.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "Explain why mortality is not knockdown"
+                  ],
+                  "evidence_parts": [
+                    "return Plutella xylostella mortality numbers and target genes in the same response"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "The request has both a concept explanation part and a database evidence part."
+                },
+                "raw": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "Explain why mortality is not knockdown"
+                  ],
+                  "evidence_parts": [
+                    "return Plutella xylostella mortality numbers and target genes in the same response"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "The request has both a concept explanation part and a database evidence part."
+                }
+              }
+            },
+            "kind": "answer",
+            "content": "Mortality is not knockdown because knockdown refers to a rapid, temporary paralysis or loss of coordination in insects after exposure to a pesticide—this effect can be reversible, with insects recovering if the dose is sublethal. In contrast, mortality is the irreversible cessation of life. In RNAi pesticide testing, knockdown is often measured within hours (e.g., 24 hours), while mortality is assessed after a longer period (e.g., 48–72 hours) to distinguish transient effects from true lethality.\n\nThe accepted evidence contains 20 rows for Plutella xylostella, listing target genes and phenotypes. Mortality is indicated by the 'Lethality' phenotype, but no numeric mortality rates are provided. Target genes with associated lethality include: Px-NPF1, arginine kinase (PxAK), PxPGRP-S1, tyrosine hydroxylase (TH), integrin β1 subunit (Pxβ), Pxylace-1, ABCH1, Px-NPF2, arginine kinase and integrin β1 subunit, Px-NPFR, PxEcR, STP, chitin synthase A, and EcR. Other target genes (sulfatase, PxdsRNase1 and PxCht, Pxylsid-1, CYP6BG1) show non-lethal or unknown phenotypes.",
+            "markdown": "Mortality is not knockdown because knockdown refers to a rapid, temporary paralysis or loss of coordination in insects after exposure to a pesticide—this effect can be reversible, with insects recovering if the dose is sublethal. In contrast, mortality is the irreversible cessation of life. In RNAi pesticide testing, knockdown is often measured within hours (e.g., 24 hours), while mortality is assessed after a longer period (e.g., 48–72 hours) to distinguish transient effects from true lethality.\n\nThe accepted evidence contains 20 rows for Plutella xylostella, listing target genes and phenotypes. Mortality is indicated by the 'Lethality' phenotype, but no numeric mortality rates are provided. Target genes with associated lethality include: Px-NPF1, arginine kinase (PxAK), PxPGRP-S1, tyrosine hydroxylase (TH), integrin β1 subunit (Pxβ), Pxylace-1, ABCH1, Px-NPF2, arginine kinase and integrin β1 subunit, Px-NPFR, PxEcR, STP, chitin synthase A, and EcR. Other target genes (sulfatase, PxdsRNase1 and PxCht, Pxylsid-1, CYP6BG1) show non-lethal or unknown phenotypes.",
+            "followup_questions": [
+              "Can you show more records for ['Plutella xylostella']?",
+              "Can you narrow these results by Target Pest?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-DG-M-001:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [
+              {
+                "tool": "rows_by_filters",
+                "subplan_id": "ti2",
+                "columns": [
+                  "id",
+                  "target_gene",
+                  "phenotype",
+                  "target_pest",
+                  "source_table"
+                ],
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_00001",
+                    "target_gene": "Px-NPF1",
+                    "phenotype": "Growth Inhibition,Lethality",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00032",
+                    "target_gene": "arginine kinase (PxAK)",
+                    "phenotype": "Lethality, Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-40",
+                    "target_gene": "PxPGRP-S1",
+                    "phenotype": "Lethality",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00078",
+                    "target_gene": "sulfatase",
+                    "phenotype": "Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00002",
+                    "target_gene": "tyrosine hydroxylase (TH)",
+                    "phenotype": "Lethality,Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01229",
+                    "target_gene": "PxdsRNase1 and PxCht",
+                    "phenotype": "N/A",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00033",
+                    "target_gene": "integrin β1 subunit (Pxβ)",
+                    "phenotype": "Lethality, Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-56",
+                    "target_gene": "Pxylace-1",
+                    "phenotype": "Lethality",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00031",
+                    "target_gene": "ABCH1",
+                    "phenotype": "Lethality,Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00002",
+                    "target_gene": "Px-NPF2",
+                    "phenotype": "Growth Inhibition,Lethality",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00034",
+                    "target_gene": "arginine kinase and integrin β1 subunit",
+                    "phenotype": "Lethality, Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-57",
+                    "target_gene": "Pxylsid-1",
+                    "phenotype": "N/A",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00032",
+                    "target_gene": "ABCH1",
+                    "phenotype": "Lethality,Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00003",
+                    "target_gene": "Px-NPFR",
+                    "phenotype": "Growth Inhibition,Lethality",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00035",
+                    "target_gene": "PxEcR",
+                    "phenotype": "Lethality, Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-106",
+                    "target_gene": "STP",
+                    "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00045",
+                    "target_gene": "CYP6BG1",
+                    "phenotype": "Resistance Change,Metabolic Disruption",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00164",
+                    "target_gene": "chitin synthase A",
+                    "phenotype": "Lethality,Growth Inhibition",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00036",
+                    "target_gene": "PxEcR",
+                    "phenotype": "Lethality",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-102",
+                    "target_gene": "EcR",
+                    "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                    "target_pest": "Plutella xylostella",
+                    "source_table": "migs"
+                  }
+                ],
+                "row_count": 20,
+                "warnings": [],
+                "sql": null
+              }
+            ],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - ['Plutella xylostella']",
+                "value": "['Plutella xylostella']",
+                "column": "Target Pest",
+                "operator": "in",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 46583.51,
+        "route_ms": 0.05,
+        "planner_ms": 10725.03,
+        "gate_ms": 107.75,
+        "tool_ms": 348.3,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 12775.54,
+        "total_ms": 38805.57,
+        "planner_input_chars": 870,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4779,
+        "planner_input_est_tokens": 217,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1194,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 4335,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 41026.55,
+        "llm_input_chars": 25090,
+        "llm_output_chars": 7974
+      },
+      "event_count": 35,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "be7bf13b-d418-4890-822e-47d22cb8e89a",
+        "metadata": {
+          "pipeline": "v16_mixed",
+          "terminal": "answer",
+          "confidence": "medium",
+          "limitations": [
+            "Mortality numbers (e.g., percentages) are not provided; only qualitative phenotypes.",
+            "Some entries have phenotype 'N/A' and do not indicate lethality."
+          ],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "be7bf13b-d418-4890-822e-47d22cb8e89a",
+            "question": "return Plutella xylostella mortality numbers and target genes in the same response",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "params": {
+                  "limit": 1,
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella"
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t1",
+                "tool": "rows_by_filters",
+                "params": {
+                  "field_concepts": [
+                    "target_gene",
+                    "phenotype"
+                  ],
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "in",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-M-001:e1",
+                        "path": "candidates.*.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-DG-M-001:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-M-001:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 1,
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella"
+                },
+                "summary": "entity_value_search returned 1 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella",
+                  "candidates": [
+                    {
+                      "value": "Plutella xylostella",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+entity_index",
+                      "matched_alias": "Plutella xylostella",
+                      "field_concept": "target_pest",
+                      "count": 183
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 331.67
+              },
+              {
+                "id": "session:v16-V16-DG-M-001:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "in",
+                      "value": [
+                        "Plutella xylostella"
+                      ],
+                      "value_origin": "session:v16-V16-DG-M-001:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-M-001:e1",
+                        "path": "candidates.*.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concepts": [
+                    "target_gene",
+                    "phenotype"
+                  ]
+                },
+                "summary": "rows_by_filters returned 20 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00001",
+                      "target_gene": "Px-NPF1",
+                      "phenotype": "Growth Inhibition,Lethality",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00032",
+                      "target_gene": "arginine kinase (PxAK)",
+                      "phenotype": "Lethality, Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-40",
+                      "target_gene": "PxPGRP-S1",
+                      "phenotype": "Lethality",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00078",
+                      "target_gene": "sulfatase",
+                      "phenotype": "Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00002",
+                      "target_gene": "tyrosine hydroxylase (TH)",
+                      "phenotype": "Lethality,Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01229",
+                      "target_gene": "PxdsRNase1 and PxCht",
+                      "phenotype": "N/A",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00033",
+                      "target_gene": "integrin β1 subunit (Pxβ)",
+                      "phenotype": "Lethality, Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-56",
+                      "target_gene": "Pxylace-1",
+                      "phenotype": "Lethality",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00031",
+                      "target_gene": "ABCH1",
+                      "phenotype": "Lethality,Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00002",
+                      "target_gene": "Px-NPF2",
+                      "phenotype": "Growth Inhibition,Lethality",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00034",
+                      "target_gene": "arginine kinase and integrin β1 subunit",
+                      "phenotype": "Lethality, Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-57",
+                      "target_gene": "Pxylsid-1",
+                      "phenotype": "N/A",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00032",
+                      "target_gene": "ABCH1",
+                      "phenotype": "Lethality,Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00003",
+                      "target_gene": "Px-NPFR",
+                      "phenotype": "Growth Inhibition,Lethality",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00035",
+                      "target_gene": "PxEcR",
+                      "phenotype": "Lethality, Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-106",
+                      "target_gene": "STP",
+                      "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00045",
+                      "target_gene": "CYP6BG1",
+                      "phenotype": "Resistance Change,Metabolic Disruption",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00164",
+                      "target_gene": "chitin synthase A",
+                      "phenotype": "Lethality,Growth Inhibition",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00036",
+                      "target_gene": "PxEcR",
+                      "phenotype": "Lethality",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-102",
+                      "target_gene": "EcR",
+                      "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                      "target_pest": "Plutella xylostella",
+                      "source_table": "migs"
+                    }
+                  ],
+                  "row_count": 20
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-DG-M-001:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 16.51
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The accepted evidence contains 20 rows for Plutella xylostella, listing target genes and phenotypes. Mortality is indicated by the 'Lethality' phenotype, but no numeric mortality rates are provided. Target genes with associated lethality include: Px-NPF1, arginine kinase (PxAK), PxPGRP-S1, tyrosine hydroxylase (TH), integrin β1 subunit (Pxβ), Pxylace-1, ABCH1, Px-NPF2, arginine kinase and integrin β1 subunit, Px-NPFR, PxEcR, STP, chitin synthase A, and EcR. Other target genes (sulfatase, PxdsRNase1 and PxCht, Pxylsid-1, CYP6BG1) show non-lethal or unknown phenotypes.",
+              "claims": [
+                {
+                  "claim": "Target gene Px-NPF1 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene arginine kinase (PxAK) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxPGRP-S1 is associated with phenotype Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene sulfatase is associated with phenotype Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene tyrosine hydroxylase (TH) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxdsRNase1 and PxCht has phenotype N/A in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene integrin β1 subunit (Pxβ) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Pxylace-1 is associated with phenotype Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene ABCH1 is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Px-NPF2 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene arginine kinase and integrin β1 subunit are associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Pxylsid-1 has phenotype N/A in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene ABCH1 (second occurrence) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Px-NPFR is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxEcR is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene STP is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene CYP6BG1 is associated with phenotypes Resistance Change and Metabolic Disruption in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene chitin synthase A is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxEcR (second occurrence) is associated with phenotype Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene EcR is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                }
+              ],
+              "limitations": [
+                "Mortality numbers (e.g., percentages) are not provided; only qualitative phenotypes.",
+                "Some entries have phenotype 'N/A' and do not indicate lethality."
+              ],
+              "confidence": "medium",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-DG-M-001:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                      "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella",
+                        "limit": 1
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_values"
+                            }
+                          }
+                        ],
+                        "field_concepts": [
+                          "target_gene",
+                          "phenotype"
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                      "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella",
+                        "limit": 1
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_values"
+                            }
+                          }
+                        ],
+                        "field_concepts": [
+                          "target_gene",
+                          "phenotype"
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella",
+                      "limit": 1
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_values"
+                          }
+                        }
+                      ],
+                      "field_concepts": [
+                        "target_gene",
+                        "phenotype"
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "field_concepts": [
+                        "target_gene",
+                        "phenotype"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-M-001:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-M-001:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "limit": 1,
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "ti2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "field_concepts": [
+                          "target_gene",
+                          "phenotype"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-M-001:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-DG-M-001:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 1,
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "ti2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value": null,
+                            "value_origin": "session:v16-V16-DG-M-001:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-M-001:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concepts": [
+                          "target_gene",
+                          "phenotype"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-M-001:e1",
+                  "session:v16-V16-DG-M-001:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-M-001:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 10725.03,
+                "tool_ms": 348.3,
+                "judge_ms": 0.0,
+                "planner_input_chars": 870,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.05,
+              "planner_ms": 10725.03,
+              "gate_ms": 107.75,
+              "tool_ms": 348.3,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 12775.54,
+              "total_ms": 38805.57,
+              "planner_input_chars": 870,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4779,
+              "planner_input_est_tokens": 217,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1194,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 4335,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 41026.55,
+              "llm_input_chars": 25090,
+              "llm_output_chars": 7974
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-M-001",
+              "next_evidence_number": 3,
+              "last_question": "return Plutella xylostella mortality numbers and target genes in the same response",
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "What are the mortality numbers and target genes for Plutella xylostella?",
+                  "goal": "Retrieve rows containing mortality phenotype and target gene for Plutella xylostella.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-DG-M-001:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "rows_by_filters",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "in",
+                        "value": [
+                          "Plutella xylostella"
+                        ],
+                        "value_origin": "session:v16-V16-DG-M-001:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-DG-M-001:e1",
+                          "path": "candidates.*.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concepts": [
+                      "target_gene",
+                      "phenotype"
+                    ]
+                  },
+                  "summary": "rows_by_filters returned 20 evidence item(s).",
+                  "facts": {
+                    "rows": [
+                      {
+                        "id": "RNAI_SIGS_00001",
+                        "target_gene": "Px-NPF1",
+                        "phenotype": "Growth Inhibition,Lethality",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00032",
+                        "target_gene": "arginine kinase (PxAK)",
+                        "phenotype": "Lethality, Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-40",
+                        "target_gene": "PxPGRP-S1",
+                        "phenotype": "Lethality",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00078",
+                        "target_gene": "sulfatase",
+                        "phenotype": "Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00002",
+                        "target_gene": "tyrosine hydroxylase (TH)",
+                        "phenotype": "Lethality,Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01229",
+                        "target_gene": "PxdsRNase1 and PxCht",
+                        "phenotype": "N/A",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00033",
+                        "target_gene": "integrin β1 subunit (Pxβ)",
+                        "phenotype": "Lethality, Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-56",
+                        "target_gene": "Pxylace-1",
+                        "phenotype": "Lethality",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00031",
+                        "target_gene": "ABCH1",
+                        "phenotype": "Lethality,Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00002",
+                        "target_gene": "Px-NPF2",
+                        "phenotype": "Growth Inhibition,Lethality",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00034",
+                        "target_gene": "arginine kinase and integrin β1 subunit",
+                        "phenotype": "Lethality, Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-57",
+                        "target_gene": "Pxylsid-1",
+                        "phenotype": "N/A",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00032",
+                        "target_gene": "ABCH1",
+                        "phenotype": "Lethality,Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00003",
+                        "target_gene": "Px-NPFR",
+                        "phenotype": "Growth Inhibition,Lethality",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00035",
+                        "target_gene": "PxEcR",
+                        "phenotype": "Lethality, Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-106",
+                        "target_gene": "STP",
+                        "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00045",
+                        "target_gene": "CYP6BG1",
+                        "phenotype": "Resistance Change,Metabolic Disruption",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00164",
+                        "target_gene": "chitin synthase A",
+                        "phenotype": "Lethality,Growth Inhibition",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00036",
+                        "target_gene": "PxEcR",
+                        "phenotype": "Lethality",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-102",
+                        "target_gene": "EcR",
+                        "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                        "target_pest": "Plutella xylostella",
+                        "source_table": "migs"
+                      }
+                    ],
+                    "row_count": 20
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "t1",
+                    "tool_call_id": "ti2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-DG-M-001:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 16.51
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "Target gene Px-NPF1 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene arginine kinase (PxAK) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxPGRP-S1 is associated with phenotype Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene sulfatase is associated with phenotype Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene tyrosine hydroxylase (TH) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxdsRNase1 and PxCht has phenotype N/A in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene integrin β1 subunit (Pxβ) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Pxylace-1 is associated with phenotype Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene ABCH1 is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Px-NPF2 is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene arginine kinase and integrin β1 subunit are associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Pxylsid-1 has phenotype N/A in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene ABCH1 (second occurrence) is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene Px-NPFR is associated with phenotypes Growth Inhibition and Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxEcR is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene STP is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene CYP6BG1 is associated with phenotypes Resistance Change and Metabolic Disruption in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene chitin synthase A is associated with phenotypes Lethality and Growth Inhibition in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene PxEcR (second occurrence) is associated with phenotype Lethality in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                },
+                {
+                  "claim": "Target gene EcR is associated with phenotypes Lethality, Growth Inhibition, and Reproductive Toxicity in Plutella xylostella.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-M-001:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "return Plutella xylostella mortality numbers and target genes in the same response"
+            ],
+            "reason": "planner_route_resolution:The request has both a concept explanation part and a database evidence part.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "Explain why mortality is not knockdown"
+              ],
+              "evidence_parts": [
+                "return Plutella xylostella mortality numbers and target genes in the same response"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "The request has both a concept explanation part and a database evidence part."
+            },
+            "raw": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "Explain why mortality is not knockdown"
+              ],
+              "evidence_parts": [
+                "return Plutella xylostella mortality numbers and target genes in the same response"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "The request has both a concept explanation part and a database evidence part."
+            }
+          }
+        },
+        "kind": "answer",
+        "content": "Mortality is not knockdown because knockdown refers to a rapid, temporary paralysis or loss of coordination in insects after exposure to a pesticide—this effect can be reversible, with insects recovering if the dose is sublethal. In contrast, mortality is the irreversible cessation of life. In RNAi pesticide testing, knockdown is often measured within hours (e.g., 24 hours), while mortality is assessed after a longer period (e.g., 48–72 hours) to distinguish transient effects from true lethality.\n\nThe accepted evidence contains 20 rows for Plutella xylostella, listing target genes and phenotypes. Mortality is indicated by the 'Lethality' phenotype, but no numeric mortality rates are provided. Target genes with associated lethality include: Px-NPF1, arginine kinase (PxAK), PxPGRP-S1, tyrosine hydroxylase (TH), integrin β1 subunit (Pxβ), Pxylace-1, ABCH1, Px-NPF2, arginine kinase and integrin β1 subunit, Px-NPFR, PxEcR, STP, chitin synthase A, and EcR. Other target genes (sulfatase, PxdsRNase1 and PxCht, Pxylsid-1, CYP6BG1) show non-lethal or unknown phenotypes.",
+        "markdown": "Mortality is not knockdown because knockdown refers to a rapid, temporary paralysis or loss of coordination in insects after exposure to a pesticide—this effect can be reversible, with insects recovering if the dose is sublethal. In contrast, mortality is the irreversible cessation of life. In RNAi pesticide testing, knockdown is often measured within hours (e.g., 24 hours), while mortality is assessed after a longer period (e.g., 48–72 hours) to distinguish transient effects from true lethality.\n\nThe accepted evidence contains 20 rows for Plutella xylostella, listing target genes and phenotypes. Mortality is indicated by the 'Lethality' phenotype, but no numeric mortality rates are provided. Target genes with associated lethality include: Px-NPF1, arginine kinase (PxAK), PxPGRP-S1, tyrosine hydroxylase (TH), integrin β1 subunit (Pxβ), Pxylace-1, ABCH1, Px-NPF2, arginine kinase and integrin β1 subunit, Px-NPFR, PxEcR, STP, chitin synthase A, and EcR. Other target genes (sulfatase, PxdsRNase1 and PxCht, Pxylsid-1, CYP6BG1) show non-lethal or unknown phenotypes.",
+        "followup_questions": [
+          "Can you show more records for ['Plutella xylostella']?",
+          "Can you narrow these results by Target Pest?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-DG-M-001:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [
+          {
+            "tool": "rows_by_filters",
+            "subplan_id": "ti2",
+            "columns": [
+              "id",
+              "target_gene",
+              "phenotype",
+              "target_pest",
+              "source_table"
+            ],
+            "rows": [
+              {
+                "id": "RNAI_SIGS_00001",
+                "target_gene": "Px-NPF1",
+                "phenotype": "Growth Inhibition,Lethality",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00032",
+                "target_gene": "arginine kinase (PxAK)",
+                "phenotype": "Lethality, Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-40",
+                "target_gene": "PxPGRP-S1",
+                "phenotype": "Lethality",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_VIGS_00078",
+                "target_gene": "sulfatase",
+                "phenotype": "Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00002",
+                "target_gene": "tyrosine hydroxylase (TH)",
+                "phenotype": "Lethality,Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01229",
+                "target_gene": "PxdsRNase1 and PxCht",
+                "phenotype": "N/A",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00033",
+                "target_gene": "integrin β1 subunit (Pxβ)",
+                "phenotype": "Lethality, Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-56",
+                "target_gene": "Pxylace-1",
+                "phenotype": "Lethality",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_OTHERS_00031",
+                "target_gene": "ABCH1",
+                "phenotype": "Lethality,Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00002",
+                "target_gene": "Px-NPF2",
+                "phenotype": "Growth Inhibition,Lethality",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00034",
+                "target_gene": "arginine kinase and integrin β1 subunit",
+                "phenotype": "Lethality, Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-57",
+                "target_gene": "Pxylsid-1",
+                "phenotype": "N/A",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_OTHERS_00032",
+                "target_gene": "ABCH1",
+                "phenotype": "Lethality,Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00003",
+                "target_gene": "Px-NPFR",
+                "phenotype": "Growth Inhibition,Lethality",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00035",
+                "target_gene": "PxEcR",
+                "phenotype": "Lethality, Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-106",
+                "target_gene": "STP",
+                "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_OTHERS_00045",
+                "target_gene": "CYP6BG1",
+                "phenotype": "Resistance Change,Metabolic Disruption",
+                "target_pest": "Plutella xylostella",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00164",
+                "target_gene": "chitin synthase A",
+                "phenotype": "Lethality,Growth Inhibition",
+                "target_pest": "Plutella xylostella",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00036",
+                "target_gene": "PxEcR",
+                "phenotype": "Lethality",
+                "target_pest": "Plutella xylostella",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-102",
+                "target_gene": "EcR",
+                "phenotype": "Lethality, Growth Inhibition, Reproductive Toxicity",
+                "target_pest": "Plutella xylostella",
+                "source_table": "migs"
+              }
+            ],
+            "row_count": 20,
+            "warnings": [],
+            "sql": null
+          }
+        ],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - ['Plutella xylostella']",
+            "value": "['Plutella xylostella']",
+            "column": "Target Pest",
+            "operator": "in",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-M-001",
+      "category": "simple_multitask",
+      "question": "Explain why mortality is not knockdown, then return Plutella xylostella mortality numbers and target genes in the same response.",
+      "answer": "## Explanation: Why mortality is not knockdown\n\nIn RNA interference (RNAi) experiments, **knockdown** refers to the reduction of target gene expression at the mRNA (or protein) level – it is a measure of silencing efficiency. **Mortality**, on the other hand, is a phenotypic endpoint – the death of the organism. These two are distinct because:\n\n- A high knockdown does not guarantee mortality if the target gene is non‑essential or if the organism can compensate.\n- A low knockdown may still cause mortality if the gene product is critical and even a small reduction is lethal.\n- Other factors (off‑target effects, delivery efficiency, environmental conditions) can also decouple the two.\n\nThus, knockdown is a molecular readout, while mortality is an organismal outcome; they are related but not equivalent.\n\n---\n\n## Regarding Plutella xylostella mortality numbers and target genes\n\nI cannot access or retrieve specific database records (e.g., mortality counts, target gene lists) for *Plutella xylostella* or any other organism. As a no‑tool baseline assistant, I do not have the ability to query the project database, search literature, or verify such granular data. Please consult the relevant RNAi database or experimental records for that information.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 5106,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

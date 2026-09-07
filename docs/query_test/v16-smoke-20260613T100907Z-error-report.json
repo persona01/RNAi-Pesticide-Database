@@ -1,0 +1,384 @@
+{
+  "run_id": "v16-smoke-20260613T100907Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-A-002",
+      "question": "What does LC50 mean when I read a study summary?",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 69.42
+      },
+      "reproduction_input": {
+        "id": "V16-6-A-002",
+        "group": "answer",
+        "question": "What does LC50 mean when I read a study summary?",
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-E-001",
+      "question": "Show me records for Plutella xylostella with dsRNA.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 26.17
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-001",
+        "group": "evidence",
+        "question": "Show me records for Plutella xylostella with dsRNA.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-E-002",
+      "question": "Find the studies that mention LC50 for Tuta absoluta.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 27.83
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-002",
+        "group": "evidence",
+        "question": "Find the studies that mention LC50 for Tuta absoluta.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-E-003",
+      "question": "I need the entries that mention phenotypic results for Spodoptera exigua.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 14.98
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-003",
+        "group": "evidence",
+        "question": "I need the entries that mention phenotypic results for Spodoptera exigua.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-E-004",
+      "question": "Which records talk about miRNA and target genes?",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 13.4
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-004",
+        "group": "evidence",
+        "question": "Which records talk about miRNA and target genes?",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-M-001",
+      "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 13.7
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-001",
+        "group": "mixed",
+        "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-M-002",
+      "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 16.03
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-002",
+        "group": "mixed",
+        "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T100907Z",
+      "case_id": "V16-6-M-003",
+      "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 12.86
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-003",
+        "group": "mixed",
+        "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "planner view leaks physical schema: ['row_id']"
+      }
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

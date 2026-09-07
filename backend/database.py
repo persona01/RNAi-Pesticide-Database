@@ -241,6 +241,11 @@ class DatabaseConnection:
             return None
         self._closed = True
         try:
+            if self._conn is not None:
+                try:
+                    self._conn.rollback()
+                except Exception:
+                    LOGGER.exception("Failed to rollback database connection before returning it to the pool")
             if self._pool_context is not None:
                 return self._pool_context.__exit__(None, None, None)
             return self._conn.close()

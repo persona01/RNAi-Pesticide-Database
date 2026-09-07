@@ -1,0 +1,59 @@
+{
+  "run_id": "v16-smoke-20260728T122504Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260728T122504Z",
+      "case_id": "V16-E-017",
+      "question": "For a canonical gene Pxwhite, show RNAi effect context and numbers.",
+      "failed_stage": "judge",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 90753.08
+      },
+      "reproduction_input": {
+        "id": "V16-E-017",
+        "question": "For a canonical gene Pxwhite, show RNAi effect context and numbers.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ],
+        "source_suite": "diagnostic_challenge",
+        "selection_seed": 20260728,
+        "previous_score": 0.5
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "judge_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "judge output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw judge output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "V16WorkflowError",
+        "message": "judge accepted binding evidence as answer evidence"
+      }
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

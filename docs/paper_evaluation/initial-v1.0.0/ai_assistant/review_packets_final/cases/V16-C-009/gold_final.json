@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-009",
+  "category": "cross_table",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"filter":{"Knockdown Efficiency":"High"},"denominator_records":2060,"distinct_case_normalized_target_gene_field_values":1510,"most_frequent":[{"target_gene":"EcR","count":14}]},
+  "record_ids": [],
+  "count": 2060,
+  "ranking": [{"rank":1,"value":"EcR","count":14},{"rank":2,"value":"β-Actin","count":13},{"rank":3,"value":"Snf7","count":12},{"rank":4,"value":"v-ATPase subunit C","count":10},{"rank":4,"value":"Vacuolar-type H+-ATPase","count":10},{"rank":6,"value":"Catalase","count":9},{"rank":7,"value":"clathrin heavy chain","count":8},{"rank":7,"value":"Met","count":8},{"rank":7,"value":"β-Actin (ACT)","count":8},{"rank":10,"value":"Orco","count":7},{"rank":10,"value":"Rop","count":7},{"rank":10,"value":"Sec23","count":7},{"rank":10,"value":"α-amylase","count":7}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Exact case-normalized High filter; Target Gene remains a full free-text field value."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched: 2060 High records; 1510 distinct values; EcR 14, β-Actin 13, Snf7 12."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

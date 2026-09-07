@@ -1,0 +1,131 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The total number of records with target gene vATPase is 17.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-007:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "gene_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 1,
+            "field_concept": "target_gene",
+            "query": "vATPase"
+          },
+          "summary": "gene_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_gene",
+            "query": "vATPase",
+            "candidates": [
+              {
+                "value": "vATPase A",
+                "confidence": 0.82,
+                "source": "database_distinct_value",
+                "matched_alias": "vATPase",
+                "field_concept": "target_gene",
+                "count": 16
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.83
+        },
+        {
+          "id": "session:v16-V16-C-007:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "count_records",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_gene",
+                "operator": "eq",
+                "value": "vATPase A",
+                "value_origin": "session:v16-V16-C-007:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-C-007:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 20
+          },
+          "summary": "count_records returned 17 evidence item(s).",
+          "facts": {
+            "counts": [
+              {
+                "source_table": "sigs",
+                "count": 1
+              },
+              {
+                "source_table": "higs",
+                "count": 0
+              },
+              {
+                "source_table": "migs",
+                "count": 4
+              },
+              {
+                "source_table": "vigs",
+                "count": 0
+              },
+              {
+                "source_table": "others",
+                "count": 12
+              }
+            ],
+            "total": 17
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "ti2",
+            "source_evidence_ids": [
+              "session:v16-V16-C-007:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 13.31
+        }
+      ],
+      "latency_ms": 13724.9
+    },
+    "no_tool": {
+      "answer": "I cannot access or query any database to count records. I have no information about the number of records with target gene vATPase in any project database.",
+      "latency_ms": 2308
+    }
+  }
+}

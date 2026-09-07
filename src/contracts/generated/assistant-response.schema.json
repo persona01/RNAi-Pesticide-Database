@@ -1,5 +1,66 @@
 {
   "$defs": {
+    "AnswerDataResult": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "row_count": {
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql"
+        },
+        "subplan_id": {
+          "title": "Subplan Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tool",
+        "subplan_id",
+        "columns",
+        "rows",
+        "row_count"
+      ],
+      "title": "AnswerDataResult",
+      "type": "object"
+    },
     "AnswerResponse": {
       "additionalProperties": false,
       "properties": {
@@ -11,6 +72,14 @@
           "const": "2.0",
           "title": "Contract Version",
           "type": "string"
+        },
+        "data_results": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AnswerDataResult"
+          },
+          "title": "Data Results",
+          "type": "array"
         },
         "followup_questions": {
           "default": [],
@@ -38,6 +107,15 @@
         "request_id": {
           "title": "Request Id",
           "type": "string"
+        },
+        "searchable_focus": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Searchable Focus",
+          "type": "array"
         },
         "sources": {
           "default": [],

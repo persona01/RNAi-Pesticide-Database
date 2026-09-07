@@ -1,0 +1,177 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-MX-004",
+  "category": "simple_multitask",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {
+    "concept": "RNAi efficiency on phenotype is the magnitude or strength of the observed organism-level phenotype attributed to RNAi, such as mortality, growth inhibition, or reproductive effects; it is distinct from molecular knockdown efficiency.",
+    "target_genes": [
+      "AChE",
+      "nAChRs",
+      "Pain",
+      "Pyx",
+      "RyR",
+      "RyRs",
+      "TaMet",
+      "TRPA1"
+    ]
+  },
+  "record_ids": [
+    "others|2904|RNAI_OTHERS_02904",
+    "others|2905|RNAI_OTHERS_02905",
+    "others|2906|RNAI_OTHERS_02906",
+    "others|3843|RNAI_OTHERS_03843",
+    "others|4641|RNAI_OTHERS_04641",
+    "others|630|RNAI_OTHERS_00630",
+    "others|631|RNAI_OTHERS_00631",
+    "others|632|RNAI_OTHERS_00632",
+    "others|633|RNAI_OTHERS_00633",
+    "others|634|RNAI_OTHERS_00634"
+  ],
+  "count": 10,
+  "ranking": [],
+  "concept_criteria": [
+    "Defines RNAi efficiency on phenotype as the magnitude or strength of an observed organism-level phenotype attributed to RNAi.",
+    "Distinguishes phenotype efficiency from molecular knockdown efficiency."
+  ],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": {
+    "concept": "Explain RNAi efficiency on phenotype.",
+    "db": "List every Tuta absoluta record whose RNAi Efficiency on Phenotype field is exactly High, with its Target Gene."
+  },
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": true,
+    "count": true,
+    "ranking": false,
+    "concept": true,
+    "refusal": false,
+    "simple_multitask": true
+  },
+  "evidence": [
+    {
+      "source_table": "others",
+      "row_id": "2904",
+      "ID": "RNAI_OTHERS_02904",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "TRPA1",
+      "Knockdown Efficiency": "High",
+      "Phenotype": "Behavioral Aberration",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "preferred temperature decreased 2°C (from 25–27°C to 22.5–24.5°C) (Figure 9)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "2905",
+      "ID": "RNAI_OTHERS_02905",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "Pain",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Behavioral Aberration",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "preferred temperature decreased 2°C (from 25–27°C to 22.5–24.5°C) (Figure 9)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "2906",
+      "ID": "RNAI_OTHERS_02906",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "Pyx",
+      "Knockdown Efficiency": "High",
+      "Phenotype": "Behavioral Aberration",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "preferred temperature decreased 2°C (from 25–27°C to 22.5–24.5°C) (Figure 9)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "3843",
+      "ID": "RNAI_OTHERS_03843",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "RyR",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Lethality",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "Reduction in survival and emergence of adults"
+    },
+    {
+      "source_table": "others",
+      "row_id": "4641",
+      "ID": "RNAI_OTHERS_04641",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "TaMet",
+      "Knockdown Efficiency": "N/A",
+      "Phenotype": "Lethality,Teratogenicity",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "(1) Mortality rate 80% (Figure 4B) (2) 47.5% died during pupal stage with molting defects (3) 60% wing deformities in adults (Figure 4C)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "630",
+      "ID": "RNAI_OTHERS_00630",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "AChE",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Lethality,Growth Inhibition",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "(1) Mortality significantly increased (Fig. 2) (2) Pre-pupal weight reduced to 1.62±0.05 mg at 5 μg (Table 2) (3) Pupal weight reduced to 2.31±0.02 mg at 5 μg (Table 2)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "631",
+      "ID": "RNAI_OTHERS_00631",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "nAChRs",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Lethality,Growth Inhibition",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "(1) Mortality 80.47% at 5 μg (Fig. 4) (2) Pre-pupal weight reduced to 1.46±0.03 mg at 5 μg (Table 2) (3) Pupal weight reduced to 1.94±0.06 mg at 5 μg (Table 2)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "632",
+      "ID": "RNAI_OTHERS_00632",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "RyRs",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Lethality,Growth Inhibition",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "(1) Mortality 92.59±5.73% at 5 μg (Fig. 2) (2) Pre-pupal weight reduced to 1.24±0.04 mg at 5 μg (Table 2) (3) Pupal weight reduced to 0.66±0.03 mg at 5 μg (Table 2)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "633",
+      "ID": "RNAI_OTHERS_00633",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "AChE",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Lethality,Growth Inhibition",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "(1) Mortality significantly increased (Fig. 4) (2) Pupal weight reduced to 1.98±0.02 mg (Table 3)"
+    },
+    {
+      "source_table": "others",
+      "row_id": "634",
+      "ID": "RNAI_OTHERS_00634",
+      "Target Pest": "Tuta absoluta",
+      "Target Gene": "nAChRs",
+      "Knockdown Efficiency": "Medium",
+      "Phenotype": "Lethality,Growth Inhibition",
+      "RNAi Efficiency on Phenotype": "High",
+      "Phenotypic Result": "(1) Mortality 80.47% (Fig. 4) (2) Pre-pupal weight reduced to 1.71±0.01 mg (Table 3) (3) Pupal weight reduced to 1.83±0.02 mg (Table 3)"
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Matching policy: Target Pest equals Tuta absoluta and RNAi Efficiency on Phenotype equals High, after trimming and case-folding.",
+    "Target-gene strings are preserved exactly; no synonym, abbreviation, or multi-gene splitting was applied.",
+    "Denominator: 60 Tuta absoluta records; 10 have High phenotype effect.",
+    "Missing policy: blank and N/A phenotype-efficiency values are excluded.",
+    "No ranking or tie policy applies."
+  ]
+}

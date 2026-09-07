@@ -1,0 +1,53 @@
+{
+  "schema_version": "ai-reader-deepseek-v4-benchmark-manifest-v1",
+  "created_at": "2026-07-28T02:49:22.524832+00:00",
+  "model_id": "deepseek-v4-flash",
+  "papers": [
+    {
+      "paper_index": 1,
+      "doi": "10.1016/j.pestbp.2025.106558",
+      "label": "nanoparticle and naked dsRNA systemic delivery"
+    },
+    {
+      "paper_index": 3,
+      "doi": "10.3389/fpls.2021.728652",
+      "label": "foliar spray SIGS"
+    },
+    {
+      "paper_index": 4,
+      "doi": "10.7717/peerj.2673",
+      "label": "exogenous dsRNA, PITIGS, and stable HIGS"
+    },
+    {
+      "paper_index": 6,
+      "doi": "10.1016/j.pestbp.2024.105905",
+      "label": "egg soaking dose and fragment study"
+    },
+    {
+      "paper_index": 8,
+      "doi": "10.1016/j.jinsphys.2015.06.006",
+      "label": "multi-target in-planta HIGS"
+    }
+  ],
+  "requested_papers_this_invocation": [
+    8
+  ],
+  "variants": {
+    "single_pass": "production single-pass extract_records path"
+  },
+  "selected_variants": [
+    "single_pass"
+  ],
+  "run_policy": {
+    "repetitions": 1,
+    "pressure_tests": false,
+    "selection": "pre-frozen random retrospective test",
+    "accuracy_reference": "pre-frozen V4 Gold against original paper",
+    "independent_gpt_judgment": false,
+    "database_alignment_used": false
+  },
+  "source_manifest": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/random_tests/20260728_paper_08/FREEZE.json",
+  "git_commit": "6b078ebb3f8804dc880f93cfebfacbd166b988ca",
+  "freeze_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/random_tests/20260728_paper_08/FREEZE.json",
+  "freeze_manifest_sha256": "9057c0c0a1e68002fcc13988c106fa66c830bc767c748444e7ff44400b3648b3"
+}

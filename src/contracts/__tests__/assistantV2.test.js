@@ -28,4 +28,24 @@ describe('assistant v2 validators', () => {
     delete missingRequest.request_id
     expect(() => validateAssistantResponse(missingRequest)).toThrow()
   })
+
+  it('rejects removed correction responses and complete envelopes', () => {
+    const correction = {
+      contract_version: '2.0',
+      request_id: 'req-2',
+      kind: 'correction',
+      message: 'Use a corrected question.',
+      corrected_questions: [],
+      retryable: true,
+    }
+
+    expect(() => validateAssistantResponse(correction)).toThrow()
+    expect(() => validateSseEnvelope({
+      contract_version: '2.0',
+      request_id: 'req-2',
+      sequence: 0,
+      event: 'complete',
+      payload: correction,
+    })).toThrow()
+  })
 })

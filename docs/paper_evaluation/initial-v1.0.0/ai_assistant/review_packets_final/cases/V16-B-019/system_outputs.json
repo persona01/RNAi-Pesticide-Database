@@ -1,0 +1,135 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "Three records for gene PxJHE were found: RNAI_OTHERS_04576, RNAI_OTHERS_04577, and RNAI_OTHERS_04578.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-B-019:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "gene_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 10,
+            "field_concept": "target_gene",
+            "query": "PxJHE"
+          },
+          "summary": "gene_value_search returned 2 evidence item(s).",
+          "facts": {
+            "field_concept": "target_gene",
+            "query": "PxJHE",
+            "candidates": [
+              {
+                "value": "PxJHE",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "PxJHE",
+                "field_concept": "target_gene",
+                "count": 3
+              },
+              {
+                "value": "Juvenile Hormone Epoxide hydrolase (PxJHEH)",
+                "confidence": 0.82,
+                "source": "database_distinct_value",
+                "matched_alias": "PxJHE",
+                "field_concept": "target_gene",
+                "count": 1
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.97
+        },
+        {
+          "id": "session:v16-V16-B-019:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "rows_by_filters",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_gene",
+                "operator": "eq",
+                "value": "PxJHE",
+                "value_origin": "session:v16-V16-B-019:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-B-019:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 20,
+            "field_concepts": []
+          },
+          "summary": "rows_by_filters returned 3 evidence item(s).",
+          "facts": {
+            "rows": [
+              {
+                "id": "RNAI_OTHERS_04576",
+                "target_gene": "PxJHE",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_04577",
+                "target_gene": "PxJHE",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_04578",
+                "target_gene": "PxJHE",
+                "source_table": "others"
+              }
+            ],
+            "row_count": 3
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent2",
+            "source_evidence_ids": [
+              "session:v16-V16-B-019:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 15.75
+        }
+      ],
+      "latency_ms": 22373.82
+    },
+    "no_tool": {
+      "answer": "I cannot access the project database or any records, so I am unable to find or retrieve records for the gene PxJHE. If you have general scientific questions about this gene (e.g., its function or known roles), I can assist with conceptual information.",
+      "latency_ms": 2591
+    }
+  }
+}

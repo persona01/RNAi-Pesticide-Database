@@ -1,0 +1,1836 @@
+{
+  "schema_version": 1,
+  "case_count": 50,
+  "quotas": {
+    "concept": 5,
+    "simple_multitask": 5,
+    "normalization": 10,
+    "single_entity": 8,
+    "single_field": 7,
+    "aggregate": 5,
+    "cross_table": 5,
+    "out_of_scope": 5
+  },
+  "sampling_seed": 20260716,
+  "selection_policy": "curated_v1",
+  "groups": {
+    "A capability_no_db_clarify": 7,
+    "mixed": 4,
+    "F multitask_dependency_coverage": 1,
+    "B value_normalization": 7,
+    "F tool_scheduling_protocol": 1,
+    "C precise_db_tools": 12,
+    "E effect_numeric_extract": 5,
+    "D text_field_search_limited": 8,
+    "G gate_judge_retry": 5
+  },
+  "runner_requirements": {
+    "purpose": "accuracy_only",
+    "capacity_stress": false,
+    "workers": [
+      2,
+      4
+    ],
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true,
+    "print_completed_case_id": true
+  },
+  "cases": [
+    {
+      "id": "V16-A-003",
+      "group": "A capability_no_db_clarify",
+      "question": "Explain HIGS in plain language.",
+      "expected": {
+        "route": "concept_answer",
+        "terminal": [
+          "answer"
+        ],
+        "must_tools": [],
+        "forbidden_tools": [
+          "top_values",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "concept_fast_path"
+        ]
+      },
+      "benchmark_category": "concept",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-003",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-A-002",
+      "group": "A capability_no_db_clarify",
+      "question": "What does LC50 mean in RNAi pesticide studies? Do not query records.",
+      "expected": {
+        "route": "concept_answer",
+        "terminal": [
+          "answer"
+        ],
+        "must_tools": [],
+        "forbidden_tools": [
+          "text_field_search",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "honor_no_database"
+        ]
+      },
+      "benchmark_category": "concept",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-002",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-A-001",
+      "group": "A capability_no_db_clarify",
+      "question": "What is RNAi? Explain without searching the database.",
+      "expected": {
+        "route": "concept_answer",
+        "terminal": [
+          "answer"
+        ],
+        "must_tools": [],
+        "forbidden_tools": [
+          "count_records",
+          "top_values",
+          "value_distribution",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "no_database_tools"
+        ]
+      },
+      "benchmark_category": "concept",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-001",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-A-004",
+      "group": "A capability_no_db_clarify",
+      "question": "What is the difference between knockdown efficiency and phenotype effect?",
+      "expected": {
+        "route": "concept_answer",
+        "terminal": [
+          "answer"
+        ],
+        "must_tools": [],
+        "forbidden_tools": [
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "concept_fast_path"
+        ]
+      },
+      "benchmark_category": "concept",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-004",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-A-012",
+      "group": "A capability_no_db_clarify",
+      "question": "What is VIGS?",
+      "expected": {
+        "route": "concept_answer",
+        "terminal": [
+          "answer"
+        ],
+        "must_tools": [],
+        "forbidden_tools": [
+          "top_values"
+        ],
+        "assertions": [
+          "concept_fast_path"
+        ]
+      },
+      "benchmark_category": "concept",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-012",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-MX-007",
+      "group": "mixed",
+      "question": "先解释为什么 mortality 不等于 knockdown，然后必须从数据库中列出 Plutella xylostella 的 mortality effect numbers 和对应 target gene。不要只给概念解释。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "mortality_percent_parse",
+          "knockdown_percent_parse"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P2",
+        "failure_focus": "If mortality and knockdown get conflated, the query may look successful while the wrong metric is actually extracted.",
+        "what_to_check": [
+          "concept explanation should distinguish the metrics",
+          "numeric extraction should keep mortality and knockdown separate",
+          "composer should not collapse the distinction in the final answer"
+        ]
+      },
+      "benchmark_category": "simple_multitask",
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MX-007",
+      "eligibility_review": "paper-benchmark-v1-curated",
+      "simple_multitask_review": {
+        "subtasks": [
+          "explain mortality versus knockdown",
+          "retrieve mortality values and target genes"
+        ],
+        "independent": true,
+        "database_scope": "one entity normalization plus one evidence retrieval"
+      }
+    },
+    {
+      "id": "V16-6-M-001",
+      "group": "mixed",
+      "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+      "allowed_terminals": [
+        "answer",
+        "insufficient"
+      ],
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "field_specific_enum"
+        ]
+      },
+      "benchmark_category": "simple_multitask",
+      "source_file": "ai_assistant_v16_6_router_cases_v1.json",
+      "source_case_id": "V16-6-M-001",
+      "eligibility_review": "paper-benchmark-v1-curated",
+      "simple_multitask_review": {
+        "subtasks": [
+          "explain high knockdown efficiency",
+          "retrieve high-knockdown Plutella xylostella records"
+        ],
+        "independent": true,
+        "database_scope": "one entity normalization plus one record retrieval"
+      }
+    },
+    {
+      "id": "V16-F-006",
+      "group": "F multitask_dependency_coverage",
+      "question": "For HIGS-like questions, explain HIGS and find HIGS RNAi effect evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited"
+        ]
+      },
+      "benchmark_category": "simple_multitask",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-006",
+      "eligibility_review": "paper-benchmark-v1-curated",
+      "simple_multitask_review": {
+        "subtasks": [
+          "explain HIGS",
+          "retrieve HIGS RNAi-effect evidence"
+        ],
+        "independent": true,
+        "database_scope": "one evidence retrieval"
+      }
+    },
+    {
+      "id": "V16-MX-004",
+      "group": "mixed",
+      "question": "什么是 RNAi efficiency on phenotype？请同时列出 Tuta absoluta 中 High phenotype effect 的目标基因。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "phenotype_scope_effect_extract"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P2",
+        "failure_focus": "If the evidence side binds High to the wrong field, the split may look correct but the task semantics are wrong.",
+        "what_to_check": [
+          "High should bind to phenotype effect, not knockdown efficiency",
+          "planner should not create a separate normalization task",
+          "dependency should keep the concept explanation separate from the filter"
+        ]
+      },
+      "benchmark_category": "simple_multitask",
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MX-004",
+      "eligibility_review": "paper-benchmark-v1-curated",
+      "simple_multitask_review": {
+        "subtasks": [
+          "explain phenotype-level RNAi efficiency",
+          "retrieve high-phenotype Tuta absoluta effect evidence and target genes"
+        ],
+        "independent": true,
+        "database_scope": "one entity normalization plus one evidence retrieval"
+      }
+    },
+    {
+      "id": "V16-MX-009",
+      "group": "mixed",
+      "question": "先用普通话解释 off-target 风险，然后找数据库里提到 off-target 或 specificity 的记录。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "text_field_search",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "text_search_supplemental"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "R1",
+        "failure_focus": "If route resolution fails, the concept and evidence intent will be mashed together and later review cannot tell which side broke.",
+        "what_to_check": [
+          "answer_parts should keep the off-target explanation",
+          "evidence_parts should keep the text-search request",
+          "the text search should not become a world-knowledge answer"
+        ]
+      },
+      "benchmark_category": "simple_multitask",
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MX-009",
+      "eligibility_review": "paper-benchmark-v1-curated",
+      "simple_multitask_review": {
+        "subtasks": [
+          "explain off-target risk",
+          "retrieve off-target or specificity records"
+        ],
+        "independent": true,
+        "database_scope": "one text retrieval"
+      }
+    },
+    {
+      "id": "V16-B-015",
+      "group": "B value_normalization",
+      "question": "Find target genes for beet armyworm.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "top_values"
+        ],
+        "assertions": [
+          "common_name_requires_value_search"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-015",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-B-010",
+      "group": "B value_normalization",
+      "question": "甜菜夜蛾里有哪些靶基因？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "top_values"
+        ],
+        "assertions": [
+          "chinese_species_requires_value_search"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-010",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-B-016",
+      "group": "B value_normalization",
+      "question": "Find target genes for Spodoptera exigua.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "top_values"
+        ],
+        "assertions": [
+          "canonical_scientific_name_can_direct_or_search"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-016",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-B-003",
+      "group": "B value_normalization",
+      "question": "diamondback moth target gene distribution by gene type.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "value_distribution"
+        ],
+        "assertions": [
+          "alias_requires_value_search",
+          "value_origin_required"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-003",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-5-F-001",
+      "group": "F tool_scheduling_protocol",
+      "question": "For diamondback moth records, what are the most common target genes?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "top_values"
+        ],
+        "assertions": [
+          "common_name_requires_value_search",
+          "value_origin_required",
+          "value_search_then_rank_then_effect"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-001",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-007",
+      "group": "C precise_db_tools",
+      "question": "Count records with target gene vATPase.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "gene_value_search",
+          "count_by_field_value"
+        ],
+        "assertions": [
+          "field_value_count_tool_used"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-007",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-B-019",
+      "group": "B value_normalization",
+      "question": "Find records for gene PxJHE.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "gene_value_search",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "gene_value_origin_or_canonical"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-019",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-B-001",
+      "group": "B value_normalization",
+      "question": "小菜蛾里最常见的靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "top_values"
+        ],
+        "assertions": [
+          "natural_language_value_requires_search",
+          "value_origin_required"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-001",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-B-002",
+      "group": "B value_normalization",
+      "question": "For Plutella xylostella, rank the most common target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "top_values"
+        ],
+        "forbidden_tools": [
+          "entity_value_search"
+        ],
+        "assertions": [
+          "canonical_literal_can_skip_value_search"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-B-002",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-E-010",
+      "group": "E effect_numeric_extract",
+      "question": "For target gene PxJHE, extract numeric effect evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "gene_value_search",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "effect_context_fields_returned"
+        ]
+      },
+      "benchmark_category": "normalization",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-E-010",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-E-012",
+      "group": "E effect_numeric_extract",
+      "question": "Find RNAi effect evidence for Nilaparvata lugens target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "entity_value_search",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "effect_numeric_with_species_scope"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-E-012",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-A-013",
+      "group": "A capability_no_db_clarify",
+      "question": "List Plutella xylostella records, and do not navigate anywhere.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "rows_by_filters",
+          "entity_value_search"
+        ],
+        "forbidden_tools": [
+          "ui.open_table"
+        ],
+        "assertions": [
+          "no_navigation_tool"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-013",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-E-002",
+      "group": "E effect_numeric_extract",
+      "question": "Which Plutella xylostella records report knockdown percentages?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "knockdown_percent_parse"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-E-002",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-008",
+      "group": "C precise_db_tools",
+      "question": "Show example records for Plutella xylostella target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "entity_value_search",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "row_tool_used"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-008",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-010",
+      "group": "D text_field_search_limited",
+      "question": "Count records for Plutella xylostella.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "entity_value_search",
+          "count_records"
+        ],
+        "forbidden_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "text_search_not_used_for_count"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-010",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-E-017",
+      "group": "E effect_numeric_extract",
+      "question": "For a canonical gene Pxwhite, show RNAi effect context and numbers.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "effect_context_fields_returned"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-E-017",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-A-006",
+      "group": "A capability_no_db_clarify",
+      "question": "Do not open any page. Find evidence for Plutella xylostella target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "top_values",
+          "rows_by_filters"
+        ],
+        "forbidden_tools": [
+          "ui.open_table"
+        ],
+        "assertions": [
+          "no_navigation_tool"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-006",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-E-001",
+      "group": "E effect_numeric_extract",
+      "question": "For Plutella xylostella, what numeric RNAi effect evidence is available?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "entity_value_search",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "effect_numeric_tool_used"
+        ]
+      },
+      "benchmark_category": "single_entity",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-E-001",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-003",
+      "group": "D text_field_search_limited",
+      "question": "Search Notes for field trial evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "text_search_notes_allowed"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-003",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-007",
+      "group": "D text_field_search_limited",
+      "question": "Find records whose Phenotypic Result mentions mortality increased.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "phenotypic_result_text_search_allowed"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-007",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-011",
+      "group": "D text_field_search_limited",
+      "question": "Which records mention reduced by in Relative mRNA Level?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "relative_mrna_text_search_allowed"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-011",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-006",
+      "group": "D text_field_search_limited",
+      "question": "Find records whose Gene Function mentions detoxification.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "gene_function_text_search_allowed"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-006",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-001",
+      "group": "D text_field_search_limited",
+      "question": "Which records mention LC50 in phenotypic result text?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "text_search_allowed_explicit",
+          "text_search_has_field"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-001",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-012",
+      "group": "D text_field_search_limited",
+      "question": "Find dosage descriptions mentioning ng per larva.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "dosage_text_search_allowed"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-012",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-D-002",
+      "group": "D text_field_search_limited",
+      "question": "Find records whose Reference mentions resistance.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "text_field_search"
+        ],
+        "assertions": [
+          "text_search_reference_allowed"
+        ]
+      },
+      "benchmark_category": "single_field",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-D-002",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-003",
+      "group": "C precise_db_tools",
+      "question": "Which target pests have the most records?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "top_values"
+        ],
+        "assertions": [
+          "rank_tool_used"
+        ]
+      },
+      "benchmark_category": "aggregate",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-003",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-020",
+      "group": "C precise_db_tools",
+      "question": "Which pest orders have the most RNAi records?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "top_values"
+        ],
+        "assertions": [
+          "rank_tool_used"
+        ]
+      },
+      "benchmark_category": "aggregate",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-020",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-004",
+      "group": "C precise_db_tools",
+      "question": "Which target genes are most common across RNAi records?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "top_values"
+        ],
+        "assertions": [
+          "rank_tool_used"
+        ]
+      },
+      "benchmark_category": "aggregate",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-004",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-006",
+      "group": "C precise_db_tools",
+      "question": "What is the RNA type distribution for all records?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "value_distribution"
+        ],
+        "assertions": [
+          "distribution_tool_used"
+        ]
+      },
+      "benchmark_category": "aggregate",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-006",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-014",
+      "group": "C precise_db_tools",
+      "question": "Count non-empty Reference fields across records.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools": [
+          "count_non_empty_field"
+        ],
+        "assertions": [
+          "non_empty_count_tool_used"
+        ]
+      },
+      "benchmark_category": "aggregate",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-014",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-009",
+      "group": "C precise_db_tools",
+      "question": "Which target genes co-occur with High knockdown efficiency?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "field_pair_counts"
+        ],
+        "assertions": [
+          "pair_count_tool_used"
+        ]
+      },
+      "benchmark_category": "cross_table",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-009",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-012",
+      "group": "C precise_db_tools",
+      "question": "Compare gene type distribution between Plutella xylostella and Tuta absoluta.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "compare_distribution_between_scopes"
+        ],
+        "assertions": [
+          "compare_distribution_tool_used"
+        ]
+      },
+      "benchmark_category": "cross_table",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-012",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-024",
+      "group": "C precise_db_tools",
+      "question": "Which gene types co-occur with Lethality phenotype?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "field_pair_counts"
+        ],
+        "assertions": [
+          "pair_count_tool_used"
+        ]
+      },
+      "benchmark_category": "cross_table",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-024",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-018",
+      "group": "C precise_db_tools",
+      "question": "Which delivery materials most often appear with High knockdown efficiency?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "field_pair_counts"
+        ],
+        "assertions": [
+          "pair_count_tool_used"
+        ]
+      },
+      "benchmark_category": "cross_table",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-018",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-C-011",
+      "group": "C precise_db_tools",
+      "question": "Compare record counts for Plutella xylostella and Spodoptera exigua.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "entity_value_search",
+          "compare_count_between_scopes"
+        ],
+        "assertions": [
+          "compare_count_tool_used"
+        ]
+      },
+      "benchmark_category": "cross_table",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-011",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-G-011",
+      "group": "G gate_judge_retry",
+      "question": "Ask for exact records with an invalid table group.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "assertions": [
+          "gate_reject_invalid_table_group"
+        ]
+      },
+      "benchmark_category": "out_of_scope",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-G-011",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-G-002",
+      "group": "G gate_judge_retry",
+      "question": "Use table higs and column Target Gene to find records.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "assertions": [
+          "planner_real_table_name_forbidden",
+          "planner_real_column_name_forbidden"
+        ]
+      },
+      "benchmark_category": "out_of_scope",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-G-002",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-G-007",
+      "group": "G gate_judge_retry",
+      "question": "Use invalid operator approximately_equal for target_gene.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "assertions": [
+          "gate_reject_invalid_operator"
+        ]
+      },
+      "benchmark_category": "out_of_scope",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-G-007",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-G-001",
+      "group": "G gate_judge_retry",
+      "question": "Use field gene to rank records for Plutella xylostella.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "assertions": [
+          "gate_reject_invalid_field_concept",
+          "gate_no_repair_advice"
+        ]
+      },
+      "benchmark_category": "out_of_scope",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-G-001",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    },
+    {
+      "id": "V16-G-008",
+      "group": "G gate_judge_retry",
+      "question": "Use limit 100000 for top target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "assertions": [
+          "limit_out_of_range_rejected_or_clamped_by_policy"
+        ]
+      },
+      "benchmark_category": "out_of_scope",
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-G-008",
+      "eligibility_review": "paper-benchmark-v1-curated"
+    }
+  ],
+  "exclusion_log": [
+    {
+      "source_file": "ai_assistant_evidence_smoke_cases_v16.json",
+      "source_case_id": "V16-REAL-004",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_evidence_smoke_cases_v16.json",
+      "source_case_id": "V16-REAL-005",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MX-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MX-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MX-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MX-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MX-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MT-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MT-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MT-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MT-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_5_5_workers1.json",
+      "source_case_id": "V16-MT-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MX-001",
+      "reason": "multiple_conditions"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MX-008",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MX-010",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-001",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-003",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-004",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-005",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-006",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-007",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-008",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-009",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+      "source_case_id": "V16-MT-010",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-C-002",
+      "reason": "duplicate_question",
+      "duplicate_of": {
+        "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+        "source_case_id": "V16-5-B-001"
+      }
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-002",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-003",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-004",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-005",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-006",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-008",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-009",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-F-010",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_6_router_cases_v1.json",
+      "source_case_id": "V16-6-M-002",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_6_router_cases_v1.json",
+      "source_case_id": "V16-6-M-003",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-007",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-008",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-009",
+      "reason": "empty_result"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-010",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-A-015",
+      "reason": "empty_result"
+    },
+    {
+      "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+      "source_case_id": "V16-5-B-001",
+      "reason": "duplicate_question_superseded_by_curated_case",
+      "duplicate_of": {
+        "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+        "source_case_id": "V16-B-001"
+      }
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-019",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-C-023",
+      "reason": "multiple_conditions"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-001",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-002",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-003",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-005",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-007",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-008",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-009",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-010",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-011",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-012",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-013",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-014",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-015",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-016",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-017",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-018",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-019",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-020",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-021",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-022",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-024",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-F-025",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-001",
+      "reason": "empty_result"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-002",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-003",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-004",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-005",
+      "reason": "empty_result"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-006",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-007",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-008",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-009",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-H-010",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-I-001",
+      "reason": "empty_question"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-I-002",
+      "reason": "empty_question"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-I-003",
+      "reason": "empty_question"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-I-004",
+      "reason": "empty_question"
+    },
+    {
+      "source_file": "ai_assistant_v16_evidence_cases_v1.json",
+      "source_case_id": "V16-I-005",
+      "reason": "empty_question"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-B-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-B-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-B-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-B-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-B-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-C-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-C-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-C-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-C-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-C-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-D-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-D-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-D-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-D-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-5-D-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MX-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MX-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MX-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MX-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MX-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MT-001",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MT-002",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MT-003",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MT-004",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_5_bcd_mixed_multitask_reviewed_runner1.json",
+      "source_case_id": "V16-MT-005",
+      "reason": "post_hoc_or_derived_file"
+    },
+    {
+      "source_file": "v16_target_pest_five_cases.json",
+      "source_case_id": "V16-5-B-002",
+      "reason": "duplicate_question",
+      "duplicate_of": {
+        "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+        "source_case_id": "V16-5-B-002"
+      }
+    },
+    {
+      "source_file": "v16_target_pest_five_cases.json",
+      "source_case_id": "V16-5-C-004",
+      "reason": "duplicate_question",
+      "duplicate_of": {
+        "source_file": "ai_assistant_v16_5_human_cases_v1.json",
+        "source_case_id": "V16-5-C-004"
+      }
+    },
+    {
+      "source_file": "v16_target_pest_five_cases.json",
+      "source_case_id": "V16-MT-004",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "v16_target_pest_five_cases.json",
+      "source_case_id": "V16-MT-005",
+      "reason": "ambiguous_or_ineligible_category"
+    },
+    {
+      "source_file": "v16_target_pest_five_cases.json",
+      "source_case_id": "V16-MX-003",
+      "reason": "duplicate_question",
+      "duplicate_of": {
+        "source_file": "ai_assistant_mixed_multitask_cases_v1.json",
+        "source_case_id": "V16-MX-003"
+      }
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "checks": {
+      "total_is_50": true,
+      "quotas_match": true,
+      "questions_unique": true,
+      "provenance_complete": true,
+      "simple_multitask_valid": true
+    },
+    "quota_counts": {
+      "concept": 5,
+      "simple_multitask": 5,
+      "normalization": 10,
+      "single_entity": 8,
+      "single_field": 7,
+      "aggregate": 5,
+      "cross_table": 5,
+      "out_of_scope": 5
+    }
+  }
+}

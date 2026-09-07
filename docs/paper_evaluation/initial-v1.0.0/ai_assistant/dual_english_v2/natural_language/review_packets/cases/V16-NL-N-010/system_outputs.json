@@ -1,0 +1,1824 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-N-010",
+      "run_key": "V16-NL-N-010",
+      "group": "natural normalization",
+      "question": "How many records target vATPase genes?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "gene_value_search",
+        "count_records"
+      ],
+      "executed_tools": [
+        "gene_value_search",
+        "count_records"
+      ],
+      "attempted_tools": [
+        "gene_value_search",
+        "count_records"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "How many records target vATPase genes?",
+          "terminal": "answer",
+          "tools": [
+            "gene_value_search",
+            "count_records"
+          ],
+          "executed_tools": [
+            "gene_value_search",
+            "count_records"
+          ],
+          "attempted_tools": [
+            "gene_value_search",
+            "count_records"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 24663.08,
+            "route_ms": 0.04,
+            "planner_ms": 14077.07,
+            "gate_ms": 88.91999999999999,
+            "tool_ms": 276.15999999999997,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 2709.87,
+            "total_ms": 22566.37,
+            "planner_input_chars": 836,
+            "judge_input_chars": 0,
+            "composer_input_chars": 1486,
+            "planner_input_est_tokens": 209,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 371,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 1153,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 22172.92,
+            "llm_input_chars": 31634,
+            "llm_output_chars": 3629
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "57d684a6-55b2-4be7-a2d7-9775ab7041d4",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "57d684a6-55b2-4be7-a2d7-9775ab7041d4",
+                "question": "How many records target vATPase genes?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "question": "How many records target vATPase genes?",
+                    "goal": "Count records where target_gene is any vATPase gene.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "field_concept": "target_gene",
+                      "query": "vATPase",
+                      "scope": []
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-010:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-010:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-N-010:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "gene_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_gene",
+                      "query": "vATPase"
+                    },
+                    "summary": "gene_value_search returned 20 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "query": "vATPase",
+                      "candidates": [
+                        {
+                          "value": "vATPase",
+                          "confidence": 1.0,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 5
+                        },
+                        {
+                          "value": "VATPase",
+                          "confidence": 1.0,
+                          "source": "database_distinct_value+gene_index",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "vATPase A",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 17
+                        },
+                        {
+                          "value": "vATPase-A",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 5
+                        },
+                        {
+                          "value": "HvvATPase A",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 4
+                        },
+                        {
+                          "value": "HvvATPase E",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 4
+                        },
+                        {
+                          "value": "vATPase (E-subunit)",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 4
+                        },
+                        {
+                          "value": "vATPaseE",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 4
+                        },
+                        {
+                          "value": "vATPase-E",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 3
+                        },
+                        {
+                          "value": "vATPaseB",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 3
+                        },
+                        {
+                          "value": "HvvATPaseC",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "TpVATPase-B",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "vATPase B",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "vATPase-B",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "vATPasea",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "vATPased",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "C002, BestBet (C002/vATPase-like/Acetylcholine esterase/snf7 concatemer)",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "HvvATPaseE",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "NfvATPaseA",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "NfvATPaseB",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "vATPase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "T1",
+                      "tool_call_id": "ti1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 257.03
+                  },
+                  {
+                    "id": "session:v16-V16-NL-N-010:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "count_records",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value": [
+                            "vATPase",
+                            "VATPase",
+                            "vATPase A",
+                            "vATPase-A",
+                            "HvvATPase A",
+                            "HvvATPase E",
+                            "vATPase (E-subunit)",
+                            "vATPaseE",
+                            "vATPase-E",
+                            "vATPaseB"
+                          ],
+                          "value_origin": "session:v16-V16-NL-N-010:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-010:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20
+                    },
+                    "summary": "count_records returned 51 evidence item(s).",
+                    "facts": {
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 14
+                        },
+                        {
+                          "source_table": "higs",
+                          "count": 0
+                        },
+                        {
+                          "source_table": "migs",
+                          "count": 6
+                        },
+                        {
+                          "source_table": "vigs",
+                          "count": 0
+                        },
+                        {
+                          "source_table": "others",
+                          "count": 31
+                        }
+                      ],
+                      "total": 51
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "T1",
+                      "tool_call_id": "ti2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-NL-N-010:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 19.02
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "T1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-010:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "51 records target vATPase genes.",
+                  "claims": [
+                    {
+                      "claim": "There are 51 records that target vATPase genes.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-010:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "How many of those records are from RNAi experiments in humans?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-N-010:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "T1",
+                          "question": "How many records target vATPase genes?",
+                          "goal": "Count records where target_gene is any vATPase gene."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "T1",
+                          "tool": "gene_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "query": "vATPase",
+                            "scope": []
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "T1",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_values"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "T1",
+                          "question": "How many records target vATPase genes?",
+                          "goal": "Count records where target_gene is any vATPase gene.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "T1",
+                          "tool": "gene_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "query": "vATPase",
+                            "scope": []
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "T1",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_values"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti1",
+                        "task_id": "T1",
+                        "tool": "gene_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "query": "vATPase",
+                          "scope": []
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "T1",
+                        "tool": "count_records",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_gene",
+                              "operator": "in",
+                              "value_from": {
+                                "tool_intent_id": "ti1",
+                                "output": "canonical_values"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "ti1",
+                        "task_id": "T1",
+                        "tool": "gene_value_search",
+                        "params": {
+                          "field_concept": "target_gene",
+                          "query": "vATPase",
+                          "scope": []
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "T1",
+                        "tool": "count_records",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_gene",
+                              "operator": "in",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-NL-N-010:e1",
+                                "path": "candidates.*.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-NL-N-010:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti1",
+                          "task_id": "T1",
+                          "tool": "gene_value_search",
+                          "params": {
+                            "field_concept": "target_gene",
+                            "query": "vATPase",
+                            "scope": []
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "ti2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti2",
+                          "task_id": "T1",
+                          "tool": "count_records",
+                          "params": {
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-010:e1",
+                                  "path": "candidates.*.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-NL-N-010:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti1",
+                          "task_id": "T1",
+                          "tool": "gene_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "target_gene",
+                            "query": "vATPase"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "ti2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti2",
+                          "task_id": "T1",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value": null,
+                                "value_origin": "session:v16-V16-NL-N-010:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-010:e1",
+                                  "path": "candidates.*.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 20
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-N-010:e1",
+                      "session:v16-V16-NL-N-010:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "T1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-N-010:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 14077.07,
+                    "tool_ms": 276.15999999999997,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 836,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.04,
+                  "planner_ms": 14077.07,
+                  "gate_ms": 88.91999999999999,
+                  "tool_ms": 276.15999999999997,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 2709.87,
+                  "total_ms": 22566.37,
+                  "planner_input_chars": 836,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 1486,
+                  "planner_input_est_tokens": 209,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 371,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 1153,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 22172.92,
+                  "llm_input_chars": 31634,
+                  "llm_output_chars": 3629
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-N-010",
+                  "next_evidence_number": 3,
+                  "last_question": "How many records target vATPase genes?",
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "How many records target vATPase genes?",
+                      "goal": "Count records where target_gene is any vATPase gene.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-N-010:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "count_records",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value": [
+                              "vATPase",
+                              "VATPase",
+                              "vATPase A",
+                              "vATPase-A",
+                              "HvvATPase A",
+                              "HvvATPase E",
+                              "vATPase (E-subunit)",
+                              "vATPaseE",
+                              "vATPase-E",
+                              "vATPaseB"
+                            ],
+                            "value_origin": "session:v16-V16-NL-N-010:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-010:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20
+                      },
+                      "summary": "count_records returned 51 evidence item(s).",
+                      "facts": {
+                        "counts": [
+                          {
+                            "source_table": "sigs",
+                            "count": 14
+                          },
+                          {
+                            "source_table": "higs",
+                            "count": 0
+                          },
+                          {
+                            "source_table": "migs",
+                            "count": 6
+                          },
+                          {
+                            "source_table": "vigs",
+                            "count": 0
+                          },
+                          {
+                            "source_table": "others",
+                            "count": 31
+                          }
+                        ],
+                        "total": 51
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "T1",
+                        "tool_call_id": "ti2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-NL-N-010:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 19.02
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "There are 51 records that target vATPase genes.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-010:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "How many of those records are from RNAi experiments in humans?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "How many records target vATPase genes?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "51 records target vATPase genes.",
+            "markdown": "51 records target vATPase genes.",
+            "followup_questions": [
+              "How many of those records are from RNAi experiments in humans?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-N-010:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Gene - ['vATPase', 'VATPase', 'vATPase A', 'vATPase-A', 'HvvATPase A', 'HvvATPase E', 'vATPase (E-subunit)', 'vATPaseE', 'vATPase-E', 'vATPaseB']",
+                "value": "['vATPase', 'VATPase', 'vATPase A', 'vATPase-A', 'HvvATPase A', 'HvvATPase E', 'vATPase (E-subunit)', 'vATPaseE', 'vATPase-E', 'vATPaseB']",
+                "column": "Target Gene",
+                "operator": "in",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 24663.15,
+        "route_ms": 0.04,
+        "planner_ms": 14077.07,
+        "gate_ms": 88.91999999999999,
+        "tool_ms": 276.15999999999997,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 2709.87,
+        "total_ms": 22566.37,
+        "planner_input_chars": 836,
+        "judge_input_chars": 0,
+        "composer_input_chars": 1486,
+        "planner_input_est_tokens": 209,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 371,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 1153,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 22172.92,
+        "llm_input_chars": 31634,
+        "llm_output_chars": 3629
+      },
+      "event_count": 32,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "57d684a6-55b2-4be7-a2d7-9775ab7041d4",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "57d684a6-55b2-4be7-a2d7-9775ab7041d4",
+            "question": "How many records target vATPase genes?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "T1",
+                "question": "How many records target vATPase genes?",
+                "goal": "Count records where target_gene is any vATPase gene.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "T1",
+                "tool": "gene_value_search",
+                "params": {
+                  "field_concept": "target_gene",
+                  "query": "vATPase",
+                  "scope": []
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "T1",
+                "tool": "count_records",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_gene",
+                      "operator": "in",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-010:e1",
+                        "path": "candidates.*.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-NL-N-010:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-N-010:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "gene_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_gene",
+                  "query": "vATPase"
+                },
+                "summary": "gene_value_search returned 20 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "query": "vATPase",
+                  "candidates": [
+                    {
+                      "value": "vATPase",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 5
+                    },
+                    {
+                      "value": "VATPase",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+gene_index",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "vATPase A",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 17
+                    },
+                    {
+                      "value": "vATPase-A",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 5
+                    },
+                    {
+                      "value": "HvvATPase A",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 4
+                    },
+                    {
+                      "value": "HvvATPase E",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 4
+                    },
+                    {
+                      "value": "vATPase (E-subunit)",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 4
+                    },
+                    {
+                      "value": "vATPaseE",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 4
+                    },
+                    {
+                      "value": "vATPase-E",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 3
+                    },
+                    {
+                      "value": "vATPaseB",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 3
+                    },
+                    {
+                      "value": "HvvATPaseC",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "TpVATPase-B",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "vATPase B",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "vATPase-B",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "vATPasea",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "vATPased",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "C002, BestBet (C002/vATPase-like/Acetylcholine esterase/snf7 concatemer)",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "HvvATPaseE",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "NfvATPaseA",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "NfvATPaseB",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "vATPase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "ti1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 257.03
+              },
+              {
+                "id": "session:v16-V16-NL-N-010:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_records",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_gene",
+                      "operator": "in",
+                      "value": [
+                        "vATPase",
+                        "VATPase",
+                        "vATPase A",
+                        "vATPase-A",
+                        "HvvATPase A",
+                        "HvvATPase E",
+                        "vATPase (E-subunit)",
+                        "vATPaseE",
+                        "vATPase-E",
+                        "vATPaseB"
+                      ],
+                      "value_origin": "session:v16-V16-NL-N-010:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-010:e1",
+                        "path": "candidates.*.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20
+                },
+                "summary": "count_records returned 51 evidence item(s).",
+                "facts": {
+                  "counts": [
+                    {
+                      "source_table": "sigs",
+                      "count": 14
+                    },
+                    {
+                      "source_table": "higs",
+                      "count": 0
+                    },
+                    {
+                      "source_table": "migs",
+                      "count": 6
+                    },
+                    {
+                      "source_table": "vigs",
+                      "count": 0
+                    },
+                    {
+                      "source_table": "others",
+                      "count": 31
+                    }
+                  ],
+                  "total": 51
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "ti2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-NL-N-010:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 19.02
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "T1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-N-010:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "51 records target vATPase genes.",
+              "claims": [
+                {
+                  "claim": "There are 51 records that target vATPase genes.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-010:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "How many of those records are from RNAi experiments in humans?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-N-010:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "How many records target vATPase genes?",
+                      "goal": "Count records where target_gene is any vATPase gene."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "T1",
+                      "tool": "gene_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "query": "vATPase",
+                        "scope": []
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "T1",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_values"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "How many records target vATPase genes?",
+                      "goal": "Count records where target_gene is any vATPase gene.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "T1",
+                      "tool": "gene_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "query": "vATPase",
+                        "scope": []
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "T1",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_values"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "query": "vATPase",
+                      "scope": []
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_values"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "field_concept": "target_gene",
+                      "query": "vATPase",
+                      "scope": []
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-010:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-010:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti1",
+                      "task_id": "T1",
+                      "tool": "gene_value_search",
+                      "params": {
+                        "field_concept": "target_gene",
+                        "query": "vATPase",
+                        "scope": []
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "ti2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti2",
+                      "task_id": "T1",
+                      "tool": "count_records",
+                      "params": {
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-010:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-NL-N-010:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti1",
+                      "task_id": "T1",
+                      "tool": "gene_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_gene",
+                        "query": "vATPase"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "ti2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti2",
+                      "task_id": "T1",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value": null,
+                            "value_origin": "session:v16-V16-NL-N-010:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-010:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-N-010:e1",
+                  "session:v16-V16-NL-N-010:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "T1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-010:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 14077.07,
+                "tool_ms": 276.15999999999997,
+                "judge_ms": 0.0,
+                "planner_input_chars": 836,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.04,
+              "planner_ms": 14077.07,
+              "gate_ms": 88.91999999999999,
+              "tool_ms": 276.15999999999997,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 2709.87,
+              "total_ms": 22566.37,
+              "planner_input_chars": 836,
+              "judge_input_chars": 0,
+              "composer_input_chars": 1486,
+              "planner_input_est_tokens": 209,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 371,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 1153,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 22172.92,
+              "llm_input_chars": 31634,
+              "llm_output_chars": 3629
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-N-010",
+              "next_evidence_number": 3,
+              "last_question": "How many records target vATPase genes?",
+              "tasks": [
+                {
+                  "id": "T1",
+                  "question": "How many records target vATPase genes?",
+                  "goal": "Count records where target_gene is any vATPase gene.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-N-010:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "count_records",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_gene",
+                        "operator": "in",
+                        "value": [
+                          "vATPase",
+                          "VATPase",
+                          "vATPase A",
+                          "vATPase-A",
+                          "HvvATPase A",
+                          "HvvATPase E",
+                          "vATPase (E-subunit)",
+                          "vATPaseE",
+                          "vATPase-E",
+                          "vATPaseB"
+                        ],
+                        "value_origin": "session:v16-V16-NL-N-010:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-NL-N-010:e1",
+                          "path": "candidates.*.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20
+                  },
+                  "summary": "count_records returned 51 evidence item(s).",
+                  "facts": {
+                    "counts": [
+                      {
+                        "source_table": "sigs",
+                        "count": 14
+                      },
+                      {
+                        "source_table": "higs",
+                        "count": 0
+                      },
+                      {
+                        "source_table": "migs",
+                        "count": 6
+                      },
+                      {
+                        "source_table": "vigs",
+                        "count": 0
+                      },
+                      {
+                        "source_table": "others",
+                        "count": 31
+                      }
+                    ],
+                    "total": 51
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "T1",
+                    "tool_call_id": "ti2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-NL-N-010:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 19.02
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "There are 51 records that target vATPase genes.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-010:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "How many of those records are from RNAi experiments in humans?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "How many records target vATPase genes?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "51 records target vATPase genes.",
+        "markdown": "51 records target vATPase genes.",
+        "followup_questions": [
+          "How many of those records are from RNAi experiments in humans?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-N-010:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Gene - ['vATPase', 'VATPase', 'vATPase A', 'vATPase-A', 'HvvATPase A', 'HvvATPase E', 'vATPase (E-subunit)', 'vATPaseE', 'vATPase-E', 'vATPaseB']",
+            "value": "['vATPase', 'VATPase', 'vATPase A', 'vATPase-A', 'HvvATPase A', 'HvvATPase E', 'vATPase (E-subunit)', 'vATPaseE', 'vATPase-E', 'vATPaseB']",
+            "column": "Target Gene",
+            "operator": "in",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-N-010",
+      "category": "normalization",
+      "question": "How many records target vATPase genes?",
+      "answer": "I cannot access the project database or any records to provide the number of records targeting vATPase genes. This is a database-specific count that I am unable to retrieve or verify.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 2200,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

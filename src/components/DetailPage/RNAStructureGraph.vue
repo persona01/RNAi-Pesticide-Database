@@ -8,6 +8,44 @@
 import { defineComponent, ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
+let fornacScriptPromise: Promise<void> | null = null
+
+const loadFornacScript = async () => {
+  if (typeof window === 'undefined') {
+    return
+  }
+
+  if ((window as any).fornac?.FornaContainer || (window as any).FornaContainer) {
+    return
+  }
+
+  if (!fornacScriptPromise) {
+    fornacScriptPromise = new Promise((resolve, reject) => {
+      const existingScript = document.querySelector('script[data-fornac-loader="true"]') as HTMLScriptElement | null
+      if (existingScript) {
+        if ((window as any).fornac?.FornaContainer || (window as any).FornaContainer) {
+          resolve()
+          return
+        }
+
+        existingScript.addEventListener('load', () => resolve(), { once: true })
+        existingScript.addEventListener('error', () => reject(new Error('Failed to load fornac script')), { once: true })
+        return
+      }
+
+      const script = document.createElement('script')
+      script.src = '/js/fornac.js'
+      script.async = true
+      script.dataset.fornacLoader = 'true'
+      script.onload = () => resolve()
+      script.onerror = () => reject(new Error('Failed to load fornac script'))
+      document.head.appendChild(script)
+    })
+  }
+
+  await fornacScriptPromise
+}
+
 export default defineComponent({
   name: 'RNAStructureGraph',
   props: {
@@ -115,6 +153,16 @@ export default defineComponent({
       if (isDisposed || !graphContainer.value || !props.sequence || !props.structure) return
 
       const scrollPos = window.scrollY
+
+      // Load Forna lazily so the shell does not pay for it globally.
+      if (!(window as any).fornac?.FornaContainer && !(window as any).FornaContainer) {
+        void loadFornacScript()
+          .then(() => scheduleRender(0))
+          .catch((error) => {
+            console.error('[RNAStructureGraph] Failed to load fornac script:', error)
+          })
+        return
+      }
 
       // Use the globally injected FornaContainer
       const FornaCtor = (window as any).fornac?.FornaContainer || (window as any).FornaContainer

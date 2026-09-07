@@ -1,0 +1,1234 @@
+{
+  "contract": "evidence-v16-real-llm-smoke",
+  "run_id": "v16-smoke-20260728T131419Z",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "case_id": "V16-E-017",
+      "ok": true,
+      "elapsed_ms": 48727.17,
+      "actual": {
+        "route": "mixed",
+        "answer": "RNAi targeting the canonical gene *Pxwhite* in *Plutella xylostella* typically results in a visible **white eye phenotype** due to reduced pigmentation. While effective as a visual marker for RNAi validation, this gene is not essential for survival, so its knockdown does not directly kill the pest. In an RNAi pesticide context, *Pxwhite* is primarily used to confirm delivery and silencing efficiency rather than as a control target.\n\nThe total number of RNAi effect records for the canonical gene Pxwhite is 2.",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": true,
+          "answer_nonempty": true,
+          "citations_accepted": true
+        },
+        "result": {
+          "request_id": "V16-E-017",
+          "question": "RNAi effect numbers for canonical gene Pxwhite",
+          "terminal": "answer",
+          "tasks": [
+            {
+              "id": "T1",
+              "revision": 1,
+              "question": "RNAi effect numbers for canonical gene Pxwhite",
+              "goal": "Count the number of RNAi effect records for the canonical gene Pxwhite",
+              "depends_on": [],
+              "requirements": {
+                "version": "2",
+                "task_id": "T1",
+                "answer_requirements": [
+                  {
+                    "id": "AR1",
+                    "kind": "count",
+                    "field_concepts": [],
+                    "scope": [],
+                    "requested_operation": "",
+                    "source_clause": "RNAi effect numbers for canonical gene Pxwhite"
+                  }
+                ],
+                "grounding_requirements": [
+                  {
+                    "id": "T1:ground:gene_resolution",
+                    "kind": "gene_resolution",
+                    "source_clause": ""
+                  }
+                ],
+                "optional_enrichments": [],
+                "validity_checks": [
+                  {
+                    "id": "valid:execution_success",
+                    "kind": "execution_success"
+                  },
+                  {
+                    "id": "valid:task_alignment",
+                    "kind": "task_alignment"
+                  },
+                  {
+                    "id": "valid:semantic_provenance",
+                    "kind": "semantic_provenance"
+                  },
+                  {
+                    "id": "valid:dependency_lineage",
+                    "kind": "dependency_lineage"
+                  },
+                  {
+                    "id": "valid:pagination_contract",
+                    "kind": "pagination_contract"
+                  }
+                ]
+              }
+            }
+          ],
+          "explain_detection": {
+            "requested": false,
+            "marks": [],
+            "reason_codes": []
+          },
+          "explanation_frame": null,
+          "compiled_tool_calls": [
+            {
+              "id": "T1.I1",
+              "task_id": "T1",
+              "tool": "gene_value_search",
+              "params": {
+                "limit": 5,
+                "field_concept": "target_gene",
+                "query": "Pxwhite"
+              }
+            },
+            {
+              "id": "T1.I2",
+              "task_id": "T1",
+              "tool": "count_records",
+              "params": {
+                "limit": 20,
+                "scope": [
+                  {
+                    "field_concept": "target_gene",
+                    "operator": "eq",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-E-017:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    },
+                    "value_origin": "smoke:V16-E-017:e1"
+                  }
+                ]
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "id": "smoke:V16-E-017:e1",
+              "round": 1,
+              "origin": "executed",
+              "kind": "content_evidence",
+              "evidence_role": "binding_evidence",
+              "status": "ok",
+              "tool": "gene_value_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [],
+                "limit": 5,
+                "field_concept": "target_gene",
+                "query": "Pxwhite"
+              },
+              "summary": "gene_value_search returned 1 evidence item(s). Role copy: binding_evidence.",
+              "facts": {
+                "field_concept": "target_gene",
+                "query": "Pxwhite",
+                "candidates": [
+                  {
+                    "value": "Pxwhite",
+                    "confidence": 1.0,
+                    "source": "database_distinct_value+gene_index",
+                    "matched_alias": "Pxwhite",
+                    "field_concept": "target_gene",
+                    "count": 2
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "T1",
+                "tool_call_id": "T1.I1",
+                "source_evidence_ids": [],
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "T1",
+                  "operation": "ground_gene",
+                  "field_scope_mode": "operation_only",
+                  "requested_concepts": [],
+                  "requested_domains": [],
+                  "mention_ids": [],
+                  "resolved_fields": [
+                    "target_gene"
+                  ],
+                  "effective_scope": [],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              "reason_code": "",
+              "elapsed_ms": 1130.76,
+              "validity": "valid",
+              "requirement_coverage": "none",
+              "covered_requirement_ids": [
+                "T1:ground:gene_resolution"
+              ],
+              "partially_covered_requirement_ids": [],
+              "disposition": "candidate"
+            },
+            {
+              "id": "smoke:V16-E-017:e1:answer",
+              "round": 1,
+              "origin": "executed",
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "gene_value_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [],
+                "limit": 5,
+                "field_concept": "target_gene",
+                "query": "Pxwhite"
+              },
+              "summary": "gene_value_search returned 1 evidence item(s). Role copy: answer_evidence.",
+              "facts": {
+                "field_concept": "target_gene",
+                "query": "Pxwhite",
+                "candidates": [
+                  {
+                    "value": "Pxwhite",
+                    "confidence": 1.0,
+                    "source": "database_distinct_value+gene_index",
+                    "matched_alias": "Pxwhite",
+                    "field_concept": "target_gene",
+                    "count": 2
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "T1",
+                "tool_call_id": "T1.I1",
+                "source_evidence_ids": [],
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "T1",
+                  "operation": "ground_gene",
+                  "field_scope_mode": "operation_only",
+                  "requested_concepts": [],
+                  "requested_domains": [],
+                  "mention_ids": [],
+                  "resolved_fields": [
+                    "target_gene"
+                  ],
+                  "effective_scope": [],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              "reason_code": "",
+              "elapsed_ms": 1130.76,
+              "validity": "valid",
+              "requirement_coverage": "complete",
+              "covered_requirement_ids": [],
+              "partially_covered_requirement_ids": [],
+              "disposition": "accepted"
+            },
+            {
+              "id": "smoke:V16-E-017:e2",
+              "round": 1,
+              "origin": "executed",
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "count_records",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "target_gene",
+                    "operator": "eq",
+                    "value": "Pxwhite",
+                    "value_origin": "smoke:V16-E-017:e1",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-E-017:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    }
+                  }
+                ],
+                "limit": 20
+              },
+              "summary": "count_records returned 2 evidence item(s).",
+              "facts": {
+                "counts": [
+                  {
+                    "source_table": "sigs",
+                    "count": 0
+                  },
+                  {
+                    "source_table": "higs",
+                    "count": 0
+                  },
+                  {
+                    "source_table": "migs",
+                    "count": 0
+                  },
+                  {
+                    "source_table": "vigs",
+                    "count": 0
+                  },
+                  {
+                    "source_table": "others",
+                    "count": 2
+                  }
+                ],
+                "total": 2
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "T1",
+                "tool_call_id": "T1.I2",
+                "source_evidence_ids": [
+                  "smoke:V16-E-017:e1"
+                ],
+                "semantic_provenance": {
+                  "version": "1",
+                  "task_id": "T1",
+                  "operation": "count",
+                  "field_scope_mode": "operation_only",
+                  "requested_concepts": [],
+                  "requested_domains": [],
+                  "mention_ids": [],
+                  "resolved_fields": [],
+                  "effective_scope": [
+                    {
+                      "field_concept": "target_gene",
+                      "operator": "eq",
+                      "value": null,
+                      "value_origin": "smoke:V16-E-017:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-E-017:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "effective_scopes": [],
+                  "table_group": "all_rnai_tables"
+                }
+              },
+              "reason_code": "",
+              "elapsed_ms": 71.75,
+              "validity": "valid",
+              "requirement_coverage": "complete",
+              "covered_requirement_ids": [
+                "AR1"
+              ],
+              "partially_covered_requirement_ids": [],
+              "disposition": "accepted"
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "T1",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-E-017:e2",
+                  "smoke:V16-E-017:e1:answer"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              }
+            ],
+            "uncovered_question_parts": []
+          },
+          "answer": {
+            "answer": "The total number of RNAi effect records for the canonical gene Pxwhite is 2.",
+            "claims": [
+              {
+                "claim": "The gene Pxwhite is a valid canonical gene in the database.",
+                "evidence_ids": [
+                  "smoke:V16-E-017:e1:answer"
+                ]
+              },
+              {
+                "claim": "There are 2 RNAi effect records for Pxwhite, all in the 'others' table.",
+                "evidence_ids": [
+                  "smoke:V16-E-017:e2"
+                ]
+              }
+            ],
+            "limitations": [],
+            "confidence": "high",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [],
+            "used_evidence_ids": [
+              "smoke:V16-E-017:e1:answer",
+              "smoke:V16-E-017:e2"
+            ]
+          },
+          "bundle": null,
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "revision": 1,
+                    "question": "RNAi effect numbers for canonical gene Pxwhite",
+                    "goal": "Count the number of RNAi effect records for the canonical gene Pxwhite",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "T1",
+                      "answer_requirements": [
+                        {
+                          "id": "AR1",
+                          "kind": "count",
+                          "source_clause": "RNAi effect numbers for canonical gene Pxwhite"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "T1.I1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "query": "Pxwhite",
+                      "limit": 5
+                    },
+                    "semantic": {
+                      "operation": "ground_gene"
+                    }
+                  },
+                  {
+                    "id": "T1.I2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "T1.I1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "operation": "count"
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false
+                }
+              },
+              "planner_output": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "revision": 1,
+                    "question": "RNAi effect numbers for canonical gene Pxwhite",
+                    "goal": "Count the number of RNAi effect records for the canonical gene Pxwhite",
+                    "depends_on": [],
+                    "requirements": {
+                      "version": "2",
+                      "task_id": "T1",
+                      "answer_requirements": [
+                        {
+                          "id": "AR1",
+                          "kind": "count",
+                          "field_concepts": [],
+                          "scope": [],
+                          "requested_operation": "",
+                          "source_clause": "RNAi effect numbers for canonical gene Pxwhite"
+                        }
+                      ],
+                      "grounding_requirements": [
+                        {
+                          "id": "T1:ground:gene_resolution",
+                          "kind": "gene_resolution",
+                          "source_clause": ""
+                        }
+                      ],
+                      "optional_enrichments": [],
+                      "validity_checks": [
+                        {
+                          "id": "valid:execution_success",
+                          "kind": "execution_success"
+                        },
+                        {
+                          "id": "valid:task_alignment",
+                          "kind": "task_alignment"
+                        },
+                        {
+                          "id": "valid:semantic_provenance",
+                          "kind": "semantic_provenance"
+                        },
+                        {
+                          "id": "valid:dependency_lineage",
+                          "kind": "dependency_lineage"
+                        },
+                        {
+                          "id": "valid:pagination_contract",
+                          "kind": "pagination_contract"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "T1.I1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "query": "Pxwhite",
+                      "limit": 5
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "ground_gene",
+                      "field_scope": null,
+                      "common_scope": []
+                    }
+                  },
+                  {
+                    "id": "T1.I2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "T1.I1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "count",
+                      "field_scope": null,
+                      "common_scope": []
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false,
+                  "question": "",
+                  "reason_code": "",
+                  "options": []
+                }
+              },
+              "explain_detection": {
+                "requested": false,
+                "marks": [],
+                "reason_codes": []
+              },
+              "explanation_frame": null,
+              "tool_intents": [
+                {
+                  "id": "T1.I1",
+                  "task_id": "T1",
+                  "tool": "gene_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_gene",
+                    "query": "Pxwhite",
+                    "limit": 5
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "ground_gene",
+                    "field_scope": null,
+                    "common_scope": []
+                  }
+                },
+                {
+                  "id": "T1.I2",
+                  "task_id": "T1",
+                  "tool": "count_records",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "target_gene",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "T1.I1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  },
+                  "semantic": {
+                    "version": "1",
+                    "operation": "count",
+                    "field_scope": null,
+                    "common_scope": []
+                  }
+                }
+              ],
+              "compiled_tool_calls": [
+                {
+                  "id": "T1.I1",
+                  "task_id": "T1",
+                  "tool": "gene_value_search",
+                  "params": {
+                    "limit": 5,
+                    "field_concept": "target_gene",
+                    "query": "Pxwhite"
+                  }
+                },
+                {
+                  "id": "T1.I2",
+                  "task_id": "T1",
+                  "tool": "count_records",
+                  "params": {
+                    "limit": 20,
+                    "scope": [
+                      {
+                        "field_concept": "target_gene",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-E-017:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-E-017:e1"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "compiler_results": [
+                {
+                  "tool_intent_id": "T1.I1",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "T1.I1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "limit": 5,
+                      "field_concept": "target_gene",
+                      "query": "Pxwhite"
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {
+                    "semantic_contract": {
+                      "mode": "operation_only",
+                      "operation": "ground_gene",
+                      "resolved_fields": [
+                        "target_gene"
+                      ],
+                      "field_source": "declared_argument"
+                    }
+                  },
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "T1",
+                    "operation": "ground_gene",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "target_gene"
+                    ],
+                    "effective_scope": [],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                {
+                  "tool_intent_id": "T1.I2",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "T1.I2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "params": {
+                      "limit": 20,
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-E-017:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-E-017:e1"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {
+                    "semantic_contract": {
+                      "mode": "operation_only",
+                      "operation": "count",
+                      "resolved_fields": [],
+                      "field_source": "none"
+                    }
+                  },
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "T1",
+                    "operation": "count",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [],
+                    "effective_scope": [
+                      {
+                        "field_concept": "target_gene",
+                        "operator": "eq",
+                        "value": null,
+                        "value_origin": "smoke:V16-E-017:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-E-017:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                }
+              ],
+              "gate_results": [
+                {
+                  "tool_call_id": "T1.I1",
+                  "allowed": true,
+                  "decision": "allow",
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "T1.I1",
+                    "task_id": "T1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 5,
+                      "field_concept": "target_gene",
+                      "query": "Pxwhite"
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "T1.I2",
+                  "allowed": true,
+                  "decision": "allow",
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "T1.I2",
+                    "task_id": "T1",
+                    "tool": "count_records",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-E-017:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-E-017:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20
+                    }
+                  }
+                }
+              ],
+              "evidence_ids": [
+                "smoke:V16-E-017:e1",
+                "smoke:V16-E-017:e1:answer",
+                "smoke:V16-E-017:e2"
+              ],
+              "judge_raw": {
+                "tasks": [
+                  {
+                    "task_id": "T1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-E-017:e1:answer",
+                      "E2"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "T1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-E-017:e2",
+                      "smoke:V16-E-017:e1:answer"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "planner_ms": 16721.54,
+              "tool_ms": 1203.21,
+              "judge_ms": 4597.61,
+              "planner_input_chars": 908,
+              "judge_input_chars": 4080,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [],
+              "tool_path_warnings": []
+            }
+          ],
+          "timings": {
+            "route_ms": 0.05,
+            "planner_ms": 16721.54,
+            "gate_ms": 79.39,
+            "tool_ms": 1203.21,
+            "judge_ms": 4597.61,
+            "derive_ms": 0.0,
+            "composer_ms": 2666.19,
+            "total_ms": 30307.16,
+            "planner_input_chars": 908,
+            "judge_input_chars": 4080,
+            "composer_input_chars": 8074,
+            "planner_input_est_tokens": 227,
+            "judge_input_est_tokens": 1020,
+            "composer_input_est_tokens": 2018,
+            "catalog_input_chars": 6989,
+            "evidence_input_chars": 6095,
+            "session_input_chars": 294,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 28983.72,
+            "llm_input_chars": 42833,
+            "llm_output_chars": 3407
+          },
+          "stop_reason": "judge_enough",
+          "session_state": {
+            "session_id": "smoke:V16-E-017",
+            "next_evidence_number": 3,
+            "last_question": "RNAi effect numbers for canonical gene Pxwhite",
+            "tasks": [
+              {
+                "id": "T1",
+                "revision": 1,
+                "question": "RNAi effect numbers for canonical gene Pxwhite",
+                "goal": "Count the number of RNAi effect records for the canonical gene Pxwhite",
+                "depends_on": [],
+                "requirements": {
+                  "version": "2",
+                  "task_id": "T1",
+                  "answer_requirements": [
+                    {
+                      "id": "AR1",
+                      "kind": "count",
+                      "field_concepts": [],
+                      "scope": [],
+                      "requested_operation": "",
+                      "source_clause": "RNAi effect numbers for canonical gene Pxwhite"
+                    }
+                  ],
+                  "grounding_requirements": [
+                    {
+                      "id": "T1:ground:gene_resolution",
+                      "kind": "gene_resolution",
+                      "source_clause": ""
+                    }
+                  ],
+                  "optional_enrichments": [],
+                  "validity_checks": [
+                    {
+                      "id": "valid:execution_success",
+                      "kind": "execution_success"
+                    },
+                    {
+                      "id": "valid:task_alignment",
+                      "kind": "task_alignment"
+                    },
+                    {
+                      "id": "valid:semantic_provenance",
+                      "kind": "semantic_provenance"
+                    },
+                    {
+                      "id": "valid:dependency_lineage",
+                      "kind": "dependency_lineage"
+                    },
+                    {
+                      "id": "valid:pagination_contract",
+                      "kind": "pagination_contract"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence_checkpoints": [
+              {
+                "id": "smoke:V16-E-017:e1",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "gene_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 5,
+                  "field_concept": "target_gene",
+                  "query": "Pxwhite"
+                },
+                "summary": "gene_value_search returned 1 evidence item(s). Role copy: binding_evidence.",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "query": "Pxwhite",
+                  "candidates": [
+                    {
+                      "value": "Pxwhite",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+gene_index",
+                      "matched_alias": "Pxwhite",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "T1.I1",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "T1",
+                    "operation": "ground_gene",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "target_gene"
+                    ],
+                    "effective_scope": [],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 1130.76,
+                "validity": "valid",
+                "requirement_coverage": "none",
+                "covered_requirement_ids": [
+                  "T1:ground:gene_resolution"
+                ],
+                "partially_covered_requirement_ids": [],
+                "disposition": "candidate",
+                "question_fingerprint": "f898097adcaee4accfb1d194c07be768718ff16b4d18da0c533b9b41a52abcb8",
+                "requirement_contract_fingerprint": "3f546f8148cd56ff41b72fb551ac7f6fa3731c0af2a7cfe849ede434330b4a0e"
+              },
+              {
+                "id": "smoke:V16-E-017:e1:answer",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "gene_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 5,
+                  "field_concept": "target_gene",
+                  "query": "Pxwhite"
+                },
+                "summary": "gene_value_search returned 1 evidence item(s). Role copy: answer_evidence.",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "query": "Pxwhite",
+                  "candidates": [
+                    {
+                      "value": "Pxwhite",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+gene_index",
+                      "matched_alias": "Pxwhite",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "T1.I1",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "T1",
+                    "operation": "ground_gene",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [
+                      "target_gene"
+                    ],
+                    "effective_scope": [],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 1130.76,
+                "validity": "valid",
+                "requirement_coverage": "complete",
+                "covered_requirement_ids": [],
+                "partially_covered_requirement_ids": [],
+                "disposition": "accepted",
+                "question_fingerprint": "f898097adcaee4accfb1d194c07be768718ff16b4d18da0c533b9b41a52abcb8",
+                "requirement_contract_fingerprint": "3f546f8148cd56ff41b72fb551ac7f6fa3731c0af2a7cfe849ede434330b4a0e"
+              },
+              {
+                "id": "smoke:V16-E-017:e2",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_records",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_gene",
+                      "operator": "eq",
+                      "value": "Pxwhite",
+                      "value_origin": "smoke:V16-E-017:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-E-017:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20
+                },
+                "summary": "count_records returned 2 evidence item(s).",
+                "facts": {
+                  "counts": [
+                    {
+                      "source_table": "sigs",
+                      "count": 0
+                    },
+                    {
+                      "source_table": "higs",
+                      "count": 0
+                    },
+                    {
+                      "source_table": "migs",
+                      "count": 0
+                    },
+                    {
+                      "source_table": "vigs",
+                      "count": 0
+                    },
+                    {
+                      "source_table": "others",
+                      "count": 2
+                    }
+                  ],
+                  "total": 2
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "T1.I2",
+                  "source_evidence_ids": [
+                    "smoke:V16-E-017:e1"
+                  ],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "T1",
+                    "operation": "count",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [],
+                    "effective_scope": [
+                      {
+                        "field_concept": "target_gene",
+                        "operator": "eq",
+                        "value": null,
+                        "value_origin": "smoke:V16-E-017:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-E-017:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 71.75,
+                "validity": "valid",
+                "requirement_coverage": "complete",
+                "covered_requirement_ids": [
+                  "AR1"
+                ],
+                "partially_covered_requirement_ids": [],
+                "disposition": "accepted",
+                "question_fingerprint": "f898097adcaee4accfb1d194c07be768718ff16b4d18da0c533b9b41a52abcb8",
+                "requirement_contract_fingerprint": "3f546f8148cd56ff41b72fb551ac7f6fa3731c0af2a7cfe849ede434330b4a0e"
+              }
+            ],
+            "requirement_contract_fingerprint": "3f546f8148cd56ff41b72fb551ac7f6fa3731c0af2a7cfe849ede434330b4a0e",
+            "answer_claims": [
+              {
+                "claim": "The gene Pxwhite is a valid canonical gene in the database.",
+                "evidence_ids": [
+                  "smoke:V16-E-017:e1:answer"
+                ]
+              },
+              {
+                "claim": "There are 2 RNAi effect records for Pxwhite, all in the 'others' table.",
+                "evidence_ids": [
+                  "smoke:V16-E-017:e2"
+                ]
+              }
+            ],
+            "canonical_values": [],
+            "ranked_values": [],
+            "reference_context": [
+              {
+                "semantic_output": "canonical_value",
+                "value": "Pxwhite",
+                "evidence_id": "smoke:V16-E-017:e1:answer",
+                "task_id": "T1"
+              }
+            ],
+            "pending_clarification": {},
+            "pending_correction": {},
+            "pending_followups": []
+          },
+          "failure": null,
+          "correction": {
+            "needed": false,
+            "message": "",
+            "corrected_questions": [],
+            "issues": [],
+            "retryable": true
+          }
+        },
+        "stage_timings": {
+          "route_ms": 0.05,
+          "planner_ms": 16721.54,
+          "gate_ms": 79.39,
+          "tool_ms": 1203.21,
+          "judge_ms": 4597.61,
+          "derive_ms": 0.0,
+          "composer_ms": 2666.19,
+          "total_ms": 30307.16,
+          "planner_input_chars": 908,
+          "judge_input_chars": 4080,
+          "composer_input_chars": 8074,
+          "planner_input_est_tokens": 227,
+          "judge_input_est_tokens": 1020,
+          "composer_input_est_tokens": 2018,
+          "catalog_input_chars": 6989,
+          "evidence_input_chars": 6095,
+          "session_input_chars": 294,
+          "llm_queue_wait_ms": 0.01,
+          "llm_provider_ms": 28983.72,
+          "llm_input_chars": 42833,
+          "llm_output_chars": 3407
+        }
+      }
+    }
+  ],
+  "passed": 1,
+  "failed": 0
+}

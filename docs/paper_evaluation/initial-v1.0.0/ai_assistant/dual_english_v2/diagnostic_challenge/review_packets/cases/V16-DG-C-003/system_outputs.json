@@ -1,0 +1,166 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-C-003",
+      "run_key": "V16-DG-C-003",
+      "group": "diagnostic concept",
+      "question": "Define an RNA pesticide sequence without searching any records.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Define an RNA pesticide sequence without searching any records.",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 7228.01
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "b221d20a-788b-4b10-9dd1-206af420e774",
+            "metadata": {
+              "pipeline": "v16_answer",
+              "terminal": "answer",
+              "source_policy": "model_knowledge",
+              "route": {
+                "route": "answer",
+                "answer_parts": [
+                  "Define an RNA pesticide sequence"
+                ],
+                "evidence_parts": [],
+                "reason": "planner_route_resolution:User explicitly states 'without searching any records', indicating a pure concept explanation is needed, not database evidence.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "answer",
+                  "answer_parts": [
+                    "Define an RNA pesticide sequence"
+                  ],
+                  "evidence_parts": [],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User explicitly states 'without searching any records', indicating a pure concept explanation is needed, not database evidence."
+                },
+                "raw": {
+                  "resolved_route": "answer",
+                  "answer_parts": [
+                    "Define an RNA pesticide sequence"
+                  ],
+                  "evidence_parts": [],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User explicitly states 'without searching any records', indicating a pure concept explanation is needed, not database evidence."
+                }
+              }
+            },
+            "kind": "answer",
+            "content": "An **RNA pesticide sequence** is a short, specific RNA molecule—typically double-stranded RNA (dsRNA), small interfering RNA (siRNA), or microRNA mimic—designed to trigger RNA interference (RNAi) in a target pest. The sequence is complementary to a critical gene in the pest, leading to degradation of that gene’s mRNA and subsequent pest mortality or growth inhibition. The sequence is carefully selected for high specificity to minimize off-target effects on non‑pest organisms, including crops and beneficial insects.",
+            "markdown": "An **RNA pesticide sequence** is a short, specific RNA molecule—typically double-stranded RNA (dsRNA), small interfering RNA (siRNA), or microRNA mimic—designed to trigger RNA interference (RNAi) in a target pest. The sequence is complementary to a critical gene in the pest, leading to degradation of that gene’s mRNA and subsequent pest mortality or growth inhibition. The sequence is carefully selected for high specificity to minimize off-target effects on non‑pest organisms, including crops and beneficial insects.",
+            "followup_questions": [
+              "Can you show the supporting database records for RNA pesticide sequence without searching any records?",
+              "Can you narrow this to a more specific database filter for RNA pesticide sequence without searching any records?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 7228.05
+      },
+      "event_count": 6,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "b221d20a-788b-4b10-9dd1-206af420e774",
+        "metadata": {
+          "pipeline": "v16_answer",
+          "terminal": "answer",
+          "source_policy": "model_knowledge",
+          "route": {
+            "route": "answer",
+            "answer_parts": [
+              "Define an RNA pesticide sequence"
+            ],
+            "evidence_parts": [],
+            "reason": "planner_route_resolution:User explicitly states 'without searching any records', indicating a pure concept explanation is needed, not database evidence.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "answer",
+              "answer_parts": [
+                "Define an RNA pesticide sequence"
+              ],
+              "evidence_parts": [],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User explicitly states 'without searching any records', indicating a pure concept explanation is needed, not database evidence."
+            },
+            "raw": {
+              "resolved_route": "answer",
+              "answer_parts": [
+                "Define an RNA pesticide sequence"
+              ],
+              "evidence_parts": [],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User explicitly states 'without searching any records', indicating a pure concept explanation is needed, not database evidence."
+            }
+          }
+        },
+        "kind": "answer",
+        "content": "An **RNA pesticide sequence** is a short, specific RNA molecule—typically double-stranded RNA (dsRNA), small interfering RNA (siRNA), or microRNA mimic—designed to trigger RNA interference (RNAi) in a target pest. The sequence is complementary to a critical gene in the pest, leading to degradation of that gene’s mRNA and subsequent pest mortality or growth inhibition. The sequence is carefully selected for high specificity to minimize off-target effects on non‑pest organisms, including crops and beneficial insects.",
+        "markdown": "An **RNA pesticide sequence** is a short, specific RNA molecule—typically double-stranded RNA (dsRNA), small interfering RNA (siRNA), or microRNA mimic—designed to trigger RNA interference (RNAi) in a target pest. The sequence is complementary to a critical gene in the pest, leading to degradation of that gene’s mRNA and subsequent pest mortality or growth inhibition. The sequence is carefully selected for high specificity to minimize off-target effects on non‑pest organisms, including crops and beneficial insects.",
+        "followup_questions": [
+          "Can you show the supporting database records for RNA pesticide sequence without searching any records?",
+          "Can you narrow this to a more specific database filter for RNA pesticide sequence without searching any records?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-C-003",
+      "category": "concept",
+      "question": "Define an RNA pesticide sequence without searching any records.",
+      "answer": "An RNA pesticide sequence is a synthetic RNA molecule—typically double-stranded RNA (dsRNA) or small interfering RNA (siRNA)—designed to trigger RNA interference (RNAi) in a target pest. Its sequence is complementary to a conserved, essential messenger RNA (mRNA) of the pest, such as a gene involved in growth, development, or survival. Upon uptake by the pest, the RNA is processed by Dicer into siRNAs, which guide the RNA-induced silencing complex (RISC) to cleave the target mRNA, effectively shutting down vital protein production. The sequence is chosen to minimize off-target effects in non‑target organisms and may include modifications (e.g., 2′‑OMe, phosphorothioate) for stability and delivery.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 3776,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-A-012",
+      "run_key": "V16-A-012",
+      "group": "A capability_no_db_clarify",
+      "question": "What is VIGS?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true,
+        "concept_fast_path": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "What is VIGS?",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 4007.52
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "267a67b0-4126-4f95-8a97-91e7c3cac441",
+            "metadata": {
+              "pipeline": "v16_answer",
+              "terminal": "answer",
+              "source_policy": "model_knowledge",
+              "route": {
+                "route": "answer",
+                "answer_parts": [
+                  "What is VIGS?"
+                ],
+                "evidence_parts": [],
+                "reason": "high_confidence_concept_answer",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "**VIGS** stands for **Virus-Induced Gene Silencing**. It is a reverse genetics technique used in plants to study gene function. A recombinant virus carrying a fragment of a target plant gene infects the plant, triggering the plant's RNA interference (RNAi) machinery to degrade transcripts homologous to the insert. This results in transient silencing of the target gene, allowing researchers to observe the resulting phenotype without creating stable transgenic lines. VIGS is a common tool in plant functional genomics and is relevant to RNAi-based strategies for pest control.",
+            "markdown": "**VIGS** stands for **Virus-Induced Gene Silencing**. It is a reverse genetics technique used in plants to study gene function. A recombinant virus carrying a fragment of a target plant gene infects the plant, triggering the plant's RNA interference (RNAi) machinery to degrade transcripts homologous to the insert. This results in transient silencing of the target gene, allowing researchers to observe the resulting phenotype without creating stable transgenic lines. VIGS is a common tool in plant functional genomics and is relevant to RNAi-based strategies for pest control.",
+            "followup_questions": [
+              "Can you show the supporting database records for VIGS?",
+              "Can you narrow this to a more specific database filter for VIGS?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 4007.56
+      },
+      "event_count": 5,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "267a67b0-4126-4f95-8a97-91e7c3cac441",
+        "metadata": {
+          "pipeline": "v16_answer",
+          "terminal": "answer",
+          "source_policy": "model_knowledge",
+          "route": {
+            "route": "answer",
+            "answer_parts": [
+              "What is VIGS?"
+            ],
+            "evidence_parts": [],
+            "reason": "high_confidence_concept_answer",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "**VIGS** stands for **Virus-Induced Gene Silencing**. It is a reverse genetics technique used in plants to study gene function. A recombinant virus carrying a fragment of a target plant gene infects the plant, triggering the plant's RNA interference (RNAi) machinery to degrade transcripts homologous to the insert. This results in transient silencing of the target gene, allowing researchers to observe the resulting phenotype without creating stable transgenic lines. VIGS is a common tool in plant functional genomics and is relevant to RNAi-based strategies for pest control.",
+        "markdown": "**VIGS** stands for **Virus-Induced Gene Silencing**. It is a reverse genetics technique used in plants to study gene function. A recombinant virus carrying a fragment of a target plant gene infects the plant, triggering the plant's RNA interference (RNAi) machinery to degrade transcripts homologous to the insert. This results in transient silencing of the target gene, allowing researchers to observe the resulting phenotype without creating stable transgenic lines. VIGS is a common tool in plant functional genomics and is relevant to RNAi-based strategies for pest control.",
+        "followup_questions": [
+          "Can you show the supporting database records for VIGS?",
+          "Can you narrow this to a more specific database filter for VIGS?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-A-012",
+      "category": "concept",
+      "question": "What is VIGS?",
+      "answer": "VIGS stands for **Virus-Induced Gene Silencing**. It is a technique used in plant molecular biology to study gene function by exploiting a plant's natural antiviral defense mechanism.\n\nWhen a plant is infected with a modified virus carrying a fragment of a target plant gene, the plant's RNA silencing machinery recognizes the viral RNA as foreign and degrades it. This same machinery also targets and degrades any endogenous plant mRNA that is homologous to the viral insert, effectively \"silencing\" the expression of the target gene. This transient gene knockdown allows researchers to observe phenotypic changes and infer the gene's function without the need for stable genetic transformation.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 3066,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The **knockdown efficiency** measures the reduction in target gene messenger RNA (mRNA) levels achieved by the RNAi trigger, usually expressed as a percentage or fold-change relative to a control. It is a molecular endpoint.\n\nThe **phenotype effect** measures the observable biological consequence in the organism, such as mortality, reduced growth, or impaired reproduction. It is a functional, whole-organism endpoint.\n\n**Key difference:** Knockdown efficiency quantifies *how much* the target gene is silenced; the phenotype effect quantifies *what happens* to the pest as a result. They are not always linearly correlated—high knockdown may not yield a strong phenotype if the target gene is not essential, or if the organism compensates.",
+      "terminal": "answer",
+      "evidence": [],
+      "latency_ms": 5724.8
+    },
+    "no_tool": {
+      "answer": "The **knockdown efficiency** measures the extent of target gene silencing at the molecular level — typically the reduction in mRNA or protein levels achieved by an RNAi reagent. It answers *“How much was the gene’s expression reduced?”*\n\nThe **phenotype effect** describes the observable consequence of that knockdown in the biological system — such as changes in cell viability, morphology, behavior, or development. It answers *“What functional change resulted from the reduced gene expression?”*\n\n**Key difference:** Knockdown efficiency quantifies molecular inhibition, while phenotype effect captures the functional outcome. A high knockdown efficiency does not guarantee a strong phenotype (e.g., if the gene is redundant or non-essential), and a strong phenotype can sometimes occur with only modest knockdown (e.g., for haploinsufficient or highly sensitive pathways).",
+      "latency_ms": 4370
+    }
+  }
+}

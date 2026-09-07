@@ -1,0 +1,170 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-E-004",
+      "run_key": "V16-DG-E-004",
+      "group": "diagnostic single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Return raw effect records with low confidence when numeric parsing fails.",
+          "terminal": "correction",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 15123.97
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "8a4bc0c5-1944-47c9-88ba-0194848810de",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "failure": {
+                "stage": "planner",
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "message": "LLM gateway failed.",
+                "pipeline": "evidence_v16",
+                "round": 0,
+                "compiled_tool_calls": [],
+                "gate_results": [],
+                "evidence_ids": [],
+                "known_evidence_ids": [],
+                "judge_accepted_ids": [],
+                "task_ids": [],
+                "round_trace": [],
+                "raw_output_sanitized": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                },
+                "raw_output": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Return raw effect records with low confidence when numeric parsing fails.",
+                "preserved_intent": "Keep the user's original database question.",
+                "changed_requirement": "Remove the part that caused the workflow contract failure.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "stage": "planner",
+                "message": "LLM gateway failed.",
+                "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 15124.03
+      },
+      "event_count": 14,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "8a4bc0c5-1944-47c9-88ba-0194848810de",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "failure": {
+            "stage": "planner",
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "message": "LLM gateway failed.",
+            "pipeline": "evidence_v16",
+            "round": 0,
+            "compiled_tool_calls": [],
+            "gate_results": [],
+            "evidence_ids": [],
+            "known_evidence_ids": [],
+            "judge_accepted_ids": [],
+            "task_ids": [],
+            "round_trace": [],
+            "raw_output_sanitized": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            },
+            "raw_output": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: Return raw effect records with low confidence when numeric parsing fails.",
+            "preserved_intent": "Keep the user's original database question.",
+            "changed_requirement": "Remove the part that caused the workflow contract failure.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "stage": "planner",
+            "message": "LLM gateway failed.",
+            "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "answer": "I cannot access or retrieve any specific \"raw effect records\" or database entries, nor can I execute any operations like returning records. However, I can explain the general concept behind your statement.\n\nIn RNAi (or high-throughput screening) data analysis, raw effect records often contain numeric values (e.g., log2 fold change, normalized cell viability). When numeric parsing fails—for example, due to missing values, non‑numeric strings, or formatting errors—these records may be flagged as “low confidence.” The typical rationale is that parsing failures indicate potential data quality issues (e.g., plate artifacts, mis‑labeled wells, or technical errors), so such records are excluded from downstream analysis or given a low-confidence label to prevent misinterpretation.\n\nIf you need to confirm whether a specific benchmark or database uses this rule, or to retrieve actual records, I cannot help further because I lack access to any project database or tools.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4950,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

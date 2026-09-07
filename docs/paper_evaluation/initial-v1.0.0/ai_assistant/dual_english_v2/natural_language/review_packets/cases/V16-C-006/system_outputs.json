@@ -1,0 +1,1320 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-C-006",
+      "run_key": "V16-C-006",
+      "group": "C precise_db_tools",
+      "question": "What is the RNA type distribution for all records?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_present": true,
+        "common_forbidden_tools_absent": true,
+        "distribution_tool_used": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "value_distribution"
+      ],
+      "executed_tools": [
+        "value_distribution"
+      ],
+      "attempted_tools": [
+        "value_distribution"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "What is the RNA type distribution for all records?",
+          "terminal": "answer",
+          "tools": [
+            "value_distribution"
+          ],
+          "executed_tools": [
+            "value_distribution"
+          ],
+          "attempted_tools": [
+            "value_distribution"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 19750.29,
+            "route_ms": 0.04,
+            "planner_ms": 3050.49,
+            "gate_ms": 28.23,
+            "tool_ms": 6.18,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 4615.21,
+            "total_ms": 13928.37,
+            "planner_input_chars": 835,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4086,
+            "planner_input_est_tokens": 208,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1021,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 3728,
+            "session_input_chars": 271,
+            "llm_queue_wait_ms": 0.11,
+            "llm_provider_ms": 19822.69,
+            "llm_input_chars": 23580,
+            "llm_output_chars": 3194
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "670b402b-4671-41df-9a11-773474f31474",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "670b402b-4671-41df-9a11-773474f31474",
+                "question": "What is the RNA type distribution for all records?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "What is the RNA type distribution for all records?",
+                    "goal": "Get distribution of rna_type across all records.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "value_distribution",
+                    "params": {
+                      "field_concept": "rna_type"
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-C-006:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "value_distribution",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "rna_type"
+                    },
+                    "summary": "value_distribution returned 9 evidence item(s).",
+                    "facts": {
+                      "field_concept": "rna_type",
+                      "distribution_items": [
+                        {
+                          "value": "dsRNA",
+                          "count": 6889,
+                          "share": 0.9213588337568543
+                        },
+                        {
+                          "value": "siRNA",
+                          "count": 270,
+                          "share": 0.03611073960144443
+                        },
+                        {
+                          "value": "hpRNA",
+                          "count": 155,
+                          "share": 0.02073023940082921
+                        },
+                        {
+                          "value": "miRNA",
+                          "count": 108,
+                          "share": 0.014444295840577772
+                        },
+                        {
+                          "value": "N/A",
+                          "count": 25,
+                          "share": 0.0033435870001337436
+                        },
+                        {
+                          "value": "shRNA",
+                          "count": 23,
+                          "share": 0.003076100040123044
+                        },
+                        {
+                          "value": "ssRNA",
+                          "count": 4,
+                          "share": 0.0005349739200213989
+                        },
+                        {
+                          "value": "sgRNA",
+                          "count": 2,
+                          "share": 0.00026748696001069946
+                        },
+                        {
+                          "value": "siRNA,dsRNA",
+                          "count": 1,
+                          "share": 0.00013374348000534973
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 6.14
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+                  "claims": [
+                    {
+                      "claim": "dsRNA is the most abundant RNA type with 6,889 records (92.14%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "siRNA has 270 records (3.61%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "hpRNA has 155 records (2.07%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "miRNA has 108 records (1.44%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "N/A has 25 records (0.33%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "shRNA has 23 records (0.31%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "ssRNA has 4 records (0.05%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "sgRNA has 2 records (0.03%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "siRNA,dsRNA has 1 record (0.01%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "What is the RNA type distribution for all records?",
+                          "goal": "Get distribution of rna_type across all records."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "value_distribution",
+                          "argument_intent": {
+                            "field_concept": "rna_type"
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "What is the RNA type distribution for all records?",
+                          "goal": "Get distribution of rna_type across all records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "value_distribution",
+                          "argument_intent": {
+                            "field_concept": "rna_type"
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "value_distribution",
+                        "argument_intent": {
+                          "field_concept": "rna_type"
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "value_distribution",
+                        "params": {
+                          "field_concept": "rna_type"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "value_distribution",
+                          "params": {
+                            "field_concept": "rna_type"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "value_distribution",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "rna_type"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-C-006:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-C-006:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 3050.49,
+                    "tool_ms": 6.18,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 835,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.04,
+                  "planner_ms": 3050.49,
+                  "gate_ms": 28.23,
+                  "tool_ms": 6.18,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 4615.21,
+                  "total_ms": 13928.37,
+                  "planner_input_chars": 835,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4086,
+                  "planner_input_est_tokens": 208,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1021,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 3728,
+                  "session_input_chars": 271,
+                  "llm_queue_wait_ms": 0.11,
+                  "llm_provider_ms": 19822.69,
+                  "llm_input_chars": 23580,
+                  "llm_output_chars": 3194
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-C-006",
+                  "next_evidence_number": 2,
+                  "last_question": "What is the RNA type distribution for all records?",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What is the RNA type distribution for all records?",
+                      "goal": "Get distribution of rna_type across all records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-C-006:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "value_distribution",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "rna_type"
+                      },
+                      "summary": "value_distribution returned 9 evidence item(s).",
+                      "facts": {
+                        "field_concept": "rna_type",
+                        "distribution_items": [
+                          {
+                            "value": "dsRNA",
+                            "count": 6889,
+                            "share": 0.9213588337568543
+                          },
+                          {
+                            "value": "siRNA",
+                            "count": 270,
+                            "share": 0.03611073960144443
+                          },
+                          {
+                            "value": "hpRNA",
+                            "count": 155,
+                            "share": 0.02073023940082921
+                          },
+                          {
+                            "value": "miRNA",
+                            "count": 108,
+                            "share": 0.014444295840577772
+                          },
+                          {
+                            "value": "N/A",
+                            "count": 25,
+                            "share": 0.0033435870001337436
+                          },
+                          {
+                            "value": "shRNA",
+                            "count": 23,
+                            "share": 0.003076100040123044
+                          },
+                          {
+                            "value": "ssRNA",
+                            "count": 4,
+                            "share": 0.0005349739200213989
+                          },
+                          {
+                            "value": "sgRNA",
+                            "count": 2,
+                            "share": 0.00026748696001069946
+                          },
+                          {
+                            "value": "siRNA,dsRNA",
+                            "count": 1,
+                            "share": 0.00013374348000534973
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task_1",
+                        "tool_call_id": "intent_1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 6.14
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "dsRNA is the most abundant RNA type with 6,889 records (92.14%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "siRNA has 270 records (3.61%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "hpRNA has 155 records (2.07%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "miRNA has 108 records (1.44%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "N/A has 25 records (0.33%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "shRNA has 23 records (0.31%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "ssRNA has 4 records (0.05%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "sgRNA has 2 records (0.03%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    },
+                    {
+                      "claim": "siRNA,dsRNA has 1 record (0.01%).",
+                      "evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "What is the RNA type distribution for all records?"
+                ],
+                "reason": "planner_route_resolution:The user is asking for a data distribution across all records, which can be answered by querying the database for RNA type counts.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "evidence",
+                  "answer_parts": [],
+                  "evidence_parts": [
+                    "What is the RNA type distribution for all records?"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "The user is asking for a data distribution across all records, which can be answered by querying the database for RNA type counts."
+                },
+                "raw": {
+                  "resolved_route": "evidence",
+                  "answer_parts": [],
+                  "evidence_parts": [
+                    "What is the RNA type distribution for all records?"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "The user is asking for a data distribution across all records, which can be answered by querying the database for RNA type counts."
+                }
+              }
+            },
+            "kind": "answer",
+            "content": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+            "markdown": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+            "followup_questions": [
+              "Can you show the supporting database records for RNA type distribution for all records?",
+              "Can you narrow this to a more specific database filter for RNA type distribution for all records?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-C-006:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 19750.34,
+        "route_ms": 0.04,
+        "planner_ms": 3050.49,
+        "gate_ms": 28.23,
+        "tool_ms": 6.18,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 4615.21,
+        "total_ms": 13928.37,
+        "planner_input_chars": 835,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4086,
+        "planner_input_est_tokens": 208,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1021,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 3728,
+        "session_input_chars": 271,
+        "llm_queue_wait_ms": 0.11,
+        "llm_provider_ms": 19822.69,
+        "llm_input_chars": 23580,
+        "llm_output_chars": 3194
+      },
+      "event_count": 27,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "670b402b-4671-41df-9a11-773474f31474",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "670b402b-4671-41df-9a11-773474f31474",
+            "question": "What is the RNA type distribution for all records?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "What is the RNA type distribution for all records?",
+                "goal": "Get distribution of rna_type across all records.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "value_distribution",
+                "params": {
+                  "field_concept": "rna_type"
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-C-006:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "value_distribution",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "rna_type"
+                },
+                "summary": "value_distribution returned 9 evidence item(s).",
+                "facts": {
+                  "field_concept": "rna_type",
+                  "distribution_items": [
+                    {
+                      "value": "dsRNA",
+                      "count": 6889,
+                      "share": 0.9213588337568543
+                    },
+                    {
+                      "value": "siRNA",
+                      "count": 270,
+                      "share": 0.03611073960144443
+                    },
+                    {
+                      "value": "hpRNA",
+                      "count": 155,
+                      "share": 0.02073023940082921
+                    },
+                    {
+                      "value": "miRNA",
+                      "count": 108,
+                      "share": 0.014444295840577772
+                    },
+                    {
+                      "value": "N/A",
+                      "count": 25,
+                      "share": 0.0033435870001337436
+                    },
+                    {
+                      "value": "shRNA",
+                      "count": 23,
+                      "share": 0.003076100040123044
+                    },
+                    {
+                      "value": "ssRNA",
+                      "count": 4,
+                      "share": 0.0005349739200213989
+                    },
+                    {
+                      "value": "sgRNA",
+                      "count": 2,
+                      "share": 0.00026748696001069946
+                    },
+                    {
+                      "value": "siRNA,dsRNA",
+                      "count": 1,
+                      "share": 0.00013374348000534973
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 6.14
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+              "claims": [
+                {
+                  "claim": "dsRNA is the most abundant RNA type with 6,889 records (92.14%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "siRNA has 270 records (3.61%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "hpRNA has 155 records (2.07%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "miRNA has 108 records (1.44%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "N/A has 25 records (0.33%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "shRNA has 23 records (0.31%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "ssRNA has 4 records (0.05%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "sgRNA has 2 records (0.03%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "siRNA,dsRNA has 1 record (0.01%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-C-006:e1"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What is the RNA type distribution for all records?",
+                      "goal": "Get distribution of rna_type across all records."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "value_distribution",
+                      "argument_intent": {
+                        "field_concept": "rna_type"
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What is the RNA type distribution for all records?",
+                      "goal": "Get distribution of rna_type across all records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "value_distribution",
+                      "argument_intent": {
+                        "field_concept": "rna_type"
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "value_distribution",
+                    "argument_intent": {
+                      "field_concept": "rna_type"
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "value_distribution",
+                    "params": {
+                      "field_concept": "rna_type"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "value_distribution",
+                      "params": {
+                        "field_concept": "rna_type"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "value_distribution",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "rna_type"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-C-006:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-C-006:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 3050.49,
+                "tool_ms": 6.18,
+                "judge_ms": 0.0,
+                "planner_input_chars": 835,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.04,
+              "planner_ms": 3050.49,
+              "gate_ms": 28.23,
+              "tool_ms": 6.18,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 4615.21,
+              "total_ms": 13928.37,
+              "planner_input_chars": 835,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4086,
+              "planner_input_est_tokens": 208,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1021,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 3728,
+              "session_input_chars": 271,
+              "llm_queue_wait_ms": 0.11,
+              "llm_provider_ms": 19822.69,
+              "llm_input_chars": 23580,
+              "llm_output_chars": 3194
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-C-006",
+              "next_evidence_number": 2,
+              "last_question": "What is the RNA type distribution for all records?",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "What is the RNA type distribution for all records?",
+                  "goal": "Get distribution of rna_type across all records.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-C-006:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "value_distribution",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 20,
+                    "field_concept": "rna_type"
+                  },
+                  "summary": "value_distribution returned 9 evidence item(s).",
+                  "facts": {
+                    "field_concept": "rna_type",
+                    "distribution_items": [
+                      {
+                        "value": "dsRNA",
+                        "count": 6889,
+                        "share": 0.9213588337568543
+                      },
+                      {
+                        "value": "siRNA",
+                        "count": 270,
+                        "share": 0.03611073960144443
+                      },
+                      {
+                        "value": "hpRNA",
+                        "count": 155,
+                        "share": 0.02073023940082921
+                      },
+                      {
+                        "value": "miRNA",
+                        "count": 108,
+                        "share": 0.014444295840577772
+                      },
+                      {
+                        "value": "N/A",
+                        "count": 25,
+                        "share": 0.0033435870001337436
+                      },
+                      {
+                        "value": "shRNA",
+                        "count": 23,
+                        "share": 0.003076100040123044
+                      },
+                      {
+                        "value": "ssRNA",
+                        "count": 4,
+                        "share": 0.0005349739200213989
+                      },
+                      {
+                        "value": "sgRNA",
+                        "count": 2,
+                        "share": 0.00026748696001069946
+                      },
+                      {
+                        "value": "siRNA,dsRNA",
+                        "count": 1,
+                        "share": 0.00013374348000534973
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task_1",
+                    "tool_call_id": "intent_1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 6.14
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "dsRNA is the most abundant RNA type with 6,889 records (92.14%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "siRNA has 270 records (3.61%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "hpRNA has 155 records (2.07%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "miRNA has 108 records (1.44%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "N/A has 25 records (0.33%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "shRNA has 23 records (0.31%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "ssRNA has 4 records (0.05%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "sgRNA has 2 records (0.03%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                },
+                {
+                  "claim": "siRNA,dsRNA has 1 record (0.01%).",
+                  "evidence_ids": [
+                    "session:v16-V16-C-006:e1"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "What is the RNA type distribution for all records?"
+            ],
+            "reason": "planner_route_resolution:The user is asking for a data distribution across all records, which can be answered by querying the database for RNA type counts.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "evidence",
+              "answer_parts": [],
+              "evidence_parts": [
+                "What is the RNA type distribution for all records?"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "The user is asking for a data distribution across all records, which can be answered by querying the database for RNA type counts."
+            },
+            "raw": {
+              "resolved_route": "evidence",
+              "answer_parts": [],
+              "evidence_parts": [
+                "What is the RNA type distribution for all records?"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "The user is asking for a data distribution across all records, which can be answered by querying the database for RNA type counts."
+            }
+          }
+        },
+        "kind": "answer",
+        "content": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+        "markdown": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+        "followup_questions": [
+          "Can you show the supporting database records for RNA type distribution for all records?",
+          "Can you narrow this to a more specific database filter for RNA type distribution for all records?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-C-006:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-C-006",
+      "category": "aggregate",
+      "question": "What is the RNA type distribution for all records?",
+      "answer": "I cannot access the RNAi benchmark database or any records, so I cannot retrieve or verify the RNA type distribution across all records.\n\nIn RNAi research, common RNA types include small interfering RNA (siRNA), short hairpin RNA (shRNA), and microRNA (miRNA), but a concrete distribution would require database inspection, which is beyond my capabilities as a no‑tool assistant.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 2770,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

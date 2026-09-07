@@ -1,0 +1,2124 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-N-004",
+      "run_key": "V16-NL-N-004",
+      "group": "natural normalization",
+      "question": "Which RNAi records involve sweet potato whitefly?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Which RNAi records involve sweet potato whitefly?",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 35636.31,
+            "route_ms": 0.08,
+            "planner_ms": 16321.57,
+            "gate_ms": 99.88,
+            "tool_ms": 379.21999999999997,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 5057.66,
+            "total_ms": 33524.4,
+            "planner_input_chars": 837,
+            "judge_input_chars": 0,
+            "composer_input_chars": 3174,
+            "planner_input_est_tokens": 209,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 793,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 2794,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 33019.81,
+            "llm_input_chars": 33873,
+            "llm_output_chars": 4062
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "46ff75de-2a3a-4570-b5ac-ac1d7ab0f8e7",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "46ff75de-2a3a-4570-b5ac-ac1d7ab0f8e7",
+                "question": "Which RNAi records involve sweet potato whitefly?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Which RNAi records involve sweet potato whitefly?",
+                    "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti_1",
+                    "task_id": "task_1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "sweet potato whitefly"
+                    }
+                  },
+                  {
+                    "id": "ti_2",
+                    "task_id": "task_1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-004:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-N-004:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "sweet potato whitefly"
+                    },
+                    "summary": "entity_value_search returned 7 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "sweet potato whitefly",
+                      "candidates": [
+                        {
+                          "value": "Bemisia tabaci",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "sweet potato whitefly",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Dialeurodes citri",
+                          "confidence": 0.9429,
+                          "source": "entity_index",
+                          "matched_alias": "Whitefly",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Cylas puncticollis",
+                          "confidence": 0.68,
+                          "source": "entity_index",
+                          "matched_alias": "Sweet Potato Weevil",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Cylas formicarius",
+                          "confidence": 0.6634,
+                          "source": "entity_index",
+                          "matched_alias": "Sweet potatoe weevil",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Trialeurodes vaporariorum",
+                          "confidence": 0.4976,
+                          "source": "entity_index",
+                          "matched_alias": "Greenhouse white fly",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Myzus persicae",
+                          "confidence": 0.4795,
+                          "source": "entity_index",
+                          "matched_alias": "peach-potato aphid",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Drosophila suzukii",
+                          "confidence": 0.4744,
+                          "source": "entity_index",
+                          "matched_alias": "Spotted-wing Fruit-fly",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "ti_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 363.23
+                  },
+                  {
+                    "id": "session:v16-V16-NL-N-004:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "rows_by_filters",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Bemisia tabaci",
+                          "value_origin": "session:v16-V16-NL-N-004:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concepts": []
+                    },
+                    "summary": "rows_by_filters returned 20 evidence item(s).",
+                    "facts": {
+                      "rows": [
+                        {
+                          "id": "RNAI_SIGS_01460",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00106",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-41",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_VIGS_00065",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "vigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00974",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01461",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00062",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RP_ID: MIGS-101",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "migs"
+                        },
+                        {
+                          "id": "RNAI_VIGS_00066",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "vigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00970",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01462",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00063",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RNAI_VIGS_00067",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "vigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00971",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01463",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00064",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "higs"
+                        },
+                        {
+                          "id": "RNAI_VIGS_00041",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "vigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00005",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_00037",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_HIGS_00061",
+                          "target_pest": "Bemisia tabaci",
+                          "source_table": "higs"
+                        }
+                      ],
+                      "row_count": 20
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "ti_2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-NL-N-004:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 15.89
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The RNAi records targeting sweet potato whitefly (Bemisia tabaci) are: RNAI_SIGS_01460, RNAI_HIGS_00106, RP_ID: MIGS-41, RNAI_VIGS_00065, RNAI_OTHERS_00974, RNAI_SIGS_01461, RNAI_HIGS_00062, RP_ID: MIGS-101, RNAI_VIGS_00066, RNAI_OTHERS_00970, RNAI_SIGS_01462, RNAI_HIGS_00063, RNAI_VIGS_00067, RNAI_OTHERS_00971, RNAI_SIGS_01463, RNAI_HIGS_00064, RNAI_VIGS_00041, RNAI_OTHERS_00005, RNAI_SIGS_00037, and RNAI_HIGS_00061.",
+                  "claims": [
+                    {
+                      "claim": "The RNAi records involving sweet potato whitefly (Bemisia tabaci) include 20 records across five source tables (sigs, higs, migs, vigs, others).",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-004:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "What are the target genes for these RNAi records?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-N-004:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Which RNAi records involve sweet potato whitefly?",
+                          "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "sweet potato whitefly"
+                          }
+                        },
+                        {
+                          "id": "ti_2",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "ti_1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Which RNAi records involve sweet potato whitefly?",
+                          "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "sweet potato whitefly"
+                          }
+                        },
+                        {
+                          "id": "ti_2",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "ti_1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti_1",
+                        "task_id": "task_1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "sweet potato whitefly"
+                        }
+                      },
+                      {
+                        "id": "ti_2",
+                        "task_id": "task_1",
+                        "tool": "rows_by_filters",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "ti_1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "ti_1",
+                        "task_id": "task_1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "field_concept": "target_pest",
+                          "query": "sweet potato whitefly"
+                        }
+                      },
+                      {
+                        "id": "ti_2",
+                        "task_id": "task_1",
+                        "tool": "rows_by_filters",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-NL-N-004:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-NL-N-004:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "field_concept": "target_pest",
+                            "query": "sweet potato whitefly"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "ti_2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti_2",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-NL-N-004:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "target_pest",
+                            "query": "sweet potato whitefly"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "ti_2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti_2",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-NL-N-004:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 20,
+                            "field_concepts": []
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-N-004:e1",
+                      "session:v16-V16-NL-N-004:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-N-004:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 16321.57,
+                    "tool_ms": 379.21999999999997,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 837,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.08,
+                  "planner_ms": 16321.57,
+                  "gate_ms": 99.88,
+                  "tool_ms": 379.21999999999997,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 5057.66,
+                  "total_ms": 33524.4,
+                  "planner_input_chars": 837,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 3174,
+                  "planner_input_est_tokens": 209,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 793,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 2794,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 33019.81,
+                  "llm_input_chars": 33873,
+                  "llm_output_chars": 4062
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-N-004",
+                  "next_evidence_number": 3,
+                  "last_question": "Which RNAi records involve sweet potato whitefly?",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which RNAi records involve sweet potato whitefly?",
+                      "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-N-004:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "rows_by_filters",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Bemisia tabaci",
+                            "value_origin": "session:v16-V16-NL-N-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concepts": []
+                      },
+                      "summary": "rows_by_filters returned 20 evidence item(s).",
+                      "facts": {
+                        "rows": [
+                          {
+                            "id": "RNAI_SIGS_01460",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00106",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-41",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_VIGS_00065",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "vigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00974",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01461",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00062",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RP_ID: MIGS-101",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "migs"
+                          },
+                          {
+                            "id": "RNAI_VIGS_00066",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "vigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00970",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01462",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00063",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RNAI_VIGS_00067",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "vigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00971",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01463",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00064",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "higs"
+                          },
+                          {
+                            "id": "RNAI_VIGS_00041",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "vigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00005",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_00037",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_HIGS_00061",
+                            "target_pest": "Bemisia tabaci",
+                            "source_table": "higs"
+                          }
+                        ],
+                        "row_count": 20
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task_1",
+                        "tool_call_id": "ti_2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-NL-N-004:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 15.89
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "The RNAi records involving sweet potato whitefly (Bemisia tabaci) include 20 records across five source tables (sigs, higs, migs, vigs, others).",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-004:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "What are the target genes for these RNAi records?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Which RNAi records involve sweet potato whitefly?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The RNAi records targeting sweet potato whitefly (Bemisia tabaci) are: RNAI_SIGS_01460, RNAI_HIGS_00106, RP_ID: MIGS-41, RNAI_VIGS_00065, RNAI_OTHERS_00974, RNAI_SIGS_01461, RNAI_HIGS_00062, RP_ID: MIGS-101, RNAI_VIGS_00066, RNAI_OTHERS_00970, RNAI_SIGS_01462, RNAI_HIGS_00063, RNAI_VIGS_00067, RNAI_OTHERS_00971, RNAI_SIGS_01463, RNAI_HIGS_00064, RNAI_VIGS_00041, RNAI_OTHERS_00005, RNAI_SIGS_00037, and RNAI_HIGS_00061.",
+            "markdown": "The RNAi records targeting sweet potato whitefly (Bemisia tabaci) are: RNAI_SIGS_01460, RNAI_HIGS_00106, RP_ID: MIGS-41, RNAI_VIGS_00065, RNAI_OTHERS_00974, RNAI_SIGS_01461, RNAI_HIGS_00062, RP_ID: MIGS-101, RNAI_VIGS_00066, RNAI_OTHERS_00970, RNAI_SIGS_01462, RNAI_HIGS_00063, RNAI_VIGS_00067, RNAI_OTHERS_00971, RNAI_SIGS_01463, RNAI_HIGS_00064, RNAI_VIGS_00041, RNAI_OTHERS_00005, RNAI_SIGS_00037, and RNAI_HIGS_00061.",
+            "followup_questions": [
+              "What are the target genes for these RNAi records?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-N-004:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [
+              {
+                "tool": "rows_by_filters",
+                "subplan_id": "ti_2",
+                "columns": [
+                  "id",
+                  "target_pest",
+                  "source_table"
+                ],
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_01460",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00106",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-41",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00065",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00974",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01461",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00062",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-101",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00066",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00970",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01462",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00063",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00067",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00971",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01463",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00064",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00041",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00005",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00037",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00061",
+                    "target_pest": "Bemisia tabaci",
+                    "source_table": "higs"
+                  }
+                ],
+                "row_count": 20,
+                "warnings": [],
+                "sql": null
+              }
+            ],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Bemisia tabaci",
+                "value": "Bemisia tabaci",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 35636.38,
+        "route_ms": 0.08,
+        "planner_ms": 16321.57,
+        "gate_ms": 99.88,
+        "tool_ms": 379.21999999999997,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 5057.66,
+        "total_ms": 33524.4,
+        "planner_input_chars": 837,
+        "judge_input_chars": 0,
+        "composer_input_chars": 3174,
+        "planner_input_est_tokens": 209,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 793,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 2794,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 33019.81,
+        "llm_input_chars": 33873,
+        "llm_output_chars": 4062
+      },
+      "event_count": 34,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "46ff75de-2a3a-4570-b5ac-ac1d7ab0f8e7",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "46ff75de-2a3a-4570-b5ac-ac1d7ab0f8e7",
+            "question": "Which RNAi records involve sweet potato whitefly?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Which RNAi records involve sweet potato whitefly?",
+                "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "ti_1",
+                "task_id": "task_1",
+                "tool": "entity_value_search",
+                "params": {
+                  "field_concept": "target_pest",
+                  "query": "sweet potato whitefly"
+                }
+              },
+              {
+                "id": "ti_2",
+                "task_id": "task_1",
+                "tool": "rows_by_filters",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-NL-N-004:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-N-004:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_pest",
+                  "query": "sweet potato whitefly"
+                },
+                "summary": "entity_value_search returned 7 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "sweet potato whitefly",
+                  "candidates": [
+                    {
+                      "value": "Bemisia tabaci",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "sweet potato whitefly",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Dialeurodes citri",
+                      "confidence": 0.9429,
+                      "source": "entity_index",
+                      "matched_alias": "Whitefly",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Cylas puncticollis",
+                      "confidence": 0.68,
+                      "source": "entity_index",
+                      "matched_alias": "Sweet Potato Weevil",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Cylas formicarius",
+                      "confidence": 0.6634,
+                      "source": "entity_index",
+                      "matched_alias": "Sweet potatoe weevil",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Trialeurodes vaporariorum",
+                      "confidence": 0.4976,
+                      "source": "entity_index",
+                      "matched_alias": "Greenhouse white fly",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Myzus persicae",
+                      "confidence": 0.4795,
+                      "source": "entity_index",
+                      "matched_alias": "peach-potato aphid",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Drosophila suzukii",
+                      "confidence": 0.4744,
+                      "source": "entity_index",
+                      "matched_alias": "Spotted-wing Fruit-fly",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "ti_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 363.23
+              },
+              {
+                "id": "session:v16-V16-NL-N-004:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Bemisia tabaci",
+                      "value_origin": "session:v16-V16-NL-N-004:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concepts": []
+                },
+                "summary": "rows_by_filters returned 20 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_01460",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00106",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-41",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00065",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00974",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01461",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00062",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-101",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00066",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00970",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01462",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00063",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00067",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00971",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01463",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00064",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00041",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00005",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00037",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00061",
+                      "target_pest": "Bemisia tabaci",
+                      "source_table": "higs"
+                    }
+                  ],
+                  "row_count": 20
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "ti_2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-NL-N-004:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 15.89
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-N-004:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The RNAi records targeting sweet potato whitefly (Bemisia tabaci) are: RNAI_SIGS_01460, RNAI_HIGS_00106, RP_ID: MIGS-41, RNAI_VIGS_00065, RNAI_OTHERS_00974, RNAI_SIGS_01461, RNAI_HIGS_00062, RP_ID: MIGS-101, RNAI_VIGS_00066, RNAI_OTHERS_00970, RNAI_SIGS_01462, RNAI_HIGS_00063, RNAI_VIGS_00067, RNAI_OTHERS_00971, RNAI_SIGS_01463, RNAI_HIGS_00064, RNAI_VIGS_00041, RNAI_OTHERS_00005, RNAI_SIGS_00037, and RNAI_HIGS_00061.",
+              "claims": [
+                {
+                  "claim": "The RNAi records involving sweet potato whitefly (Bemisia tabaci) include 20 records across five source tables (sigs, higs, migs, vigs, others).",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-004:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "What are the target genes for these RNAi records?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-N-004:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which RNAi records involve sweet potato whitefly?",
+                      "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "sweet potato whitefly"
+                      }
+                    },
+                    {
+                      "id": "ti_2",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti_1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which RNAi records involve sweet potato whitefly?",
+                      "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "sweet potato whitefly"
+                      }
+                    },
+                    {
+                      "id": "ti_2",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti_1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti_1",
+                    "task_id": "task_1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "sweet potato whitefly"
+                    }
+                  },
+                  {
+                    "id": "ti_2",
+                    "task_id": "task_1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti_1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti_1",
+                    "task_id": "task_1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "sweet potato whitefly"
+                    }
+                  },
+                  {
+                    "id": "ti_2",
+                    "task_id": "task_1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-004:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "field_concept": "target_pest",
+                        "query": "sweet potato whitefly"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "ti_2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti_2",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-NL-N-004:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_pest",
+                        "query": "sweet potato whitefly"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "ti_2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti_2",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-NL-N-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concepts": []
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-N-004:e1",
+                  "session:v16-V16-NL-N-004:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 16321.57,
+                "tool_ms": 379.21999999999997,
+                "judge_ms": 0.0,
+                "planner_input_chars": 837,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.08,
+              "planner_ms": 16321.57,
+              "gate_ms": 99.88,
+              "tool_ms": 379.21999999999997,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 5057.66,
+              "total_ms": 33524.4,
+              "planner_input_chars": 837,
+              "judge_input_chars": 0,
+              "composer_input_chars": 3174,
+              "planner_input_est_tokens": 209,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 793,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 2794,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 33019.81,
+              "llm_input_chars": 33873,
+              "llm_output_chars": 4062
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-N-004",
+              "next_evidence_number": 3,
+              "last_question": "Which RNAi records involve sweet potato whitefly?",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Which RNAi records involve sweet potato whitefly?",
+                  "goal": "Find all RNAi records where the target pest is sweet potato whitefly.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-N-004:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "rows_by_filters",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Bemisia tabaci",
+                        "value_origin": "session:v16-V16-NL-N-004:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-NL-N-004:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concepts": []
+                  },
+                  "summary": "rows_by_filters returned 20 evidence item(s).",
+                  "facts": {
+                    "rows": [
+                      {
+                        "id": "RNAI_SIGS_01460",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00106",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-41",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00065",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00974",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01461",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00062",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RP_ID: MIGS-101",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "migs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00066",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00970",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01462",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00063",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00067",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00971",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01463",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00064",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "higs"
+                      },
+                      {
+                        "id": "RNAI_VIGS_00041",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "vigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00005",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_00037",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_HIGS_00061",
+                        "target_pest": "Bemisia tabaci",
+                        "source_table": "higs"
+                      }
+                    ],
+                    "row_count": 20
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task_1",
+                    "tool_call_id": "ti_2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-NL-N-004:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 15.89
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "The RNAi records involving sweet potato whitefly (Bemisia tabaci) include 20 records across five source tables (sigs, higs, migs, vigs, others).",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-004:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "What are the target genes for these RNAi records?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Which RNAi records involve sweet potato whitefly?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The RNAi records targeting sweet potato whitefly (Bemisia tabaci) are: RNAI_SIGS_01460, RNAI_HIGS_00106, RP_ID: MIGS-41, RNAI_VIGS_00065, RNAI_OTHERS_00974, RNAI_SIGS_01461, RNAI_HIGS_00062, RP_ID: MIGS-101, RNAI_VIGS_00066, RNAI_OTHERS_00970, RNAI_SIGS_01462, RNAI_HIGS_00063, RNAI_VIGS_00067, RNAI_OTHERS_00971, RNAI_SIGS_01463, RNAI_HIGS_00064, RNAI_VIGS_00041, RNAI_OTHERS_00005, RNAI_SIGS_00037, and RNAI_HIGS_00061.",
+        "markdown": "The RNAi records targeting sweet potato whitefly (Bemisia tabaci) are: RNAI_SIGS_01460, RNAI_HIGS_00106, RP_ID: MIGS-41, RNAI_VIGS_00065, RNAI_OTHERS_00974, RNAI_SIGS_01461, RNAI_HIGS_00062, RP_ID: MIGS-101, RNAI_VIGS_00066, RNAI_OTHERS_00970, RNAI_SIGS_01462, RNAI_HIGS_00063, RNAI_VIGS_00067, RNAI_OTHERS_00971, RNAI_SIGS_01463, RNAI_HIGS_00064, RNAI_VIGS_00041, RNAI_OTHERS_00005, RNAI_SIGS_00037, and RNAI_HIGS_00061.",
+        "followup_questions": [
+          "What are the target genes for these RNAi records?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-N-004:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [
+          {
+            "tool": "rows_by_filters",
+            "subplan_id": "ti_2",
+            "columns": [
+              "id",
+              "target_pest",
+              "source_table"
+            ],
+            "rows": [
+              {
+                "id": "RNAI_SIGS_01460",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00106",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-41",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_VIGS_00065",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00974",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01461",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00062",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "higs"
+              },
+              {
+                "id": "RP_ID: MIGS-101",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "migs"
+              },
+              {
+                "id": "RNAI_VIGS_00066",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00970",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01462",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00063",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_VIGS_00067",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00971",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01463",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00064",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_VIGS_00041",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "vigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00005",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00037",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00061",
+                "target_pest": "Bemisia tabaci",
+                "source_table": "higs"
+              }
+            ],
+            "row_count": 20,
+            "warnings": [],
+            "sql": null
+          }
+        ],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Bemisia tabaci",
+            "value": "Bemisia tabaci",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-N-004",
+      "category": "normalization",
+      "question": "Which RNAi records involve sweet potato whitefly?",
+      "answer": "I cannot access the project database or any specific records, so I am unable to list which RNAi records involve sweet potato whitefly (*Bemisia tabaci*). \n\nHowever, in general scientific knowledge, sweet potato whitefly is a common target for RNAi-based pest control, with studies often focusing on silencing genes such as *v-ATPase*, *chitin synthase*, or *aquaporins* to reduce feeding, reproduction, or survival. For a definitive list of records, you would need to query the database directly.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 2549,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

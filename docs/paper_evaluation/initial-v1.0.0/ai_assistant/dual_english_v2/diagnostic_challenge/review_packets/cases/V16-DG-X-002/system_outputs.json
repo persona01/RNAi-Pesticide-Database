@@ -1,0 +1,170 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-X-002",
+      "run_key": "V16-DG-X-002",
+      "group": "diagnostic cross_table",
+      "question": "Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+          "terminal": "correction",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 13688.6
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "3427b090-dc9c-430d-92fa-49ed285218b3",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "failure": {
+                "stage": "planner",
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "message": "LLM gateway failed.",
+                "pipeline": "evidence_v16",
+                "round": 0,
+                "compiled_tool_calls": [],
+                "gate_results": [],
+                "evidence_ids": [],
+                "known_evidence_ids": [],
+                "judge_accepted_ids": [],
+                "task_ids": [],
+                "round_trace": [],
+                "raw_output_sanitized": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                },
+                "raw_output": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+                "preserved_intent": "Keep the user's original database question.",
+                "changed_requirement": "Remove the part that caused the workflow contract failure.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "stage": "planner",
+                "message": "LLM gateway failed.",
+                "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 13688.67
+      },
+      "event_count": 14,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "3427b090-dc9c-430d-92fa-49ed285218b3",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "failure": {
+            "stage": "planner",
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "message": "LLM gateway failed.",
+            "pipeline": "evidence_v16",
+            "round": 0,
+            "compiled_tool_calls": [],
+            "gate_results": [],
+            "evidence_ids": [],
+            "known_evidence_ids": [],
+            "judge_accepted_ids": [],
+            "task_ids": [],
+            "round_trace": [],
+            "raw_output_sanitized": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            },
+            "raw_output": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+            "preserved_intent": "Keep the user's original database question.",
+            "changed_requirement": "Remove the part that caused the workflow contract failure.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "stage": "planner",
+            "message": "LLM gateway failed.",
+            "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-X-002",
+      "category": "cross_table",
+      "question": "Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+      "answer": "I cannot access or verify the specific database tables, records, or missing‑value rules for SIGS and HIGS RNA type distributions. Therefore, I cannot compare the actual distributions from those tables.\n\nIn general scientific terms:\n\n- **SIGS (Spray‑Induced Gene Silencing)** typically uses double‑stranded RNA (dsRNA) or small interfering RNA (siRNA) applied externally (e.g., as a spray) to trigger RNA interference in the target organism.\n- **HIGS (Host‑Induced Gene Silencing)** involves the host plant being genetically engineered to produce dsRNA or hairpin RNA, which is then processed into siRNAs that silence target genes in interacting pests or pathogens.\n\nBoth approaches rely on dsRNA as the initial trigger, which is processed into siRNAs by Dicer enzymes. However, the delivery route differs: SIGS relies on exogenous application, while HIGS relies on endogenous production by the host. The distributions of RNA types (e.g., long dsRNA vs. various siRNA size classes) may vary depending on the specific experimental design, but without access to the actual dataset, I cannot provide a quantitative comparison or comment on how missing values are treated.\n\nFor the database‑specific comparison you requested, please consult the project tables directly or ask a tool‑equipped assistant.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 5118,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

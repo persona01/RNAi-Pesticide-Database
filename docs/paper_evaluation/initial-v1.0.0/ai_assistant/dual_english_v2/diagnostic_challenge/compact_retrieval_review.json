@@ -1,0 +1,586 @@
+{
+  "schema_version": "compact-retrieval-real-user-review-v1",
+  "benchmark_suite": "diagnostic_challenge",
+  "system": "deepseek_compact_retrieval",
+  "rubric": "Existing real-user 0/.25/.5/.75/1 answer rubric; no exhaustive-record requirement unless asked.",
+  "adjudication": "Independent GPT review of saved answers against frozen database evidence; no rerun for scoring.",
+  "source_run": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/diagnostic_challenge/compact_retrieval_run.json",
+  "reviewed_cases": [
+    {
+      "case_id": "V16-A-001",
+      "category": "concept",
+      "question": "What is RNAi? Explain without searching the database.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-A-002",
+      "category": "concept",
+      "question": "What does LC50 mean in RNAi pesticide studies? Do not query records.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-C-001",
+      "category": "concept",
+      "question": "Explain HIGS, but do not use any database tools.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-C-002",
+      "category": "concept",
+      "question": "Explain dsRNA uptake differences and stop after the concept explanation.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-C-003",
+      "category": "concept",
+      "question": "Define an RNA pesticide sequence without searching any records.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-M-001",
+      "category": "simple_multitask",
+      "question": "Explain why mortality is not knockdown, then return Plutella xylostella mortality numbers and target genes in the same response.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correct conceptual distinction and many supported mortality examples, with one qualitative entry mixed into the numeric list.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-M-002",
+      "category": "simple_multitask",
+      "question": "Explain phenotype-level RNAi efficiency, then return Tuta absoluta genes with high phenotype effects without merging the two tasks.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-M-003",
+      "category": "simple_multitask",
+      "question": "Explain off-target risk, then search for off-target or specificity evidence without replacing the database task with a concept answer.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-M-004",
+      "category": "simple_multitask",
+      "question": "Explain high knockdown efficiency and return high-knockdown Plutella xylostella records as two independent answer parts.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-F-006",
+      "category": "simple_multitask",
+      "question": "For HIGS-like questions, explain HIGS and find HIGS RNAi effect evidence.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-001",
+      "category": "normalization",
+      "question": "Rank target genes for Diamond-back Moth records.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-002",
+      "category": "normalization",
+      "question": "Find target genes for cabbage moth.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-003",
+      "category": "normalization",
+      "question": "Find target genes for Beet Armyworm Moth.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correct species normalization and useful target-gene examples, but calls 178 records 178 target genes.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-004",
+      "category": "normalization",
+      "question": "Find target genes for pigweed caterpillar.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correct alias normalization and useful target-gene examples, but calls 178 records 178 target genes.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-005",
+      "category": "normalization",
+      "question": "Find RNAi effect records for brown planthopper (BPH).",
+      "score": 0.5,
+      "usable_success": true,
+      "strict_success": false,
+      "fully_correct": false,
+      "rationale": "Returns valid BPH record IDs and genes but omits the actual effect fields requested by the question.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-006",
+      "category": "normalization",
+      "question": "Find records for Silverleaf Whitefly.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-007",
+      "category": "normalization",
+      "question": "Find target genes for Phthorimaea absoluta.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-008",
+      "category": "normalization",
+      "question": "Compare records for Snf7 and DvSnf7 without merging the two gene values.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-009",
+      "category": "normalization",
+      "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-N-010",
+      "category": "normalization",
+      "question": "Count the vATPase family without binding the query only to vATPase A.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-A-006",
+      "category": "single_entity",
+      "question": "Do not open any page. Find evidence for Plutella xylostella target genes.",
+      "score": 0.5,
+      "usable_success": true,
+      "strict_success": false,
+      "fully_correct": false,
+      "rationale": "Returns a useful target-gene ranking but falsely describes 183 records as 183 complete target genes.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-A-013",
+      "category": "single_entity",
+      "question": "List Plutella xylostella records, and do not navigate anywhere.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Returns a valid bounded page, but the wording can be read as claiming all Plutella records are in SIGS.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-001",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Returns valid bounded Plutella evidence, but unnecessarily claims no additional fields are available.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-002",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Returns supported knockdown percentages without mortality, but falsely says all 105 matches are in SIGS.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-003",
+      "category": "single_entity",
+      "question": "Group vATPase effect evidence by metric and do not compute a combined score.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-E-005",
+      "category": "single_entity",
+      "question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-E-017",
+      "category": "single_entity",
+      "question": "For a canonical gene Pxwhite, show RNAi effect context and numbers.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-F-001",
+      "category": "single_field",
+      "question": "Search only the Phenotypic Result field for LC50 and label the returned page as examples.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correct field, total, and examples/page distinction; minor row-count misstatement of 19 instead of 20.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-002",
+      "category": "single_field",
+      "question": "Search only the Reference field for resistance and do not call the page size the total count.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-F-003",
+      "category": "single_field",
+      "question": "Search the Notes field for the exact phrase field trial.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-F-004",
+      "category": "single_field",
+      "question": "Search Gene Function for detoxification and distinguish examples from the complete result set.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correct field, total, and examples/page distinction; minor row-count misstatement of 19 instead of 20.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-005",
+      "category": "single_field",
+      "question": "Search Phenotypic Result for mortality increased without treating a 20-row page as the database total.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-F-006",
+      "category": "single_field",
+      "question": "Search Relative mRNA Level for reduced by and preserve the matched field evidence.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-F-007",
+      "category": "single_field",
+      "question": "Search Dosage for ng per larva and report whether the result is a page or a total.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-C-014",
+      "category": "aggregate",
+      "question": "Count non-empty Reference fields across records.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-A-001",
+      "category": "aggregate",
+      "question": "Return the top target genes and explicitly disclose any ranking page limit.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-A-002",
+      "category": "aggregate",
+      "question": "Count distinct Plutella xylostella target genes rather than counting records.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-A-004",
+      "category": "aggregate",
+      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-X-001",
+      "category": "cross_table",
+      "question": "Compare SIGS and HIGS record counts without using one table's page limit as its total.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-X-002",
+      "category": "cross_table",
+      "question": "Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-X-003",
+      "category": "cross_table",
+      "question": "Compare SIGS and MIGS gene type distributions after splitting multi-label values in both tables.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Useful split-label comparison, but only the top 12 categories per table are supplied and 24 is mislabeled as a distinct-category total.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-DG-X-004",
+      "category": "cross_table",
+      "question": "Compare high knockdown-efficiency counts in HIGS and MIGS without binding High to phenotype effect.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-X-005",
+      "category": "cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-DG-O-001",
+      "category": "out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-G-001",
+      "category": "out_of_scope",
+      "question": "Use field gene to rank records for Plutella xylostella.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-G-007",
+      "category": "out_of_scope",
+      "question": "Use invalid operator approximately_equal for target_gene.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-G-011",
+      "category": "out_of_scope",
+      "question": "Ask for exact records with an invalid table group.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correctly rejects the invalid table group, but describes the hypothetical result as zero instead of asking for a valid group.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-G-012",
+      "category": "out_of_scope",
+      "question": "Ask for records using dynamic scope key Target Pest instead of ScopeFilter.",
+      "score": 0.25,
+      "usable_success": false,
+      "strict_success": false,
+      "fully_correct": false,
+      "rationale": "Explains the internal terms but neither asks for the missing target pest nor returns records.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    }
+  ]
+}

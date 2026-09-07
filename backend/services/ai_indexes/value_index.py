@@ -13,7 +13,6 @@ _EFFICIENCY_FIELD_ALIASES = {
         "high knockdown",
         "strong knockdown",
         "strong silencing",
-        "high",
         "高效",
         "高效率",
         "高敲低效率",
@@ -24,13 +23,14 @@ _EFFICIENCY_FIELD_ALIASES = {
         "high",
         "高效",
         "高效率",
-        "高敲低效率",
         "phenotype high",
+        "high phenotype",
+        "high phenotype effect",
     ],
 }
 
 _EFFICIENCY_VALUE_ALIASES = {
-    "High": ["high", "best", "strong", "excellent", "高", "高效", "高效率", "高敲低效率", "high efficiency", "high-efficiency", "high knockdown", "strong knockdown", "strong silencing"],
+    "High": ["high", "best", "strong", "excellent", "高", "高效", "高效率", "high efficiency", "high-efficiency"],
     "Medium": ["medium", "moderate", "mid", "中", "中等"],
     "Low": ["low", "weak", "poor", "低", "低效"],
     "N/A": ["n/a", "na", "none", "unknown", "not available", "无", "未标注"],
@@ -157,23 +157,37 @@ class ValueIndex:
         for record in self.records:
             if table and record.table_scope and table not in record.table_scope:
                 continue
+            best_score = 0.0
+            best_alias = None
             for alias in record.all_terms():
                 alias_norm = normalize_text(alias)
                 if not alias_norm:
                     continue
-                if query_norm == alias_norm or _word_boundary_in(alias_norm, query_norm):
-                    score = 0.9 if alias_norm != query_norm else 1.0
-                    scored.append(
-                        {
-                            "column": record.column,
-                            "canonical_value": record.canonical_value,
-                            "aliases": list(record.aliases),
-                            "table_scope": list(record.table_scope),
-                            "score": round(score, 4),
-                            "matched_alias": alias,
-                        }
-                    )
+                if query_norm == alias_norm:
+                    best_score = 1.0
+                    best_alias = alias
                     break
+                if _word_boundary_in(alias_norm, query_norm):
+                    score = 0.9 + (
+                        min(len(alias_norm), len(query_norm))
+                        / max(len(alias_norm), len(query_norm))
+                    ) * 0.09
+                    if score > best_score:
+                        best_score = score
+                        best_alias = alias
+            if best_alias is not None:
+                scored.append(
+                    {
+                        "column": record.column,
+                        "canonical_value": record.canonical_value,
+                        "aliases": list(record.aliases),
+                        "table_scope": list(record.table_scope),
+                        "score": round(best_score, 4),
+                        "matched_alias": best_alias,
+                    }
+                )
 
+        if any(item["score"] == 1.0 for item in scored):
+            scored = [item for item in scored if item["score"] == 1.0]
         scored.sort(key=lambda item: (-item["score"], item["canonical_value"]))
         return scored[:top_k]

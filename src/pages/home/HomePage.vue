@@ -2,6 +2,15 @@
   <q-page class="home-page">
     
     <section class="hero">
+    <picture class="hero-bg" aria-hidden="true">
+      <source srcset="/picture/optimized/HomepageIntroduction_3.webp" type="image/webp" />
+      <img
+        src="/picture/optimized/HomepageIntroduction_3.webp"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
     <!-- 左上统计条 -->
       <div class="hero-chart-container left-top gt-sm">
       <h3 class="chart-title text-uppercase">Statistics</h3>
@@ -165,12 +174,13 @@
               :name="imgIndex"
               class="flex flex-center"
             >
-              <img
+              <LazyImage
                 :src="img"
                 :alt="`${specie.name} image ${imgIndex + 1}`"
                 class="species-svg"
-                loading="lazy"
-                decoding="async"
+                root-margin="150px 0px"
+                aspect-ratio="4 / 3"
+                :key="img"
               />
             </q-carousel-slide>
           </q-carousel>
@@ -311,6 +321,7 @@
 <script>
 import { ref, onMounted, onBeforeUnmount, computed, nextTick } from 'vue';
 import CardSwitch from '../../components/CardSwitch.vue';
+import LazyImage from 'src/components/LazyImage.vue'
 import { useHomeSearch } from './useHomeSearch';
 import { fetchHomeStats, fetchPestStats, fetchGeneStats } from '../../api/api.js';
 import { measureAsync, timedAsyncComponent } from 'src/utils/perfTracker.js'
@@ -356,7 +367,8 @@ export default {
     PestDistributionChart,
     GeneDistributionChart,
     PestSankeyChart,
-    CardSwitch
+    CardSwitch,
+    LazyImage,
   },
   setup() {
     const cardSwitch = ref(null);
@@ -476,7 +488,7 @@ export default {
           observer.disconnect();
         }
       }, {
-        rootMargin: '200px 0px',
+        rootMargin: '0px 0px 120px 0px',
       });
 
       observer.observe(targetRef.value);
@@ -587,12 +599,22 @@ export default {
   overflow: hidden;
   padding: 0;
   
-  /* Background specific to Hero */
-  background-image: url('/picture/HomepageIntroduction_3.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed; /* Optional: Keep fixed if parallax is desired, or remove for static */
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
 }
 
 // Hero Charts
@@ -1068,6 +1090,15 @@ export default {
   overflow: hidden;
 }
 
+.species-image-carousel :deep(.q-carousel__slides-container),
+.species-image-carousel :deep(.q-carousel__slide) {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .species-content {
   flex: 1;
   display: flex;
@@ -1076,6 +1107,9 @@ export default {
 }
 
 .species-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;

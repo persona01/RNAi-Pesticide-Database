@@ -1,0 +1,46 @@
+{
+  "schema_version": "ai-reader-v4-post-integration-freeze-v1",
+  "selection_date_local": "2026-07-28",
+  "timezone": "Asia/Shanghai",
+  "candidate_paper_indices": [2, 5, 7, 9, 10],
+  "exclusions": {
+    "paper_01": "V4 calibration paper",
+    "paper_03": "previous representative development run",
+    "paper_04": "previous representative development run",
+    "paper_06": "previous representative development run",
+    "paper_08": "existing V4 random retrospective test"
+  },
+  "random_source": "Python secrets.token_bytes(32)",
+  "entropy_hex": "d32b04ae96a67139980391106d3d3b3cbd0ac9439738785feb28fb38ad521934",
+  "uint32_little_endian": 2919508947,
+  "mapping_rule": "candidate_paper_indices[uint32_little_endian mod 5]",
+  "paper_index": 7,
+  "selected_paper_index": 7,
+  "selected_pdf_path": "test/AI_reader_test/7.pdf",
+  "selected_pdf_sha256": "cb3ab49d91c3f6e3670b944f72c4ef34a809b5306532e4d97191464c31ef0319",
+  "standard_path": "docs/paper_evaluation/ai_reader_deepseek_v4/BENCHMARK_STANDARD_V4.md",
+  "standard_sha256": "d99ed2bae15527ff0451232909b938cf5bc7cd7f1920a55f9664758efa94890c",
+  "runtime_files": [
+    {
+      "path": "backend/services/ai_article_search_prompt.py",
+      "sha256": "40767a6ea918f62264419023a92f801d6c4bf3be341b0aa328a0440e8e38a8de"
+    },
+    {
+      "path": "backend/services/ai_article_search_processor.py",
+      "sha256": "71f6e9848280daa955d5e8c2367745b3947f742882183632bb2e2c67f3b6ab71"
+    },
+    {
+      "path": "backend/services/ai_reader_pipeline/contract_v4.py",
+      "sha256": "8d95b74026bb4cf1e13c6a3b9ec2aefc11dee407634d3a70ee11f19bce9f8f31"
+    },
+    {
+      "path": "tools/paper_evaluation/evaluate_ai_reader_benchmark_v4.py",
+      "sha256": "e319f6c87448e2fb75e70b969c768e8721fbf74a14bc6f667585da7ac236f03b"
+    }
+  ],
+  "git_head": "6b078ebb3f8804dc880f93cfebfacbd166b988ca",
+  "git_worktree_clean": false,
+  "selection_frozen_before_pdf_review": true,
+  "selection_frozen_before_prediction_run": true,
+  "independent_gpt_judgment": false
+}

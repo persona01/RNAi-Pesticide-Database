@@ -27,19 +27,8 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     history: createHistory(process.env.VUE_ROUTER_BASE)
   })
 
-  // Add a router guard to clear cached timers/state
   Router.beforeEach((to, from, next) => {
     markRouteTransitionStart(to, from)
-
-    // Trigger garbage collection on route changes
-    if (window.gc) {
-      window.gc()
-    }
-
-    // Clear all timers
-    if (window.clearAllTimeouts) {
-      window.clearAllTimeouts()
-    }
 
     next()
   })

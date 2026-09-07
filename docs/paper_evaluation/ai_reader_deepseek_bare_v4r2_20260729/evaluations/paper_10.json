@@ -1,0 +1,79 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 10,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 49,
+  "scored_gold_fact_count": 49,
+  "content_counts": {
+    "tp": 32,
+    "fp_unsupported": 2,
+    "fn": 17,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.9411764705882353,
+    "recall": 0.6530612244897959,
+    "f1": 0.7710843373493975
+  },
+  "projection_eligibility": {
+    "accepted_projection_rows": 24,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 2,
+  "semantic_match_override_count": 3,
+  "non_penalizing_diagnostic_count": 2,
+  "remaining_missing_gold_fact_ids": [
+    "p10_g013",
+    "p10_g014",
+    "p10_g015",
+    "p10_g016",
+    "p10_g017",
+    "p10_g018",
+    "p10_g019",
+    "p10_g020",
+    "p10_g021",
+    "p10_g022",
+    "p10_g024",
+    "p10_g025",
+    "p10_g029",
+    "p10_g043",
+    "p10_g044",
+    "p10_g045",
+    "p10_g046"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "issue_id": "fp01",
+      "projection_id": "projection_98aaf204cb262f6cce27",
+      "public_field": "phenotypic_result",
+      "public_value": "1.2-fold higher transmission efficiency",
+      "semantic_fact": "Hsp20 plus dsRNase increased cotton transmission efficiency 1.2-fold",
+      "owner": "Bemisia tabaci Hsp20 + dsRNase treatment",
+      "reason": "The paper assigns the 1.2-fold transmission change to Hsp40; Hsp20 is reported separately as a 1.7-fold increase that remained statistically at par with control."
+    },
+    {
+      "issue_id": "fp02",
+      "projection_id": "projection_b1af9e9c4590aad86e25",
+      "public_field": "phenotypic_result",
+      "public_value": "1.7-fold higher transmission efficiency",
+      "semantic_fact": "Hsp40 plus dsRNase increased cotton transmission efficiency 1.7-fold",
+      "owner": "Bemisia tabaci Hsp40 + dsRNase treatment",
+      "reason": "The paper assigns the 1.7-fold transmission change to Hsp20; Hsp40 is reported separately as a 1.2-fold increase that remained statistically at par with control."
+    }
+  ],
+  "limits": [
+    "One frozen paper-10 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

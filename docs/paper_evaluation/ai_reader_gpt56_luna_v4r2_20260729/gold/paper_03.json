@@ -1,0 +1,381 @@
+{
+  "schema_version": "ai-reader-semantic-gold-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 3,
+  "pdf_path": "test/AI_reader_test/3.pdf",
+  "pdf_sha256": "4b1021d4881a66b0864832822e51b2c5b0adceed6148023330c45be68ab9ca8d",
+  "standard_path": "docs/paper_evaluation/ai_reader_deepseek_v4/BENCHMARK_STANDARD_V4_R2.md",
+  "policy_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/policy_r2.json",
+  "gold_generation_method": "prediction_blind_from_original_paper_and_v4r2_standard_only",
+  "fact_count": 20,
+  "facts": [
+    {
+      "gold_fact_id": "p03_g001",
+      "semantic_fact_class": "target_pest",
+      "normalized_value": "Colorado potato beetle (Leptinotarsa decemlineata)",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "intended target treatment"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 1,
+          "quote": "Colorado potato beetle (CPB, Leptinotarsa decemlineata)"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g002",
+      "semantic_fact_class": "pest_developmental_stage",
+      "normalized_value": "Larva/Nymph",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "second-instar larval assays normalized to broad larval stage"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 1,
+          "quote": "Laboratory assays with second instar larvae"
+        },
+        {
+          "source_page": 8,
+          "quote": "Second instar larvae showed 2.5% mortality"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g003",
+      "semantic_fact_class": "target_gene",
+      "normalized_value": "PSMB5",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "intended target treatment"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 2,
+          "quote": "Ledprona is a long dsRNA targeting proteasome subunit beta 5"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g004",
+      "semantic_fact_class": "gene_function",
+      "normalized_value": "Catalytic proteasome beta subunit in the ubiquitin-proteasome degradation pathway",
+      "owner_binding": {
+        "target_gene": "PSMB5"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 11,
+          "quote": "catalytic subunits of the proteasome beta molecular machine"
+        },
+        {
+          "source_page": 11,
+          "quote": "degradation of proteins tagged by ubiquitin"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g005",
+      "semantic_fact_class": "rna_type",
+      "normalized_value": "dsRNA",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 1,
+          "quote": "sprayable double-stranded RNA biopesticide"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g006",
+      "semantic_fact_class": "rna_production_method",
+      "normalized_value": "Proprietary cell-free bioprocessing platform",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 2,
+          "quote": "proprietary cell-free RNA production platform"
+        },
+        {
+          "source_page": 2,
+          "quote": "produced using GreenLight Bioscience’s proprietary cell-free bioprocessing platform"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g007",
+      "semantic_fact_class": "rna_length",
+      "normalized_value": "490 bp",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 2,
+          "quote": "Ledprona is a 490 bp dsRNA"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g008",
+      "semantic_fact_class": "delivery_material",
+      "normalized_value": "Ledprona named sprayable dsRNA formulation",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 1,
+          "quote": "Ledprona is a sprayable double-stranded RNA biopesticide"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g009",
+      "semantic_fact_class": "feeding_material",
+      "normalized_value": "Potato leaflet / leaf material",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "laboratory feeding assays"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 3,
+          "quote": "A single potato leaflet was dipped"
+        },
+        {
+          "source_page": 3,
+          "quote": "Fresh treated leaf material was added"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g010",
+      "semantic_fact_class": "dosage",
+      "normalized_value": "25 × 10−6 g/L",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "dose-response laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 1,
+          "quote": "25 × 10−6 g/L of dsPSMB5"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g011",
+      "semantic_fact_class": "phenotypic_result",
+      "normalized_value": "Dose-response laboratory assay: 90% larval mortality after 6 days at 25 × 10−6 g/L; mortality did not exceed 40% until day 4 even at the highest concentration",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "dose-response laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 1,
+          "quote": "caused 90% mortality after 6 days of initial exposure"
+        },
+        {
+          "source_page": 6,
+          "quote": "Mortality did not exceed 40% until the fourth day"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g012",
+      "semantic_fact_class": "dosage",
+      "normalized_value": "255 × 10−5 g/L",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "short-exposure laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 3,
+          "quote": "at 255 × 10−5 g/L"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g013",
+      "semantic_fact_class": "duration",
+      "normalized_value": "6 h initial exposure with mortality followed through day 9",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "short-exposure laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 8,
+          "quote": "Larvae fed on Ledprona for 6 h"
+        },
+        {
+          "source_page": 8,
+          "quote": "on days 7 and 9"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g014",
+      "semantic_fact_class": "phenotypic_result",
+      "normalized_value": "After 6 h exposure at 255 × 10−5 g/L, mortality reached 50% at day 6, 85% at day 7, and 90% at day 9",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "short-exposure laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 8,
+          "quote": "resulted in 50% mortality at 6 days"
+        },
+        {
+          "source_page": 8,
+          "quote": "85 and 90%, respectively, on days 7 and 9"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g015",
+      "semantic_fact_class": "relative_mrna_level",
+      "normalized_value": "48% lower PSMB5 mRNA expression after 6 h exposure",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "short-exposure laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 8,
+          "quote": "The 48% lower mRNA expression"
+        },
+        {
+          "source_page": 8,
+          "quote": "for as little as 6 h"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g016",
+      "semantic_fact_class": "protein_level_response",
+      "normalized_value": "No PSMB5 protein decrease was detected after 6 h feeding",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "short-exposure laboratory assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 9,
+          "quote": "Larvae feeding for 6 h did not show decrease in protein level"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g017",
+      "semantic_fact_class": "relative_mrna_level",
+      "normalized_value": "After 24 h treatment then transfer to untreated leaves, PSMB5 mRNA decreased 78% at 12 h post-treatment and remained reduced to 84% at 72 h without recovery",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "post-24 h persistence assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 9,
+          "quote": "78% decrease in PSMB5 mRNA expression"
+        },
+        {
+          "source_page": 9,
+          "quote": "persisted for up to 72 h (84% decrease)"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g018",
+      "semantic_fact_class": "protein_level_response",
+      "normalized_value": "After 24 h treatment then transfer, PSMB5 protein reduction was absent at 12 h and 24 h post-treatment, then reached 47% at 48 h and 95% at 72 h",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "post-24 h persistence assay"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 9,
+          "quote": "was not observed after 12 h or 24 h"
+        },
+        {
+          "source_page": 9,
+          "quote": "47 and 95% reduction in PSMB5"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g019",
+      "semantic_fact_class": "dosage_and_survival_result",
+      "normalized_value": "Whole-plant greenhouse trial: Ledprona was tested at 0.3, 0.6, 1.2, 2.5, and 4.9 g ai/ha; survival did not differ from untreated control at 1, 3, or 7 days, but 14-day survival fell to 0-10%, similar to spinosad",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "whole-plant greenhouse trial"
+      },
+      "headline_status": "scored",
+      "evidence": [
+        {
+          "source_page": 5,
+          "quote": "0.3, 0.6, 1.2, 2.5, and 4.9 g ai ha−1"
+        },
+        {
+          "source_page": 9,
+          "quote": "did not influence survival ... at 1, 3, or 7 days"
+        },
+        {
+          "source_page": 11,
+          "quote": "Ledprona 0.6 ... D14 10 b"
+        }
+      ]
+    },
+    {
+      "gold_fact_id": "p03_g020",
+      "semantic_fact_class": "plant_phenotype",
+      "normalized_value": "Whole-plant defoliation at 14 days was reduced to below 5% under Ledprona versus 51.6% in the untreated control",
+      "owner_binding": {
+        "treatment": "Ledprona / dsPSMB5",
+        "context": "whole-plant greenhouse trial"
+      },
+      "headline_status": "standard_excluded",
+      "standard_exclusion_reason": "plant phenotype is outside V4 launch-core headline scoring",
+      "evidence": [
+        {
+          "source_page": 9,
+          "quote": "reduced to less than 5% compared to 52%"
+        },
+        {
+          "source_page": 11,
+          "quote": "Plant defoliation ... 51.6 a ... 1.4 bc"
+        }
+      ]
+    }
+  ]
+}

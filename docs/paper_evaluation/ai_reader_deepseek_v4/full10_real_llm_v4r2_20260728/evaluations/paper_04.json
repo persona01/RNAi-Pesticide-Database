@@ -1,0 +1,105 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 4,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 33,
+  "scored_gold_fact_count": 33,
+  "content_counts": {
+    "tp": 27,
+    "fp_unsupported": 6,
+    "fn": 6,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.8181818181818182,
+    "recall": 0.8181818181818182,
+    "f1": 0.8181818181818182
+  },
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 0,
+  "semantic_match_override_count": 6,
+  "non_penalizing_diagnostic_count": 4,
+  "remaining_missing_gold_fact_ids": [
+    "p04_g005",
+    "p04_g006",
+    "p04_g017",
+    "p04_g018",
+    "p04_g019",
+    "p04_g030"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "issue_id": "p04_fp01",
+      "projection_id": "projection_7da846faaa04ce7da20f",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "leaf-uptake V-ATPase dsRNA caused about 60% knockdown at 72 h",
+      "owner": "leaf-uptake V-ATPase dsRNA expression assay",
+      "reason": "Figure 2A and the Results text support about 40% reduction at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp02",
+      "projection_id": "projection_4186373efbf4d30cd0ed",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "leaf-uptake AK dsRNA caused about 60% knockdown at 72 h",
+      "owner": "leaf-uptake AK dsRNA expression assay",
+      "reason": "Figure 2A and the Results text support about 40% reduction at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp03",
+      "projection_id": "projection_ae99b996329bf61fbe89",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "PITIGS V-ATPase treatment caused about 60% knockdown at 72 h",
+      "owner": "PITIGS V-ATPase expression assay",
+      "reason": "Figure 2B and the Results text support about 35% reduction for V-ATPase at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp04",
+      "projection_id": "projection_d0302d18664273a5fb57",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "PITIGS AK treatment caused about 60% knockdown at 72 h",
+      "owner": "PITIGS AK expression assay",
+      "reason": "Figure 2B and the Results text support about 40% reduction for AK at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp05",
+      "projection_id": "projection_0ad016afac87a45c92d4",
+      "public_field": "Phenotypic Result",
+      "public_value": "61.8% mortality after 10 days",
+      "semantic_fact": "V-ATPase dsRNA caused 61.8% mortality at day 10",
+      "owner": "V-ATPase detached-leaf mortality assay day-10 owner",
+      "reason": "Figure 3 shows roughly 40% mortality at day 10 and about 50% at day 24; 61.8% at day 10 is unsupported by the paper."
+    },
+    {
+      "issue_id": "p04_fp06",
+      "projection_id": "projection_7bfe83021f280ac62277",
+      "public_field": "Phenotypic Result",
+      "public_value": "59.3% mortality after 10 days",
+      "semantic_fact": "AK dsRNA caused 59.3% mortality at day 10",
+      "owner": "AK detached-leaf mortality assay day-10 owner",
+      "reason": "Figure 3 shows roughly 40% mortality at day 10 and about 43% at day 24; 59.3% at day 10 is unsupported by the paper."
+    }
+  ],
+  "limits": [
+    "One frozen paper-04 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

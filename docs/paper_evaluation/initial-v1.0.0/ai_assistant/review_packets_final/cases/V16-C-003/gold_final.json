@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-003",
+  "category": "aggregate",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"top_target_pests":[{"target_pest":"Nilaparvata lugens","record_count":715}],"denominator_records":7477},
+  "record_ids": [],
+  "count": 715,
+  "ranking": [{"rank":1,"value":"Nilaparvata lugens","count":715},{"rank":2,"value":"Tribolium castaneum","count":516},{"rank":3,"value":"Leptinotarsa decemlineata","count":372},{"rank":4,"value":"Helicoverpa armigera","count":339},{"rank":5,"value":"Bemisia tabaci","count":293},{"rank":6,"value":"Locusta migratoria","count":231},{"rank":7,"value":"Myzus persicae","count":211},{"rank":8,"value":"Spodoptera frugiperda","count":207},{"rank":9,"value":"Plutella xylostella","count":183},{"rank":10,"value":"Henosepilachna vigintioctopunctata","count":179}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Case-normalized Target Pest counts over 7,477 union records; complete winner and leading ranking shown."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched: Nilaparvata lugens 715; Tribolium castaneum 516."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

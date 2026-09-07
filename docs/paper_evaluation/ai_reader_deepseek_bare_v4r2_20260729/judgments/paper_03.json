@@ -1,0 +1,89 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 3,
+  "paper_doi": "10.3389/fpls.2021.728652",
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_bare_v4r2_20260729/evaluated_runs/paper_03.json",
+  "prediction_public_result_pointer": "/public_result",
+  "prediction_file_sha256": "81d205214f212d9ba79e60808e33d9a38712fce6bc2d3d3e4a99408a19df1cd6",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_03.json",
+  "gold_file_sha256": "4ce3eb0f1e3d73a5f43e91203a8a1009a5c57e2c621754f69c540af7b8b39b65",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "matched_gold_fact_ids": [
+    "p03_g001",
+    "p03_g002",
+    "p03_g003",
+    "p03_g005",
+    "p03_g008",
+    "p03_g009",
+    "p03_g010",
+    "p03_g011",
+    "p03_g012",
+    "p03_g013",
+    "p03_g014",
+    "p03_g015",
+    "p03_g017",
+    "p03_g019"
+  ],
+  "missing_gold_fact_ids": [
+    "p03_g004",
+    "p03_g006",
+    "p03_g007",
+    "p03_g016",
+    "p03_g018"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p03_g020"
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p03_g002",
+      "projection_id": "projection_019da6eb44f08801dcb4",
+      "public_field": "pest_stage",
+      "public_value": "second instar larvae",
+      "rationale": "Specific instar detail semantically satisfies the Gold's broad larval-stage normalization under V4-r2."
+    },
+    {
+      "gold_fact_id": "p03_g008",
+      "projection_id": "projection_019da6eb44f08801dcb4",
+      "public_field": "delivery_material",
+      "public_value": "Ledprona",
+      "rationale": "The named Ledprona product is the paper's sprayable dsRNA biopesticide formulation and is sufficient broad delivery-material wording."
+    },
+    {
+      "gold_fact_id": "p03_g011",
+      "projection_id": "projection_019da6eb44f08801dcb4",
+      "public_field": "phenotypic_result",
+      "public_value": "90% mortality after 6 days",
+      "rationale": "This preserves the key dose-response efficacy result; omission of the early-day matrix detail remains a non-required completeness loss rather than an FN."
+    },
+    {
+      "gold_fact_id": "p03_g013",
+      "projection_id": "projection_53a673f4afc010041154",
+      "public_field": "duration",
+      "public_value": "6 hours",
+      "rationale": "The record's duration field captures the 6 h exposure, and the same public record preserves the day-6/day-7/day-9 follow-up outcome context."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "paper03_np_001",
+      "projection_id": "projection_7bb7cd6179f4b84d89d7",
+      "public_field": "phenotypic_result",
+      "public_value": "75–80% mortality at day 6, 97.5–100% at day 9; protein reduction: 53% lower (alone significant), 76–88% lower at later times",
+      "rationale": "This row over-merges supported findings from adjacent 24 h Ledprona assays. The consolidation is imprecise for assay separation but remains non-penalizing because the cited protein facts are source-supported somewhere in the paper and do not by themselves prove an exclusive wrong owner."
+    }
+  ],
+  "unsupported_prediction_facts": [],
+  "projection_eligibility": {
+    "eligible": true,
+    "reason": null,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-020",
+  "category": "aggregate",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"top_pest_orders":[{"pest_order":"Hemiptera","record_count":2472}],"denominator_records":7477,"order_assignments":7479},
+  "record_ids": [],
+  "count": 2472,
+  "ranking": [{"rank":1,"value":"Hemiptera","count":2472},{"rank":2,"value":"Coleoptera","count":1910},{"rank":3,"value":"Lepidoptera","count":1884},{"rank":4,"value":"Diptera","count":485},{"rank":5,"value":"Orthoptera","count":303},{"rank":6,"value":"Trombidiformes","count":227},{"rank":7,"value":"Thysanoptera","count":86},{"rank":8,"value":"Hymenoptera","count":61},{"rank":9,"value":"Blattodea","count":29},{"rank":10,"value":"Psocodea","count":6},{"rank":11,"value":"Neuroptera","count":5},{"rank":12,"value":"Sarcoptiformes","count":4},{"rank":13,"value":"Cantharellales","count":3},{"rank":14,"value":"Fabales","count":2},{"rank":15,"value":"Araneae","count":1},{"rank":15,"value":"Mesostigmata","count":1}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Comma-separated Pest Order labels count once per listed order; two multi-order records make 7,479 assignments."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched: Hemiptera 2472; Coleoptera 1910; Lepidoptera 1884."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

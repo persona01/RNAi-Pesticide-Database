@@ -16,9 +16,13 @@ from backend_operator.ai_article_search_db import (
     set_submission_warning,
     update_submission_progress,
 )
+from backend_operator.ai_reader_repository import persist_ai_reader_entities
 from backend_operator.error_report import write_error_report
-from scripts.db_sync import map_extracted_to_db
-from services.ai_article_search_processor import AIArticleSearchProcessor, TaskCancelledError
+from services.ai_article_search_processor import (
+    AIArticleSearchProcessor,
+    AIReaderProcessOutput,
+    TaskCancelledError,
+)
 
 MAX_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 20
@@ -28,8 +32,73 @@ CONGESTION_MESSAGE = "AI_article_search extraction is congested. Please try agai
 _worker_threads = []
 _worker_lock = threading.Lock()
 
-def _persist_result(conn, submission_id, result, source_file, file_path, mime_type, sha256):
-    category = (result.get("category") or "").lower()
+
+def _diagnostic_summary(internal_result):
+    extraction = (internal_result.get("diagnostics") or {}).get("extraction") or {}
+    eligibility = extraction.get("eligibility") or {}
+    fields = extraction.get("fields") or {}
+    records = extraction.get("records") or {}
+    gate = extraction.get("gate") or {}
+
+    eligibility_reasons = {}
+    for item in [*(eligibility.get("rejected") or []), *(eligibility.get("uncertain") or [])]:
+        decision = item.get("eligibility") if isinstance(item, dict) else None
+        reason = str((decision or {}).get("reason_code") or "").strip()
+        if not reason and isinstance(item, dict):
+            reasons = item.get("reasons") or []
+            reason = str(reasons[0] if reasons else "").strip()
+        if reason:
+            eligibility_reasons[reason] = eligibility_reasons.get(reason, 0) + 1
+
+    field_reasons = {}
+    for item in fields.get("rejections") or []:
+        reason = str(item.get("reason") or "").strip() if isinstance(item, dict) else ""
+        if reason:
+            field_reasons[reason] = field_reasons.get(reason, 0) + 1
+
+    record_reasons = {}
+    for item in records.get("quarantined") or []:
+        reason = str(item.get("reason") or "").strip() if isinstance(item, dict) else ""
+        if reason:
+            record_reasons[reason] = record_reasons.get(reason, 0) + 1
+
+    return {
+        "eligibility": {
+            "mode": eligibility.get("mode"),
+            "input_count": int(eligibility.get("input_count") or 0),
+            "accepted_count": int(eligibility.get("accepted_count") or 0),
+            "rejected_count": int(eligibility.get("rejected_count") or 0),
+            "uncertain_count": int(eligibility.get("uncertain_count") or 0),
+            "published_without_judge_count": int(
+                eligibility.get("published_without_judge_count") or 0
+            ),
+            "reason_counts": eligibility_reasons,
+        },
+        "fields": {
+            "rejected_count": int(fields.get("rejected_count") or 0),
+            "reason_counts": field_reasons,
+        },
+        "records": {
+            "quarantined_count": int(records.get("quarantined_count") or 0),
+            "reason_counts": record_reasons,
+        },
+        "gate": {
+            "hard_count": int(gate.get("hard_count") or 0),
+            "soft_count": int(gate.get("soft_count") or 0),
+            "allow_count": int(gate.get("allow_count") or 0),
+        },
+    }
+
+
+def _persist_result(conn, submission_id, output, source_file, file_path, mime_type, sha256):
+    if not isinstance(output, AIReaderProcessOutput):
+        raise TypeError("AI Reader worker requires AIReaderProcessOutput")
+    public_result = json.loads(json.dumps(output.public_result, ensure_ascii=False))
+    public_result.setdefault("document", {})
+    public_result["document"]["source_file"] = source_file
+    public_result["document"]["sha256"] = sha256
+    classification = public_result.get("classification") or {}
+    category = str(classification.get("primary_category") or "").lower()
     conn.execute(
         """
         UPDATE downstream_reference_submissions
@@ -43,14 +112,22 @@ def _persist_result(conn, submission_id, result, source_file, file_path, mime_ty
             finished_at = NOW(),
             error_code = NULL,
             error_message = NULL,
+            result_schema_version = %s,
+            pipeline_version = %s,
+            policy_version = %s,
+            prompt_version = %s,
             updated_at = NOW()
         WHERE id = %s
         """,
         (
             category,
-            bool(result.get("is_irrelevant")),
-            result.get("classification_reasoning"),
-            json.dumps(result, ensure_ascii=False),
+            bool(classification.get("is_irrelevant")),
+            classification.get("reasoning"),
+            json.dumps(public_result, ensure_ascii=False),
+            public_result.get("schema_version"),
+            public_result.get("pipeline_version"),
+            public_result.get("policy_version"),
+            public_result.get("prompt_version"),
             submission_id,
         ),
     )
@@ -67,23 +144,23 @@ def _persist_result(conn, submission_id, result, source_file, file_path, mime_ty
         (source_file, file_path, mime_type, sha256, submission_id),
     )
 
-    conn.execute("DELETE FROM downstream_reference_records WHERE submission_id = %s", (submission_id,))
-    records = result.get("records", [])
-    normalized_records = result.get("normalized_records", [])
-    for index, record in enumerate(records):
-        db_record = normalized_records[index] if index < len(normalized_records) else map_extracted_to_db(category, record, "")
-        conn.execute(
-            """
-            INSERT INTO downstream_reference_records (submission_id, record_index, raw_extracted_json, mapped_db_json)
-            VALUES (%s, %s, %s, %s)
-            """,
-            (
-                submission_id,
-                index,
-                json.dumps(record, ensure_ascii=False),
-                json.dumps(db_record, ensure_ascii=False),
-            ),
-        )
+    persist_ai_reader_entities(
+        conn,
+        submission_id=submission_id,
+        result=output.internal_result,
+        policy_version=str(public_result.get("policy_version") or ""),
+    )
+    log_submission(
+        conn,
+        submission_id,
+        "diagnostics",
+        "worker",
+        json.dumps(
+            _diagnostic_summary(output.internal_result),
+            ensure_ascii=False,
+            sort_keys=True,
+        ),
+    )
 
 
 def _update_progress(submission_id, stage, progress, conn=None):
@@ -233,21 +310,16 @@ def process_submission(processor, submission_row):
         if _is_cancel_requested(submission_id):
             raise TaskCancelledError("Task cancelled by user.")
 
-        result = processor.process_pdf(
+        output = processor.run_pdf(
             file_path,
             progress_callback=report_progress,
             cancel_callback=lambda: _is_cancel_requested(submission_id),
             stage_callback=report_stage,
             slow_request_callback=report_congestion,
             clear_warning_callback=clear_congestion,
+            document_sha256=sha256,
         )
-        result["task_id"] = submission_id
-        result["source_file"] = source_file
-        result["file_path"] = file_path
-        result["mime_type"] = mime_type
-        result["sha256"] = sha256
-
-        _persist_result(conn, submission_id, result, source_file, file_path, mime_type, sha256)
+        _persist_result(conn, submission_id, output, source_file, file_path, mime_type, sha256)
         _clear_warning_message(submission_id, conn)
         log_submission(conn, submission_id, 'done', 'worker', 'AI_article_search extraction completed successfully.')
         conn.commit()

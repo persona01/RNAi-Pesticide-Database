@@ -36,6 +36,8 @@ backend/.env
 # backend runtime and cache artifacts
 backend/**/__pycache__/
 backend/**/*.py[cod]
+test/**/__pycache__/
+test/**/*.py[cod]
 backend/.pytest_cache/
 backend/logs/
 backend/error_reports/
@@ -51,6 +53,8 @@ backend/postgres_data (2)/
 
 # Database dump files
 *.sql
+!backend/scripts/migrations/
+!backend/scripts/migrations/*.sql
 
 # Root-level database files
 *.db

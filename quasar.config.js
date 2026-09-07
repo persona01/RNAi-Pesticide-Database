@@ -2,14 +2,38 @@
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
 import { defineConfig } from '#q-app/wrappers'
 import { fileURLToPath } from 'node:url'
+import { existsSync, readdirSync, rmSync } from 'node:fs'
+
+const removePublicDataPlugin = {
+  name: 'rnai-remove-public-data',
+  apply: 'build',
+  closeBundle() {
+    for (const dir of ['./dist/spa/data', './dist/pwa/data']) {
+      const target = fileURLToPath(new URL(dir, import.meta.url))
+      if (!existsSync(target)) {
+        continue
+      }
+      for (const entry of readdirSync(target, { withFileTypes: true })) {
+        if (!entry.isFile()) {
+          continue
+        }
+        const name = entry.name.toLowerCase()
+        const allowed = name === 'rnai_pesticide_timeline.json'
+        if (!allowed && /\.(csv|xlsx|json)$/i.test(entry.name)) {
+          rmSync(fileURLToPath(new URL(`${dir}/${entry.name}`, import.meta.url)), { force: true })
+        }
+      }
+    }
+  },
+}
 
 export default defineConfig((ctx) => {
   return {
-    boot: ['i18n', 'axios', 'echarts'],
+    boot: ['i18n', 'axios'],
 
     css: ['app.scss'],
 
-    extras: ['material-icons', 'mdi-v6'],
+    extras: ['material-icons'],
 
     build: {
       target: {
@@ -18,6 +42,41 @@ export default defineConfig((ctx) => {
       },
 
       chunkSizeWarningLimit: 500,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) {
+              return undefined
+            }
+
+            if (id.includes('element-plus')) {
+              return 'vendor-element-plus'
+            }
+
+            if (id.includes('echarts')) {
+              return 'vendor-echarts'
+            }
+
+            if (id.includes('pdfjs-dist')) {
+              return 'vendor-pdfjs'
+            }
+
+            if (id.includes('xlsx')) {
+              return 'vendor-xlsx'
+            }
+
+            if (id.includes('vue-easy-lightbox')) {
+              return 'vendor-lightbox'
+            }
+
+            if (id.includes('@element-plus/icons-vue')) {
+              return 'vendor-element-plus-icons'
+            }
+
+            return undefined
+          },
+        },
+      },
       viteVuePluginOptions: {
         template: {
           compilerOptions: {
@@ -28,6 +87,7 @@ export default defineConfig((ctx) => {
       vueRouterMode: 'hash', // available values: 'hash', 'history'
 
       vitePlugins: [
+        removePublicDataPlugin,
         [
           '@intlify/unplugin-vue-i18n/vite',
           {

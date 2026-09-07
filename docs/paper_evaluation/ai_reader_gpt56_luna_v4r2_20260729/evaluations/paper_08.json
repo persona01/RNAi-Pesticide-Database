@@ -1,0 +1,66 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 8,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 54,
+  "scored_gold_fact_count": 50,
+  "content_counts": {
+    "tp": 42,
+    "fp_unsupported": 1,
+    "fn": 8,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 4
+  },
+  "content_scores": {
+    "precision": 0.9767441860465116,
+    "recall": 0.84,
+    "f1": 0.9032258064516129
+  },
+  "projection_eligibility": {
+    "count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_public_rows": [],
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "semantic_match_override_count": 9,
+  "non_penalizing_diagnostic_count": 3,
+  "remaining_missing_gold_fact_ids": [
+    "p08_g006",
+    "p08_g024",
+    "p08_g027",
+    "p08_g031",
+    "p08_g032",
+    "p08_g033",
+    "p08_g048",
+    "p08_g053"
+  ],
+  "standard_excluded_gold_fact_ids": [
+    "p08_g021",
+    "p08_g022",
+    "p08_g045",
+    "p08_g046"
+  ],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "projection_id": "projection_e85067dfeb615f9debef",
+      "public_field": "relative_mrna_level",
+      "public_value": "MpAQP1 expression was significantly reduced.",
+      "reason": "Unsupported for the three-gene treatment: the paper reports significant MpAQP1 knockdown in the MpAQP1-only treatment, while the three-gene group did not differ significantly from the GFP control."
+    }
+  ],
+  "limits": [
+    "One frozen paper-08 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

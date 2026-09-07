@@ -1,0 +1,107 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+      "terminal": "correction",
+      "evidence": [
+        {
+          "id": "session:v16-V16-E-002:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella"
+          },
+          "summary": "entity_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella",
+            "candidates": [
+              {
+                "value": "Plutella xylostella",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Plutella xylostella",
+                "field_concept": "target_pest",
+                "count": 183
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "intent_1_ground",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 10.02
+        },
+        {
+          "id": "session:v16-V16-E-002:e2",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "rows_by_filters",
+          "source_params": {
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-E-002:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                },
+                "value_origin": "session:v16-V16-E-002:e1"
+              },
+              {
+                "field_concept": "knockdown_efficiency",
+                "operator": "in",
+                "value": [
+                  "High",
+                  "Medium",
+                  "Low"
+                ]
+              }
+            ]
+          },
+          "summary": "rows_by_filters rejected by gate: missing_value_origin",
+          "facts": {
+            "offending_path": "params.scope.1.value_origin"
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "intent_2_rows",
+            "source_evidence_ids": []
+          },
+          "reason_code": "missing_value_origin",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 29873.46
+    },
+    "no_tool": {
+      "answer": "I cannot access or search the project database, so I am unable to identify which specific *Plutella xylostella* records report knockdown percentages. For a definitive answer, you would need to query the database directly using its search tools.",
+      "latency_ms": 1834
+    }
+  }
+}

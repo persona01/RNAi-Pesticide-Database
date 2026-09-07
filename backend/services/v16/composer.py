@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 import json
-import re
 
 from pydantic import ValidationError
 
-from .contracts import ComposerOutput, EvidenceItem, StageContractError
+from .contracts import ComposerOutput, StageContractError
 
 
 class Composer:
@@ -14,62 +13,43 @@ class Composer:
 
     def run(self, context: dict) -> tuple[ComposerOutput, dict]:
         schema = _compact_schema(ComposerOutput.model_json_schema())
+        answer_packet = _answer_packet(context)
+        payload = {"answer_packet": answer_packet}
         raw = self.llm_call("composer", [
             {
                 "role": "system",
                 "content": (
-                    "You are v16 Composer. Use accepted evidence only. Return JSON matching schema. "
+                    "You are v16 Composer. Consume only answer_packet and use its supported evidence. "
+                    "Return JSON matching schema. "
+                    "Evidence marked accepted supports confirmed answer facts. "
+                    "Report confirmed partial results and state unresolved requirements as limitations. "
+                    "Keep every claim within its owning task. "
+                    "If explanation_frame.requested is true, treat explanation_frame as a control frame only. "
+                    "Use it to order and scope the answer, but get facts only from answer_packet evidence. "
+                    "Do not restate the same mark twice or turn frame metadata into a second explanation. "
+                    "Do not refuse solely because accepted evidence is partial, tabular, or lacks extra fields. "
                     "Every major claim cites accepted evidence. Do not output used_evidence_ids; system derives it. "
-                    "Numeric claims cite evidence containing numbers. Empty evidence only supports current DB absence. "
-                    "Sort effects only within same metric+unit; qualitative sorting requires low confidence.\n"
+                    "For paginated rows, total_count is the complete match count. returned_count, row_count, "
+                    "and total_returned describe only the current page and must never be stated as the database total. "
+                    "Empty evidence only supports current DB absence. "
+                    "Avoid ranking effects across different metric+unit groups; use low confidence if summarizing qualitative comparisons.\n"
                     f"OUTPUT_SCHEMA={json.dumps(schema, ensure_ascii=False)}"
                 ),
             },
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+            {
+                "role": "user",
+                "content": json.dumps(payload, ensure_ascii=False),
+            },
         ])
         try:
             raw = dict(raw)
             raw.pop("used_evidence_ids", None)
-            if not raw.get("needs_clarification"):
-                raw["clarification_question"] = str(raw.get("clarification_question") or "")
-            elif not str(raw.get("clarification_question") or "").strip():
-                raise StageContractError(
-                    "composer",
-                    "clarification_question is required when needs_clarification is true",
-                    raw,
-                )
+            for key in ("claims", "limitations"):
+                if raw.get(key) is None:
+                    raw[key] = []
             return ComposerOutput.model_validate(raw), raw
         except ValidationError as exc:
             raise StageContractError("composer", str(exc), raw) from exc
-
-    def repair(self, context: dict, violations: tuple[str, ...]) -> tuple[ComposerOutput, dict]:
-        repair_context = {
-            "accepted_evidence": context.get("accepted_evidence") or [],
-            "limitations": context.get("limitations") or [],
-            "previous_answer": context.get("previous_answer") or {},
-            "violations": list(violations),
-        }
-        return self.run(repair_context)
-
-    @staticmethod
-    def normalize_citations(answer: ComposerOutput, accepted: list[EvidenceItem]) -> ComposerOutput:
-        if not accepted:
-            return answer
-        id_map: dict[str, str] = {}
-        for item in accepted:
-            id_map[item.id] = item.id
-            match = re.search(r":e(\d+)$", item.id)
-            if match:
-                id_map[f"E{match.group(1)}"] = item.id
-                id_map[f"e{match.group(1)}"] = item.id
-                id_map[match.group(1)] = item.id
-        updated_claims = [
-            claim.model_copy(update={
-                "evidence_ids": tuple(id_map.get(str(eid), str(eid)) for eid in claim.evidence_ids)
-            })
-            for claim in answer.claims
-        ]
-        return answer.model_copy(update={"claims": tuple(updated_claims)})
 
 
 def _compact_schema(value):
@@ -82,3 +62,23 @@ def _compact_schema(value):
     if isinstance(value, list):
         return [_compact_schema(item) for item in value]
     return value
+
+
+def _answer_packet(context: dict) -> dict:
+    """Return Composer's sole factual input."""
+    supplied = context.get("answer_packet")
+    if not isinstance(supplied, dict):
+        raise StageContractError(
+            "composer",
+            "answer_packet is required",
+            context,
+        )
+    packet = dict(supplied)
+    for key in (
+        "explanation_frame",
+        "explain_requested",
+        "stop_reason",
+    ):
+        if key in context and key not in packet:
+            packet[key] = context[key]
+    return packet

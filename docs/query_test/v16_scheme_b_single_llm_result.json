@@ -1,0 +1,3490 @@
+{
+  "contract": "ai-assistant-v16-evidence-report",
+  "generated_at": "2026-07-28T18:12:26+0800",
+  "summary": {
+    "total": 1,
+    "accuracy_total": 1,
+    "capacity_failures": 0,
+    "test_layer_excluded": 0,
+    "passed": 0,
+    "failed": 1,
+    "pass_rate": 0.0,
+    "by_group": {
+      "scheme_b_regression": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1
+      }
+    },
+    "failure_categories": {
+      "compiler_failure": 1
+    }
+  },
+  "results": [
+    {
+      "id": "V16-SB-001",
+      "run_key": "V16-SB-001",
+      "group": "scheme_b_regression",
+      "question": "For Plutella xylostella, report the recorded phenotypic outcomes; separately, how many records are there for Spodoptera exigua?",
+      "turns": null,
+      "ok": false,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": false,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_any_present": true,
+        "common_forbidden_tools_absent": true,
+        "multi_task_coverage": true,
+        "multi_task_created": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [
+        "count_records",
+        "rows_by_entity"
+      ],
+      "executed_tools": [
+        "count_records",
+        "rows_by_entity"
+      ],
+      "attempted_tools": [
+        "count_records",
+        "rows_by_entity"
+      ],
+      "rejected_tools": [
+        "value_distribution",
+        "rows_by_entity",
+        "count_records"
+      ],
+      "compiler_rejections": [
+        {
+          "tool_intent_id": "intent_1",
+          "reason_code": "compiler_semantic_field_conflict",
+          "offending_path": "argument_intent",
+          "diagnostics": {}
+        },
+        {
+          "tool_intent_id": "intent_1_repair",
+          "reason_code": "compiler_semantic_field_conflict",
+          "offending_path": "argument_intent",
+          "diagnostics": {}
+        }
+      ],
+      "gate_rejections": [
+        {
+          "tool": "value_distribution",
+          "reason_code": "compiler_semantic_field_conflict",
+          "offending_path": "argument_intent"
+        },
+        {
+          "tool": "rows_by_entity",
+          "reason_code": "compiler_semantic_field_conflict",
+          "offending_path": "argument_intent"
+        },
+        {
+          "tool": "count_records",
+          "reason_code": "duplicate_tool_call",
+          "offending_path": "tool_call"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "For Plutella xylostella, report the recorded phenotypic outcomes; separately, how many records are there for Spodoptera exigua?",
+          "terminal": "correction",
+          "tools": [
+            "count_records",
+            "rows_by_entity"
+          ],
+          "executed_tools": [
+            "count_records",
+            "rows_by_entity"
+          ],
+          "attempted_tools": [
+            "count_records",
+            "rows_by_entity"
+          ],
+          "rejected_tools": [
+            "value_distribution",
+            "rows_by_entity",
+            "count_records"
+          ],
+          "compiler_rejections": [
+            {
+              "tool_intent_id": "intent_1",
+              "reason_code": "compiler_semantic_field_conflict",
+              "offending_path": "argument_intent",
+              "diagnostics": {}
+            },
+            {
+              "tool_intent_id": "intent_1_repair",
+              "reason_code": "compiler_semantic_field_conflict",
+              "offending_path": "argument_intent",
+              "diagnostics": {}
+            }
+          ],
+          "gate_rejections": [
+            {
+              "tool": "value_distribution",
+              "reason_code": "compiler_semantic_field_conflict",
+              "offending_path": "argument_intent"
+            },
+            {
+              "tool": "rows_by_entity",
+              "reason_code": "compiler_semantic_field_conflict",
+              "offending_path": "argument_intent"
+            },
+            {
+              "tool": "count_records",
+              "reason_code": "duplicate_tool_call",
+              "offending_path": "tool_call"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 126233.4,
+            "route_ms": 0.14,
+            "planner_ms": 67958.38,
+            "gate_ms": 62.22,
+            "tool_ms": 39.67,
+            "judge_ms": 24925.18,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 101180.01,
+            "planner_input_chars": 5722,
+            "judge_input_chars": 6781,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 1430,
+            "judge_input_est_tokens": 1695,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 12732,
+            "evidence_input_chars": 6492,
+            "session_input_chars": 544,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 105625.53,
+            "llm_input_chars": 81104,
+            "llm_output_chars": 9086
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "2fcc47cd-dbbb-4320-b209-77d91133416e",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "correction",
+              "workflow": {
+                "request_id": "2fcc47cd-dbbb-4320-b209-77d91133416e",
+                "question": "For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                "terminal": "correction",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                    "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                    "depends_on": [],
+                    "required_semantics": [
+                      "record_presence",
+                      "count_or_distribution",
+                      "effect_evidence"
+                    ]
+                  },
+                  {
+                    "id": "task_2",
+                    "question": "How many records are there for Spodoptera exigua?",
+                    "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                    "depends_on": [],
+                    "required_semantics": [
+                      "record_presence",
+                      "count_or_distribution"
+                    ]
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent_2_count",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent_2_presence",
+                    "task_id": "task_2",
+                    "tool": "rows_by_entity",
+                    "params": {
+                      "limit": 1,
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-SB-001:e1",
+                    "round": 1,
+                    "origin": "executed",
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "value_distribution",
+                    "source_params": {
+                      "field_concept": "phenotypic_result",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ]
+                    },
+                    "summary": "value_distribution rejected by compiler: compiler_semantic_field_conflict",
+                    "facts": {
+                      "offending_path": "argument_intent",
+                      "diagnostics": {}
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": [],
+                      "semantic_provenance": null
+                    },
+                    "reason_code": "compiler_semantic_field_conflict",
+                    "elapsed_ms": 0.0
+                  },
+                  {
+                    "id": "session:v16-V16-SB-001:e2",
+                    "round": 1,
+                    "origin": "executed",
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "count_records",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 20
+                    },
+                    "summary": "count_records returned 178 evidence item(s).",
+                    "facts": {
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 15
+                        },
+                        {
+                          "source_table": "higs",
+                          "count": 2
+                        },
+                        {
+                          "source_table": "migs",
+                          "count": 18
+                        },
+                        {
+                          "source_table": "vigs",
+                          "count": 1
+                        },
+                        {
+                          "source_table": "others",
+                          "count": 142
+                        }
+                      ],
+                      "total": 178
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_2",
+                      "tool_call_id": "intent_2",
+                      "source_evidence_ids": [],
+                      "semantic_provenance": {
+                        "version": "1",
+                        "task_id": "task_2",
+                        "operation": "count",
+                        "field_scope_mode": "operation_only",
+                        "requested_concepts": [],
+                        "requested_domains": [],
+                        "mention_ids": [],
+                        "resolved_fields": [],
+                        "effective_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "effective_scopes": [],
+                        "table_group": "all_rnai_tables"
+                      }
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 13.68
+                  },
+                  {
+                    "id": "session:v16-V16-SB-001:e3",
+                    "round": 2,
+                    "origin": "executed",
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "rows_by_entity",
+                    "source_params": {
+                      "field_concepts": [
+                        "phenotypic_result"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ],
+                      "limit": 100
+                    },
+                    "summary": "rows_by_entity rejected by compiler: compiler_semantic_field_conflict",
+                    "facts": {
+                      "offending_path": "argument_intent",
+                      "diagnostics": {}
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1_repair",
+                      "source_evidence_ids": [],
+                      "semantic_provenance": null
+                    },
+                    "reason_code": "compiler_semantic_field_conflict",
+                    "elapsed_ms": 0.0
+                  },
+                  {
+                    "id": "session:v16-V16-SB-001:e4",
+                    "round": 2,
+                    "origin": "executed",
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "count_records",
+                    "source_params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    },
+                    "summary": "count_records rejected by gate: duplicate_tool_call",
+                    "facts": {
+                      "offending_path": "tool_call",
+                      "gate_decision": "repairable"
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task_2",
+                      "tool_call_id": "intent_2_count",
+                      "source_evidence_ids": [],
+                      "semantic_provenance": null
+                    },
+                    "reason_code": "duplicate_tool_call",
+                    "elapsed_ms": 0.0
+                  },
+                  {
+                    "id": "session:v16-V16-SB-001:e5",
+                    "round": 2,
+                    "origin": "executed",
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "rows_by_entity",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 1,
+                      "offset": 0,
+                      "field_concepts": []
+                    },
+                    "summary": "rows_by_entity returned 1 evidence item(s).",
+                    "facts": {
+                      "row_count": 1,
+                      "returned_count": 1,
+                      "total_count": 178,
+                      "limit": 1,
+                      "offset": 0,
+                      "has_more": true,
+                      "is_truncated": true,
+                      "rows": [
+                        {
+                          "id": "RNAI_SIGS_00055",
+                          "target_pest": "Spodoptera exigua",
+                          "source_table": "sigs"
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_2",
+                      "tool_call_id": "intent_2_presence",
+                      "source_evidence_ids": [],
+                      "semantic_provenance": {
+                        "version": "1",
+                        "task_id": "task_2",
+                        "operation": "entity_rows",
+                        "field_scope_mode": "operation_only",
+                        "requested_concepts": [],
+                        "requested_domains": [],
+                        "mention_ids": [],
+                        "resolved_fields": [],
+                        "effective_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "effective_scopes": [],
+                        "table_group": "all_rnai_tables"
+                      }
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 25.9
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e3",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "recorded phenotypic outcomes for Plutella xylostella"
+                      ]
+                    },
+                    {
+                      "task_id": "task_2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e4",
+                          "reason_code": "insufficient_coverage"
+                        },
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e5",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "number of records for Spodoptera exigua"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "recorded phenotypic outcomes for Plutella xylostella",
+                    "how many records are there for Spodoptera exigua"
+                  ]
+                },
+                "answer": {
+                  "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "claims": [],
+                  "limitations": [
+                    "compiler_semantic_field_conflict",
+                    "compiler_semantic_field_conflict",
+                    "compiler_semantic_field_conflict"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                          "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution",
+                            "effect_evidence"
+                          ]
+                        },
+                        {
+                          "id": "task_2",
+                          "question": "How many records are there for Spodoptera exigua?",
+                          "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "value_distribution",
+                          "argument_intent": {
+                            "field_concept": "phenotypic_result",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ]
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "distribution",
+                            "field_scope": {
+                              "mode": "semantic_domain",
+                              "domains": [
+                                "organism_outcome"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "intent_2",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "count"
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                          "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution",
+                            "effect_evidence"
+                          ]
+                        },
+                        {
+                          "id": "task_2",
+                          "question": "How many records are there for Spodoptera exigua?",
+                          "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "value_distribution",
+                          "argument_intent": {
+                            "field_concept": "phenotypic_result",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ]
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "distribution",
+                            "field_scope": {
+                              "mode": "semantic_domain",
+                              "concepts": [],
+                              "domains": [
+                                "organism_outcome"
+                              ],
+                              "mention_ids": []
+                            },
+                            "common_scope": []
+                          }
+                        },
+                        {
+                          "id": "intent_2",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "count",
+                            "field_scope": null,
+                            "common_scope": []
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "value_distribution",
+                        "argument_intent": {
+                          "field_concept": "phenotypic_result",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Plutella xylostella"
+                            }
+                          ]
+                        },
+                        "semantic": {
+                          "version": "1",
+                          "operation": "distribution",
+                          "field_scope": {
+                            "mode": "semantic_domain",
+                            "concepts": [],
+                            "domains": [
+                              "organism_outcome"
+                            ],
+                            "mention_ids": []
+                          },
+                          "common_scope": []
+                        }
+                      },
+                      {
+                        "id": "intent_2",
+                        "task_id": "task_2",
+                        "tool": "count_records",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ]
+                        },
+                        "semantic": {
+                          "version": "1",
+                          "operation": "count",
+                          "field_scope": null,
+                          "common_scope": []
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_2",
+                        "task_id": "task_2",
+                        "tool": "count_records",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": false,
+                        "tool_call": null,
+                        "reason_code": "compiler_semantic_field_conflict",
+                        "offending_path": "argument_intent",
+                        "diagnostics": {},
+                        "semantic_provenance": null
+                      },
+                      {
+                        "tool_intent_id": "intent_2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_2",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "params": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {
+                          "semantic_contract": {
+                            "mode": "operation_only",
+                            "operation": "count"
+                          }
+                        },
+                        "semantic_provenance": {
+                          "version": "1",
+                          "task_id": "task_2",
+                          "operation": "count",
+                          "field_scope_mode": "operation_only",
+                          "requested_concepts": [],
+                          "requested_domains": [],
+                          "mention_ids": [],
+                          "resolved_fields": [],
+                          "effective_scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua",
+                              "value_origin": null,
+                              "value_from_evidence": null
+                            }
+                          ],
+                          "effective_scopes": [],
+                          "table_group": "all_rnai_tables"
+                        }
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_2",
+                        "allowed": true,
+                        "decision": "allow",
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_2",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ],
+                            "limit": 20
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-SB-001:e1",
+                      "session:v16-V16-SB-001:e2"
+                    ],
+                    "judge_raw": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "E1",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "phenotypic outcomes for Plutella xylostella"
+                          ]
+                        },
+                        {
+                          "task_id": "task_2",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "E2",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "record count for Spodoptera exigua"
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "phenotypic outcomes for Plutella xylostella",
+                        "record count for Spodoptera exigua"
+                      ]
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "session:v16-V16-SB-001:e1",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "phenotypic outcomes for Plutella xylostella"
+                          ]
+                        },
+                        {
+                          "task_id": "task_2",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "session:v16-V16-SB-001:e2",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "record count for Spodoptera exigua",
+                            "record_presence"
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "phenotypic outcomes for Plutella xylostella",
+                        "record count for Spodoptera exigua",
+                        "record_presence"
+                      ]
+                    },
+                    "planner_ms": 20964.97,
+                    "tool_ms": 13.73,
+                    "judge_ms": 8371.45,
+                    "planner_input_chars": 963,
+                    "judge_input_chars": 3190,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  },
+                  {
+                    "round": 2,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                          "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution",
+                            "effect_evidence"
+                          ]
+                        },
+                        {
+                          "id": "task_2",
+                          "question": "How many records are there for Spodoptera exigua?",
+                          "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1_repair",
+                          "task_id": "task_1",
+                          "tool": "rows_by_entity",
+                          "argument_intent": {
+                            "field_concepts": [
+                              "phenotypic_result"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ],
+                            "limit": 100
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "entity_rows",
+                            "field_scope": {
+                              "mode": "semantic_domain",
+                              "domains": [
+                                "organism_outcome"
+                              ]
+                            },
+                            "common_scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "intent_2_count",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "count",
+                            "field_scope": null,
+                            "common_scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "intent_2_presence",
+                          "task_id": "task_2",
+                          "tool": "rows_by_entity",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ],
+                            "limit": 1
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "entity_rows",
+                            "field_scope": null,
+                            "common_scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                          "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution",
+                            "effect_evidence"
+                          ]
+                        },
+                        {
+                          "id": "task_2",
+                          "question": "How many records are there for Spodoptera exigua?",
+                          "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                          "depends_on": [],
+                          "required_semantics": [
+                            "record_presence",
+                            "count_or_distribution"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1_repair",
+                          "task_id": "task_1",
+                          "tool": "rows_by_entity",
+                          "argument_intent": {
+                            "field_concepts": [
+                              "phenotypic_result"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella"
+                              }
+                            ],
+                            "limit": 100
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "entity_rows",
+                            "field_scope": {
+                              "mode": "semantic_domain",
+                              "concepts": [],
+                              "domains": [
+                                "organism_outcome"
+                              ],
+                              "mention_ids": []
+                            },
+                            "common_scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Plutella xylostella",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "intent_2_count",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "count",
+                            "field_scope": null,
+                            "common_scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "intent_2_presence",
+                          "task_id": "task_2",
+                          "tool": "rows_by_entity",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ],
+                            "limit": 1
+                          },
+                          "semantic": {
+                            "version": "1",
+                            "operation": "entity_rows",
+                            "field_scope": null,
+                            "common_scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1_repair",
+                        "task_id": "task_1",
+                        "tool": "rows_by_entity",
+                        "argument_intent": {
+                          "field_concepts": [
+                            "phenotypic_result"
+                          ],
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Plutella xylostella"
+                            }
+                          ],
+                          "limit": 100
+                        },
+                        "semantic": {
+                          "version": "1",
+                          "operation": "entity_rows",
+                          "field_scope": {
+                            "mode": "semantic_domain",
+                            "concepts": [],
+                            "domains": [
+                              "organism_outcome"
+                            ],
+                            "mention_ids": []
+                          },
+                          "common_scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Plutella xylostella",
+                              "value_origin": null,
+                              "value_from_evidence": null
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "intent_2_count",
+                        "task_id": "task_2",
+                        "tool": "count_records",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ]
+                        },
+                        "semantic": {
+                          "version": "1",
+                          "operation": "count",
+                          "field_scope": null,
+                          "common_scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua",
+                              "value_origin": null,
+                              "value_from_evidence": null
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "intent_2_presence",
+                        "task_id": "task_2",
+                        "tool": "rows_by_entity",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ],
+                          "limit": 1
+                        },
+                        "semantic": {
+                          "version": "1",
+                          "operation": "entity_rows",
+                          "field_scope": null,
+                          "common_scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua",
+                              "value_origin": null,
+                              "value_from_evidence": null
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_2",
+                        "task_id": "task_2",
+                        "tool": "count_records",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "intent_2_count",
+                        "task_id": "task_2",
+                        "tool": "count_records",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "intent_2_presence",
+                        "task_id": "task_2",
+                        "tool": "rows_by_entity",
+                        "params": {
+                          "limit": 1,
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1_repair",
+                        "allowed": false,
+                        "tool_call": null,
+                        "reason_code": "compiler_semantic_field_conflict",
+                        "offending_path": "argument_intent",
+                        "diagnostics": {},
+                        "semantic_provenance": null
+                      },
+                      {
+                        "tool_intent_id": "intent_2_count",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_2_count",
+                          "task_id": "task_2",
+                          "tool": "count_records",
+                          "params": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {
+                          "semantic_contract": {
+                            "mode": "operation_only",
+                            "operation": "count"
+                          }
+                        },
+                        "semantic_provenance": {
+                          "version": "1",
+                          "task_id": "task_2",
+                          "operation": "count",
+                          "field_scope_mode": "operation_only",
+                          "requested_concepts": [],
+                          "requested_domains": [],
+                          "mention_ids": [],
+                          "resolved_fields": [],
+                          "effective_scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua",
+                              "value_origin": null,
+                              "value_from_evidence": null
+                            }
+                          ],
+                          "effective_scopes": [],
+                          "table_group": "all_rnai_tables"
+                        }
+                      },
+                      {
+                        "tool_intent_id": "intent_2_presence",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_2_presence",
+                          "task_id": "task_2",
+                          "tool": "rows_by_entity",
+                          "params": {
+                            "limit": 1,
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {
+                          "semantic_contract": {
+                            "mode": "operation_only",
+                            "operation": "entity_rows"
+                          }
+                        },
+                        "semantic_provenance": {
+                          "version": "1",
+                          "task_id": "task_2",
+                          "operation": "entity_rows",
+                          "field_scope_mode": "operation_only",
+                          "requested_concepts": [],
+                          "requested_domains": [],
+                          "mention_ids": [],
+                          "resolved_fields": [],
+                          "effective_scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value": "Spodoptera exigua",
+                              "value_origin": null,
+                              "value_from_evidence": null
+                            }
+                          ],
+                          "effective_scopes": [],
+                          "table_group": "all_rnai_tables"
+                        }
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_2_count",
+                        "allowed": false,
+                        "decision": "repairable",
+                        "reason_code": "duplicate_tool_call",
+                        "offending_path": "tool_call",
+                        "normalized_call": null
+                      },
+                      {
+                        "tool_call_id": "intent_2_presence",
+                        "allowed": true,
+                        "decision": "allow",
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_2_presence",
+                          "task_id": "task_2",
+                          "tool": "rows_by_entity",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": "Spodoptera exigua",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ],
+                            "limit": 1,
+                            "offset": 0,
+                            "field_concepts": []
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-SB-001:e3",
+                      "session:v16-V16-SB-001:e4",
+                      "session:v16-V16-SB-001:e5"
+                    ],
+                    "judge_raw": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "E3",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "recorded phenotypic outcomes for Plutella xylostella"
+                          ]
+                        },
+                        {
+                          "task_id": "task_2",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "E4",
+                              "reason_code": "insufficient_coverage"
+                            },
+                            {
+                              "evidence_id": "E5",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "number of records for Spodoptera exigua"
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "recorded phenotypic outcomes for Plutella xylostella",
+                        "how many records are there for Spodoptera exigua"
+                      ]
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "session:v16-V16-SB-001:e3",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "recorded phenotypic outcomes for Plutella xylostella"
+                          ]
+                        },
+                        {
+                          "task_id": "task_2",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [
+                            {
+                              "evidence_id": "session:v16-V16-SB-001:e4",
+                              "reason_code": "insufficient_coverage"
+                            },
+                            {
+                              "evidence_id": "session:v16-V16-SB-001:e5",
+                              "reason_code": "insufficient_coverage"
+                            }
+                          ],
+                          "missing_question_parts": [
+                            "number of records for Spodoptera exigua"
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "recorded phenotypic outcomes for Plutella xylostella",
+                        "how many records are there for Spodoptera exigua"
+                      ]
+                    },
+                    "planner_ms": 46993.41,
+                    "tool_ms": 25.94,
+                    "judge_ms": 16553.73,
+                    "planner_input_chars": 4759,
+                    "judge_input_chars": 3591,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.14,
+                  "planner_ms": 67958.38,
+                  "gate_ms": 62.22,
+                  "tool_ms": 39.67,
+                  "judge_ms": 24925.18,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 101180.01,
+                  "planner_input_chars": 5722,
+                  "judge_input_chars": 6781,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 1430,
+                  "judge_input_est_tokens": 1695,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 12732,
+                  "evidence_input_chars": 6492,
+                  "session_input_chars": 544,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 105625.53,
+                  "llm_input_chars": 81104,
+                  "llm_output_chars": 9086
+                },
+                "stop_reason": "correction",
+                "session_state": {
+                  "session_id": "session:v16-V16-SB-001",
+                  "next_evidence_number": 6,
+                  "last_question": "For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                      "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution",
+                        "effect_evidence"
+                      ]
+                    },
+                    {
+                      "id": "task_2",
+                      "question": "How many records are there for Spodoptera exigua?",
+                      "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution"
+                      ]
+                    }
+                  ],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {
+                    "original_question": "For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                    "corrected_questions": [
+                      {
+                        "id": "cq1",
+                        "question": "Show the database evidence available for the answerable parts of: For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                        "preserved_intent": "Keep the user's database evidence request.",
+                        "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                        "expected_route": "evidence",
+                        "confidence": "low"
+                      }
+                    ],
+                    "issues": [
+                      {
+                        "code": "compiler_semantic_field_conflict",
+                        "stage": "compiler",
+                        "message": "value_distribution could not execute the requested form.",
+                        "repair_hint": "argument_intent"
+                      },
+                      {
+                        "code": "compiler_semantic_field_conflict",
+                        "stage": "compiler",
+                        "message": "rows_by_entity could not execute the requested form.",
+                        "repair_hint": "argument_intent"
+                      },
+                      {
+                        "code": "compiler_semantic_field_conflict",
+                        "stage": "compiler",
+                        "message": "The workflow repeatedly rejected this executable form.",
+                        "repair_hint": ""
+                      }
+                    ]
+                  },
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": true,
+                  "message": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "corrected_questions": [
+                    {
+                      "id": "cq1",
+                      "question": "Show the database evidence available for the answerable parts of: For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                      "preserved_intent": "Keep the user's database evidence request.",
+                      "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                      "expected_route": "evidence",
+                      "confidence": "low"
+                    }
+                  ],
+                  "issues": [
+                    {
+                      "code": "compiler_semantic_field_conflict",
+                      "stage": "compiler",
+                      "message": "value_distribution could not execute the requested form.",
+                      "repair_hint": "argument_intent"
+                    },
+                    {
+                      "code": "compiler_semantic_field_conflict",
+                      "stage": "compiler",
+                      "message": "rows_by_entity could not execute the requested form.",
+                      "repair_hint": "argument_intent"
+                    },
+                    {
+                      "code": "compiler_semantic_field_conflict",
+                      "stage": "compiler",
+                      "message": "The workflow repeatedly rejected this executable form.",
+                      "repair_hint": ""
+                    }
+                  ],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "For Plutella xylostella, report the recorded phenotypic outcomes",
+                  "how many records are there for Spodoptera exigua"
+                ],
+                "reason": "planner_route_resolution:Both sub-questions require database evidence: phenotypic outcomes and record count.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "evidence",
+                  "answer_parts": [],
+                  "evidence_parts": [
+                    "For Plutella xylostella, report the recorded phenotypic outcomes",
+                    "how many records are there for Spodoptera exigua"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "Both sub-questions require database evidence: phenotypic outcomes and record count."
+                },
+                "raw": {
+                  "resolved_route": "evidence",
+                  "answer_parts": [],
+                  "evidence_parts": [
+                    "For Plutella xylostella, report the recorded phenotypic outcomes",
+                    "how many records are there for Spodoptera exigua"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "Both sub-questions require database evidence: phenotypic outcomes and record count."
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                "preserved_intent": "Keep the user's database evidence request.",
+                "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "compiler_semantic_field_conflict",
+                "stage": "compiler",
+                "message": "value_distribution could not execute the requested form.",
+                "repair_hint": "argument_intent"
+              },
+              {
+                "code": "compiler_semantic_field_conflict",
+                "stage": "compiler",
+                "message": "rows_by_entity could not execute the requested form.",
+                "repair_hint": "argument_intent"
+              },
+              {
+                "code": "compiler_semantic_field_conflict",
+                "stage": "compiler",
+                "message": "The workflow repeatedly rejected this executable form.",
+                "repair_hint": ""
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 126233.49,
+        "route_ms": 0.14,
+        "planner_ms": 67958.38,
+        "gate_ms": 62.22,
+        "tool_ms": 39.67,
+        "judge_ms": 24925.18,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 101180.01,
+        "planner_input_chars": 5722,
+        "judge_input_chars": 6781,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 1430,
+        "judge_input_est_tokens": 1695,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 12732,
+        "evidence_input_chars": 6492,
+        "session_input_chars": 544,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 105625.53,
+        "llm_input_chars": 81104,
+        "llm_output_chars": 9086
+      },
+      "event_count": 58,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "2fcc47cd-dbbb-4320-b209-77d91133416e",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "correction",
+          "workflow": {
+            "request_id": "2fcc47cd-dbbb-4320-b209-77d91133416e",
+            "question": "For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+            "terminal": "correction",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                "depends_on": [],
+                "required_semantics": [
+                  "record_presence",
+                  "count_or_distribution",
+                  "effect_evidence"
+                ]
+              },
+              {
+                "id": "task_2",
+                "question": "How many records are there for Spodoptera exigua?",
+                "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                "depends_on": [],
+                "required_semantics": [
+                  "record_presence",
+                  "count_or_distribution"
+                ]
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent_2",
+                "task_id": "task_2",
+                "tool": "count_records",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "intent_2_count",
+                "task_id": "task_2",
+                "tool": "count_records",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "intent_2_presence",
+                "task_id": "task_2",
+                "tool": "rows_by_entity",
+                "params": {
+                  "limit": 1,
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-SB-001:e1",
+                "round": 1,
+                "origin": "executed",
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "value_distribution",
+                "source_params": {
+                  "field_concept": "phenotypic_result",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella"
+                    }
+                  ]
+                },
+                "summary": "value_distribution rejected by compiler: compiler_semantic_field_conflict",
+                "facts": {
+                  "offending_path": "argument_intent",
+                  "diagnostics": {}
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": null
+                },
+                "reason_code": "compiler_semantic_field_conflict",
+                "elapsed_ms": 0.0
+              },
+              {
+                "id": "session:v16-V16-SB-001:e2",
+                "round": 1,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_records",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 20
+                },
+                "summary": "count_records returned 178 evidence item(s).",
+                "facts": {
+                  "counts": [
+                    {
+                      "source_table": "sigs",
+                      "count": 15
+                    },
+                    {
+                      "source_table": "higs",
+                      "count": 2
+                    },
+                    {
+                      "source_table": "migs",
+                      "count": 18
+                    },
+                    {
+                      "source_table": "vigs",
+                      "count": 1
+                    },
+                    {
+                      "source_table": "others",
+                      "count": 142
+                    }
+                  ],
+                  "total": 178
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_2",
+                  "tool_call_id": "intent_2",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "task_2",
+                    "operation": "count",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [],
+                    "effective_scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 13.68
+              },
+              {
+                "id": "session:v16-V16-SB-001:e3",
+                "round": 2,
+                "origin": "executed",
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "rows_by_entity",
+                "source_params": {
+                  "field_concepts": [
+                    "phenotypic_result"
+                  ],
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella"
+                    }
+                  ],
+                  "limit": 100
+                },
+                "summary": "rows_by_entity rejected by compiler: compiler_semantic_field_conflict",
+                "facts": {
+                  "offending_path": "argument_intent",
+                  "diagnostics": {}
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1_repair",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": null
+                },
+                "reason_code": "compiler_semantic_field_conflict",
+                "elapsed_ms": 0.0
+              },
+              {
+                "id": "session:v16-V16-SB-001:e4",
+                "round": 2,
+                "origin": "executed",
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "count_records",
+                "source_params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua"
+                    }
+                  ]
+                },
+                "summary": "count_records rejected by gate: duplicate_tool_call",
+                "facts": {
+                  "offending_path": "tool_call",
+                  "gate_decision": "repairable"
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task_2",
+                  "tool_call_id": "intent_2_count",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": null
+                },
+                "reason_code": "duplicate_tool_call",
+                "elapsed_ms": 0.0
+              },
+              {
+                "id": "session:v16-V16-SB-001:e5",
+                "round": 2,
+                "origin": "executed",
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_entity",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 1,
+                  "offset": 0,
+                  "field_concepts": []
+                },
+                "summary": "rows_by_entity returned 1 evidence item(s).",
+                "facts": {
+                  "row_count": 1,
+                  "returned_count": 1,
+                  "total_count": 178,
+                  "limit": 1,
+                  "offset": 0,
+                  "has_more": true,
+                  "is_truncated": true,
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00055",
+                      "target_pest": "Spodoptera exigua",
+                      "source_table": "sigs"
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_2",
+                  "tool_call_id": "intent_2_presence",
+                  "source_evidence_ids": [],
+                  "semantic_provenance": {
+                    "version": "1",
+                    "task_id": "task_2",
+                    "operation": "entity_rows",
+                    "field_scope_mode": "operation_only",
+                    "requested_concepts": [],
+                    "requested_domains": [],
+                    "mention_ids": [],
+                    "resolved_fields": [],
+                    "effective_scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "effective_scopes": [],
+                    "table_group": "all_rnai_tables"
+                  }
+                },
+                "reason_code": "",
+                "elapsed_ms": 25.9
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [
+                    {
+                      "evidence_id": "session:v16-V16-SB-001:e3",
+                      "reason_code": "insufficient_coverage"
+                    }
+                  ],
+                  "missing_question_parts": [
+                    "recorded phenotypic outcomes for Plutella xylostella"
+                  ]
+                },
+                {
+                  "task_id": "task_2",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [
+                    {
+                      "evidence_id": "session:v16-V16-SB-001:e4",
+                      "reason_code": "insufficient_coverage"
+                    },
+                    {
+                      "evidence_id": "session:v16-V16-SB-001:e5",
+                      "reason_code": "insufficient_coverage"
+                    }
+                  ],
+                  "missing_question_parts": [
+                    "number of records for Spodoptera exigua"
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "recorded phenotypic outcomes for Plutella xylostella",
+                "how many records are there for Spodoptera exigua"
+              ]
+            },
+            "answer": {
+              "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+              "claims": [],
+              "limitations": [
+                "compiler_semantic_field_conflict",
+                "compiler_semantic_field_conflict",
+                "compiler_semantic_field_conflict"
+              ],
+              "confidence": "low",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                      "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution",
+                        "effect_evidence"
+                      ]
+                    },
+                    {
+                      "id": "task_2",
+                      "question": "How many records are there for Spodoptera exigua?",
+                      "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "value_distribution",
+                      "argument_intent": {
+                        "field_concept": "phenotypic_result",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ]
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "distribution",
+                        "field_scope": {
+                          "mode": "semantic_domain",
+                          "domains": [
+                            "organism_outcome"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "id": "intent_2",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "count"
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                      "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution",
+                        "effect_evidence"
+                      ]
+                    },
+                    {
+                      "id": "task_2",
+                      "question": "How many records are there for Spodoptera exigua?",
+                      "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "value_distribution",
+                      "argument_intent": {
+                        "field_concept": "phenotypic_result",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ]
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "distribution",
+                        "field_scope": {
+                          "mode": "semantic_domain",
+                          "concepts": [],
+                          "domains": [
+                            "organism_outcome"
+                          ],
+                          "mention_ids": []
+                        },
+                        "common_scope": []
+                      }
+                    },
+                    {
+                      "id": "intent_2",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "count",
+                        "field_scope": null,
+                        "common_scope": []
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "value_distribution",
+                    "argument_intent": {
+                      "field_concept": "phenotypic_result",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "distribution",
+                      "field_scope": {
+                        "mode": "semantic_domain",
+                        "concepts": [],
+                        "domains": [
+                          "organism_outcome"
+                        ],
+                        "mention_ids": []
+                      },
+                      "common_scope": []
+                    }
+                  },
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "count",
+                      "field_scope": null,
+                      "common_scope": []
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": false,
+                    "tool_call": null,
+                    "reason_code": "compiler_semantic_field_conflict",
+                    "offending_path": "argument_intent",
+                    "diagnostics": {},
+                    "semantic_provenance": null
+                  },
+                  {
+                    "tool_intent_id": "intent_2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_2",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "params": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {
+                      "semantic_contract": {
+                        "mode": "operation_only",
+                        "operation": "count"
+                      }
+                    },
+                    "semantic_provenance": {
+                      "version": "1",
+                      "task_id": "task_2",
+                      "operation": "count",
+                      "field_scope_mode": "operation_only",
+                      "requested_concepts": [],
+                      "requested_domains": [],
+                      "mention_ids": [],
+                      "resolved_fields": [],
+                      "effective_scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "effective_scopes": [],
+                      "table_group": "all_rnai_tables"
+                    }
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_2",
+                    "allowed": true,
+                    "decision": "allow",
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_2",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 20
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-SB-001:e1",
+                  "session:v16-V16-SB-001:e2"
+                ],
+                "judge_raw": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "E1",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "phenotypic outcomes for Plutella xylostella"
+                      ]
+                    },
+                    {
+                      "task_id": "task_2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "E2",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "record count for Spodoptera exigua"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "phenotypic outcomes for Plutella xylostella",
+                    "record count for Spodoptera exigua"
+                  ]
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e1",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "phenotypic outcomes for Plutella xylostella"
+                      ]
+                    },
+                    {
+                      "task_id": "task_2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e2",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "record count for Spodoptera exigua",
+                        "record_presence"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "phenotypic outcomes for Plutella xylostella",
+                    "record count for Spodoptera exigua",
+                    "record_presence"
+                  ]
+                },
+                "planner_ms": 20964.97,
+                "tool_ms": 13.73,
+                "judge_ms": 8371.45,
+                "planner_input_chars": 963,
+                "judge_input_chars": 3190,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              },
+              {
+                "round": 2,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                      "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution",
+                        "effect_evidence"
+                      ]
+                    },
+                    {
+                      "id": "task_2",
+                      "question": "How many records are there for Spodoptera exigua?",
+                      "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1_repair",
+                      "task_id": "task_1",
+                      "tool": "rows_by_entity",
+                      "argument_intent": {
+                        "field_concepts": [
+                          "phenotypic_result"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ],
+                        "limit": 100
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "entity_rows",
+                        "field_scope": {
+                          "mode": "semantic_domain",
+                          "domains": [
+                            "organism_outcome"
+                          ]
+                        },
+                        "common_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "intent_2_count",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "count",
+                        "field_scope": null,
+                        "common_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "intent_2_presence",
+                      "task_id": "task_2",
+                      "tool": "rows_by_entity",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ],
+                        "limit": 1
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "entity_rows",
+                        "field_scope": null,
+                        "common_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                      "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution",
+                        "effect_evidence"
+                      ]
+                    },
+                    {
+                      "id": "task_2",
+                      "question": "How many records are there for Spodoptera exigua?",
+                      "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                      "depends_on": [],
+                      "required_semantics": [
+                        "record_presence",
+                        "count_or_distribution"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1_repair",
+                      "task_id": "task_1",
+                      "tool": "rows_by_entity",
+                      "argument_intent": {
+                        "field_concepts": [
+                          "phenotypic_result"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella"
+                          }
+                        ],
+                        "limit": 100
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "entity_rows",
+                        "field_scope": {
+                          "mode": "semantic_domain",
+                          "concepts": [],
+                          "domains": [
+                            "organism_outcome"
+                          ],
+                          "mention_ids": []
+                        },
+                        "common_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Plutella xylostella",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "intent_2_count",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "count",
+                        "field_scope": null,
+                        "common_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "intent_2_presence",
+                      "task_id": "task_2",
+                      "tool": "rows_by_entity",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ],
+                        "limit": 1
+                      },
+                      "semantic": {
+                        "version": "1",
+                        "operation": "entity_rows",
+                        "field_scope": null,
+                        "common_scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1_repair",
+                    "task_id": "task_1",
+                    "tool": "rows_by_entity",
+                    "argument_intent": {
+                      "field_concepts": [
+                        "phenotypic_result"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        }
+                      ],
+                      "limit": 100
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "entity_rows",
+                      "field_scope": {
+                        "mode": "semantic_domain",
+                        "concepts": [],
+                        "domains": [
+                          "organism_outcome"
+                        ],
+                        "mention_ids": []
+                      },
+                      "common_scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent_2_count",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "count",
+                      "field_scope": null,
+                      "common_scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent_2_presence",
+                    "task_id": "task_2",
+                    "tool": "rows_by_entity",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ],
+                      "limit": 1
+                    },
+                    "semantic": {
+                      "version": "1",
+                      "operation": "entity_rows",
+                      "field_scope": null,
+                      "common_scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent_2_count",
+                    "task_id": "task_2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent_2_presence",
+                    "task_id": "task_2",
+                    "tool": "rows_by_entity",
+                    "params": {
+                      "limit": 1,
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1_repair",
+                    "allowed": false,
+                    "tool_call": null,
+                    "reason_code": "compiler_semantic_field_conflict",
+                    "offending_path": "argument_intent",
+                    "diagnostics": {},
+                    "semantic_provenance": null
+                  },
+                  {
+                    "tool_intent_id": "intent_2_count",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_2_count",
+                      "task_id": "task_2",
+                      "tool": "count_records",
+                      "params": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {
+                      "semantic_contract": {
+                        "mode": "operation_only",
+                        "operation": "count"
+                      }
+                    },
+                    "semantic_provenance": {
+                      "version": "1",
+                      "task_id": "task_2",
+                      "operation": "count",
+                      "field_scope_mode": "operation_only",
+                      "requested_concepts": [],
+                      "requested_domains": [],
+                      "mention_ids": [],
+                      "resolved_fields": [],
+                      "effective_scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "effective_scopes": [],
+                      "table_group": "all_rnai_tables"
+                    }
+                  },
+                  {
+                    "tool_intent_id": "intent_2_presence",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_2_presence",
+                      "task_id": "task_2",
+                      "tool": "rows_by_entity",
+                      "params": {
+                        "limit": 1,
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {
+                      "semantic_contract": {
+                        "mode": "operation_only",
+                        "operation": "entity_rows"
+                      }
+                    },
+                    "semantic_provenance": {
+                      "version": "1",
+                      "task_id": "task_2",
+                      "operation": "entity_rows",
+                      "field_scope_mode": "operation_only",
+                      "requested_concepts": [],
+                      "requested_domains": [],
+                      "mention_ids": [],
+                      "resolved_fields": [],
+                      "effective_scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "effective_scopes": [],
+                      "table_group": "all_rnai_tables"
+                    }
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_2_count",
+                    "allowed": false,
+                    "decision": "repairable",
+                    "reason_code": "duplicate_tool_call",
+                    "offending_path": "tool_call",
+                    "normalized_call": null
+                  },
+                  {
+                    "tool_call_id": "intent_2_presence",
+                    "allowed": true,
+                    "decision": "allow",
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_2_presence",
+                      "task_id": "task_2",
+                      "tool": "rows_by_entity",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 1,
+                        "offset": 0,
+                        "field_concepts": []
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-SB-001:e3",
+                  "session:v16-V16-SB-001:e4",
+                  "session:v16-V16-SB-001:e5"
+                ],
+                "judge_raw": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "E3",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "recorded phenotypic outcomes for Plutella xylostella"
+                      ]
+                    },
+                    {
+                      "task_id": "task_2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "E4",
+                          "reason_code": "insufficient_coverage"
+                        },
+                        {
+                          "evidence_id": "E5",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "number of records for Spodoptera exigua"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "recorded phenotypic outcomes for Plutella xylostella",
+                    "how many records are there for Spodoptera exigua"
+                  ]
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e3",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "recorded phenotypic outcomes for Plutella xylostella"
+                      ]
+                    },
+                    {
+                      "task_id": "task_2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e4",
+                          "reason_code": "insufficient_coverage"
+                        },
+                        {
+                          "evidence_id": "session:v16-V16-SB-001:e5",
+                          "reason_code": "insufficient_coverage"
+                        }
+                      ],
+                      "missing_question_parts": [
+                        "number of records for Spodoptera exigua"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "recorded phenotypic outcomes for Plutella xylostella",
+                    "how many records are there for Spodoptera exigua"
+                  ]
+                },
+                "planner_ms": 46993.41,
+                "tool_ms": 25.94,
+                "judge_ms": 16553.73,
+                "planner_input_chars": 4759,
+                "judge_input_chars": 3591,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.14,
+              "planner_ms": 67958.38,
+              "gate_ms": 62.22,
+              "tool_ms": 39.67,
+              "judge_ms": 24925.18,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 101180.01,
+              "planner_input_chars": 5722,
+              "judge_input_chars": 6781,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 1430,
+              "judge_input_est_tokens": 1695,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 12732,
+              "evidence_input_chars": 6492,
+              "session_input_chars": 544,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 105625.53,
+              "llm_input_chars": 81104,
+              "llm_output_chars": 9086
+            },
+            "stop_reason": "correction",
+            "session_state": {
+              "session_id": "session:v16-V16-SB-001",
+              "next_evidence_number": 6,
+              "last_question": "For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "What are the recorded phenotypic outcomes for Plutella xylostella?",
+                  "goal": "Retrieve distinct phenotypic outcomes for records where target pest is Plutella xylostella.",
+                  "depends_on": [],
+                  "required_semantics": [
+                    "record_presence",
+                    "count_or_distribution",
+                    "effect_evidence"
+                  ]
+                },
+                {
+                  "id": "task_2",
+                  "question": "How many records are there for Spodoptera exigua?",
+                  "goal": "Count the number of records where target pest is Spodoptera exigua.",
+                  "depends_on": [],
+                  "required_semantics": [
+                    "record_presence",
+                    "count_or_distribution"
+                  ]
+                }
+              ],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {
+                "original_question": "For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                "corrected_questions": [
+                  {
+                    "id": "cq1",
+                    "question": "Show the database evidence available for the answerable parts of: For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                    "preserved_intent": "Keep the user's database evidence request.",
+                    "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                    "expected_route": "evidence",
+                    "confidence": "low"
+                  }
+                ],
+                "issues": [
+                  {
+                    "code": "compiler_semantic_field_conflict",
+                    "stage": "compiler",
+                    "message": "value_distribution could not execute the requested form.",
+                    "repair_hint": "argument_intent"
+                  },
+                  {
+                    "code": "compiler_semantic_field_conflict",
+                    "stage": "compiler",
+                    "message": "rows_by_entity could not execute the requested form.",
+                    "repair_hint": "argument_intent"
+                  },
+                  {
+                    "code": "compiler_semantic_field_conflict",
+                    "stage": "compiler",
+                    "message": "The workflow repeatedly rejected this executable form.",
+                    "repair_hint": ""
+                  }
+                ]
+              },
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": true,
+              "message": "I can rewrite this into a version the current evidence workflow can answer.",
+              "corrected_questions": [
+                {
+                  "id": "cq1",
+                  "question": "Show the database evidence available for the answerable parts of: For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+                  "preserved_intent": "Keep the user's database evidence request.",
+                  "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                  "expected_route": "evidence",
+                  "confidence": "low"
+                }
+              ],
+              "issues": [
+                {
+                  "code": "compiler_semantic_field_conflict",
+                  "stage": "compiler",
+                  "message": "value_distribution could not execute the requested form.",
+                  "repair_hint": "argument_intent"
+                },
+                {
+                  "code": "compiler_semantic_field_conflict",
+                  "stage": "compiler",
+                  "message": "rows_by_entity could not execute the requested form.",
+                  "repair_hint": "argument_intent"
+                },
+                {
+                  "code": "compiler_semantic_field_conflict",
+                  "stage": "compiler",
+                  "message": "The workflow repeatedly rejected this executable form.",
+                  "repair_hint": ""
+                }
+              ],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "For Plutella xylostella, report the recorded phenotypic outcomes",
+              "how many records are there for Spodoptera exigua"
+            ],
+            "reason": "planner_route_resolution:Both sub-questions require database evidence: phenotypic outcomes and record count.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "evidence",
+              "answer_parts": [],
+              "evidence_parts": [
+                "For Plutella xylostella, report the recorded phenotypic outcomes",
+                "how many records are there for Spodoptera exigua"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "Both sub-questions require database evidence: phenotypic outcomes and record count."
+            },
+            "raw": {
+              "resolved_route": "evidence",
+              "answer_parts": [],
+              "evidence_parts": [
+                "For Plutella xylostella, report the recorded phenotypic outcomes",
+                "how many records are there for Spodoptera exigua"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "Both sub-questions require database evidence: phenotypic outcomes and record count."
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: For Plutella xylostella, report the recorded phenotypic outcomes how many records are there for Spodoptera exigua",
+            "preserved_intent": "Keep the user's database evidence request.",
+            "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "compiler_semantic_field_conflict",
+            "stage": "compiler",
+            "message": "value_distribution could not execute the requested form.",
+            "repair_hint": "argument_intent"
+          },
+          {
+            "code": "compiler_semantic_field_conflict",
+            "stage": "compiler",
+            "message": "rows_by_entity could not execute the requested form.",
+            "repair_hint": "argument_intent"
+          },
+          {
+            "code": "compiler_semantic_field_conflict",
+            "stage": "compiler",
+            "message": "The workflow repeatedly rejected this executable form.",
+            "repair_hint": ""
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": "compiler_failure",
+      "capacity_retries": 0
+    }
+  ]
+}

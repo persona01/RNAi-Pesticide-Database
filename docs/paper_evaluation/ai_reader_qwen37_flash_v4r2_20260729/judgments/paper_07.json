@@ -1,0 +1,362 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 7,
+  "prediction_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_07.json",
+  "prediction_sha256": "3cfab07f201507ea2b0c52b360df443e6eb5290c41d4219e719aa8271551c232",
+  "gold_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_07.json",
+  "gold_sha256": "b602f7e121150a8e77af6bb3baca4350a11a126ce9f2b38cb1ad635598525f0e",
+  "judge_model": "gpt-5.4",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "truth_source": "original_paper_only",
+  "gold_fact_partition": {
+    "matched": [
+      "p07_g001",
+      "p07_g002",
+      "p07_g003",
+      "p07_g004",
+      "p07_g005",
+      "p07_g006",
+      "p07_g007",
+      "p07_g008",
+      "p07_g009",
+      "p07_g010",
+      "p07_g011",
+      "p07_g012",
+      "p07_g018",
+      "p07_g019",
+      "p07_g024",
+      "p07_g025",
+      "p07_g026",
+      "p07_g027",
+      "p07_g030",
+      "p07_g031",
+      "p07_g032",
+      "p07_g034",
+      "p07_g037",
+      "p07_g038",
+      "p07_g039",
+      "p07_g040",
+      "p07_g041",
+      "p07_g043",
+      "p07_g046",
+      "p07_g048",
+      "p07_g051",
+      "p07_g052",
+      "p07_g053",
+      "p07_g054"
+    ],
+    "missing": [
+      "p07_g013",
+      "p07_g014",
+      "p07_g015",
+      "p07_g016",
+      "p07_g017",
+      "p07_g020",
+      "p07_g021",
+      "p07_g022",
+      "p07_g023",
+      "p07_g028",
+      "p07_g029",
+      "p07_g033",
+      "p07_g035",
+      "p07_g036",
+      "p07_g042",
+      "p07_g044",
+      "p07_g045",
+      "p07_g047",
+      "p07_g049",
+      "p07_g050",
+      "p07_g055",
+      "p07_g056"
+    ],
+    "ambiguous": [],
+    "not_judged": [],
+    "standard_excluded": []
+  },
+  "unsupported_prediction_facts": [
+    {
+      "prediction_id": "upf_p07_001",
+      "projection_id": "projection_042489e7337454159084",
+      "field": "Target Gene",
+      "predicted_value": "dsRNase2 + GAPDH",
+      "normalized_fact": "Melanoplus sanguinipes injection record includes dsRNase2 as a tested target",
+      "reason": "The paper supports injected naked dsGAPDH dose-response in M. sanguinipes, but does not support a dsRNase2+GAPDH combination target for that owner.",
+      "public_field": "Target Gene",
+      "public_value": "dsRNase2 + GAPDH"
+    },
+    {
+      "prediction_id": "upf_p07_002",
+      "projection_id": "projection_ad611132e91f46f634b7",
+      "field": "Target Gene",
+      "predicted_value": "dsRNase2 + GAPDH",
+      "normalized_fact": "Melanoplus sanguinipes oral naked-dsRNA record includes dsRNase2 as a tested target",
+      "reason": "The paper supports oral naked dsGAPDH and dsCHS1 in M. sanguinipes, not an oral dsRNase2+GAPDH treatment.",
+      "public_field": "Target Gene",
+      "public_value": "dsRNase2 + GAPDH"
+    },
+    {
+      "prediction_id": "upf_p07_003",
+      "projection_id": "projection_24ded2bcbbd488a58184",
+      "field": "Target Gene",
+      "predicted_value": "dsRNase2 + GAPDH",
+      "normalized_fact": "Melanoplus sanguinipes PLGA oral record includes dsRNase2 as a tested target",
+      "reason": "The paper supports oral PLGA-dsGAPDH and PLGA-dsCHS1 in M. sanguinipes, not a PLGA dsRNase2+GAPDH target.",
+      "public_field": "Target Gene",
+      "public_value": "dsRNase2 + GAPDH"
+    },
+    {
+      "prediction_id": "upf_p07_004",
+      "projection_id": "projection_0a629081a6d21e8ab32f",
+      "field": "Target Gene",
+      "predicted_value": "dsRNase2 + GAPDH + Sec23",
+      "normalized_fact": "Melanoplus sanguinipes long-course PLA-PEG record includes dsRNase2 as a tested target",
+      "reason": "The paper supports long-course PLA-PEG feeding for GAPDH and Sec23 in M. sanguinipes, but not dsRNase2 for that owner.",
+      "public_field": "Target Gene",
+      "public_value": "dsRNase2 + GAPDH + Sec23"
+    }
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p07_g005",
+      "matched_projection_ids": [
+        "projection_a6dd4f3c75fc4abc1559"
+      ],
+      "match_type": "broader-normalized-stage",
+      "explanation": "Predicted stage 'Larva/Nymph' preserves the treatment context of the source-reported last-instar nymph and is allowed under V4-r2 3.1.",
+      "projection_id": "projection_a6dd4f3c75fc4abc1559",
+      "public_field": "Target Pest",
+      "public_value": "Schistocerca gregaria"
+    },
+    {
+      "gold_fact_id": "p07_g006",
+      "matched_projection_ids": [
+        "projection_3c670adf6eca11108216"
+      ],
+      "match_type": "broader-normalized-stage",
+      "explanation": "Predicted stage 'Larva/Nymph' preserves the treatment context of the source-reported last-instar nymph and is allowed under V4-r2 3.1.",
+      "projection_id": "projection_3c670adf6eca11108216",
+      "public_field": "Target Pest",
+      "public_value": "Melanoplus sanguinipes"
+    },
+    {
+      "gold_fact_id": "p07_g019",
+      "matched_projection_ids": [
+        "projection_a6dd4f3c75fc4abc1559",
+        "projection_3c670adf6eca11108216"
+      ],
+      "match_type": "method-family-equivalence",
+      "explanation": "The public result's vendor-level 'MEGAscript RNAi Kit' expression is accepted as a method-family match for in vitro dsRNA synthesis.",
+      "projection_id": "projection_a6dd4f3c75fc4abc1559",
+      "public_field": "Target Pest",
+      "public_value": "Schistocerca gregaria"
+    },
+    {
+      "gold_fact_id": "p07_g025",
+      "matched_projection_ids": [
+        "projection_8a95f662a0ee5c665410"
+      ],
+      "match_type": "cross-field-match",
+      "explanation": "The application method is recovered from the supported Notes content 'Injected naked dsRNA' rather than from a dedicated Application Method field.",
+      "projection_id": "projection_8a95f662a0ee5c665410",
+      "public_field": "Target Pest",
+      "public_value": "S. gregaria"
+    },
+    {
+      "gold_fact_id": "p07_g043",
+      "matched_projection_ids": [
+        "projection_cff06741fb3ced40fc27"
+      ],
+      "match_type": "cross-field-match",
+      "explanation": "The public result preserves the key PLGA outcome through the note 'following dsRNase2 knockdown' plus the negative GAPDH result, which is sufficient for the headline molecular conclusion.",
+      "projection_id": "projection_cff06741fb3ced40fc27",
+      "public_field": "Target Pest",
+      "public_value": "S. gregaria"
+    },
+    {
+      "gold_fact_id": "p07_g053",
+      "matched_projection_ids": [
+        "projection_0a629081a6d21e8ab32f"
+      ],
+      "match_type": "supported-subset-with-extra-unsupported-term",
+      "explanation": "The record preserves the supported long-course GAPDH/Sec23 PLA-PEG regimen, while the extra dsRNase2 owner term is counted separately as an unsupported prediction fact.",
+      "projection_id": "projection_0a629081a6d21e8ab32f",
+      "public_field": "Target Pest",
+      "public_value": "M. sanguinipes"
+    },
+    {
+      "gold_fact_id": "p07_g054",
+      "matched_projection_ids": [
+        "projection_0a629081a6d21e8ab32f"
+      ],
+      "match_type": "supported-subset-with-extra-unsupported-term",
+      "explanation": "The broad 'No significant knockdown' summary is accepted for the supported GAPDH/Sec23 regimen, while the extra dsRNase2 owner term remains separately penalized.",
+      "projection_id": "projection_0a629081a6d21e8ab32f",
+      "public_field": "Target Pest",
+      "public_value": "M. sanguinipes"
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "projection_id": "projection_a6dd4f3c75fc4abc1559",
+      "kind": "duplicate-supported-detail",
+      "explanation": "This record and projection_8a95f662a0ee5c665410 both preserve the same supported S. gregaria injected dsGAPDH finding at different detail levels.",
+      "issue_id": "p07_np01",
+      "public_field": "Target Pest",
+      "public_value": "Schistocerca gregaria"
+    },
+    {
+      "projection_id": "projection_572a5b047fc169b94aaa",
+      "kind": "broad-supported-consolidation",
+      "explanation": "The merged two-species PLGA negative summary is not counted as a headline error, but it does not recover the missing species-specific CHS1 and schedule facts.",
+      "issue_id": "p07_np02",
+      "public_field": "Target Pest",
+      "public_value": "Schistocerca gregaria; Melanoplus sanguinipes"
+    },
+    {
+      "projection_id": "projection_85f78fa356c89f421643",
+      "kind": "compressed-supported-summary",
+      "explanation": "This PLA-PEG record compresses supported short-course and long-course S. gregaria negative outcomes; compression is non-penalizing itself, while lost schedule specificity is scored through missing Gold facts.",
+      "issue_id": "p07_np03",
+      "public_field": "Target Pest",
+      "public_value": "Schistocerca gregaria"
+    },
+    {
+      "projection_id": "projection_1769c6c8397bec870caf",
+      "kind": "compressed-supported-summary",
+      "explanation": "This M. sanguinipes PLA-PEG record compresses multiple supported target-gene negatives; compression is not itself an FP, but schedule loss remains an FN where distinct regimens matter.",
+      "issue_id": "p07_np04",
+      "public_field": "Target Pest",
+      "public_value": "Melanoplus sanguinipes"
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_context_count": 0,
+    "affected_projection_ids": [],
+    "details": [],
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "strict_owner_misbindings": [
+    {
+      "misbinding_id": "somb_p07_001",
+      "exclusive_wrong_owner": "Melanoplus sanguinipes",
+      "semantic_fact_class": "target_gene",
+      "normalized_value": "dsRNase2",
+      "affected_projection_ids": [
+        "projection_042489e7337454159084",
+        "projection_ad611132e91f46f634b7",
+        "projection_24ded2bcbbd488a58184",
+        "projection_0a629081a6d21e8ab32f"
+      ],
+      "reason": "Positive paper evidence supports dsRNase2 testing in S. gregaria, not in M. sanguinipes."
+    }
+  ],
+  "counts": {
+    "tp": 34,
+    "fp_unsupported": 4,
+    "fn": 22,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0,
+    "scored_gold_fact_count": 56
+  },
+  "metrics": {
+    "precision": 0.8947368421052632,
+    "recall": 0.6071428571428571,
+    "f1": 0.723404255319149
+  },
+  "gpt54_independent_verdict": {
+    "summary": "Qwen-3.7-flash preserves the main positive and negative RNAi conclusions for paper_07, but it drops many headline schedule/function/length facts and introduces a repeated dsRNase2-to-M. sanguinipes owner misbinding.",
+    "headline_findings": [
+      "Core pest, stage, target-gene, dsRNA, lettuce-feeding, and several major molecular-result facts are preserved.",
+      "The largest recall losses come from missing gene-function facts, missing administered RNA lengths, and missing schedule distinctions for combined injection/feeding, PLGA, and PLA-PEG regimens.",
+      "The clearest unsupported content is a repeated dsRNase2 target assignment to M. sanguinipes records."
+    ],
+    "overall_passage": "Independent GPT-5.4 judgment completed on the frozen Qwen paper_07 public result only, against the frozen V4-r2 Gold and benchmark standard."
+  },
+  "sample_size_and_limits": {
+    "sample_size": 1,
+    "scope_limit": "This file is a single-paper independent judgment for paper_07 and is not a 10-paper aggregate benchmark report.",
+    "generalization_limit": "The scores here describe only the frozen public prediction for paper_07 under V4-r2."
+  },
+  "validation": {
+    "gold_partition_complete": true,
+    "gold_partition_total": 56,
+    "gold_partition_matches_fact_count": true,
+    "unsupported_prediction_fact_count_matches": true,
+    "relative_paths_used": true,
+    "json_validated": true,
+    "sha_validated": true
+  },
+  "prediction_file_sha256": "3cfab07f201507ea2b0c52b360df443e6eb5290c41d4219e719aa8271551c232",
+  "gold_file_sha256": "b602f7e121150a8e77af6bb3baca4350a11a126ce9f2b38cb1ad635598525f0e",
+  "matched_gold_fact_ids": [
+    "p07_g001",
+    "p07_g002",
+    "p07_g003",
+    "p07_g004",
+    "p07_g005",
+    "p07_g006",
+    "p07_g007",
+    "p07_g008",
+    "p07_g009",
+    "p07_g010",
+    "p07_g011",
+    "p07_g012",
+    "p07_g018",
+    "p07_g019",
+    "p07_g024",
+    "p07_g025",
+    "p07_g026",
+    "p07_g027",
+    "p07_g030",
+    "p07_g031",
+    "p07_g032",
+    "p07_g034",
+    "p07_g037",
+    "p07_g038",
+    "p07_g039",
+    "p07_g040",
+    "p07_g041",
+    "p07_g043",
+    "p07_g046",
+    "p07_g048",
+    "p07_g051",
+    "p07_g052",
+    "p07_g053",
+    "p07_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p07_g013",
+    "p07_g014",
+    "p07_g015",
+    "p07_g016",
+    "p07_g017",
+    "p07_g020",
+    "p07_g021",
+    "p07_g022",
+    "p07_g023",
+    "p07_g028",
+    "p07_g029",
+    "p07_g033",
+    "p07_g035",
+    "p07_g036",
+    "p07_g042",
+    "p07_g044",
+    "p07_g045",
+    "p07_g047",
+    "p07_g049",
+    "p07_g050",
+    "p07_g055",
+    "p07_g056"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "test_role": "benchmark"
+}

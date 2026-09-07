@@ -1,0 +1,149 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "effective_benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 9,
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/runs/single_pass/paper_09.json",
+  "prediction_file_sha256": "a4331253063212173fced27f14514245c7a8b7f8f5d39d198ede851e49c53110",
+  "gold_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/gold/paper_09.json",
+  "gold_file_sha256": "6424801d5ccdc73a8e0f16f55611aa1bb9ffa2a22c2ea7ec7528eeda7b800d30",
+  "freeze_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/PREDICTION_FREEZE.json",
+  "freeze_manifest_sha256": "2231c1aa72d40e670b8970258c8dcebcabd04f18eb41afe0f9c94a4c256c2afc",
+  "gold_freeze_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/GOLD_FREEZE.json",
+  "gold_freeze_manifest_sha256": "b46b5365a4e690841fa93e1f9638f63089b575dde92ce698ef1ea92a55295f55",
+  "standard_revision_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/revisions/20260728-r2.json",
+  "standard_revision_manifest_sha256": "32b26312c1ad3b79a57062374d01944292495460c1b2beced8a9742171be926b",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "judgment_method": "Independent GPT-5.4 V4-r2 audit against the original PDF, using the blind post-run Gold and deduplicating repeated supported segment-specific rows by semantic meaning and owner.",
+  "test_role": "retrospective_full10_benchmark",
+  "matched_gold_fact_ids": [
+    "p09_g001",
+    "p09_g002",
+    "p09_g003",
+    "p09_g004",
+    "p09_g005",
+    "p09_g006",
+    "p09_g007",
+    "p09_g008",
+    "p09_g009",
+    "p09_g010",
+    "p09_g011",
+    "p09_g012",
+    "p09_g013",
+    "p09_g015",
+    "p09_g016",
+    "p09_g017",
+    "p09_g019",
+    "p09_g020"
+  ],
+  "missing_gold_fact_ids": [
+    "p09_g014",
+    "p09_g018"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p09_g004",
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "Pest Developmental Stage",
+      "public_value": "Larva/Nymph",
+      "reason": "The broad nymph label is sufficient under V4-r2 and does not require the exact instar wording."
+    },
+    {
+      "gold_fact_id": "p09_g005",
+      "projection_id": "projection_cdfcef7c0d43c34aa4f1",
+      "public_field": "Notes",
+      "public_value": "Newly emerged females injected with dsNlthrS-1",
+      "reason": "The adult-female owner is explicit in the public record even though the stage column is normalized to Adult."
+    },
+    {
+      "gold_fact_id": "p09_g009",
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "Gene Function",
+      "public_value": "threonyl-tRNA synthetase",
+      "reason": "The enzyme-class label preserves the source-stated molecular role at a user-sufficient level."
+    },
+    {
+      "gold_fact_id": "p09_g011",
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "RNA Production Method",
+      "public_value": "T7 High Yield Transcription Kit",
+      "reason": "The vendor-bearing kit name preserves the T7 in-vitro transcription method family."
+    },
+    {
+      "gold_fact_id": "p09_g012",
+      "projection_id": "projection_cdfcef7c0d43c34aa4f1",
+      "public_field": "Notes",
+      "public_value": "Newly emerged females injected with dsNlthrS-1",
+      "reason": "Together with the dsRNA type, the public record preserves direct unformulated dsRNA injection as the delivery mode."
+    },
+    {
+      "gold_fact_id": "p09_g013",
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "Dosage",
+      "public_value": "150 ng per insect",
+      "reason": "The public dose is semantically equivalent to approximately 150 ng dsRNA per nymph."
+    },
+    {
+      "gold_fact_id": "p09_g015",
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "Phenotype",
+      "public_value": "Molting disorder, extended nymph duration, shortened adult longevity, high mortality",
+      "reason": "In record-level context with the 10-day mortality result, the public record preserves the core molting-failure and mortality phenotype."
+    },
+    {
+      "gold_fact_id": "p09_g017",
+      "projection_id": "projection_cdfcef7c0d43c34aa4f1",
+      "public_field": "Phenotypic Result",
+      "public_value": "Almost no eggs laid",
+      "reason": "Together with the ovarian-malformation phenotype phrase, the record preserves nearly complete female infertility."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "p09_np01",
+      "projection_id": "projection_536a5646b31932ee89a3",
+      "public_field": "Phenotypic Result",
+      "public_value": "High mortality (similar to dsNlthrS-1)",
+      "diagnostic": "supported_duplicate_segment_split",
+      "reason": "The separate dsNlthrS-2 BPH mortality row is a supported duplicate of the same owner-level efficacy already preserved by the quantitative dsNlthrS-1 row."
+    },
+    {
+      "issue_id": "p09_np02",
+      "projection_id": "projection_8fc604636eb9ddc5a9b3",
+      "public_field": "Phenotypic Result",
+      "public_value": "Shortened adult longevity",
+      "diagnostic": "supported_row_split",
+      "reason": "The fifth-instar row preserves a supported subset of the broader developmental phenotype and does not create an extra TP or FP."
+    }
+  ],
+  "unsupported_prediction_facts": [
+    {
+      "issue_id": "p09_fp01",
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "Duration",
+      "public_value": "10 days",
+      "reason": "The source binds the 98.6% NlthrS knockdown to 72 h after injection, not to the 10-day mortality owner."
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "strict_owner_misbindings": [
+    {
+      "projection_id": "projection_d48381557dba2e3ce540",
+      "public_field": "Duration",
+      "public_value": "10 days",
+      "wrong_owner": "72 h qPCR owner rather than the 10-day mortality owner"
+    }
+  ],
+  "deduplication_note": "Repeated supported segment-specific rows are collapsed to one owner-level fact, and less-detailed but source-supported qualitative summaries are not counted as extra TP or FP."
+}

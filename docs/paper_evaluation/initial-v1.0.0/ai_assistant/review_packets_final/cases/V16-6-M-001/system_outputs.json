@@ -1,0 +1,239 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "High knockdown efficiency typically means that a dsRNA or siRNA construct achieves a strong reduction in the target gene's expression in the pest organism, often exceeding 70–80% silencing. In the context of RNAi pesticides, this usually translates into high pest mortality or severely impaired growth/reproduction, indicating the construct is effective for pest control.\n\nThere are 20 records for *Plutella xylostella* with high knockdown efficiency, sourced from the sigs, higs, and others tables. Example records include RNAI_SIGS_00164, RNAI_HIGS_00340, RNAI_OTHERS_00002, and others.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-6-M-001:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 20,
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella"
+          },
+          "summary": "entity_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella",
+            "candidates": [
+              {
+                "value": "Plutella xylostella",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Plutella xylostella",
+                "field_concept": "target_pest",
+                "count": 183
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.97
+        },
+        {
+          "id": "session:v16-V16-6-M-001:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "rows_by_entity",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value": "Plutella xylostella",
+                "value_origin": "session:v16-V16-6-M-001:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-6-M-001:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              },
+              {
+                "field_concept": "knockdown_efficiency",
+                "operator": "eq",
+                "value": "High",
+                "value_origin": null,
+                "value_from_evidence": null
+              }
+            ],
+            "limit": 20,
+            "field_concepts": []
+          },
+          "summary": "rows_by_entity returned 20 evidence item(s).",
+          "facts": {
+            "rows": [
+              {
+                "id": "RNAI_SIGS_00164",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_HIGS_00340",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_OTHERS_00002",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00392",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00031",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00315",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00032",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00612",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00045",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00613",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00046",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00614",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00058",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_00757",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00304",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01109",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00059",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01378",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00060",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01379",
+                "target_pest": "Plutella xylostella",
+                "knockdown_efficiency": "High",
+                "source_table": "sigs"
+              }
+            ],
+            "row_count": 20
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent2",
+            "source_evidence_ids": [
+              "session:v16-V16-6-M-001:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 5.91
+        }
+      ],
+      "latency_ms": 30607.0
+    },
+    "no_tool": {
+      "answer": "I cannot access the project database, so I cannot show you specific records for *Plutella xylostella* with high knockdown efficiency. However, I can explain what \"high knockdown efficiency\" generally means in the context of RNAi.\n\nIn RNAi experiments, **knockdown efficiency** refers to the degree of reduction in the expression level of a target gene (usually measured by qRT‑PCR) or in the corresponding phenotypic effect (e.g., mortality, growth inhibition) after delivery of double‑stranded RNA (dsRNA).\n\n- **High knockdown efficiency** typically means a **>80% reduction in target mRNA levels** compared to a control, or a **>70–80% mortality/lethality** in pest species like *Plutella xylostella* (diamondback moth).  \n- It indicates that the dsRNA successfully entered cells, was processed by Dicer, and triggered effective silencing of the target gene.  \n- Factors influencing efficiency include dsRNA sequence design, target gene essentiality, delivery method (e.g., injection, feeding, or topical application), and the stability of dsRNA in the insect gut.\n\nIf you need me to interpret a specific dataset or help design experiments, I can provide conceptual guidance, but for actual database records you would need to query the project’s internal tools.",
+      "latency_ms": 5671
+    }
+  }
+}

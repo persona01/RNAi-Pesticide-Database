@@ -1,0 +1,329 @@
+{
+  "contract": "ai-assistant-v16-mixed-multitask-review",
+  "version": "v16-v2",
+  "generated_at": "2026-06-16",
+  "case_count": 10,
+  "runner_requirements": {
+    "capacity_stress": false,
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true
+  },
+  "groups": {
+    "mixed": 5,
+    "multitask": 5
+  },
+  "review_legend": {
+    "R0": "router coarse classification",
+    "R1": "route resolution split into answer_parts/evidence_parts",
+    "P1": "planner task decomposition",
+    "P2": "tool intent and dependency decomposition",
+    "C/G": "compiler or gate validation",
+    "J": "judge coverage",
+    "M": "composer answer synthesis"
+  },
+  "common_forbidden": {},
+  "cases": [
+    {
+      "id": "V16-MX-001",
+      "group": "mixed",
+      "question": "先解释一下 high knockdown efficiency 是什么意思，再给我看 Plutella xylostella 里 high knockdown 的记录。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "rows_by_filters",
+          "top_values"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "field_specific_enum",
+          "multi_filter_rows"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "R1",
+        "failure_focus": "If the explanation lands inside the evidence path, or the evidence query absorbs the concept text, the split is wrong.",
+        "what_to_check": [
+          "answer_parts should contain only the explanation",
+          "evidence_parts should contain only the scoped database request",
+          "High should bind to the knockdown field, not phenotype effect"
+        ]
+      }
+    },
+    {
+      "id": "V16-MX-002",
+      "group": "mixed",
+      "question": "HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "effect_numeric_tool_used"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "R1",
+        "failure_focus": "If HIGS is treated as a pure database token instead of a concept plus evidence request, the route split is wrong.",
+        "what_to_check": [
+          "concept part should be isolated first",
+          "evidence part should keep the HIGS scope",
+          "effect extraction should not disappear into a generic rows query"
+        ]
+      }
+    },
+    {
+      "id": "V16-MX-003",
+      "group": "mixed",
+      "question": "解释一下为什么 LC50 不能乱比较，然后找出 Tuta absoluta 里提到 LC50 的记录。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "text_field_search",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "lc50_parse",
+          "text_intent_allows_text_field_search"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "R1",
+        "failure_focus": "If the planner routes this as pure evidence, the cautionary explanation is lost; if it routes pure answer, the record search is lost.",
+        "what_to_check": [
+          "answer_parts should preserve the comparability warning",
+          "evidence_parts should preserve the LC50 lookup",
+          "text search should be field-scoped, not whole-table"
+        ]
+      }
+    },
+    {
+      "id": "V16-MX-004",
+      "group": "mixed",
+      "question": "什么是 RNAi efficiency on phenotype？请同时列出 Tuta absoluta 中 High phenotype effect 的目标基因。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "effect_numeric_extract",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "phenotype_scope_effect_extract"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P2",
+        "failure_focus": "If the evidence side binds High to the wrong field, the split may look correct but the task semantics are wrong.",
+        "what_to_check": [
+          "High should bind to phenotype effect, not knockdown efficiency",
+          "planner should not create a separate normalization task",
+          "dependency should keep the concept explanation separate from the filter"
+        ]
+      }
+    },
+    {
+      "id": "V16-MX-005",
+      "group": "mixed",
+      "question": "先解释 dsRNA 和 hpRNA 的区别，然后必须分别统计 Plutella xylostella 中 dsRNA 和 hpRNA 记录数，并列出各自最常见的 target gene。不要只给概念解释。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "compare_count_between_scopes",
+          "value_distribution"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "compare_count_tool_used",
+          "multi_tool_multitask"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P1",
+        "failure_focus": "If the planner emits one coarse task for everything, the compare subtask is not isolated and the count comparison becomes opaque.",
+        "what_to_check": [
+          "concept explanation should not become a database task",
+          "compare count should stay scoped to the two RNA types",
+          "the count comparison should remain separate from the explanation sentence"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-001",
+      "group": "multitask",
+      "question": "For Plutella xylostella, tell me record count, top target genes, and numeric effect evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "count_records",
+          "top_values",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "multi_task_created",
+          "multi_task_dependency",
+          "multi_tool_multitask"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P1",
+        "failure_focus": "If the planner collapses this into a single vague task, the review can no longer tell which sub-answer failed.",
+        "what_to_check": [
+          "count, ranking, and effect should be separate user-answerable tasks",
+          "the tasks should share the same species scope",
+          "the effect task should not reuse the ranking task as its only evidence"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-002",
+      "group": "multitask",
+      "question": "Compare Plutella xylostella and Tuta absoluta by record count, RNA type distribution, and effect evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "compare_count_between_scopes",
+          "compare_distribution_between_scopes",
+          "effect_numeric_extract"
+        ],
+        "assertions": [
+          "multi_task_created",
+          "multi_tool_multitask",
+          "compare_count_tool_used",
+          "compare_distribution_tool_used"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P2",
+        "failure_focus": "If the species scopes are merged or one species disappears from a subtask, the decomposition is wrong even if the final prose looks fluent.",
+        "what_to_check": [
+          "each species should keep its own scope",
+          "count and distribution should not share a lossy merged filter",
+          "effect evidence should remain traceable back to one of the two species"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-003",
+      "group": "multitask",
+      "question": "Find top pests first, then for the top pest show target gene distribution.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "top_values",
+          "value_distribution"
+        ],
+        "assertions": [
+          "multi_task_dependency",
+          "value_from_evidence_for_followup_scope",
+          "multi_task_created"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P2",
+        "failure_focus": "If the follow-up scope is hand-copied instead of grounded from prior evidence, the dependency chain is broken.",
+        "what_to_check": [
+          "the top pest must come from evidence, not a retyped guess",
+          "the follow-up task should consume value_from_evidence",
+          "the second task should wait for the first task result"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-004",
+      "group": "multitask",
+      "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "count_records",
+          "top_values"
+        ],
+        "assertions": [
+          "natural_language_value_requires_search",
+          "multi_task_created",
+          "multi_task_dependency"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P1",
+        "failure_focus": "If the canonicalization is split into its own execution-only task, or skipped entirely, the user-facing task tree is wrong.",
+        "what_to_check": [
+          "beet armyworm should be normalized before downstream tasks",
+          "count and top genes should stay in separate tasks",
+          "the canonical value should feed the downstream scopes"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-005",
+      "group": "multitask",
+      "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "value_distribution",
+          "top_values"
+        ],
+        "assertions": [
+          "multi_task_created",
+          "multi_task_dependency",
+          "multi_tool_multitask"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P1",
+        "failure_focus": "If the planner does not create one task per RNA type bucket, the breakdown cannot be reviewed by subtype.",
+        "what_to_check": [
+          "RNA type distribution should precede per-type gene ranking",
+          "the per-type gene ranking should keep a dependency on the distribution result",
+          "the structure should not flatten into one generic ranking task"
+        ]
+      }
+    }
+  ]
+}

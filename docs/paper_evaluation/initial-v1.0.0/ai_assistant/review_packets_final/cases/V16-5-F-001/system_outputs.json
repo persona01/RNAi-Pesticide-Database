@@ -1,0 +1,95 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The available database evidence is insufficient for a fully supported answer.",
+      "terminal": "insufficient",
+      "evidence": [
+        {
+          "id": "session:v16-V16-5-F-001:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "empty",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "diamondback moth"
+          },
+          "summary": "entity_value_search returned 0 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "diamondback moth",
+            "candidates": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T2",
+            "tool_call_id": "TI1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 13.31
+        },
+        {
+          "id": "session:v16-V16-5-F-001:e2",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "top_values",
+          "source_params": {
+            "limit": 10,
+            "field_concept": "target_gene",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-5-F-001:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                },
+                "value_origin": "session:v16-V16-5-F-001:e1"
+              }
+            ]
+          },
+          "summary": "top_values rejected by gate: dependency_empty_result",
+          "facts": {
+            "offending_path": "params.value_from",
+            "diagnostics": {
+              "depends_on_evidence_id": "session:v16-V16-5-F-001:e1",
+              "dependency_state": "empty"
+            }
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "T2",
+            "tool_call_id": "TI2",
+            "source_evidence_ids": []
+          },
+          "reason_code": "dependency_empty_result",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 8892.17
+    },
+    "no_tool": {
+      "answer": "I cannot access the project database or any specific records, so I cannot retrieve or verify which target genes are most common in diamondback moth (Plutella xylostella) records for this RNAi benchmark.\n\nFrom general scientific knowledge, common RNAi target genes studied in diamondback moth include those involved in essential physiological processes such as chitin synthesis (e.g., *CHS*), ecdysone signaling (e.g., *EcR*, *USP*), detoxification (e.g., cytochrome P450s, GSTs), and ion transport (e.g., *v-ATPase*). However, the actual distribution of target genes in the benchmark database is not something I can determine without access.",
+      "latency_ms": 4834
+    }
+  }
+}

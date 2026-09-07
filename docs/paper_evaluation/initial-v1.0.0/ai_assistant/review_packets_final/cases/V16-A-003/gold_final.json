@@ -1,0 +1,45 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-A-003",
+  "category": "concept",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "HIGS（host-induced gene silencing，宿主诱导基因沉默）是让宿主植物产生与害虫或病原体某个基因互补的双链RNA。取食植物或感染植物时，目标生物摄入这些RNA，自己的RNAi机制据此识别并降解目标mRNA，使该基因表达降低，从而影响其生长、生存或致病能力；通常改变的是基因表达，而不是目标生物的DNA序列。",
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Must expand HIGS as host-induced gene silencing.",
+    "Must state that the host, commonly a transgenic plant, produces target-matching RNA/dsRNA.",
+    "Must state that the pest or pathogen acquires the RNA through feeding or host interaction.",
+    "Must connect sequence-specific RNAi to reduced target mRNA or gene expression.",
+    "Must distinguish gene knockdown from editing the target organism's genome.",
+    "May mention downstream effects on growth, survival, reproduction, or pathogenicity without promising a universal outcome."
+  ],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "basis": "scientific_rubric",
+      "detail": "General RNAi/HIGS mechanism: host-produced sequence-matched dsRNA is taken up by a pest or pathogen and triggers sequence-specific post-transcriptional silencing."
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Concept-only gold; no database records were queried for the answer."
+  ]
+}

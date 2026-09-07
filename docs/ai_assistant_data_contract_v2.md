@@ -9,20 +9,32 @@ The active assistant runtime is V16. Public SSE response models remain in `backe
 - The public endpoint is `/api/ai/chat/stream`.
 - `backend/services/ai_service.py` is the only backend assistant orchestrator used by the route.
 - Database-answer requests run through `EvidenceWorkflowV16`.
-- Planner output is validated as canonical V16 intent shape before compilation.
-- Compiler receives only validated canonical intents.
-- Judge decides task coverage and owns partial retry feedback.
+- Planner states each user-visible task once; Compiler is the sole execution preflight validator.
+- Deterministic requirement evaluation decides structural coverage; the LLM Judge checks semantic task, field, scope, and contradiction alignment.
+- The LLM Judge is enabled by default.
+- Judge decisions do not mutate execution evidence; one `EvidenceUse` records final use.
+- Accepted partial evidence remains usable with explicit limitations.
 - SSE output ends with exactly one terminal `result` or `error` payload.
 - Legacy V14/V15 plan contracts and runners are not part of the active contract.
+
+## Internal Contracts
+
+- `ToolSpec.argument_slots` and `ToolSpec.field_slots` define executable tool parameters; `AnswerRequirement` is the sole user-semantic field, scope, source, and operation contract.
+- Catalog prompt data is compact and opaque; Compiler validates against the live Catalog.
+- Planner references use `value_from={tool_intent_id|evidence_id, output}`. Executor-only `value_from_evidence`, `value_origin`, and physical paths are not part of the Planner schema.
+- Task needs contain only user-visible `answer_requirements`.
+- Grounding is an execution dependency, never an answer sufficiency requirement.
+- Execution facts are immutable; final evidence use has one role and one disposition.
+- Composer only summarizes the accepted immutable evidence packet. Validation is read-only and does not remove or rewrite Composer output; there is no second LLM repair pass.
+- Pagination carries `returned_count`, `total_count`, `offset`, `projection_truncated`, and `page_truncated`; an out-of-range page is not a database-empty result.
 
 ## Commands
 
 ```text
-python backend/scripts/generate_ai_contract_schemas.py
-python backend/scripts/generate_ai_contract_schemas.py --check
-python -m unittest backend.tests.test_evidence_workflow_v16_smoke backend.tests.test_run_ai_assistant_evidence_v16_runner backend.tests.test_deepseek_http_client
-python backend/scripts/run_ai_assistant_evidence_v16.py --help
-python backend/scripts/run_ai_assistant_evidence_v16_smoke.py --help
+python test/scripts/generate_ai_contract_schemas.py
+python test/scripts/generate_ai_contract_schemas.py --check
+python -m unittest discover -s test/tests -p "test_*.py"
+python test/scripts/run_ai_assistant_evidence_v16.py --help
 pnpm test
 pnpm lint
 pnpm build

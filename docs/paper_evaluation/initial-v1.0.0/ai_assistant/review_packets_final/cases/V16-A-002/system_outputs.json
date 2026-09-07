@@ -1,0 +1,43 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The available database evidence is insufficient for a fully supported answer.",
+      "terminal": "insufficient",
+      "evidence": [
+        {
+          "id": "session:v16-V16-A-002:e1",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "planner",
+          "source_params": {},
+          "summary": "planner rejected before execution: premature_clarification",
+          "facts": {
+            "offending_path": "clarification",
+            "diagnostics": {
+              "question": "I cannot answer this question without querying the database, which you have instructed me not to do. LC50 is a standard toxicology term, but in the context of R"
+            },
+            "tool_intent_id": "session:v16-V16-A-002:e1"
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "session:v16-V16-A-002:e1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "premature_clarification",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 8545.49
+    },
+    "no_tool": {
+      "answer": "In RNAi pesticide studies, **LC50** stands for **Lethal Concentration 50%**. It is the concentration of the double-stranded RNA (dsRNA) active ingredient that kills 50% of a target pest population under specified conditions (e.g., time, exposure route). LC50 is a standard metric used to compare the potency of different RNAi‑based pesticides: a lower LC50 value indicates higher toxicity or efficacy against the pest.",
+      "latency_ms": 3947
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-B-019",
+  "category": "normalization",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "3 records",
+  "record_ids": [
+    "others|4576|RNAI_OTHERS_04576",
+    "others|4577|RNAI_OTHERS_04577",
+    "others|4578|RNAI_OTHERS_04578"
+  ],
+  "count": 3,
+  "ranking": [],
+  "concept_criteria": [],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": true,
+    "count": true,
+    "ranking": false,
+    "concept": false,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "record_id": "others|4576|RNAI_OTHERS_04576",
+      "source_table": "others",
+      "row_id": 4576,
+      "ID": "RNAI_OTHERS_04576",
+      "target_pest": "Plutella xylostella",
+      "target_gene": "PxJHE"
+    },
+    {
+      "record_id": "others|4577|RNAI_OTHERS_04577",
+      "source_table": "others",
+      "row_id": 4577,
+      "ID": "RNAI_OTHERS_04577",
+      "target_pest": "Plutella xylostella",
+      "target_gene": "PxJHE"
+    },
+    {
+      "record_id": "others|4578|RNAI_OTHERS_04578",
+      "source_table": "others",
+      "row_id": 4578,
+      "ID": "RNAI_OTHERS_04578",
+      "target_pest": "Plutella xylostella",
+      "target_gene": "PxJHE"
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Matching policy: Target Gene is matched by case-insensitive alphanumeric equality to PxJHE; punctuation/case variants would match, but JHE, JHEH, and PxJHEH do not.",
+    "Denominator: all 7,477 union rows keyed by source_table|row_id|ID; 3 matched, all in others. No deduplication beyond the composite key."
+  ]
+}
+

@@ -1,0 +1,162 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 10,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 49,
+  "scored_gold_fact_count": 49,
+  "content_counts": {
+    "tp": 46,
+    "fp_unsupported": 16,
+    "fn": 3,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.7419354838709677,
+    "recall": 0.9387755102040817,
+    "f1": 0.828828828828829
+  },
+  "projection_eligibility": {
+    "count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_public_rows": [],
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 5,
+  "semantic_match_override_count": 10,
+  "non_penalizing_diagnostic_count": 1,
+  "remaining_missing_gold_fact_ids": [
+    "p10_g020",
+    "p10_g021",
+    "p10_g025"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "issue_id": "p10_u001",
+      "projection_id": "projection_d0284700552b5f35616c",
+      "public_field": "dosage",
+      "public_value": "400 ng/µl",
+      "reason": "Unsupported naked-Hsp20 dosage expression: the paper supports 400 ng naked-target feeding or 40 µg/ml enhancement-context dosing, not 400 ng/µl here."
+    },
+    {
+      "issue_id": "p10_u002",
+      "projection_id": "projection_c0bd2798f3f3958549d8",
+      "public_field": "dosage",
+      "public_value": "400 ng/µl",
+      "reason": "Unsupported naked-Hsp40 dosage expression: the paper does not support 400 ng/µl for this baseline record."
+    },
+    {
+      "issue_id": "p10_u003",
+      "projection_id": "projection_8c2a6542146d8cda8562",
+      "public_field": "dosage",
+      "public_value": "400 ng/µl",
+      "reason": "Unsupported naked-Hsp70 dosage expression: the paper does not support 400 ng/µl for this baseline record."
+    },
+    {
+      "issue_id": "p10_u004",
+      "projection_id": "projection_398f33a347eab2f8e4f1",
+      "public_field": "dosage",
+      "public_value": "400 ng/µl",
+      "reason": "Unsupported naked-k-1 dosage expression: the paper does not support 400 ng/µl for this baseline record."
+    },
+    {
+      "issue_id": "p10_u005",
+      "projection_id": "projection_1e9512d6d0a712d74b80",
+      "public_field": "dosage",
+      "public_value": "400 ng/µl",
+      "reason": "Unsupported naked-CYCP dosage expression: the paper does not support 400 ng/µl for this baseline record."
+    },
+    {
+      "issue_id": "p10_u006",
+      "projection_id": "projection_0a16a756b254b388f6da",
+      "public_field": "phenotypic_result",
+      "public_value": "0.039 spots/mm²; 123 nl/min per whitefly",
+      "reason": "Partly unsupported composite result: 0.039 spots/mm² is the combo-treatment spot count, but 123 nl/min belongs to dsAQP alone, not AQP + dsRNase."
+    },
+    {
+      "issue_id": "p10_u007",
+      "projection_id": "projection_77cd17e28ee5eb6e30de",
+      "public_field": "phenotypic_result",
+      "public_value": "0.03 spots/mm²; 86 nl/min per whitefly",
+      "reason": "Partly unsupported composite result: 0.03 spots/mm² is the combo-treatment spot count, but 86 nl/min belongs to dsCAL alone, not CAL + dsRNase."
+    },
+    {
+      "issue_id": "p10_u008",
+      "projection_id": "projection_039bcdcd743e371fb111",
+      "public_field": "phenotypic_result",
+      "public_value": "LD50 1062.1 ng; LD90 10834 ng",
+      "reason": "Unsupported owner binding: the paper reports these dose-mortality values for dsSNF7, not for the SNF7 + dsRNase co-treatment."
+    },
+    {
+      "issue_id": "p10_u009",
+      "projection_id": "projection_814da031d1abcb9b69e8",
+      "public_field": "phenotypic_result",
+      "public_value": "LD50/LD90 assessed; not reported for this combination",
+      "reason": "Unsupported meta-assertion: the paper reports stronger IAP knockdown for the co-treatment, not an assessed-but-unreported LD50/LD90 result."
+    },
+    {
+      "issue_id": "p10_u010",
+      "projection_id": "projection_d0284700552b5f35616c",
+      "public_field": "phenotypic_result",
+      "public_value": "1.2-fold higher transmission; not statistically different from control",
+      "reason": "Unsupported result binding: 1.2-fold is the source virus-titer increase for Hsp20, not the transmission increase."
+    },
+    {
+      "issue_id": "p10_u011",
+      "projection_id": "projection_45dac3f45f2e605504e8",
+      "public_field": "phenotypic_result",
+      "public_value": "transmission 1.2-fold higher; not statistically different from control",
+      "reason": "Unsupported result binding: 1.2-fold is the source virus-titer increase for Hsp20, not the transmission increase."
+    },
+    {
+      "issue_id": "p10_u012",
+      "projection_id": "projection_c0bd2798f3f3958549d8",
+      "public_field": "phenotypic_result",
+      "public_value": "1.5-fold higher transmission; not statistically different from control",
+      "reason": "Unsupported result binding: 1.5-fold is the source virus-titer increase for Hsp40, not the transmission increase."
+    },
+    {
+      "issue_id": "p10_u013",
+      "projection_id": "projection_692ac884f4a29d0cd63b",
+      "public_field": "phenotypic_result",
+      "public_value": "1.5-fold higher transmission; not statistically different from control",
+      "reason": "Unsupported result binding: 1.5-fold is the source virus-titer increase for Hsp40, not the transmission increase."
+    },
+    {
+      "issue_id": "p10_u014",
+      "projection_id": "projection_f3b94f330eb7ff643fd7",
+      "public_field": "phenotypic_result",
+      "public_value": "1.5-fold higher transmission; not statistically different from control",
+      "reason": "Unsupported result binding: 1.5-fold is the source virus-titer increase for Hsp40, not the transmission increase."
+    },
+    {
+      "issue_id": "p10_u015",
+      "projection_id": "projection_bc0788c331bb588d1b18",
+      "public_field": "phenotypic_result",
+      "public_value": "LD50/LD90 assessed; not reported for CQD treatment",
+      "reason": "Unsupported meta-assertion: the paper reports CQD-IAP knockdown, not an assessed-but-unreported LD50/LD90 CQD result."
+    },
+    {
+      "issue_id": "p10_u016",
+      "projection_id": "projection_80df4eb39a93368380ff",
+      "public_field": "phenotypic_result",
+      "public_value": "LD50/LD90 assessed; not reported for this combination",
+      "reason": "Unsupported meta-assertion: the paper reports stronger dual-CQD IAP knockdown, not an assessed-but-unreported LD50/LD90 result."
+    }
+  ],
+  "limits": [
+    "One frozen paper-10 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

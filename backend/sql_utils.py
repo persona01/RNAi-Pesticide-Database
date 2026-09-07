@@ -88,9 +88,22 @@ def build_filter_clause(all_columns: Sequence[str], filters, row_id_column: str 
     return ' AND '.join(f'({clause})' for clause in clauses), params
 
 
-def build_order_clause(all_columns: Sequence[str], sort_by: str, sort_order: str = 'ASC', row_id_column: str = 'row_id'):
+def build_order_clause(
+    all_columns: Sequence[str],
+    sort_by: str,
+    sort_order: str = 'ASC',
+    row_id_column: str = 'row_id',
+    table_name: str = '',
+):
     normalized_order = 'DESC' if str(sort_order).upper() == 'DESC' else 'ASC'
     if sort_by and sort_by in all_columns:
+        if table_name == 'migs' and sort_by == 'ID':
+            id_expr = _text_expr(sort_by)
+            numeric_suffix_expr = f"NULLIF(substring({id_expr} from '[0-9]+$'), '')::integer"
+            return (
+                f'ORDER BY {numeric_suffix_expr} {normalized_order} NULLS LAST, '
+                f'LOWER({id_expr}) {normalized_order}, {quote_identifier(row_id_column)} ASC'
+            )
         return f'ORDER BY LOWER({_text_expr(sort_by)}) {normalized_order}, {quote_identifier(row_id_column)} ASC'
     return f'ORDER BY {quote_identifier(row_id_column)} ASC'
 

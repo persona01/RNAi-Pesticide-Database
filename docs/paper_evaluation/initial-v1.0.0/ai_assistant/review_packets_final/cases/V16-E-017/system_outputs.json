@@ -1,0 +1,163 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "For the canonical gene Pxwhite, there are 2 RNAi records. The knockdown_efficiency distribution shows both records have 'High' efficiency (100% share).",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-E-017:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "gene_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_gene",
+            "query": "Pxwhite"
+          },
+          "summary": "gene_value_search returned 1 evidence item(s). Role copy: binding_evidence.",
+          "facts": {
+            "field_concept": "target_gene",
+            "query": "Pxwhite",
+            "candidates": [
+              {
+                "value": "Pxwhite",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Pxwhite",
+                "field_concept": "target_gene",
+                "count": 2
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t2",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 9.33
+        },
+        {
+          "id": "session:v16-V16-E-017:e1:answer",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "gene_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_gene",
+            "query": "Pxwhite"
+          },
+          "summary": "gene_value_search returned 1 evidence item(s). Role copy: answer_evidence.",
+          "facts": {
+            "field_concept": "target_gene",
+            "query": "Pxwhite",
+            "candidates": [
+              {
+                "value": "Pxwhite",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Pxwhite",
+                "field_concept": "target_gene",
+                "count": 2
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t2",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 9.33
+        },
+        {
+          "id": "session:v16-V16-E-017:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "value_distribution",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_gene",
+                "operator": "eq",
+                "value": "Pxwhite",
+                "value_origin": "session:v16-V16-E-017:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-E-017:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 10,
+            "field_concept": "knockdown_efficiency"
+          },
+          "summary": "value_distribution returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "knockdown_efficiency",
+            "distribution_items": [
+              {
+                "value": "High",
+                "count": 2,
+                "share": 1.0
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t2",
+            "tool_call_id": "ti2",
+            "source_evidence_ids": [
+              "session:v16-V16-E-017:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 6.26
+        }
+      ],
+      "latency_ms": 32685.72
+    },
+    "no_tool": {
+      "answer": "I understand you are asking about RNAi experiments targeting the canonical gene *Pxwhite*, presumably in *Plutella xylostella* (diamondback moth), where “Px” is the species abbreviation. While I can explain **general RNAi context** for such a gene, I cannot retrieve or verify specific numbers (e.g., knockdown efficiency percentages, sample sizes, statistical results) from any database or project record, as I have no access to those systems.\n\n## General RNAi context for a “white” ortholog\n- The *white* gene encodes an ABC transporter involved in pigment precursor transport; in many insects, its silencing leads to **visible eye‑color changes** (often from dark to white/pale).  \n- In RNAi screens, *white* is frequently used as a positive control or a visual marker because the phenotype is easy to score.  \n- Typical RNAi delivery methods include **injection of dsRNA** (e.g., into larvae or adults) or **feeding**. Knockdown is validated by qPCR and/or phenotypic observation.  \n- Knockdown efficiency depends on dsRNA concentration, target region, life stage, and duration. For many insect *white* orthologs, strong silencing (>70% mRNA reduction) is achievable and correlates with a clear eye‑color phenotype.\n\n## What I cannot provide\n- **Actual numerical values** from a specific dataset (e.g., “85% knockdown in 3rd instar larvae with 500 ng/μL dsRNA, n=30”).  \n- **Context such as** the exact experiment ID, control groups, batch numbers, or replicate counts from a project database.  \n- **Any claim** that these numbers exist in a particular record (nor would I fabricate them).\n\nIf you have access to the relevant database (e.g., a private or public RNAi screening repository), you would look for fields like “phenotype severity”, “expression fold change”, “p‑value”, and “method details” for the *Pxwhite* entry.  \n\nWould you like me to elaborate on the molecular mechanism or typical experimental design for *white* RNAi instead?",
+      "latency_ms": 10111
+    }
+  }
+}

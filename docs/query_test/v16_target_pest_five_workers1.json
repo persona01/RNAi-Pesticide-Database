@@ -1,0 +1,3699 @@
+{
+  "contract": "ai-assistant-v16-evidence-report",
+  "generated_at": "2026-06-16T22:27:58+0800",
+  "summary": {
+    "total": 10,
+    "accuracy_total": 10,
+    "capacity_failures": 0,
+    "test_layer_excluded": 0,
+    "passed": 3,
+    "failed": 7,
+    "pass_rate": 0.3,
+    "by_group": {
+      "multitask": {
+        "total": 5,
+        "passed": 2,
+        "failed": 3
+      },
+      "mixed": {
+        "total": 5,
+        "passed": 1,
+        "failed": 4
+      }
+    },
+    "failure_categories": {
+      "llm_failure": 4,
+      "tool_selection_failure": 3
+    }
+  },
+  "results": [
+    {
+      "id": "V16-MT-005",
+      "run_key": "V16-MT-005",
+      "group": "multitask",
+      "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+      "turns": null,
+      "ok": false,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_any_present": false,
+        "common_forbidden_tools_absent": true,
+        "multi_task_created": true,
+        "multi_task_dependency": true,
+        "multi_tool_multitask": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "field_pair_counts"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "field_pair_counts"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "field_pair_counts"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "field_pair_counts"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "field_pair_counts"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "field_pair_counts"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 69002.36,
+            "route_ms": 0.1,
+            "planner_ms": 25172.97,
+            "gate_ms": 38.5,
+            "tool_ms": 163.85,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 5569.38,
+            "total_ms": 46769.25,
+            "planner_input_chars": 801,
+            "judge_input_chars": 0,
+            "composer_input_chars": 3825,
+            "planner_input_est_tokens": 200,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 956,
+            "catalog_input_chars": 3856,
+            "evidence_input_chars": 3237,
+            "session_input_chars": 272,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 49291.76,
+            "llm_input_chars": 21089,
+            "llm_output_chars": 3597
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "06810adb-a19b-487b-8dd4-131ab8cee2cd",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "medium",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "06810adb-a19b-487b-8dd4-131ab8cee2cd",
+                "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                    "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua.",
+                    "depends_on": []
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "i1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua"
+                    }
+                  },
+                  {
+                    "id": "i2",
+                    "task_id": "t1",
+                    "tool": "field_pair_counts",
+                    "params": {
+                      "limit": 100,
+                      "field_concepts": [
+                        "rna_type",
+                        "target_gene"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-MT-005:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-MT-005:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua"
+                    },
+                    "summary": "entity_value_search returned 12 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "database_distinct_value+entity_index",
+                          "matched_alias": "Spodoptera exigua",
+                          "field_concept": "target_pest",
+                          "count": 178
+                        },
+                        {
+                          "value": "Spodoptera litura",
+                          "confidence": 0.7,
+                          "source": "entity_index",
+                          "matched_alias": "Spodoptera litura",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera frugiperda",
+                          "confidence": 0.5816,
+                          "source": "entity_index",
+                          "matched_alias": "Spodoptera frugiperda",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera littoralis",
+                          "confidence": 0.5816,
+                          "source": "entity_index",
+                          "matched_alias": "Spodoptera littoralis",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Lepidoptera, Hemiptera",
+                          "confidence": 0.5368,
+                          "source": "entity_index",
+                          "matched_alias": "Lepidoptera, Hemiptera",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Psocoptera",
+                          "confidence": 0.5037,
+                          "source": "entity_index",
+                          "matched_alias": "Psocoptera",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Lepidoptera",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Lepidoptera",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Isoptera",
+                          "confidence": 0.476,
+                          "source": "entity_index",
+                          "matched_alias": "Isoptera",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Sitobion avenae",
+                          "confidence": 0.4636,
+                          "source": "entity_index",
+                          "matched_alias": "Pulgão da espiga",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Aphis citricidus",
+                          "confidence": 0.4595,
+                          "source": "entity_index",
+                          "matched_alias": "Toxoptera citricidus",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Toxoptera citricidus",
+                          "confidence": 0.4595,
+                          "source": "entity_index",
+                          "matched_alias": "Toxoptera citricidus",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Homoptera",
+                          "confidence": 0.4577,
+                          "source": "entity_index",
+                          "matched_alias": "Homoptera",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "i1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 156.81
+                  },
+                  {
+                    "id": "session:v16-V16-MT-005:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "field_pair_counts",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": "session:v16-V16-MT-005:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 100,
+                      "field_concepts": [
+                        "rna_type",
+                        "target_gene"
+                      ]
+                    },
+                    "summary": "field_pair_counts returned 100 evidence item(s).",
+                    "facts": {
+                      "pairs": [
+                        {
+                          "left": "dsRNA",
+                          "right": "SeCHY2",
+                          "count": 4
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeTH",
+                          "count": 4
+                        },
+                        {
+                          "left": "miRNA",
+                          "right": "EcR",
+                          "count": 4
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase1+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase1/2/3/4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase2+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase3+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "V-ATPase-A",
+                          "count": 3
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CHY2",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Chi-h",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Chitin synthase A",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "EcR",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Glutaredoxin 1",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Hsp70",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "PGDS",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeCad1b",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SePGRP-LB",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase1",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase2",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase3",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeRNase4",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Secretory phospholipase A2",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeiPLA2B",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "bSe1",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "chitin synthase B (ChSB)",
+                          "count": 2
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "integrin β1 subunit (SeINT)",
+                          "count": 2
+                        },
+                        {
+                          "left": "miRNA",
+                          "right": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                          "count": 2
+                        },
+                        {
+                          "left": "N/A",
+                          "right": "iap3",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "3h-31",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "4-HB-CoAT",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "ABCC2, ABCC3",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Ace1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Ace2",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidase N1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidase N2",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidase N3",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidase N4",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidase N5",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidase N6",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidases N (Seapn1)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidases N (Seapn2)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidases N (Seapn3)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidases N (Seapn4)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidases N (Seapn5)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aminopeptidases N (Seapn6)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "ApoD3",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Aquaporin",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Broad-Complex 1 (SeBRC1)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CHS-B",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CPG316",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CPG4855",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CPG860",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP6AB14",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP6AB14, CYP9A98",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP6AE10",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP9A10",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP9A105",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP9A21v3",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP9A9",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "CYP9A98",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Cad1b",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "ChSB",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Chitin deacetylase 6",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Chitin deacetylase 7",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Chitin deacetylase 8",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Chitin deacetylase 9",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Cytochrome P450 monooxygenase (CYP)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Dicer1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Fox",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Gα(12)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Gα(f)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Gα(o)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Gα(q)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Gα(s)",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "HTF",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Hemolin",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Hex",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "MEKK4",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "MKK6",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Met1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Met2",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "NOX",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "NPF",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Nrf2",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "RISP",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Rack",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Ras",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Repat33",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SP1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Se-sPLA2",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeCHS-A",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeGK1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeGPDH1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeNOS",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SePBANR",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeTre-1",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "SeTre-2",
+                          "count": 1
+                        },
+                        {
+                          "left": "dsRNA",
+                          "right": "Sehsp70",
+                          "count": 1
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "i2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-MT-005:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 6.96
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-005:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The common RNA types for Spodoptera exigua, based on the provided evidence, are dsRNA and miRNA. For dsRNA, the most common target genes are SeCHY2 and SeTH (each with 4 occurrences). For miRNA, the most common target gene is EcR (4 occurrences).",
+                  "claims": [
+                    {
+                      "claim": "dsRNA target genes SeCHY2 and SeTH each appear 4 times, tied as most common.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-005:e2"
+                      ]
+                    },
+                    {
+                      "claim": "miRNA target gene EcR appears 4 times, the most common.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-005:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "medium",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "What are the most common target genes for dsRNA across all pests?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-MT-005:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                          "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "i1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Spodoptera exigua"
+                          }
+                        },
+                        {
+                          "id": "i2",
+                          "task_id": "t1",
+                          "tool": "field_pair_counts",
+                          "argument_intent": {
+                            "field_concepts": [
+                              "rna_type",
+                              "target_gene"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "i1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 100
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                          "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "i1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Spodoptera exigua"
+                          }
+                        },
+                        {
+                          "id": "i2",
+                          "task_id": "t1",
+                          "tool": "field_pair_counts",
+                          "argument_intent": {
+                            "field_concepts": [
+                              "rna_type",
+                              "target_gene"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "i1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 100
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "tool_intents": [
+                      {
+                        "id": "i1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "Spodoptera exigua"
+                        }
+                      },
+                      {
+                        "id": "i2",
+                        "task_id": "t1",
+                        "tool": "field_pair_counts",
+                        "argument_intent": {
+                          "field_concepts": [
+                            "rna_type",
+                            "target_gene"
+                          ],
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "i1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ],
+                          "limit": 100
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "i1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "field_concept": "target_pest",
+                          "query": "Spodoptera exigua"
+                        }
+                      },
+                      {
+                        "id": "i2",
+                        "task_id": "t1",
+                        "tool": "field_pair_counts",
+                        "params": {
+                          "limit": 100,
+                          "field_concepts": [
+                            "rna_type",
+                            "target_gene"
+                          ],
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-MT-005:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-MT-005:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "i1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "i1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "field_concept": "target_pest",
+                            "query": "Spodoptera exigua"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "i2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "i2",
+                          "task_id": "t1",
+                          "tool": "field_pair_counts",
+                          "params": {
+                            "limit": 100,
+                            "field_concepts": [
+                              "rna_type",
+                              "target_gene"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-MT-005:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-MT-005:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "i1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "i1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "target_pest",
+                            "query": "Spodoptera exigua"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "i2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "i2",
+                          "task_id": "t1",
+                          "tool": "field_pair_counts",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-MT-005:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-MT-005:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 100,
+                            "field_concepts": [
+                              "rna_type",
+                              "target_gene"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-MT-005:e1",
+                      "session:v16-V16-MT-005:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "t1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-MT-005:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 25172.97,
+                    "tool_ms": 163.85,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 801,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.1,
+                  "planner_ms": 25172.97,
+                  "gate_ms": 38.5,
+                  "tool_ms": 163.85,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 5569.38,
+                  "total_ms": 46769.25,
+                  "planner_input_chars": 801,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 3825,
+                  "planner_input_est_tokens": 200,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 956,
+                  "catalog_input_chars": 3856,
+                  "evidence_input_chars": 3237,
+                  "session_input_chars": 272,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 49291.76,
+                  "llm_input_chars": 21089,
+                  "llm_output_chars": 3597
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-MT-005",
+                  "next_evidence_number": 3,
+                  "last_question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                      "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-MT-005:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "field_pair_counts",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": "session:v16-V16-MT-005:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 100,
+                        "field_concepts": [
+                          "rna_type",
+                          "target_gene"
+                        ]
+                      },
+                      "summary": "field_pair_counts returned 100 evidence item(s).",
+                      "facts": {
+                        "pairs": [
+                          {
+                            "left": "dsRNA",
+                            "right": "SeCHY2",
+                            "count": 4
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeTH",
+                            "count": 4
+                          },
+                          {
+                            "left": "miRNA",
+                            "right": "EcR",
+                            "count": 4
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase1+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase1/2/3/4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase2+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase3+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "V-ATPase-A",
+                            "count": 3
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CHY2",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Chi-h",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Chitin synthase A",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "EcR",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Glutaredoxin 1",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Hsp70",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "PGDS",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeCad1b",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SePGRP-LB",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase1",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase2",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase3",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeRNase4",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Secretory phospholipase A2",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeiPLA2B",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "bSe1",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "chitin synthase B (ChSB)",
+                            "count": 2
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "integrin β1 subunit (SeINT)",
+                            "count": 2
+                          },
+                          {
+                            "left": "miRNA",
+                            "right": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                            "count": 2
+                          },
+                          {
+                            "left": "N/A",
+                            "right": "iap3",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "3h-31",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "4-HB-CoAT",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "ABCC2, ABCC3",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Ace1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Ace2",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidase N1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidase N2",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidase N3",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidase N4",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidase N5",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidase N6",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidases N (Seapn1)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidases N (Seapn2)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidases N (Seapn3)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidases N (Seapn4)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidases N (Seapn5)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aminopeptidases N (Seapn6)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "ApoD3",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Aquaporin",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Broad-Complex 1 (SeBRC1)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CHS-B",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CPG316",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CPG4855",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CPG860",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP6AB14",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP6AB14, CYP9A98",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP6AE10",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP9A10",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP9A105",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP9A21v3",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP9A9",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "CYP9A98",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Cad1b",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "ChSB",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Chitin deacetylase 6",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Chitin deacetylase 7",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Chitin deacetylase 8",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Chitin deacetylase 9",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Cytochrome P450 monooxygenase (CYP)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Dicer1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Fox",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Gα(12)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Gα(f)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Gα(o)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Gα(q)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Gα(s)",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "HTF",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Hemolin",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Hex",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "MEKK4",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "MKK6",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Met1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Met2",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "NOX",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "NPF",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Nrf2",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "RISP",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Rack",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Ras",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Repat33",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SP1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Se-sPLA2",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeCHS-A",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeGK1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeGPDH1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeNOS",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SePBANR",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeTre-1",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "SeTre-2",
+                            "count": 1
+                          },
+                          {
+                            "left": "dsRNA",
+                            "right": "Sehsp70",
+                            "count": 1
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "t1",
+                        "tool_call_id": "i2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-MT-005:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 6.96
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "dsRNA target genes SeCHY2 and SeTH each appear 4 times, tied as most common.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-005:e2"
+                      ]
+                    },
+                    {
+                      "claim": "miRNA target gene EcR appears 4 times, the most common.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-005:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "What are the most common target genes for dsRNA across all pests?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene."
+                ],
+                "reason": "planner_route_resolution:The request asks for specific database facts (RNA types and target genes) for a given species, which can be answered using database evidence tools.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "evidence",
+                  "answer_parts": [],
+                  "evidence_parts": [
+                    "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene."
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "The request asks for specific database facts (RNA types and target genes) for a given species, which can be answered using database evidence tools."
+                },
+                "raw": {
+                  "resolved_route": "evidence",
+                  "answer_parts": [],
+                  "evidence_parts": [
+                    "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene."
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "The request asks for specific database facts (RNA types and target genes) for a given species, which can be answered using database evidence tools."
+                }
+              }
+            },
+            "kind": "answer",
+            "content": "The common RNA types for Spodoptera exigua, based on the provided evidence, are dsRNA and miRNA. For dsRNA, the most common target genes are SeCHY2 and SeTH (each with 4 occurrences). For miRNA, the most common target gene is EcR (4 occurrences).",
+            "markdown": "The common RNA types for Spodoptera exigua, based on the provided evidence, are dsRNA and miRNA. For dsRNA, the most common target genes are SeCHY2 and SeTH (each with 4 occurrences). For miRNA, the most common target gene is EcR (4 occurrences).",
+            "followup_questions": [
+              "What are the most common target genes for dsRNA across all pests?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-MT-005:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Spodoptera exigua",
+                "value": "Spodoptera exigua",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 69002.42,
+        "route_ms": 0.1,
+        "planner_ms": 25172.97,
+        "gate_ms": 38.5,
+        "tool_ms": 163.85,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 5569.38,
+        "total_ms": 46769.25,
+        "planner_input_chars": 801,
+        "judge_input_chars": 0,
+        "composer_input_chars": 3825,
+        "planner_input_est_tokens": 200,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 956,
+        "catalog_input_chars": 3856,
+        "evidence_input_chars": 3237,
+        "session_input_chars": 272,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 49291.76,
+        "llm_input_chars": 21089,
+        "llm_output_chars": 3597
+      },
+      "event_count": 37,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "06810adb-a19b-487b-8dd4-131ab8cee2cd",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "medium",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "06810adb-a19b-487b-8dd4-131ab8cee2cd",
+            "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua.",
+                "depends_on": []
+              }
+            ],
+            "compiled_tool_calls": [
+              {
+                "id": "i1",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "params": {
+                  "field_concept": "target_pest",
+                  "query": "Spodoptera exigua"
+                }
+              },
+              {
+                "id": "i2",
+                "task_id": "t1",
+                "tool": "field_pair_counts",
+                "params": {
+                  "limit": 100,
+                  "field_concepts": [
+                    "rna_type",
+                    "target_gene"
+                  ],
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-MT-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-MT-005:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-MT-005:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_pest",
+                  "query": "Spodoptera exigua"
+                },
+                "summary": "entity_value_search returned 12 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "Spodoptera exigua",
+                  "candidates": [
+                    {
+                      "value": "Spodoptera exigua",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+entity_index",
+                      "matched_alias": "Spodoptera exigua",
+                      "field_concept": "target_pest",
+                      "count": 178
+                    },
+                    {
+                      "value": "Spodoptera litura",
+                      "confidence": 0.7,
+                      "source": "entity_index",
+                      "matched_alias": "Spodoptera litura",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera frugiperda",
+                      "confidence": 0.5816,
+                      "source": "entity_index",
+                      "matched_alias": "Spodoptera frugiperda",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera littoralis",
+                      "confidence": 0.5816,
+                      "source": "entity_index",
+                      "matched_alias": "Spodoptera littoralis",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Lepidoptera, Hemiptera",
+                      "confidence": 0.5368,
+                      "source": "entity_index",
+                      "matched_alias": "Lepidoptera, Hemiptera",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Psocoptera",
+                      "confidence": 0.5037,
+                      "source": "entity_index",
+                      "matched_alias": "Psocoptera",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Lepidoptera",
+                      "confidence": 0.4857,
+                      "source": "entity_index",
+                      "matched_alias": "Lepidoptera",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Isoptera",
+                      "confidence": 0.476,
+                      "source": "entity_index",
+                      "matched_alias": "Isoptera",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Sitobion avenae",
+                      "confidence": 0.4636,
+                      "source": "entity_index",
+                      "matched_alias": "Pulgão da espiga",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Aphis citricidus",
+                      "confidence": 0.4595,
+                      "source": "entity_index",
+                      "matched_alias": "Toxoptera citricidus",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Toxoptera citricidus",
+                      "confidence": 0.4595,
+                      "source": "entity_index",
+                      "matched_alias": "Toxoptera citricidus",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Homoptera",
+                      "confidence": 0.4577,
+                      "source": "entity_index",
+                      "matched_alias": "Homoptera",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "i1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 156.81
+              },
+              {
+                "id": "session:v16-V16-MT-005:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "field_pair_counts",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "session:v16-V16-MT-005:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-MT-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 100,
+                  "field_concepts": [
+                    "rna_type",
+                    "target_gene"
+                  ]
+                },
+                "summary": "field_pair_counts returned 100 evidence item(s).",
+                "facts": {
+                  "pairs": [
+                    {
+                      "left": "dsRNA",
+                      "right": "SeCHY2",
+                      "count": 4
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeTH",
+                      "count": 4
+                    },
+                    {
+                      "left": "miRNA",
+                      "right": "EcR",
+                      "count": 4
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase1+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase1/2/3/4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase2+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase3+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "V-ATPase-A",
+                      "count": 3
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CHY2",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Chi-h",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Chitin synthase A",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "EcR",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Glutaredoxin 1",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Hsp70",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "PGDS",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeCad1b",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SePGRP-LB",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase1",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase2",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase3",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeRNase4",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Secretory phospholipase A2",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeiPLA2B",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "bSe1",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "chitin synthase B (ChSB)",
+                      "count": 2
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "integrin β1 subunit (SeINT)",
+                      "count": 2
+                    },
+                    {
+                      "left": "miRNA",
+                      "right": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "count": 2
+                    },
+                    {
+                      "left": "N/A",
+                      "right": "iap3",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "3h-31",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "4-HB-CoAT",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "ABCC2, ABCC3",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Ace1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Ace2",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidase N1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidase N2",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidase N3",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidase N4",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidase N5",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidase N6",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidases N (Seapn1)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidases N (Seapn2)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidases N (Seapn3)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidases N (Seapn4)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidases N (Seapn5)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aminopeptidases N (Seapn6)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "ApoD3",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Aquaporin",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Broad-Complex 1 (SeBRC1)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CHS-B",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CPG316",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CPG4855",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CPG860",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP6AB14",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP6AB14, CYP9A98",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP6AE10",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP9A10",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP9A105",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP9A21v3",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP9A9",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "CYP9A98",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Cad1b",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "ChSB",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Chitin deacetylase 6",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Chitin deacetylase 7",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Chitin deacetylase 8",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Chitin deacetylase 9",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Cytochrome P450 monooxygenase (CYP)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Dicer1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Fox",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Gα(12)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Gα(f)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Gα(o)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Gα(q)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Gα(s)",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "HTF",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Hemolin",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Hex",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "MEKK4",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "MKK6",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Met1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Met2",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "NOX",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "NPF",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Nrf2",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "RISP",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Rack",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Ras",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Repat33",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SP1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Se-sPLA2",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeCHS-A",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeGK1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeGPDH1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeNOS",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SePBANR",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeTre-1",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "SeTre-2",
+                      "count": 1
+                    },
+                    {
+                      "left": "dsRNA",
+                      "right": "Sehsp70",
+                      "count": 1
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "i2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-MT-005:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 6.96
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-MT-005:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The common RNA types for Spodoptera exigua, based on the provided evidence, are dsRNA and miRNA. For dsRNA, the most common target genes are SeCHY2 and SeTH (each with 4 occurrences). For miRNA, the most common target gene is EcR (4 occurrences).",
+              "claims": [
+                {
+                  "claim": "dsRNA target genes SeCHY2 and SeTH each appear 4 times, tied as most common.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-005:e2"
+                  ]
+                },
+                {
+                  "claim": "miRNA target gene EcR appears 4 times, the most common.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-005:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "medium",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "What are the most common target genes for dsRNA across all pests?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-MT-005:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                      "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "i1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Spodoptera exigua"
+                      }
+                    },
+                    {
+                      "id": "i2",
+                      "task_id": "t1",
+                      "tool": "field_pair_counts",
+                      "argument_intent": {
+                        "field_concepts": [
+                          "rna_type",
+                          "target_gene"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "i1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 100
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                      "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "i1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Spodoptera exigua"
+                      }
+                    },
+                    {
+                      "id": "i2",
+                      "task_id": "t1",
+                      "tool": "field_pair_counts",
+                      "argument_intent": {
+                        "field_concepts": [
+                          "rna_type",
+                          "target_gene"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "i1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 100
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "tool_intents": [
+                  {
+                    "id": "i1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua"
+                    }
+                  },
+                  {
+                    "id": "i2",
+                    "task_id": "t1",
+                    "tool": "field_pair_counts",
+                    "argument_intent": {
+                      "field_concepts": [
+                        "rna_type",
+                        "target_gene"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "i1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      "limit": 100
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "i1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua"
+                    }
+                  },
+                  {
+                    "id": "i2",
+                    "task_id": "t1",
+                    "tool": "field_pair_counts",
+                    "params": {
+                      "limit": 100,
+                      "field_concepts": [
+                        "rna_type",
+                        "target_gene"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-MT-005:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "i1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "i1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "field_concept": "target_pest",
+                        "query": "Spodoptera exigua"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "i2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "i2",
+                      "task_id": "t1",
+                      "tool": "field_pair_counts",
+                      "params": {
+                        "limit": 100,
+                        "field_concepts": [
+                          "rna_type",
+                          "target_gene"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-MT-005:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "i1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "i1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_pest",
+                        "query": "Spodoptera exigua"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "i2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "i2",
+                      "task_id": "t1",
+                      "tool": "field_pair_counts",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-MT-005:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 100,
+                        "field_concepts": [
+                          "rna_type",
+                          "target_gene"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-MT-005:e1",
+                  "session:v16-V16-MT-005:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-005:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 25172.97,
+                "tool_ms": 163.85,
+                "judge_ms": 0.0,
+                "planner_input_chars": 801,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.1,
+              "planner_ms": 25172.97,
+              "gate_ms": 38.5,
+              "tool_ms": 163.85,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 5569.38,
+              "total_ms": 46769.25,
+              "planner_input_chars": 801,
+              "judge_input_chars": 0,
+              "composer_input_chars": 3825,
+              "planner_input_est_tokens": 200,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 956,
+              "catalog_input_chars": 3856,
+              "evidence_input_chars": 3237,
+              "session_input_chars": 272,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 49291.76,
+              "llm_input_chars": 21089,
+              "llm_output_chars": 3597
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-MT-005",
+              "next_evidence_number": 3,
+              "last_question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "What are the common RNA types for Spodoptera exigua and for each RNA type the most common target gene?",
+                  "goal": "Identify common RNA types and their most frequent target genes for Spodoptera exigua.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-MT-005:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "field_pair_counts",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "session:v16-V16-MT-005:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-MT-005:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 100,
+                    "field_concepts": [
+                      "rna_type",
+                      "target_gene"
+                    ]
+                  },
+                  "summary": "field_pair_counts returned 100 evidence item(s).",
+                  "facts": {
+                    "pairs": [
+                      {
+                        "left": "dsRNA",
+                        "right": "SeCHY2",
+                        "count": 4
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeTH",
+                        "count": 4
+                      },
+                      {
+                        "left": "miRNA",
+                        "right": "EcR",
+                        "count": 4
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase1+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase1/2/3/4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase2+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase3+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "V-ATPase-A",
+                        "count": 3
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CHY2",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Chi-h",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Chitin synthase A",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "EcR",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Glutaredoxin 1",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Hsp70",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "PGDS",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeCad1b",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SePGRP-LB",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase1",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase2",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase3",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeRNase4",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Secretory phospholipase A2",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeiPLA2B",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "bSe1",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "chitin synthase B (ChSB)",
+                        "count": 2
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "integrin β1 subunit (SeINT)",
+                        "count": 2
+                      },
+                      {
+                        "left": "miRNA",
+                        "right": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                        "count": 2
+                      },
+                      {
+                        "left": "N/A",
+                        "right": "iap3",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "3h-31",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "4-HB-CoAT",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "ABCC2, ABCC3",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Ace1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Ace2",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidase N1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidase N2",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidase N3",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidase N4",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidase N5",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidase N6",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidases N (Seapn1)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidases N (Seapn2)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidases N (Seapn3)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidases N (Seapn4)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidases N (Seapn5)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aminopeptidases N (Seapn6)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "ApoD3",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Aquaporin",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Broad-Complex 1 (SeBRC1)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CHS-B",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CPG316",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CPG4855",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CPG860",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP6AB14",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP6AB14, CYP9A98",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP6AE10",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP9A10",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP9A105",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP9A21v3",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP9A9",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "CYP9A98",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Cad1b",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "ChSB",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Chitin deacetylase 6",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Chitin deacetylase 7",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Chitin deacetylase 8",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Chitin deacetylase 9",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Cytochrome P450 monooxygenase (CYP)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Dicer1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Fox",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Gα(12)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Gα(f)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Gα(o)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Gα(q)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Gα(s)",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "HTF",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Hemolin",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Hex",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "MEKK4",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "MKK6",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Met1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Met2",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "NOX",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "NPF",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Nrf2",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "RISP",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Rack",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Ras",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Repat33",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SP1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Se-sPLA2",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeCHS-A",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeGK1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeGPDH1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeNOS",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SePBANR",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeTre-1",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "SeTre-2",
+                        "count": 1
+                      },
+                      {
+                        "left": "dsRNA",
+                        "right": "Sehsp70",
+                        "count": 1
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "t1",
+                    "tool_call_id": "i2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-MT-005:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 6.96
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "dsRNA target genes SeCHY2 and SeTH each appear 4 times, tied as most common.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-005:e2"
+                  ]
+                },
+                {
+                  "claim": "miRNA target gene EcR appears 4 times, the most common.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-005:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "What are the most common target genes for dsRNA across all pests?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene."
+            ],
+            "reason": "planner_route_resolution:The request asks for specific database facts (RNA types and target genes) for a given species, which can be answered using database evidence tools.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "evidence",
+              "answer_parts": [],
+              "evidence_parts": [
+                "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene."
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "The request asks for specific database facts (RNA types and target genes) for a given species, which can be answered using database evidence tools."
+            },
+            "raw": {
+              "resolved_route": "evidence",
+              "answer_parts": [],
+              "evidence_parts": [
+                "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene."
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "The request asks for specific database facts (RNA types and target genes) for a given species, which can be answered using database evidence tools."
+            }
+          }
+        },
+        "kind": "answer",
+        "content": "The common RNA types for Spodoptera exigua, based on the provided evidence, are dsRNA and miRNA. For dsRNA, the most common target genes are SeCHY2 and SeTH (each with 4 occurrences). For miRNA, the most common target gene is EcR (4 occurrences).",
+        "markdown": "The common RNA types for Spodoptera exigua, based on the provided evidence, are dsRNA and miRNA. For dsRNA, the most common target genes are SeCHY2 and SeTH (each with 4 occurrences). For miRNA, the most common target gene is EcR (4 occurrences).",
+        "followup_questions": [
+          "What are the most common target genes for dsRNA across all pests?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-MT-005:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Spodoptera exigua",
+            "value": "Spodoptera exigua",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": "tool_selection_failure",
+      "capacity_retries": 0
+    }
+  ]
+}

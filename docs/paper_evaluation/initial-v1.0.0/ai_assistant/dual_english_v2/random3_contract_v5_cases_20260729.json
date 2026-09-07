@@ -1,0 +1,76 @@
+{
+  "schema_version": "assistant-incremental-cases-v2",
+  "case_count": 3,
+  "groups": {
+    "diagnostic normalization": 1,
+    "diagnostic single_entity": 2
+  },
+  "runner_requirements": {
+    "capacity_stress": false,
+    "workers": [1],
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true,
+    "print_completed_case_id": true
+  },
+  "common_forbidden": {},
+  "sampling": {
+    "population": "contract_v3 reviewed 21 historical failure cases",
+    "method": "Python random.Random(seed).sample(case_ids, 3)",
+    "seed": 20260729,
+    "selected_case_ids": [
+      "V16-DG-E-002",
+      "V16-DG-E-004",
+      "V16-DG-N-010"
+    ]
+  },
+  "cases": [
+    {
+      "id": "V16-DG-E-002",
+      "group": "diagnostic single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient", "clarification", "correction"],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-E-002",
+      "result_origin": "random_retest",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-E-004",
+      "group": "diagnostic single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient", "clarification", "correction"],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-020",
+      "result_origin": "random_retest",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-010",
+      "group": "diagnostic normalization",
+      "question": "Count the vATPase family without binding the query only to vATPase A.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient", "clarification", "correction"],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-010",
+      "result_origin": "random_retest",
+      "rewrite_notes": "gene-family boundary",
+      "benchmark_suite": "diagnostic_challenge"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 4,
+  "paper_doi": "10.7717/peerj.2673",
+  "prediction_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/runs/single_pass/paper_04.json",
+  "prediction_public_result_pointer": "/public_result",
+  "prediction_file_sha256": "46f3e2b06e4fcb61742b268a27f9d2026c2265548f59df9ae3b8796b92f6def7",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_04.json",
+  "gold_file_sha256": "cec03ee7489753db868dddf4beffa3e782dff1d45c37f5809fbf161ff930e8e9",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "matched_gold_fact_ids": [
+    "p04_g001",
+    "p04_g002",
+    "p04_g003",
+    "p04_g004",
+    "p04_g007",
+    "p04_g008",
+    "p04_g009",
+    "p04_g010",
+    "p04_g011",
+    "p04_g012",
+    "p04_g013",
+    "p04_g014",
+    "p04_g015",
+    "p04_g016",
+    "p04_g017",
+    "p04_g018",
+    "p04_g019",
+    "p04_g020",
+    "p04_g022",
+    "p04_g023",
+    "p04_g024",
+    "p04_g025",
+    "p04_g026",
+    "p04_g027",
+    "p04_g028",
+    "p04_g029",
+    "p04_g030",
+    "p04_g031",
+    "p04_g032"
+  ],
+  "missing_gold_fact_ids": [
+    "p04_g005",
+    "p04_g006",
+    "p04_g021",
+    "p04_g033"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p04_g009",
+      "projection_id": "projection_2a5e6e5a957f4d0a547e",
+      "public_field": "rna_production_method",
+      "public_value": "Agrobacterium-mediated transient expression from a hairpin construct",
+      "rationale": "The gold method-family fact covers in-planta hairpin transcription; the public result preserves the transient PITIGS branch in a narrower same-field wording."
+    },
+    {
+      "gold_fact_id": "p04_g009",
+      "projection_id": "projection_85e8bec1d1a22a8db5a7",
+      "public_field": "rna_production_method",
+      "public_value": "Agrobacterium-mediated stable transformation with a hairpin expression construct",
+      "rationale": "The same gold method-family fact is completed by the stable transgenic branch, which is preserved in a separate public row."
+    },
+    {
+      "gold_fact_id": "p04_g012",
+      "projection_id": "projection_1a88c78821ad470341fc",
+      "public_field": "delivery_material",
+      "public_value": "Water",
+      "rationale": "V4-r2 accepts water as the broad delivery medium when the same public row clearly binds it to an eligible dsRNA treatment."
+    },
+    {
+      "gold_fact_id": "p04_g012",
+      "projection_id": "projection_1a88c78821ad470341fc",
+      "public_field": "notes",
+      "public_value": "Leaf-absorbed dsRNA delivery via petiole uptake.",
+      "rationale": "The notes field preserves the petiole-uptake route that completes the gold delivery-material meaning."
+    },
+    {
+      "gold_fact_id": "p04_g014",
+      "projection_id": "projection_2a5e6e5a957f4d0a547e",
+      "public_field": "notes",
+      "public_value": "PITIGS delivery; larvae fed on tomato leaflets containing dsRNA transcribed in planta.",
+      "rationale": "The eligible transient in-planta delivery material is expressed in notes rather than a dedicated delivery_material field."
+    },
+    {
+      "gold_fact_id": "p04_g015",
+      "projection_id": "projection_85e8bec1d1a22a8db5a7",
+      "public_field": "transgenic_plant",
+      "public_value": "'Micro-Tom' tomato T0 plants expressing a V-ATPase hairpin",
+      "rationale": "The stable plant-mediated delivery system is preserved in the transgenic_plant field."
+    },
+    {
+      "gold_fact_id": "p04_g016",
+      "projection_id": "projection_85e8bec1d1a22a8db5a7",
+      "public_field": "transgenic_plant",
+      "public_value": "'Micro-Tom' tomato T0 plants expressing a V-ATPase hairpin",
+      "rationale": "The same transgenic-plant description semantically covers the fed leaves even though the public row uses a plant-centered field name."
+    },
+    {
+      "gold_fact_id": "p04_g031",
+      "projection_id": "projection_772433b7a182f3cf367d",
+      "public_field": "dosage",
+      "public_value": "500 ng total V-ATPase dsRNA per leaflet",
+      "rationale": "The gold dose-series fact is preserved by splitting the tested dosages across separate public projections."
+    },
+    {
+      "gold_fact_id": "p04_g031",
+      "projection_id": "projection_f86c15da9cdc9c1994db",
+      "public_field": "dosage",
+      "public_value": "1,000 ng total V-ATPase dsRNA per leaflet",
+      "rationale": "This projection contributes the middle dose in the source-supported 11-day optimization series."
+    },
+    {
+      "gold_fact_id": "p04_g031",
+      "projection_id": "projection_4885c1132402588a4f4e",
+      "public_field": "dosage",
+      "public_value": "5,000 ng total V-ATPase dsRNA per leaflet",
+      "rationale": "This projection contributes the highest dose in the same source-supported 11-day optimization series."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "paper04_np_001",
+      "projection_id": "projection_1a88c78821ad470341fc",
+      "public_field": "gene_function",
+      "public_value": "Vacuolar ATPase catalytic subunit A",
+      "issue_type": "source_supported_low_specificity",
+      "rationale": "This repeats the target name rather than the stated proton-pump function; it is source-supported and therefore not an unsupported prediction, but it does not satisfy the gold function fact."
+    },
+    {
+      "issue_id": "paper04_np_002",
+      "projection_id": "projection_992e9f05f49e3773cedf",
+      "public_field": "gene_function",
+      "public_value": "Arginine kinase",
+      "issue_type": "source_supported_low_specificity",
+      "rationale": "This repeats the target name rather than the stated phosphotransfer/energy-storage function; it is source-supported and therefore non-penalizing, but it leaves the gold function fact unmet."
+    },
+    {
+      "issue_id": "paper04_np_003",
+      "projection_id": "projection_772433b7a182f3cf367d",
+      "public_field": "phenotypic_result",
+      "public_value": "After 11 days, V-ATPase dsRNA-treated leaflets were visibly less damaged by larval herbivory than GFP-dsRNA-treated leaflets; protection appeared dose-dependent.",
+      "issue_type": "standard_excluded_plant_phenotype",
+      "rationale": "The leaf-damage protection endpoint is source-supported but excluded from V4-r2 headline scoring; the associated dosage row remains useful."
+    },
+    {
+      "issue_id": "paper04_np_004",
+      "projection_id": "projection_194308f3f6a53ee7c7ef",
+      "public_field": "phenotypic_result",
+      "public_value": "After 11 days, AK dsRNA-treated leaflets were visibly less damaged by larval herbivory than GFP-dsRNA-treated leaflets; protection appeared dose-dependent.",
+      "issue_type": "standard_excluded_plant_phenotype",
+      "rationale": "This is the AK counterpart of the same excluded but source-supported plant-protection endpoint."
+    },
+    {
+      "issue_id": "paper04_np_005",
+      "projection_id": "projection_85e8bec1d1a22a8db5a7",
+      "public_field": "phenotypic_result",
+      "public_value": "Larval mortality was 30% in events ATPase1.1 and ATPase7 and 40% in ATPase9; RNAi-transgenic leaves showed a protective effect against larval herbivory.",
+      "issue_type": "mixed_core_and_excluded_plant_phenotype",
+      "rationale": "The mortality clause matches core gold content, while the appended leaf-protection clause is source-supported but excluded from headline scoring."
+    },
+    {
+      "issue_id": "paper04_np_006",
+      "projection_id": "projection_6c89c4a8ce4d18e2e372",
+      "public_field": "phenotypic_result",
+      "public_value": "Larval mortality was 40% in event AK1.1; RNAi-transgenic leaves showed a protective effect against larval herbivory.",
+      "issue_type": "mixed_core_and_excluded_plant_phenotype",
+      "rationale": "The mortality clause is core and supported; the appended leaf-protection clause is source-supported but excluded from headline scoring."
+    }
+  ],
+  "unsupported_prediction_facts": [],
+  "projection_eligibility": {
+    "eligible": true,
+    "reason": null,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0,
+  "judgment_counts": {
+    "matched": 29,
+    "missing": 4,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0,
+    "unsupported_prediction_facts": 0
+  }
+}

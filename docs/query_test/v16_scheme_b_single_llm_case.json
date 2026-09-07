@@ -1,0 +1,47 @@
+{
+  "version": "v16-scheme-b-single-llm",
+  "generated_at": "2026-07-28",
+  "architecture": "v16_semantic_provenance_llm_judge",
+  "case_count": 1,
+  "runner_requirements": {
+    "purpose": "single_post_fix_verification",
+    "capacity_stress": false,
+    "workers": [1],
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true,
+    "print_completed_case_id": true,
+    "required_stage_timings": [
+      "route_ms",
+      "planner_ms",
+      "gate_ms",
+      "tool_ms",
+      "judge_ms",
+      "derive_ms",
+      "composer_ms",
+      "total_ms"
+    ]
+  },
+  "groups": {
+    "scheme_b_regression": 1
+  },
+  "cases": [
+    {
+      "id": "V16-SB-001",
+      "group": "scheme_b_regression",
+      "question": "For Plutella xylostella, report the recorded phenotypic outcomes; separately, how many records are there for Spodoptera exigua?",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": [
+          "rows_by_entity",
+          "rows_by_filters",
+          "count_records"
+        ],
+        "assertions": [
+          "multi_task_created",
+          "multi_task_coverage"
+        ]
+      }
+    }
+  ]
+}

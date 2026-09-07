@@ -1,0 +1,173 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-E-010",
+  "category": "normalization",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "Three PxJHE records report numeric effects: relative mRNA reductions of 95.59% at 6 h, 40.53% at 18 h, and 85.38% at 24 h post-injection, plus the record-specific phenotype percentages and one-day developmental delays listed in evidence.",
+  "record_ids": [
+    "others|4576|RNAI_OTHERS_04576",
+    "others|4577|RNAI_OTHERS_04577",
+    "others|4578|RNAI_OTHERS_04578"
+  ],
+  "count": 3,
+  "ranking": [],
+  "concept_criteria": [],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": true,
+    "count": false,
+    "ranking": false,
+    "concept": false,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "record_id": "others|4576|RNAI_OTHERS_04576",
+      "source_table": "others",
+      "row_id": 4576,
+      "ID": "RNAI_OTHERS_04576",
+      "target_pest": "Plutella xylostella",
+      "target_gene": "PxJHE",
+      "knockdown_efficiency": "High",
+      "relative_mRNA_level": "reduced by 95.59% at 6 h post-injection",
+      "phenotype": "Other",
+      "RNAi_efficiency_on_phenotype": "Low",
+      "phenotypic_result": "Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection (Fig. 2C)",
+      "notes": "Knocking down PxJHE increased larval tolerance to Cry1Ac protoxin.",
+      "numeric_effects": [
+        {
+          "measure": "relative mRNA reduction",
+          "value": 95.59,
+          "unit": "percent",
+          "timepoint": "6 h post-injection"
+        },
+        {
+          "measure": "mortality decrease under LC50 Cry1Ac protoxin",
+          "value": 29.63,
+          "unit": "percent",
+          "timepoint": "24 h post-injection"
+        }
+      ]
+    },
+    {
+      "record_id": "others|4577|RNAI_OTHERS_04577",
+      "source_table": "others",
+      "row_id": 4577,
+      "ID": "RNAI_OTHERS_04577",
+      "target_pest": "Plutella xylostella",
+      "target_gene": "PxJHE",
+      "knockdown_efficiency": "Medium",
+      "relative_mRNA_level": "reduced by 40.53% at 18 h post-injection",
+      "phenotype": "Growth Inhibition",
+      "RNAi_efficiency_on_phenotype": "Medium",
+      "phenotypic_result": "Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56% (Fig. 6A); developmental duration prolonged by 1 day",
+      "notes": "Injection led to developmental defects; mortality decreased by 22.22% when exposed to Cry1Ac protoxin.",
+      "numeric_effects": [
+        {
+          "measure": "relative mRNA reduction",
+          "value": 40.53,
+          "unit": "percent",
+          "timepoint": "18 h post-injection"
+        },
+        {
+          "measure": "body weight reduction",
+          "value": 50,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "body length reduction",
+          "value": 21,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "pupation-rate reduction",
+          "value": 75.56,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "developmental-duration prolongation",
+          "value": 1,
+          "unit": "day",
+          "timepoint": null
+        },
+        {
+          "measure": "mortality decrease under Cry1Ac protoxin",
+          "value": 22.22,
+          "unit": "percent",
+          "timepoint": null
+        }
+      ]
+    },
+    {
+      "record_id": "others|4578|RNAI_OTHERS_04578",
+      "source_table": "others",
+      "row_id": 4578,
+      "ID": "RNAI_OTHERS_04578",
+      "target_pest": "Plutella xylostella",
+      "target_gene": "PxJHE",
+      "knockdown_efficiency": "High",
+      "relative_mRNA_level": "reduced by 85.38% at 24 h post-injection",
+      "phenotype": "Growth Inhibition",
+      "RNAi_efficiency_on_phenotype": "Medium",
+      "phenotypic_result": "Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51% (Fig. 6B); developmental duration prolonged by 1 day",
+      "notes": "Injection led to developmental defects; no significant change in mortality when exposed to Cry1Ac protoxin.",
+      "numeric_effects": [
+        {
+          "measure": "relative mRNA reduction",
+          "value": 85.38,
+          "unit": "percent",
+          "timepoint": "24 h post-injection"
+        },
+        {
+          "measure": "body weight reduction",
+          "value": 57,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "body length reduction",
+          "value": 24.33,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "pupation-rate reduction",
+          "value": 70.83,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "adult-emergence-rate reduction",
+          "value": 40.51,
+          "unit": "percent",
+          "timepoint": null
+        },
+        {
+          "measure": "developmental-duration prolongation",
+          "value": 1,
+          "unit": "day",
+          "timepoint": null
+        }
+      ]
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Matching policy: case-insensitive alphanumeric equality of Target Gene to PxJHE; JHE, JHEH, and PxJHEH are excluded.",
+    "Numeric evidence policy: transcribe every explicitly quantified effect and time/duration from Relative mRNA Level, Phenotypic Result, and effect-bearing Notes for the matched rows; retain raw source text alongside parsed measure/value/unit/timepoint objects. Qualitative classifications are preserved but not converted into numbers.",
+    "Denominator: all 7,477 union rows; 3 PxJHE rows matched, all in others. Count is supporting retrieval evidence but count scoring is not applicable. No relevant numeric field is missing in the three matched rows."
+  ]
+}
+

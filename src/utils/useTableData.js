@@ -10,8 +10,8 @@ export function useTableData(tableName, requestedFieldsSource = null, lockedSear
   const searchColumn = ref('')
   const activeFilters = ref({})
 
-  const sortBy = ref('')
-  const sortOrder = ref('')
+  const sortBy = ref('ID')
+  const sortOrder = ref('ascend')
 
   const pagination = ref({
     page: 1,
@@ -47,6 +47,12 @@ export function useTableData(tableName, requestedFieldsSource = null, lockedSear
     return [...new Set(rawFields.map(field => String(field).trim()).filter(Boolean))]
   }
 
+  const toApiSortOrder = (value) => {
+    if (value === 'ascend') return 'asc'
+    if (value === 'descend') return 'desc'
+    return ''
+  }
+
   const loadTableData = async () => {
     isLoading.value = true
     error.value = null
@@ -63,7 +69,7 @@ export function useTableData(tableName, requestedFieldsSource = null, lockedSear
         column: col,
         searchColumns: searchCols,
         sortBy: sortBy.value,
-        sortOrder: sortOrder.value,
+        sortOrder: toApiSortOrder(sortOrder.value),
         filters: normalizeFilters(activeFilters.value),
         fields: getRequestedFields(),
       })

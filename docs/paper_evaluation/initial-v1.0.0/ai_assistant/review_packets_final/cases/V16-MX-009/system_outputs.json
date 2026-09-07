@@ -1,0 +1,52 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "**Off-target 风险** 指 RNAi 农药中的双链 RNA（dsRNA）或小干扰 RNA（siRNA）与非目标生物（如益虫、土壤微生物、人类等）的基因序列发生部分或完全互补配对，导致非预期的基因沉默。这种脱靶效应可能引发生态毒性或健康风险，是 RNAi 农药安全性评估的关键考虑因素。风险高低取决于序列特异性、剂量、环境持久性及非靶标生物暴露程度。\n\n数据库中没有找到任何在notes字段中包含'off-target'或'specificity'的记录。",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-MX-009:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "empty",
+          "tool": "text_field_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 20,
+            "field_concept": "notes",
+            "query": "off-target OR specificity"
+          },
+          "summary": "text_field_search returned 0 evidence item(s).",
+          "facts": {
+            "rows": [],
+            "row_count": 0
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 25.48
+        }
+      ],
+      "latency_ms": 29178.67
+    },
+    "no_tool": {
+      "answer": "### Off-target 风险解释\n\n在RNA干扰（RNAi）实验中，**off-target 风险**指的是设计的siRNA或shRNA除了预期要沉默的目标基因（靶基因）外，还可能意外地抑制其他非目标基因的表达，从而产生非特异性效应。这种风险可能源于序列的局部相似性（比如与其它mRNA有部分互补序列），或者因siRNA与细胞中内源miRNA通路相互作用，导致广泛的转录组干扰。Off-target效应会混淆实验结果，降低基因沉默的特异性，并可能引起细胞毒性或表型假象。因此，在RNAi设计中，必须通过严格的序列比对、化学修饰、合理的设计算法以及对照实验来评估和降低 off-target 风险。\n\n### 关于数据库记录查询\n\n我无法访问您提到的数据库，也没有任何搜索工具或权限来检索数据库中的记录。因此，我无法查找数据库里提到“off-target”或“specificity”的具体条目、统计数据或相关记录。如果您能提供数据库名称或具体查询方式，或许我可以帮助您理解相关的概念框架，但实际查询操作需要您自行完成。",
+      "latency_ms": 4909
+    }
+  }
+}

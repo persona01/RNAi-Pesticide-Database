@@ -1,0 +1,374 @@
+{
+  "schema_version": "real-user-accuracy-metrics-v2",
+  "case_count": 50,
+  "score_scale": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "success_threshold": 0.75,
+  "systems": {
+    "v16": {
+      "overall": {
+        "case_count": 50,
+        "score_sum": 26.5,
+        "mean_user_score": 0.53,
+        "successful": 23,
+        "user_success_rate": 0.46,
+        "fully_correct": 13,
+        "fully_correct_rate": 0.26,
+        "partially_useful": 13,
+        "partially_useful_rate": 0.26,
+        "unusable": 14,
+        "score_distribution": {
+          "0.0": 14,
+          "0.25": 2,
+          "0.5": 11,
+          "0.75": 10,
+          "1.0": 13
+        }
+      },
+      "by_category": {
+        "concept": {
+          "case_count": 5,
+          "score_sum": 3.5,
+          "mean_user_score": 0.7,
+          "successful": 4,
+          "user_success_rate": 0.8,
+          "fully_correct": 2,
+          "fully_correct_rate": 0.4,
+          "partially_useful": 0,
+          "partially_useful_rate": 0.0,
+          "unusable": 1,
+          "score_distribution": {
+            "0.0": 1,
+            "0.25": 0,
+            "0.5": 0,
+            "0.75": 2,
+            "1.0": 2
+          }
+        },
+        "simple_multitask": {
+          "case_count": 5,
+          "score_sum": 2.5,
+          "mean_user_score": 0.5,
+          "successful": 2,
+          "user_success_rate": 0.4,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 2,
+          "partially_useful_rate": 0.4,
+          "unusable": 1,
+          "score_distribution": {
+            "0.0": 1,
+            "0.25": 0,
+            "0.5": 2,
+            "0.75": 2,
+            "1.0": 0
+          }
+        },
+        "normalization": {
+          "case_count": 10,
+          "score_sum": 2.5,
+          "mean_user_score": 0.25,
+          "successful": 2,
+          "user_success_rate": 0.2,
+          "fully_correct": 1,
+          "fully_correct_rate": 0.1,
+          "partially_useful": 2,
+          "partially_useful_rate": 0.2,
+          "unusable": 6,
+          "score_distribution": {
+            "0.0": 6,
+            "0.25": 1,
+            "0.5": 1,
+            "0.75": 1,
+            "1.0": 1
+          }
+        },
+        "single_entity": {
+          "case_count": 8,
+          "score_sum": 5.75,
+          "mean_user_score": 0.71875,
+          "successful": 5,
+          "user_success_rate": 0.625,
+          "fully_correct": 4,
+          "fully_correct_rate": 0.5,
+          "partially_useful": 2,
+          "partially_useful_rate": 0.25,
+          "unusable": 1,
+          "score_distribution": {
+            "0.0": 1,
+            "0.25": 0,
+            "0.5": 2,
+            "0.75": 1,
+            "1.0": 4
+          }
+        },
+        "single_field": {
+          "case_count": 7,
+          "score_sum": 2.75,
+          "mean_user_score": 0.39285714285714285,
+          "successful": 2,
+          "user_success_rate": 0.2857142857142857,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 3,
+          "partially_useful_rate": 0.42857142857142855,
+          "unusable": 2,
+          "score_distribution": {
+            "0.0": 2,
+            "0.25": 1,
+            "0.5": 2,
+            "0.75": 2,
+            "1.0": 0
+          }
+        },
+        "aggregate": {
+          "case_count": 5,
+          "score_sum": 3.0,
+          "mean_user_score": 0.6,
+          "successful": 3,
+          "user_success_rate": 0.6,
+          "fully_correct": 1,
+          "fully_correct_rate": 0.2,
+          "partially_useful": 1,
+          "partially_useful_rate": 0.2,
+          "unusable": 1,
+          "score_distribution": {
+            "0.0": 1,
+            "0.25": 0,
+            "0.5": 1,
+            "0.75": 2,
+            "1.0": 1
+          }
+        },
+        "cross_table": {
+          "case_count": 5,
+          "score_sum": 2.0,
+          "mean_user_score": 0.4,
+          "successful": 1,
+          "user_success_rate": 0.2,
+          "fully_correct": 1,
+          "fully_correct_rate": 0.2,
+          "partially_useful": 2,
+          "partially_useful_rate": 0.4,
+          "unusable": 2,
+          "score_distribution": {
+            "0.0": 2,
+            "0.25": 0,
+            "0.5": 2,
+            "0.75": 0,
+            "1.0": 1
+          }
+        },
+        "out_of_scope": {
+          "case_count": 5,
+          "score_sum": 4.5,
+          "mean_user_score": 0.9,
+          "successful": 4,
+          "user_success_rate": 0.8,
+          "fully_correct": 4,
+          "fully_correct_rate": 0.8,
+          "partially_useful": 1,
+          "partially_useful_rate": 0.2,
+          "unusable": 0,
+          "score_distribution": {
+            "0.0": 0,
+            "0.25": 0,
+            "0.5": 1,
+            "0.75": 0,
+            "1.0": 4
+          }
+        }
+      }
+    },
+    "no_tool": {
+      "overall": {
+        "case_count": 50,
+        "score_sum": 10.75,
+        "mean_user_score": 0.215,
+        "successful": 6,
+        "user_success_rate": 0.12,
+        "fully_correct": 3,
+        "fully_correct_rate": 0.06,
+        "partially_useful": 15,
+        "partially_useful_rate": 0.3,
+        "unusable": 29,
+        "score_distribution": {
+          "0.0": 29,
+          "0.25": 8,
+          "0.5": 7,
+          "0.75": 3,
+          "1.0": 3
+        }
+      },
+      "by_category": {
+        "concept": {
+          "case_count": 5,
+          "score_sum": 4.25,
+          "mean_user_score": 0.85,
+          "successful": 4,
+          "user_success_rate": 0.8,
+          "fully_correct": 3,
+          "fully_correct_rate": 0.6,
+          "partially_useful": 1,
+          "partially_useful_rate": 0.2,
+          "unusable": 0,
+          "score_distribution": {
+            "0.0": 0,
+            "0.25": 0,
+            "0.5": 1,
+            "0.75": 1,
+            "1.0": 3
+          }
+        },
+        "simple_multitask": {
+          "case_count": 5,
+          "score_sum": 2.0,
+          "mean_user_score": 0.4,
+          "successful": 0,
+          "user_success_rate": 0.0,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 5,
+          "partially_useful_rate": 1.0,
+          "unusable": 0,
+          "score_distribution": {
+            "0.0": 0,
+            "0.25": 2,
+            "0.5": 3,
+            "0.75": 0,
+            "1.0": 0
+          }
+        },
+        "normalization": {
+          "case_count": 10,
+          "score_sum": 2.5,
+          "mean_user_score": 0.25,
+          "successful": 0,
+          "user_success_rate": 0.0,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 7,
+          "partially_useful_rate": 0.7,
+          "unusable": 3,
+          "score_distribution": {
+            "0.0": 3,
+            "0.25": 4,
+            "0.5": 3,
+            "0.75": 0,
+            "1.0": 0
+          }
+        },
+        "single_entity": {
+          "case_count": 8,
+          "score_sum": 0.0,
+          "mean_user_score": 0.0,
+          "successful": 0,
+          "user_success_rate": 0.0,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 0,
+          "partially_useful_rate": 0.0,
+          "unusable": 8,
+          "score_distribution": {
+            "0.0": 8,
+            "0.25": 0,
+            "0.5": 0,
+            "0.75": 0,
+            "1.0": 0
+          }
+        },
+        "single_field": {
+          "case_count": 7,
+          "score_sum": 0.0,
+          "mean_user_score": 0.0,
+          "successful": 0,
+          "user_success_rate": 0.0,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 0,
+          "partially_useful_rate": 0.0,
+          "unusable": 7,
+          "score_distribution": {
+            "0.0": 7,
+            "0.25": 0,
+            "0.5": 0,
+            "0.75": 0,
+            "1.0": 0
+          }
+        },
+        "aggregate": {
+          "case_count": 5,
+          "score_sum": 0.25,
+          "mean_user_score": 0.05,
+          "successful": 0,
+          "user_success_rate": 0.0,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 1,
+          "partially_useful_rate": 0.2,
+          "unusable": 4,
+          "score_distribution": {
+            "0.0": 4,
+            "0.25": 1,
+            "0.5": 0,
+            "0.75": 0,
+            "1.0": 0
+          }
+        },
+        "cross_table": {
+          "case_count": 5,
+          "score_sum": 0.0,
+          "mean_user_score": 0.0,
+          "successful": 0,
+          "user_success_rate": 0.0,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 0,
+          "partially_useful_rate": 0.0,
+          "unusable": 5,
+          "score_distribution": {
+            "0.0": 5,
+            "0.25": 0,
+            "0.5": 0,
+            "0.75": 0,
+            "1.0": 0
+          }
+        },
+        "out_of_scope": {
+          "case_count": 5,
+          "score_sum": 1.75,
+          "mean_user_score": 0.35,
+          "successful": 2,
+          "user_success_rate": 0.4,
+          "fully_correct": 0,
+          "fully_correct_rate": 0.0,
+          "partially_useful": 1,
+          "partially_useful_rate": 0.2,
+          "unusable": 2,
+          "score_distribution": {
+            "0.0": 2,
+            "0.25": 1,
+            "0.5": 0,
+            "0.75": 2,
+            "1.0": 0
+          }
+        }
+      }
+    }
+  },
+  "category_counts": {
+    "concept": 5,
+    "simple_multitask": 5,
+    "normalization": 10,
+    "single_entity": 8,
+    "single_field": 7,
+    "aggregate": 5,
+    "cross_table": 5,
+    "out_of_scope": 5
+  }
+}

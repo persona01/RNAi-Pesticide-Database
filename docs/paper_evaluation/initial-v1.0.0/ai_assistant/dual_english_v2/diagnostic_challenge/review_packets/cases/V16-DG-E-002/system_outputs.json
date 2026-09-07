@@ -1,0 +1,170 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-E-002",
+      "run_key": "V16-DG-E-002",
+      "group": "diagnostic single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+          "terminal": "correction",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 43703.25
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "38915b23-297b-443b-90a5-29288ba6c37b",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "failure": {
+                "stage": "planner",
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "message": "LLM gateway failed.",
+                "pipeline": "evidence_v16",
+                "round": 0,
+                "compiled_tool_calls": [],
+                "gate_results": [],
+                "evidence_ids": [],
+                "known_evidence_ids": [],
+                "judge_accepted_ids": [],
+                "task_ids": [],
+                "round_trace": [],
+                "raw_output_sanitized": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                },
+                "raw_output": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+                "preserved_intent": "Keep the user's original database question.",
+                "changed_requirement": "Remove the part that caused the workflow contract failure.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "stage": "planner",
+                "message": "LLM gateway failed.",
+                "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 43703.3
+      },
+      "event_count": 21,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "38915b23-297b-443b-90a5-29288ba6c37b",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "failure": {
+            "stage": "planner",
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "message": "LLM gateway failed.",
+            "pipeline": "evidence_v16",
+            "round": 0,
+            "compiled_tool_calls": [],
+            "gate_results": [],
+            "evidence_ids": [],
+            "known_evidence_ids": [],
+            "judge_accepted_ids": [],
+            "task_ids": [],
+            "round_trace": [],
+            "raw_output_sanitized": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            },
+            "raw_output": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+            "preserved_intent": "Keep the user's original database question.",
+            "changed_requirement": "Remove the part that caused the workflow contract failure.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "stage": "planner",
+            "message": "LLM gateway failed.",
+            "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-E-002",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "answer": "I cannot access or retrieve specific knockdown percentages for *Plutella xylostella* from any database or project records. As a no-tool baseline assistant, I have no ability to query, search, or verify such data.\n\nMore generally, knockdown percentages in *P. xylostella* are typically determined in laboratory bioassays by exposing the insect to RNAi treatments and then counting the number of individuals that are incapacitated (e.g., unable to move or feed) within a set time, excluding mortality counts and LC50 values. However, I cannot provide actual numerical values without access to the relevant experimental or database records.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4082,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "benchmark_standard_path": "docs/paper_evaluation/ai_reader_deepseek_v4/BENCHMARK_STANDARD_V4_R2.md",
+  "benchmark_standard_sha256": "78e877acf82885044cadf6dcf37d4285d8e56c3dc7781e70cc62afdf0e2dfe5b",
+  "gold_freeze_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/GOLD_FREEZE.json",
+  "gold_freeze_sha256": "b46b5365a4e690841fa93e1f9638f63089b575dde92ce698ef1ea92a55295f55",
+  "prediction_freeze_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/PREDICTION_FREEZE.json",
+  "prediction_freeze_sha256": "2231c1aa72d40e670b8970258c8dcebcabd04f18eb41afe0f9c94a4c256c2afc",
+  "run_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/manifest.json",
+  "run_manifest_sha256": "8636c7b90b2db1d3e7201bcd8fc412cae68f13eb1b3cbe2b3e9e72021b41d32c",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "paper_index": 4,
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/runs/single_pass/paper_04.json",
+  "prediction_file_sha256": "416abcb69011d9c08e213e81b3e0325ba5f15e0ca4c3a147bffb99f593c91186",
+  "gold_path": "docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/gold/paper_04.json",
+  "gold_file_sha256": "cec03ee7489753db868dddf4beffa3e782dff1d45c37f5809fbf161ff930e8e9",
+  "source_pdf_path": "test/AI_reader_test/4.pdf",
+  "source_pdf_sha256": "5efe504abdec947fc690bd1db6627fe15f95a0f9239800a5ecac0420518eb102",
+  "judgment_method": "GPT-5.4 independent V4-r2 audit against the frozen public_result and original paper only; semantic matching allows broad delivery-material interpretation, stage normalization, and deduplicated repeated predictions while retaining unique unsupported public assertions.",
+  "matched_gold_fact_ids": [
+    "p04_g001",
+    "p04_g002",
+    "p04_g003",
+    "p04_g004",
+    "p04_g007",
+    "p04_g008",
+    "p04_g009",
+    "p04_g010",
+    "p04_g011",
+    "p04_g012",
+    "p04_g013",
+    "p04_g014",
+    "p04_g015",
+    "p04_g016",
+    "p04_g020",
+    "p04_g021",
+    "p04_g022",
+    "p04_g023",
+    "p04_g024",
+    "p04_g025",
+    "p04_g026",
+    "p04_g027",
+    "p04_g028",
+    "p04_g029",
+    "p04_g031",
+    "p04_g032",
+    "p04_g033"
+  ],
+  "missing_gold_fact_ids": [
+    "p04_g005",
+    "p04_g006",
+    "p04_g017",
+    "p04_g018",
+    "p04_g019",
+    "p04_g030"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "unsupported_prediction_facts": [
+    {
+      "issue_id": "p04_fp01",
+      "projection_id": "projection_7da846faaa04ce7da20f",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "leaf-uptake V-ATPase dsRNA caused about 60% knockdown at 72 h",
+      "owner": "leaf-uptake V-ATPase dsRNA expression assay",
+      "reason": "Figure 2A and the Results text support about 40% reduction at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp02",
+      "projection_id": "projection_4186373efbf4d30cd0ed",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "leaf-uptake AK dsRNA caused about 60% knockdown at 72 h",
+      "owner": "leaf-uptake AK dsRNA expression assay",
+      "reason": "Figure 2A and the Results text support about 40% reduction at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp03",
+      "projection_id": "projection_ae99b996329bf61fbe89",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "PITIGS V-ATPase treatment caused about 60% knockdown at 72 h",
+      "owner": "PITIGS V-ATPase expression assay",
+      "reason": "Figure 2B and the Results text support about 35% reduction for V-ATPase at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp04",
+      "projection_id": "projection_d0302d18664273a5fb57",
+      "public_field": "Relative mRNA Level",
+      "public_value": "~60% reduction compared to GFP control",
+      "semantic_fact": "PITIGS AK treatment caused about 60% knockdown at 72 h",
+      "owner": "PITIGS AK expression assay",
+      "reason": "Figure 2B and the Results text support about 40% reduction for AK at 72 h, not 60%."
+    },
+    {
+      "issue_id": "p04_fp05",
+      "projection_id": "projection_0ad016afac87a45c92d4",
+      "public_field": "Phenotypic Result",
+      "public_value": "61.8% mortality after 10 days",
+      "semantic_fact": "V-ATPase dsRNA caused 61.8% mortality at day 10",
+      "owner": "V-ATPase detached-leaf mortality assay day-10 owner",
+      "reason": "Figure 3 shows roughly 40% mortality at day 10 and about 50% at day 24; 61.8% at day 10 is unsupported by the paper."
+    },
+    {
+      "issue_id": "p04_fp06",
+      "projection_id": "projection_7bfe83021f280ac62277",
+      "public_field": "Phenotypic Result",
+      "public_value": "59.3% mortality after 10 days",
+      "semantic_fact": "AK dsRNA caused 59.3% mortality at day 10",
+      "owner": "AK detached-leaf mortality assay day-10 owner",
+      "reason": "Figure 3 shows roughly 40% mortality at day 10 and about 43% at day 24; 59.3% at day 10 is unsupported by the paper."
+    }
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p04_g002",
+      "projection_id": "projection_7da846faaa04ce7da20f",
+      "public_field": "Pest Developmental Stage",
+      "public_value": "Larva/Nymph",
+      "reason": "V4-r2 accepts the broad larval-stage normalization; the prediction preserves the treated larval context even though it over-broadens the label."
+    },
+    {
+      "gold_fact_id": "p04_g012",
+      "projection_id": "projection_5bd38c9defc78338ffc9",
+      "public_field": "Delivery Material",
+      "public_value": "water",
+      "reason": "V4-r2 treats water as a valid broad delivery material when it is clearly the dsRNA treatment vehicle for the detached-leaf assay."
+    },
+    {
+      "gold_fact_id": "p04_g014",
+      "projection_id": "projection_07f6700473d94bd34d25",
+      "public_field": "Notes",
+      "public_value": "PITIGS method; 'Santa Clara' tomato leaves infiltrated with Agrobacterium carrying hairpin construct; time points 24,48,72 h",
+      "reason": "The public Notes field preserves the agro-infiltrated PITIGS delivery material in a semantically appropriate field."
+    },
+    {
+      "gold_fact_id": "p04_g015",
+      "projection_id": "projection_181762b4ca904dd262ce",
+      "public_field": "RNA Production Method",
+      "public_value": "Agrobacterium-mediated stable transformation of tomato",
+      "reason": "The stable plant-mediated hairpin delivery system is clearly preserved in a semantically appropriate public field."
+    },
+    {
+      "gold_fact_id": "p04_g016",
+      "projection_id": "projection_181762b4ca904dd262ce",
+      "public_field": "Notes",
+      "public_value": "Stable transgenic 'Micro-Tom' tomato; event: ATPase1.1; larvae fed on T0 leaves",
+      "reason": "The public Notes field explicitly preserves feeding on transgenic Micro-Tom leaves, satisfying the feeding-material fact."
+    },
+    {
+      "gold_fact_id": "p04_g021",
+      "projection_id": "projection_88875f698e811d1e90ac",
+      "public_field": "Notes",
+      "public_value": "25 µg/mL dsRNA solution absorbed by leaflets; time points 24,48,72 h",
+      "reason": "The public Notes field preserves the accepted 24/48/72 h sampling schedule for the leaf-uptake assay."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "p04_np01",
+      "projection_id": "projection_5bd38c9defc78338ffc9",
+      "public_field": "Gene Function",
+      "public_value": "Vacuolar ATPase, involved in metabolism and homeostasis",
+      "diagnostic": "field_specificity_warning",
+      "reason": "This is a source-supported but low-specificity role summary. It is not an unsupported assertion, but it does not supply the scored proton-pump function, so the Gold function fact remains missing."
+    },
+    {
+      "issue_id": "p04_np02",
+      "projection_id": "projection_142ef4058b071c5ab3ae",
+      "public_field": "Gene Function",
+      "public_value": "Arginine kinase, involved in metabolism and homeostasis",
+      "diagnostic": "field_specificity_warning",
+      "reason": "This is a source-supported but low-specificity role summary. It is not an unsupported assertion, but it does not supply the scored ATP-to-arginine phosphotransferase function, so the Gold function fact remains missing."
+    },
+    {
+      "issue_id": "p04_np03",
+      "projection_id": "projection_f02b8781314f414d97f7",
+      "public_field": "Phenotypic Result",
+      "public_value": "reduced leaf damage",
+      "diagnostic": "standard_excluded_endpoint",
+      "reason": "Plant leaf-damage outcomes are excluded from V4-r2 headline scoring; the associated 500/1000/5000 ng dose series is judged separately."
+    },
+    {
+      "issue_id": "p04_np04",
+      "projection_id": "projection_48d41d9e0f9859195b80",
+      "public_field": "Phenotypic Result",
+      "public_value": "reduced leaf damage",
+      "diagnostic": "standard_excluded_endpoint",
+      "reason": "Plant leaf-damage outcomes are excluded from V4-r2 headline scoring; the associated 500/1000/5000 ng dose series is judged separately."
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 0,
+  "strict_owner_misbindings": [],
+  "gpt54_independent_verdict": {
+    "tp": 27,
+    "fp_unsupported": 6,
+    "fn": 6,
+    "ambiguous": 0,
+    "precision": 0.8181818182,
+    "recall": 0.8181818182,
+    "f1": 0.8181818182
+  }
+}

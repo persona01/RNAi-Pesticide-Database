@@ -44,7 +44,7 @@
             <p>
               The running site includes searchable data browsers, detail pages, CSV/XLSX
               export, BLAST sequence search, AI-assisted database querying, and
-              AI_article_search that extracts structured article evidence from papers.
+              AI Reader that extracts structured article evidence from papers.
             </p>
           </article>
         </div>
@@ -198,9 +198,9 @@ const modules = [
   },
   {
     title: 'Tools',
-    subtitle: 'BLAST, AI Assistant, AI_article_search',
+    subtitle: 'BLAST, AI Assistant, AI Reader',
     icon: 'auto_awesome',
-    description: 'Sequence similarity search, natural-language database querying, structured result navigation, and paper-to-table AI_article_search.',
+    description: 'Sequence similarity search, natural-language database querying, structured result navigation, and paper-to-table AI Reader.',
   },
 ]
 

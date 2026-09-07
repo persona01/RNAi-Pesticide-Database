@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-006",
+  "category": "aggregate",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"denominator_records":7477,"rna_type_assignments":7478,"distribution":[{"rna_type":"dsRNA","count":6890},{"rna_type":"siRNA","count":271},{"rna_type":"hpRNA","count":155},{"rna_type":"miRNA","count":108},{"rna_type":"N/A","count":25},{"rna_type":"shRNA","count":23},{"rna_type":"ssRNA","count":4},{"rna_type":"sgRNA","count":2}]},
+  "record_ids": [],
+  "count": 7477,
+  "ranking": [{"rank":1,"value":"dsRNA","count":6890},{"rank":2,"value":"siRNA","count":271},{"rank":3,"value":"hpRNA","count":155},{"rank":4,"value":"miRNA","count":108},{"rank":5,"value":"N/A","count":25},{"rank":6,"value":"shRNA","count":23},{"rank":7,"value":"ssRNA","count":4},{"rank":8,"value":"sgRNA","count":2}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Explicit RNA Type tokens retained, including N/A; one siRNA,dsRNA record contributes to both labels."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched all eight counts and denominator 7,477."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

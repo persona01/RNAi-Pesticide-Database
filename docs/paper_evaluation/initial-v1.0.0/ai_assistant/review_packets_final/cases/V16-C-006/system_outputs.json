@@ -1,0 +1,97 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The RNA type distribution across all records is as follows: dsRNA (6,889, 92.14%), siRNA (270, 3.61%), hpRNA (155, 2.07%), miRNA (108, 1.44%), N/A (25, 0.33%), shRNA (23, 0.31%), ssRNA (4, 0.05%), sgRNA (2, 0.03%), and siRNA,dsRNA (1, 0.01%).",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-006:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "value_distribution",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 20,
+            "field_concept": "rna_type"
+          },
+          "summary": "value_distribution returned 9 evidence item(s).",
+          "facts": {
+            "field_concept": "rna_type",
+            "distribution_items": [
+              {
+                "value": "dsRNA",
+                "count": 6889,
+                "share": 0.9213588337568543
+              },
+              {
+                "value": "siRNA",
+                "count": 270,
+                "share": 0.03611073960144443
+              },
+              {
+                "value": "hpRNA",
+                "count": 155,
+                "share": 0.02073023940082921
+              },
+              {
+                "value": "miRNA",
+                "count": 108,
+                "share": 0.014444295840577772
+              },
+              {
+                "value": "N/A",
+                "count": 25,
+                "share": 0.0033435870001337436
+              },
+              {
+                "value": "shRNA",
+                "count": 23,
+                "share": 0.003076100040123044
+              },
+              {
+                "value": "ssRNA",
+                "count": 4,
+                "share": 0.0005349739200213989
+              },
+              {
+                "value": "sgRNA",
+                "count": 2,
+                "share": 0.00026748696001069946
+              },
+              {
+                "value": "siRNA,dsRNA",
+                "count": 1,
+                "share": 0.00013374348000534973
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "intent_1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 6.14
+        }
+      ],
+      "latency_ms": 19750.34
+    },
+    "no_tool": {
+      "answer": "I cannot access the RNAi benchmark database or any records, so I cannot retrieve or verify the RNA type distribution across all records.\n\nIn RNAi research, common RNA types include small interfering RNA (siRNA), short hairpin RNA (shRNA), and microRNA (miRNA), but a concrete distribution would require database inspection, which is beyond my capabilities as a no‑tool assistant.",
+      "latency_ms": 2770
+    }
+  }
+}

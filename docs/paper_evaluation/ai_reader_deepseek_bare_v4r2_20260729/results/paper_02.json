@@ -1,0 +1,75 @@
+{
+  "schema_version": "bare-deepseek-text-prompt-result-v1",
+  "paper_index": 2,
+  "pdf_path": "test/AI_reader_test/2.pdf",
+  "pdf_sha256": "d90dfa5dc3ac740b4ac84f7a38e1fc614ffc2225ada7901a3460fe1fc8ab89e8",
+  "text_path": "docs/paper_evaluation/ai_reader_deepseek_bare_v4r2_20260729/texts/paper_02.txt",
+  "text_sha256": "43fcd63d9f2ab1e73e7d5f3608384722ad8bda4732fe0a3ec952d79d24fa20b0",
+  "model_id": "deepseek-v4-flash",
+  "prompt_style": "single small direct extraction prompt",
+  "status": "success",
+  "text_chars": 50473,
+  "pages": 12,
+  "entry_count": 2,
+  "entries": [
+    {
+      "target_pest": "Tuta absoluta",
+      "pest_stage": "late female pupae",
+      "target_gene": "TaISWI",
+      "rna_type": "dsRNA",
+      "delivery_material": "injection",
+      "feeding_material": null,
+      "dosage": "0.6 µg",
+      "duration": "72 h (mRNA measurement); 8 d (fecundity)",
+      "relative_mrna_level": "45.39% ± 13.14%",
+      "phenotypic_result": "significantly reduced ovary development, fecundity (total oviposition 32.84 ± 18.36 eggs per female), hatchability (58.39% ± 16.68%), and longevity (8.21 ± 2.15 d)",
+      "source_quote": "Injection of TaISWI or TaBRM dsRNA at the late pupa stage significantly inhibited adult ovary development and reduced fecundity, hatchability, and longevity in the adult females."
+    },
+    {
+      "target_pest": "Tuta absoluta",
+      "pest_stage": "late female pupae",
+      "target_gene": "TaBRM",
+      "rna_type": "dsRNA",
+      "delivery_material": "injection",
+      "feeding_material": null,
+      "dosage": "0.6 µg",
+      "duration": "72 h (mRNA measurement); 8 d (fecundity)",
+      "relative_mrna_level": "35.32% ± 11.35%",
+      "phenotypic_result": "significantly reduced ovary development, fecundity (total oviposition 27.16 ± 16.36 eggs per female), hatchability (51.71% ± 24.30%), and longevity (6.95 ± 2.78 d)",
+      "source_quote": "Injection of TaISWI or TaBRM dsRNA at the late pupa stage significantly inhibited adult ovary development and reduced fecundity, hatchability, and longevity in the adult females."
+    }
+  ],
+  "raw_response": {
+    "id": "2d3debfb-1cf1-4876-90db-8e5801fafc27",
+    "object": "chat.completion",
+    "created": 1785308073,
+    "model": "deepseek-v4-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"entries\": [\n    {\n      \"target_pest\": \"Tuta absoluta\",\n      \"pest_stage\": \"late female pupae\",\n      \"target_gene\": \"TaISWI\",\n      \"rna_type\": \"dsRNA\",\n      \"delivery_material\": \"injection\",\n      \"feeding_material\": null,\n      \"dosage\": \"0.6 µg\",\n      \"duration\": \"72 h (mRNA measurement); 8 d (fecundity)\",\n      \"relative_mrna_level\": \"45.39% ± 13.14%\",\n      \"phenotypic_result\": \"significantly reduced ovary development, fecundity (total oviposition 32.84 ± 18.36 eggs per female), hatchability (58.39% ± 16.68%), and longevity (8.21 ± 2.15 d)\",\n      \"source_quote\": \"Injection of TaISWI or TaBRM dsRNA at the late pupa stage significantly inhibited adult ovary development and reduced fecundity, hatchability, and longevity in the adult females.\"\n    },\n    {\n      \"target_pest\": \"Tuta absoluta\",\n      \"pest_stage\": \"late female pupae\",\n      \"target_gene\": \"TaBRM\",\n      \"rna_type\": \"dsRNA\",\n      \"delivery_material\": \"injection\",\n      \"feeding_material\": null,\n      \"dosage\": \"0.6 µg\",\n      \"duration\": \"72 h (mRNA measurement); 8 d (fecundity)\",\n      \"relative_mrna_level\": \"35.32% ± 11.35%\",\n      \"phenotypic_result\": \"significantly reduced ovary development, fecundity (total oviposition 27.16 ± 16.36 eggs per female), hatchability (51.71% ± 24.30%), and longevity (6.95 ± 2.78 d)\",\n      \"source_quote\": \"Injection of TaISWI or TaBRM dsRNA at the late pupa stage significantly inhibited adult ovary development and reduced fecundity, hatchability, and longevity in the adult females.\"\n    }\n  ]\n}",
+          "reasoning_content": "We need to extract RNAi treatment entries from the paper. The paper describes injection of dsRNA targeting ISWI and BRM genes in Tuta absoluta. The relevant sections are Results 2.4 and 2.5. We have two distinct treatments: dsISWI and dsBRM. Each has details: target pest Tuta absoluta, pest stage (late female pupae), target gene (TaISWI or TaBRM), rna_type (dsRNA), delivery material (injection), feeding material null, dosage (0.6 µg), duration (72h for mRNA measurement, but phenotypic results over 8 days), relative_mrna_level (45.39% for ISWI, 35.32% for BRM), phenotypic_result (reduced fecundity, hatchability, longevity), and source_quote. We should extract quotes for each. Also note that the paper also mentions injection of water and EGFP as controls, but we exclude those. So two entries."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 15324,
+      "completion_tokens": 675,
+      "total_tokens": 15999,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 207
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 15324
+    },
+    "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402"
+  },
+  "elapsed_seconds": 6.883
+}

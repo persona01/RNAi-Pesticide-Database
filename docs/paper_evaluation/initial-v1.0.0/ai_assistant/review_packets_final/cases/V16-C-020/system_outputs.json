@@ -1,0 +1,92 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The pest orders with the most RNAi records are Hemiptera (2,470 records), Coleoptera (1,910 records), and Lepidoptera (1,883 records), followed by Diptera (485), Orthoptera (303), Trombidiformes (227), Thysanoptera (85), Hymenoptera (61), Blattodea (29), and Psocodea (6).",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-020:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "top_values",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 10,
+            "field_concept": "pest_order"
+          },
+          "summary": "top_values returned 10 evidence item(s).",
+          "facts": {
+            "field_concept": "pest_order",
+            "ranked_items": [
+              {
+                "value": "Hemiptera",
+                "count": 2470
+              },
+              {
+                "value": "Coleoptera",
+                "count": 1910
+              },
+              {
+                "value": "Lepidoptera",
+                "count": 1883
+              },
+              {
+                "value": "Diptera",
+                "count": 485
+              },
+              {
+                "value": "Orthoptera",
+                "count": 303
+              },
+              {
+                "value": "Trombidiformes",
+                "count": 227
+              },
+              {
+                "value": "Thysanoptera",
+                "count": 85
+              },
+              {
+                "value": "Hymenoptera",
+                "count": 61
+              },
+              {
+                "value": "Blattodea",
+                "count": 29
+              },
+              {
+                "value": "Psocodea",
+                "count": 6
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "intent_1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 5.79
+        }
+      ],
+      "latency_ms": 19621.12
+    },
+    "no_tool": {
+      "answer": "I cannot access the project database or any RNAi records, so I am unable to determine which pest orders have the most RNAi records. For that information, you would need to query the database directly.",
+      "latency_ms": 2147
+    }
+  }
+}

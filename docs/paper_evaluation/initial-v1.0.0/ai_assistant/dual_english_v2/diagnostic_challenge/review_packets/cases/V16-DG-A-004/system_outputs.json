@@ -1,0 +1,1266 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-A-004",
+      "run_key": "V16-DG-A-004",
+      "group": "diagnostic aggregate",
+      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "value_distribution"
+      ],
+      "executed_tools": [
+        "value_distribution"
+      ],
+      "attempted_tools": [
+        "value_distribution"
+      ],
+      "rejected_tools": [
+        "field_presence_summary"
+      ],
+      "compiler_rejections": [
+        {
+          "tool_intent_id": "I2",
+          "reason_code": "compiler_invalid_intent_shape",
+          "offending_path": "argument_intent",
+          "diagnostics": {}
+        }
+      ],
+      "gate_rejections": [
+        {
+          "tool": "field_presence_summary",
+          "reason_code": "compiler_invalid_intent_shape",
+          "offending_path": "argument_intent"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Count records by RNAi efficiency category and keep missing values separate.",
+          "terminal": "answer",
+          "tools": [
+            "value_distribution"
+          ],
+          "executed_tools": [
+            "value_distribution"
+          ],
+          "attempted_tools": [
+            "value_distribution"
+          ],
+          "rejected_tools": [
+            "field_presence_summary"
+          ],
+          "compiler_rejections": [
+            {
+              "tool_intent_id": "I2",
+              "reason_code": "compiler_invalid_intent_shape",
+              "offending_path": "argument_intent",
+              "diagnostics": {}
+            }
+          ],
+          "gate_rejections": [
+            {
+              "tool": "field_presence_summary",
+              "reason_code": "compiler_invalid_intent_shape",
+              "offending_path": "argument_intent"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 33022.06,
+            "route_ms": 0.13,
+            "planner_ms": 20119.41,
+            "gate_ms": 35.69,
+            "tool_ms": 12.11,
+            "judge_ms": 0.0,
+            "derive_ms": 0.02,
+            "composer_ms": 4147.28,
+            "total_ms": 30975.85,
+            "planner_input_chars": 878,
+            "judge_input_chars": 0,
+            "composer_input_chars": 2869,
+            "planner_input_est_tokens": 219,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 717,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 2402,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 30913.579999999998,
+            "llm_input_chars": 19321,
+            "llm_output_chars": 3070
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "6e3417be-59af-4921-9306-61008626f025",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "6e3417be-59af-4921-9306-61008626f025",
+                "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                    "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "I1",
+                    "task_id": "T1",
+                    "tool": "value_distribution",
+                    "params": {
+                      "field_concept": "rnai_efficiency_on_phenotype"
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-A-004:e2",
+                    "round": 1,
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "field_presence_summary",
+                    "source_params": {
+                      "field_concepts": [
+                        "rnai_efficiency_on_phenotype"
+                      ]
+                    },
+                    "summary": "field_presence_summary rejected by compiler: compiler_invalid_intent_shape",
+                    "facts": {
+                      "offending_path": "argument_intent",
+                      "diagnostics": {}
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "T1",
+                      "tool_call_id": "I2",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "compiler_invalid_intent_shape",
+                    "elapsed_ms": 0.0
+                  },
+                  {
+                    "id": "session:v16-V16-DG-A-004:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "value_distribution",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "rnai_efficiency_on_phenotype"
+                    },
+                    "summary": "value_distribution returned 5 evidence item(s).",
+                    "facts": {
+                      "field_concept": "rnai_efficiency_on_phenotype",
+                      "distribution_items": [
+                        {
+                          "value": "Medium",
+                          "count": 2349,
+                          "share": 0.3141634345325665
+                        },
+                        {
+                          "value": "N/A",
+                          "count": 1840,
+                          "share": 0.24608800320984353
+                        },
+                        {
+                          "value": "High",
+                          "count": 1793,
+                          "share": 0.2398020596495921
+                        },
+                        {
+                          "value": "Low",
+                          "count": 1492,
+                          "share": 0.19954527216798182
+                        },
+                        {
+                          "value": "Ineffective",
+                          "count": 3,
+                          "share": 0.00040123044001604924
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "T1",
+                      "tool_call_id": "I1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 12.06
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "T1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The distribution of records by RNAi efficiency category is as follows: Medium: 2349, N/A (missing): 1840, High: 1793, Low: 1492, Ineffective: 3. Missing values are counted separately under 'N/A'.",
+                  "claims": [
+                    {
+                      "claim": "There are 2349 records with RNAi efficiency 'Medium'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 1840 records with missing RNAi efficiency (categorized as 'N/A').",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 1793 records with RNAi efficiency 'High'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 1492 records with RNAi efficiency 'Low'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 3 records with RNAi efficiency 'Ineffective'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "T1",
+                          "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                          "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "I1",
+                          "task_id": "T1",
+                          "tool": "value_distribution",
+                          "argument_intent": {
+                            "field_concept": "rnai_efficiency_on_phenotype"
+                          }
+                        },
+                        {
+                          "id": "I2",
+                          "task_id": "T1",
+                          "tool": "field_presence_summary",
+                          "argument_intent": {
+                            "field_concepts": [
+                              "rnai_efficiency_on_phenotype"
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "T1",
+                          "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                          "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "I1",
+                          "task_id": "T1",
+                          "tool": "value_distribution",
+                          "argument_intent": {
+                            "field_concept": "rnai_efficiency_on_phenotype"
+                          }
+                        },
+                        {
+                          "id": "I2",
+                          "task_id": "T1",
+                          "tool": "field_presence_summary",
+                          "argument_intent": {
+                            "field_concepts": [
+                              "rnai_efficiency_on_phenotype"
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "I1",
+                        "task_id": "T1",
+                        "tool": "value_distribution",
+                        "argument_intent": {
+                          "field_concept": "rnai_efficiency_on_phenotype"
+                        }
+                      },
+                      {
+                        "id": "I2",
+                        "task_id": "T1",
+                        "tool": "field_presence_summary",
+                        "argument_intent": {
+                          "field_concepts": [
+                            "rnai_efficiency_on_phenotype"
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "I1",
+                        "task_id": "T1",
+                        "tool": "value_distribution",
+                        "params": {
+                          "field_concept": "rnai_efficiency_on_phenotype"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "I1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "I1",
+                          "task_id": "T1",
+                          "tool": "value_distribution",
+                          "params": {
+                            "field_concept": "rnai_efficiency_on_phenotype"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "I2",
+                        "allowed": false,
+                        "tool_call": null,
+                        "reason_code": "compiler_invalid_intent_shape",
+                        "offending_path": "argument_intent",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "I1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "I1",
+                          "task_id": "T1",
+                          "tool": "value_distribution",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "rnai_efficiency_on_phenotype"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-A-004:e2",
+                      "session:v16-V16-DG-A-004:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "T1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-DG-A-004:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 20119.41,
+                    "tool_ms": 12.11,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 878,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.13,
+                  "planner_ms": 20119.41,
+                  "gate_ms": 35.69,
+                  "tool_ms": 12.11,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.02,
+                  "composer_ms": 4147.28,
+                  "total_ms": 30975.85,
+                  "planner_input_chars": 878,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 2869,
+                  "planner_input_est_tokens": 219,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 717,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 2402,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 30913.579999999998,
+                  "llm_input_chars": 19321,
+                  "llm_output_chars": 3070
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-A-004",
+                  "next_evidence_number": 3,
+                  "last_question": "Count records by RNAi efficiency category and keep missing values separate.",
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                      "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-DG-A-004:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "value_distribution",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "rnai_efficiency_on_phenotype"
+                      },
+                      "summary": "value_distribution returned 5 evidence item(s).",
+                      "facts": {
+                        "field_concept": "rnai_efficiency_on_phenotype",
+                        "distribution_items": [
+                          {
+                            "value": "Medium",
+                            "count": 2349,
+                            "share": 0.3141634345325665
+                          },
+                          {
+                            "value": "N/A",
+                            "count": 1840,
+                            "share": 0.24608800320984353
+                          },
+                          {
+                            "value": "High",
+                            "count": 1793,
+                            "share": 0.2398020596495921
+                          },
+                          {
+                            "value": "Low",
+                            "count": 1492,
+                            "share": 0.19954527216798182
+                          },
+                          {
+                            "value": "Ineffective",
+                            "count": 3,
+                            "share": 0.00040123044001604924
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "T1",
+                        "tool_call_id": "I1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 12.06
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "There are 2349 records with RNAi efficiency 'Medium'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 1840 records with missing RNAi efficiency (categorized as 'N/A').",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 1793 records with RNAi efficiency 'High'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 1492 records with RNAi efficiency 'Low'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "There are 3 records with RNAi efficiency 'Ineffective'.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Count records by RNAi efficiency category and keep missing values separate."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The distribution of records by RNAi efficiency category is as follows: Medium: 2349, N/A (missing): 1840, High: 1793, Low: 1492, Ineffective: 3. Missing values are counted separately under 'N/A'.",
+            "markdown": "The distribution of records by RNAi efficiency category is as follows: Medium: 2349, N/A (missing): 1840, High: 1793, Low: 1492, Ineffective: 3. Missing values are counted separately under 'N/A'.",
+            "followup_questions": [
+              "Can you show the supporting database records for Count records by RNAi efficiency category and keep missing values separate?",
+              "Can you narrow this to a more specific database filter for Count records by RNAi efficiency category and keep missing values separate?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-DG-A-004:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 33022.13,
+        "route_ms": 0.13,
+        "planner_ms": 20119.41,
+        "gate_ms": 35.69,
+        "tool_ms": 12.11,
+        "judge_ms": 0.0,
+        "derive_ms": 0.02,
+        "composer_ms": 4147.28,
+        "total_ms": 30975.85,
+        "planner_input_chars": 878,
+        "judge_input_chars": 0,
+        "composer_input_chars": 2869,
+        "planner_input_est_tokens": 219,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 717,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 2402,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 30913.579999999998,
+        "llm_input_chars": 19321,
+        "llm_output_chars": 3070
+      },
+      "event_count": 30,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "6e3417be-59af-4921-9306-61008626f025",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "6e3417be-59af-4921-9306-61008626f025",
+            "question": "Count records by RNAi efficiency category and keep missing values separate.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "T1",
+                "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "I1",
+                "task_id": "T1",
+                "tool": "value_distribution",
+                "params": {
+                  "field_concept": "rnai_efficiency_on_phenotype"
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-A-004:e2",
+                "round": 1,
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "field_presence_summary",
+                "source_params": {
+                  "field_concepts": [
+                    "rnai_efficiency_on_phenotype"
+                  ]
+                },
+                "summary": "field_presence_summary rejected by compiler: compiler_invalid_intent_shape",
+                "facts": {
+                  "offending_path": "argument_intent",
+                  "diagnostics": {}
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "I2",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "compiler_invalid_intent_shape",
+                "elapsed_ms": 0.0
+              },
+              {
+                "id": "session:v16-V16-DG-A-004:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "value_distribution",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "rnai_efficiency_on_phenotype"
+                },
+                "summary": "value_distribution returned 5 evidence item(s).",
+                "facts": {
+                  "field_concept": "rnai_efficiency_on_phenotype",
+                  "distribution_items": [
+                    {
+                      "value": "Medium",
+                      "count": 2349,
+                      "share": 0.3141634345325665
+                    },
+                    {
+                      "value": "N/A",
+                      "count": 1840,
+                      "share": 0.24608800320984353
+                    },
+                    {
+                      "value": "High",
+                      "count": 1793,
+                      "share": 0.2398020596495921
+                    },
+                    {
+                      "value": "Low",
+                      "count": 1492,
+                      "share": 0.19954527216798182
+                    },
+                    {
+                      "value": "Ineffective",
+                      "count": 3,
+                      "share": 0.00040123044001604924
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "I1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 12.06
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "T1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The distribution of records by RNAi efficiency category is as follows: Medium: 2349, N/A (missing): 1840, High: 1793, Low: 1492, Ineffective: 3. Missing values are counted separately under 'N/A'.",
+              "claims": [
+                {
+                  "claim": "There are 2349 records with RNAi efficiency 'Medium'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 1840 records with missing RNAi efficiency (categorized as 'N/A').",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 1793 records with RNAi efficiency 'High'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 1492 records with RNAi efficiency 'Low'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 3 records with RNAi efficiency 'Ineffective'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-DG-A-004:e1"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                      "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "I1",
+                      "task_id": "T1",
+                      "tool": "value_distribution",
+                      "argument_intent": {
+                        "field_concept": "rnai_efficiency_on_phenotype"
+                      }
+                    },
+                    {
+                      "id": "I2",
+                      "task_id": "T1",
+                      "tool": "field_presence_summary",
+                      "argument_intent": {
+                        "field_concepts": [
+                          "rnai_efficiency_on_phenotype"
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                      "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "I1",
+                      "task_id": "T1",
+                      "tool": "value_distribution",
+                      "argument_intent": {
+                        "field_concept": "rnai_efficiency_on_phenotype"
+                      }
+                    },
+                    {
+                      "id": "I2",
+                      "task_id": "T1",
+                      "tool": "field_presence_summary",
+                      "argument_intent": {
+                        "field_concepts": [
+                          "rnai_efficiency_on_phenotype"
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "I1",
+                    "task_id": "T1",
+                    "tool": "value_distribution",
+                    "argument_intent": {
+                      "field_concept": "rnai_efficiency_on_phenotype"
+                    }
+                  },
+                  {
+                    "id": "I2",
+                    "task_id": "T1",
+                    "tool": "field_presence_summary",
+                    "argument_intent": {
+                      "field_concepts": [
+                        "rnai_efficiency_on_phenotype"
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "I1",
+                    "task_id": "T1",
+                    "tool": "value_distribution",
+                    "params": {
+                      "field_concept": "rnai_efficiency_on_phenotype"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "I1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "I1",
+                      "task_id": "T1",
+                      "tool": "value_distribution",
+                      "params": {
+                        "field_concept": "rnai_efficiency_on_phenotype"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "I2",
+                    "allowed": false,
+                    "tool_call": null,
+                    "reason_code": "compiler_invalid_intent_shape",
+                    "offending_path": "argument_intent",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "I1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "I1",
+                      "task_id": "T1",
+                      "tool": "value_distribution",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "rnai_efficiency_on_phenotype"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-A-004:e2",
+                  "session:v16-V16-DG-A-004:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "T1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-A-004:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 20119.41,
+                "tool_ms": 12.11,
+                "judge_ms": 0.0,
+                "planner_input_chars": 878,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.13,
+              "planner_ms": 20119.41,
+              "gate_ms": 35.69,
+              "tool_ms": 12.11,
+              "judge_ms": 0.0,
+              "derive_ms": 0.02,
+              "composer_ms": 4147.28,
+              "total_ms": 30975.85,
+              "planner_input_chars": 878,
+              "judge_input_chars": 0,
+              "composer_input_chars": 2869,
+              "planner_input_est_tokens": 219,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 717,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 2402,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 30913.579999999998,
+              "llm_input_chars": 19321,
+              "llm_output_chars": 3070
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-A-004",
+              "next_evidence_number": 3,
+              "last_question": "Count records by RNAi efficiency category and keep missing values separate.",
+              "tasks": [
+                {
+                  "id": "T1",
+                  "question": "Count records by RNAi efficiency category and keep missing values separate.",
+                  "goal": "Obtain counts in each efficiency category and also count missing (null) values for rnai_efficiency_on_phenotype.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-DG-A-004:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "value_distribution",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 20,
+                    "field_concept": "rnai_efficiency_on_phenotype"
+                  },
+                  "summary": "value_distribution returned 5 evidence item(s).",
+                  "facts": {
+                    "field_concept": "rnai_efficiency_on_phenotype",
+                    "distribution_items": [
+                      {
+                        "value": "Medium",
+                        "count": 2349,
+                        "share": 0.3141634345325665
+                      },
+                      {
+                        "value": "N/A",
+                        "count": 1840,
+                        "share": 0.24608800320984353
+                      },
+                      {
+                        "value": "High",
+                        "count": 1793,
+                        "share": 0.2398020596495921
+                      },
+                      {
+                        "value": "Low",
+                        "count": 1492,
+                        "share": 0.19954527216798182
+                      },
+                      {
+                        "value": "Ineffective",
+                        "count": 3,
+                        "share": 0.00040123044001604924
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "T1",
+                    "tool_call_id": "I1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 12.06
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "There are 2349 records with RNAi efficiency 'Medium'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 1840 records with missing RNAi efficiency (categorized as 'N/A').",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 1793 records with RNAi efficiency 'High'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 1492 records with RNAi efficiency 'Low'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                },
+                {
+                  "claim": "There are 3 records with RNAi efficiency 'Ineffective'.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-A-004:e1"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Count records by RNAi efficiency category and keep missing values separate."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The distribution of records by RNAi efficiency category is as follows: Medium: 2349, N/A (missing): 1840, High: 1793, Low: 1492, Ineffective: 3. Missing values are counted separately under 'N/A'.",
+        "markdown": "The distribution of records by RNAi efficiency category is as follows: Medium: 2349, N/A (missing): 1840, High: 1793, Low: 1492, Ineffective: 3. Missing values are counted separately under 'N/A'.",
+        "followup_questions": [
+          "Can you show the supporting database records for Count records by RNAi efficiency category and keep missing values separate?",
+          "Can you narrow this to a more specific database filter for Count records by RNAi efficiency category and keep missing values separate?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-DG-A-004:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-A-004",
+      "category": "aggregate",
+      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+      "answer": "I am unable to access the project database or query records, so I cannot provide any counts of records by RNAi efficiency category, nor separate missing values. This is a database-specific task that requires direct access to the underlying data.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 2616,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-launch-semantic",
+  "paper_index": 3,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "retrospective_random_test",
+  "source_gold_fact_count": 14,
+  "scored_gold_fact_count": 14,
+  "content_counts": {
+    "tp": 12,
+    "fp_unsupported": 9,
+    "fn": 2,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.5714285714285714,
+    "recall": 0.8571428571428571,
+    "f1": 0.6857142857142857
+  },
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "semantic_match_override_count": 0,
+  "non_penalizing_diagnostic_count": 2,
+  "remaining_missing_gold_fact_ids": [
+    "p03_g002",
+    "p03_g013"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "projection_id": "projection_f0c5ea4f88ecd2b6a37d",
+      "public_field": "Delivery Material",
+      "public_value": "distilled water",
+      "reason": "Water/vehicle is not a supported carrier or formulation fact."
+    },
+    {
+      "projection_id": "projection_f0c5ea4f88ecd2b6a37d",
+      "public_field": "Duration",
+      "public_value": "9 days",
+      "reason": "Observation duration substituted for the exposure/sampling owner in a mixed molecular/exposure record."
+    },
+    {
+      "projection_id": "projection_5ad2a7f1400b807b316e",
+      "public_field": "Delivery Material",
+      "public_value": "distilled water",
+      "reason": "Water/vehicle is not a supported carrier or formulation fact."
+    },
+    {
+      "projection_id": "projection_5ad2a7f1400b807b316e",
+      "public_field": "Duration",
+      "public_value": "9 days",
+      "reason": "Observation duration substituted for the exposure-duration owner."
+    },
+    {
+      "projection_id": "projection_6f53ee0e06f024752a9e",
+      "public_field": "Delivery Material",
+      "public_value": "distilled water",
+      "reason": "Water/vehicle is not a supported carrier or formulation fact."
+    },
+    {
+      "projection_id": "projection_6f53ee0e06f024752a9e",
+      "public_field": "Duration",
+      "public_value": "9 days",
+      "reason": "The source binds the 25×10^-6 g/L key result to 6 days, not 9 days."
+    },
+    {
+      "projection_id": "projection_62fb96a3c0031bcafa79",
+      "public_field": "Delivery Material",
+      "public_value": "water",
+      "reason": "Water/vehicle is not a supported carrier or formulation fact."
+    },
+    {
+      "projection_id": "projection_d880fecaba12010c5df9",
+      "public_field": "Delivery Material",
+      "public_value": "water",
+      "reason": "Water/vehicle is not a supported carrier or formulation fact."
+    },
+    {
+      "projection_id": "projection_9a3ebb105326dcf5412c",
+      "public_field": "Notes",
+      "public_value": "PSMB5 protein decreased 76-88%",
+      "reason": "The 76-88% protein knockdown belongs to the 48/72 h exposure context, not this 24 h exposure record."
+    }
+  ],
+  "limits": [
+    "One frozen paper-03 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability.",
+    "This is a retrospective random test on a historical development paper, not an unseen holdout."
+  ]
+}

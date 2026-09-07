@@ -2,6 +2,7 @@
 
 from .common import CONTRACT_VERSION, ContractModel, fingerprint
 from .response import (
+    AnswerDataResult,
     AnswerResponse,
     AssistantResponse,
     ClarificationResponse,
@@ -15,6 +16,7 @@ __all__ = [
     "CONTRACT_VERSION",
     "ContractModel",
     "fingerprint",
+    "AnswerDataResult",
     "AnswerResponse",
     "AssistantResponse",
     "ClarificationResponse",

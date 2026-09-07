@@ -1,0 +1,112 @@
+{
+  "run_id": "v16-smoke-20260613T055240Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260613T055240Z",
+      "case_id": "V16-6-M-002",
+      "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 9786.99
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-002",
+        "group": "mixed",
+        "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "StageContractError",
+        "message": "2 validation errors for RouteResolution\nclarification_question\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_type\nclarification_options\n  Input should be a valid tuple [type=tuple_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.12/v/tuple_type"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T055240Z",
+      "case_id": "V16-6-M-003",
+      "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+      "failed_stage": "acceptance",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "route": "clarification",
+        "answer": "To find the right records, please clarify what you mean by 'delivery materials' and 'seem to matter'. Which of the following best describes your intent?",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": false,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.03
+        }
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-003",
+        "group": "mixed",
+        "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {
+        "route_ms": 0.03
+      },
+      "error_category": "test_expectation_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "acceptance output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw acceptance output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": null
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

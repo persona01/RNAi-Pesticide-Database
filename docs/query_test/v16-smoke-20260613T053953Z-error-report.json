@@ -1,0 +1,482 @@
+{
+  "run_id": "v16-smoke-20260613T053953Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-A-001",
+      "question": "Can you explain knockdown efficiency in plain English?",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 0.12
+      },
+      "reproduction_input": {
+        "id": "V16-6-A-001",
+        "group": "answer",
+        "question": "Can you explain knockdown efficiency in plain English?",
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "API Key not configured."
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-A-002",
+      "question": "What does LC50 mean when I read a study summary?",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 76.29
+      },
+      "reproduction_input": {
+        "id": "V16-6-A-002",
+        "group": "answer",
+        "question": "What does LC50 mean when I read a study summary?",
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "LlmGatewayError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-A-003",
+      "question": "Why is knockdown efficiency not the same as mortality?",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 0.04
+      },
+      "reproduction_input": {
+        "id": "V16-6-A-003",
+        "group": "answer",
+        "question": "Why is knockdown efficiency not the same as mortality?",
+        "allowed_terminals": [
+          "answer"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "API Key not configured."
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-E-001",
+      "question": "Show me records for Plutella xylostella with dsRNA.",
+      "failed_stage": "planner",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 75.39
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-001",
+        "group": "evidence",
+        "question": "Show me records for Plutella xylostella with dsRNA.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {
+        "purpose": "planner",
+        "status_code": 0,
+        "attempts": 0
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "planner output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw planner output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "V16WorkflowError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-E-002",
+      "question": "Find the studies that mention LC50 for Tuta absoluta.",
+      "failed_stage": "planner",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 19.08
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-002",
+        "group": "evidence",
+        "question": "Find the studies that mention LC50 for Tuta absoluta.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {
+        "purpose": "planner",
+        "status_code": 0,
+        "attempts": 0
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "planner output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw planner output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "V16WorkflowError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-E-003",
+      "question": "I need the entries that mention phenotypic results for Spodoptera exigua.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 31.94
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-003",
+        "group": "evidence",
+        "question": "I need the entries that mention phenotypic results for Spodoptera exigua.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "LlmGatewayError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-E-004",
+      "question": "Which records talk about miRNA and target genes?",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 15.68
+      },
+      "reproduction_input": {
+        "id": "V16-6-E-004",
+        "group": "evidence",
+        "question": "Which records talk about miRNA and target genes?",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "LlmGatewayError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-M-001",
+      "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 18.02
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-001",
+        "group": "mixed",
+        "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "LlmGatewayError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-M-002",
+      "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 17.53
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-002",
+        "group": "mixed",
+        "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "LlmGatewayError",
+        "message": "AI API key is not configured"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T053953Z",
+      "case_id": "V16-6-M-003",
+      "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+      "failed_stage": "infrastructure",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 18.9
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-003",
+        "group": "mixed",
+        "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "infrastructure_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "infrastructure output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw infrastructure output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "LlmGatewayError",
+        "message": "AI API key is not configured"
+      }
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

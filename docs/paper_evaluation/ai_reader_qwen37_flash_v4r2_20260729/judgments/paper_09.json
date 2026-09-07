@@ -1,0 +1,445 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "benchmark_revision": "2026-07-28-r2",
+  "paper_index": 9,
+  "prediction_file": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_09.json",
+  "prediction_sha256": "75b11b6b7c8ce54fd57905dfbb3b8327c2cd336589b76ff95cb62228a35a26a8",
+  "gold_file": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_09.json",
+  "gold_sha256": "6424801d5ccdc73a8e0f16f55611aa1bb9ffa2a22c2ea7ec7528eeda7b800d30",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "judgment_scope": {
+    "truth_source": "original_paper_only",
+    "allowed_inputs": [
+      "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_09.json",
+      "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_09.json",
+      "docs/paper_evaluation/ai_reader_deepseek_v4/BENCHMARK_STANDARD_V4_R2.md"
+    ],
+    "forbidden_inputs_respected": true
+  },
+  "gold_partition": {
+    "matched": [
+      {
+        "gold_fact_id": "p09_g001",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Target Pest",
+            "value": "Nilaparvata lugens"
+          },
+          {
+            "projection_id": "projection_1afffabcaa394ee2f3db",
+            "field": "Target Pest",
+            "value": "Brown planthopper"
+          }
+        ],
+        "rationale": "Prediction preserves the primary pest with an accepted alias."
+      },
+      {
+        "gold_fact_id": "p09_g002",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_563ba33b90d0aa4df18f",
+            "field": "Target Pest",
+            "value": "Sogatella furcifera"
+          }
+        ],
+        "rationale": "Prediction preserves WBPH as an independently tested target pest."
+      },
+      {
+        "gold_fact_id": "p09_g003",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_fa5447bebd76b6c9e27b",
+            "field": "Target Pest",
+            "value": "Laodelphax striatellus"
+          }
+        ],
+        "rationale": "Prediction preserves SBPH as an independently tested target pest."
+      },
+      {
+        "gold_fact_id": "p09_g004",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Pest Developmental Stage",
+            "value": "Larva/Nymph"
+          },
+          {
+            "projection_id": "projection_563ba33b90d0aa4df18f",
+            "field": "Pest Developmental Stage",
+            "value": "Larva/Nymph"
+          },
+          {
+            "projection_id": "projection_fa5447bebd76b6c9e27b",
+            "field": "Pest Developmental Stage",
+            "value": "Larva/Nymph"
+          }
+        ],
+        "rationale": "Broad nymph-stage context is preserved."
+      },
+      {
+        "gold_fact_id": "p09_g006",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Target Gene",
+            "value": "NlthrS"
+          },
+          {
+            "projection_id": "projection_1afffabcaa394ee2f3db",
+            "field": "Target Gene",
+            "value": "NlthrS-1"
+          }
+        ],
+        "rationale": "Prediction preserves the intended BPH target gene."
+      },
+      {
+        "gold_fact_id": "p09_g007",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_563ba33b90d0aa4df18f",
+            "field": "Target Gene",
+            "value": "NlthrS"
+          }
+        ],
+        "rationale": "Prediction preserves the same dsNlthrS-targeting homolog treatment in WBPH."
+      },
+      {
+        "gold_fact_id": "p09_g008",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_fa5447bebd76b6c9e27b",
+            "field": "Target Gene",
+            "value": "NlthrS"
+          }
+        ],
+        "rationale": "Prediction preserves the same dsNlthrS-targeting homolog treatment in SBPH."
+      },
+      {
+        "gold_fact_id": "p09_g009",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Gene Function",
+            "value": "Threonyl-tRNA synthetase"
+          }
+        ],
+        "rationale": "Prediction preserves a user-sufficient function label for the target enzyme."
+      },
+      {
+        "gold_fact_id": "p09_g010",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "RNA Type",
+            "value": "dsRNA"
+          }
+        ],
+        "rationale": "Prediction explicitly identifies the RNA type."
+      },
+      {
+        "gold_fact_id": "p09_g011",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "RNA Production Method",
+            "value": "T7 High Yield Transcription Kit"
+          }
+        ],
+        "rationale": "Prediction preserves the correct T7 in-vitro transcription method family."
+      },
+      {
+        "gold_fact_id": "p09_g013",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Dosage",
+            "value": "150 ng"
+          }
+        ],
+        "rationale": "Prediction preserves the administered dsRNA dose at user-relevant granularity."
+      },
+      {
+        "gold_fact_id": "p09_g015",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Phenotypic Result",
+            "value": "85.6% nymph mortality, molting disorder, extended nymph duration, shortened adult longevity"
+          },
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Duration",
+            "value": "10 days"
+          }
+        ],
+        "rationale": "Prediction preserves the main BPH nymph mortality and molting-failure efficacy result with the correct observation window."
+      },
+      {
+        "gold_fact_id": "p09_g016",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_d0240ee0e306674e2873",
+            "field": "Phenotypic Result",
+            "value": "85.6% nymph mortality, molting disorder, extended nymph duration, shortened adult longevity"
+          }
+        ],
+        "rationale": "Prediction preserves the developmental-delay and shortened-longevity phenotype."
+      },
+      {
+        "gold_fact_id": "p09_g017",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_93c30e9ce1e0a0a04559",
+            "field": "Phenotypic Result",
+            "value": "100% female infertility, almost 0 eggs laid, abnormal follicle cells"
+          }
+        ],
+        "rationale": "Prediction preserves the adult-female infertility and ovarian-malformation outcome."
+      },
+      {
+        "gold_fact_id": "p09_g018",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_1afffabcaa394ee2f3db",
+            "field": "Relative mRNA Level",
+            "value": "NlVgR down-regulated by 27.8%"
+          },
+          {
+            "projection_id": "projection_1afffabcaa394ee2f3db",
+            "field": "Duration",
+            "value": "3, 5, and 8 days post-injection; 5 days after knockdown"
+          }
+        ],
+        "rationale": "Prediction preserves the selective NlVgR reduction and retains the relevant 5-day timing context."
+      },
+      {
+        "gold_fact_id": "p09_g019",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_563ba33b90d0aa4df18f",
+            "field": "Phenotypic Result",
+            "value": "89.1–100% mortality, nymphs could not emerge into adults"
+          }
+        ],
+        "rationale": "Prediction preserves the WBPH lethality and blocked adult emergence result."
+      },
+      {
+        "gold_fact_id": "p09_g020",
+        "matched_prediction_refs": [
+          {
+            "projection_id": "projection_fa5447bebd76b6c9e27b",
+            "field": "Phenotypic Result",
+            "value": "89.1–100% mortality, nymphs could not emerge into adults"
+          }
+        ],
+        "rationale": "Prediction preserves the SBPH lethality and blocked adult emergence result."
+      }
+    ],
+    "missing": [
+      {
+        "gold_fact_id": "p09_g005",
+        "reason": "Prediction reports only a generic adult stage and does not preserve the owner-distinguishing female-adult stage."
+      },
+      {
+        "gold_fact_id": "p09_g012",
+        "reason": "Prediction does not preserve the delivery-material fact that the treatment was unformulated dsRNA delivered by mesothoracic injection."
+      },
+      {
+        "gold_fact_id": "p09_g014",
+        "reason": "Prediction preserves the 98.6% knockdown value but does not preserve the required 72 h sampling-time binding."
+      }
+    ],
+    "ambiguous": [],
+    "not_judged": [],
+    "standard_excluded": []
+  },
+  "unsupported_prediction_facts": [
+    {
+      "unsupported_id": "p09_fp_001",
+      "projection_id": "projection_9530e3b69dd67872c5ca",
+      "field": "Target Pest",
+      "value": "Inazuma dorsalis",
+      "reason": "This pest is not supported by the paper's intended-target experiments or Gold inventory.",
+      "public_field": "Target Pest",
+      "public_value": "Inazuma dorsalis"
+    },
+    {
+      "unsupported_id": "p09_fp_002",
+      "projection_id": "projection_9530e3b69dd67872c5ca",
+      "field": "Phenotypic Result",
+      "value": "97.3% mortality, nymphs could not emerge into adults",
+      "reason": "The paper does not support this efficacy result for Inazuma dorsalis.",
+      "public_field": "Phenotypic Result",
+      "public_value": "97.3% mortality, nymphs could not emerge into adults"
+    },
+    {
+      "unsupported_id": "p09_fp_003",
+      "projection_id": "projection_b7005b9029bd26aa0503",
+      "field": "Phenotypic Result",
+      "value": "No significant difference from control group",
+      "reason": "The paper does not support an Inazuma dorsalis no-effect RNAi result.",
+      "public_field": "Phenotypic Result",
+      "public_value": "No significant difference from control group"
+    },
+    {
+      "unsupported_id": "p09_fp_004",
+      "projection_id": "projection_1afffabcaa394ee2f3db",
+      "field": "Phenotypic Result",
+      "value": "Down-regulation of NlVgR (27.8%), ovarian malformation, sterility, high mortality (85.6%)",
+      "reason": "This row incorrectly mixes the adult-female ovarian experiment with the separate nymph mortality result; the 85.6% mortality claim is misbound in this owner context.",
+      "public_field": "Phenotypic Result",
+      "public_value": "Down-regulation of NlVgR (27.8%), ovarian malformation, sterility, high mortality (85.6%)"
+    }
+  ],
+  "semantic_match_overrides": [
+    {
+      "override_id": "p09_override_001",
+      "gold_fact_id": "p09_g011",
+      "projection_id": "projection_d0240ee0e306674e2873",
+      "field": "RNA Production Method",
+      "justification": "Vendor-specific 'T7 High Yield Transcription Kit' is accepted as the correct T7 in-vitro transcription method family.",
+      "public_field": "RNA Production Method",
+      "public_value": "T7 High Yield Transcription Kit"
+    },
+    {
+      "override_id": "p09_override_002",
+      "gold_fact_id": "p09_g007",
+      "projection_id": "projection_563ba33b90d0aa4df18f",
+      "field": "Target Gene",
+      "justification": "Public 'NlthrS' is accepted as the user-sufficient label for the dsNlthrS-targeted thrS homolog in WBPH.",
+      "public_field": "Target Gene",
+      "public_value": "NlthrS"
+    },
+    {
+      "override_id": "p09_override_003",
+      "gold_fact_id": "p09_g008",
+      "projection_id": "projection_fa5447bebd76b6c9e27b",
+      "field": "Target Gene",
+      "justification": "Public 'NlthrS' is accepted as the user-sufficient label for the dsNlthrS-targeted thrS homolog in SBPH.",
+      "public_field": "Target Gene",
+      "public_value": "NlthrS"
+    },
+    {
+      "override_id": "p09_override_004",
+      "gold_fact_id": "p09_g018",
+      "projection_id": "projection_1afffabcaa394ee2f3db",
+      "field": "Relative mRNA Level",
+      "justification": "The row contains extra unsupported phenotype text, but the NlVgR 27.8% reduction itself remains a valid semantic match.",
+      "public_field": "Relative mRNA Level",
+      "public_value": "NlVgR down-regulated by 27.8%"
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "note_id": "p09_np_001",
+      "projection_id": "projection_d0240ee0e306674e2873",
+      "field": "Dosage",
+      "value": "150 ng",
+      "reason": "Omission of the explicit per-nymph qualifier is harmless because the record unambiguously identifies the injected dsRNA treatment.",
+      "issue_id": "p09_np_001",
+      "public_field": "Dosage",
+      "public_value": "150 ng"
+    },
+    {
+      "note_id": "p09_np_002",
+      "projection_id": "projection_d0240ee0e306674e2873",
+      "field": "Notes",
+      "value": "dsNlthrS-1 and dsNlthrS-2 produced identical phenotypes.",
+      "reason": "Notes are outside headline scoring scope under V4-r2.",
+      "issue_id": "p09_np_002",
+      "public_field": "Notes",
+      "public_value": "dsNlthrS-1 and dsNlthrS-2 produced identical phenotypes."
+    },
+    {
+      "note_id": "p09_np_003",
+      "projection_id": "projection_93c30e9ce1e0a0a04559",
+      "field": "Target Gene",
+      "value": "NlthrS",
+      "reason": "Using the broader target-gene label instead of a segment-specific dsRNA name is semantically acceptable here.",
+      "issue_id": "p09_np_003",
+      "public_field": "Target Gene",
+      "public_value": "NlthrS"
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_context_count": 0,
+    "affected_public_rows": [],
+    "notes": [
+      "No unsupported prediction was a control leak or other V4-r2 ineligible context; errors are scored as unsupported or misbound intended-target assertions."
+    ],
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "strict_owner_misbinding_examples": [
+    {
+      "mxb_id": "p09_mxb_001",
+      "projection_id": "projection_1afffabcaa394ee2f3db",
+      "semantic_fact_class": "phenotype_efficacy",
+      "value": "high mortality (85.6%)",
+      "wrong_owner": "adult female BPH ovarian experiment",
+      "correct_owner": "BPH nymph mortality experiment",
+      "reason": "Positive paper evidence places the 85.6% mortality result in the nymph experiment rather than the adult-female reproduction experiment."
+    }
+  ],
+  "gpt54_independent_verdict": {
+    "tp": 17,
+    "fp_unsupported": 4,
+    "fn": 3,
+    "precision": 0.8095238095238095,
+    "recall": 0.85,
+    "f1": 0.8292682926829268,
+    "scored_gold_fact_count": 20,
+    "ambiguous_count": 0,
+    "not_judged_count": 0,
+    "standard_excluded_count": 0,
+    "remaining_errors": [
+      "Missing owner-distinguishing female-adult stage for the ovarian experiment",
+      "Missing broad delivery-material / injection fact",
+      "Missing 72 h binding for the 98.6% NlthrS knockdown result",
+      "Unsupported Inazuma dorsalis assertions",
+      "Adult-row misbinding of the 85.6% mortality result"
+    ],
+    "summary": "Qwen-3.7-flash preserves most launch-core target, RNA, and efficacy facts for paper 09, but loses one owner-distinguishing stage fact, omits the delivery-material fact, drops the 72 h binding on the 98.6% knockdown result, and introduces unsupported Inazuma dorsalis plus one strict owner-misbinding in a mixed adult row.",
+    "sample_size_and_limits": "This is a single-paper independent semantic judgment against the frozen public prediction under ai-reader-benchmark-v4-r2. It is not a population-level estimate of model quality."
+  },
+  "prediction_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_09.json",
+  "gold_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_09.json",
+  "prediction_file_sha256": "75b11b6b7c8ce54fd57905dfbb3b8327c2cd336589b76ff95cb62228a35a26a8",
+  "gold_file_sha256": "6424801d5ccdc73a8e0f16f55611aa1bb9ffa2a22c2ea7ec7528eeda7b800d30",
+  "matched_gold_fact_ids": [
+    "p09_g001",
+    "p09_g002",
+    "p09_g003",
+    "p09_g004",
+    "p09_g006",
+    "p09_g007",
+    "p09_g008",
+    "p09_g009",
+    "p09_g010",
+    "p09_g011",
+    "p09_g013",
+    "p09_g015",
+    "p09_g016",
+    "p09_g017",
+    "p09_g018",
+    "p09_g019",
+    "p09_g020"
+  ],
+  "missing_gold_fact_ids": [
+    "p09_g005",
+    "p09_g012",
+    "p09_g014"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "strict_owner_misbindings": [],
+  "test_role": "benchmark"
+}

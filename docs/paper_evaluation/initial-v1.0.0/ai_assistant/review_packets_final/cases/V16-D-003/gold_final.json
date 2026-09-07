@@ -1,0 +1,97 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-D-003",
+  "category": "single_field",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {
+    "field": "Notes",
+    "literal_query": "field trial",
+    "matching_record_count": 7
+  },
+  "record_ids": [
+    "higs:15:RNAI_HIGS_00015",
+    "higs:66:RNAI_HIGS_00066",
+    "higs:200:RNAI_HIGS_00200",
+    "others:191:RNAI_OTHERS_00191",
+    "sigs:474:RNAI_SIGS_00474",
+    "sigs:536:RNAI_SIGS_00536",
+    "sigs:545:RNAI_SIGS_00545"
+  ],
+  "count": 7,
+  "ranking": [],
+  "concept_criteria": [],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": true,
+    "count": true,
+    "ranking": false,
+    "concept": false,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "record_id": "higs:15:RNAI_HIGS_00015",
+      "source_table": "higs",
+      "row_id": "15",
+      "ID": "RNAI_HIGS_00015",
+      "Notes": "Transgenic plants showed reduced seed damage in field trials; no significant differences in agronomic traits compared to wild-type."
+    },
+    {
+      "record_id": "higs:66:RNAI_HIGS_00066",
+      "source_table": "higs",
+      "row_id": "66",
+      "ID": "RNAI_HIGS_00066",
+      "Notes": "Expresses Cry3Bb1 and CP4 EPSPS proteins; no adverse effects on non-target arthropods observed in field trials."
+    },
+    {
+      "record_id": "higs:200:RNAI_HIGS_00200",
+      "source_table": "higs",
+      "row_id": "200",
+      "ID": "RNAI_HIGS_00200",
+      "Notes": "Rescue with JH analog pyriproxyfen reversed effects; Field trials in Changji and Tekesi counties showed efficient protection."
+    },
+    {
+      "record_id": "others:191:RNAI_OTHERS_00191",
+      "source_table": "others",
+      "row_id": "191",
+      "ID": "RNAI_OTHERS_00191",
+      "Notes": "Semi-field trials conducted in greenhouse cages with cotton plants."
+    },
+    {
+      "record_id": "sigs:474:RNAI_SIGS_00474",
+      "source_table": "sigs",
+      "row_id": "474",
+      "ID": "RNAI_SIGS_00474",
+      "Notes": "No formulation used; slower activity than spinosad but comparable efficacy; field trial."
+    },
+    {
+      "record_id": "sigs:536:RNAI_SIGS_00536",
+      "source_table": "sigs",
+      "row_id": "536",
+      "ID": "RNAI_SIGS_00536",
+      "Notes": "Combined dsRNA of PsRpt3 and PsCoatβ in equal proportions dissolved in MLG01 stabilizer; field trials conducted in Shanghai (2021, 2024) and Guangzhou (2022)"
+    },
+    {
+      "record_id": "sigs:545:RNAI_SIGS_00545",
+      "source_table": "sigs",
+      "row_id": "545",
+      "ID": "RNAI_SIGS_00545",
+      "Notes": "(1) Stability: MON-NH2 protects dsRNA from RNase A degradation (2) Co-applied with nitenpyram insecticide; field trials conducted in 2023 and 2024"
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Matching policy: case-insensitive literal substring search for 'field trial' in the Notes field; punctuation, spacing, stemming, synonyms, and semantic variants are not normalized.",
+    "Denominator: all 7477 records in the five-table union; records from tables lacking Notes, and blank/missing values, are nonmatches.",
+    "Raw matched field text is preserved verbatim for every result. Record identity is the composite source_table:row_id:ID; ties/ranking are not applicable."
+  ]
+}

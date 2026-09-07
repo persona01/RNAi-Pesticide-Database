@@ -10,9 +10,11 @@
     "lint": "eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "format": "prettier --write \"**/*.{js,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "vitest run",
-    "contracts:check": "python backend/scripts/generate_ai_contract_schemas.py --check",
+    "contracts:check": "python test/scripts/generate_ai_contract_schemas.py --check",
     "dev": "quasar dev",
     "build": "quasar build",
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "svgs:optimize": "node scripts/optimize-svgs.mjs",
     "postinstall": "quasar prepare",
     "backend:start": "python backend/app.py",
     "lighthouse": "lighthouse http://localhost:9000 --view"
@@ -50,9 +52,12 @@
     "pdfjs-dist": "^5.6.205",
     "postcss": "^8.4.14",
     "prettier": "^3.3.3",
+    "sharp": "^0.35.1",
+    "svgo": "^4.0.1",
     "typescript": "^5.8.0",
     "vite-plugin-checker": "^0.9.0",
-    "vitest": "^3.2.6"
+    "vitest": "^3.2.6",
+    "vue-eslint-parser": "^10.4.1"
   },
   "engines": {
     "node": "^28 || ^26 || ^24 || ^22 || ^20 || ^18",

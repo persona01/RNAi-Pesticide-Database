@@ -1,0 +1,3587 @@
+{
+  "contract": "ai-assistant-v16-evidence-report",
+  "generated_at": "2026-06-18T15:38:02+0800",
+  "summary": {
+    "total": 1,
+    "accuracy_total": 1,
+    "capacity_failures": 0,
+    "test_layer_excluded": 0,
+    "passed": 1,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "by_group": {
+      "multitask": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    "failure_categories": {}
+  },
+  "results": [
+    {
+      "id": "V16-MT-004",
+      "run_key": "V16-MT-004",
+      "group": "multitask",
+      "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_ordered": true,
+        "common_forbidden_tools_absent": true,
+        "multi_task_created": true,
+        "multi_task_dependency": true,
+        "natural_language_value_requires_search": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "count_records",
+        "top_values"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "count_records",
+        "top_values"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "count_records",
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "count_records",
+            "top_values"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "count_records",
+            "top_values"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "count_records",
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 22108.9,
+            "route_ms": 0.26,
+            "planner_ms": 9421.83,
+            "gate_ms": 82.64999999999999,
+            "tool_ms": 873.88,
+            "judge_ms": 0.0,
+            "derive_ms": 0.05,
+            "composer_ms": 5726.47,
+            "total_ms": 21981.12,
+            "planner_input_chars": 847,
+            "judge_input_chars": 0,
+            "composer_input_chars": 10633,
+            "planner_input_est_tokens": 211,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 2658,
+            "catalog_input_chars": 6213,
+            "evidence_input_chars": 6733,
+            "session_input_chars": 272,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 21004.77,
+            "llm_input_chars": 29717,
+            "llm_output_chars": 4327
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "6ead29f4-79c1-4b5e-9de8-55c6b34c201b",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [
+                "The count of 178 records includes all tables (sigs, higs, migs, vigs, others) but does not distinguish between types of experiments.",
+                "The list of target genes includes combinations that may represent multiple gene constructs; individual gene frequencies may be lower."
+              ],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "6ead29f4-79c1-4b5e-9de8-55c6b34c201b",
+                "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task1",
+                    "question": "What is the canonical species for beet armyworm?",
+                    "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'.",
+                    "depends_on": []
+                  },
+                  {
+                    "id": "task2",
+                    "question": "How many records are there for the canonical pest species?",
+                    "goal": "Count the total number of records associated with the canonical pest species.",
+                    "depends_on": [
+                      "task1"
+                    ]
+                  },
+                  {
+                    "id": "task3",
+                    "question": "What are the common target genes for the canonical pest species?",
+                    "goal": "List the most frequent target genes associated with the canonical pest species.",
+                    "depends_on": [
+                      "task1"
+                    ]
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "t1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "task_id": "task2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-MT-004:e1"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "t3",
+                    "task_id": "task3",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 10,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-MT-004:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-MT-004:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    },
+                    "summary": "entity_value_search returned 8 evidence item(s). Role copy: binding_evidence.",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Mythimna separata",
+                          "confidence": 0.6233,
+                          "source": "entity_index",
+                          "matched_alias": "Oriental armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera frugiperda",
+                          "confidence": 0.5885,
+                          "source": "entity_index",
+                          "matched_alias": "Fall Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Loxostege sticticalis",
+                          "confidence": 0.51,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Webworm Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera litura",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Tropical armyworm moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Tenebrio molitor",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Mealworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa zea",
+                          "confidence": 0.476,
+                          "source": "entity_index",
+                          "matched_alias": "Corn Earworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa armigera",
+                          "confidence": 0.4577,
+                          "source": "entity_index",
+                          "matched_alias": "corn ear worm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "t1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 846.83
+                  },
+                  {
+                    "id": "session:v16-V16-MT-004:e1:answer",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    },
+                    "summary": "entity_value_search returned 8 evidence item(s). Role copy: answer_evidence.",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Mythimna separata",
+                          "confidence": 0.6233,
+                          "source": "entity_index",
+                          "matched_alias": "Oriental armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera frugiperda",
+                          "confidence": 0.5885,
+                          "source": "entity_index",
+                          "matched_alias": "Fall Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Loxostege sticticalis",
+                          "confidence": 0.51,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Webworm Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera litura",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Tropical armyworm moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Tenebrio molitor",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Mealworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa zea",
+                          "confidence": 0.476,
+                          "source": "entity_index",
+                          "matched_alias": "Corn Earworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa armigera",
+                          "confidence": 0.4577,
+                          "source": "entity_index",
+                          "matched_alias": "corn ear worm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "t1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 846.83
+                  },
+                  {
+                    "id": "session:v16-V16-MT-004:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "count_records",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": "session:v16-V16-MT-004:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20
+                    },
+                    "summary": "count_records returned 178 evidence item(s).",
+                    "facts": {
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 15
+                        },
+                        {
+                          "source_table": "higs",
+                          "count": 2
+                        },
+                        {
+                          "source_table": "migs",
+                          "count": 18
+                        },
+                        {
+                          "source_table": "vigs",
+                          "count": 1
+                        },
+                        {
+                          "source_table": "others",
+                          "count": 142
+                        }
+                      ],
+                      "total": 178
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task2",
+                      "tool_call_id": "t2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-MT-004:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 10.67
+                  },
+                  {
+                    "id": "session:v16-V16-MT-004:e3",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": "session:v16-V16-MT-004:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 10,
+                      "field_concept": "target_gene"
+                    },
+                    "summary": "top_values returned 10 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "ranked_items": [
+                        {
+                          "value": "EcR",
+                          "count": 6
+                        },
+                        {
+                          "value": "SeCHY2",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeTH",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeRNase1+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase1/2/3/4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase2+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase3+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "V-ATPase-A",
+                          "count": 3
+                        },
+                        {
+                          "value": "CHY2",
+                          "count": 2
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task3",
+                      "tool_call_id": "t3",
+                      "source_evidence_ids": [
+                        "session:v16-V16-MT-004:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 16.2
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-004:e1:answer"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    },
+                    {
+                      "task_id": "task2",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    },
+                    {
+                      "task_id": "task3",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-004:e3"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The canonical species for beet armyworm is Spodoptera exigua. There are 178 total records for this species across all tables (sigs: 15, higs: 2, migs: 18, vigs: 1, others: 142). Common target genes include EcR (6 records), SeCHY2 (4), SeTH (4), and various combinations involving SeRNase and SeTH (3 each), V-ATPase-A (3), and CHY2 (2).",
+                  "claims": [
+                    {
+                      "claim": "The canonical species for beet armyworm is Spodoptera exigua.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-004:e1:answer"
+                      ]
+                    },
+                    {
+                      "claim": "There are 178 total records for Spodoptera exigua.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-004:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Common target genes include EcR (6), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and CHY2 (2).",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-004:e3"
+                      ]
+                    }
+                  ],
+                  "limitations": [
+                    "The count of 178 records includes all tables (sigs, higs, migs, vigs, others) but does not distinguish between types of experiments.",
+                    "The list of target genes includes combinations that may represent multiple gene constructs; individual gene frequencies may be lower."
+                  ],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "How many records involve V-ATPase-A as a target gene in Spodoptera exigua?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-MT-004:e1:answer",
+                    "session:v16-V16-MT-004:e2",
+                    "session:v16-V16-MT-004:e3"
+                  ]
+                },
+                "bundle": {
+                  "tasks": {
+                    "task1": [
+                      {
+                        "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                        "summary": "entity_value_search returned 8 evidence item(s). Role copy: answer_evidence.",
+                        "facts": {
+                          "field_concept": "target_pest",
+                          "query": "beet armyworm",
+                          "candidates": [
+                            {
+                              "value": "Spodoptera exigua",
+                              "confidence": 1.0,
+                              "source": "entity_index",
+                              "matched_alias": "Beet Armyworm",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Mythimna separata",
+                              "confidence": 0.6233,
+                              "source": "entity_index",
+                              "matched_alias": "Oriental armyworm",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Spodoptera frugiperda",
+                              "confidence": 0.5885,
+                              "source": "entity_index",
+                              "matched_alias": "Fall Armyworm",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Loxostege sticticalis",
+                              "confidence": 0.51,
+                              "source": "entity_index",
+                              "matched_alias": "Beet Webworm Moth",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Spodoptera litura",
+                              "confidence": 0.4857,
+                              "source": "entity_index",
+                              "matched_alias": "Tropical armyworm moth",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Tenebrio molitor",
+                              "confidence": 0.4857,
+                              "source": "entity_index",
+                              "matched_alias": "Mealworm",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Helicoverpa zea",
+                              "confidence": 0.476,
+                              "source": "entity_index",
+                              "matched_alias": "Corn Earworm",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            },
+                            {
+                              "value": "Helicoverpa armigera",
+                              "confidence": 0.4577,
+                              "source": "entity_index",
+                              "matched_alias": "corn ear worm",
+                              "field_concept": "target_pest",
+                              "count": 0
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "task2": [
+                      {
+                        "evidence_id": "session:v16-V16-MT-004:e2",
+                        "summary": "count_records returned 178 evidence item(s).",
+                        "facts": {
+                          "counts": [
+                            {
+                              "source_table": "sigs",
+                              "count": 15
+                            },
+                            {
+                              "source_table": "higs",
+                              "count": 2
+                            },
+                            {
+                              "source_table": "migs",
+                              "count": 18
+                            },
+                            {
+                              "source_table": "vigs",
+                              "count": 1
+                            },
+                            {
+                              "source_table": "others",
+                              "count": 142
+                            }
+                          ],
+                          "total": 178
+                        }
+                      }
+                    ],
+                    "task3": [
+                      {
+                        "evidence_id": "session:v16-V16-MT-004:e3",
+                        "summary": "top_values returned 10 evidence item(s).",
+                        "facts": {
+                          "field_concept": "target_gene",
+                          "ranked_items": [
+                            {
+                              "value": "EcR",
+                              "count": 6
+                            },
+                            {
+                              "value": "SeCHY2",
+                              "count": 4
+                            },
+                            {
+                              "value": "SeTH",
+                              "count": 4
+                            },
+                            {
+                              "value": "SeRNase1+SeTH",
+                              "count": 3
+                            },
+                            {
+                              "value": "SeRNase1/2/3/4+SeTH",
+                              "count": 3
+                            },
+                            {
+                              "value": "SeRNase2+SeTH",
+                              "count": 3
+                            },
+                            {
+                              "value": "SeRNase3+SeTH",
+                              "count": 3
+                            },
+                            {
+                              "value": "SeRNase4+SeTH",
+                              "count": 3
+                            },
+                            {
+                              "value": "V-ATPase-A",
+                              "count": 3
+                            },
+                            {
+                              "value": "CHY2",
+                              "count": 2
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "task1": [
+                      "higs",
+                      "migs",
+                      "others",
+                      "sigs",
+                      "vigs"
+                    ],
+                    "task2": [
+                      "higs",
+                      "migs",
+                      "others",
+                      "sigs",
+                      "vigs"
+                    ],
+                    "task3": [
+                      "higs",
+                      "migs",
+                      "others",
+                      "sigs",
+                      "vigs"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "What is the canonical species for beet armyworm?",
+                          "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'."
+                        },
+                        {
+                          "id": "task2",
+                          "question": "How many records are there for the canonical pest species?",
+                          "goal": "Count the total number of records associated with the canonical pest species.",
+                          "depends_on": [
+                            "task1"
+                          ]
+                        },
+                        {
+                          "id": "task3",
+                          "question": "What are the common target genes for the canonical pest species?",
+                          "goal": "List the most frequent target genes associated with the canonical pest species.",
+                          "depends_on": [
+                            "task1"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "t1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm"
+                          }
+                        },
+                        {
+                          "id": "t2",
+                          "task_id": "task2",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "t1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "t3",
+                          "task_id": "task3",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "t1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "What is the canonical species for beet armyworm?",
+                          "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'.",
+                          "depends_on": []
+                        },
+                        {
+                          "id": "task2",
+                          "question": "How many records are there for the canonical pest species?",
+                          "goal": "Count the total number of records associated with the canonical pest species.",
+                          "depends_on": [
+                            "task1"
+                          ]
+                        },
+                        {
+                          "id": "task3",
+                          "question": "What are the common target genes for the canonical pest species?",
+                          "goal": "List the most frequent target genes associated with the canonical pest species.",
+                          "depends_on": [
+                            "task1"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "t1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm"
+                          }
+                        },
+                        {
+                          "id": "t2",
+                          "task_id": "task2",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "t1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "t3",
+                          "task_id": "task3",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "t1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "t1",
+                        "task_id": "task1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "beet armyworm"
+                        }
+                      },
+                      {
+                        "id": "t2",
+                        "task_id": "task2",
+                        "tool": "count_records",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "t1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "t3",
+                        "task_id": "task3",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "t1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ],
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "t1",
+                        "task_id": "task1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "field_concept": "target_pest",
+                          "query": "beet armyworm"
+                        }
+                      },
+                      {
+                        "id": "t2",
+                        "task_id": "task2",
+                        "tool": "count_records",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-MT-004:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-MT-004:e1"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "t3",
+                        "task_id": "task3",
+                        "tool": "top_values",
+                        "params": {
+                          "limit": 10,
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-MT-004:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-MT-004:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "t1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "t1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "t2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "t2",
+                          "task_id": "task2",
+                          "tool": "count_records",
+                          "params": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-MT-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-MT-004:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "t3",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "t3",
+                          "task_id": "task3",
+                          "tool": "top_values",
+                          "params": {
+                            "limit": 10,
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-MT-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-MT-004:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "t1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "t1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "t2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "t2",
+                          "task_id": "task2",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-MT-004:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-MT-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 20
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "t3",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "t3",
+                          "task_id": "task3",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-MT-004:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-MT-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 10,
+                            "field_concept": "target_gene"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-MT-004:e1",
+                      "session:v16-V16-MT-004:e1:answer",
+                      "session:v16-V16-MT-004:e2",
+                      "session:v16-V16-MT-004:e3"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-MT-004:e1:answer"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        },
+                        {
+                          "task_id": "task2",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-MT-004:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        },
+                        {
+                          "task_id": "task3",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-MT-004:e3"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 9421.83,
+                    "tool_ms": 873.88,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 847,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.26,
+                  "planner_ms": 9421.83,
+                  "gate_ms": 82.64999999999999,
+                  "tool_ms": 873.88,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.05,
+                  "composer_ms": 5726.47,
+                  "total_ms": 21981.12,
+                  "planner_input_chars": 847,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 10633,
+                  "planner_input_est_tokens": 211,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 2658,
+                  "catalog_input_chars": 6213,
+                  "evidence_input_chars": 6733,
+                  "session_input_chars": 272,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 21004.77,
+                  "llm_input_chars": 29717,
+                  "llm_output_chars": 4327
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-MT-004",
+                  "next_evidence_number": 4,
+                  "last_question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "What is the canonical species for beet armyworm?",
+                      "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'.",
+                      "depends_on": []
+                    },
+                    {
+                      "id": "task2",
+                      "question": "How many records are there for the canonical pest species?",
+                      "goal": "Count the total number of records associated with the canonical pest species.",
+                      "depends_on": [
+                        "task1"
+                      ]
+                    },
+                    {
+                      "id": "task3",
+                      "question": "What are the common target genes for the canonical pest species?",
+                      "goal": "List the most frequent target genes associated with the canonical pest species.",
+                      "depends_on": [
+                        "task1"
+                      ]
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-MT-004:e1:answer",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "entity_value_search",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      },
+                      "summary": "entity_value_search returned 8 evidence item(s). Role copy: answer_evidence.",
+                      "facts": {
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm",
+                        "candidates": [
+                          {
+                            "value": "Spodoptera exigua",
+                            "confidence": 1.0,
+                            "source": "entity_index",
+                            "matched_alias": "Beet Armyworm",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Mythimna separata",
+                            "confidence": 0.6233,
+                            "source": "entity_index",
+                            "matched_alias": "Oriental armyworm",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Spodoptera frugiperda",
+                            "confidence": 0.5885,
+                            "source": "entity_index",
+                            "matched_alias": "Fall Armyworm",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Loxostege sticticalis",
+                            "confidence": 0.51,
+                            "source": "entity_index",
+                            "matched_alias": "Beet Webworm Moth",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Spodoptera litura",
+                            "confidence": 0.4857,
+                            "source": "entity_index",
+                            "matched_alias": "Tropical armyworm moth",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Tenebrio molitor",
+                            "confidence": 0.4857,
+                            "source": "entity_index",
+                            "matched_alias": "Mealworm",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Helicoverpa zea",
+                            "confidence": 0.476,
+                            "source": "entity_index",
+                            "matched_alias": "Corn Earworm",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          },
+                          {
+                            "value": "Helicoverpa armigera",
+                            "confidence": 0.4577,
+                            "source": "entity_index",
+                            "matched_alias": "corn ear worm",
+                            "field_concept": "target_pest",
+                            "count": 0
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task1",
+                        "tool_call_id": "t1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 846.83
+                    },
+                    {
+                      "id": "session:v16-V16-MT-004:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "count_records",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": "session:v16-V16-MT-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20
+                      },
+                      "summary": "count_records returned 178 evidence item(s).",
+                      "facts": {
+                        "counts": [
+                          {
+                            "source_table": "sigs",
+                            "count": 15
+                          },
+                          {
+                            "source_table": "higs",
+                            "count": 2
+                          },
+                          {
+                            "source_table": "migs",
+                            "count": 18
+                          },
+                          {
+                            "source_table": "vigs",
+                            "count": 1
+                          },
+                          {
+                            "source_table": "others",
+                            "count": 142
+                          }
+                        ],
+                        "total": 178
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task2",
+                        "tool_call_id": "t2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-MT-004:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 10.67
+                    },
+                    {
+                      "id": "session:v16-V16-MT-004:e3",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": "session:v16-V16-MT-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 10,
+                        "field_concept": "target_gene"
+                      },
+                      "summary": "top_values returned 10 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_gene",
+                        "ranked_items": [
+                          {
+                            "value": "EcR",
+                            "count": 6
+                          },
+                          {
+                            "value": "SeCHY2",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeTH",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeRNase1+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase1/2/3/4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase2+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase3+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "V-ATPase-A",
+                            "count": 3
+                          },
+                          {
+                            "value": "CHY2",
+                            "count": 2
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task3",
+                        "tool_call_id": "t3",
+                        "source_evidence_ids": [
+                          "session:v16-V16-MT-004:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 16.2
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "The canonical species for beet armyworm is Spodoptera exigua.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-004:e1:answer"
+                      ]
+                    },
+                    {
+                      "claim": "There are 178 total records for Spodoptera exigua.",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-004:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Common target genes include EcR (6), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and CHY2 (2).",
+                      "evidence_ids": [
+                        "session:v16-V16-MT-004:e3"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "EcR",
+                    "SeCHY2",
+                    "SeTH",
+                    "SeRNase1+SeTH",
+                    "SeRNase1/2/3/4+SeTH",
+                    "SeRNase2+SeTH",
+                    "SeRNase3+SeTH",
+                    "SeRNase4+SeTH",
+                    "V-ATPase-A",
+                    "CHY2"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Spodoptera exigua",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Mythimna separata",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Spodoptera frugiperda",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Loxostege sticticalis",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Spodoptera litura",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Tenebrio molitor",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Helicoverpa zea",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "canonical_value",
+                      "value": "Helicoverpa armigera",
+                      "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCHY2",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeTH",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1+SeTH",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2+SeTH",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase3+SeTH",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase4+SeTH",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "V-ATPase-A",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CHY2",
+                      "evidence_id": "session:v16-V16-MT-004:e3",
+                      "task_id": "task3"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "How many records involve V-ATPase-A as a target gene in Spodoptera exigua?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "For beet armyworm, find the canonical species, count records, and list common target genes."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The canonical species for beet armyworm is Spodoptera exigua. There are 178 total records for this species across all tables (sigs: 15, higs: 2, migs: 18, vigs: 1, others: 142). Common target genes include EcR (6 records), SeCHY2 (4), SeTH (4), and various combinations involving SeRNase and SeTH (3 each), V-ATPase-A (3), and CHY2 (2).",
+            "markdown": "The canonical species for beet armyworm is Spodoptera exigua. There are 178 total records for this species across all tables (sigs: 15, higs: 2, migs: 18, vigs: 1, others: 142). Common target genes include EcR (6 records), SeCHY2 (4), SeTH (4), and various combinations involving SeRNase and SeTH (3 each), V-ATPase-A (3), and CHY2 (2).",
+            "followup_questions": [
+              "How many records involve V-ATPase-A as a target gene in Spodoptera exigua?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              {
+                "evidence_id": "session:v16-V16-MT-004:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              {
+                "evidence_id": "session:v16-V16-MT-004:e3",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Spodoptera exigua",
+                "value": "Spodoptera exigua",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 22108.99,
+        "route_ms": 0.26,
+        "planner_ms": 9421.83,
+        "gate_ms": 82.64999999999999,
+        "tool_ms": 873.88,
+        "judge_ms": 0.0,
+        "derive_ms": 0.05,
+        "composer_ms": 5726.47,
+        "total_ms": 21981.12,
+        "planner_input_chars": 847,
+        "judge_input_chars": 0,
+        "composer_input_chars": 10633,
+        "planner_input_est_tokens": 211,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 2658,
+        "catalog_input_chars": 6213,
+        "evidence_input_chars": 6733,
+        "session_input_chars": 272,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 21004.77,
+        "llm_input_chars": 29717,
+        "llm_output_chars": 4327
+      },
+      "event_count": 34,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "6ead29f4-79c1-4b5e-9de8-55c6b34c201b",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [
+            "The count of 178 records includes all tables (sigs, higs, migs, vigs, others) but does not distinguish between types of experiments.",
+            "The list of target genes includes combinations that may represent multiple gene constructs; individual gene frequencies may be lower."
+          ],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "6ead29f4-79c1-4b5e-9de8-55c6b34c201b",
+            "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task1",
+                "question": "What is the canonical species for beet armyworm?",
+                "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'.",
+                "depends_on": []
+              },
+              {
+                "id": "task2",
+                "question": "How many records are there for the canonical pest species?",
+                "goal": "Count the total number of records associated with the canonical pest species.",
+                "depends_on": [
+                  "task1"
+                ]
+              },
+              {
+                "id": "task3",
+                "question": "What are the common target genes for the canonical pest species?",
+                "goal": "List the most frequent target genes associated with the canonical pest species.",
+                "depends_on": [
+                  "task1"
+                ]
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "t1",
+                "task_id": "task1",
+                "tool": "entity_value_search",
+                "params": {
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm"
+                }
+              },
+              {
+                "id": "t2",
+                "task_id": "task2",
+                "tool": "count_records",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-MT-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-MT-004:e1"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "t3",
+                "task_id": "task3",
+                "tool": "top_values",
+                "params": {
+                  "limit": 10,
+                  "field_concept": "target_gene",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-MT-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-MT-004:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-MT-004:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm"
+                },
+                "summary": "entity_value_search returned 8 evidence item(s). Role copy: binding_evidence.",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm",
+                  "candidates": [
+                    {
+                      "value": "Spodoptera exigua",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Mythimna separata",
+                      "confidence": 0.6233,
+                      "source": "entity_index",
+                      "matched_alias": "Oriental armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera frugiperda",
+                      "confidence": 0.5885,
+                      "source": "entity_index",
+                      "matched_alias": "Fall Armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Loxostege sticticalis",
+                      "confidence": 0.51,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Webworm Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera litura",
+                      "confidence": 0.4857,
+                      "source": "entity_index",
+                      "matched_alias": "Tropical armyworm moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Tenebrio molitor",
+                      "confidence": 0.4857,
+                      "source": "entity_index",
+                      "matched_alias": "Mealworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Helicoverpa zea",
+                      "confidence": 0.476,
+                      "source": "entity_index",
+                      "matched_alias": "Corn Earworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Helicoverpa armigera",
+                      "confidence": 0.4577,
+                      "source": "entity_index",
+                      "matched_alias": "corn ear worm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "t1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 846.83
+              },
+              {
+                "id": "session:v16-V16-MT-004:e1:answer",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm"
+                },
+                "summary": "entity_value_search returned 8 evidence item(s). Role copy: answer_evidence.",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm",
+                  "candidates": [
+                    {
+                      "value": "Spodoptera exigua",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Mythimna separata",
+                      "confidence": 0.6233,
+                      "source": "entity_index",
+                      "matched_alias": "Oriental armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera frugiperda",
+                      "confidence": 0.5885,
+                      "source": "entity_index",
+                      "matched_alias": "Fall Armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Loxostege sticticalis",
+                      "confidence": 0.51,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Webworm Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera litura",
+                      "confidence": 0.4857,
+                      "source": "entity_index",
+                      "matched_alias": "Tropical armyworm moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Tenebrio molitor",
+                      "confidence": 0.4857,
+                      "source": "entity_index",
+                      "matched_alias": "Mealworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Helicoverpa zea",
+                      "confidence": 0.476,
+                      "source": "entity_index",
+                      "matched_alias": "Corn Earworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Helicoverpa armigera",
+                      "confidence": 0.4577,
+                      "source": "entity_index",
+                      "matched_alias": "corn ear worm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "t1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 846.83
+              },
+              {
+                "id": "session:v16-V16-MT-004:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_records",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "session:v16-V16-MT-004:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-MT-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20
+                },
+                "summary": "count_records returned 178 evidence item(s).",
+                "facts": {
+                  "counts": [
+                    {
+                      "source_table": "sigs",
+                      "count": 15
+                    },
+                    {
+                      "source_table": "higs",
+                      "count": 2
+                    },
+                    {
+                      "source_table": "migs",
+                      "count": 18
+                    },
+                    {
+                      "source_table": "vigs",
+                      "count": 1
+                    },
+                    {
+                      "source_table": "others",
+                      "count": 142
+                    }
+                  ],
+                  "total": 178
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task2",
+                  "tool_call_id": "t2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-MT-004:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 10.67
+              },
+              {
+                "id": "session:v16-V16-MT-004:e3",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "session:v16-V16-MT-004:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-MT-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 10,
+                  "field_concept": "target_gene"
+                },
+                "summary": "top_values returned 10 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "ranked_items": [
+                    {
+                      "value": "EcR",
+                      "count": 6
+                    },
+                    {
+                      "value": "SeCHY2",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeTH",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeRNase1+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase2+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase3+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "V-ATPase-A",
+                      "count": 3
+                    },
+                    {
+                      "value": "CHY2",
+                      "count": 2
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task3",
+                  "tool_call_id": "t3",
+                  "source_evidence_ids": [
+                    "session:v16-V16-MT-004:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 16.2
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-MT-004:e1:answer"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                },
+                {
+                  "task_id": "task2",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-MT-004:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                },
+                {
+                  "task_id": "task3",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-MT-004:e3"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The canonical species for beet armyworm is Spodoptera exigua. There are 178 total records for this species across all tables (sigs: 15, higs: 2, migs: 18, vigs: 1, others: 142). Common target genes include EcR (6 records), SeCHY2 (4), SeTH (4), and various combinations involving SeRNase and SeTH (3 each), V-ATPase-A (3), and CHY2 (2).",
+              "claims": [
+                {
+                  "claim": "The canonical species for beet armyworm is Spodoptera exigua.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-004:e1:answer"
+                  ]
+                },
+                {
+                  "claim": "There are 178 total records for Spodoptera exigua.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-004:e2"
+                  ]
+                },
+                {
+                  "claim": "Common target genes include EcR (6), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and CHY2 (2).",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-004:e3"
+                  ]
+                }
+              ],
+              "limitations": [
+                "The count of 178 records includes all tables (sigs, higs, migs, vigs, others) but does not distinguish between types of experiments.",
+                "The list of target genes includes combinations that may represent multiple gene constructs; individual gene frequencies may be lower."
+              ],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "How many records involve V-ATPase-A as a target gene in Spodoptera exigua?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-MT-004:e1:answer",
+                "session:v16-V16-MT-004:e2",
+                "session:v16-V16-MT-004:e3"
+              ]
+            },
+            "bundle": {
+              "tasks": {
+                "task1": [
+                  {
+                    "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                    "summary": "entity_value_search returned 8 evidence item(s). Role copy: answer_evidence.",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Mythimna separata",
+                          "confidence": 0.6233,
+                          "source": "entity_index",
+                          "matched_alias": "Oriental armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera frugiperda",
+                          "confidence": 0.5885,
+                          "source": "entity_index",
+                          "matched_alias": "Fall Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Loxostege sticticalis",
+                          "confidence": 0.51,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Webworm Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera litura",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Tropical armyworm moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Tenebrio molitor",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Mealworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa zea",
+                          "confidence": 0.476,
+                          "source": "entity_index",
+                          "matched_alias": "Corn Earworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Helicoverpa armigera",
+                          "confidence": 0.4577,
+                          "source": "entity_index",
+                          "matched_alias": "corn ear worm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "task2": [
+                  {
+                    "evidence_id": "session:v16-V16-MT-004:e2",
+                    "summary": "count_records returned 178 evidence item(s).",
+                    "facts": {
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 15
+                        },
+                        {
+                          "source_table": "higs",
+                          "count": 2
+                        },
+                        {
+                          "source_table": "migs",
+                          "count": 18
+                        },
+                        {
+                          "source_table": "vigs",
+                          "count": 1
+                        },
+                        {
+                          "source_table": "others",
+                          "count": 142
+                        }
+                      ],
+                      "total": 178
+                    }
+                  }
+                ],
+                "task3": [
+                  {
+                    "evidence_id": "session:v16-V16-MT-004:e3",
+                    "summary": "top_values returned 10 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "ranked_items": [
+                        {
+                          "value": "EcR",
+                          "count": 6
+                        },
+                        {
+                          "value": "SeCHY2",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeTH",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeRNase1+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase1/2/3/4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase2+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase3+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "V-ATPase-A",
+                          "count": 3
+                        },
+                        {
+                          "value": "CHY2",
+                          "count": 2
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "coverage": {
+                "task1": [
+                  "higs",
+                  "migs",
+                  "others",
+                  "sigs",
+                  "vigs"
+                ],
+                "task2": [
+                  "higs",
+                  "migs",
+                  "others",
+                  "sigs",
+                  "vigs"
+                ],
+                "task3": [
+                  "higs",
+                  "migs",
+                  "others",
+                  "sigs",
+                  "vigs"
+                ]
+              },
+              "limitations": []
+            },
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "What is the canonical species for beet armyworm?",
+                      "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'."
+                    },
+                    {
+                      "id": "task2",
+                      "question": "How many records are there for the canonical pest species?",
+                      "goal": "Count the total number of records associated with the canonical pest species.",
+                      "depends_on": [
+                        "task1"
+                      ]
+                    },
+                    {
+                      "id": "task3",
+                      "question": "What are the common target genes for the canonical pest species?",
+                      "goal": "List the most frequent target genes associated with the canonical pest species.",
+                      "depends_on": [
+                        "task1"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "t1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      }
+                    },
+                    {
+                      "id": "t2",
+                      "task_id": "task2",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "t1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "t3",
+                      "task_id": "task3",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "t1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "What is the canonical species for beet armyworm?",
+                      "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'.",
+                      "depends_on": []
+                    },
+                    {
+                      "id": "task2",
+                      "question": "How many records are there for the canonical pest species?",
+                      "goal": "Count the total number of records associated with the canonical pest species.",
+                      "depends_on": [
+                        "task1"
+                      ]
+                    },
+                    {
+                      "id": "task3",
+                      "question": "What are the common target genes for the canonical pest species?",
+                      "goal": "List the most frequent target genes associated with the canonical pest species.",
+                      "depends_on": [
+                        "task1"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "t1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      }
+                    },
+                    {
+                      "id": "t2",
+                      "task_id": "task2",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "t1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "t3",
+                      "task_id": "task3",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "t1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "t1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "task_id": "task2",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "t1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "t3",
+                    "task_id": "task3",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "t1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      "limit": 10
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "t1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "task_id": "task2",
+                    "tool": "count_records",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-MT-004:e1"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "t3",
+                    "task_id": "task3",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 10,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-MT-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-MT-004:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "t1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "t1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "t2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "t2",
+                      "task_id": "task2",
+                      "tool": "count_records",
+                      "params": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-MT-004:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "t3",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "t3",
+                      "task_id": "task3",
+                      "tool": "top_values",
+                      "params": {
+                        "limit": 10,
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-MT-004:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "t1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "t1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "t2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "t2",
+                      "task_id": "task2",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-MT-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "t3",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "t3",
+                      "task_id": "task3",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-MT-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-MT-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 10,
+                        "field_concept": "target_gene"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-MT-004:e1",
+                  "session:v16-V16-MT-004:e1:answer",
+                  "session:v16-V16-MT-004:e2",
+                  "session:v16-V16-MT-004:e3"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-004:e1:answer"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    },
+                    {
+                      "task_id": "task2",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    },
+                    {
+                      "task_id": "task3",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-MT-004:e3"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 9421.83,
+                "tool_ms": 873.88,
+                "judge_ms": 0.0,
+                "planner_input_chars": 847,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.26,
+              "planner_ms": 9421.83,
+              "gate_ms": 82.64999999999999,
+              "tool_ms": 873.88,
+              "judge_ms": 0.0,
+              "derive_ms": 0.05,
+              "composer_ms": 5726.47,
+              "total_ms": 21981.12,
+              "planner_input_chars": 847,
+              "judge_input_chars": 0,
+              "composer_input_chars": 10633,
+              "planner_input_est_tokens": 211,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 2658,
+              "catalog_input_chars": 6213,
+              "evidence_input_chars": 6733,
+              "session_input_chars": 272,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 21004.77,
+              "llm_input_chars": 29717,
+              "llm_output_chars": 4327
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-MT-004",
+              "next_evidence_number": 4,
+              "last_question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+              "tasks": [
+                {
+                  "id": "task1",
+                  "question": "What is the canonical species for beet armyworm?",
+                  "goal": "Obtain the canonical Latin binomial for the common name 'beet armyworm'.",
+                  "depends_on": []
+                },
+                {
+                  "id": "task2",
+                  "question": "How many records are there for the canonical pest species?",
+                  "goal": "Count the total number of records associated with the canonical pest species.",
+                  "depends_on": [
+                    "task1"
+                  ]
+                },
+                {
+                  "id": "task3",
+                  "question": "What are the common target genes for the canonical pest species?",
+                  "goal": "List the most frequent target genes associated with the canonical pest species.",
+                  "depends_on": [
+                    "task1"
+                  ]
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-MT-004:e1:answer",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "entity_value_search",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 20,
+                    "field_concept": "target_pest",
+                    "query": "beet armyworm"
+                  },
+                  "summary": "entity_value_search returned 8 evidence item(s). Role copy: answer_evidence.",
+                  "facts": {
+                    "field_concept": "target_pest",
+                    "query": "beet armyworm",
+                    "candidates": [
+                      {
+                        "value": "Spodoptera exigua",
+                        "confidence": 1.0,
+                        "source": "entity_index",
+                        "matched_alias": "Beet Armyworm",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Mythimna separata",
+                        "confidence": 0.6233,
+                        "source": "entity_index",
+                        "matched_alias": "Oriental armyworm",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Spodoptera frugiperda",
+                        "confidence": 0.5885,
+                        "source": "entity_index",
+                        "matched_alias": "Fall Armyworm",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Loxostege sticticalis",
+                        "confidence": 0.51,
+                        "source": "entity_index",
+                        "matched_alias": "Beet Webworm Moth",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Spodoptera litura",
+                        "confidence": 0.4857,
+                        "source": "entity_index",
+                        "matched_alias": "Tropical armyworm moth",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Tenebrio molitor",
+                        "confidence": 0.4857,
+                        "source": "entity_index",
+                        "matched_alias": "Mealworm",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Helicoverpa zea",
+                        "confidence": 0.476,
+                        "source": "entity_index",
+                        "matched_alias": "Corn Earworm",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      },
+                      {
+                        "value": "Helicoverpa armigera",
+                        "confidence": 0.4577,
+                        "source": "entity_index",
+                        "matched_alias": "corn ear worm",
+                        "field_concept": "target_pest",
+                        "count": 0
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task1",
+                    "tool_call_id": "t1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 846.83
+                },
+                {
+                  "id": "session:v16-V16-MT-004:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "count_records",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "session:v16-V16-MT-004:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-MT-004:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20
+                  },
+                  "summary": "count_records returned 178 evidence item(s).",
+                  "facts": {
+                    "counts": [
+                      {
+                        "source_table": "sigs",
+                        "count": 15
+                      },
+                      {
+                        "source_table": "higs",
+                        "count": 2
+                      },
+                      {
+                        "source_table": "migs",
+                        "count": 18
+                      },
+                      {
+                        "source_table": "vigs",
+                        "count": 1
+                      },
+                      {
+                        "source_table": "others",
+                        "count": 142
+                      }
+                    ],
+                    "total": 178
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task2",
+                    "tool_call_id": "t2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-MT-004:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 10.67
+                },
+                {
+                  "id": "session:v16-V16-MT-004:e3",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "session:v16-V16-MT-004:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-MT-004:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 10,
+                    "field_concept": "target_gene"
+                  },
+                  "summary": "top_values returned 10 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_gene",
+                    "ranked_items": [
+                      {
+                        "value": "EcR",
+                        "count": 6
+                      },
+                      {
+                        "value": "SeCHY2",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeTH",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeRNase1+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase1/2/3/4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase2+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase3+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "V-ATPase-A",
+                        "count": 3
+                      },
+                      {
+                        "value": "CHY2",
+                        "count": 2
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task3",
+                    "tool_call_id": "t3",
+                    "source_evidence_ids": [
+                      "session:v16-V16-MT-004:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 16.2
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "The canonical species for beet armyworm is Spodoptera exigua.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-004:e1:answer"
+                  ]
+                },
+                {
+                  "claim": "There are 178 total records for Spodoptera exigua.",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-004:e2"
+                  ]
+                },
+                {
+                  "claim": "Common target genes include EcR (6), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and CHY2 (2).",
+                  "evidence_ids": [
+                    "session:v16-V16-MT-004:e3"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "EcR",
+                "SeCHY2",
+                "SeTH",
+                "SeRNase1+SeTH",
+                "SeRNase1/2/3/4+SeTH",
+                "SeRNase2+SeTH",
+                "SeRNase3+SeTH",
+                "SeRNase4+SeTH",
+                "V-ATPase-A",
+                "CHY2"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Spodoptera exigua",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Mythimna separata",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Spodoptera frugiperda",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Loxostege sticticalis",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Spodoptera litura",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Tenebrio molitor",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Helicoverpa zea",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "canonical_value",
+                  "value": "Helicoverpa armigera",
+                  "evidence_id": "session:v16-V16-MT-004:e1:answer",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCHY2",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeTH",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1+SeTH",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1/2/3/4+SeTH",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2+SeTH",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase3+SeTH",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase4+SeTH",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "V-ATPase-A",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CHY2",
+                  "evidence_id": "session:v16-V16-MT-004:e3",
+                  "task_id": "task3"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "How many records involve V-ATPase-A as a target gene in Spodoptera exigua?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "For beet armyworm, find the canonical species, count records, and list common target genes."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The canonical species for beet armyworm is Spodoptera exigua. There are 178 total records for this species across all tables (sigs: 15, higs: 2, migs: 18, vigs: 1, others: 142). Common target genes include EcR (6 records), SeCHY2 (4), SeTH (4), and various combinations involving SeRNase and SeTH (3 each), V-ATPase-A (3), and CHY2 (2).",
+        "markdown": "The canonical species for beet armyworm is Spodoptera exigua. There are 178 total records for this species across all tables (sigs: 15, higs: 2, migs: 18, vigs: 1, others: 142). Common target genes include EcR (6 records), SeCHY2 (4), SeTH (4), and various combinations involving SeRNase and SeTH (3 each), V-ATPase-A (3), and CHY2 (2).",
+        "followup_questions": [
+          "How many records involve V-ATPase-A as a target gene in Spodoptera exigua?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-MT-004:e1:answer",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          {
+            "evidence_id": "session:v16-V16-MT-004:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          {
+            "evidence_id": "session:v16-V16-MT-004:e3",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Spodoptera exigua",
+            "value": "Spodoptera exigua",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    }
+  ]
+}

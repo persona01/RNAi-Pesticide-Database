@@ -23,4 +23,7 @@ class ValueTools:
             "field_concept": params.field_concept,
             "query": params.query,
             "candidates": [item.as_dict() for item in candidate_set.candidates],
+            "canonical_candidates": [
+                item.as_dict() for item in candidate_set.canonical_candidates
+            ],
         }

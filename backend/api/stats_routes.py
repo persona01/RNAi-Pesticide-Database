@@ -4,11 +4,21 @@ from itertools import product
 import re
 from config import VALID_TABLES
 from database import get_db
+from services.data_exposure_policy import append_visible_row_filter, cache_scope_suffix, safe_error_message
 
 stats_bp = Blueprint('stats', __name__)
 
 # Global in-memory cache to avoid recomputing homepage aggregates on every request.
 STATS_CACHE = {}
+
+
+def _visible_sql(table, *, prefix='WHERE'):
+    parts = []
+    params = []
+    append_visible_row_filter(parts, params, table)
+    if not parts:
+        return '', []
+    return f' {prefix} {parts[0]}', params
 
 
 def _empty_home_stats():
@@ -151,8 +161,9 @@ def _sankey_value_sort_key(field, value):
 
 
 def _collect_home_stats():
-    if 'home' in STATS_CACHE:
-        return STATS_CACHE['home']
+    cache_key = f"home:{cache_scope_suffix()}"
+    if cache_key in STATS_CACHE:
+        return STATS_CACHE[cache_key]
 
     table_configs = [
         {'label': 'SIGS', 'table': 'sigs'},
@@ -184,15 +195,19 @@ def _collect_home_stats():
             columns = [row['name'] for row in cursor.fetchall()]
             column_set = set(columns)
 
-            row_count = conn.execute(f'SELECT COUNT(*) AS cnt FROM {table}').fetchone()['cnt']
+            visible_where, visible_params = _visible_sql(table)
+            row_count = conn.execute(f'SELECT COUNT(*) AS cnt FROM {table}{visible_where}', visible_params).fetchone()['cnt']
             total_entries += row_count
             right_counts.append({'label': config['label'], 'count': row_count})
 
             if 'Target Pest' in column_set and 'Pest Order' in column_set:
+                visible_and, visible_params = _visible_sql(table, prefix='AND')
                 pest_rows = conn.execute(
                     f'SELECT "Target Pest", "Pest Order" FROM {table} '
                     f'WHERE "Target Pest" IS NOT NULL AND "Target Pest" != "" '
                     f'AND "Pest Order" IS NOT NULL AND "Pest Order" != ""'
+                    f'{visible_and}',
+                    visible_params,
                 ).fetchall()
 
                 for row in pest_rows:
@@ -208,7 +223,8 @@ def _collect_home_stats():
                 continue
 
             select_sql = ', '.join([f'"{column}"' for column in relevant_columns])
-            rows = conn.execute(f'SELECT {select_sql} FROM {table}').fetchall()
+            visible_where, visible_params = _visible_sql(table)
+            rows = conn.execute(f'SELECT {select_sql} FROM {table}{visible_where}', visible_params).fetchall()
 
             for row in rows:
                 for column in relevant_columns:
@@ -256,7 +272,7 @@ def _collect_home_stats():
             ],
         }
 
-        STATS_CACHE['home'] = home_stats
+        STATS_CACHE[cache_key] = home_stats
         return home_stats
     finally:
         conn.close()
@@ -265,8 +281,9 @@ def _collect_home_stats():
 @stats_bp.route('/stats/pests', methods=['GET'])
 def pest_stats():
     """获取 Pest Order 统计数据"""
-    if 'pests' in STATS_CACHE:
-        return jsonify({'data': STATS_CACHE['pests']})
+    cache_key = f"pests:{cache_scope_suffix()}"
+    if cache_key in STATS_CACHE:
+        return jsonify({'data': STATS_CACHE[cache_key]})
 
     conn = get_db()
     try:
@@ -279,10 +296,13 @@ def pest_stats():
             if 'Pest Order' not in columns or 'Target Pest' not in columns:
                 continue
 
+            visible_and, visible_params = _visible_sql(table, prefix='AND')
             rows = conn.execute(
                 f'SELECT "Pest Order", "Target Pest" FROM {table} '
                 f'WHERE "Pest Order" IS NOT NULL AND "Pest Order" != "" '
                 f'AND "Target Pest" IS NOT NULL AND "Target Pest" != ""'
+                f'{visible_and}',
+                visible_params,
             ).fetchall()
 
             for row in rows:
@@ -305,7 +325,7 @@ def pest_stats():
 
         result.sort(key=lambda x: x['value'], reverse=True)
         final_result = result[:20]
-        STATS_CACHE['pests'] = final_result
+        STATS_CACHE[cache_key] = final_result
 
         return jsonify({'data': final_result})
     finally:
@@ -315,8 +335,9 @@ def pest_stats():
 @stats_bp.route('/stats/genes', methods=['GET'])
 def gene_stats():
     """Aggregate unique Target Gene counts by Gene Type."""
-    if 'genes' in STATS_CACHE:
-        return jsonify({'data': STATS_CACHE['genes']})
+    cache_key = f"genes:{cache_scope_suffix()}"
+    if cache_key in STATS_CACHE:
+        return jsonify({'data': STATS_CACHE[cache_key]})
 
     conn = get_db()
     try:
@@ -329,10 +350,13 @@ def gene_stats():
             if 'Gene Type' not in columns or 'Target Gene' not in columns:
                 continue
 
+            visible_and, visible_params = _visible_sql(table, prefix='AND')
             rows = conn.execute(
                 f'SELECT "Gene Type", "Target Gene" FROM {table} '
                 f'WHERE "Gene Type" IS NOT NULL AND "Gene Type" != "" '
                 f'AND "Target Gene" IS NOT NULL AND "Target Gene" != ""'
+                f'{visible_and}',
+                visible_params,
             ).fetchall()
 
             for row in rows:
@@ -355,7 +379,7 @@ def gene_stats():
 
         result.sort(key=lambda x: x['value'], reverse=True)
         final_result = result[:20]
-        STATS_CACHE['genes'] = final_result
+        STATS_CACHE[cache_key] = final_result
 
         return jsonify({'data': final_result})
     finally:
@@ -369,14 +393,15 @@ def home_stats():
         return jsonify(_collect_home_stats())
     except Exception as exc:
         current_app.logger.exception('Failed to collect homepage stats: %s', exc)
-        return jsonify(_empty_home_stats())
+        return jsonify({**_empty_home_stats(), 'error': safe_error_message(exc)}), 503
 
 
 @stats_bp.route('/stats/radial-tree', methods=['GET'])
 def radial_tree_stats():
     """获取 Target Pest 的系统发育树层级数据"""
-    if 'radial_tree' in STATS_CACHE:
-        return jsonify(STATS_CACHE['radial_tree'])
+    cache_key = f"radial_tree:{cache_scope_suffix()}"
+    if cache_key in STATS_CACHE:
+        return jsonify(STATS_CACHE[cache_key])
 
     conn = get_db()
     try:
@@ -389,10 +414,13 @@ def radial_tree_stats():
             if 'Pest Order' not in columns or 'Target Pest' not in columns:
                 continue
 
+            visible_and, visible_params = _visible_sql(table, prefix='AND')
             rows = conn.execute(
                 f'SELECT "Pest Order", "Target Pest" FROM {table} '
                 f'WHERE "Pest Order" IS NOT NULL AND "Pest Order" != "" '
                 f'AND "Target Pest" IS NOT NULL AND "Target Pest" != ""'
+                f'{visible_and}',
+                visible_params,
             ).fetchall()
 
             for row in rows:
@@ -435,7 +463,7 @@ def radial_tree_stats():
             'name': 'Insecta / Target Pests',
             'children': tree_children
         }
-        STATS_CACHE['radial_tree'] = tree_data
+        STATS_CACHE[cache_key] = tree_data
 
         return jsonify(tree_data)
     finally:
@@ -453,7 +481,7 @@ def sankey_stats():
     if len(fields_list) < 2:
         return jsonify({'nodes': [], 'links': []})
 
-    cache_key = f"sankey_v2_{fields_str}"
+    cache_key = f"sankey_v2_{cache_scope_suffix()}_{fields_str}"
     if cache_key in STATS_CACHE:
         return jsonify(STATS_CACHE[cache_key])
 
@@ -474,7 +502,8 @@ def sankey_stats():
                 continue
 
             cols_sql = ", ".join([f'"{f}"' for f in db_fields]) if db_fields else "1"
-            rows = conn.execute(f'SELECT {cols_sql} FROM {table}').fetchall()
+            visible_where, visible_params = _visible_sql(table)
+            rows = conn.execute(f'SELECT {cols_sql} FROM {table}{visible_where}', visible_params).fetchall()
 
             for row in rows:
                 field_values = []
@@ -535,6 +564,6 @@ def sankey_stats():
 
         return jsonify(resp_data)
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': safe_error_message(e)}), 500
     finally:
         conn.close()

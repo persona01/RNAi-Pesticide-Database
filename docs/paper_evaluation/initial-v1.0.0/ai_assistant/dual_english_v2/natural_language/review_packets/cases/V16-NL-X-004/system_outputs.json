@@ -1,0 +1,1566 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-X-004",
+      "run_key": "V16-NL-X-004",
+      "group": "natural cross_table",
+      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "count_records"
+      ],
+      "executed_tools": [
+        "count_records"
+      ],
+      "attempted_tools": [
+        "count_records"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [
+        {
+          "tool_intent_id": "ti1",
+          "requested_limit": 1000,
+          "effective_limit": 200,
+          "policy": "clamped"
+        },
+        {
+          "tool_intent_id": "ti2",
+          "requested_limit": 1000,
+          "effective_limit": 200,
+          "policy": "clamped"
+        }
+      ],
+      "turn_results": [
+        {
+          "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+          "terminal": "answer",
+          "tools": [
+            "count_records"
+          ],
+          "executed_tools": [
+            "count_records"
+          ],
+          "attempted_tools": [
+            "count_records"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [
+            {
+              "tool_intent_id": "ti1",
+              "requested_limit": 1000,
+              "effective_limit": 200,
+              "policy": "clamped"
+            },
+            {
+              "tool_intent_id": "ti2",
+              "requested_limit": 1000,
+              "effective_limit": 200,
+              "policy": "clamped"
+            }
+          ],
+          "stage_timings": {
+            "wall_ms": 70785.14,
+            "route_ms": 0.09,
+            "planner_ms": 41431.01,
+            "gate_ms": 171.84,
+            "tool_ms": 13.100000000000001,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 3127.71,
+            "total_ms": 68697.19,
+            "planner_input_chars": 1026,
+            "judge_input_chars": 0,
+            "composer_input_chars": 1559,
+            "planner_input_est_tokens": 256,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 389,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 1099,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.04,
+            "llm_provider_ms": 68473.18,
+            "llm_input_chars": 32567,
+            "llm_output_chars": 3997
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "addad67f-f42d-474e-9027-92bf81c2983f",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs"
+              ],
+              "workflow": {
+                "request_id": "addad67f-f42d-474e-9027-92bf81c2983f",
+                "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                    "goal": "Count high knockdown-efficiency records in each delivery method and compare.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "count_records",
+                    "params": {
+                      "table_group": "spray_induced_records",
+                      "limit": 200,
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "count_records",
+                    "params": {
+                      "table_group": "host_induced_records",
+                      "limit": 200,
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-X-004:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "count_records",
+                    "source_params": {
+                      "table_group": "spray_induced_records",
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 200
+                    },
+                    "summary": "count_records returned 403 evidence item(s).",
+                    "facts": {
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 403
+                        }
+                      ],
+                      "total": 403
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 7.12
+                  },
+                  {
+                    "id": "session:v16-V16-NL-X-004:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "count_records",
+                    "source_params": {
+                      "table_group": "host_induced_records",
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 200
+                    },
+                    "summary": "count_records returned 101 evidence item(s).",
+                    "facts": {
+                      "counts": [
+                        {
+                          "source_table": "higs",
+                          "count": 101
+                        }
+                      ],
+                      "total": 101
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "higs"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti2",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 5.77
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-X-004:e1",
+                        "session:v16-V16-NL-X-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "SIGS has 403 high knockdown-efficiency records, while HIGS has 101, indicating SIGS has about four times as many high knockdown-efficiency records as HIGS.",
+                  "claims": [
+                    {
+                      "claim": "SIGS has 403 high knockdown-efficiency records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "HIGS has 101 high knockdown-efficiency records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-004:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-X-004:e1",
+                    "session:v16-V16-NL-X-004:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                          "goal": "Count high knockdown-efficiency records in each delivery method and compare."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High"
+                              }
+                            ],
+                            "limit": 1000,
+                            "table_group": "spray_induced_records"
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High"
+                              }
+                            ],
+                            "limit": 1000,
+                            "table_group": "host_induced_records"
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                          "goal": "Count high knockdown-efficiency records in each delivery method and compare.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High"
+                              }
+                            ],
+                            "limit": 1000,
+                            "table_group": "spray_induced_records"
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High"
+                              }
+                            ],
+                            "limit": 1000,
+                            "table_group": "host_induced_records"
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "count_records",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "knockdown_efficiency",
+                              "operator": "eq",
+                              "value": "High"
+                            }
+                          ],
+                          "limit": 1000,
+                          "table_group": "spray_induced_records"
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "count_records",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "knockdown_efficiency",
+                              "operator": "eq",
+                              "value": "High"
+                            }
+                          ],
+                          "limit": 1000,
+                          "table_group": "host_induced_records"
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "count_records",
+                        "params": {
+                          "table_group": "spray_induced_records",
+                          "limit": 200,
+                          "scope": [
+                            {
+                              "field_concept": "knockdown_efficiency",
+                              "operator": "eq",
+                              "value": "High"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "count_records",
+                        "params": {
+                          "table_group": "host_induced_records",
+                          "limit": 200,
+                          "scope": [
+                            {
+                              "field_concept": "knockdown_efficiency",
+                              "operator": "eq",
+                              "value": "High"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "spray_induced_records",
+                            "limit": 200,
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {
+                          "limit_policy": {
+                            "requested_limit": 1000,
+                            "effective_limit": 200,
+                            "policy": "clamped"
+                          }
+                        }
+                      },
+                      {
+                        "tool_intent_id": "ti2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "host_induced_records",
+                            "limit": 200,
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {
+                          "limit_policy": {
+                            "requested_limit": 1000,
+                            "effective_limit": 200,
+                            "policy": "clamped"
+                          }
+                        }
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "spray_induced_records",
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ],
+                            "limit": 200
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "ti2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "count_records",
+                          "params": {
+                            "table_group": "host_induced_records",
+                            "scope": [
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "eq",
+                                "value": "High",
+                                "value_origin": null,
+                                "value_from_evidence": null
+                              }
+                            ],
+                            "limit": 200
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-X-004:e1",
+                      "session:v16-V16-NL-X-004:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "t1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-X-004:e1",
+                            "session:v16-V16-NL-X-004:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 41431.01,
+                    "tool_ms": 13.100000000000001,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 1026,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.09,
+                  "planner_ms": 41431.01,
+                  "gate_ms": 171.84,
+                  "tool_ms": 13.100000000000001,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 3127.71,
+                  "total_ms": 68697.19,
+                  "planner_input_chars": 1026,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 1559,
+                  "planner_input_est_tokens": 256,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 389,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 1099,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.04,
+                  "llm_provider_ms": 68473.18,
+                  "llm_input_chars": 32567,
+                  "llm_output_chars": 3997
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-X-004",
+                  "next_evidence_number": 3,
+                  "last_question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                      "goal": "Count high knockdown-efficiency records in each delivery method and compare.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-X-004:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "count_records",
+                      "source_params": {
+                        "table_group": "spray_induced_records",
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 200
+                      },
+                      "summary": "count_records returned 403 evidence item(s).",
+                      "facts": {
+                        "counts": [
+                          {
+                            "source_table": "sigs",
+                            "count": 403
+                          }
+                        ],
+                        "total": 403
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "t1",
+                        "tool_call_id": "ti1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 7.12
+                    },
+                    {
+                      "id": "session:v16-V16-NL-X-004:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "count_records",
+                      "source_params": {
+                        "table_group": "host_induced_records",
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 200
+                      },
+                      "summary": "count_records returned 101 evidence item(s).",
+                      "facts": {
+                        "counts": [
+                          {
+                            "source_table": "higs",
+                            "count": 101
+                          }
+                        ],
+                        "total": 101
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "higs"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "t1",
+                        "tool_call_id": "ti2",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 5.77
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "SIGS has 403 high knockdown-efficiency records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-004:e1"
+                      ]
+                    },
+                    {
+                      "claim": "HIGS has 101 high knockdown-efficiency records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-004:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "SIGS has 403 high knockdown-efficiency records, while HIGS has 101, indicating SIGS has about four times as many high knockdown-efficiency records as HIGS.",
+            "markdown": "SIGS has 403 high knockdown-efficiency records, while HIGS has 101, indicating SIGS has about four times as many high knockdown-efficiency records as HIGS.",
+            "followup_questions": [
+              "Can you show more records for High?",
+              "Can you narrow these results by Knockdown Efficiency?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-X-004:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs"
+                ]
+              },
+              {
+                "evidence_id": "session:v16-V16-NL-X-004:e2",
+                "type": "database",
+                "executed_tables": [
+                  "higs"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Knockdown Efficiency - High",
+                "value": "High",
+                "column": "Knockdown Efficiency",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 70785.27,
+        "route_ms": 0.09,
+        "planner_ms": 41431.01,
+        "gate_ms": 171.84,
+        "tool_ms": 13.100000000000001,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 3127.71,
+        "total_ms": 68697.19,
+        "planner_input_chars": 1026,
+        "judge_input_chars": 0,
+        "composer_input_chars": 1559,
+        "planner_input_est_tokens": 256,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 389,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 1099,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.04,
+        "llm_provider_ms": 68473.18,
+        "llm_input_chars": 32567,
+        "llm_output_chars": 3997
+      },
+      "event_count": 41,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "addad67f-f42d-474e-9027-92bf81c2983f",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs"
+          ],
+          "workflow": {
+            "request_id": "addad67f-f42d-474e-9027-92bf81c2983f",
+            "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                "goal": "Count high knockdown-efficiency records in each delivery method and compare.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "count_records",
+                "params": {
+                  "table_group": "spray_induced_records",
+                  "limit": 200,
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t1",
+                "tool": "count_records",
+                "params": {
+                  "table_group": "host_induced_records",
+                  "limit": 200,
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-X-004:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_records",
+                "source_params": {
+                  "table_group": "spray_induced_records",
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 200
+                },
+                "summary": "count_records returned 403 evidence item(s).",
+                "facts": {
+                  "counts": [
+                    {
+                      "source_table": "sigs",
+                      "count": 403
+                    }
+                  ],
+                  "total": 403
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 7.12
+              },
+              {
+                "id": "session:v16-V16-NL-X-004:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "count_records",
+                "source_params": {
+                  "table_group": "host_induced_records",
+                  "scope": [
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "eq",
+                      "value": "High",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 200
+                },
+                "summary": "count_records returned 101 evidence item(s).",
+                "facts": {
+                  "counts": [
+                    {
+                      "source_table": "higs",
+                      "count": 101
+                    }
+                  ],
+                  "total": 101
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "higs"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti2",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 5.77
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-X-004:e1",
+                    "session:v16-V16-NL-X-004:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "SIGS has 403 high knockdown-efficiency records, while HIGS has 101, indicating SIGS has about four times as many high knockdown-efficiency records as HIGS.",
+              "claims": [
+                {
+                  "claim": "SIGS has 403 high knockdown-efficiency records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-004:e1"
+                  ]
+                },
+                {
+                  "claim": "HIGS has 101 high knockdown-efficiency records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-004:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-X-004:e1",
+                "session:v16-V16-NL-X-004:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                      "goal": "Count high knockdown-efficiency records in each delivery method and compare."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High"
+                          }
+                        ],
+                        "limit": 1000,
+                        "table_group": "spray_induced_records"
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High"
+                          }
+                        ],
+                        "limit": 1000,
+                        "table_group": "host_induced_records"
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                      "goal": "Count high knockdown-efficiency records in each delivery method and compare.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High"
+                          }
+                        ],
+                        "limit": 1000,
+                        "table_group": "spray_induced_records"
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High"
+                          }
+                        ],
+                        "limit": 1000,
+                        "table_group": "host_induced_records"
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ],
+                      "limit": 1000,
+                      "table_group": "spray_induced_records"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "count_records",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ],
+                      "limit": 1000,
+                      "table_group": "host_induced_records"
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "count_records",
+                    "params": {
+                      "table_group": "spray_induced_records",
+                      "limit": 200,
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "count_records",
+                    "params": {
+                      "table_group": "host_induced_records",
+                      "limit": 200,
+                      "scope": [
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "eq",
+                          "value": "High"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "spray_induced_records",
+                        "limit": 200,
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {
+                      "limit_policy": {
+                        "requested_limit": 1000,
+                        "effective_limit": 200,
+                        "policy": "clamped"
+                      }
+                    }
+                  },
+                  {
+                    "tool_intent_id": "ti2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "host_induced_records",
+                        "limit": 200,
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {
+                      "limit_policy": {
+                        "requested_limit": 1000,
+                        "effective_limit": 200,
+                        "policy": "clamped"
+                      }
+                    }
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "spray_induced_records",
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 200
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "ti2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "count_records",
+                      "params": {
+                        "table_group": "host_induced_records",
+                        "scope": [
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "eq",
+                            "value": "High",
+                            "value_origin": null,
+                            "value_from_evidence": null
+                          }
+                        ],
+                        "limit": 200
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-X-004:e1",
+                  "session:v16-V16-NL-X-004:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-X-004:e1",
+                        "session:v16-V16-NL-X-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 41431.01,
+                "tool_ms": 13.100000000000001,
+                "judge_ms": 0.0,
+                "planner_input_chars": 1026,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.09,
+              "planner_ms": 41431.01,
+              "gate_ms": 171.84,
+              "tool_ms": 13.100000000000001,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 3127.71,
+              "total_ms": 68697.19,
+              "planner_input_chars": 1026,
+              "judge_input_chars": 0,
+              "composer_input_chars": 1559,
+              "planner_input_est_tokens": 256,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 389,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 1099,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.04,
+              "llm_provider_ms": 68473.18,
+              "llm_input_chars": 32567,
+              "llm_output_chars": 3997
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-X-004",
+              "next_evidence_number": 3,
+              "last_question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+                  "goal": "Count high knockdown-efficiency records in each delivery method and compare.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-X-004:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "count_records",
+                  "source_params": {
+                    "table_group": "spray_induced_records",
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "limit": 200
+                  },
+                  "summary": "count_records returned 403 evidence item(s).",
+                  "facts": {
+                    "counts": [
+                      {
+                        "source_table": "sigs",
+                        "count": 403
+                      }
+                    ],
+                    "total": 403
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "t1",
+                    "tool_call_id": "ti1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 7.12
+                },
+                {
+                  "id": "session:v16-V16-NL-X-004:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "count_records",
+                  "source_params": {
+                    "table_group": "host_induced_records",
+                    "scope": [
+                      {
+                        "field_concept": "knockdown_efficiency",
+                        "operator": "eq",
+                        "value": "High",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "limit": 200
+                  },
+                  "summary": "count_records returned 101 evidence item(s).",
+                  "facts": {
+                    "counts": [
+                      {
+                        "source_table": "higs",
+                        "count": 101
+                      }
+                    ],
+                    "total": 101
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "higs"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "t1",
+                    "tool_call_id": "ti2",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 5.77
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "SIGS has 403 high knockdown-efficiency records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-004:e1"
+                  ]
+                },
+                {
+                  "claim": "HIGS has 101 high knockdown-efficiency records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-004:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "SIGS has 403 high knockdown-efficiency records, while HIGS has 101, indicating SIGS has about four times as many high knockdown-efficiency records as HIGS.",
+        "markdown": "SIGS has 403 high knockdown-efficiency records, while HIGS has 101, indicating SIGS has about four times as many high knockdown-efficiency records as HIGS.",
+        "followup_questions": [
+          "Can you show more records for High?",
+          "Can you narrow these results by Knockdown Efficiency?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-X-004:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs"
+            ]
+          },
+          {
+            "evidence_id": "session:v16-V16-NL-X-004:e2",
+            "type": "database",
+            "executed_tables": [
+              "higs"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Knockdown Efficiency - High",
+            "value": "High",
+            "column": "Knockdown Efficiency",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-X-004",
+      "category": "cross_table",
+      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+      "answer": "I cannot access or verify the specific numbers of high knockdown-efficiency records in SIGS (Spray-Induced Gene Silencing) and HIGS (Host-Induced Gene Silencing) because I lack database search capabilities. Generally, such comparisons would depend on the database content, experimental conditions, and how \"high knockdown efficiency\" is defined. Conceptually, SIGS involves external application of dsRNA, while HIGS relies on transgenic expression; their efficiency can vary by target and organism, but I cannot provide any actual count or distribution. For precise numbers, please consult the project database directly.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4096,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

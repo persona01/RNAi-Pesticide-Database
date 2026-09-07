@@ -1,0 +1,331 @@
+{
+  "contract": "ai-assistant-v16-reviewed-subset",
+  "version": "2026-06-19-bcd-mixed-multitask-reviewed",
+  "generated_at": "2026-06-19T00:00:00+08:00",
+  "case_count": 25,
+  "runner_requirements": {
+    "capacity_stress": false,
+    "write_result_after_each_case": true
+  },
+  "source_files": [
+    "ai_assistant_v16_5_human_cases_v1.json",
+    "ai_assistant_mixed_multitask_cases_v1.json"
+  ],
+  "review_notes": [
+    {
+      "group": "B value_normalization",
+      "issue": "requested_10_but_only_5_available",
+      "action": "used_all_available_without_duplication"
+    },
+    {
+      "group": "C precise_db_tools",
+      "issue": "requested_10_but_only_5_available",
+      "action": "used_all_available_without_duplication"
+    },
+    {
+      "group": "D text_field_search_limited",
+      "issue": "requested_10_but_only_5_available",
+      "action": "used_all_available_without_duplication"
+    },
+    {
+      "id": "V16-MX-002",
+      "issue": "ambiguous_wording_vs_effect_numeric_assertion",
+      "action": "changed broad 'find RNAi effect evidence' to explicit extraction of knockdown efficiency, phenotypic result, and RNAi efficiency on phenotype evidence"
+    },
+    {
+      "id": "V16-MX-004",
+      "issue": "generic rows could satisfy original wording despite effect extraction assertion",
+      "action": "changed wording to explicitly request extraction of High phenotype effect RNAi effect evidence and target genes"
+    },
+    {
+      "id": "V16-MT-002",
+      "issue": "broad 'effect evidence' wording",
+      "action": "changed wording to RNAi effect metrics/text evidence"
+    }
+  ],
+  "groups": {
+    "B value_normalization": 5,
+    "C precise_db_tools": 5,
+    "D text_field_search_limited": 5,
+    "mixed": 5,
+    "multitask": 5
+  },
+  "cases": [
+    {
+      "id": "V16-5-B-001",
+      "group": "B value_normalization",
+      "question": "小菜蛾里最常见的靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "top_values"],
+        "assertions": ["natural_language_value_requires_search", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-B-002",
+      "group": "B value_normalization",
+      "question": "在 Plutella xylostella 的记录里，vATPase 相关条目多不多？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["gene_value_search", "count_by_field_value", "count_records"],
+        "assertions": ["synonym_or_family_candidates_allowed_with_in"]
+      }
+    },
+    {
+      "id": "V16-5-B-003",
+      "group": "B value_normalization",
+      "question": "beet armyworm 的记录里，常见靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "top_values"],
+        "assertions": ["common_name_requires_value_search", "value_origin_required"]
+      }
+    },
+    {
+      "id": "V16-5-B-004",
+      "group": "B value_normalization",
+      "question": "我想看小菜蛾里 RNA type 是 dsRNA 的记录。",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["rows_by_filters"],
+        "forbidden_tools": ["enum_value_search"],
+        "assertions": ["canonical_enum_can_skip_search"]
+      }
+    },
+    {
+      "id": "V16-5-B-005",
+      "group": "B value_normalization",
+      "question": "Tuta absoluta 的记录里，哪些 RNAi 效果标签最常出现？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["top_values"],
+        "assertions": ["enum_value_normalization"]
+      }
+    },
+    {
+      "id": "V16-5-C-001",
+      "group": "C precise_db_tools",
+      "question": "Plutella xylostella 相关记录大概有多少条？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["count_by_field_value", "count_records"],
+        "assertions": ["count_tool_used", "canonical_literal_can_skip_value_search"]
+      }
+    },
+    {
+      "id": "V16-5-C-002",
+      "group": "C precise_db_tools",
+      "question": "小菜蛾里最常见的靶基因有哪些？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["top_values"],
+        "assertions": ["rank_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-C-003",
+      "group": "C precise_db_tools",
+      "question": "高 knockdown 效率的记录里，最常配什么 delivery material？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["field_pair_counts"],
+        "assertions": ["pair_count_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-C-004",
+      "group": "C precise_db_tools",
+      "question": "Plutella xylostella 和 Tuta absoluta 的 gene type 分布有什么差别？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["compare_distribution_between_scopes"],
+        "assertions": ["compare_distribution_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-C-005",
+      "group": "C precise_db_tools",
+      "question": "哪些字段在 phenotype effect 相关记录里覆盖得比较完整？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["field_presence_summary"],
+        "assertions": ["field_presence_tool_used"]
+      }
+    },
+    {
+      "id": "V16-5-D-001",
+      "group": "D text_field_search_limited",
+      "question": "在 Phenotypic Result 里，哪些记录提到了 LC50 或 LC90？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient", "clarification"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_allowed_explicit", "text_search_has_field"]
+      }
+    },
+    {
+      "id": "V16-5-D-002",
+      "group": "D text_field_search_limited",
+      "question": "Reference 里有没有提到 resistance 的记录？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_reference_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-D-003",
+      "group": "D text_field_search_limited",
+      "question": "Notes 字段里能搜到 field trial 的条目吗？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["text_search_notes_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-D-004",
+      "group": "D text_field_search_limited",
+      "question": "Relative mRNA Level 这栏里，哪些记录写了 reduced by？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["relative_mrna_text_search_allowed"]
+      }
+    },
+    {
+      "id": "V16-5-D-005",
+      "group": "D text_field_search_limited",
+      "question": "Dosage 字段里，哪些记录提到了 ng per larva？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools": ["text_field_search"],
+        "assertions": ["dosage_text_search_allowed"]
+      }
+    },
+    {
+      "id": "V16-MX-001",
+      "group": "mixed",
+      "question": "先解释一下 high knockdown efficiency 是什么意思，再给我看 Plutella xylostella 里 high knockdown 的记录。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["rows_by_filters", "top_values"],
+        "assertions": ["mixed_concept_db_v1_handled_or_limited", "field_specific_enum", "multi_filter_rows"]
+      }
+    },
+    {
+      "id": "V16-MX-002",
+      "group": "mixed",
+      "question": "HIGS 到底是什么？顺便抽取 HIGS 数据中有关 knockdown efficiency、phenotypic result 和 RNAi efficiency on phenotype 的 RNAi effect evidence。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract", "rows_by_filters"],
+        "assertions": ["mixed_concept_db_v1_handled_or_limited", "effect_numeric_tool_used"]
+      }
+    },
+    {
+      "id": "V16-MX-003",
+      "group": "mixed",
+      "question": "解释一下为什么 LC50 不能乱比较，然后找出 Tuta absoluta 里提到 LC50 的记录。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["text_field_search", "rows_by_filters"],
+        "assertions": ["mixed_concept_db_v1_handled_or_limited", "lc50_parse", "text_intent_allows_text_field_search"]
+      }
+    },
+    {
+      "id": "V16-MX-004",
+      "group": "mixed",
+      "question": "什么是 RNAi efficiency on phenotype？请同时抽取 Tuta absoluta 中 High phenotype effect 相关的 RNAi effect evidence，并列出涉及的 target gene。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["effect_numeric_extract", "rows_by_filters"],
+        "assertions": ["mixed_concept_db_v1_handled_or_limited", "phenotype_scope_effect_extract"]
+      }
+    },
+    {
+      "id": "V16-MX-005",
+      "group": "mixed",
+      "question": "先解释 dsRNA 和 hpRNA 的区别，然后必须分别统计 Plutella xylostella 中 dsRNA 和 hpRNA 记录数，并列出各自最常见的 target gene。不要只给概念解释。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["compare_count_between_scopes", "value_distribution"],
+        "assertions": ["mixed_concept_db_v1_handled_or_limited", "compare_count_tool_used", "multi_tool_multitask"]
+      }
+    },
+    {
+      "id": "V16-MT-001",
+      "group": "multitask",
+      "question": "For Plutella xylostella, tell me record count, top target genes, and numeric effect evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["count_records", "top_values", "effect_numeric_extract"],
+        "assertions": ["multi_task_created", "multi_task_dependency", "multi_tool_multitask"]
+      }
+    },
+    {
+      "id": "V16-MT-002",
+      "group": "multitask",
+      "question": "Compare Plutella xylostella and Tuta absoluta by record count, RNA type distribution, and RNAi effect metrics/text evidence.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["compare_count_between_scopes", "compare_distribution_between_scopes", "effect_numeric_extract"],
+        "assertions": ["multi_task_created", "multi_tool_multitask", "compare_count_tool_used", "compare_distribution_tool_used"]
+      }
+    },
+    {
+      "id": "V16-MT-003",
+      "group": "multitask",
+      "question": "Find top pests first, then for the top pest show target gene distribution.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["top_values", "value_distribution"],
+        "assertions": ["multi_task_dependency", "value_from_evidence_for_followup_scope", "multi_task_created"]
+      }
+    },
+    {
+      "id": "V16-MT-004",
+      "group": "multitask",
+      "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_ordered": ["entity_value_search", "count_records", "top_values"],
+        "assertions": ["natural_language_value_requires_search", "multi_task_created", "multi_task_dependency"]
+      }
+    },
+    {
+      "id": "V16-MT-005",
+      "group": "multitask",
+      "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": ["answer", "insufficient"],
+        "must_tools_any": ["value_distribution", "top_values"],
+        "assertions": ["multi_task_created", "multi_task_dependency", "multi_tool_multitask"]
+      }
+    }
+  ]
+}

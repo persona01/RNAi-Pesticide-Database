@@ -1,0 +1,161 @@
+{
+  "run_id": "v16-smoke-20260613T084547Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260613T084547Z",
+      "case_id": "V16-6-M-002",
+      "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+      "failed_stage": "planner",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 25101.32
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-002",
+        "group": "mixed",
+        "question": "Find the LC50 records for Tuta absoluta, and tell me whether the values look comparable.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {
+        "tasks": [
+          {
+            "id": "t1",
+            "question": "Canonicalize the pest name Tuta absoluta",
+            "goal": "Get canonical value for target_pest"
+          },
+          {
+            "id": "t2",
+            "question": "Find LC50 records for Tuta absoluta",
+            "goal": "Retrieve rows where dosage contains LC50 and target_pest is the canonical value",
+            "depends_on": [
+              "t1"
+            ]
+          }
+        ],
+        "tool_intents": [
+          {
+            "id": "ti1",
+            "task_id": "t1",
+            "tool": "entity_value_search",
+            "argument_intent": {
+              "field_concept": "target_pest",
+              "query": "Tuta absoluta"
+            }
+          },
+          {
+            "id": "ti2",
+            "task_id": "t2",
+            "tool": "text_field_search",
+            "argument_intent": {
+              "field_concept": "dosage",
+              "query": "LC50",
+              "scope": [
+                {
+                  "field_concept": "target_pest",
+                  "operator": "eq",
+                  "value_from": {
+                    "tool_intent_id": "ti1",
+                    "output": "canonical_value"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "clarification": {
+          "needed": false
+        }
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "planner output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw planner output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "V16WorkflowError",
+        "message": "planner_execution_task_split"
+      }
+    },
+    {
+      "run_id": "v16-smoke-20260613T084547Z",
+      "case_id": "V16-6-M-003",
+      "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+      "failed_stage": "acceptance",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "route": "clarification",
+        "answer": "What do you mean by 'delivery materials seem to matter'? For example, do you mean records where delivery materials are expensive, have high scrap rates, or are critical to production?",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": false,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.06
+        }
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-003",
+        "group": "mixed",
+        "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {
+        "route_ms": 0.06
+      },
+      "error_category": "test_expectation_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "acceptance output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw acceptance output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": null
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

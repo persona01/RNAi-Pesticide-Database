@@ -1,0 +1,295 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 5,
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "prediction_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_05.json",
+  "prediction_sha256": "33e8cf7eada23fd722b7b3a6979535ecd4d103fec45e55ead7d30c5403bca81f",
+  "gold_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_05.json",
+  "gold_sha256": "e70a07bdae7b0eb7123b90a9862a0f73856c2538ef7324b3782379cf27470ff2",
+  "gold_fact_partition": {
+    "matched": [
+      {
+        "gold_fact_id": "p05_g001",
+        "matched_projection_id": "projection_1d2e91e14d9b42ec1823",
+        "matched_field": "Target Pest",
+        "predicted_value": "Bemisia tabaci",
+        "rationale": "Exact supported target-pest match for the BtACT record."
+      },
+      {
+        "gold_fact_id": "p05_g002",
+        "matched_projection_id": "projection_342ec670a9001a8d3cbf",
+        "matched_field": "Target Pest",
+        "predicted_value": "Myzus persicae",
+        "rationale": "Exact supported target-pest match for the MpACT record."
+      },
+      {
+        "gold_fact_id": "p05_g003",
+        "matched_projection_id": "projection_1d2e91e14d9b42ec1823",
+        "matched_field": "Pest Developmental Stage",
+        "predicted_value": "Adult",
+        "rationale": "Exact supported broad stage for the whitefly assay."
+      },
+      {
+        "gold_fact_id": "p05_g004",
+        "matched_projection_id": "projection_342ec670a9001a8d3cbf",
+        "matched_field": "Pest Developmental Stage",
+        "predicted_value": "Larva/Nymph",
+        "rationale": "Broad normalized stage preserves the aphid nymph assay context."
+      },
+      {
+        "gold_fact_id": "p05_g005",
+        "matched_projection_id": "projection_1d2e91e14d9b42ec1823",
+        "matched_field": "Target Gene",
+        "predicted_value": "BtACT",
+        "rationale": "Exact supported target-gene match."
+      },
+      {
+        "gold_fact_id": "p05_g006",
+        "matched_projection_id": "projection_342ec670a9001a8d3cbf",
+        "matched_field": "Target Gene",
+        "predicted_value": "MpACT",
+        "rationale": "Exact supported target-gene match."
+      },
+      {
+        "gold_fact_id": "p05_g007",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Target Gene",
+        "predicted_value": "BtACT + MpACT",
+        "rationale": "The merged dual-pest record preserves the iACT dual-target binding."
+      },
+      {
+        "gold_fact_id": "p05_g008",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "RNA Type",
+        "predicted_value": "hpRNA",
+        "rationale": "hpRNA is an accepted equivalent for hairpin double-stranded RNA."
+      },
+      {
+        "gold_fact_id": "p05_g009",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "RNA Production Method",
+        "predicted_value": "Artificially designed intermediate fragment cloned into nuclear vector pHW25",
+        "rationale": "This preserves the correct method family of nuclear transgenic tobacco expression."
+      },
+      {
+        "gold_fact_id": "p05_g010",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "RNA Length",
+        "predicted_value": "190",
+        "rationale": "The public result preserves the intervention-defining RNA length."
+      },
+      {
+        "gold_fact_id": "p05_g012",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Transgenic Plant",
+        "predicted_value": "Nicotiana tabacum cv. Petit Havana",
+        "rationale": "Together with the transgenic-line note, this cross-field match preserves the feeding substrate as transgenic tobacco plants."
+      },
+      {
+        "gold_fact_id": "p05_g013",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Duration",
+        "predicted_value": "10 days",
+        "rationale": "Exact supported efficacy/sampling duration."
+      },
+      {
+        "gold_fact_id": "p05_g014",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Phenotypic Result",
+        "predicted_value": "Significantly reduced survival rates and progeny numbers for both pests; significantly suppressed ACT mRNA levels",
+        "rationale": "The dual-pest row preserves the iACT whitefly molecular suppression claim."
+      },
+      {
+        "gold_fact_id": "p05_g015",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Phenotypic Result",
+        "predicted_value": "Significantly reduced survival rates and progeny numbers for both pests; significantly suppressed ACT mRNA levels",
+        "rationale": "The dual-pest row preserves the hpiACT whitefly efficacy outcome."
+      },
+      {
+        "gold_fact_id": "p05_g016",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Phenotypic Result",
+        "predicted_value": "Significantly reduced survival rates and progeny numbers for both pests; significantly suppressed ACT mRNA levels",
+        "rationale": "The dual-pest row preserves the iACT aphid molecular suppression claim."
+      },
+      {
+        "gold_fact_id": "p05_g017",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Phenotypic Result",
+        "predicted_value": "Significantly reduced survival rates and progeny numbers for both pests; significantly suppressed ACT mRNA levels",
+        "rationale": "The dual-pest row preserves the hpiACT aphid efficacy outcome."
+      },
+      {
+        "gold_fact_id": "p05_g020",
+        "matched_projection_id": "projection_aa272d405a5910888c07",
+        "matched_field": "Notes",
+        "predicted_value": "Transgenic line Nt-hpiACT#12. Co-infestation assay.",
+        "rationale": "Combined with the shared dual-pest phenotype row, this preserves the simultaneous coinfestation control claim."
+      }
+    ],
+    "missing": [
+      {
+        "gold_fact_id": "p05_g011",
+        "reason": "The public result does not preserve plant sap, phloem, sieve-tube, or equivalent delivery-material meaning."
+      },
+      {
+        "gold_fact_id": "p05_g018",
+        "reason": "The public result omits the supported ineffective cross-species statement that BtACT hairpin did not control Myzus persicae."
+      },
+      {
+        "gold_fact_id": "p05_g019",
+        "reason": "The public result omits the supported ineffective cross-species statement that MpACT hairpin did not control Bemisia tabaci."
+      },
+      {
+        "gold_fact_id": "p05_g021",
+        "reason": "The public result omits the independently tested T7 in-vitro transcription synthetic-dsRNA production method."
+      }
+    ],
+    "ambiguous": [],
+    "not_judged": [],
+    "standard_excluded": []
+  },
+  "unsupported_prediction_facts": [],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p05_g012",
+      "matched_projection_id": "projection_aa272d405a5910888c07",
+      "match_type": "cross_field_semantic_match",
+      "public_fields_used": [
+        "Transgenic Plant",
+        "Notes"
+      ],
+      "explanation": "Feeding material is not emitted in its own column, but the public row still preserves transgenic tobacco plants as the biological feeding substrate.",
+      "projection_id": "projection_aa272d405a5910888c07",
+      "public_field": "Target Pest",
+      "public_value": "Bemisia tabaci; Myzus persicae"
+    },
+    {
+      "gold_fact_id": "p05_g020",
+      "matched_projection_id": "projection_aa272d405a5910888c07",
+      "match_type": "merged_row_owner_binding",
+      "public_fields_used": [
+        "Target Pest",
+        "Target Gene",
+        "Phenotypic Result",
+        "Notes"
+      ],
+      "explanation": "One merged public row preserves the dual-pest iACT owner binding and the coinfestation efficacy conclusion.",
+      "projection_id": "projection_aa272d405a5910888c07",
+      "public_field": "Target Pest",
+      "public_value": "Bemisia tabaci; Myzus persicae"
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "projection_id": "projection_1d2e91e14d9b42ec1823",
+      "field": "Gene Function",
+      "predicted_value": "beta-actin",
+      "reason": "Source-supported low-specificity function label; not an unsupported scientific assertion under V4 section 6.1.",
+      "issue_id": "p05_np01",
+      "public_field": "Gene Function",
+      "public_value": "beta-actin"
+    },
+    {
+      "projection_id": "projection_342ec670a9001a8d3cbf",
+      "field": "Gene Function",
+      "predicted_value": "beta-actin",
+      "reason": "Source-supported low-specificity function label; not an unsupported scientific assertion under V4 section 6.1.",
+      "issue_id": "p05_np02",
+      "public_field": "Gene Function",
+      "public_value": "beta-actin"
+    },
+    {
+      "projection_id": "projection_aa272d405a5910888c07",
+      "field": "Gene Function",
+      "predicted_value": "beta-actin",
+      "reason": "Source-supported low-specificity function label; not an unsupported scientific assertion under V4 section 6.1.",
+      "issue_id": "p05_np03",
+      "public_field": "Gene Function",
+      "public_value": "beta-actin"
+    },
+    {
+      "projection_id": "projection_1d2e91e14d9b42ec1823",
+      "field": "Phenotypic Result",
+      "predicted_value": "Significantly higher mortality; reduced progeny; suppressed ACT mRNA",
+      "reason": "Supported single-species BtACT efficacy detail that is not unsupported even though Gold headline facts emphasize the dual-target intervention.",
+      "issue_id": "p05_np04",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significantly higher mortality; reduced progeny; suppressed ACT mRNA"
+    },
+    {
+      "projection_id": "projection_342ec670a9001a8d3cbf",
+      "field": "Phenotypic Result",
+      "predicted_value": "Significantly reduced survival rates and progeny numbers; significantly downregulated ACT mRNA",
+      "reason": "Supported single-species MpACT efficacy detail that is not unsupported even though Gold headline facts emphasize the dual-target intervention.",
+      "issue_id": "p05_np05",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significantly reduced survival rates and progeny numbers; significantly downregulated ACT mRNA"
+    }
+  ],
+  "projection_eligibility": {
+    "count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_public_rows": [],
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 0,
+  "gpt54_independent_verdict": {
+    "tp": 17,
+    "fp_unsupported": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.8095238095238095,
+    "f1": 0.8947368421052632,
+    "scored_gold_fact_count": 21,
+    "ambiguous_count": 0,
+    "not_judged_count": 0,
+    "standard_excluded_count": 0,
+    "remaining_error_ids": [
+      "p05_g011",
+      "p05_g018",
+      "p05_g019",
+      "p05_g021"
+    ],
+    "summary": "The frozen Qwen-3.7-flash public result preserves the main dual-pest intervention, owner bindings, duration, and both positive efficacy conclusions, but it drops the delivery-material fact, both cross-species negative-specificity facts, and the separate T7 synthetic-dsRNA optimization method.",
+    "sample_size_and_limits": "Single-paper independent judgment on one frozen public result for benchmark V4-r2. This does not by itself estimate broader model performance."
+  },
+  "prediction_file_sha256": "33e8cf7eada23fd722b7b3a6979535ecd4d103fec45e55ead7d30c5403bca81f",
+  "gold_file_sha256": "e70a07bdae7b0eb7123b90a9862a0f73856c2538ef7324b3782379cf27470ff2",
+  "matched_gold_fact_ids": [
+    "p05_g001",
+    "p05_g002",
+    "p05_g003",
+    "p05_g004",
+    "p05_g005",
+    "p05_g006",
+    "p05_g007",
+    "p05_g008",
+    "p05_g009",
+    "p05_g010",
+    "p05_g012",
+    "p05_g013",
+    "p05_g014",
+    "p05_g015",
+    "p05_g016",
+    "p05_g017",
+    "p05_g020"
+  ],
+  "missing_gold_fact_ids": [
+    "p05_g011",
+    "p05_g018",
+    "p05_g019",
+    "p05_g021"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "strict_owner_misbindings": [],
+  "test_role": "benchmark"
+}

@@ -3,7 +3,7 @@
     <div class="max-width-1200 q-mx-auto">
       <div class="row items-start justify-between q-mb-lg q-col-gutter-md">
         <div class="col">
-          <h1 class="text-h4 q-my-none text-weight-bold text-primary">AI_article_search</h1>
+          <h1 class="text-h4 q-my-none text-weight-bold text-primary">AI Reader</h1>
         </div>
       </div>
 
@@ -118,8 +118,8 @@ const POLL_MAX_DELAY_MS = 15000
 let currentPollDelay = POLL_BASE_DELAY_MS
 const sessionId = getSessionId()
 
-const activeLoadingMessage = 'AI_article_search is reading and parsing the document...'
-const emptyStateMessage = 'Upload a paper to see AI_article_search results here.'
+const activeLoadingMessage = 'AI Reader is reading and parsing the document...'
+const emptyStateMessage = 'Upload a paper to see AI Reader results here.'
 
 const cancelTaskUrl = (taskId) => `/api/AI_article_search/tasks/${taskId}/cancel`
 const taskStatusUrl = (taskId) => `/AI_article_search/tasks/${taskId}`
@@ -234,7 +234,7 @@ const pollTaskStatus = async (generation = pollGeneration.value) => {
       $q.notify({
         color: 'positive',
         icon: 'check_circle',
-        message: 'AI_article_search data successfully extracted!',
+        message: 'AI Reader data successfully extracted!',
       })
       return
     }

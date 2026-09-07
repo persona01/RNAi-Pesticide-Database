@@ -1,0 +1,166 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-C-002",
+      "run_key": "V16-NL-C-002",
+      "group": "natural concept",
+      "question": "What does LC50 mean when I read an RNA pesticide study?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "What does LC50 mean when I read an RNA pesticide study?",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 8782.27
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "6353c92b-d1c7-44eb-9b67-9ed8cc48e5b0",
+            "metadata": {
+              "pipeline": "v16_answer",
+              "terminal": "answer",
+              "source_policy": "model_knowledge",
+              "route": {
+                "route": "answer",
+                "answer_parts": [
+                  "What does LC50 mean when I read an RNA pesticide study?"
+                ],
+                "evidence_parts": [],
+                "reason": "planner_route_resolution:Conceptual question about a term in a specific context, no database evidence required.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "answer",
+                  "answer_parts": [
+                    "What does LC50 mean when I read an RNA pesticide study?"
+                  ],
+                  "evidence_parts": [],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "Conceptual question about a term in a specific context, no database evidence required."
+                },
+                "raw": {
+                  "resolved_route": "answer",
+                  "answer_parts": [
+                    "What does LC50 mean when I read an RNA pesticide study?"
+                  ],
+                  "evidence_parts": [],
+                  "reason": "Conceptual question about a term in a specific context, no database evidence required.",
+                  "clarification_question": "",
+                  "clarification_options": []
+                }
+              }
+            },
+            "kind": "answer",
+            "content": "LC50 stands for **Lethal Concentration 50%**. In an RNA pesticide study, it represents the concentration of the RNA-based active ingredient required to kill 50% of a test population (e.g., target insects or pests) within a specified exposure period. It is a standard measure of acute toxicity: a lower LC50 value indicates higher potency of the RNA pesticide against the target organism.",
+            "markdown": "LC50 stands for **Lethal Concentration 50%**. In an RNA pesticide study, it represents the concentration of the RNA-based active ingredient required to kill 50% of a test population (e.g., target insects or pests) within a specified exposure period. It is a standard measure of acute toxicity: a lower LC50 value indicates higher potency of the RNA pesticide against the target organism.",
+            "followup_questions": [
+              "Can you show the supporting database records for What does LC50 mean when I read an RNA pesticide study?",
+              "Can you narrow this to a more specific database filter for What does LC50 mean when I read an RNA pesticide study?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 8782.32
+      },
+      "event_count": 6,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "6353c92b-d1c7-44eb-9b67-9ed8cc48e5b0",
+        "metadata": {
+          "pipeline": "v16_answer",
+          "terminal": "answer",
+          "source_policy": "model_knowledge",
+          "route": {
+            "route": "answer",
+            "answer_parts": [
+              "What does LC50 mean when I read an RNA pesticide study?"
+            ],
+            "evidence_parts": [],
+            "reason": "planner_route_resolution:Conceptual question about a term in a specific context, no database evidence required.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "answer",
+              "answer_parts": [
+                "What does LC50 mean when I read an RNA pesticide study?"
+              ],
+              "evidence_parts": [],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "Conceptual question about a term in a specific context, no database evidence required."
+            },
+            "raw": {
+              "resolved_route": "answer",
+              "answer_parts": [
+                "What does LC50 mean when I read an RNA pesticide study?"
+              ],
+              "evidence_parts": [],
+              "reason": "Conceptual question about a term in a specific context, no database evidence required.",
+              "clarification_question": "",
+              "clarification_options": []
+            }
+          }
+        },
+        "kind": "answer",
+        "content": "LC50 stands for **Lethal Concentration 50%**. In an RNA pesticide study, it represents the concentration of the RNA-based active ingredient required to kill 50% of a test population (e.g., target insects or pests) within a specified exposure period. It is a standard measure of acute toxicity: a lower LC50 value indicates higher potency of the RNA pesticide against the target organism.",
+        "markdown": "LC50 stands for **Lethal Concentration 50%**. In an RNA pesticide study, it represents the concentration of the RNA-based active ingredient required to kill 50% of a test population (e.g., target insects or pests) within a specified exposure period. It is a standard measure of acute toxicity: a lower LC50 value indicates higher potency of the RNA pesticide against the target organism.",
+        "followup_questions": [
+          "Can you show the supporting database records for What does LC50 mean when I read an RNA pesticide study?",
+          "Can you narrow this to a more specific database filter for What does LC50 mean when I read an RNA pesticide study?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-C-002",
+      "category": "concept",
+      "question": "What does LC50 mean when I read an RNA pesticide study?",
+      "answer": "In the context of an RNA pesticide study, **LC50** stands for **Lethal Concentration 50%**. It is a standard metric used in toxicology to measure the potency of a substance. Specifically, LC50 refers to the concentration of the RNA pesticide (e.g., in a solution, spray, or diet) that is expected to kill **50% of a test population** of target organisms (such as insects or pests) under defined conditions (e.g., time, temperature, exposure route). Lower LC50 values indicate higher toxicity, meaning less pesticide is needed to achieve lethal effects. This value helps researchers and regulators compare the effectiveness and potential risks of different RNA-based pesticides.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 3807,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

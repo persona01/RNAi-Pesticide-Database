@@ -140,6 +140,7 @@
                   >
                     <template #bottom-left>
                       <q-btn
+                        v-if="downloadsEnabled"
                         flat
                         round
                         color="black"
@@ -321,7 +322,7 @@ import { measureAsync } from 'src/utils/perfTracker.js'
 import VueEasyLightbox from 'vue-easy-lightbox'
 import { useRouter, useRoute } from 'vue-router'
 import { clearCache } from '../../utils/cacheManager.js'
-import { fetchTableSchema, fetchTableFacets } from '../../api/api.js'
+import { downloadsEnabled, fetchTableSchema, fetchTableFacets } from '../../api/api.js'
 import { loadStaticFacetLists } from './staticFacetOptions'
 import { normalizeSearchText } from './searchText'
 import SearchTableAdapter from './SearchTableAdapter.vue'
@@ -802,7 +803,7 @@ export default defineComponent({
 
       const nextSortBy = sorter && sorter.columnKey ? sorter.columnKey : ''
       const nextSortOrder = sorter && sorter.columnKey
-        ? (sorter.order === 'descend' ? 'desc' : (sorter.order === 'ascend' ? 'asc' : ''))
+        ? (sorter.order || '')
         : ''
       const sortChanged = nextSortBy !== sortBy.value || nextSortOrder !== sortOrder.value
 
@@ -998,9 +999,10 @@ export default defineComponent({
     }
 
     const handleExportData = async (format: 'csv' | 'xlsx' = 'csv') => {
+        if (!downloadsEnabled) return
         const { downloadTableData } = await import('../../api/api.js')
         
-        await downloadTableData(props.tableName, format, {
+        downloadTableData(props.tableName, format, {
           q: normalizeSearchText(searchText.value),
           column: searchColumn.value === '__ALL__' ? '' : searchColumn.value,
           sortBy: sortBy.value,
@@ -1067,6 +1069,7 @@ export default defineComponent({
       handleEnter,
 
       // Export
+      downloadsEnabled,
       handleExportData,
       exportMenuOpen,
       handleExportMouseLeave,

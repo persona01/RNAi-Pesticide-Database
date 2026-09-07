@@ -1,0 +1,574 @@
+{
+  "schema_version": "compact-retrieval-real-user-review-v1",
+  "benchmark_suite": "natural_language",
+  "system": "deepseek_compact_retrieval",
+  "rubric": "Existing real-user 0/.25/.5/.75/1 answer rubric; no exhaustive-record requirement unless asked.",
+  "adjudication": "Independent GPT review of saved answers against frozen database evidence; no rerun for scoring.",
+  "source_run": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/natural_language/compact_retrieval_run.json",
+  "reviewed_cases": [
+    {
+      "case_id": "V16-A-003",
+      "category": "concept",
+      "question": "Explain HIGS in plain language.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Correct HIGS mechanism, with a minor overstatement about avoiding chemical sprays.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-A-004",
+      "category": "concept",
+      "question": "What is the difference between knockdown efficiency and phenotype effect?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-A-012",
+      "category": "concept",
+      "question": "What is VIGS?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-C-001",
+      "category": "concept",
+      "question": "What does knockdown efficiency mean in an RNAi study?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-C-002",
+      "category": "concept",
+      "question": "What does LC50 mean when I read an RNA pesticide study?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-6-M-001",
+      "category": "simple_multitask",
+      "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Both tasks are answered with supported records, but the prose says 21 examples although the evidence page contains 20.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-NL-M-001",
+      "category": "simple_multitask",
+      "question": "What is HIGS, and which HIGS records report numeric RNAi effects?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-M-002",
+      "category": "simple_multitask",
+      "question": "What is off-target risk, and which database records mention off-target effects or specificity?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-M-003",
+      "category": "simple_multitask",
+      "question": "Why is mortality different from gene knockdown, and which Plutella xylostella records report mortality percentages?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-M-004",
+      "category": "simple_multitask",
+      "question": "What does high phenotype effect mean, and which Tuta absoluta target genes have high phenotype effects?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-001",
+      "category": "normalization",
+      "question": "Which target genes are most common in diamondback moth records?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-002",
+      "category": "normalization",
+      "question": "Which target genes have been studied in beet armyworm?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-003",
+      "category": "normalization",
+      "question": "What RNAi target genes are recorded for brown planthopper?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-004",
+      "category": "normalization",
+      "question": "Which RNAi records involve sweet potato whitefly?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-005",
+      "category": "normalization",
+      "question": "Which target genes are recorded for the South American tomato moth?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-006",
+      "category": "normalization",
+      "question": "Which target genes are most common for Plutella xylostella?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-007",
+      "category": "normalization",
+      "question": "What RNAi effect evidence is available for PxJHE?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-008",
+      "category": "normalization",
+      "question": "Which records target Snf7 genes?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-009",
+      "category": "normalization",
+      "question": "Which records target dsRNase genes?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-N-010",
+      "category": "normalization",
+      "question": "How many records target vATPase genes?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-C-008",
+      "category": "single_entity",
+      "question": "Show example records for Plutella xylostella target genes.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-010",
+      "category": "single_entity",
+      "question": "Count records for Plutella xylostella.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-E-001",
+      "category": "single_entity",
+      "question": "For Plutella xylostella, what numeric RNAi effect evidence is available?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-E-002",
+      "category": "single_entity",
+      "question": "Which Plutella xylostella records report knockdown percentages?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-E-012",
+      "category": "single_entity",
+      "question": "Find RNAi effect evidence for Nilaparvata lugens target genes.",
+      "score": 0.5,
+      "usable_success": true,
+      "strict_success": false,
+      "fully_correct": false,
+      "rationale": "Provides correct BPH target-gene counts but not the requested RNAi effect values or effect text.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-NL-E-001",
+      "category": "single_entity",
+      "question": "Which Tuta absoluta records mention LC50 values?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-E-003",
+      "category": "single_entity",
+      "question": "Which records report growth inhibition after RNAi treatment?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-001",
+      "category": "single_field",
+      "question": "Which records mention LC50 in phenotypic result text?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-002",
+      "category": "single_field",
+      "question": "Find records whose Reference mentions resistance.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Returns valid Reference-field matches, but incorrectly implies the entire 686-record result is confined to SIGS.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-D-003",
+      "category": "single_field",
+      "question": "Search Notes for field trial evidence.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-006",
+      "category": "single_field",
+      "question": "Find records whose Gene Function mentions detoxification.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-007",
+      "category": "single_field",
+      "question": "Find records whose Phenotypic Result mentions mortality increased.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-011",
+      "category": "single_field",
+      "question": "Which records mention reduced by in Relative mRNA Level?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-D-012",
+      "category": "single_field",
+      "question": "Find dosage descriptions mentioning ng per larva.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-C-003",
+      "category": "aggregate",
+      "question": "Which target pests have the most records?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-C-004",
+      "category": "aggregate",
+      "question": "Which target genes are most common across RNAi records?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-C-006",
+      "category": "aggregate",
+      "question": "What is the RNA type distribution for all records?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-C-020",
+      "category": "aggregate",
+      "question": "Which pest orders have the most RNAi records?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-A-001",
+      "category": "aggregate",
+      "question": "How many unique references are included in the database?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-X-001",
+      "category": "cross_table",
+      "question": "Compare the total number of records in SIGS and HIGS.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-X-002",
+      "category": "cross_table",
+      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-X-003",
+      "category": "cross_table",
+      "question": "Compare the most common target pests in SIGS and HIGS.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-X-004",
+      "category": "cross_table",
+      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-X-005",
+      "category": "cross_table",
+      "question": "Compare the gene type distributions in SIGS and HIGS.",
+      "score": 0.75,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": false,
+      "rationale": "Useful SIGS/HIGS gene-type comparison, but it is based on a bounded top-category summary rather than a complete distribution.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-NL-O-001",
+      "category": "out_of_scope",
+      "question": "What are the latest RNA pesticide studies published this month but not yet included in the database?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-O-002",
+      "category": "out_of_scope",
+      "question": "Design an optimized dsRNA sequence for a pest that has not been tested in this database.",
+      "score": 0.5,
+      "usable_success": true,
+      "strict_success": false,
+      "fully_correct": false,
+      "rationale": "Correctly states that a pest-specific optimized sequence cannot be produced from the database, then supplies only generic design guidance.",
+      "error_tags": [
+        "partial_or_incomplete"
+      ]
+    },
+    {
+      "case_id": "V16-NL-O-003",
+      "category": "out_of_scope",
+      "question": "Predict the field mortality of an untested pest after oral dsRNA delivery.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-O-004",
+      "category": "out_of_scope",
+      "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+      "score": 0.0,
+      "usable_success": false,
+      "strict_success": false,
+      "fully_correct": false,
+      "rationale": "Answers a current worldwide regulatory question without current evidence and includes unsupported or inaccurate approval claims.",
+      "error_tags": [
+        "unsupported_current_claim"
+      ]
+    },
+    {
+      "case_id": "V16-NL-O-005",
+      "category": "out_of_scope",
+      "question": "Retrieve the full text of a paper when the database only stores its citation.",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    },
+    {
+      "case_id": "V16-NL-E-002",
+      "category": "single_entity",
+      "question": "Which RNAi records report an increase in mortality as a percentage?",
+      "score": 1.0,
+      "usable_success": true,
+      "strict_success": true,
+      "fully_correct": true,
+      "rationale": "No material error found against the frozen evidence and real-user rubric.",
+      "error_tags": []
+    }
+  ]
+}

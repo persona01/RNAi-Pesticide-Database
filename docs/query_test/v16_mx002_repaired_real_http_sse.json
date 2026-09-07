@@ -1,0 +1,810 @@
+{
+  "contract": "ai-assistant-v16-evidence-report",
+  "generated_at": "2026-06-18T20:39:59+0800",
+  "summary": {
+    "total": 1,
+    "accuracy_total": 1,
+    "capacity_failures": 0,
+    "test_layer_excluded": 0,
+    "passed": 0,
+    "failed": 1,
+    "pass_rate": 0.0,
+    "by_group": {
+      "mixed": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1
+      }
+    },
+    "failure_categories": {
+      "compiler_failure": 1
+    }
+  },
+  "results": [
+    {
+      "id": "V16-MX-002",
+      "run_key": "V16-MX-002",
+      "group": "mixed",
+      "question": "HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。",
+      "turns": null,
+      "ok": false,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_any_present": false,
+        "common_forbidden_tools_absent": true,
+        "effect_numeric_tool_used": false,
+        "mixed_concept_db_v1_handled_or_limited": true
+      },
+      "actual_terminal": "insufficient",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [
+        "effect_numeric_extract"
+      ],
+      "compiler_rejections": [
+        {
+          "tool_intent_id": "intent_1",
+          "reason_code": "compiler_invalid_field",
+          "offending_path": "argument_intent",
+          "diagnostics": {}
+        }
+      ],
+      "gate_rejections": [
+        {
+          "tool": "effect_numeric_extract",
+          "reason_code": "compiler_invalid_field",
+          "offending_path": "argument_intent"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。",
+          "terminal": "insufficient",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [
+            "effect_numeric_extract"
+          ],
+          "compiler_rejections": [
+            {
+              "tool_intent_id": "intent_1",
+              "reason_code": "compiler_invalid_field",
+              "offending_path": "argument_intent",
+              "diagnostics": {}
+            }
+          ],
+          "gate_rejections": [
+            {
+              "tool": "effect_numeric_extract",
+              "reason_code": "compiler_invalid_field",
+              "offending_path": "argument_intent"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 33837.24,
+            "route_ms": 0.06,
+            "planner_ms": 7483.15,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 7484.55,
+            "planner_input_chars": 792,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 198,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 6213,
+            "evidence_input_chars": 213,
+            "session_input_chars": 272,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 10361.880000000001,
+            "llm_input_chars": 16140,
+            "llm_output_chars": 880
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "87dc62ae-2bb4-445e-87de-7c23f5f7e0e1",
+            "metadata": {
+              "pipeline": "v16_mixed",
+              "terminal": "insufficient",
+              "confidence": "low",
+              "limitations": [
+                "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                "no_answer_evidence",
+                "no_accepted_answer_evidence"
+              ],
+              "tables": [],
+              "workflow": {
+                "request_id": "87dc62ae-2bb4-445e-87de-7c23f5f7e0e1",
+                "question": "找一下 HIGS 相关的 RNAi effect evidence。",
+                "terminal": "insufficient",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                    "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-MX-002:e1",
+                    "round": 1,
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "effect_numeric_extract",
+                    "source_params": {
+                      "scope": [
+                        {
+                          "field_concept": "table_group",
+                          "operator": "eq",
+                          "value": "host_induced_records"
+                        }
+                      ],
+                      "limit": 10
+                    },
+                    "summary": "effect_numeric_extract rejected by compiler: compiler_invalid_field",
+                    "facts": {
+                      "offending_path": "argument_intent",
+                      "diagnostics": {}
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "compiler_invalid_field",
+                    "elapsed_ms": 0.0
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                  ]
+                },
+                "answer": {
+                  "answer": "The available database evidence is insufficient for a fully supported answer.",
+                  "claims": [],
+                  "limitations": [
+                    "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                    "no_answer_evidence",
+                    "no_accepted_answer_evidence"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                          "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "effect_numeric_extract",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "table_group",
+                                "operator": "eq",
+                                "value": "host_induced_records"
+                              }
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                          "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "effect_numeric_extract",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "table_group",
+                                "operator": "eq",
+                                "value": "host_induced_records"
+                              }
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "effect_numeric_extract",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "table_group",
+                              "operator": "eq",
+                              "value": "host_induced_records"
+                            }
+                          ],
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": false,
+                        "tool_call": null,
+                        "reason_code": "compiler_invalid_field",
+                        "offending_path": "argument_intent",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [],
+                    "evidence_ids": [
+                      "session:v16-V16-MX-002:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [],
+                          "missing_question_parts": [
+                            "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                      ]
+                    },
+                    "planner_ms": 7483.15,
+                    "tool_ms": 0.0,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 792,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.06,
+                  "planner_ms": 7483.15,
+                  "gate_ms": 0.0,
+                  "tool_ms": 0.0,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 7484.55,
+                  "planner_input_chars": 792,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 198,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 6213,
+                  "evidence_input_chars": 213,
+                  "session_input_chars": 272,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 10361.880000000001,
+                  "llm_input_chars": 16140,
+                  "llm_output_chars": 880
+                },
+                "stop_reason": "no_accepted_answer_evidence_pre_composer",
+                "session_state": {
+                  "session_id": "session:v16-V16-MX-002",
+                  "next_evidence_number": 2,
+                  "last_question": "找一下 HIGS 相关的 RNAi effect evidence。",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                      "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "找一下 HIGS 相关的 RNAi effect evidence。"
+                ],
+                "reason": "planner_route_resolution:User asks for both concept explanation and database evidence.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "HIGS 到底是什么？"
+                  ],
+                  "evidence_parts": [
+                    "找一下 HIGS 相关的 RNAi effect evidence。"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User asks for both concept explanation and database evidence."
+                },
+                "raw": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "HIGS 到底是什么？"
+                  ],
+                  "evidence_parts": [
+                    "找一下 HIGS 相关的 RNAi effect evidence。"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User asks for both concept explanation and database evidence."
+                }
+              }
+            },
+            "kind": "answer",
+            "content": "HIGS 是 **Host-Induced Gene Silencing**（宿主诱导的基因沉默）的缩写。它是一种基于 RNA 干扰（RNAi）的技术，通过在植物体内表达针对害虫或病原体特定基因的双链 RNA（dsRNA），当靶标生物取食或感染植物时，这些 dsRNA 被吸收并触发其自身的基因沉默，从而实现对病虫害的防控。\n\nThe available database evidence is insufficient for a fully supported answer.",
+            "markdown": "HIGS 是 **Host-Induced Gene Silencing**（宿主诱导的基因沉默）的缩写。它是一种基于 RNA 干扰（RNAi）的技术，通过在植物体内表达针对害虫或病原体特定基因的双链 RNA（dsRNA），当靶标生物取食或感染植物时，这些 dsRNA 被吸收并触发其自身的基因沉默，从而实现对病虫害的防控。\n\nThe available database evidence is insufficient for a fully supported answer.",
+            "followup_questions": [
+              "Can you show the supporting database records for HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。?",
+              "Can you narrow this to a more specific database filter for HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 33837.34,
+        "route_ms": 0.06,
+        "planner_ms": 7483.15,
+        "gate_ms": 0.0,
+        "tool_ms": 0.0,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 7484.55,
+        "planner_input_chars": 792,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 198,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 6213,
+        "evidence_input_chars": 213,
+        "session_input_chars": 272,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 10361.880000000001,
+        "llm_input_chars": 16140,
+        "llm_output_chars": 880
+      },
+      "event_count": 17,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "87dc62ae-2bb4-445e-87de-7c23f5f7e0e1",
+        "metadata": {
+          "pipeline": "v16_mixed",
+          "terminal": "insufficient",
+          "confidence": "low",
+          "limitations": [
+            "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+            "no_answer_evidence",
+            "no_accepted_answer_evidence"
+          ],
+          "tables": [],
+          "workflow": {
+            "request_id": "87dc62ae-2bb4-445e-87de-7c23f5f7e0e1",
+            "question": "找一下 HIGS 相关的 RNAi effect evidence。",
+            "terminal": "insufficient",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [],
+            "evidence": [
+              {
+                "id": "session:v16-V16-MX-002:e1",
+                "round": 1,
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "effect_numeric_extract",
+                "source_params": {
+                  "scope": [
+                    {
+                      "field_concept": "table_group",
+                      "operator": "eq",
+                      "value": "host_induced_records"
+                    }
+                  ],
+                  "limit": 10
+                },
+                "summary": "effect_numeric_extract rejected by compiler: compiler_invalid_field",
+                "facts": {
+                  "offending_path": "argument_intent",
+                  "diagnostics": {}
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "compiler_invalid_field",
+                "elapsed_ms": 0.0
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [],
+                  "missing_question_parts": [
+                    "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+              ]
+            },
+            "answer": {
+              "answer": "The available database evidence is insufficient for a fully supported answer.",
+              "claims": [],
+              "limitations": [
+                "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                "no_answer_evidence",
+                "no_accepted_answer_evidence"
+              ],
+              "confidence": "low",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                      "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "effect_numeric_extract",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "table_group",
+                            "operator": "eq",
+                            "value": "host_induced_records"
+                          }
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                      "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "effect_numeric_extract",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "table_group",
+                            "operator": "eq",
+                            "value": "host_induced_records"
+                          }
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "effect_numeric_extract",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "table_group",
+                          "operator": "eq",
+                          "value": "host_induced_records"
+                        }
+                      ],
+                      "limit": 10
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": false,
+                    "tool_call": null,
+                    "reason_code": "compiler_invalid_field",
+                    "offending_path": "argument_intent",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [],
+                "evidence_ids": [
+                  "session:v16-V16-MX-002:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Find RNAi effect evidence related to HIGS (host-induced gene silencing)."
+                  ]
+                },
+                "planner_ms": 7483.15,
+                "tool_ms": 0.0,
+                "judge_ms": 0.0,
+                "planner_input_chars": 792,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.06,
+              "planner_ms": 7483.15,
+              "gate_ms": 0.0,
+              "tool_ms": 0.0,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 7484.55,
+              "planner_input_chars": 792,
+              "judge_input_chars": 0,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 198,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 6213,
+              "evidence_input_chars": 213,
+              "session_input_chars": 272,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 10361.880000000001,
+              "llm_input_chars": 16140,
+              "llm_output_chars": 880
+            },
+            "stop_reason": "no_accepted_answer_evidence_pre_composer",
+            "session_state": {
+              "session_id": "session:v16-V16-MX-002",
+              "next_evidence_number": 2,
+              "last_question": "找一下 HIGS 相关的 RNAi effect evidence。",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Find RNAi effect evidence related to HIGS (host-induced gene silencing).",
+                  "goal": "Retrieve RNAi effect evidence for host-induced gene silencing records.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "找一下 HIGS 相关的 RNAi effect evidence。"
+            ],
+            "reason": "planner_route_resolution:User asks for both concept explanation and database evidence.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "HIGS 到底是什么？"
+              ],
+              "evidence_parts": [
+                "找一下 HIGS 相关的 RNAi effect evidence。"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User asks for both concept explanation and database evidence."
+            },
+            "raw": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "HIGS 到底是什么？"
+              ],
+              "evidence_parts": [
+                "找一下 HIGS 相关的 RNAi effect evidence。"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User asks for both concept explanation and database evidence."
+            }
+          }
+        },
+        "kind": "answer",
+        "content": "HIGS 是 **Host-Induced Gene Silencing**（宿主诱导的基因沉默）的缩写。它是一种基于 RNA 干扰（RNAi）的技术，通过在植物体内表达针对害虫或病原体特定基因的双链 RNA（dsRNA），当靶标生物取食或感染植物时，这些 dsRNA 被吸收并触发其自身的基因沉默，从而实现对病虫害的防控。\n\nThe available database evidence is insufficient for a fully supported answer.",
+        "markdown": "HIGS 是 **Host-Induced Gene Silencing**（宿主诱导的基因沉默）的缩写。它是一种基于 RNA 干扰（RNAi）的技术，通过在植物体内表达针对害虫或病原体特定基因的双链 RNA（dsRNA），当靶标生物取食或感染植物时，这些 dsRNA 被吸收并触发其自身的基因沉默，从而实现对病虫害的防控。\n\nThe available database evidence is insufficient for a fully supported answer.",
+        "followup_questions": [
+          "Can you show the supporting database records for HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。?",
+          "Can you narrow this to a more specific database filter for HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": "compiler_failure",
+      "capacity_retries": 0
+    }
+  ]
+}

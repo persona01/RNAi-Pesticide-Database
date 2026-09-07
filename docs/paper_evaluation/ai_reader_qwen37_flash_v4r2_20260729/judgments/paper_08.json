@@ -1,0 +1,454 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 8,
+  "judge_model": "gpt-5.4",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judged_at": "2026-07-28",
+  "inputs": {
+    "prediction_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_08.json",
+    "prediction_sha256": "220c78120d310645e648d776296cfc54c2c3fd2d2bcbf67ccd91f4cada556a88",
+    "gold_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_08.json",
+    "gold_sha256": "0267654876269a326c1f1b7bb1f0c643419b75fc19f6670f06a5aaaae174116b",
+    "standard_path": "docs/paper_evaluation/ai_reader_deepseek_v4/BENCHMARK_STANDARD_V4_R2.md",
+    "standard_sha256": "78e877acf82885044cadf6dcf37d4285d8e56c3dc7781e70cc62afdf0e2dfe5b"
+  },
+  "output": {
+    "judgment_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/judgments/paper_08.json"
+  },
+  "gold_partition": {
+    "matched_gold_fact_ids": [
+      "p08_g001",
+      "p08_g002",
+      "p08_g003",
+      "p08_g004",
+      "p08_g005",
+      "p08_g006",
+      "p08_g007",
+      "p08_g008",
+      "p08_g009",
+      "p08_g010",
+      "p08_g011",
+      "p08_g012",
+      "p08_g013",
+      "p08_g014",
+      "p08_g015",
+      "p08_g016",
+      "p08_g017",
+      "p08_g018",
+      "p08_g019",
+      "p08_g020",
+      "p08_g023",
+      "p08_g024",
+      "p08_g025",
+      "p08_g026",
+      "p08_g028",
+      "p08_g032",
+      "p08_g034",
+      "p08_g035",
+      "p08_g036",
+      "p08_g037",
+      "p08_g038",
+      "p08_g039",
+      "p08_g040",
+      "p08_g041",
+      "p08_g042",
+      "p08_g044",
+      "p08_g046",
+      "p08_g047",
+      "p08_g048",
+      "p08_g050",
+      "p08_g051",
+      "p08_g052",
+      "p08_g053",
+      "p08_g054"
+    ],
+    "missing_gold_facts": [
+      {
+        "gold_fact_id": "p08_g027",
+        "reason": "Prediction preserves the plant/infiltration method but does not state that insect bioassays started three weeks after infiltration."
+      },
+      {
+        "gold_fact_id": "p08_g029",
+        "reason": "Prediction reports reduced reproductive output but omits the distinct subsequent 8-day scoring window."
+      },
+      {
+        "gold_fact_id": "p08_g030",
+        "reason": "Prediction preserves day-8 endpoints and one day-4 all-target result, but not the general 4-and-8-day assessment structure for B. cockerelli."
+      },
+      {
+        "gold_fact_id": "p08_g031",
+        "reason": "Prediction reports MpAQP1 knockdown for the single-gene treatment but incorrectly also reports knockdown for the three-gene treatment, so the complete gold meaning is not preserved."
+      },
+      {
+        "gold_fact_id": "p08_g033",
+        "reason": "Prediction reports MpST4 knockdown in the single-gene row, while gold requires no significant single-gene knockdown and reduction only in the three-gene treatment."
+      },
+      {
+        "gold_fact_id": "p08_g043",
+        "reason": "Prediction assigns reduced adult weight to single-gene aphid treatments rather than preserving the gold statement that weight reduction occurred only when more than one osmoregulatory gene was targeted."
+      },
+      {
+        "gold_fact_id": "p08_g045",
+        "reason": "Prediction does not preserve the gold statement that all tested psyllid target-RNAi treatments increased hemolymph osmotic pressure at day 4."
+      },
+      {
+        "gold_fact_id": "p08_g049",
+        "reason": "Prediction omits the pairwise aphid treatment combinations that are part of the frozen gold treatment set."
+      }
+    ],
+    "ambiguous_gold_facts": [],
+    "not_judged_gold_facts": [],
+    "standard_excluded_gold_facts": [
+      {
+        "gold_fact_id": "p08_g021",
+        "reason": "V4-r2 excludes cloning insert size when it describes vector construction rather than the administered or intervention-defining RNA molecule."
+      },
+      {
+        "gold_fact_id": "p08_g022",
+        "reason": "V4-r2 excludes fused-construct architecture and component insert size when they are procedural cloning metadata."
+      }
+    ]
+  },
+  "unsupported_prediction_facts": [
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "field": "Phenotypic Result",
+      "predicted_value": "Significantly elevated hemolymph osmotic pressure (~0.8 MPa)",
+      "reason": "Gold preserves aphid osmotic-pressure increase for MpSUC1, MpST4, and the three-gene combination, not for the MpAQP1 single-gene treatment.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_07aed4a514a95ed64bcd"
+    },
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "field": "Phenotypic Result",
+      "predicted_value": "reduced adult weight (~0.6 mg)",
+      "reason": "Gold states that adult aphid weight reduction was observed only when more than one osmoregulatory gene was targeted.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_07aed4a514a95ed64bcd"
+    },
+    {
+      "prediction_id": "projection_7588a17d00b9d8f8fd8c",
+      "field": "Phenotypic Result",
+      "predicted_value": "reduced adult weight (~0.65 mg)",
+      "reason": "Single-gene MpSUC1 treatment is not a supported owner for aphid weight reduction under the frozen gold.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_7588a17d00b9d8f8fd8c"
+    },
+    {
+      "prediction_id": "projection_4b2b81aa5150d85d7874",
+      "field": "Relative mRNA Level",
+      "predicted_value": "Reduced to ~0.8 relative to GFP control",
+      "reason": "Gold states that MpST4-only RNAi did not differ significantly from GFP control.",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Reduced to ~0.8 relative to GFP control",
+      "projection_id": "projection_4b2b81aa5150d85d7874"
+    },
+    {
+      "prediction_id": "projection_4b2b81aa5150d85d7874",
+      "field": "Phenotypic Result",
+      "predicted_value": "reduced adult weight (~0.65 mg)",
+      "reason": "Single-gene MpST4 treatment is not a supported owner for aphid weight reduction under the frozen gold.",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae",
+      "projection_id": "projection_4b2b81aa5150d85d7874"
+    },
+    {
+      "prediction_id": "projection_7273253ea4d416ece9d5",
+      "field": "Relative mRNA Level",
+      "predicted_value": "Reduced to ~0.3-0.4 relative to GFP control",
+      "reason": "Gold states that the three-gene aphid treatment did not significantly reduce MpAQP1 expression.",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Reduced to ~0.3-0.4 relative to GFP control",
+      "projection_id": "projection_7273253ea4d416ece9d5"
+    },
+    {
+      "prediction_id": "projection_92ee87e018d30838f6fa",
+      "field": "Phenotypic Result",
+      "predicted_value": "No significant difference in hemolymph osmotic pressure",
+      "reason": "Gold preserves a day-4 psyllid osmotic-pressure increase across all tested target-RNAi treatments; the frozen prediction suppresses that positive result for the BcSUC1 treatment.",
+      "public_field": "Target Pest",
+      "public_value": "Bactericera cockerelli",
+      "projection_id": "projection_92ee87e018d30838f6fa"
+    },
+    {
+      "prediction_id": "projection_f65b5939482328137308",
+      "field": "Phenotypic Result",
+      "predicted_value": "No significant change in hemolymph osmotic pressure",
+      "reason": "Gold preserves a day-4 psyllid osmotic-pressure increase across all tested target-RNAi treatments; the frozen prediction suppresses that positive result for the BcAQP2 treatment.",
+      "public_field": "Target Pest",
+      "public_value": "Bactericera cockerelli",
+      "projection_id": "projection_f65b5939482328137308"
+    },
+    {
+      "prediction_id": "projection_4de666fbb2a555b8b994",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_4de666fbb2a555b8b994"
+    },
+    {
+      "prediction_id": "projection_e2aa4f4e432d794f7ed6",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_e2aa4f4e432d794f7ed6"
+    },
+    {
+      "prediction_id": "projection_cc9446b1090f47ddc899",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_cc9446b1090f47ddc899"
+    },
+    {
+      "prediction_id": "projection_9f3402a72d41e4519245",
+      "field": "Transgenic Plant",
+      "predicted_value": "tomato plants",
+      "reason": "The paper used transient TRV infection in tomato, not a transgenic-plant expression system.",
+      "public_field": "Transgenic Plant",
+      "public_value": "tomato plants",
+      "projection_id": "projection_9f3402a72d41e4519245"
+    }
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p08_g020",
+      "matched_prediction_ids": [
+        "projection_07aed4a514a95ed64bcd",
+        "projection_7588a17d00b9d8f8fd8c",
+        "projection_4b2b81aa5150d85d7874",
+        "projection_7273253ea4d416ece9d5",
+        "projection_92ee87e018d30838f6fa",
+        "projection_e22515b41f8744b08e5c",
+        "projection_f65b5939482328137308",
+        "projection_4651982720c9976ef8b7"
+      ],
+      "explanation": "Gold's plant-expressed RNAi-construct meaning is satisfied by the combination of RNA Type=hpRNA and plant transient-expression method in the public result.",
+      "projection_id": "projection_07aed4a514a95ed64bcd",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae"
+    },
+    {
+      "gold_fact_id": "p08_g024",
+      "matched_prediction_ids": [
+        "projection_07aed4a514a95ed64bcd",
+        "projection_92ee87e018d30838f6fa"
+      ],
+      "explanation": "Gold's broad delivery-material meaning is satisfied semantically by plant-mediated feeding on transiently TRV-infected leaves even though the public result expresses this through Feeding Material and Application Method rather than a dedicated Delivery Material field.",
+      "projection_id": "projection_07aed4a514a95ed64bcd",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae"
+    },
+    {
+      "gold_fact_id": "p08_g003",
+      "matched_prediction_ids": [
+        "projection_07aed4a514a95ed64bcd",
+        "projection_7588a17d00b9d8f8fd8c",
+        "projection_4b2b81aa5150d85d7874",
+        "projection_7273253ea4d416ece9d5"
+      ],
+      "explanation": "Broad adult-stage phrasing combined with 7-day duration is accepted as user-sufficient preservation of the aphid nymph-to-adult exposure context under V4-r2.",
+      "projection_id": "projection_07aed4a514a95ed64bcd",
+      "public_field": "Target Pest",
+      "public_value": "Myzus persicae"
+    },
+    {
+      "gold_fact_id": "p08_g006",
+      "matched_prediction_ids": [
+        "projection_92ee87e018d30838f6fa",
+        "projection_e22515b41f8744b08e5c",
+        "projection_f65b5939482328137308",
+        "projection_4651982720c9976ef8b7"
+      ],
+      "explanation": "Broad adult-stage phrasing is accepted as preserving the psyllid teneral-adult context because no separate treatment owners are distinguished by finer stage detail.",
+      "projection_id": "projection_92ee87e018d30838f6fa",
+      "public_field": "Target Pest",
+      "public_value": "Bactericera cockerelli"
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "field": "Gene Function",
+      "predicted_value": "Aquaporin",
+      "reason": "Low-specificity but source-supported function label.",
+      "issue_id": "projection_07aed4a514a95ed64bcd",
+      "public_field": "Gene Function",
+      "public_value": "Aquaporin",
+      "projection_id": "projection_07aed4a514a95ed64bcd"
+    },
+    {
+      "prediction_id": "projection_7588a17d00b9d8f8fd8c",
+      "field": "Gene Function",
+      "predicted_value": "Sucrase",
+      "reason": "Low-specificity but source-supported function label.",
+      "issue_id": "projection_7588a17d00b9d8f8fd8c",
+      "public_field": "Gene Function",
+      "public_value": "Sucrase",
+      "projection_id": "projection_7588a17d00b9d8f8fd8c"
+    },
+    {
+      "prediction_id": "projection_4b2b81aa5150d85d7874",
+      "field": "Gene Function",
+      "predicted_value": "Sugar transporter",
+      "reason": "Low-specificity but source-supported function label.",
+      "issue_id": "projection_4b2b81aa5150d85d7874",
+      "public_field": "Gene Function",
+      "public_value": "Sugar transporter",
+      "projection_id": "projection_4b2b81aa5150d85d7874"
+    },
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "field": "Experimental Environment",
+      "predicted_value": "Conviron growth chambers",
+      "reason": "Outside headline scoring under V4-r2.",
+      "issue_id": "projection_07aed4a514a95ed64bcd_2",
+      "public_field": "Experimental Environment",
+      "public_value": "Conviron growth chambers",
+      "projection_id": "projection_07aed4a514a95ed64bcd"
+    }
+  ],
+  "projection_eligibility": {
+    "eligible_projection_ids": [
+      "projection_07aed4a514a95ed64bcd",
+      "projection_7588a17d00b9d8f8fd8c",
+      "projection_4b2b81aa5150d85d7874",
+      "projection_7273253ea4d416ece9d5",
+      "projection_92ee87e018d30838f6fa",
+      "projection_e22515b41f8744b08e5c",
+      "projection_f65b5939482328137308",
+      "projection_4651982720c9976ef8b7",
+      "projection_4de666fbb2a555b8b994",
+      "projection_e2aa4f4e432d794f7ed6",
+      "projection_cc9446b1090f47ddc899",
+      "projection_9f3402a72d41e4519245"
+    ],
+    "ineligible_contexts": [],
+    "unique_ineligible_context_count": 0,
+    "affected_public_row_count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 3,
+  "strict_owner_misbindings": [
+    {
+      "prediction_id": "projection_07aed4a514a95ed64bcd",
+      "semantic_fact_class": "phenotypic_result",
+      "normalized_value": "reduced adult weight",
+      "exclusive_wrong_owner": "MpAQP1 single-gene treatment"
+    },
+    {
+      "prediction_id": "projection_7588a17d00b9d8f8fd8c",
+      "semantic_fact_class": "phenotypic_result",
+      "normalized_value": "reduced adult weight",
+      "exclusive_wrong_owner": "MpSUC1 single-gene treatment"
+    },
+    {
+      "prediction_id": "projection_4b2b81aa5150d85d7874",
+      "semantic_fact_class": "phenotypic_result",
+      "normalized_value": "reduced adult weight",
+      "exclusive_wrong_owner": "MpST4 single-gene treatment"
+    }
+  ],
+  "metrics": {
+    "tp": 44,
+    "fp_unsupported": 12,
+    "fn": 8,
+    "precision": 0.785714,
+    "recall": 0.846154,
+    "f1": 0.814815,
+    "scored_gold_fact_count": 52,
+    "ambiguous_count": 0,
+    "not_judged_count": 0,
+    "standard_excluded_count": 2
+  },
+  "gpt54_independent_verdict": {
+    "summary": "paper_08 preserves most launch-core pest, gene, method, feeding-material, and several efficacy facts, but it misses the pairwise aphid treatment set, misses several timing and molecular-response constraints, and introduces unsupported owner-bound results, especially single-gene aphid weight loss and transient-plant outputs reframed as transgenic HIGS rows.",
+    "headline_findings": [
+      "Most target-pest, target-gene, function-class, RNA-method, and feeding-material facts are retained.",
+      "The largest recall losses are omitted pairwise aphid treatment coverage and missing treatment-timing structure.",
+      "The largest precision losses are unsupported single-gene aphid weight-loss claims, incorrect single-gene MpST4 knockdown, and unsupported transgenic-plant reframing in the HIGS rows."
+    ],
+    "sample_size_limits": "Single-paper independent judgment only; no cross-paper generalization should be inferred from this result."
+  },
+  "prediction_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_08.json",
+  "gold_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_08.json",
+  "prediction_file_sha256": "220c78120d310645e648d776296cfc54c2c3fd2d2bcbf67ccd91f4cada556a88",
+  "gold_file_sha256": "cfe121e969bfda096f287a07c37d934219fb9488919f428ae4b507899a0f4032",
+  "matched_gold_fact_ids": [
+    "p08_g001",
+    "p08_g002",
+    "p08_g003",
+    "p08_g004",
+    "p08_g005",
+    "p08_g006",
+    "p08_g007",
+    "p08_g008",
+    "p08_g009",
+    "p08_g010",
+    "p08_g011",
+    "p08_g012",
+    "p08_g013",
+    "p08_g014",
+    "p08_g015",
+    "p08_g016",
+    "p08_g017",
+    "p08_g018",
+    "p08_g019",
+    "p08_g020",
+    "p08_g023",
+    "p08_g024",
+    "p08_g025",
+    "p08_g026",
+    "p08_g028",
+    "p08_g032",
+    "p08_g034",
+    "p08_g035",
+    "p08_g036",
+    "p08_g037",
+    "p08_g038",
+    "p08_g039",
+    "p08_g040",
+    "p08_g041",
+    "p08_g042",
+    "p08_g044",
+    "p08_g046",
+    "p08_g047",
+    "p08_g048",
+    "p08_g050",
+    "p08_g051",
+    "p08_g052",
+    "p08_g053",
+    "p08_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p08_g027",
+    "p08_g029",
+    "p08_g030",
+    "p08_g031",
+    "p08_g033",
+    "p08_g043",
+    "p08_g045",
+    "p08_g049"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p08_g021",
+    "p08_g022"
+  ],
+  "test_role": "benchmark"
+}

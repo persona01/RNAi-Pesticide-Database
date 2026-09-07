@@ -1,0 +1,133 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 3,
+  "prediction_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/runs/single_pass/paper_03.json",
+  "prediction_file_sha256": "025e24bd36032ff93b78c01c4fcf7b89545b810bc5fad6509205260a50a8ab71",
+  "gold_path": "docs/paper_evaluation/ai_reader_qwen37_flash_v4r2_20260729/gold/paper_03.json",
+  "gold_file_sha256": "4ce3eb0f1e3d73a5f43e91203a8a1009a5c57e2c621754f69c540af7b8b39b65",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "matched_gold_fact_ids": [
+    "p03_g001",
+    "p03_g002",
+    "p03_g003",
+    "p03_g004",
+    "p03_g005",
+    "p03_g006",
+    "p03_g007",
+    "p03_g008",
+    "p03_g009",
+    "p03_g010",
+    "p03_g011",
+    "p03_g012",
+    "p03_g013",
+    "p03_g014",
+    "p03_g015",
+    "p03_g017",
+    "p03_g018",
+    "p03_g019"
+  ],
+  "missing_gold_fact_ids": [
+    "p03_g016"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p03_g020"
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p03_g013",
+      "projection_id": "projection_1322377ae04810353b6e",
+      "public_field": "Phenotypic Result",
+      "public_value": "6h exposure caused 50% mortality at 6 days, increasing to 90% at 9 days. Continuous feeding showed higher mortality. Decreased target mRNA expression and PSMB5 protein levels observed.",
+      "reason": "The 6 h exposure duration is preserved semantically inside the public result sentence rather than the public Duration cell."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "p03_np001",
+      "projection_id": "projection_469a7a11723b28427fd0",
+      "public_field": "Phenotype",
+      "public_value": "Larval survival, whole plant percent defoliation",
+      "reason": "The plant-defoliation component is source-supported but outside V4 headline scoring."
+    },
+    {
+      "issue_id": "p03_np002",
+      "projection_id": "projection_f739627478b133cb1ccb",
+      "public_field": "Phenotype",
+      "public_value": "Insect survival and whole plant defoliation",
+      "reason": "The whole-plant defoliation component is source-supported but excluded from launch-core scoring."
+    },
+    {
+      "issue_id": "p03_np003",
+      "projection_id": "projection_c80b75333235ce79df65",
+      "public_field": "Pest Order",
+      "public_value": "Coleoptera",
+      "reason": "Source-supported extra taxonomy is not penalized when it does not change scientific meaning."
+    }
+  ],
+  "unsupported_prediction_facts": [
+    {
+      "projection_id": "projection_f3afdb2e3c0b1172ec05",
+      "public_field": "Duration",
+      "public_value": "8 days",
+      "reason": "The core positive result in this owner context is bound to 6 days after initial exposure; the 8-day assay length is not the same duration fact."
+    },
+    {
+      "projection_id": "projection_c80b75333235ce79df65",
+      "public_field": "Duration",
+      "public_value": "Up to 14 days",
+      "reason": "This duration conflates distinct laboratory and greenhouse contexts into a single owner binding that the paper does not state."
+    },
+    {
+      "projection_id": "projection_c80b75333235ce79df65",
+      "public_field": "Phenotypic Result",
+      "public_value": "Dose-dependent mortality; LC50 ranged from 0.0237 to 381 (×10−5 g/L); 90% mortality achieved in 3–6 days at highest concentrations; 100% mortality observed after 3 additional days post-exposure.",
+      "reason": "This sentence merges dose-response LC estimates with a separate exposure-duration experiment and adds a combined owner/time claim not stated as one source-supported result."
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "notes": "All six public projections are intended Ledprona/PSMB5 target-treatment contexts rather than controls or non-target organisms.",
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 0,
+  "gpt54_independent_verdict": {
+    "status": "completed",
+    "paper_only_gold_construction": true,
+    "verdict": "mostly_correct_with_duration_and_owner_time_conflations",
+    "summary": "The Qwen rerun preserves most launch-core treatment-definition, efficacy, and molecular-response facts for Ledprona targeting PSMB5 in Colorado potato beetle. The main remaining defects are one omitted negative protein-level fact for the 6 h exposure condition and several unsupported duration or cross-experiment conflations in a duplicated laboratory row.",
+    "content_counts": {
+      "tp": 18,
+      "fp_unsupported": 3,
+      "fn": 1,
+      "ambiguous": 0,
+      "not_judged": 0,
+      "standard_excluded": 1
+    },
+    "key_missing_gold_fact_ids": [
+      "p03_g016"
+    ],
+    "key_unsupported_prediction_fields": [
+      {
+        "projection_id": "projection_f3afdb2e3c0b1172ec05",
+        "public_field": "Duration"
+      },
+      {
+        "projection_id": "projection_c80b75333235ce79df65",
+        "public_field": "Duration"
+      },
+      {
+        "projection_id": "projection_c80b75333235ce79df65",
+        "public_field": "Phenotypic Result"
+      }
+    ]
+  },
+  "strict_owner_misbindings": []
+}

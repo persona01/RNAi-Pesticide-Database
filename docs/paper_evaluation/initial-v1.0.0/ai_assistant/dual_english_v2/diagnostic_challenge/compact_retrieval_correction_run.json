@@ -1,0 +1,714 @@
+{
+  "contract": "deepseek-compact-retrieval-v1",
+  "case_count": 5,
+  "summary": {
+    "retrieval_calls": 5,
+    "generation_calls": 6,
+    "prompt_tokens": 4340,
+    "completion_tokens": 3837,
+    "total_tokens": 8177,
+    "technical_failures": 1
+  },
+  "results": [
+    {
+      "id": "V16-DG-E-002",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "answer": "The database contains **105 knockdown percentage entries** for *Plutella xylostella*, all from the `sigs` table reporting relative mRNA level reductions, with no mortality or LC50 values mixed in. Below are the **20 example rows provided** (truncated from the total):\n\n- Px-NPF1: reduced by 34%\n- PxdsRNase1 and PxCht: reduced by 60% for PxCht mRNA\n- PxdsRNase2 and PxCht: reduced by 60% for PxCht mRNA\n- PxdsRNase3 and PxCht: reduced by 60% for PxCht mRNA\n- PxdsRNase1 and PxCht: reduced by 40% for PxCht mRNA\n- PxdsRNase2 and PxCht: reduced by 40% for PxCht mRNA\n- PxdsRNase4 and PxCht: reduced by 40% for PxCht mRNA\n- PxylGr34: reduced by 50%\n- ATP-binding cassette transporter subfamily H member 1: reduced by >90%\n- ATP-binding cassette transporter subfamily H member 1: reduced by ~90%\n- CYP6B7: reduced by 40%\n- chitin synthase A: 8.33-fold reduction (88.0% reduction)\n- Px-NPF2: reduced by 31%\n- Px-NPFR: reduced by 30%\n- b1 integrin subunit: reduced by 75% or more\n- Acetylcholinesterase (AChE): reduced by 50%\n- Acetylcholinesterase (AChE): reduced by 81%\n- Acetylcholinesterase (AChE): reduced by 75%\n- Acetylchol",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "knockdown_percentage_evidence",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 105,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 34%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01225",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01226",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01227",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01229",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01230",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01232",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01268",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxylGr34",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 50%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by >90%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by ~90%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01396",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CYP6B7",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "8.33-fold reduction (88.0% reduction)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00002",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF2",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 31%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00003",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPFR",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 30%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00392",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "b1 integrin subunit",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 75% or more"
+          },
+          {
+            "record_id": "RNAI_SIGS_00611",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 50%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00612",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 81%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00613",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 75%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00614",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 75%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00757",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Juvenile Hormone Epoxide hydrolase (JHEH); Ecdysteroid receptor (EcR)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "JHEH: reduced by >80% (20 µg/µl at 96 h); EcR: reduced by >80% (20 µg/µl at 96 h)"
+          }
+        ]
+      },
+      "evidence_chars": 4615,
+      "usage": {
+        "prompt_tokens": 1513,
+        "completion_tokens": 1000,
+        "total_tokens": 2513
+      },
+      "latency_ms": 9140,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    {
+      "id": "V16-DG-E-003",
+      "category": "single_entity",
+      "question": "Group vATPase effect evidence by metric and do not compute a combined score.",
+      "answer": "Based on the database evidence for vATPase (a gene family targeted by RNAi), the effect evidence is grouped by metric with the following counts (from the summary of 322 total records; database is truncated, so these are the full totals):\n\n- **Relative mRNA Level**: 252 records\n- **Knockdown Efficiency**: 243 records\n- **Phenotype**: 279 records\n- **RNAi Efficiency on Phenotype**: 273 records\n- **Phenotypic Result**: 297 records\n\nNo combined score is computed per the request. The example rows in the output (20 shown) span multiple pest species and vATPase subunits but are not individually enumerated here because the grouping is by metric, not by record.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "effect_metrics_by_gene_family",
+        "normalized": {},
+        "total_count": 322,
+        "truncated": true,
+        "summary": {
+          "Relative mRNA Level": 252,
+          "Knockdown Efficiency": 243,
+          "Phenotype": 279,
+          "RNAi Efficiency on Phenotype": 273,
+          "Phenotypic Result": 297
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01002",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "AvV-ATPase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_01007",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuV-ATPase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00103",
+            "source_table": "sigs",
+            "target_pest": "Locusta migratoria",
+            "target_gene": "Vacuolar-type H+-ATPase α subunit"
+          },
+          {
+            "record_id": "RNAI_SIGS_00105",
+            "source_table": "sigs",
+            "target_pest": "Locusta migratoria",
+            "target_gene": "Vacuolar-type H+-ATPase α subunit"
+          },
+          {
+            "record_id": "RNAI_SIGS_01085",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "V-ATPase subunit A"
+          },
+          {
+            "record_id": "RNAI_SIGS_01088",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "V-ATPase subunit A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00110",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00111",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00112",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00113",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01136",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera exigua",
+            "target_gene": "V-ATPase"
+          },
+          {
+            "record_id": "RNAI_SIGS_00114",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00115",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00116",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00117",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01177",
+            "source_table": "sigs",
+            "target_pest": "Henosepilachna vigintioctopunctata",
+            "target_gene": "HvvATPaseF"
+          },
+          {
+            "record_id": "RNAI_SIGS_01246",
+            "source_table": "sigs",
+            "target_pest": "Grapholita molesta",
+            "target_gene": "V-ATPase B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01299",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "V-ATPase subunit A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00013",
+            "source_table": "sigs",
+            "target_pest": "Thrips palmi",
+            "target_gene": "TpVATPase-B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01300",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "V-ATPase subunit A"
+          }
+        ]
+      },
+      "evidence_chars": 3035,
+      "usage": {
+        "prompt_tokens": 1112,
+        "completion_tokens": 336,
+        "total_tokens": 1448
+      },
+      "latency_ms": 4744,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    {
+      "id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "answer": "The supplied database_evidence contains only qualitative effect records (source_table `sigs`) with fields: `record_id`, `target_pest`, and `target_gene`. No numeric fields, confidence scores, or any indication of numeric parsing failures are present. Therefore, it is impossible to identify or return records matching the criteria of \"low confidence when numeric parsing fails\" from this evidence. The total record count is 300, but the 20 example rows shown lack the requested attributes. No such records can be reported.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "qualitative_effect_records",
+        "normalized": {},
+        "total_count": 300,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01013",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh"
+          },
+          {
+            "record_id": "RNAI_SIGS_01015",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap"
+          },
+          {
+            "record_id": "RNAI_SIGS_01016",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap"
+          },
+          {
+            "record_id": "RNAI_SIGS_01108",
+            "source_table": "sigs",
+            "target_pest": "Ostrinia furnacalis",
+            "target_gene": "CHT10"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01302",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp"
+          },
+          {
+            "record_id": "RNAI_SIGS_01303",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp"
+          },
+          {
+            "record_id": "RNAI_SIGS_01345",
+            "source_table": "sigs",
+            "target_pest": "Agrilus planipennis",
+            "target_gene": "OBP5"
+          },
+          {
+            "record_id": "RNAI_SIGS_01381",
+            "source_table": "sigs",
+            "target_pest": "Bactericera cockerelli",
+            "target_gene": "activating transcription factor 4"
+          },
+          {
+            "record_id": "RNAI_SIGS_01485",
+            "source_table": "sigs",
+            "target_pest": "Cosmopolites sordidus",
+            "target_gene": "lgl"
+          },
+          {
+            "record_id": "RNAI_SIGS_01486",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01487",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01488",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01489",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01490",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01538",
+            "source_table": "sigs",
+            "target_pest": "Brassicogethes aeneus",
+            "target_gene": "green fluorescent protein"
+          },
+          {
+            "record_id": "RNAI_SIGS_01578",
+            "source_table": "sigs",
+            "target_pest": "Plautia stali",
+            "target_gene": "multicopper oxidase 2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01622",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdTorso"
+          }
+        ]
+      },
+      "evidence_chars": 2710,
+      "usage": {
+        "prompt_tokens": 1029,
+        "completion_tokens": 501,
+        "total_tokens": 1530
+      },
+      "latency_ms": 6754,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    {
+      "id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "answer": "",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 2,
+      "evidence": {
+        "retrieval_kind": "aggregate",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 183,
+        "truncated": true,
+        "summary": {
+          "Gene Type": [
+            [
+              "Nervous system",
+              28
+            ],
+            [
+              "Metabolism",
+              27
+            ],
+            [
+              "Cuticle",
+              22
+            ],
+            [
+              "Metamorphosis",
+              21
+            ],
+            [
+              "Cellular function",
+              18
+            ],
+            [
+              "Transporter",
+              17
+            ],
+            [
+              "Immunity",
+              15
+            ],
+            [
+              "Sensory system",
+              11
+            ],
+            [
+              "Reproduction",
+              11
+            ],
+            [
+              "RNAi",
+              9
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 373,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 1000,
+        "total_tokens": 1300
+      },
+      "latency_ms": 27669,
+      "attempts": 2,
+      "first_technical_error": {
+        "type": "RuntimeError",
+        "message": "DeepSeek returned empty content"
+      },
+      "recovered_after_retry": false,
+      "final_technical_failure": true
+    },
+    {
+      "id": "V16-DG-X-003",
+      "category": "cross_table",
+      "question": "Compare SIGS and MIGS gene type distributions after splitting multi-label values in both tables.",
+      "answer": "The evidence provides the distribution of gene types for SIGS (12 categories, counts 338 down to 54) and MIGS (12 categories, counts 74 down to 8) after splitting multi-label values (each gene assigned to multiple types counted separately). The total number of distinct categories across both tables is 24.\n\n**Common categories (present in both):** Cellular function, Metabolism, Transporter, Cuticle, Metamorphosis, Cellular structure, Immunity, Reproduction, Stress response, Digestion. In SIGS, the top three by count are Cellular function (338), Metabolism (231), and Transporter (172). In MIGS, the top three are Metabolism (74), Cellular function (61), and Metamorphosis (60). Overall counts are much higher",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "cross_table_distribution",
+        "normalized": {},
+        "total_count": 24,
+        "truncated": false,
+        "summary": {
+          "sigs": [
+            [
+              "Cellular function",
+              338
+            ],
+            [
+              "Metabolism",
+              231
+            ],
+            [
+              "Transporter",
+              172
+            ],
+            [
+              "Cuticle",
+              170
+            ],
+            [
+              "Metamorphosis",
+              167
+            ],
+            [
+              "Cellular structure",
+              76
+            ],
+            [
+              "Immunity",
+              68
+            ],
+            [
+              "Reproduction",
+              66
+            ],
+            [
+              "Stress response",
+              65
+            ],
+            [
+              "Other",
+              59
+            ],
+            [
+              "RNAi",
+              59
+            ],
+            [
+              "Digestion",
+              54
+            ]
+          ],
+          "migs": [
+            [
+              "Metabolism",
+              74
+            ],
+            [
+              "Cellular function",
+              61
+            ],
+            [
+              "Metamorphosis",
+              60
+            ],
+            [
+              "Cuticle",
+              45
+            ],
+            [
+              "Transporter",
+              29
+            ],
+            [
+              "Digestion",
+              26
+            ],
+            [
+              "Immunity",
+              22
+            ],
+            [
+              "Cellular structure",
+              16
+            ],
+            [
+              "Stress response",
+              12
+            ],
+            [
+              "Reproduction",
+              9
+            ],
+            [
+              "Circadian",
+              8
+            ],
+            [
+              "Nervous system",
+              8
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 662,
+      "usage": {
+        "prompt_tokens": 386,
+        "completion_tokens": 1000,
+        "total_tokens": 1386
+      },
+      "latency_ms": 11730,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  ]
+}

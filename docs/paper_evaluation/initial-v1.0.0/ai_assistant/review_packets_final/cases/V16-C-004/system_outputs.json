@@ -1,0 +1,92 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The most common target genes across RNAi records are EcR (52 records), Snf7 (47), IAP (32), β-Actin (28), V-ATPase (26), SNF7 (25), Actin (19), Kr-h1 (19), Met (19), and Vacuolar-type H+-ATPase (18). These are the top 10 targets by count.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-004:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "top_values",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 10,
+            "field_concept": "target_gene"
+          },
+          "summary": "top_values returned 10 evidence item(s).",
+          "facts": {
+            "field_concept": "target_gene",
+            "ranked_items": [
+              {
+                "value": "EcR",
+                "count": 52
+              },
+              {
+                "value": "Snf7",
+                "count": 47
+              },
+              {
+                "value": "IAP",
+                "count": 32
+              },
+              {
+                "value": "β-Actin",
+                "count": 28
+              },
+              {
+                "value": "V-ATPase",
+                "count": 26
+              },
+              {
+                "value": "SNF7",
+                "count": 25
+              },
+              {
+                "value": "Actin",
+                "count": 19
+              },
+              {
+                "value": "Kr-h1",
+                "count": 19
+              },
+              {
+                "value": "Met",
+                "count": 19
+              },
+              {
+                "value": "Vacuolar-type H+-ATPase",
+                "count": 18
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 43.42
+        }
+      ],
+      "latency_ms": 21658.3
+    },
+    "no_tool": {
+      "answer": "I cannot access or verify the contents of the RNAi project database, so I cannot determine which target genes are most common across records. For a conceptual understanding, common RNAi targets in research include housekeeping genes (e.g., GAPDH, ACTB) or disease-associated genes (e.g., TP53, EGFR), but actual frequencies in the database would require direct querying, which I cannot perform.",
+      "latency_ms": 2940
+    }
+  }
+}

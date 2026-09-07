@@ -1,0 +1,87 @@
+{
+  "contract": "deepseek-compact-retrieval-v1",
+  "case_count": 1,
+  "summary": {
+    "retrieval_calls": 1,
+    "generation_calls": 1,
+    "prompt_tokens": 300,
+    "completion_tokens": 961,
+    "total_tokens": 1261,
+    "technical_failures": 0
+  },
+  "results": [
+    {
+      "id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "answer": "The database evidence provides a distribution of 183 Plutella xylostella records aggregated by gene type, listing the top 10 categories. The sum of these counts (179) is less than the total_count (183), indicating that 4 records likely belong to gene types outside the top 10. Since the summary already breaks down counts per single gene type and does not show multi-label assignments per record, no further splitting of multi-label gene types is possible from the given data. The distribution is as follows:\n\n- Nervous system: 28\n- Metabolism: 27\n- Cuticle: 22\n- Metamorphosis: 21\n- Cellular function: 18\n- Transporter: 17\n- Immunity: 15\n- Sensory system: 11\n- Reproduction: 11\n- RNAi: 9\n- Others (not listed): 4\n\nTo calculate the distribution, one can use these counts directly. If multi-label records exist (e.g., a record with both \"Nervous system\" and \"Metabolism\"), they would currently be counted once in each category, potentially causing double-counting. However, the summary does not provide row-level data to identify such cases, so the distribution must be reported as shown. The total_count of 183 represents the number of unique records, not the sum of category counts.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "aggregate",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 183,
+        "truncated": true,
+        "summary": {
+          "Gene Type": [
+            [
+              "Nervous system",
+              28
+            ],
+            [
+              "Metabolism",
+              27
+            ],
+            [
+              "Cuticle",
+              22
+            ],
+            [
+              "Metamorphosis",
+              21
+            ],
+            [
+              "Cellular function",
+              18
+            ],
+            [
+              "Transporter",
+              17
+            ],
+            [
+              "Immunity",
+              15
+            ],
+            [
+              "Sensory system",
+              11
+            ],
+            [
+              "Reproduction",
+              11
+            ],
+            [
+              "RNAi",
+              9
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 373,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 961,
+        "total_tokens": 1261
+      },
+      "latency_ms": 12187,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  ]
+}

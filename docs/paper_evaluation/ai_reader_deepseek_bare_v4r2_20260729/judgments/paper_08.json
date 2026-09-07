@@ -1,0 +1,252 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 8,
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_bare_v4r2_20260729/evaluated_runs/paper_08.json",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_08.json",
+  "prediction_file_sha256": "f4ef1a36f230026b5de75b3dc500e88b7ca86dc8bbc187776148b6a4aa584435",
+  "gold_file_sha256": "cfe121e969bfda096f287a07c37d934219fb9488919f428ae4b507899a0f4032",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "matched_gold_fact_ids": [
+    "p08_g001",
+    "p08_g003",
+    "p08_g004",
+    "p08_g006",
+    "p08_g007",
+    "p08_g008",
+    "p08_g009",
+    "p08_g010",
+    "p08_g011",
+    "p08_g012",
+    "p08_g013",
+    "p08_g014",
+    "p08_g015",
+    "p08_g016",
+    "p08_g025",
+    "p08_g026",
+    "p08_g028",
+    "p08_g030",
+    "p08_g032",
+    "p08_g034",
+    "p08_g035",
+    "p08_g036",
+    "p08_g037",
+    "p08_g038",
+    "p08_g039",
+    "p08_g040",
+    "p08_g041",
+    "p08_g042",
+    "p08_g043",
+    "p08_g044",
+    "p08_g047",
+    "p08_g049",
+    "p08_g050",
+    "p08_g051",
+    "p08_g052",
+    "p08_g053",
+    "p08_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p08_g002",
+    "p08_g005",
+    "p08_g017",
+    "p08_g018",
+    "p08_g019",
+    "p08_g020",
+    "p08_g023",
+    "p08_g024",
+    "p08_g027",
+    "p08_g029",
+    "p08_g031",
+    "p08_g033",
+    "p08_g045",
+    "p08_g048"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p08_g021",
+    "p08_g022",
+    "p08_g046"
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p08_g030",
+      "projection_id": "projection_4fe2617be6da8085ce33",
+      "public_field": "phenotypic_result",
+      "public_value": "50% mortality; no significant effect on hemolymph osmotic pressure at day-4 or day-8 (but trend)",
+      "rationale": "The frozen public result preserves the scored 4-day and 8-day psyllid assay timing in the phenotypic result text rather than in the Duration field."
+    },
+    {
+      "gold_fact_id": "p08_g041",
+      "projection_id": "projection_8c0f6e7cedbdd8600c25",
+      "public_field": "phenotypic_result",
+      "public_value": "increased hemolymph osmotic pressure; no significant effect on weight; reduced offspring production",
+      "rationale": "The aphid osmotic-dysfunction phenotype is preserved in a Phenotypic Result field."
+    },
+    {
+      "gold_fact_id": "p08_g051",
+      "projection_id": "projection_640c51a906ae8157b412",
+      "public_field": "phenotypic_result",
+      "public_value": "increased hemolymph osmotic pressure; reduced weight; reduced offspring production",
+      "rationale": "The growth-inhibition phenotype is preserved through the reduced-weight result."
+    },
+    {
+      "gold_fact_id": "p08_g052",
+      "projection_id": "projection_e6fc47c4d7b38e6607df",
+      "public_field": "phenotypic_result",
+      "public_value": "no significant effect on hemolymph osmotic pressure or weight; reduced offspring production",
+      "rationale": "The reproductive-toxicity phenotype is preserved through the reduced-offspring result."
+    },
+    {
+      "gold_fact_id": "p08_g053",
+      "projection_id": "projection_b60d5b6a202e5c20c345",
+      "public_field": "phenotypic_result",
+      "public_value": "increased hemolymph osmotic pressure at day-8; no significant mortality",
+      "rationale": "The psyllid osmotic-dysfunction phenotype is preserved in a Phenotypic Result field."
+    },
+    {
+      "gold_fact_id": "p08_g054",
+      "projection_id": "projection_4fe2617be6da8085ce33",
+      "public_field": "phenotypic_result",
+      "public_value": "50% mortality; no significant effect on hemolymph osmotic pressure at day-4 or day-8 (but trend)",
+      "rationale": "The lethality phenotype is preserved in a Phenotypic Result field."
+    }
+  ],
+  "non_penalizing_predictions": [],
+  "unsupported_prediction_facts": [
+    {
+      "projection_id": "projection_e6fc47c4d7b38e6607df",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_8c0f6e7cedbdd8600c25",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_77a18620b944e9cda02f",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_640c51a906ae8157b412",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_3a9adb86e12cc16adb76",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_42b54ebb4c43ae5830ed",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_61d2ea52d8eb99481c5c",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_4fe2617be6da8085ce33",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_b05cd4abc4ca4fcd8379",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_b60d5b6a202e5c20c345",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_86324170a497d8f3be55",
+      "public_field": "delivery_material",
+      "public_value": "TRV vector",
+      "rationale": "TRV is the plant expression vector and method-family context, not the delivered material ingested by the insect."
+    },
+    {
+      "projection_id": "projection_77a18620b944e9cda02f",
+      "public_field": "relative_mrna_level",
+      "public_value": "up to 50% reduction",
+      "rationale": "Fig. 2C does not show significant MpST4 knockdown for the MpST4-only treatment."
+    },
+    {
+      "projection_id": "projection_640c51a906ae8157b412",
+      "public_field": "relative_mrna_level",
+      "public_value": "up to 50% reduction",
+      "rationale": "The paper does not report pairwise qRT-PCR knockdown for the MpAQP1+MpSUC1 treatment."
+    },
+    {
+      "projection_id": "projection_3a9adb86e12cc16adb76",
+      "public_field": "relative_mrna_level",
+      "public_value": "up to 50% reduction",
+      "rationale": "The paper does not report pairwise qRT-PCR knockdown for the MpAQP1+MpST4 treatment."
+    },
+    {
+      "projection_id": "projection_42b54ebb4c43ae5830ed",
+      "public_field": "relative_mrna_level",
+      "public_value": "up to 50% reduction",
+      "rationale": "The paper does not report pairwise qRT-PCR knockdown for the MpSUC1+MpST4 treatment."
+    },
+    {
+      "projection_id": "projection_640c51a906ae8157b412",
+      "public_field": "phenotypic_result",
+      "public_value": "increased hemolymph osmotic pressure; reduced weight; reduced offspring production",
+      "rationale": "The paper supports reduced weight for multi-gene aphid treatments, but it does not support this pairwise treatment as having increased osmotic pressure or reduced offspring production."
+    },
+    {
+      "projection_id": "projection_3a9adb86e12cc16adb76",
+      "public_field": "phenotypic_result",
+      "public_value": "increased hemolymph osmotic pressure; reduced weight; reduced offspring production",
+      "rationale": "The paper supports reduced weight for multi-gene aphid treatments, but it does not support this pairwise treatment as having increased osmotic pressure or reduced offspring production."
+    },
+    {
+      "projection_id": "projection_42b54ebb4c43ae5830ed",
+      "public_field": "phenotypic_result",
+      "public_value": "increased hemolymph osmotic pressure; reduced weight; reduced offspring production",
+      "rationale": "The paper supports reduced weight for multi-gene aphid treatments, but it does not support this pairwise treatment as having increased osmotic pressure or reduced offspring production."
+    },
+    {
+      "projection_id": "projection_61d2ea52d8eb99481c5c",
+      "public_field": "phenotypic_result",
+      "public_value": "significantly increased hemolymph osmotic pressure; reduced weight; reduced offspring production",
+      "rationale": "The paper supports increased osmotic pressure and reduced weight for the three-gene aphid treatment, but it does not support reduced offspring production for that treatment."
+    },
+    {
+      "projection_id": "projection_4fe2617be6da8085ce33",
+      "public_field": "phenotypic_result",
+      "public_value": "50% mortality; no significant effect on hemolymph osmotic pressure at day-4 or day-8 (but trend)",
+      "rationale": "Fig. 4A shows the BcAQP2 treatment had significantly higher hemolymph osmotic pressure at day 4."
+    },
+    {
+      "projection_id": "projection_b05cd4abc4ca4fcd8379",
+      "public_field": "phenotypic_result",
+      "public_value": "no significant mortality; hemolymph osmotic pressure not significantly different",
+      "rationale": "Fig. 4A shows the BcSUC1 treatment had significantly higher hemolymph osmotic pressure at day 4."
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0
+}

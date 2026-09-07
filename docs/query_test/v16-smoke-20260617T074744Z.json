@@ -1,0 +1,2138 @@
+{
+  "contract": "evidence-v16-real-llm-smoke",
+  "run_id": "v16-smoke-20260617T074744Z",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "case_id": "V16-REAL-005",
+      "ok": true,
+      "elapsed_ms": 79143.12,
+      "actual": {
+        "checks": {
+          "terminal_allowed": true,
+          "citations_accepted": true,
+          "no_error_evidence_cited": true,
+          "planner_schema_hidden": true
+        },
+        "result": {
+          "request_id": "V16-REAL-005",
+          "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+          "terminal": "answer",
+          "tasks": [
+            {
+              "id": "t1",
+              "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+              "goal": "Compare record counts and RNA type distributions between the two pest species.",
+              "depends_on": []
+            }
+          ],
+          "explain_detection": {
+            "requested": false,
+            "marks": [],
+            "reason_codes": []
+          },
+          "explanation_frame": null,
+          "compiled_tool_calls": [
+            {
+              "id": "ti1",
+              "task_id": "t1",
+              "tool": "entity_value_search",
+              "params": {
+                "limit": 1,
+                "field_concept": "target_pest",
+                "query": "Plutella xylostella"
+              }
+            },
+            {
+              "id": "ti2",
+              "task_id": "t1",
+              "tool": "entity_value_search",
+              "params": {
+                "limit": 1,
+                "field_concept": "target_pest",
+                "query": "Spodoptera exigua"
+              }
+            },
+            {
+              "id": "ti3",
+              "task_id": "t1",
+              "tool": "compare_count_between_scopes",
+              "params": {
+                "scopes": [
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-REAL-005:e1"
+                    }
+                  ],
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e2",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-REAL-005:e2"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "ti4",
+              "task_id": "t1",
+              "tool": "compare_distribution_between_scopes",
+              "params": {
+                "field_concept": "rna_type",
+                "scopes": [
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-REAL-005:e1"
+                    }
+                  ],
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e2",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-REAL-005:e2"
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "id": "smoke:V16-REAL-005:e1",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "binding_evidence",
+              "status": "ok",
+              "tool": "entity_value_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [],
+                "limit": 1,
+                "field_concept": "target_pest",
+                "query": "Plutella xylostella"
+              },
+              "summary": "entity_value_search returned 1 evidence item(s).",
+              "facts": {
+                "field_concept": "target_pest",
+                "query": "Plutella xylostella",
+                "candidates": [
+                  {
+                    "value": "Plutella xylostella",
+                    "confidence": 1.0,
+                    "source": "database_distinct_value+entity_index",
+                    "matched_alias": "Plutella xylostella",
+                    "field_concept": "target_pest",
+                    "count": 183
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "t1",
+                "tool_call_id": "ti1",
+                "source_evidence_ids": []
+              },
+              "reason_code": "",
+              "elapsed_ms": 245.12
+            },
+            {
+              "id": "smoke:V16-REAL-005:e2",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "binding_evidence",
+              "status": "ok",
+              "tool": "entity_value_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [],
+                "limit": 1,
+                "field_concept": "target_pest",
+                "query": "Spodoptera exigua"
+              },
+              "summary": "entity_value_search returned 1 evidence item(s).",
+              "facts": {
+                "field_concept": "target_pest",
+                "query": "Spodoptera exigua",
+                "candidates": [
+                  {
+                    "value": "Spodoptera exigua",
+                    "confidence": 1.0,
+                    "source": "database_distinct_value+entity_index",
+                    "matched_alias": "Spodoptera exigua",
+                    "field_concept": "target_pest",
+                    "count": 178
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "t1",
+                "tool_call_id": "ti2",
+                "source_evidence_ids": []
+              },
+              "reason_code": "",
+              "elapsed_ms": 237.5
+            },
+            {
+              "id": "smoke:V16-REAL-005:e3",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "compare_count_between_scopes",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scopes": [
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella",
+                      "value_origin": "smoke:V16-REAL-005:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "smoke:V16-REAL-005:e2",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e2",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ]
+                ],
+                "limit": 20
+              },
+              "summary": "compare_count_between_scopes returned 2 evidence item(s).",
+              "facts": {
+                "comparisons": [
+                  {
+                    "scope_index": 0,
+                    "counts": [
+                      {
+                        "source_table": "sigs",
+                        "count": 38
+                      },
+                      {
+                        "source_table": "higs",
+                        "count": 9
+                      },
+                      {
+                        "source_table": "migs",
+                        "count": 14
+                      },
+                      {
+                        "source_table": "vigs",
+                        "count": 1
+                      },
+                      {
+                        "source_table": "others",
+                        "count": 121
+                      }
+                    ],
+                    "total": 183
+                  },
+                  {
+                    "scope_index": 1,
+                    "counts": [
+                      {
+                        "source_table": "sigs",
+                        "count": 15
+                      },
+                      {
+                        "source_table": "higs",
+                        "count": 2
+                      },
+                      {
+                        "source_table": "migs",
+                        "count": 18
+                      },
+                      {
+                        "source_table": "vigs",
+                        "count": 1
+                      },
+                      {
+                        "source_table": "others",
+                        "count": 142
+                      }
+                    ],
+                    "total": 178
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "t1",
+                "tool_call_id": "ti3",
+                "source_evidence_ids": [
+                  "smoke:V16-REAL-005:e1",
+                  "smoke:V16-REAL-005:e2"
+                ]
+              },
+              "reason_code": "",
+              "elapsed_ms": 26.62
+            },
+            {
+              "id": "smoke:V16-REAL-005:e4",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "compare_distribution_between_scopes",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scopes": [
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella",
+                      "value_origin": "smoke:V16-REAL-005:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "smoke:V16-REAL-005:e2",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-REAL-005:e2",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ]
+                ],
+                "limit": 20,
+                "field_concept": "rna_type"
+              },
+              "summary": "compare_distribution_between_scopes returned 2 evidence item(s).",
+              "facts": {
+                "comparisons": [
+                  {
+                    "scope_index": 0,
+                    "field_concept": "rna_type",
+                    "distribution_items": [
+                      {
+                        "value": "dsRNA",
+                        "count": 139,
+                        "share": 0.7595628415300546
+                      },
+                      {
+                        "value": "siRNA",
+                        "count": 27,
+                        "share": 0.14754098360655737
+                      },
+                      {
+                        "value": "miRNA",
+                        "count": 14,
+                        "share": 0.07650273224043716
+                      },
+                      {
+                        "value": "hpRNA",
+                        "count": 3,
+                        "share": 0.01639344262295082
+                      }
+                    ]
+                  },
+                  {
+                    "scope_index": 1,
+                    "field_concept": "rna_type",
+                    "distribution_items": [
+                      {
+                        "value": "dsRNA",
+                        "count": 157,
+                        "share": 0.8820224719101124
+                      },
+                      {
+                        "value": "siRNA",
+                        "count": 13,
+                        "share": 0.07303370786516854
+                      },
+                      {
+                        "value": "miRNA",
+                        "count": 7,
+                        "share": 0.03932584269662921
+                      },
+                      {
+                        "value": "N/A",
+                        "count": 1,
+                        "share": 0.0056179775280898875
+                      }
+                    ]
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "t1",
+                "tool_call_id": "ti4",
+                "source_evidence_ids": [
+                  "smoke:V16-REAL-005:e1",
+                  "smoke:V16-REAL-005:e2"
+                ]
+              },
+              "reason_code": "",
+              "elapsed_ms": 18.13
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "t1",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-REAL-005:e3",
+                  "smoke:V16-REAL-005:e4"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              }
+            ],
+            "uncovered_question_parts": []
+          },
+          "answer": {
+            "answer": "The two species show differences in total record counts and RNA type distributions. One species has 183 total records, the other has 178. For RNA types, one species (183 records) has 75.96% dsRNA, 14.75% siRNA, 7.65% miRNA, and 1.64% hpRNA. The other species (178 records) has 88.20% dsRNA, 7.30% siRNA, 3.93% miRNA, and 0.56% N/A. The accepted evidence does not explicitly assign which scope corresponds to which species, so the comparisons are presented without labeling.",
+            "claims": [
+              {
+                "claim": "Total record counts: 183 for one species and 178 for the other.",
+                "evidence_ids": [
+                  "smoke:V16-REAL-005:e3"
+                ]
+              },
+              {
+                "claim": "RNA type distributions differ: one species has 75.96% dsRNA, 14.75% siRNA, 7.65% miRNA, 1.64% hpRNA; the other has 88.20% dsRNA, 7.30% siRNA, 3.93% miRNA, 0.56% N/A.",
+                "evidence_ids": [
+                  "smoke:V16-REAL-005:e4"
+                ]
+              }
+            ],
+            "limitations": [],
+            "confidence": "medium",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [
+              "Which species corresponds to the 183 records and which to the 178?",
+              "What are the most common RNAi target genes for each species?"
+            ],
+            "used_evidence_ids": [
+              "smoke:V16-REAL-005:e3",
+              "smoke:V16-REAL-005:e4"
+            ]
+          },
+          "bundle": null,
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+                    "goal": "Compare record counts and RNA type distributions between the two pest species.",
+                    "depends_on": []
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella",
+                      "limit": 1
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua",
+                      "limit": 1
+                    }
+                  },
+                  {
+                    "id": "ti3",
+                    "task_id": "t1",
+                    "tool": "compare_count_between_scopes",
+                    "argument_intent": {
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti2",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ti4",
+                    "task_id": "t1",
+                    "tool": "compare_distribution_between_scopes",
+                    "argument_intent": {
+                      "field_concept": "rna_type",
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti2",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false
+                }
+              },
+              "planner_output": {
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+                    "goal": "Compare record counts and RNA type distributions between the two pest species.",
+                    "depends_on": []
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella",
+                      "limit": 1
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua",
+                      "limit": 1
+                    }
+                  },
+                  {
+                    "id": "ti3",
+                    "task_id": "t1",
+                    "tool": "compare_count_between_scopes",
+                    "argument_intent": {
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti2",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ti4",
+                    "task_id": "t1",
+                    "tool": "compare_distribution_between_scopes",
+                    "argument_intent": {
+                      "field_concept": "rna_type",
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti2",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false,
+                  "question": "",
+                  "reason_code": "",
+                  "options": []
+                }
+              },
+              "explain_detection": {
+                "requested": false,
+                "marks": [],
+                "reason_codes": []
+              },
+              "explanation_frame": null,
+              "tool_intents": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Plutella xylostella",
+                    "limit": 1
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Spodoptera exigua",
+                    "limit": 1
+                  }
+                },
+                {
+                  "id": "ti3",
+                  "task_id": "t1",
+                  "tool": "compare_count_between_scopes",
+                  "argument_intent": {
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti2",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ti4",
+                  "task_id": "t1",
+                  "tool": "compare_distribution_between_scopes",
+                  "argument_intent": {
+                    "field_concept": "rna_type",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti2",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "compiled_tool_calls": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "limit": 1,
+                    "field_concept": "target_pest",
+                    "query": "Plutella xylostella"
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "limit": 1,
+                    "field_concept": "target_pest",
+                    "query": "Spodoptera exigua"
+                  }
+                },
+                {
+                  "id": "ti3",
+                  "task_id": "t1",
+                  "tool": "compare_count_between_scopes",
+                  "params": {
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e1"
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e2",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e2"
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ti4",
+                  "task_id": "t1",
+                  "tool": "compare_distribution_between_scopes",
+                  "params": {
+                    "field_concept": "rna_type",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e1"
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e2",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e2"
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "compiler_results": [
+                {
+                  "tool_intent_id": "ti1",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                },
+                {
+                  "tool_intent_id": "ti2",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua"
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                },
+                {
+                  "tool_intent_id": "ti3",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "ti3",
+                    "task_id": "t1",
+                    "tool": "compare_count_between_scopes",
+                    "params": {
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "smoke:V16-REAL-005:e1"
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e2",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "smoke:V16-REAL-005:e2"
+                          }
+                        ]
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                },
+                {
+                  "tool_intent_id": "ti4",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "ti4",
+                    "task_id": "t1",
+                    "tool": "compare_distribution_between_scopes",
+                    "params": {
+                      "field_concept": "rna_type",
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "smoke:V16-REAL-005:e1"
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e2",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "smoke:V16-REAL-005:e2"
+                          }
+                        ]
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                }
+              ],
+              "gate_results": [
+                {
+                  "tool_call_id": "ti1",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "ti2",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Spodoptera exigua"
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "ti3",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "ti3",
+                    "task_id": "t1",
+                    "tool": "compare_count_between_scopes",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "smoke:V16-REAL-005:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "smoke:V16-REAL-005:e2",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e2",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ]
+                      ],
+                      "limit": 20
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "ti4",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "ti4",
+                    "task_id": "t1",
+                    "tool": "compare_distribution_between_scopes",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scopes": [
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "smoke:V16-REAL-005:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "smoke:V16-REAL-005:e2",
+                            "value_from_evidence": {
+                              "evidence_id": "smoke:V16-REAL-005:e2",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ]
+                      ],
+                      "limit": 20,
+                      "field_concept": "rna_type"
+                    }
+                  }
+                }
+              ],
+              "evidence_ids": [
+                "smoke:V16-REAL-005:e1",
+                "smoke:V16-REAL-005:e2",
+                "smoke:V16-REAL-005:e3",
+                "smoke:V16-REAL-005:e4"
+              ],
+              "judge_raw": {
+                "synthetic": true,
+                "coverage_enabled": false
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "t1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-REAL-005:e3",
+                      "smoke:V16-REAL-005:e4"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "planner_ms": 46952.13,
+              "tool_ms": 527.54,
+              "judge_ms": 0.0,
+              "planner_input_chars": 884,
+              "judge_input_chars": 0,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [],
+              "tool_path_warnings": []
+            }
+          ],
+          "timings": {
+            "route_ms": 0.12,
+            "planner_ms": 46952.13,
+            "gate_ms": 116.11,
+            "tool_ms": 527.54,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 13271.54,
+            "total_ms": 79077.81,
+            "planner_input_chars": 884,
+            "judge_input_chars": 0,
+            "composer_input_chars": 101992,
+            "planner_input_est_tokens": 221,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 25498,
+            "catalog_input_chars": 6213,
+            "evidence_input_chars": 101354,
+            "session_input_chars": 268,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 67513.5,
+            "llm_input_chars": 150550,
+            "llm_output_chars": 7310
+          },
+          "stop_reason": "answer_evidence_ready",
+          "session_state": {
+            "session_id": "smoke:V16-REAL-005",
+            "next_evidence_number": 5,
+            "last_question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+                "goal": "Compare record counts and RNA type distributions between the two pest species.",
+                "depends_on": []
+              }
+            ],
+            "accepted_evidence_summaries": [
+              {
+                "id": "smoke:V16-REAL-005:e3",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "compare_count_between_scopes",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scopes": [
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella",
+                        "value_origin": "smoke:V16-REAL-005:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "smoke:V16-REAL-005:e2",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e2",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ]
+                  ],
+                  "limit": 20
+                },
+                "summary": "compare_count_between_scopes returned 2 evidence item(s).",
+                "facts": {
+                  "comparisons": [
+                    {
+                      "scope_index": 0,
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 38
+                        },
+                        {
+                          "source_table": "higs",
+                          "count": 9
+                        },
+                        {
+                          "source_table": "migs",
+                          "count": 14
+                        },
+                        {
+                          "source_table": "vigs",
+                          "count": 1
+                        },
+                        {
+                          "source_table": "others",
+                          "count": 121
+                        }
+                      ],
+                      "total": 183
+                    },
+                    {
+                      "scope_index": 1,
+                      "counts": [
+                        {
+                          "source_table": "sigs",
+                          "count": 15
+                        },
+                        {
+                          "source_table": "higs",
+                          "count": 2
+                        },
+                        {
+                          "source_table": "migs",
+                          "count": 18
+                        },
+                        {
+                          "source_table": "vigs",
+                          "count": 1
+                        },
+                        {
+                          "source_table": "others",
+                          "count": 142
+                        }
+                      ],
+                      "total": 178
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti3",
+                  "source_evidence_ids": [
+                    "smoke:V16-REAL-005:e1",
+                    "smoke:V16-REAL-005:e2"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 26.62
+              },
+              {
+                "id": "smoke:V16-REAL-005:e4",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "compare_distribution_between_scopes",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scopes": [
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella",
+                        "value_origin": "smoke:V16-REAL-005:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "smoke:V16-REAL-005:e2",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e2",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ]
+                  ],
+                  "limit": 20,
+                  "field_concept": "rna_type"
+                },
+                "summary": "compare_distribution_between_scopes returned 2 evidence item(s).",
+                "facts": {
+                  "comparisons": [
+                    {
+                      "scope_index": 0,
+                      "field_concept": "rna_type",
+                      "distribution_items": [
+                        {
+                          "value": "dsRNA",
+                          "count": 139,
+                          "share": 0.7595628415300546
+                        },
+                        {
+                          "value": "siRNA",
+                          "count": 27,
+                          "share": 0.14754098360655737
+                        },
+                        {
+                          "value": "miRNA",
+                          "count": 14,
+                          "share": 0.07650273224043716
+                        },
+                        {
+                          "value": "hpRNA",
+                          "count": 3,
+                          "share": 0.01639344262295082
+                        }
+                      ]
+                    },
+                    {
+                      "scope_index": 1,
+                      "field_concept": "rna_type",
+                      "distribution_items": [
+                        {
+                          "value": "dsRNA",
+                          "count": 157,
+                          "share": 0.8820224719101124
+                        },
+                        {
+                          "value": "siRNA",
+                          "count": 13,
+                          "share": 0.07303370786516854
+                        },
+                        {
+                          "value": "miRNA",
+                          "count": 7,
+                          "share": 0.03932584269662921
+                        },
+                        {
+                          "value": "N/A",
+                          "count": 1,
+                          "share": 0.0056179775280898875
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti4",
+                  "source_evidence_ids": [
+                    "smoke:V16-REAL-005:e1",
+                    "smoke:V16-REAL-005:e2"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 18.13
+              }
+            ],
+            "answer_claims": [
+              {
+                "claim": "Total record counts: 183 for one species and 178 for the other.",
+                "evidence_ids": [
+                  "smoke:V16-REAL-005:e3"
+                ]
+              },
+              {
+                "claim": "RNA type distributions differ: one species has 75.96% dsRNA, 14.75% siRNA, 7.65% miRNA, 1.64% hpRNA; the other has 88.20% dsRNA, 7.30% siRNA, 3.93% miRNA, 0.56% N/A.",
+                "evidence_ids": [
+                  "smoke:V16-REAL-005:e4"
+                ]
+              }
+            ],
+            "canonical_values": [],
+            "ranked_values": [],
+            "reference_context": [],
+            "pending_clarification": {},
+            "pending_correction": {},
+            "pending_followups": [
+              {
+                "id": "fq1",
+                "question": "Which species corresponds to the 183 records and which to the 178?"
+              },
+              {
+                "id": "fq2",
+                "question": "What are the most common RNAi target genes for each species?"
+              }
+            ]
+          },
+          "failure": null,
+          "correction": {
+            "needed": false,
+            "message": "",
+            "corrected_questions": [],
+            "issues": [],
+            "retryable": true
+          }
+        },
+        "accepted_evidence": [
+          "smoke:V16-REAL-005:e3",
+          "smoke:V16-REAL-005:e4"
+        ],
+        "rejected_evidence": [],
+        "reason_codes": [],
+        "round_trace": [
+          {
+            "round": 1,
+            "planner_raw": {
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+                  "goal": "Compare record counts and RNA type distributions between the two pest species.",
+                  "depends_on": []
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Plutella xylostella",
+                    "limit": 1
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Spodoptera exigua",
+                    "limit": 1
+                  }
+                },
+                {
+                  "id": "ti3",
+                  "task_id": "t1",
+                  "tool": "compare_count_between_scopes",
+                  "argument_intent": {
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti2",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ti4",
+                  "task_id": "t1",
+                  "tool": "compare_distribution_between_scopes",
+                  "argument_intent": {
+                    "field_concept": "rna_type",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti2",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false
+              }
+            },
+            "planner_output": {
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "Compare record counts and RNA types for Plutella xylostella and Spodoptera exigua.",
+                  "goal": "Compare record counts and RNA type distributions between the two pest species.",
+                  "depends_on": []
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Plutella xylostella",
+                    "limit": 1
+                  }
+                },
+                {
+                  "id": "ti2",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Spodoptera exigua",
+                    "limit": 1
+                  }
+                },
+                {
+                  "id": "ti3",
+                  "task_id": "t1",
+                  "tool": "compare_count_between_scopes",
+                  "argument_intent": {
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti2",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ti4",
+                  "task_id": "t1",
+                  "tool": "compare_distribution_between_scopes",
+                  "argument_intent": {
+                    "field_concept": "rna_type",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti2",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false,
+                "question": "",
+                "reason_code": "",
+                "options": []
+              }
+            },
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "tool_intents": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "argument_intent": {
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella",
+                  "limit": 1
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "argument_intent": {
+                  "field_concept": "target_pest",
+                  "query": "Spodoptera exigua",
+                  "limit": 1
+                }
+              },
+              {
+                "id": "ti3",
+                "task_id": "t1",
+                "tool": "compare_count_between_scopes",
+                "argument_intent": {
+                  "scopes": [
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "ti1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "ti2",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              },
+              {
+                "id": "ti4",
+                "task_id": "t1",
+                "tool": "compare_distribution_between_scopes",
+                "argument_intent": {
+                  "field_concept": "rna_type",
+                  "scopes": [
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "ti1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "ti2",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            ],
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "params": {
+                  "limit": 1,
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella"
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "params": {
+                  "limit": 1,
+                  "field_concept": "target_pest",
+                  "query": "Spodoptera exigua"
+                }
+              },
+              {
+                "id": "ti3",
+                "task_id": "t1",
+                "tool": "compare_count_between_scopes",
+                "params": {
+                  "scopes": [
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-REAL-005:e1"
+                      }
+                    ],
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e2",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-REAL-005:e2"
+                      }
+                    ]
+                  ]
+                }
+              },
+              {
+                "id": "ti4",
+                "task_id": "t1",
+                "tool": "compare_distribution_between_scopes",
+                "params": {
+                  "field_concept": "rna_type",
+                  "scopes": [
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-REAL-005:e1"
+                      }
+                    ],
+                    [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-REAL-005:e2",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-REAL-005:e2"
+                      }
+                    ]
+                  ]
+                }
+              }
+            ],
+            "compiler_results": [
+              {
+                "tool_intent_id": "ti1",
+                "allowed": true,
+                "tool_call": {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "limit": 1,
+                    "field_concept": "target_pest",
+                    "query": "Plutella xylostella"
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              },
+              {
+                "tool_intent_id": "ti2",
+                "allowed": true,
+                "tool_call": {
+                  "id": "ti2",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "limit": 1,
+                    "field_concept": "target_pest",
+                    "query": "Spodoptera exigua"
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              },
+              {
+                "tool_intent_id": "ti3",
+                "allowed": true,
+                "tool_call": {
+                  "id": "ti3",
+                  "task_id": "t1",
+                  "tool": "compare_count_between_scopes",
+                  "params": {
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e1"
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e2",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e2"
+                        }
+                      ]
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              },
+              {
+                "tool_intent_id": "ti4",
+                "allowed": true,
+                "tool_call": {
+                  "id": "ti4",
+                  "task_id": "t1",
+                  "tool": "compare_distribution_between_scopes",
+                  "params": {
+                    "field_concept": "rna_type",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e1"
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e2",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-REAL-005:e2"
+                        }
+                      ]
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              }
+            ],
+            "gate_results": [
+              {
+                "tool_call_id": "ti1",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "ti1",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 1,
+                    "field_concept": "target_pest",
+                    "query": "Plutella xylostella"
+                  }
+                }
+              },
+              {
+                "tool_call_id": "ti2",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "ti2",
+                  "task_id": "t1",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 1,
+                    "field_concept": "target_pest",
+                    "query": "Spodoptera exigua"
+                  }
+                }
+              },
+              {
+                "tool_call_id": "ti3",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "ti3",
+                  "task_id": "t1",
+                  "tool": "compare_count_between_scopes",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-REAL-005:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-REAL-005:e2",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e2",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ]
+                    ],
+                    "limit": 20
+                  }
+                }
+              },
+              {
+                "tool_call_id": "ti4",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "ti4",
+                  "task_id": "t1",
+                  "tool": "compare_distribution_between_scopes",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scopes": [
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-REAL-005:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-REAL-005:e2",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-REAL-005:e2",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ]
+                    ],
+                    "limit": 20,
+                    "field_concept": "rna_type"
+                  }
+                }
+              }
+            ],
+            "evidence_ids": [
+              "smoke:V16-REAL-005:e1",
+              "smoke:V16-REAL-005:e2",
+              "smoke:V16-REAL-005:e3",
+              "smoke:V16-REAL-005:e4"
+            ],
+            "judge_raw": {
+              "synthetic": true,
+              "coverage_enabled": false
+            },
+            "judge_output": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "smoke:V16-REAL-005:e3",
+                    "smoke:V16-REAL-005:e4"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "planner_ms": 46952.13,
+            "tool_ms": 527.54,
+            "judge_ms": 0.0,
+            "planner_input_chars": 884,
+            "judge_input_chars": 0,
+            "deferred_intents_count": 0,
+            "db_tool_soft_limit_warnings": [],
+            "tool_path_warnings": []
+          }
+        ],
+        "stage_timings": {
+          "route_ms": 0.12,
+          "planner_ms": 46952.13,
+          "gate_ms": 116.11,
+          "tool_ms": 527.54,
+          "judge_ms": 0.0,
+          "derive_ms": 0.0,
+          "composer_ms": 13271.54,
+          "total_ms": 79077.81,
+          "planner_input_chars": 884,
+          "judge_input_chars": 0,
+          "composer_input_chars": 101992,
+          "planner_input_est_tokens": 221,
+          "judge_input_est_tokens": 0,
+          "composer_input_est_tokens": 25498,
+          "catalog_input_chars": 6213,
+          "evidence_input_chars": 101354,
+          "session_input_chars": 268,
+          "llm_queue_wait_ms": 0.01,
+          "llm_provider_ms": 67513.5,
+          "llm_input_chars": 150550,
+          "llm_output_chars": 7310
+        }
+      }
+    }
+  ],
+  "passed": 1,
+  "failed": 0
+}

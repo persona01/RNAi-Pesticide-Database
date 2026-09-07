@@ -1,0 +1,157 @@
+{
+  "contract": "ai-assistant-v16-mixed-multitask-review",
+  "version": "v16-v2",
+  "generated_at": "2026-06-16",
+  "case_count": 5,
+  "runner_requirements": {
+    "capacity_stress": false,
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true
+  },
+  "groups": {
+    "B value_normalization": 1,
+    "C precise_db_tools": 1,
+    "mixed": 1,
+    "multitask": 2
+  },
+  "review_legend": {
+    "R0": "router coarse classification",
+    "R1": "route resolution split into answer_parts/evidence_parts",
+    "P1": "planner task decomposition",
+    "P2": "tool intent and dependency decomposition",
+    "C/G": "compiler or gate validation",
+    "J": "judge coverage",
+    "M": "composer answer synthesis"
+  },
+  "cases": [
+    {
+      "id": "V16-5-B-002",
+      "group": "B value_normalization",
+      "question": "在 Plutella xylostella 的记录里，vATPase 相关条目多不多？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "gene_value_search",
+          "count_by_field_value",
+          "count_records"
+        ],
+        "assertions": [
+          "synonym_or_family_candidates_allowed_with_in"
+        ]
+      }
+    },
+    {
+      "id": "V16-5-C-004",
+      "group": "C precise_db_tools",
+      "question": "Plutella xylostella 和 Tuta absoluta 的 gene type 分布有什么差别？",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "compare_distribution_between_scopes"
+        ],
+        "assertions": [
+          "compare_distribution_tool_used"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-004",
+      "group": "multitask",
+      "question": "For beet armyworm, find the canonical species, count records, and list common target genes.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_ordered": [
+          "entity_value_search",
+          "count_records",
+          "top_values"
+        ],
+        "assertions": [
+          "natural_language_value_requires_search",
+          "multi_task_created",
+          "multi_task_dependency"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P1",
+        "failure_focus": "If the canonicalization is split into its own execution-only task, or skipped entirely, the user-facing task tree is wrong.",
+        "what_to_check": [
+          "beet armyworm should be normalized before downstream tasks",
+          "count and top genes should stay in separate tasks",
+          "the canonical value should feed the downstream scopes"
+        ]
+      }
+    },
+    {
+      "id": "V16-MT-005",
+      "group": "multitask",
+      "question": "Give me common RNA types for Spodoptera exigua and for each RNA type show the most common target gene.",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "value_distribution",
+          "top_values"
+        ],
+        "assertions": [
+          "multi_task_created",
+          "multi_task_dependency",
+          "multi_tool_multitask"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "P1",
+        "failure_focus": "If the planner does not create one task per RNA type bucket, the breakdown cannot be reviewed by subtype.",
+        "what_to_check": [
+          "RNA type distribution should precede per-type gene ranking",
+          "the per-type gene ranking should keep a dependency on the distribution result",
+          "the structure should not flatten into one generic ranking task"
+        ]
+      }
+    },
+    {
+      "id": "V16-MX-003",
+      "group": "mixed",
+      "question": "解释一下为什么 LC50 不能乱比较，然后找出 Tuta absoluta 里提到 LC50 的记录。",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient"
+        ],
+        "must_tools_any": [
+          "text_field_search",
+          "rows_by_filters"
+        ],
+        "assertions": [
+          "mixed_concept_db_v1_handled_or_limited",
+          "lc50_parse",
+          "text_intent_allows_text_field_search"
+        ]
+      },
+      "diagnostics": {
+        "primary_stage": "R1",
+        "failure_focus": "If the planner routes this as pure evidence, the cautionary explanation is lost; if it routes pure answer, the record search is lost.",
+        "what_to_check": [
+          "answer_parts should preserve the comparability warning",
+          "evidence_parts should preserve the LC50 lookup",
+          "text search should be field-scoped, not whole-table"
+        ]
+      }
+    }
+  ]
+}

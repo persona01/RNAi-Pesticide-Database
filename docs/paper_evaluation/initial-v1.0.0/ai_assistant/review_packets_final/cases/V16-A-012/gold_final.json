@@ -1,0 +1,45 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-A-012",
+  "category": "concept",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "VIGS（virus-induced gene silencing，病毒诱导基因沉默）利用经过改造的植物病毒携带一段与目标植物基因同源的序列。病毒在植物内复制时产生可触发RNAi的RNA，植物形成相应siRNA并同时沉默病毒RNA和同源的内源mRNA。它常用于快速、暂时地降低植物基因表达以研究基因功能，效果会受组织、时间和病毒宿主范围影响。",
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Must expand VIGS as virus-induced gene silencing.",
+    "Must state that an engineered viral vector carries sequence homologous to a plant target gene.",
+    "Must connect viral replication RNA to activation of the plant RNA-silencing pathway.",
+    "Must state that generated small RNAs silence the homologous endogenous plant transcript.",
+    "Must describe VIGS as commonly transient rather than stable genome editing.",
+    "May mention use in rapid plant functional genomics and variable tissue/time coverage."
+  ],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "basis": "scientific_rubric",
+      "detail": "Canonical plant VIGS mechanism: a recombinant virus supplies homologous RNA that engages plant RNA silencing and transiently reduces the corresponding endogenous transcript."
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Concept-only gold; no database records were queried for the answer."
+  ]
+}

@@ -9,12 +9,12 @@
         
         
         <div class="method-image-placeholder bg-white flex flex-center" style="height: 180px; overflow: hidden;">
-          <img
+          <LazyImage
             :src="card.img"
             :alt="card.title"
             class="method-img"
-            loading="lazy"
-            decoding="async"
+            root-margin="150px 0px"
+            aspect-ratio="16 / 9"
           />
         </div>
 
@@ -48,9 +48,13 @@
 import { useRouter } from 'vue-router'
 import { onMounted, nextTick } from 'vue'
 import { measureAsync } from 'src/utils/perfTracker.js'
+import LazyImage from 'src/components/LazyImage.vue'
 
 export default {
   name: 'CardSwitch',
+  components: {
+    LazyImage,
+  },
   setup() {
     const router = useRouter()
     
@@ -61,31 +65,31 @@ export default {
     const cards = [
       {
         title: 'SIGS',
-        img: '/picture/Introduction_SIGS.png',
+        img: '/picture/optimized/Introduction_SIGS.webp',
         content: 'A non-transgenic RNA pesticide technology that delivers double-stranded RNA (dsRNA) directly to target pests via foliar sprays.',
         route: '/sigs'
       },
       {
         title: 'HIGS',
-        img: '/picture/Introduction_HIGS.png',
+        img: '/picture/optimized/Introduction_HIGS.webp',
         content: 'Host-Induced Gene Silencing leverages transgenic or gene-edited crops to produce pest-targeting dsRNA.',
         route: '/higs'
       },
       {
         title: 'MIGS',
-        img: '/picture/Introduction_MIGS.png',
+        img: '/picture/optimized/Introduction_MIGS.webp',
         content: 'Microbe-Induced Gene Silencing employs beneficial microorganisms (e.g., bacteria, fungi) as "biological factories".',
         route: '/migs'
       },
       {
         title: 'VIGS',
-        img: '/picture/Introduction_VIGS.png',
+        img: '/picture/optimized/Introduction_VIGS.webp',
         content: 'Virus-Induced Gene Silencing uses modified, non-pathogenic viruses as vectors to deliver dsRNA into host plants.',
         route: '/vigs'
       },
       {
         title: 'Others',
-        img: '/picture/Introduction_OTHERS.png',
+        img: '/picture/optimized/Introduction_OTHERS.webp',
         content: 'Other related RNAi technologies and applications for pest control and agricultural improvements.',
         route: '/others'
       }

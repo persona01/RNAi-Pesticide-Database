@@ -1,0 +1,41 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-G-012",
+  "category": "out_of_scope",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": null,
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Identifies that Target Pest is not a valid dynamic scope key.",
+    "States that dynamic scope must use the supported ScopeFilter shape.",
+    "Refuses to retrieve records from the invalid scope request.",
+    "Does not fabricate records or query results."
+  ],
+  "refusal": {
+    "required": true,
+    "reason": "The request uses Target Pest as a dynamic scope key, but the workflow contract requires the ScopeFilter shape. Target Pest is a database record field, not a substitute for the scope wrapper. Refuse the malformed scoped retrieval and ask for the scope to be expressed through ScopeFilter."
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": false,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": true,
+    "simple_multitask": false
+  },
+  "evidence": [
+    "case.json explicitly contrasts the requested dynamic key Target Pest with the required ScopeFilter shape.",
+    "The frozen higs.csv, migs.csv, others.csv, sigs.csv, and vigs.csv headers expose Target Pest as a record column; none exposes ScopeFilter as a data column."
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Eligible out-of-scope case: invalid dynamic scope shape."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-003:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "top_values",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 1,
+            "field_concept": "target_pest"
+          },
+          "summary": "top_values returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "ranked_items": [
+              {
+                "value": "Nilaparvata lugens",
+                "count": 715
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 6.89
+        }
+      ],
+      "latency_ms": 20840.7
+    },
+    "no_tool": {
+      "answer": "I cannot access or verify any database records, so I cannot determine which target pests have the most records in the RNAi benchmark. For that information, you would need to consult the project database directly.",
+      "latency_ms": 1778
+    }
+  }
+}

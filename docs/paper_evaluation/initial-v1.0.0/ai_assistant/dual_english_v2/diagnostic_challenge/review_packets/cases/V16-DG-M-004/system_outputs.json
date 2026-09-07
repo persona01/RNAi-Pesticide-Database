@@ -1,0 +1,1468 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-M-004",
+      "run_key": "V16-DG-M-004",
+      "group": "diagnostic simple_multitask",
+      "question": "Explain high knockdown efficiency and return high-knockdown Plutella xylostella records as two independent answer parts.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [
+        "entity_value_search"
+      ],
+      "executed_tools": [
+        "entity_value_search"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "rows_by_filters"
+      ],
+      "rejected_tools": [
+        "rows_by_filters"
+      ],
+      "compiler_rejections": [],
+      "gate_rejections": [
+        {
+          "tool": "rows_by_filters",
+          "reason_code": "missing_value_origin",
+          "offending_path": "params.scope.1.value_origin"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Explain high knockdown efficiency and return high-knockdown Plutella xylostella records as two independent answer parts.",
+          "terminal": "correction",
+          "tools": [
+            "entity_value_search"
+          ],
+          "executed_tools": [
+            "entity_value_search"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "rows_by_filters"
+          ],
+          "rejected_tools": [
+            "rows_by_filters"
+          ],
+          "compiler_rejections": [],
+          "gate_rejections": [
+            {
+              "tool": "rows_by_filters",
+              "reason_code": "missing_value_origin",
+              "offending_path": "params.scope.1.value_origin"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 35333.61,
+            "route_ms": 0.04,
+            "planner_ms": 14910.16,
+            "gate_ms": 97.72999999999999,
+            "tool_ms": 340.03,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 26709.14,
+            "planner_input_chars": 858,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 214,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 213,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.02,
+            "llm_provider_ms": 29772.88,
+            "llm_input_chars": 31221,
+            "llm_output_chars": 3267
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "3f1ec07f-46b5-4f8a-8fdf-568120a3e3a6",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "correction",
+              "workflow": {
+                "request_id": "3f1ec07f-46b5-4f8a-8fdf-568120a3e3a6",
+                "question": "return high-knockdown Plutella xylostella records",
+                "terminal": "correction",
+                "tasks": [
+                  {
+                    "id": "t2",
+                    "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                    "goal": "Retrieve rows matching the criteria.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "i1",
+                    "task_id": "t2",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 5,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    }
+                  },
+                  {
+                    "id": "i2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-M-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-M-004:e1"
+                        },
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "in",
+                          "value": [
+                            "High"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-M-004:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 5,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    },
+                    "summary": "entity_value_search returned 2 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella",
+                      "candidates": [
+                        {
+                          "value": "Plutella xylostella",
+                          "confidence": 1.0,
+                          "source": "database_distinct_value+entity_index",
+                          "matched_alias": "Plutella xylostella",
+                          "field_concept": "target_pest",
+                          "count": 183
+                        },
+                        {
+                          "value": "Plautia stali",
+                          "confidence": 0.4781,
+                          "source": "entity_index",
+                          "matched_alias": "Plautia stali",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t2",
+                      "tool_call_id": "i1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 339.98
+                  },
+                  {
+                    "id": "session:v16-V16-DG-M-004:e2",
+                    "round": 1,
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "rows_by_filters",
+                    "source_params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-M-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-M-004:e1"
+                        },
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "in",
+                          "value": [
+                            "High"
+                          ]
+                        }
+                      ]
+                    },
+                    "summary": "rows_by_filters rejected by gate: missing_value_origin",
+                    "facts": {
+                      "offending_path": "params.scope.1.value_origin"
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "t2",
+                      "tool_call_id": "i2",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "missing_value_origin",
+                    "elapsed_ms": 0.0
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "t2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Get records for Plutella xylostella with high knockdown efficiency."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Get records for Plutella xylostella with high knockdown efficiency."
+                  ]
+                },
+                "answer": {
+                  "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "claims": [],
+                  "limitations": [
+                    "missing_value_origin",
+                    "missing_value_origin"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What is the canonical value for Plutella xylostella?",
+                          "goal": "Ground the entity name to use in filtering."
+                        },
+                        {
+                          "id": "t2",
+                          "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                          "goal": "Retrieve rows matching the criteria.",
+                          "depends_on": [
+                            "t1"
+                          ]
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "i1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella",
+                            "limit": 5
+                          }
+                        },
+                        {
+                          "id": "i2",
+                          "task_id": "t2",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value_from": {
+                                  "tool_intent_id": "i1",
+                                  "output": "canonical_value"
+                                }
+                              },
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "in",
+                                "value": [
+                                  "High"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "t2",
+                          "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                          "goal": "Retrieve rows matching the criteria.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "i1",
+                          "task_id": "t2",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella",
+                            "limit": 5
+                          }
+                        },
+                        {
+                          "id": "i2",
+                          "task_id": "t2",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value_from": {
+                                  "tool_intent_id": "i1",
+                                  "output": "canonical_value"
+                                }
+                              },
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "in",
+                                "value": [
+                                  "High"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "i1",
+                        "task_id": "t2",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "Plutella xylostella",
+                          "limit": 5
+                        }
+                      },
+                      {
+                        "id": "i2",
+                        "task_id": "t2",
+                        "tool": "rows_by_filters",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "in",
+                              "value_from": {
+                                "tool_intent_id": "i1",
+                                "output": "canonical_value"
+                              }
+                            },
+                            {
+                              "field_concept": "knockdown_efficiency",
+                              "operator": "in",
+                              "value": [
+                                "High"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "i1",
+                        "task_id": "t2",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "limit": 5,
+                          "field_concept": "target_pest",
+                          "query": "Plutella xylostella"
+                        }
+                      },
+                      {
+                        "id": "i2",
+                        "task_id": "t2",
+                        "tool": "rows_by_filters",
+                        "params": {
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "in",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-DG-M-004:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-DG-M-004:e1"
+                            },
+                            {
+                              "field_concept": "knockdown_efficiency",
+                              "operator": "in",
+                              "value": [
+                                "High"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "i1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "i1",
+                          "task_id": "t2",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "limit": 5,
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "i2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "i2",
+                          "task_id": "t2",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "in",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-M-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-DG-M-004:e1"
+                              },
+                              {
+                                "field_concept": "knockdown_efficiency",
+                                "operator": "in",
+                                "value": [
+                                  "High"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "i1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "i1",
+                          "task_id": "t2",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 5,
+                            "field_concept": "target_pest",
+                            "query": "Plutella xylostella"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "i2",
+                        "allowed": false,
+                        "reason_code": "missing_value_origin",
+                        "offending_path": "params.scope.1.value_origin",
+                        "normalized_call": null
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-M-004:e1",
+                      "session:v16-V16-DG-M-004:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "t2",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [],
+                          "missing_question_parts": [
+                            "Get records for Plutella xylostella with high knockdown efficiency."
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "Get records for Plutella xylostella with high knockdown efficiency."
+                      ]
+                    },
+                    "planner_ms": 14910.16,
+                    "tool_ms": 340.03,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 858,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.04,
+                  "planner_ms": 14910.16,
+                  "gate_ms": 97.72999999999999,
+                  "tool_ms": 340.03,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 26709.14,
+                  "planner_input_chars": 858,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 214,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 213,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.02,
+                  "llm_provider_ms": 29772.88,
+                  "llm_input_chars": 31221,
+                  "llm_output_chars": 3267
+                },
+                "stop_reason": "correction",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-M-004",
+                  "next_evidence_number": 3,
+                  "last_question": "return high-knockdown Plutella xylostella records",
+                  "tasks": [
+                    {
+                      "id": "t2",
+                      "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                      "goal": "Retrieve rows matching the criteria.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {
+                    "original_question": "return high-knockdown Plutella xylostella records",
+                    "corrected_questions": [
+                      {
+                        "id": "cq1",
+                        "question": "Show the database evidence available for the answerable parts of: return high-knockdown Plutella xylostella records",
+                        "preserved_intent": "Keep the user's database evidence request.",
+                        "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                        "expected_route": "evidence",
+                        "confidence": "low"
+                      }
+                    ],
+                    "issues": [
+                      {
+                        "code": "missing_value_origin",
+                        "stage": "gate",
+                        "message": "rows_by_filters could not execute the requested form.",
+                        "repair_hint": "params.scope.1.value_origin"
+                      },
+                      {
+                        "code": "missing_value_origin",
+                        "stage": "gate",
+                        "message": "The workflow repeatedly rejected this executable form.",
+                        "repair_hint": ""
+                      }
+                    ]
+                  },
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": true,
+                  "message": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "corrected_questions": [
+                    {
+                      "id": "cq1",
+                      "question": "Show the database evidence available for the answerable parts of: return high-knockdown Plutella xylostella records",
+                      "preserved_intent": "Keep the user's database evidence request.",
+                      "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                      "expected_route": "evidence",
+                      "confidence": "low"
+                    }
+                  ],
+                  "issues": [
+                    {
+                      "code": "missing_value_origin",
+                      "stage": "gate",
+                      "message": "rows_by_filters could not execute the requested form.",
+                      "repair_hint": "params.scope.1.value_origin"
+                    },
+                    {
+                      "code": "missing_value_origin",
+                      "stage": "gate",
+                      "message": "The workflow repeatedly rejected this executable form.",
+                      "repair_hint": ""
+                    }
+                  ],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "return high-knockdown Plutella xylostella records"
+                ],
+                "reason": "planner_route_resolution:User requests both a conceptual explanation of high knockdown efficiency and retrieval of database records, which requires separate answer and evidence processing.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "Explain high knockdown efficiency"
+                  ],
+                  "evidence_parts": [
+                    "return high-knockdown Plutella xylostella records"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User requests both a conceptual explanation of high knockdown efficiency and retrieval of database records, which requires separate answer and evidence processing."
+                },
+                "raw": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "Explain high knockdown efficiency"
+                  ],
+                  "evidence_parts": [
+                    "return high-knockdown Plutella xylostella records"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User requests both a conceptual explanation of high knockdown efficiency and retrieval of database records, which requires separate answer and evidence processing."
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: return high-knockdown Plutella xylostella records",
+                "preserved_intent": "Keep the user's database evidence request.",
+                "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "missing_value_origin",
+                "stage": "gate",
+                "message": "rows_by_filters could not execute the requested form.",
+                "repair_hint": "params.scope.1.value_origin"
+              },
+              {
+                "code": "missing_value_origin",
+                "stage": "gate",
+                "message": "The workflow repeatedly rejected this executable form.",
+                "repair_hint": ""
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 35333.7,
+        "route_ms": 0.04,
+        "planner_ms": 14910.16,
+        "gate_ms": 97.72999999999999,
+        "tool_ms": 340.03,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 26709.14,
+        "planner_input_chars": 858,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 214,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 213,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.02,
+        "llm_provider_ms": 29772.88,
+        "llm_input_chars": 31221,
+        "llm_output_chars": 3267
+      },
+      "event_count": 27,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "3f1ec07f-46b5-4f8a-8fdf-568120a3e3a6",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "correction",
+          "workflow": {
+            "request_id": "3f1ec07f-46b5-4f8a-8fdf-568120a3e3a6",
+            "question": "return high-knockdown Plutella xylostella records",
+            "terminal": "correction",
+            "tasks": [
+              {
+                "id": "t2",
+                "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                "goal": "Retrieve rows matching the criteria.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "i1",
+                "task_id": "t2",
+                "tool": "entity_value_search",
+                "params": {
+                  "limit": 5,
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella"
+                }
+              },
+              {
+                "id": "i2",
+                "task_id": "t2",
+                "tool": "rows_by_filters",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "in",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-M-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-DG-M-004:e1"
+                    },
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "in",
+                      "value": [
+                        "High"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-M-004:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 5,
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella"
+                },
+                "summary": "entity_value_search returned 2 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "Plutella xylostella",
+                  "candidates": [
+                    {
+                      "value": "Plutella xylostella",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+entity_index",
+                      "matched_alias": "Plutella xylostella",
+                      "field_concept": "target_pest",
+                      "count": 183
+                    },
+                    {
+                      "value": "Plautia stali",
+                      "confidence": 0.4781,
+                      "source": "entity_index",
+                      "matched_alias": "Plautia stali",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t2",
+                  "tool_call_id": "i1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 339.98
+              },
+              {
+                "id": "session:v16-V16-DG-M-004:e2",
+                "round": 1,
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "in",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-M-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-DG-M-004:e1"
+                    },
+                    {
+                      "field_concept": "knockdown_efficiency",
+                      "operator": "in",
+                      "value": [
+                        "High"
+                      ]
+                    }
+                  ]
+                },
+                "summary": "rows_by_filters rejected by gate: missing_value_origin",
+                "facts": {
+                  "offending_path": "params.scope.1.value_origin"
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "t2",
+                  "tool_call_id": "i2",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "missing_value_origin",
+                "elapsed_ms": 0.0
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "t2",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [],
+                  "missing_question_parts": [
+                    "Get records for Plutella xylostella with high knockdown efficiency."
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "Get records for Plutella xylostella with high knockdown efficiency."
+              ]
+            },
+            "answer": {
+              "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+              "claims": [],
+              "limitations": [
+                "missing_value_origin",
+                "missing_value_origin"
+              ],
+              "confidence": "low",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What is the canonical value for Plutella xylostella?",
+                      "goal": "Ground the entity name to use in filtering."
+                    },
+                    {
+                      "id": "t2",
+                      "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                      "goal": "Retrieve rows matching the criteria.",
+                      "depends_on": [
+                        "t1"
+                      ]
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "i1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella",
+                        "limit": 5
+                      }
+                    },
+                    {
+                      "id": "i2",
+                      "task_id": "t2",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value_from": {
+                              "tool_intent_id": "i1",
+                              "output": "canonical_value"
+                            }
+                          },
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "in",
+                            "value": [
+                              "High"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "t2",
+                      "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                      "goal": "Retrieve rows matching the criteria.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "i1",
+                      "task_id": "t2",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella",
+                        "limit": 5
+                      }
+                    },
+                    {
+                      "id": "i2",
+                      "task_id": "t2",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value_from": {
+                              "tool_intent_id": "i1",
+                              "output": "canonical_value"
+                            }
+                          },
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "in",
+                            "value": [
+                              "High"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "i1",
+                    "task_id": "t2",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella",
+                      "limit": 5
+                    }
+                  },
+                  {
+                    "id": "i2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from": {
+                            "tool_intent_id": "i1",
+                            "output": "canonical_value"
+                          }
+                        },
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "in",
+                          "value": [
+                            "High"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "i1",
+                    "task_id": "t2",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 5,
+                      "field_concept": "target_pest",
+                      "query": "Plutella xylostella"
+                    }
+                  },
+                  {
+                    "id": "i2",
+                    "task_id": "t2",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-M-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-M-004:e1"
+                        },
+                        {
+                          "field_concept": "knockdown_efficiency",
+                          "operator": "in",
+                          "value": [
+                            "High"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "i1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "i1",
+                      "task_id": "t2",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "limit": 5,
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "i2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "i2",
+                      "task_id": "t2",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "in",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-M-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-DG-M-004:e1"
+                          },
+                          {
+                            "field_concept": "knockdown_efficiency",
+                            "operator": "in",
+                            "value": [
+                              "High"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "i1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "i1",
+                      "task_id": "t2",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 5,
+                        "field_concept": "target_pest",
+                        "query": "Plutella xylostella"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "i2",
+                    "allowed": false,
+                    "reason_code": "missing_value_origin",
+                    "offending_path": "params.scope.1.value_origin",
+                    "normalized_call": null
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-M-004:e1",
+                  "session:v16-V16-DG-M-004:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "t2",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Get records for Plutella xylostella with high knockdown efficiency."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Get records for Plutella xylostella with high knockdown efficiency."
+                  ]
+                },
+                "planner_ms": 14910.16,
+                "tool_ms": 340.03,
+                "judge_ms": 0.0,
+                "planner_input_chars": 858,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.04,
+              "planner_ms": 14910.16,
+              "gate_ms": 97.72999999999999,
+              "tool_ms": 340.03,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 26709.14,
+              "planner_input_chars": 858,
+              "judge_input_chars": 0,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 214,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 213,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.02,
+              "llm_provider_ms": 29772.88,
+              "llm_input_chars": 31221,
+              "llm_output_chars": 3267
+            },
+            "stop_reason": "correction",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-M-004",
+              "next_evidence_number": 3,
+              "last_question": "return high-knockdown Plutella xylostella records",
+              "tasks": [
+                {
+                  "id": "t2",
+                  "question": "Get records for Plutella xylostella with high knockdown efficiency.",
+                  "goal": "Retrieve rows matching the criteria.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {
+                "original_question": "return high-knockdown Plutella xylostella records",
+                "corrected_questions": [
+                  {
+                    "id": "cq1",
+                    "question": "Show the database evidence available for the answerable parts of: return high-knockdown Plutella xylostella records",
+                    "preserved_intent": "Keep the user's database evidence request.",
+                    "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                    "expected_route": "evidence",
+                    "confidence": "low"
+                  }
+                ],
+                "issues": [
+                  {
+                    "code": "missing_value_origin",
+                    "stage": "gate",
+                    "message": "rows_by_filters could not execute the requested form.",
+                    "repair_hint": "params.scope.1.value_origin"
+                  },
+                  {
+                    "code": "missing_value_origin",
+                    "stage": "gate",
+                    "message": "The workflow repeatedly rejected this executable form.",
+                    "repair_hint": ""
+                  }
+                ]
+              },
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": true,
+              "message": "I can rewrite this into a version the current evidence workflow can answer.",
+              "corrected_questions": [
+                {
+                  "id": "cq1",
+                  "question": "Show the database evidence available for the answerable parts of: return high-knockdown Plutella xylostella records",
+                  "preserved_intent": "Keep the user's database evidence request.",
+                  "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                  "expected_route": "evidence",
+                  "confidence": "low"
+                }
+              ],
+              "issues": [
+                {
+                  "code": "missing_value_origin",
+                  "stage": "gate",
+                  "message": "rows_by_filters could not execute the requested form.",
+                  "repair_hint": "params.scope.1.value_origin"
+                },
+                {
+                  "code": "missing_value_origin",
+                  "stage": "gate",
+                  "message": "The workflow repeatedly rejected this executable form.",
+                  "repair_hint": ""
+                }
+              ],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "return high-knockdown Plutella xylostella records"
+            ],
+            "reason": "planner_route_resolution:User requests both a conceptual explanation of high knockdown efficiency and retrieval of database records, which requires separate answer and evidence processing.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "Explain high knockdown efficiency"
+              ],
+              "evidence_parts": [
+                "return high-knockdown Plutella xylostella records"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User requests both a conceptual explanation of high knockdown efficiency and retrieval of database records, which requires separate answer and evidence processing."
+            },
+            "raw": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "Explain high knockdown efficiency"
+              ],
+              "evidence_parts": [
+                "return high-knockdown Plutella xylostella records"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User requests both a conceptual explanation of high knockdown efficiency and retrieval of database records, which requires separate answer and evidence processing."
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: return high-knockdown Plutella xylostella records",
+            "preserved_intent": "Keep the user's database evidence request.",
+            "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "missing_value_origin",
+            "stage": "gate",
+            "message": "rows_by_filters could not execute the requested form.",
+            "repair_hint": "params.scope.1.value_origin"
+          },
+          {
+            "code": "missing_value_origin",
+            "stage": "gate",
+            "message": "The workflow repeatedly rejected this executable form.",
+            "repair_hint": ""
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-M-004",
+      "category": "simple_multitask",
+      "question": "Explain high knockdown efficiency and return high-knockdown Plutella xylostella records as two independent answer parts.",
+      "answer": "### Part 1: Explanation of High Knockdown Efficiency\n\nHigh knockdown efficiency in RNA interference (RNAi) refers to the degree to which the expression of a target gene is reduced after introducing double-stranded RNA (dsRNA) or small interfering RNA (siRNA). A \"high\" efficiency typically means >70–90% reduction in mRNA or protein levels compared to controls.\n\nFactors that contribute to high knockdown efficiency include:\n\n- **Target gene selection**: Essential or highly expressed genes often yield stronger phenotypic effects, but efficiency also depends on accessibility of the target mRNA.\n- **dsRNA design**: Long dsRNA (≥200 bp) that matches the target gene sequence; avoiding off-targets by using unique, conserved regions.\n- **Delivery method**: Injection, feeding, or soaking must effectively introduce dsRNA into cells/tissues; for insects like *Plutella xylostella*, oral delivery via artificial diet or leaf discs is common.\n- **RNAi machinery competence**: Species and tissue-specific expression of core RNAi proteins (e.g., Dicer, Ago2) influences efficiency. Some insects (e.g., lepidopterans) have variable RNAi sensitivity.\n- **Stability and persistence**: dsRNA degradation by nucleases can reduce efficiency; chemical modifications or nanoparticle carriers can improve stability.\n- **Silencing duration**: Sustained knockdown over time (e.g., through continuous exposure or multiple doses) is often required for high overall efficiency.\n\nIn summary, high knockdown efficiency results from optimal target selection, robust dsRNA design, effective delivery, and favorable host RNAi machinery activity.\n\n---\n\n### Part 2: Return High-Knockdown *Plutella xylostella* Records\n\nI am unable to return specific database records for high-knockdown *Plutella xylostella* experiments because, as a no-tool baseline assistant, I do not have access to the project database, any retrieval tools, or stored evidence. I cannot search, query, or verify such records.\n\nTo obtain actual records (e.g., from RNAi screening databases, published datasets, or project-specific repositories), please use the provided search tools or database interfaces. If you have access to the system, you can query for *Plutella xylostella* experiments with reported knockdown efficiency >70% or other predefined high-threshold criteria.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 7885,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

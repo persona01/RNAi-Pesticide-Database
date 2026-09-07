@@ -3,228 +3,391 @@
     "target_pest": {
       "db_column": "Target Pest",
       "type": "string",
-      "roles": ["entity"]
+      "roles": ["entity"],
+      "aliases": ["target pest", "pest", "target insect", "host pest"],
+      "mention_aliases": ["target pest", "target insect", "host pest"]
     },
     "pest_order": {
       "db_column": "Pest Order",
-      "type": "string"
+      "type": "string",
+      "aliases": ["pest order", "order"]
     },
     "pest_developmental_stage": {
       "db_column": "Pest Developmental Stage",
       "type": "string",
+      "ai_reader_validation": {
+        "mode": "structured_stage"
+      },
       "enums": [
         "Egg",
         "Larva/Nymph",
         "Pupa",
         "Adult"
-      ]
+      ],
+      "aliases": ["pest developmental stage", "developmental stage", "life stage", "stage"]
     },
     "pest_taxonomy_id": {
       "db_column": "Pest Taxonomy ID",
-      "type": "string"
+      "type": "string",
+      "aliases": ["pest taxonomy id", "taxonomy id"]
     },
     "target_gene": {
       "db_column": "Target Gene",
       "type": "string",
       "required": true,
-      "roles": ["gene"]
+      "roles": ["gene"],
+      "aliases": ["target gene", "gene"],
+      "mention_aliases": ["target gene", "target genes"]
     },
     "gene_type": {
       "db_column": "Gene Type",
       "type": "string",
-      "roles": ["enum"]
+      "roles": ["enum"],
+      "ai_reader_validation": {
+        "mode": "suspended"
+      },
+      "aliases": ["gene type"]
     },
     "gene_function": {
       "db_column": "Gene Function",
       "type": "string",
-      "roles": ["text"]
+      "roles": ["text"],
+      "aliases": ["gene function", "function"]
     },
     "rna_type": {
       "db_column": "RNA Type",
       "type": "string",
+      "ai_reader_validation": {
+        "mode": "closed_enum_with_aliases",
+        "invalid_reason": "unsupported_rna_type",
+        "null_values": ["N/A"],
+        "value_aliases": {
+          "double-stranded RNA": "dsRNA",
+          "small interfering RNA": "siRNA",
+          "hairpin RNA": "hpRNA",
+          "microRNA": "miRNA"
+        }
+      },
       "enums": [
         "dsRNA",
         "siRNA",
         "hpRNA",
         "miRNA"
-      ]
+      ],
+      "aliases": ["rna type", "rna category"]
     },
     "rna_production_method": {
       "db_column": "RNA Production Method",
-      "type": "string"
+      "type": "string",
+      "aliases": ["rna production method", "production method"]
     },
     "rna_sequence": {
       "db_column": "RNA Pesticide sequence",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"],
+      "aliases": ["rna pesticide sequence", "rna sequence", "pesticide sequence"]
     },
     "mrna_sequence": {
       "db_column": "mRNA Sequence",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"],
+      "aliases": ["mrna sequence", "mRNA sequence"]
     },
     "mfe_secondary_structure": {
       "db_column": "MFE Secondary Structure",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"],
+      "aliases": ["mfe secondary structure", "MFE secondary structure"]
     },
     "centroid_secondary_structure": {
       "db_column": "Centroid Secondary Structure",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"],
+      "aliases": ["centroid secondary structure"]
     },
     "rna_length": {
       "db_column": "RNA Length",
-      "type": "integer"
+      "type": "integer",
+      "aliases": ["rna length", "length"]
     },
     "gc_content": {
       "db_column": "GC Content",
-      "type": "string"
+      "type": "string",
+      "aliases": ["gc content", "GC content"]
     },
     "knockdown_efficiency": {
       "db_column": "Knockdown Efficiency",
       "type": "string",
       "roles": ["enum", "effect"],
+      "assistant_semantics": {
+        "domains": ["rnai_outcomes", "molecular_outcome"],
+        "capabilities": ["effect"],
+        "distinction_group": "rnai_effect_level",
+        "default_projection": true
+      },
+      "ai_reader_validation": {
+        "mode": "suspended"
+      },
       "enums": [
         "High",
         "Medium",
         "Low"
-      ]
+      ],
+      "aliases": ["knockdown efficiency", "knockdown"],
+      "mention_aliases": ["knockdown efficiency"]
     },
     "phenotype": {
       "db_column": "Phenotype",
-      "type": "string"
+      "type": "string",
+      "assistant_semantics": {
+        "domains": ["phenotype_label"],
+        "capabilities": ["projection"],
+        "distinction_group": "rnai_effect_level"
+      },
+      "aliases": ["phenotype"],
+      "mention_aliases": []
     },
     "phenotypic_result": {
       "db_column": "Phenotypic Result",
       "type": "string",
-      "roles": ["text", "effect"]
+      "roles": ["text", "effect"],
+      "assistant_semantics": {
+        "domains": ["rnai_outcomes", "organism_outcome"],
+        "capabilities": ["text_search", "effect"],
+        "distinction_group": "rnai_effect_level",
+        "default_projection": true
+      },
+      "aliases": ["phenotypic result", "phenotypic results", "phenotype result"]
     },
     "rnai_efficiency_on_phenotype": {
       "db_column": "RNAi Efficiency on Phenotype",
       "type": "string",
-      "roles": ["enum", "effect"]
+      "ai_reader_validation": {
+        "mode": "suspended"
+      },
+      "enums": [
+        "High",
+        "Medium",
+        "Low",
+        "Ineffective",
+        "N/A"
+      ],
+      "roles": ["enum", "effect"],
+      "assistant_semantics": {
+        "domains": ["rnai_outcomes", "organism_outcome"],
+        "capabilities": ["effect"],
+        "distinction_group": "rnai_effect_level",
+        "default_projection": true
+      },
+      "aliases": ["rnai efficiency on phenotype", "RNAi efficiency on phenotype", "rnai phenotype efficiency"]
     },
     "reference": {
       "db_column": "Reference",
       "type": "string",
-      "roles": ["reference", "text"]
-    },
-    "doi": {
-      "db_column": "DOI",
-      "type": "string",
-      "roles": ["reference"]
+      "roles": ["reference", "text"],
+      "aliases": ["reference", "study", "publication"]
     },
     "notes": {
       "db_column": "Notes",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"],
+      "aliases": ["notes", "note"]
     },
     "experimental_environment": {
       "db_column": "Experimental Environment",
-      "type": "string"
+      "type": "string",
+      "aliases": ["experimental environment", "environment"]
     },
     "duration": {
       "db_column": "Duration",
-      "type": "string"
+      "type": "string",
+      "roles": ["text"],
+      "aliases": ["duration"]
     },
     "relative_mrna_level": {
       "db_column": "Relative mRNA Level",
-      "type": "string"
+      "type": "string",
+      "roles": ["value", "effect"],
+      "assistant_semantics": {
+        "domains": ["rnai_outcomes", "molecular_outcome"],
+        "capabilities": ["text_search", "effect"],
+        "distinction_group": "rnai_effect_level",
+        "default_projection": true
+      },
+      "aliases": ["relative mrna level", "relative mRNA level", "mrna level"]
     }
   },
   "specific_fields": {
     "sigs": {
       "delivery_material": {
         "db_column": "Delivery Material",
-        "type": "string"
+        "type": "string",
+        "aliases": ["delivery material"]
       },
       "feeding_material": {
         "db_column": "Feeding Material",
-        "type": "string"
+        "type": "string",
+        "aliases": ["feeding material"]
       },
       "dosage": {
         "db_column": "Dosage",
-        "type": "string"
+        "type": "string",
+        "roles": ["text"],
+        "assistant_semantics": {
+          "domains": ["exposure"],
+          "capabilities": ["text_search", "projection"],
+          "distinction_group": "experimental_condition"
+        },
+        "aliases": ["dosage", "dose"]
       },
       "accession": {
         "db_column": "Accession",
-        "type": "string"
+        "type": "string",
+        "aliases": ["accession"]
       }
     },
     "higs": {
       "transgenic_plant": {
         "db_column": "Transgenic Plant",
-        "type": "string"
+        "type": "string",
+        "aliases": ["transgenic plant", "plant"]
+      },
+      "plant_taxonomy_id": {
+        "db_column": "Plant Taxonomy ID",
+        "type": "string",
+        "aliases": ["plant taxonomy id"]
       },
       "transformation_method": {
         "db_column": "Transformation Method",
-        "type": "string"
+        "type": "string",
+        "aliases": ["transformation method"]
       },
       "expression_system": {
         "db_column": "Expression System",
-        "type": "string"
+        "type": "string",
+        "aliases": ["expression system"]
       },
       "vector": {
         "db_column": "Vector",
-        "type": "string"
+        "type": "string",
+        "aliases": ["vector"]
       },
       "transgenic_site": {
         "db_column": "Transgenic  Site",
-        "type": "string"
+        "type": "string",
+        "aliases": ["transgenic site"]
       },
       "accession": {
         "db_column": "Accession",
-        "type": "string"
+        "type": "string",
+        "aliases": ["accession"]
       }
     },
     "migs": {
       "microbe": {
         "db_column": "Microbe",
-        "type": "string"
+        "type": "string",
+        "aliases": ["microbe"]
       },
       "microbe_category": {
         "db_column": "Microbe Category",
-        "type": "string"
+        "type": "string",
+        "aliases": ["microbe category"]
+      },
+      "microbe_taxonomy_id": {
+        "db_column": "Microbe Taxonomy ID",
+        "type": "string",
+        "aliases": ["microbe taxonomy id"]
       },
       "vector": {
         "db_column": "Vector",
-        "type": "string"
+        "type": "string",
+        "aliases": ["vector"]
       },
       "yield": {
         "db_column": "Yield",
-        "type": "string"
+        "type": "string",
+        "aliases": ["yield"]
+      },
+      "feeding_material": {
+        "db_column": "Feeding Material",
+        "type": "string",
+        "aliases": ["feeding material"]
+      },
+      "dosage": {
+        "db_column": "Dosage",
+        "type": "string",
+        "aliases": ["dosage", "dose"]
       },
       "application_method": {
         "db_column": "Application Method",
-        "type": "string"
+        "type": "string",
+        "aliases": ["application method"]
       },
       "accession": {
         "db_column": "Accession",
-        "type": "string"
+        "type": "string",
+        "aliases": ["accession"]
       }
     },
     "vigs": {
       "virus": {
         "db_column": "Virus",
-        "type": "string"
+        "type": "string",
+        "aliases": ["virus"]
+      },
+      "virus_taxonomy_id": {
+        "db_column": "Virus Taxonomy ID",
+        "type": "string",
+        "aliases": ["virus taxonomy id"]
       },
       "vector": {
         "db_column": "Vector",
-        "type": "string"
+        "type": "string",
+        "aliases": ["vector"]
       },
       "target_mrna_sequence": {
         "db_column": "Target mRNA Sequence",
-        "type": "string"
+        "type": "string",
+        "roles": ["text"],
+        "aliases": ["target mrna sequence", "target mRNA sequence"]
+      },
+      "feeding_material": {
+        "db_column": "Feeding Material",
+        "type": "string",
+        "aliases": ["feeding material"]
       },
       "application_method": {
         "db_column": "Application Method",
-        "type": "string"
+        "type": "string",
+        "aliases": ["application method"]
       }
     },
     "others": {
+      "delivery_material": {
+        "db_column": "Delivery Material",
+        "type": "string",
+        "aliases": ["delivery material"]
+      },
+      "feeding_material": {
+        "db_column": "Feeding Material",
+        "type": "string",
+        "aliases": ["feeding material"]
+      },
+      "dosage": {
+        "db_column": "Dosage",
+        "type": "string",
+        "aliases": ["dosage", "dose"]
+      },
       "application_method": {
         "db_column": "Application Method",
-        "type": "string"
+        "type": "string",
+        "aliases": ["application method"]
       },
       "accession": {
         "db_column": "Accession",
-        "type": "string"
+        "type": "string",
+        "aliases": ["accession"]
       }
     }
   }

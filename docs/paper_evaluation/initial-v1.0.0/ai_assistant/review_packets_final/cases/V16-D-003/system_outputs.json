@@ -1,0 +1,52 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "No records were found where the notes field contains 'field trial evidence'.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-D-003:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "empty",
+          "tool": "text_field_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 10,
+            "field_concept": "notes",
+            "query": "field trial evidence"
+          },
+          "summary": "text_field_search returned 0 evidence item(s).",
+          "facts": {
+            "rows": [],
+            "row_count": 0
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 13.04
+        }
+      ],
+      "latency_ms": 15725.05
+    },
+    "no_tool": {
+      "answer": "I'm sorry, but I cannot access or search any database, including Notes, to find field trial evidence. I have no tools to perform searches or retrieve records. For conceptual questions about field trials in RNAi, I can offer general scientific knowledge, but I cannot verify or provide specific evidence from any project database.",
+      "latency_ms": 3063
+    }
+  }
+}

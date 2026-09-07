@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-024",
+  "category": "cross_table",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"phenotype_token":"Lethality","denominator_records":4336,"gene_type_assignments":4442,"distribution":{"Metabolism":876,"Cellular function":766,"Cuticle":534,"Transporter":478,"Metamorphosis":454,"Stress response":277,"Immunity":208,"Cellular structure":192,"Digestion":141,"Nervous system":141,"Morphology development":97,"Other":95,"Reproduction":75,"RNAi":57,"Sensory system":26,"Circadian":13,"Sex determination":12}},
+  "record_ids": [],
+  "count": 4336,
+  "ranking": [{"rank":1,"value":"Metabolism","count":876},{"rank":2,"value":"Cellular function","count":766},{"rank":3,"value":"Cuticle","count":534},{"rank":4,"value":"Transporter","count":478},{"rank":5,"value":"Metamorphosis","count":454},{"rank":6,"value":"Stress response","count":277},{"rank":7,"value":"Immunity","count":208},{"rank":8,"value":"Cellular structure","count":192},{"rank":9,"value":"Digestion","count":141},{"rank":9,"value":"Nervous system","count":141},{"rank":11,"value":"Morphology development","count":97},{"rank":12,"value":"Other","count":95},{"rank":13,"value":"Reproduction","count":75},{"rank":14,"value":"RNAi","count":57},{"rank":15,"value":"Sensory system","count":26},{"rank":16,"value":"Circadian","count":13},{"rank":17,"value":"Sex determination","count":12}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Phenotype is token-matched to Lethality; seven N/A Gene Type records remain in the denominator but form no category."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched: 4336 records, 4442 assignments, Metabolism 876."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

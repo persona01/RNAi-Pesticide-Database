@@ -50,7 +50,11 @@
 
           <template v-if="msg.parts?.length">
             <template v-for="(part, pIdx) in msg.parts" :key="pIdx">
-              <div v-if="part.type === 'text'" class="answer-text">{{ part.content }}</div>
+              <MarkdownAnswer
+                v-if="part.type === 'text'"
+                :content="part.content"
+                class="answer-markdown"
+              />
 
               <div v-else-if="part.type === 'sql'" class="assistant-card sql-card">
                 <div class="card-title-row">
@@ -75,17 +79,13 @@
                   <span>{{ part.error }}</span>
                 </div>
 
-                <div v-if="part.data" class="sql-result-table">
-                  <q-table
-                    dense
-                    flat
-                    bordered
-                    :rows="part.data.rows"
-                    :columns="tableColumns(part.data.columns)"
-                    :rows-per-page-options="[5, 10, 20]"
-                    class="text-caption"
-                  />
-                </div>
+                <AssistantResultTable
+                  v-if="part.data"
+                  :columns="part.data.columns"
+                  :rows="part.data.rows"
+                  max-height="320px"
+                  class="sql-result-table"
+                />
               </div>
   
               <div v-else-if="part.type === 'json' && part.intents" class="assistant-card intent-card">
@@ -118,7 +118,11 @@
           />
 
           <template v-else v-for="(part, pIdx) in parseMessageContent(msg.content)" :key="pIdx">
-            <div v-if="part.type === 'text'" class="answer-text">{{ part.content }}</div>
+            <MarkdownAnswer
+              v-if="part.type === 'text'"
+              :content="part.content"
+              class="answer-markdown"
+            />
 
             <div v-else-if="part.type === 'sql'" class="assistant-card sql-card">
               <div class="card-title-row">
@@ -143,17 +147,13 @@
                 <span>{{ part.error }}</span>
               </div>
 
-              <div v-if="part.data" class="sql-result-table">
-                <q-table
-                  dense
-                  flat
-                  bordered
-                  :rows="part.data.rows"
-                  :columns="tableColumns(part.data.columns)"
-                  :rows-per-page-options="[5, 10, 20]"
-                  class="text-caption"
-                />
-              </div>
+              <AssistantResultTable
+                v-if="part.data"
+                :columns="part.data.columns"
+                :rows="part.data.rows"
+                max-height="320px"
+                class="sql-result-table"
+              />
             </div>
 
             <div v-else-if="part.type === 'json' && part.intents" class="assistant-card intent-card">
@@ -270,18 +270,6 @@
             </button>
           </div>
 
-          <div v-if="msg.correctionCandidates?.length" class="clarification-block">
-            <button
-              v-for="candidate in msg.correctionCandidates"
-              :key="candidate.value"
-              type="button"
-              class="clarification-chip"
-              :disabled="loading"
-              @click="$emit('ask-followup', candidate.value)"
-            >
-              {{ candidate.label }}
-            </button>
-          </div>
         </div>
       </article>
     </template>
@@ -318,6 +306,7 @@
 
 <script setup>
 import { computed, ref, nextTick } from 'vue'
+import AssistantResultTable from 'src/components/AIassistant/AssistantResultTable.vue'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import { parseMessageContent } from 'src/components/AIassistant/assistantResponseAdapter.js'
 
@@ -403,14 +392,6 @@ const submitCustom = (label) => {
   customizingGroup.value = null
   customQuery.value = ''
 }
-
-const tableColumns = (columns = []) => columns.map((column) => ({
-  name: column,
-  label: column,
-  field: column,
-  sortable: true,
-  align: 'left',
-}))
 
 const scrollToBottom = () => {
   if (!scrollContainer.value) return
@@ -545,14 +526,6 @@ defineExpose({ scrollToBottom })
   text-transform: uppercase;
 }
 
-.answer-text {
-  color: #111827;
-  font-size: 0.98rem;
-  line-height: 1.78;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 .assistant-error-card,
 .assistant-card {
   border: 1px solid #e4e9e3;
@@ -604,7 +577,10 @@ defineExpose({ scrollToBottom })
 .sql-code-pre {
   margin: 10px 0 0;
   padding: 12px;
-  overflow-x: auto;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   border-radius: 12px;
   background: #f2f4f2;
   color: #111827;

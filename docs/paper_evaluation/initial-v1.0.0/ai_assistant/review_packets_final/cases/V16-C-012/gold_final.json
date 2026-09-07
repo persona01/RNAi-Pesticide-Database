@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-012",
+  "category": "cross_table",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"Plutella xylostella":{"denominator_records":183,"gene_type_assignments":195,"distribution":{"Nervous system":28,"Metabolism":27,"Cuticle":22,"Metamorphosis":21,"Cellular function":18,"Transporter":17,"Immunity":15,"Reproduction":11,"Sensory system":11,"RNAi":9,"Morphology development":7,"Digestion":4,"Circadian":3,"Stress response":2}},"Tuta absoluta":{"denominator_records":60,"gene_type_assignments":60,"distribution":{"Metamorphosis":13,"Transporter":11,"Metabolism":10,"Cuticle":5,"Nervous system":5,"Other":5,"Cellular function":4,"Sensory system":3,"Reproduction":2,"Immunity":1,"Stress response":1}}},
+  "record_ids": [],
+  "count": 243,
+  "ranking": [{"group":"Plutella xylostella","rank":1,"value":"Nervous system","count":28},{"group":"Plutella xylostella","rank":2,"value":"Metabolism","count":27},{"group":"Plutella xylostella","rank":3,"value":"Cuticle","count":22},{"group":"Plutella xylostella","rank":4,"value":"Metamorphosis","count":21},{"group":"Plutella xylostella","rank":5,"value":"Cellular function","count":18},{"group":"Plutella xylostella","rank":6,"value":"Transporter","count":17},{"group":"Plutella xylostella","rank":7,"value":"Immunity","count":15},{"group":"Plutella xylostella","rank":8,"value":"Reproduction","count":11},{"group":"Plutella xylostella","rank":8,"value":"Sensory system","count":11},{"group":"Plutella xylostella","rank":10,"value":"RNAi","count":9},{"group":"Plutella xylostella","rank":11,"value":"Morphology development","count":7},{"group":"Plutella xylostella","rank":12,"value":"Digestion","count":4},{"group":"Plutella xylostella","rank":13,"value":"Circadian","count":3},{"group":"Plutella xylostella","rank":14,"value":"Stress response","count":2},{"group":"Tuta absoluta","rank":1,"value":"Metamorphosis","count":13},{"group":"Tuta absoluta","rank":2,"value":"Transporter","count":11},{"group":"Tuta absoluta","rank":3,"value":"Metabolism","count":10},{"group":"Tuta absoluta","rank":4,"value":"Cuticle","count":5},{"group":"Tuta absoluta","rank":4,"value":"Nervous system","count":5},{"group":"Tuta absoluta","rank":4,"value":"Other","count":5},{"group":"Tuta absoluta","rank":7,"value":"Cellular function","count":4},{"group":"Tuta absoluta","rank":8,"value":"Sensory system","count":3},{"group":"Tuta absoluta","rank":9,"value":"Reproduction","count":2},{"group":"Tuta absoluta","rank":10,"value":"Immunity","count":1},{"group":"Tuta absoluta","rank":10,"value":"Stress response","count":1}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Species denominators are separate; controlled Gene Type multi-labels count once per category."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched: Plutella 183 records/195 assignments; Tuta 60/60."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

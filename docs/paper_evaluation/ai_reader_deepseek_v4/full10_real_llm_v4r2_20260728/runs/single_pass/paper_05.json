@@ -1,0 +1,2018 @@
+{
+  "schema_version": "ai-reader-deepseek-v4-benchmark-run-v1",
+  "paper_index": 5,
+  "paper": {
+    "doi": "10.1111/pbi.14321",
+    "label": "mismatch-corrected plant dsRNA against two insect pests"
+  },
+  "variant": "single_pass",
+  "pdf_path": "test\\AI_reader_test\\5.pdf",
+  "pdf_sha256": "513d960bac8320e74c64757907e7e37fcd22bd092db14575d844f302753b783c",
+  "model_id": "deepseek-v4-flash",
+  "git_commit": "6b078ebb3f8804dc880f93cfebfacbd166b988ca",
+  "started_at": "2026-07-28T14:14:07.555406+00:00",
+  "status": "success",
+  "public_result": {
+    "schema_version": "ai-reader-result-v4",
+    "pipeline_version": "ai-reader-pipeline-v4",
+    "prompt_version": "ai-reader-v4.0.0",
+    "policy_version": "ai-reader-policy-v4",
+    "document": {
+      "sha256": "513d960bac8320e74c64757907e7e37fcd22bd092db14575d844f302753b783c",
+      "source_file": "5.pdf"
+    },
+    "classification": {
+      "is_irrelevant": false,
+      "primary_category": "sigs",
+      "categories": [
+        "sigs",
+        "higs"
+      ],
+      "reasoning": "Database records extracted from the covered article body."
+    },
+    "display_columns": [
+      "Target Pest",
+      "Pest Order",
+      "Pest Developmental Stage",
+      "Target Gene",
+      "Gene Function",
+      "RNA Type",
+      "RNA Production Method",
+      "RNA Length",
+      "Phenotype",
+      "Phenotypic Result",
+      "Reference",
+      "Experimental Environment",
+      "Duration",
+      "Relative mRNA Level",
+      "Feeding Material",
+      "Category",
+      "Transgenic Plant",
+      "Transformation Method",
+      "Expression System",
+      "Vector",
+      "Transgenic  Site",
+      "Notes"
+    ],
+    "display_records": [
+      {
+        "projection_id": "projection_79dd2e252a347ad629e8",
+        "entry_id": "entry_0ce8d9e4a8b7e6370505",
+        "evidence_variant_id": "variant_38eb3b32da60703e5afe",
+        "category": "sigs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "in vitro transcription",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival",
+          "Phenotypic Result": "significantly higher mortality compared to dsGFP control",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "laboratory",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Feeding Material": "artificial diet",
+          "Category": "sigs"
+        }
+      },
+      {
+        "projection_id": "projection_5b2ca599a225f9210153",
+        "entry_id": "entry_8a2bb28dd980b75eb399",
+        "evidence_variant_id": "variant_6a6c599200cba4f38307",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "BtACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "pHW25-based",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_010bd5d2aa947977d214",
+        "entry_id": "entry_6c3b900b8d5dd00e8b54",
+        "evidence_variant_id": "variant_391848ec360105769ce6",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_d251ec8654287a7ab046",
+        "entry_id": "entry_633f7e8a4b5b6a773ebe",
+        "evidence_variant_id": "variant_bbc41fa9338c1c630b79",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuMpACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_f2a3e35965750034c6cd",
+        "entry_id": "entry_614e7c88d0b13f90094f",
+        "evidence_variant_id": "variant_794d48b3238b9f80ec25",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_18f96d04326f396fabba",
+        "entry_id": "entry_cd5f19b8a3de7180797d",
+        "evidence_variant_id": "variant_5496b1337703d38bf432",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "BtACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "pHW25-based",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_21ee931a44a103331b8c",
+        "entry_id": "entry_201962cc46524476da36",
+        "evidence_variant_id": "variant_39ee0e4881d3c1106e34",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_5422a6f86349102e9f92",
+        "entry_id": "entry_9fbcf60e9756bedade4e",
+        "evidence_variant_id": "variant_04984f7b0d52d4affbd4",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuMpACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_ffabf0ddf717f3e9be72",
+        "entry_id": "entry_3c50b2282099a4d18161",
+        "evidence_variant_id": "variant_3913b5e2a14b542e1a93",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      }
+    ],
+    "summary": {
+      "entry_count": 9,
+      "evidence_variant_count": 9,
+      "projection_count": 9,
+      "quarantined_record_count": 0,
+      "eligibility_uncertain_count": 0,
+      "needs_review_count": 9,
+      "review_required": true
+    }
+  },
+  "internal_result": {
+    "schema_version": "ai-reader-entry-evidence-v4",
+    "pipeline_version": "ai-reader-pipeline-v4",
+    "prompt_version": "ai-reader-v4.0.0",
+    "policy_version": "ai-reader-policy-v4",
+    "document_id": "sha256:513d960bac8320e74c64757907e7e37fcd22bd092db14575d844f302753b783c",
+    "entries": [
+      {
+        "entry_id": "entry_0ce8d9e4a8b7e6370505",
+        "target_genes": [
+          "MpACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "sigs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_8a2bb28dd980b75eb399",
+        "target_genes": [
+          "BtACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_6c3b900b8d5dd00e8b54",
+        "target_genes": [
+          "iACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_633f7e8a4b5b6a773ebe",
+        "target_genes": [
+          "MpACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_614e7c88d0b13f90094f",
+        "target_genes": [
+          "iACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_cd5f19b8a3de7180797d",
+        "target_genes": [
+          "BtACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_201962cc46524476da36",
+        "target_genes": [
+          "iACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_9fbcf60e9756bedade4e",
+        "target_genes": [
+          "MpACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_3c50b2282099a4d18161",
+        "target_genes": [
+          "iACT"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "higs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      }
+    ],
+    "evidence_variants": [
+      {
+        "evidence_variant_id": "variant_38eb3b32da60703e5afe",
+        "entry_id": "entry_0ce8d9e4a8b7e6370505",
+        "candidate_id": "w001-r001",
+        "category": "sigs",
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "in vitro transcription",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival",
+          "Phenotypic Result": "significantly higher mortality compared to dsGFP control",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "laboratory",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Feeding Material": "artificial diet",
+          "Category": "sigs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "MpACT"
+          ],
+          "measured_genes": [
+            "MpACT"
+          ],
+          "source_quote": "mortality rate of M. persicae feeding with dsMpACT was significantly higher than that with dsGFP",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_6a6c599200cba4f38307",
+        "entry_id": "entry_8a2bb28dd980b75eb399",
+        "candidate_id": "w001-r002",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "BtACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "pHW25-based",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "BtACT"
+          ],
+          "measured_genes": [
+            "BtACT"
+          ],
+          "source_quote": "feeding B. tabaci with the transgenic lines Nt-hpBtACT#9 induced significantly higher mortality compared with wild-type plant",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_391848ec360105769ce6",
+        "entry_id": "entry_6c3b900b8d5dd00e8b54",
+        "candidate_id": "w001-r003",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "iACT"
+          ],
+          "measured_genes": [
+            "BtACT"
+          ],
+          "source_quote": "feeding B. tabaci with the transgenic lines Nt-hpiACT#12 induced significantly higher mortality compared with wild-type plant",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_bbc41fa9338c1c630b79",
+        "entry_id": "entry_633f7e8a4b5b6a773ebe",
+        "candidate_id": "w001-r004",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuMpACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "MpACT"
+          ],
+          "measured_genes": [
+            "MpACT"
+          ],
+          "source_quote": "the transgenic lines Nt-hpMpACT#1 was significantly more resistant to M. persicae than the wild-type",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_794d48b3238b9f80ec25",
+        "entry_id": "entry_614e7c88d0b13f90094f",
+        "candidate_id": "w001-r005",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "iACT"
+          ],
+          "measured_genes": [
+            "MpACT"
+          ],
+          "source_quote": "the transgenic lines Nt-hpiACT#12 was significantly more resistant to M. persicae than the wild-type",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_5496b1337703d38bf432",
+        "entry_id": "entry_cd5f19b8a3de7180797d",
+        "candidate_id": "w001-r006",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "BtACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "pHW25-based",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "BtACT"
+          ],
+          "measured_genes": [
+            "BtACT"
+          ],
+          "source_quote": "survival rates of B. tabaci on the transgenic lines Nt-hpBtACT#9 were significantly reduced in simultaneous feeding",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_39ee0e4881d3c1106e34",
+        "entry_id": "entry_201962cc46524476da36",
+        "candidate_id": "w001-r007",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "iACT"
+          ],
+          "measured_genes": [
+            "BtACT"
+          ],
+          "source_quote": "survival rates of B. tabaci on the transgenic lines Nt-hpiACT#12 were significantly reduced in simultaneous feeding",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_04984f7b0d52d4affbd4",
+        "entry_id": "entry_9fbcf60e9756bedade4e",
+        "candidate_id": "w001-r008",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuMpACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "MpACT"
+          ],
+          "measured_genes": [
+            "MpACT"
+          ],
+          "source_quote": "survival rates of M. persicae on the transgenic lines Nt-hpMpACT#1 were significantly reduced in simultaneous feeding",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_3913b5e2a14b542e1a93",
+        "entry_id": "entry_3c50b2282099a4d18161",
+        "candidate_id": "w001-r009",
+        "category": "higs",
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "iACT"
+          ],
+          "measured_genes": [
+            "MpACT"
+          ],
+          "source_quote": "survival rates of M. persicae on the transgenic lines Nt-hpiACT#12 were significantly reduced in simultaneous feeding",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      }
+    ],
+    "quarantined_candidates": [],
+    "gate_decisions": [
+      {
+        "record_index": 0,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 0,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 0,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 1,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 1,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 1,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 2,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 2,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 2,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 3,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 3,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 3,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 4,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 4,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 4,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 5,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 5,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 5,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 6,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 6,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 6,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 7,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 7,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 7,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 8,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 8,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 8,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      }
+    ],
+    "db_projections": [
+      {
+        "projection_id": "projection_79dd2e252a347ad629e8",
+        "entry_id": "entry_0ce8d9e4a8b7e6370505",
+        "evidence_variant_id": "variant_38eb3b32da60703e5afe",
+        "category": "sigs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "in vitro transcription",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival",
+          "Phenotypic Result": "significantly higher mortality compared to dsGFP control",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "laboratory",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Feeding Material": "artificial diet",
+          "Category": "sigs"
+        }
+      },
+      {
+        "projection_id": "projection_5b2ca599a225f9210153",
+        "entry_id": "entry_8a2bb28dd980b75eb399",
+        "evidence_variant_id": "variant_6a6c599200cba4f38307",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "BtACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "pHW25-based",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_010bd5d2aa947977d214",
+        "entry_id": "entry_6c3b900b8d5dd00e8b54",
+        "evidence_variant_id": "variant_391848ec360105769ce6",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_d251ec8654287a7ab046",
+        "entry_id": "entry_633f7e8a4b5b6a773ebe",
+        "evidence_variant_id": "variant_bbc41fa9338c1c630b79",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuMpACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_f2a3e35965750034c6cd",
+        "entry_id": "entry_614e7c88d0b13f90094f",
+        "evidence_variant_id": "variant_794d48b3238b9f80ec25",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_18f96d04326f396fabba",
+        "entry_id": "entry_cd5f19b8a3de7180797d",
+        "evidence_variant_id": "variant_5496b1337703d38bf432",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "BtACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "pHW25-based",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_21ee931a44a103331b8c",
+        "entry_id": "entry_201962cc46524476da36",
+        "evidence_variant_id": "variant_39ee0e4881d3c1106e34",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Bemisia tabaci",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Adult",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly suppressed",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_5422a6f86349102e9f92",
+        "entry_id": "entry_9fbcf60e9756bedade4e",
+        "evidence_variant_id": "variant_04984f7b0d52d4affbd4",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "MpACT",
+          "Gene Function": "beta-Actin",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuMpACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      },
+      {
+        "projection_id": "projection_ffabf0ddf717f3e9be72",
+        "entry_id": "entry_3c50b2282099a4d18161",
+        "evidence_variant_id": "variant_3913b5e2a14b542e1a93",
+        "category": "higs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Myzus persicae",
+          "Pest Order": "Hemiptera",
+          "Pest Developmental Stage": "Larva/Nymph",
+          "Target Gene": "iACT",
+          "Gene Function": "designed to target both BtACT and MpACT",
+          "RNA Type": "hpRNA",
+          "RNA Production Method": "in planta",
+          "RNA Length": "190",
+          "Phenotype": "reduced survival and fecundity",
+          "Phenotypic Result": "significantly higher mortality and reduced progeny compared to wild-type under co-infestation",
+          "Reference": "Control of two insect pests by expression of a mismatch corrected double-stranded RNA in plants",
+          "Notes": "simultaneous feeding with B. tabaci and M. persicae",
+          "Experimental Environment": "greenhouse",
+          "Duration": "10 days",
+          "Relative mRNA Level": "significantly downregulated",
+          "Transgenic Plant": "Nicotiana tabacum",
+          "Transformation Method": "Agrobacterium-mediated",
+          "Expression System": "nuclear genome",
+          "Vector": "p-nuiACT",
+          "Transgenic  Site": "nuclear",
+          "Category": "higs"
+        }
+      }
+    ],
+    "diagnostics": {
+      "extraction": {
+        "extraction_strategy": "full-coverage-token-windows-v1",
+        "windows": [
+          {
+            "response_shape": "object:reason,records,status",
+            "initial_response_shape": "object:reason,records,status",
+            "repair_attempted": false,
+            "status": "success",
+            "candidate_count": 9,
+            "schema_error": null,
+            "reason": "",
+            "request_label": "AI_article_search:extract:1/1",
+            "source_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "estimated_tokens": 11200,
+            "source_spans": [
+              {
+                "page_num": 1,
+                "source_char_start": 0,
+                "source_char_end": 6272
+              },
+              {
+                "page_num": 2,
+                "source_char_start": 0,
+                "source_char_end": 554
+              },
+              {
+                "page_num": 3,
+                "source_char_start": 0,
+                "source_char_end": 7035
+              },
+              {
+                "page_num": 4,
+                "source_char_start": 0,
+                "source_char_end": 1329
+              },
+              {
+                "page_num": 5,
+                "source_char_start": 0,
+                "source_char_end": 7229
+              },
+              {
+                "page_num": 6,
+                "source_char_start": 0,
+                "source_char_end": 2265
+              },
+              {
+                "page_num": 7,
+                "source_char_start": 0,
+                "source_char_end": 7603
+              },
+              {
+                "page_num": 8,
+                "source_char_start": 0,
+                "source_char_end": 554
+              },
+              {
+                "page_num": 9,
+                "source_char_start": 0,
+                "source_char_end": 607
+              }
+            ],
+            "overlap_source_spans": []
+          }
+        ],
+        "excluded_sections": [
+          {
+            "page_num": 9,
+            "reason": "acknowledgements",
+            "excluded_text": "Acknowledgements\nThis research was funded by grants from the National Key R&D\nProgram of China (2023YFC2607000) and the National Natural\nScience Foundation of China (32272634, 32271912, 32102297).\nCompeting interest statement\nThe authors declare no conﬂict of interest.",
+            "source_char_start": 257,
+            "source_char_end": 527
+          },
+          {
+            "page_num": 9,
+            "reason": "references",
+            "excluded_text": "References\nBachman, P.M., Bolognesi, R., Moar, W.J., Mueller, G.M., Paradise, M.S.,\nRamaseshadri, P., Tan, J. et al. (2013) Characterization of the spectrum of\ninsecticidal activity of a double-stranded RNA with targeted activity against\nWestern Corn Rootworm (Diabrotica virgifera virgifera LeConte). Transgenic\nRes. 22, 1207–1222.\nBhatia, V., Uniyal, P.L. and Bhattacharya, R. (2011) Aphid resistance in Brassica\ncrops: challenges, biotechnological progress and emerging possibilities.\nBiotechnol. Adv. 29, 879–888.\nChacko, M.J. (1991) Aphids: their biology, natural enemies and control. Int. J.\nTrop. Insect. Sci. 12, 493–495.\nChougule, N.P. and Bonning, B.C. (2012) Toxins for transgenic resistance to\nhemipteran pests. Toxins, 4, 405–429.\nColvin, J., Omongo, C.A., Govindappa, M.R., Stevenson, P.C., Maruthi, M.N.,\nGibson, G., Seal, S.E. et al. (2006) Host-plant viral infection effects on\narthropod-vector\npopulation\ngrowth,\ndevelopment\nand\nbehaviour:\nmanagement and epidemiological implications. Adv. Virus Res. 67, 419–452.\nCooper, A.M.W., Silver, K., Zhang, J.Z., Park, Y. and Zhu, K.Y. (2019) Molecular\nmechanisms inﬂuencing efﬁciency of RNA interference in insects. Pest\nManag. Sci. 75, 18–28.\nDong, Y., Wu, M.T., Zhang, Q., Fu, J.Q., Loiacono, F.V., Yang, Y., Wang, Z.C.\net al. (2022) Control of a sap-sucking insect pest by plastid-mediated RNA\ninterference. Mol. Plant, 15, 1176–1191.\nDong, Y., Yang, Y., Wang, Z.C., Wu, M.T., Fu, J.Q., Guo, J.Y., Chang, L. et al.\n(2020) Inaccessibility to double-stranded RNAs in plastids restricts RNA\ninterference in Bemisia tabaci (whiteﬂy). Pest Manag. Sci. 76, 3168–3176.\nDouglas, A.E. (2018) Strategies for enhanced crop resistance to insect pests.\nAnnu. Rev. Plant Biol. 69, 637–660.\nFigure 4 Feeding assays of coinfection with both B. tabaci and M. persicae on wild-type and transgenic tobacco plants. Survival rates of B. tabaci (a) and\nM. persicae (b) on wild-type and transgenic tobacco plants. Signiﬁcance analysis of survival curves was shown using the Kaplan–Meier method (log-rank\ntest). Relative expression levels of the ACT gene in B. tabaci (c) and M. persicae (d) fed on wild-type and transgenic tobacco plants at day 10, respectively\ndetermined by qRT-PCR. The data represent means \u0004 SD (n = 3). The number of nymphs from B. tabaci (e) and M. persicae (f) developed on wild-type and\nnuclear transgenic plants. The data represent means \u0004 SD (n = 5). Signiﬁcant differences to the wild-type control were evaluated by t-test, P < 0.05.\nFigure 5 Schematic model of the control mechanism of transgenic plants against two kinds of pests. In transgenic plants, dsRNA is processed to siRNA by\nthe plant’s own RNAi mechanism. dsRNAs are expressed in the nucleus and processed into siRNAs in the cytoplasm of the plant and transferred to sieve\ntubes. Whiteﬂies and aphids suck plant sap and inhale dsRNAs and siRNAs from sieve tubes and companion cells, triggering the RNAi effect. Expression of a\nwell-designed dsRNA will expand the insecticidal spectrum of host plant-mediated gene silencing.\nª 2024 The Authors. Plant Biotechnology Journal published by Society for Experimental Biology and The Association of Applied Biologists and John Wiley & Sons Ltd., 22, 2010–2019\nYi Dong et al.\n2018\n14677652, 2024, 7, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/pbi.14321, Wiley Online Library on [16/06/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License",
+            "source_char_start": 878,
+            "source_char_end": 4451
+          },
+          {
+            "page_num": 10,
+            "reason": "references",
+            "excluded_text": "Faria, C.A., Wackers, F.L., Pritchard, J., Barrett, D.A. and Turlings, T.C. (2007)\nHigh susceptibility of Bt maize to aphids enhances the performance of\nparasitoids of Lepidopteran pests. PLoS One, 2, e600.\nFire, A., Xu, S.Q., Montgomery, M.K., Kostas, S.A., Driver, S.E. and Mello, C.C.\n(1998) Potent and speciﬁc genetic interference by double-stranded RNA in\nCaenorhabditis elegans. Nature, 391, 806–811.\nFraser, A.G., Kamath, R.S., Zipperlen, P., Martinez-Campos, M., Sohrmann, M.\nand\nAhringer,\nJ.\n(2000)\nFunctional\ngenomic\nanalysis\nof\nC. elegans\nchromosome I by systematic RNA interference. Nature, 408, 325–330.\nFu, J.Q., Xu, W.B., Huang, W., Wang, B.P., Li, S.C., Zhang, J. and Chang, L.\n(2021) Importation of taxadiene synthase into chloroplast improves taxadiene\nproduction in tobacco. Planta, 253, 107.\nHaller, S., Widmer, F., Siegfried, B.D., Zhuo, X.G. and Romeis, J. (2019)\nResponses of two ladybird beetle species (Coleoptera: Coccinellidae) to\ndietary RNAi. Pest Manag. Sci. 75, 2652–2662.\nHe, W.W., Xu, W.B., Xu, L.T., Fu, K.Y., Guo, W.C., Bock, R. and Zhang, J.\n(2020) Length-dependent accumulation of double-stranded RNAs in plastids\naffects RNA interference efﬁciency in the Colorado potato beetle. J. Exp. Bot.\n71, 2670–2677.\nKaplan, I. and Denno, R.F. (2007) Interspeciﬁc interactions in phytophagous\ninsects revisited: a quantitative assessment of competition theory. Ecol. Lett.\n10, 977–994.\nKolliopoulou, A. and Swevers, L. (2014) Recent progress in RNAi research in\nLepidoptera:\nintracellular\nmachinery,\nantiviral\nimmune\nresponse\nand\nprospects for insect pest control. Curr. Opin. Insect Sci. 6, 28–34.\nLivak, K.J. and Schmittgen, T.D. (2001) Analysis of relative gene expression data\nusing real-time quantitative PCR and the 2\u0003ΔΔCT method. Methods, 25, 402–\n408.\nLopez-Isasmendi, G., Alvarez, A.E., Petroselli, G., Erra-Balsells, R. and Audisio,\nM.C. (2019) Aphicidal activity of Bacillus amyloliquefaciens strains in the\npeach-potato aphid (Myzus persicae). Microbiol. Res. 226, 41–47.\nMaktura, G.C., Paranhos, B.J. and Marques-Souza, H. (2021) RNAi in fruit ﬂies\n(Diptera: Tephritidae): successes and challenges. J. Appl. Entomol. 145, 740–\n756.\nMurashige, T. and Skoog, F. (1962) A revised medium for rapid growth and Bio\nassays with tobacco tissue cultures. Physiol. Plant. 15, 473–497.\nNg, J.C.K. and Perry, K.L. (2004) Transmission of plant viruses by aphid vectors.\nMol. Plant Pathol. 5, 505–511.\nNitnavare, R.B., Bhattacharya, J., Singh, S., Kour, A., Hawkesford, M.J. and\nArora, N. (2021) Next generation dsRNA-based insect control: success so far\nand challenges. Front. Plant Sci. 12, 673576.\nOliveira, M.R.V., Henneberry, T.J. and Anderson, P. (2001) History, current\nstatus, and collaborative research projects for Bemisia tabaci. Crop Prot. 20,\n709–723.\nPalli, S.R. (2014) RNA interference in Colorado potato beetle: steps toward\ndevelopment of dsRNA as a commercial insecticide. Curr. Opin. Insect Sci. 6,\n1–8.\nPolston, J.E. and Capobianco, H. (2013) Transmitting plant viruses using\nwhiteﬂies. J. Vis. Exp. 81, e4332.\nPowell, G., Tosh, C.R. and Hardie, J. (2006) Host plant selection by aphids:\nbehavioral, evolutionary, and applied perspectives. Annu. Rev. Entomol. 51,\n309–330.\nRen, B., Cao, J., He, Y., Yang, S. and Zhang, J. (2021) Assessment on effects of\ntransplastomic potato plants expressing Colorado potato beetle β-Actin\ndouble-stranded RNAs for three non-target pests. Pestic. Biochem. Physiol.\n178, 104909.\nRispe, C., Kutsukake, M., Doublet, V., Hudaverdian, S., Legeai, F., Simon, J.C.,\nTagu, D. et al. (2007) Large gene family Expansion and variable selective\npressures for Cathepsin B in aphids. Mol. Biol. Evol. 25, 5–17.\nSavary, S., Willocquet, L., Pethybridge, S.J., Esker, P., McRoberts, N. and Nelson,\nA. (2019) The global burden of pathogens and pests on major food crops.\nNat. Ecol. Evol. 3, 430–439.\nSelvaraj, K., Chander, S. and Sujithra, M. (2012) Determination of multiple-\nspecies economic injury levels for rice insect pests. Crop Prot. 32, 150–\n160.\nShi, X.Q., Guo, W.C., Wan, P.J., Zhou, L.T., Ren, X.L., Ahmat, T., Fu, K.Y. et al.\n(2013)\nValidation\nof\nreference\ngenes\nfor\nexpression\nanalysis\nby\nquantitative real-time PCR in Leptinotarsa decemlineata (Say). BMC. Res.\nNotes, 6, 93.\nSingh, S., Gupta, M., Pandher, S., Kaur, G., Goel, N. and Rathore, P. (2019) Using\nde novo transcriptome assembly and analysis to study RNAi in Phenacoccus\nsolenopsis Tinsley (Hemiptera: Pseudococcidae). Sci. Rep. 9, 13710.\nSong, P., Cai, C., Skokut, M., Kosegi, B. and Petolino, J. (2002) Quantitative\nreal-time PCR as a screening tool for estimating transgene copy number in\nWHISKERS™-derived transgenic maize. Plant Cell Rep. 20, 948–954.\nStaley, J.T., Stafford, D.B., Green, E.R., Leather, S.R., Rossiter, J.T., Poppy,\nG.M. and Wright, D.J. (2011) Plant nutrient supply determines competition\nbetween phytophagous insects. Proc. R. Soc. B Biol. Sci. 278, 718–724.\nTang, Q.L., Ma, K.S., Hou, Y.M. and Gao, X.W. (2017) Monitoring insecticide\nresistance and diagnostics of resistance mechanisms in the green peach\naphid, Myzus persicae (Sulzer) (Hemiptera: Aphididae) in China. Pestic.\nBiochem. Physiol. 143, 39–47.\nTaquet, A., Delatte, H., Barres, B., Simiand, C., Grondin, M. and Jourdan-\nPineau, H. (2020) Insecticide resistance and ﬁtness cost in Bemisia tabaci\n(Hemiptera: Aleyrodidae) invasive and resident species in La Reunion Island.\nPest Manag. Sci. 76, 1235–1244.\nWillow, J., Cook, S.M., Veromann, E. and Smagghe, G. (2022) Uniting RNAi\ntechnology and conservation biocontrol to promote global food security and\nagrobiodiversity. Front. Bioeng. Biotechnol. 10, 871651.\nWilson, R.C. and Doudna, J.A. (2013) Molecular mechanisms of RNA\ninterference. Annu. Rev. Biophys. 42, 217–239.\nWu, M.T., Dong, Y., Zhang, Q., Li, S.C., Chang, L., Loiacono, F.V., Ruf, S. et al.\n(2022) Efﬁcient control of western ﬂower thrips by plastid-mediated RNA\ninterference. Proc. Natl Acad. Sci. USA, 119, e2120081119.\nWu, M.T., Zhang, Q., Dong, Y., Wang, Z.C., Zhan, W.Q., Ke, Z.B., Li, S.C. et al.\n(2023) Transplastomic tomatoes expressing double-stranded RNA against a\nconserved gene are efﬁciently protected from multiple spider mites. New\nPhytol. 237, 1363–1373.\nXu, W., Zhang, M., Li, Y., He, W., Li, S. and Zhang, J. (2023) Complete\nprotection from Henosepilachna vigintioctopunctata by expressing long\ndouble-stranded RNAs in potato plastids. J. Integr. Plant Biol. 65, 1003–1011.\nZhang, J., Khan, S.A., Hasse, C., Ruf, S., Heckel, D.G. and Bock, R. (2015) Full\ncrop protection from an insect pest by expression of long double-stranded\nRNAs in plastids. Science, 347, 991–994.\nZhang, Q., Zhan, W.Q., Li, C., Chang, L., Dong, Y. and Zhang, J. (2023) Host-\ninduced silencing of MpPar6 confers Myzus persicae resistance in transgenic\nrape plants. J. Integr. Agric. 23, 187–194.\nZhang, S.Z., Huang, H., Shan, H.W., Zhang, F., Wan, F.H. and Liu, T.X. (2013)\nDefense against Pieris rapae in cabbage plants induced by Bemisia tabaci\nbiotype B. Entomol. Exp. Appl. 147, 293–300.\nSupporting information\nAdditional supporting information may be found online in the\nSupporting Information section at the end of the article.\nFigure S1 Identiﬁcation of transgenecopy number and homozy-\ngous state of transgenic lines for bioassay.\nFigure S2 Phenotypes of transgenic tobacco lines grown for\n7 weeks in soil.\nTable S1 List of oligonucleotides used in this study.\nTable S2 Sequence alignment analysis of β-actinmRNA in other\ninsects and iACT.\nª 2024 The Authors. Plant Biotechnology Journal published by Society for Experimental Biology and The Association of Applied Biologists and John Wiley & Sons Ltd., 22, 2010–2019\nSingle mismatch corrected dsRNA control two pests 2019\n14677652, 2024, 7, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/pbi.14321, Wiley Online Library on [16/06/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License",
+            "source_char_start": 0,
+            "source_char_end": 8031
+          }
+        ],
+        "recovery": null,
+        "recovery_attempted": false,
+        "window_candidate_count": 9,
+        "total_candidate_count": 9,
+        "eligibility": {
+          "mode": "frozen",
+          "input_count": 9,
+          "accepted_count": 0,
+          "rejected_count": 0,
+          "uncertain_count": 0,
+          "published_without_judge_count": 9,
+          "rejected": [],
+          "uncertain": [],
+          "windows": []
+        },
+        "fields": {
+          "rejected_count": 0,
+          "rejections": []
+        },
+        "records": {
+          "quarantined_count": 0,
+          "quarantined": []
+        },
+        "gate": {
+          "hard_count": 0,
+          "soft_count": 18,
+          "allow_count": 9,
+          "decisions": [
+            {
+              "record_index": 0,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 0,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 0,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 1,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 1,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 1,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 2,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 2,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 2,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 3,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 3,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 3,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 4,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 4,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 4,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 5,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 5,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 5,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 6,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 6,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 6,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 7,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 7,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 7,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 8,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 8,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 8,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            }
+          ]
+        },
+        "terminal_reason": "success",
+        "stage_counts": {
+          "entries": 9,
+          "evidence_variants": 9,
+          "projections": 9,
+          "quarantined_records": 0
+        }
+      }
+    }
+  },
+  "prompt_version": "ai-reader-v4.0.0",
+  "pipeline_version": "ai-reader-pipeline-v4",
+  "curation_policy_version": null,
+  "ended_at": "2026-07-28T14:15:12.709782+00:00",
+  "elapsed_seconds": 65.154
+}

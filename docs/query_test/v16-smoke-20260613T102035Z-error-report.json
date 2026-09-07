@@ -1,0 +1,65 @@
+{
+  "run_id": "v16-smoke-20260613T102035Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260613T102035Z",
+      "case_id": "V16-6-M-003",
+      "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+      "failed_stage": "acceptance",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "route": "clarification",
+        "answer": "What do you mean by 'delivery materials seem to matter'? Should we retrieve records where delivery material is not null, where it is a specific type, or where it influences an outcome?",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": false,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.08
+        }
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-003",
+        "group": "mixed",
+        "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {
+        "route_ms": 0.08
+      },
+      "error_category": "test_expectation_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "acceptance output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw acceptance output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": null
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

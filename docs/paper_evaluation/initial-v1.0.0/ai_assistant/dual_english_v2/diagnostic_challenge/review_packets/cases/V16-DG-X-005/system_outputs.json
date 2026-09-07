@@ -1,0 +1,170 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-X-005",
+      "run_key": "V16-DG-X-005",
+      "group": "diagnostic cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+          "terminal": "correction",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 14416.28
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "32e17274-ab00-4d01-ae94-cfca2432ac5c",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "failure": {
+                "stage": "planner",
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "message": "LLM gateway failed.",
+                "pipeline": "evidence_v16",
+                "round": 0,
+                "compiled_tool_calls": [],
+                "gate_results": [],
+                "evidence_ids": [],
+                "known_evidence_ids": [],
+                "judge_accepted_ids": [],
+                "task_ids": [],
+                "round_trace": [],
+                "raw_output_sanitized": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                },
+                "raw_output": {
+                  "purpose": "planner",
+                  "status_code": 0,
+                  "attempts": 3
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+                "preserved_intent": "Keep the user's original database question.",
+                "changed_requirement": "Remove the part that caused the workflow contract failure.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "V16_LLM_PROVIDER_FAILURE",
+                "stage": "planner",
+                "message": "LLM gateway failed.",
+                "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 14416.34
+      },
+      "event_count": 14,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "32e17274-ab00-4d01-ae94-cfca2432ac5c",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "failure": {
+            "stage": "planner",
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "message": "LLM gateway failed.",
+            "pipeline": "evidence_v16",
+            "round": 0,
+            "compiled_tool_calls": [],
+            "gate_results": [],
+            "evidence_ids": [],
+            "known_evidence_ids": [],
+            "judge_accepted_ids": [],
+            "task_ids": [],
+            "round_trace": [],
+            "raw_output_sanitized": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            },
+            "raw_output": {
+              "purpose": "planner",
+              "status_code": 0,
+              "attempts": 3
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+            "preserved_intent": "Keep the user's original database question.",
+            "changed_requirement": "Remove the part that caused the workflow contract failure.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "V16_LLM_PROVIDER_FAILURE",
+            "stage": "planner",
+            "message": "LLM gateway failed.",
+            "repair_hint": "Ask a narrower evidence question that the V16 planner can execute."
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-X-005",
+      "category": "cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "answer": "I cannot access or verify record counts for *Plutella xylostella* in SIGS (Spray-Induced Gene Silencing) versus HIGS (Host-Induced Gene Silencing) from the project database. I also cannot perform any species normalization, as that would require specific database queries and computations I do not have the ability to run.\n\nIf you provide the actual normalized counts or a conceptual question about the meaning of these silencing approaches, I can help with general scientific knowledge. But for this specific comparison of record numbers, I must state my limitation.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 3663,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

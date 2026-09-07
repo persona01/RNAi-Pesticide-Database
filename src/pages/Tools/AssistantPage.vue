@@ -21,16 +21,23 @@
               />
 
               <div class="hero-suggestions" aria-label="Suggested questions">
-                <button
-                  v-for="item in suggestedQuestions"
-                  :key="item"
-                  type="button"
-                  class="hero-suggestion-chip"
-                  @click="useSuggestion(item)"
+                <div
+                  v-for="(row, rowIndex) in heroSuggestedQuestionRows"
+                  :key="rowIndex"
+                  class="hero-suggestion-row"
                 >
-                  <q-icon name="lightbulb" size="15px" />
-                  <span>{{ item }}</span>
-                </button>
+                  <button
+                    v-for="item in row"
+                    :key="item"
+                    type="button"
+                    class="hero-suggestion-chip"
+                    :class="{ 'hero-suggestion-chip--full': row.length === 1 }"
+                    @click="useSuggestion(item)"
+                  >
+                    <q-icon name="lightbulb" size="15px" />
+                    <span>{{ item }}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -170,9 +177,17 @@ const {
 } = useAssistantSessions(typeof window !== 'undefined' ? window.location.host : '')
 
 const suggestedQuestions = [
-  'What is SIGS?',
-  'How is VIGS different from HIGS?',
-  'Can you pull up the SIGS data for Spodoptera exigua?',
+  'Explain how I can save filtered results as a CSV file.',
+  'Explain knockdown efficiency in plain English.',
+  'Find records for Spodoptera exigua.',
+  'Which target pests have the highest record counts?',
+  'Explain how I should think about designing RNA pesticides for Colorado potato beetle.',
+]
+
+const heroSuggestedQuestionRows = [
+  suggestedQuestions.slice(0, 2),
+  suggestedQuestions.slice(2, 4),
+  [suggestedQuestions[4]],
 ]
 
 const isHeroMode = computed(() => currentMessages.value.length === 0 && !isSearching.value)
@@ -376,34 +391,51 @@ const handleSearch = async () => {
 }
 
 .hero-composer-wrap {
-  width: min(920px, 100%);
+  width: min(860px, 100%);
 }
 
 .hero-suggestions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 24px;
+  width: 100%;
+}
+
+.hero-suggestion-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
 }
 
 .hero-suggestion-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 42px;
-  max-width: 320px;
-  padding: 9px 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 8px;
   border: 1px solid #d9e1e3;
   border-radius: 999px;
   background: #ffffff;
   color: #1f2937;
   cursor: pointer;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.35;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.hero-suggestion-chip--full {
+  grid-column: 1 / -1;
 }
 
 .hero-suggestion-chip:hover {
@@ -546,14 +578,16 @@ const handleSearch = async () => {
   }
 
   .hero-suggestions {
-    align-items: stretch;
-    flex-direction: column;
     margin-top: 18px;
   }
 
+  .hero-suggestion-row {
+    gap: 6px;
+  }
+
   .hero-suggestion-chip {
-    max-width: none;
-    justify-content: flex-start;
+    padding: 8px 8px;
+    font-size: 0.8rem;
   }
 
   .workspace-header {

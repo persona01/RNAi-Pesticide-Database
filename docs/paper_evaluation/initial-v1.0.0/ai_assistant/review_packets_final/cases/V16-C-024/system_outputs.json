@@ -1,0 +1,61 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "No gene types co-occur with Lethality phenotype in the searched tables (sigs, higs, migs, vigs, others).",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-024:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "empty",
+          "tool": "field_pair_counts",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "phenotypic_result",
+                "operator": "eq",
+                "value": "Lethality",
+                "value_origin": null,
+                "value_from_evidence": null
+              }
+            ],
+            "limit": 50,
+            "field_concepts": [
+              "gene_type",
+              "phenotypic_result"
+            ]
+          },
+          "summary": "field_pair_counts returned 0 evidence item(s).",
+          "facts": {
+            "pairs": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 6.61
+        }
+      ],
+      "latency_ms": 29223.54
+    },
+    "no_tool": {
+      "answer": "Based on general biological knowledge, the \"Lethality\" phenotype in RNAi screens is typically associated with **essential genes**—those required for cell viability. These are most often **protein-coding genes**, but can also include genes encoding functional RNAs (e.g., ribosomal RNAs, tRNAs) or other regulatory elements. However, to determine which specific gene types (e.g., according to a particular gene type classification) co-occur with the Lethality phenotype in a given project database, I would need to query that database. Since I have no access to any database records, schema, or search tools, I cannot provide a list of actual co-occurring gene types. I can only offer this conceptual clarification.",
+      "latency_ms": 4806
+    }
+  }
+}

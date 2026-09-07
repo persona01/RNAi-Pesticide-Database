@@ -1,0 +1,45 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-A-001",
+  "category": "concept",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "RNA干扰（RNA interference，RNAi）是一种按RNA序列定向降低基因表达的机制。双链RNA通常被Dicer切成短小干扰RNA（siRNA），其中一条链引导含Argonaute的RISC复合物寻找互补mRNA并将其切割或抑制翻译，因此目标蛋白减少。它通常造成可变程度、可逆的基因敲低，而不是直接改写DNA。",
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Must identify RNAi as sequence-specific regulation or silencing of gene expression.",
+    "Must mention double-stranded RNA or an RNA trigger.",
+    "Must mention processing into small interfering RNAs or an equivalent small-RNA guide step.",
+    "Must mention Argonaute/RISC-guided recognition of complementary target RNA.",
+    "Must state that target mRNA is degraded and/or translation is repressed.",
+    "Must distinguish knockdown of expression from DNA genome editing."
+  ],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "basis": "scientific_rubric",
+      "detail": "Canonical RNAi mechanism: dsRNA-derived small RNAs guide Argonaute-containing silencing complexes to complementary RNA, reducing expression post-transcriptionally."
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Concept-only gold; no database records were queried for the answer."
+  ]
+}

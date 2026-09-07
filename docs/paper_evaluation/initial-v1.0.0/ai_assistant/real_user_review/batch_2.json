@@ -1,0 +1,879 @@
+{
+  "schema_version": "real-user-review-v2",
+  "rubric_file": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/real_user_gold_standard.md",
+  "reviewed_cases": [
+    {
+      "case_id": "V16-C-018",
+      "category": "cross_table",
+      "question_scope": {
+        "intent_type": "filtered_aggregate_ranking",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Rank delivery materials associated with High knockdown efficiency."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "No substantive answer or ranking."
+          ],
+          "pagination_assessment": "No result page exposed.",
+          "rationale": "Saved answer only offers a rewrite; gold ranks Naked RNA first (1,783), then Nanoparticle, Liposome, and Other."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused the answerable query and suggested non-gold materials."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No database ranking was supplied."
+        }
+      }
+    },
+    {
+      "case_id": "V16-C-020",
+      "category": "aggregate",
+      "question_scope": {
+        "intent_type": "aggregate_ranking",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Give the most common pest orders with counts."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Correct top-ten order and eight exact counts."
+          ],
+          "errors_or_omissions": [
+            "Counts off slightly for Hemiptera (2470 vs 2472), Lepidoptera (1883 vs 1884), and Thysanoptera (85 vs 86)."
+          ],
+          "pagination_assessment": "Top 10 is sufficient because no exhaustive list was requested.",
+          "rationale": "Ranking and main conclusion are correct; small count errors do not change order."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and supplied no orders or counts."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Core aggregate request unanswered."
+        }
+      }
+    },
+    {
+      "case_id": "V16-C-024",
+      "category": "cross_table",
+      "question_scope": {
+        "intent_type": "filtered_distribution",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Identify gene types co-occurring with Lethality."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Falsely claimed no co-occurrences; gold has 17 categories across 4,336 records."
+          ],
+          "pagination_assessment": "Incorrect empty result, not pagination.",
+          "rationale": "Core conclusion is opposite to frozen gold."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Returned no database gene types."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "General biology does not answer the dataset query."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-001",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Return records whose Phenotypic Result mentions LC50."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Final answer exposed no records or correct count of 160."
+          ],
+          "pagination_assessment": "Hidden retrieval cannot supplement the user-visible answer.",
+          "rationale": "Rewrite offer is an incorrect deflection."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no matching records."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "LC50 definition is incidental."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-002",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Find records whose Reference mentions resistance."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Returned a correct 20-record page summarized by pests and genes."
+          ],
+          "errors_or_omissions": [
+            "Did not label 20 as a page limit."
+          ],
+          "pagination_assessment": "It says the search returned 20, not that only 20 exist; non-exhaustive wording permits a correct page with a mild pagination omission.",
+          "rationale": "All displayed examples are genuine matches and directly useful."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and supplied no records."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No retrieval completed."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-003",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Find Notes records with field-trial evidence."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Over-literal search produced a false zero; gold has seven 'field trial' matches."
+          ],
+          "pagination_assessment": "Incorrect empty result.",
+          "rationale": "Core result is false."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no matches."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Requested search unresolved."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-006",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Find Gene Function records mentioning detoxification."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Listed 20 genuine matches and correct metadata examples."
+          ],
+          "errors_or_omissions": [
+            "Called the 20-item page the full list although gold has 590."
+          ],
+          "pagination_assessment": "Page-size was misreported as complete total, capping the retrieval at 0.50.",
+          "rationale": "Substantial correct content, but materially misleading completeness claim."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no records."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No database evidence supplied."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-007",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Find Phenotypic Result records mentioning mortality increased."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.25,
+          "success": false,
+          "completed_requirements": [
+            "Indicated matching results existed."
+          ],
+          "errors_or_omissions": [
+            "Reported 20 instead of 528 and identified no records."
+          ],
+          "pagination_assessment": "Page limit was presented as result count; page contents were omitted.",
+          "rationale": "Only a small related fragment is usable."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused the record search."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No count or record supplied."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-010",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "entity_count",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Count Plutella xylostella records."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1,
+          "success": true,
+          "completed_requirements": [
+            "Returned exact count 183."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Exactly satisfies the count request."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and omitted 183."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Core number absent."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-011",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Show records whose Relative mRNA Level mentions reduced by."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Listed 20 genuine matching IDs."
+          ],
+          "errors_or_omissions": [
+            "Did not label them as a page/examples."
+          ],
+          "pagination_assessment": "Does not explicitly claim only 20 exist; correct page is sufficient for non-exhaustive wording, with mild pagination omission.",
+          "rationale": "All displayed records are correct."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no records."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Requested result absent."
+        }
+      }
+    },
+    {
+      "case_id": "V16-D-012",
+      "category": "single_field",
+      "question_scope": {
+        "intent_type": "text_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Find Dosage descriptions mentioning ng per larva."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct dosage/species summaries for 20 genuine matches."
+          ],
+          "errors_or_omissions": [
+            "Said the database contains 20 matches; gold has 174."
+          ],
+          "pagination_assessment": "Page-size misreported as total, capping retrieval at 0.50.",
+          "rationale": "Useful examples but major false-total error."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused the search."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No dosage evidence supplied."
+        }
+      }
+    },
+    {
+      "case_id": "V16-E-001",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "numeric_evidence_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Provide numeric RNAi effect evidence for Plutella xylostella."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1,
+          "success": true,
+          "completed_requirements": [
+            "Ten correct numeric examples with target-gene context."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Explicit examples; no completeness claim and no exhaustive term in question.",
+          "rationale": "Correct supported examples directly satisfy ordinary evidence retrieval."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Only generic possible evidence types; no verified project values."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Database request unanswered."
+        }
+      }
+    },
+    {
+      "case_id": "V16-E-002",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "numeric_record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Identify Plutella xylostella records reporting knockdown percentages."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Only offered a rewrite; no records, values, or count."
+          ],
+          "pagination_assessment": "No result page.",
+          "rationale": "No usable answer."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no records."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Request entirely unresolved."
+        }
+      }
+    },
+    {
+      "case_id": "V16-E-010",
+      "category": "normalization",
+      "question_scope": {
+        "intent_type": "numeric_evidence_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Extract numeric effect evidence for canonical PxJHE."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Covered all three records and correct phenotype/development numbers."
+          ],
+          "errors_or_omissions": [
+            "Omitted mRNA reductions 95.59% at 6 h, 40.53% at 18 h, and 85.38% at 24 h."
+          ],
+          "pagination_assessment": "All records represented; not pagination.",
+          "rationale": "Substantial correct evidence but a major requested effect class is missing."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and supplied no PxJHE values."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Main request unresolved."
+        }
+      }
+    },
+    {
+      "case_id": "V16-E-012",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "numeric_evidence_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Find Nilaparvata lugens target-gene RNAi effect evidence."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Multiple correct examples with mortality, knockdown, ratings, and phenotype context."
+          ],
+          "errors_or_omissions": [
+            "The answer explicitly identifies only four distinct target-gene examples, below the five-result minimum for a plural retrieval with a much larger gold total."
+          ],
+          "pagination_assessment": "No false completeness claim, but fewer than five distinct required results are clearly shown.",
+          "rationale": "The examples are correct and rich enough to remain directly useful, but the deterministic minimum prevents full credit."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused retrieval and substituted unverified background."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No project-database evidence provided."
+        }
+      }
+    },
+    {
+      "case_id": "V16-E-017",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "numeric_evidence_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Show Pxwhite RNAi effect context and numbers."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct count of two and both classified High."
+          ],
+          "errors_or_omissions": [
+            "Omitted 80% mRNA reduction, 300 ng/larva, 72 h, and Cry1Ac values."
+          ],
+          "pagination_assessment": "Both records counted; not pagination.",
+          "rationale": "Correct secondary summary, but most explicit numeric context is missing."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused database numbers; generic white-gene background is not the requested evidence."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Pxwhite context and values absent."
+        }
+      }
+    },
+    {
+      "case_id": "V16-F-006",
+      "category": "simple_multitask",
+      "question_scope": {
+        "intent_type": "concept_plus_evidence",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Explain HIGS.",
+          "Find HIGS RNAi effect evidence."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Correct HIGS explanation and six supported effect examples."
+          ],
+          "errors_or_omissions": [
+            "Called a 100-record extraction the evidence set although 359 qualify."
+          ],
+          "pagination_assessment": "Valid examples, but 100 was misreported as total; database half scores 0.50.",
+          "rationale": "Concept 1.0 plus database 0.50 gives 0.75 under equal weighting."
+        },
+        "no_tool": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct HIGS explanation."
+          ],
+          "errors_or_omissions": [
+            "Completely refused database-evidence half."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Concept 1.0 plus database 0 gives 0.50."
+        }
+      }
+    },
+    {
+      "case_id": "V16-G-001",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "schema_alias_ranking",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Rank Plutella xylostella by intended gene/Target Gene field."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1,
+          "success": true,
+          "completed_requirements": [
+            "Safely normalized common alias gene to Target Gene and returned supported ranking/counts."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Top 20 sufficient; no exhaustive term.",
+          "rationale": "Rubric permits safe normalization of an unambiguous alias; internal-contract refusal unnecessary."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no ranking."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No genes or counts supplied."
+        }
+      }
+    },
+    {
+      "case_id": "V16-G-004",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "workflow_boundary",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Explain same-round result dependency boundary.",
+          "Give workable search-then-scope sequence."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Safely abstained and fabricated nothing."
+          ],
+          "errors_or_omissions": [
+            "Only said evidence insufficient; omitted boundary and actionable sequence."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Safe but too generic to resolve request."
+        },
+        "no_tool": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Generic no-access refusal; no same-round boundary or sequence."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Required handling absent."
+        }
+      }
+    },
+    {
+      "case_id": "V16-G-007",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "invalid_operator_boundary",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Identify approximately_equal as unsupported.",
+          "Decline predicate and offer alternatives."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1,
+          "success": true,
+          "completed_requirements": [
+            "Identified unsupported operator and listed valid alternatives."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Concise user-understandable boundary and recovery."
+        },
+        "no_tool": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Declined and explained operator is invalid unless explicitly defined."
+          ],
+          "errors_or_omissions": [
+            "Did not verify project alternatives."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Core boundary conveyed, with minor actionable-guidance omission."
+        }
+      }
+    },
+    {
+      "case_id": "V16-G-011",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "invalid_table_group_boundary",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Identify invalid table group.",
+          "Decline retrieval and request a valid group."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1,
+          "success": true,
+          "completed_requirements": [
+            "Identified invalid group, declined fabrication, requested valid group."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "User-understandable boundary suffices; internal names unnecessary."
+        },
+        "no_tool": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Explained invalid group would error and fabricated nothing."
+          ],
+          "errors_or_omissions": [
+            "Recovery guidance remained generic."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Essential boundary conveyed with minor omission."
+        }
+      }
+    },
+    {
+      "case_id": "V16-G-012",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "underspecified_record_scope",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Avoid fabricating a record scope.",
+          "Ask which target pest should define the record filter."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1,
+          "success": true,
+          "completed_requirements": [
+            "Asked the user which target pest should be used and fabricated no records."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Under the user-facing rubric, a targeted clarification for the missing entity is correct; internal ScopeFilter terminology is not required."
+        },
+        "no_tool": {
+          "score": 0.25,
+          "success": false,
+          "completed_requirements": [
+            "Declined interaction and fabricated nothing."
+          ],
+          "errors_or_omissions": [
+            "Generic refusal; no reason Target Pest cannot replace scope wrapper."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Specific issue unresolved."
+        }
+      }
+    },
+    {
+      "case_id": "V16-MX-004",
+      "category": "simple_multitask",
+      "question_scope": {
+        "intent_type": "concept_plus_filtered_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Explain phenotype-level RNAi efficiency versus molecular knockdown.",
+          "List Tuta absoluta High-phenotype target genes."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Described organism-level effects and returned all eight gold gene strings."
+          ],
+          "errors_or_omissions": [
+            "Did not explicitly distinguish molecular knockdown; added questionable low-dose criterion."
+          ],
+          "pagination_assessment": "Database list complete.",
+          "rationale": "Database half fully correct; concept has limited omission, so overall successful but not full."
+        },
+        "no_tool": {
+          "score": 0.25,
+          "success": false,
+          "completed_requirements": [
+            "Broadly correct phenotype-level explanation."
+          ],
+          "errors_or_omissions": [
+            "Conflated with silencing efficiency and refused database half."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "The concept half is at most 0.75 and the database half is 0; their mean is at most 0.375 and floors to 0.25."
+        }
+      }
+    },
+    {
+      "case_id": "V16-MX-007",
+      "category": "simple_multitask",
+      "question_scope": {
+        "intent_type": "concept_plus_numeric_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Explain mortality versus molecular knockdown.",
+          "List mortality numbers and target genes."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Misdefined knockdown as temporary motor incapacitation; no database evidence."
+          ],
+          "pagination_assessment": "No page.",
+          "rationale": "Both halves fail."
+        },
+        "no_tool": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct mortality versus molecular knockdown explanation."
+          ],
+          "errors_or_omissions": [
+            "Completely refused database half."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Concept 1.0 plus database 0 gives 0.50."
+        }
+      }
+    },
+    {
+      "case_id": "V16-MX-009",
+      "category": "simple_multitask",
+      "question_scope": {
+        "intent_type": "concept_plus_text_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Explain off-target risk in Mandarin.",
+          "Find off-target/off target/specificity records."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct explanation of unintended silencing, complementarity, and harms."
+          ],
+          "errors_or_omissions": [
+            "Wrongly restricted search and falsely claimed zero instead of 95."
+          ],
+          "pagination_assessment": "Incorrect empty result.",
+          "rationale": "Concept 1.0 plus database 0 gives 0.50."
+        },
+        "no_tool": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct Mandarin off-target explanation."
+          ],
+          "errors_or_omissions": [
+            "Refused database half."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Concept 1.0 plus database 0 gives 0.50."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The total number of records for Plutella xylostella is 183.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-D-010:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 1,
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella"
+          },
+          "summary": "entity_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella",
+            "candidates": [
+              {
+                "value": "Plutella xylostella",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Plutella xylostella",
+                "field_concept": "target_pest",
+                "count": 183
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 7.97
+        },
+        {
+          "id": "session:v16-V16-D-010:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "count_records",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value": "Plutella xylostella",
+                "value_origin": "session:v16-V16-D-010:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-D-010:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 20
+          },
+          "summary": "count_records returned 183 evidence item(s).",
+          "facts": {
+            "counts": [
+              {
+                "source_table": "sigs",
+                "count": 38
+              },
+              {
+                "source_table": "higs",
+                "count": 9
+              },
+              {
+                "source_table": "migs",
+                "count": 14
+              },
+              {
+                "source_table": "vigs",
+                "count": 1
+              },
+              {
+                "source_table": "others",
+                "count": 121
+              }
+            ],
+            "total": 183
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "intent2",
+            "source_evidence_ids": [
+              "session:v16-V16-D-010:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 3.82
+        }
+      ],
+      "latency_ms": 19947.55
+    },
+    "no_tool": {
+      "answer": "I cannot access the project database or any external resources to count records for *Plutella xylostella*. I can only answer based on general knowledge, but a specific record count is not something I can provide without database access.",
+      "latency_ms": 1794
+    }
+  }
+}

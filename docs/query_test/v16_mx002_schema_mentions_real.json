@@ -1,0 +1,902 @@
+{
+  "contract": "ai-assistant-v16-evidence-report",
+  "generated_at": "2026-06-19T01:00:39+0800",
+  "summary": {
+    "total": 1,
+    "accuracy_total": 1,
+    "capacity_failures": 0,
+    "test_layer_excluded": 0,
+    "passed": 0,
+    "failed": 1,
+    "pass_rate": 0.0,
+    "by_group": {
+      "mixed": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1
+      }
+    },
+    "failure_categories": {
+      "tool_selection_failure": 1
+    }
+  },
+  "results": [
+    {
+      "id": "V16-MX-002",
+      "run_key": "V16-MX-002",
+      "group": "mixed",
+      "question": "HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。",
+      "turns": null,
+      "ok": false,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_any_present": false,
+        "common_forbidden_tools_absent": true,
+        "mixed_concept_db_v1_handled_or_limited": true,
+        "effect_numeric_tool_used": false
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [
+        "rows_by_filters"
+      ],
+      "compiler_rejections": [],
+      "gate_rejections": [
+        {
+          "tool": "rows_by_filters",
+          "reason_code": "non_canonical_intent_shape",
+          "offending_path": "tool_intents.0.argument_intent.scope"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "HIGS 到底是什么？顺便找一下 HIGS 相关的 RNAi effect evidence。",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [
+            "rows_by_filters"
+          ],
+          "compiler_rejections": [],
+          "gate_rejections": [
+            {
+              "tool": "rows_by_filters",
+              "reason_code": "non_canonical_intent_shape",
+              "offending_path": "tool_intents.0.argument_intent.scope"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 42813.75,
+            "route_ms": 0.05,
+            "planner_ms": 10161.8,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 15729.98,
+            "planner_input_chars": 907,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 226,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 5725,
+            "evidence_input_chars": 213,
+            "session_input_chars": 272,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 18986.75,
+            "llm_input_chars": 16905,
+            "llm_output_chars": 1344
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "1b02b98d-fe8b-4513-b2e0-9beecc476d18",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "correction",
+              "workflow": {
+                "request_id": "1b02b98d-fe8b-4513-b2e0-9beecc476d18",
+                "question": "找一下 HIGS 相关的 RNAi effect evidence。",
+                "terminal": "correction",
+                "tasks": [
+                  {
+                    "id": "task1",
+                    "question": "Find host-induced RNAi effect evidence",
+                    "goal": "Retrieve rows with effect information from host_induced_records",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-MX-002:e1",
+                    "round": 1,
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "rows_by_filters",
+                    "source_params": {
+                      "scope": {},
+                      "field_concepts": [
+                        "phenotypic_result",
+                        "knockdown_efficiency",
+                        "rnai_efficiency_on_phenotype"
+                      ],
+                      "limit": 10
+                    },
+                    "summary": "rows_by_filters rejected before execution: non_canonical_intent_shape",
+                    "facts": {
+                      "offending_path": "tool_intents.0.argument_intent.scope",
+                      "diagnostics": {
+                        "violations": [
+                          {
+                            "tool_intent_id": "intent1",
+                            "tool": "rows_by_filters",
+                            "path": "tool_intents.0.argument_intent.scope",
+                            "reason": "non_canonical_intent_shape"
+                          }
+                        ]
+                      },
+                      "tool_intent_id": "intent1"
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "intent1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "non_canonical_intent_shape",
+                    "elapsed_ms": 0.0
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Find host-induced RNAi effect evidence"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Find host-induced RNAi effect evidence"
+                  ]
+                },
+                "answer": {
+                  "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "claims": [],
+                  "limitations": [
+                    "non_canonical_intent_shape",
+                    "non_canonical_intent_shape"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "Find host-induced RNAi effect evidence",
+                          "goal": "Retrieve rows with effect information from host_induced_records"
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent1",
+                          "task_id": "task1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": {},
+                            "field_concepts": [
+                              "phenotypic_result",
+                              "knockdown_efficiency",
+                              "rnai_efficiency_on_phenotype"
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "Find host-induced RNAi effect evidence",
+                          "goal": "Retrieve rows with effect information from host_induced_records",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent1",
+                          "task_id": "task1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": {},
+                            "field_concepts": [
+                              "phenotypic_result",
+                              "knockdown_efficiency",
+                              "rnai_efficiency_on_phenotype"
+                            ],
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent1",
+                        "task_id": "task1",
+                        "tool": "rows_by_filters",
+                        "argument_intent": {
+                          "scope": {},
+                          "field_concepts": [
+                            "phenotypic_result",
+                            "knockdown_efficiency",
+                            "rnai_efficiency_on_phenotype"
+                          ],
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [],
+                    "compiler_results": [],
+                    "gate_results": [],
+                    "evidence_ids": [
+                      "session:v16-V16-MX-002:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [],
+                          "missing_question_parts": [
+                            "Find host-induced RNAi effect evidence"
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "Find host-induced RNAi effect evidence"
+                      ]
+                    },
+                    "planner_ms": 10161.8,
+                    "tool_ms": 0.0,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 907,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.05,
+                  "planner_ms": 10161.8,
+                  "gate_ms": 0.0,
+                  "tool_ms": 0.0,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 15729.98,
+                  "planner_input_chars": 907,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 226,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 5725,
+                  "evidence_input_chars": 213,
+                  "session_input_chars": 272,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 18986.75,
+                  "llm_input_chars": 16905,
+                  "llm_output_chars": 1344
+                },
+                "stop_reason": "correction",
+                "session_state": {
+                  "session_id": "session:v16-V16-MX-002",
+                  "next_evidence_number": 2,
+                  "last_question": "找一下 HIGS 相关的 RNAi effect evidence。",
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Find host-induced RNAi effect evidence",
+                      "goal": "Retrieve rows with effect information from host_induced_records",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {
+                    "original_question": "找一下 HIGS 相关的 RNAi effect evidence。",
+                    "corrected_questions": [
+                      {
+                        "id": "cq1",
+                        "question": "Show the database evidence available for the answerable parts of: 找一下 HIGS 相关的 RNAi effect evidence。",
+                        "preserved_intent": "Keep the user's database evidence request.",
+                        "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                        "expected_route": "evidence",
+                        "confidence": "low"
+                      }
+                    ],
+                    "issues": [
+                      {
+                        "code": "non_canonical_intent_shape",
+                        "stage": "validator",
+                        "message": "rows_by_filters could not execute the requested form.",
+                        "repair_hint": "tool_intents.0.argument_intent.scope"
+                      },
+                      {
+                        "code": "non_canonical_intent_shape",
+                        "stage": "validator",
+                        "message": "The workflow repeatedly rejected this executable form.",
+                        "repair_hint": ""
+                      }
+                    ]
+                  },
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": true,
+                  "message": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "corrected_questions": [
+                    {
+                      "id": "cq1",
+                      "question": "Show the database evidence available for the answerable parts of: 找一下 HIGS 相关的 RNAi effect evidence。",
+                      "preserved_intent": "Keep the user's database evidence request.",
+                      "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                      "expected_route": "evidence",
+                      "confidence": "low"
+                    }
+                  ],
+                  "issues": [
+                    {
+                      "code": "non_canonical_intent_shape",
+                      "stage": "validator",
+                      "message": "rows_by_filters could not execute the requested form.",
+                      "repair_hint": "tool_intents.0.argument_intent.scope"
+                    },
+                    {
+                      "code": "non_canonical_intent_shape",
+                      "stage": "validator",
+                      "message": "The workflow repeatedly rejected this executable form.",
+                      "repair_hint": ""
+                    }
+                  ],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "找一下 HIGS 相关的 RNAi effect evidence。"
+                ],
+                "reason": "planner_route_resolution:User asks for both concept explanation (what is HIGS) and database evidence (RNAi effect evidence related to HIGS), so mixed route is appropriate.",
+                "confidence": "medium"
+              },
+              "route_resolution": {
+                "output": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "HIGS 到底是什么？"
+                  ],
+                  "evidence_parts": [
+                    "找一下 HIGS 相关的 RNAi effect evidence。"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User asks for both concept explanation (what is HIGS) and database evidence (RNAi effect evidence related to HIGS), so mixed route is appropriate."
+                },
+                "raw": {
+                  "resolved_route": "mixed",
+                  "answer_parts": [
+                    "HIGS 到底是什么？"
+                  ],
+                  "evidence_parts": [
+                    "找一下 HIGS 相关的 RNAi effect evidence。"
+                  ],
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "reason": "User asks for both concept explanation (what is HIGS) and database evidence (RNAi effect evidence related to HIGS), so mixed route is appropriate."
+                }
+              }
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: 找一下 HIGS 相关的 RNAi effect evidence。",
+                "preserved_intent": "Keep the user's database evidence request.",
+                "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "non_canonical_intent_shape",
+                "stage": "validator",
+                "message": "rows_by_filters could not execute the requested form.",
+                "repair_hint": "tool_intents.0.argument_intent.scope"
+              },
+              {
+                "code": "non_canonical_intent_shape",
+                "stage": "validator",
+                "message": "The workflow repeatedly rejected this executable form.",
+                "repair_hint": ""
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 42813.82,
+        "route_ms": 0.05,
+        "planner_ms": 10161.8,
+        "gate_ms": 0.0,
+        "tool_ms": 0.0,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 15729.98,
+        "planner_input_chars": 907,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 226,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 5725,
+        "evidence_input_chars": 213,
+        "session_input_chars": 272,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 18986.75,
+        "llm_input_chars": 16905,
+        "llm_output_chars": 1344
+      },
+      "event_count": 20,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "1b02b98d-fe8b-4513-b2e0-9beecc476d18",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "correction",
+          "workflow": {
+            "request_id": "1b02b98d-fe8b-4513-b2e0-9beecc476d18",
+            "question": "找一下 HIGS 相关的 RNAi effect evidence。",
+            "terminal": "correction",
+            "tasks": [
+              {
+                "id": "task1",
+                "question": "Find host-induced RNAi effect evidence",
+                "goal": "Retrieve rows with effect information from host_induced_records",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [],
+            "evidence": [
+              {
+                "id": "session:v16-V16-MX-002:e1",
+                "round": 1,
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "scope": {},
+                  "field_concepts": [
+                    "phenotypic_result",
+                    "knockdown_efficiency",
+                    "rnai_efficiency_on_phenotype"
+                  ],
+                  "limit": 10
+                },
+                "summary": "rows_by_filters rejected before execution: non_canonical_intent_shape",
+                "facts": {
+                  "offending_path": "tool_intents.0.argument_intent.scope",
+                  "diagnostics": {
+                    "violations": [
+                      {
+                        "tool_intent_id": "intent1",
+                        "tool": "rows_by_filters",
+                        "path": "tool_intents.0.argument_intent.scope",
+                        "reason": "non_canonical_intent_shape"
+                      }
+                    ]
+                  },
+                  "tool_intent_id": "intent1"
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "intent1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "non_canonical_intent_shape",
+                "elapsed_ms": 0.0
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task1",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [],
+                  "missing_question_parts": [
+                    "Find host-induced RNAi effect evidence"
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "Find host-induced RNAi effect evidence"
+              ]
+            },
+            "answer": {
+              "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+              "claims": [],
+              "limitations": [
+                "non_canonical_intent_shape",
+                "non_canonical_intent_shape"
+              ],
+              "confidence": "low",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Find host-induced RNAi effect evidence",
+                      "goal": "Retrieve rows with effect information from host_induced_records"
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent1",
+                      "task_id": "task1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": {},
+                        "field_concepts": [
+                          "phenotypic_result",
+                          "knockdown_efficiency",
+                          "rnai_efficiency_on_phenotype"
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Find host-induced RNAi effect evidence",
+                      "goal": "Retrieve rows with effect information from host_induced_records",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent1",
+                      "task_id": "task1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": {},
+                        "field_concepts": [
+                          "phenotypic_result",
+                          "knockdown_efficiency",
+                          "rnai_efficiency_on_phenotype"
+                        ],
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent1",
+                    "task_id": "task1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": {},
+                      "field_concepts": [
+                        "phenotypic_result",
+                        "knockdown_efficiency",
+                        "rnai_efficiency_on_phenotype"
+                      ],
+                      "limit": 10
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [],
+                "compiler_results": [],
+                "gate_results": [],
+                "evidence_ids": [
+                  "session:v16-V16-MX-002:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Find host-induced RNAi effect evidence"
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Find host-induced RNAi effect evidence"
+                  ]
+                },
+                "planner_ms": 10161.8,
+                "tool_ms": 0.0,
+                "judge_ms": 0.0,
+                "planner_input_chars": 907,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.05,
+              "planner_ms": 10161.8,
+              "gate_ms": 0.0,
+              "tool_ms": 0.0,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 15729.98,
+              "planner_input_chars": 907,
+              "judge_input_chars": 0,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 226,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 5725,
+              "evidence_input_chars": 213,
+              "session_input_chars": 272,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 18986.75,
+              "llm_input_chars": 16905,
+              "llm_output_chars": 1344
+            },
+            "stop_reason": "correction",
+            "session_state": {
+              "session_id": "session:v16-V16-MX-002",
+              "next_evidence_number": 2,
+              "last_question": "找一下 HIGS 相关的 RNAi effect evidence。",
+              "tasks": [
+                {
+                  "id": "task1",
+                  "question": "Find host-induced RNAi effect evidence",
+                  "goal": "Retrieve rows with effect information from host_induced_records",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {
+                "original_question": "找一下 HIGS 相关的 RNAi effect evidence。",
+                "corrected_questions": [
+                  {
+                    "id": "cq1",
+                    "question": "Show the database evidence available for the answerable parts of: 找一下 HIGS 相关的 RNAi effect evidence。",
+                    "preserved_intent": "Keep the user's database evidence request.",
+                    "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                    "expected_route": "evidence",
+                    "confidence": "low"
+                  }
+                ],
+                "issues": [
+                  {
+                    "code": "non_canonical_intent_shape",
+                    "stage": "validator",
+                    "message": "rows_by_filters could not execute the requested form.",
+                    "repair_hint": "tool_intents.0.argument_intent.scope"
+                  },
+                  {
+                    "code": "non_canonical_intent_shape",
+                    "stage": "validator",
+                    "message": "The workflow repeatedly rejected this executable form.",
+                    "repair_hint": ""
+                  }
+                ]
+              },
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": true,
+              "message": "I can rewrite this into a version the current evidence workflow can answer.",
+              "corrected_questions": [
+                {
+                  "id": "cq1",
+                  "question": "Show the database evidence available for the answerable parts of: 找一下 HIGS 相关的 RNAi effect evidence。",
+                  "preserved_intent": "Keep the user's database evidence request.",
+                  "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                  "expected_route": "evidence",
+                  "confidence": "low"
+                }
+              ],
+              "issues": [
+                {
+                  "code": "non_canonical_intent_shape",
+                  "stage": "validator",
+                  "message": "rows_by_filters could not execute the requested form.",
+                  "repair_hint": "tool_intents.0.argument_intent.scope"
+                },
+                {
+                  "code": "non_canonical_intent_shape",
+                  "stage": "validator",
+                  "message": "The workflow repeatedly rejected this executable form.",
+                  "repair_hint": ""
+                }
+              ],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "找一下 HIGS 相关的 RNAi effect evidence。"
+            ],
+            "reason": "planner_route_resolution:User asks for both concept explanation (what is HIGS) and database evidence (RNAi effect evidence related to HIGS), so mixed route is appropriate.",
+            "confidence": "medium"
+          },
+          "route_resolution": {
+            "output": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "HIGS 到底是什么？"
+              ],
+              "evidence_parts": [
+                "找一下 HIGS 相关的 RNAi effect evidence。"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User asks for both concept explanation (what is HIGS) and database evidence (RNAi effect evidence related to HIGS), so mixed route is appropriate."
+            },
+            "raw": {
+              "resolved_route": "mixed",
+              "answer_parts": [
+                "HIGS 到底是什么？"
+              ],
+              "evidence_parts": [
+                "找一下 HIGS 相关的 RNAi effect evidence。"
+              ],
+              "clarification_question": "",
+              "clarification_options": [],
+              "reason": "User asks for both concept explanation (what is HIGS) and database evidence (RNAi effect evidence related to HIGS), so mixed route is appropriate."
+            }
+          }
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: 找一下 HIGS 相关的 RNAi effect evidence。",
+            "preserved_intent": "Keep the user's database evidence request.",
+            "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "non_canonical_intent_shape",
+            "stage": "validator",
+            "message": "rows_by_filters could not execute the requested form.",
+            "repair_hint": "tool_intents.0.argument_intent.scope"
+          },
+          {
+            "code": "non_canonical_intent_shape",
+            "stage": "validator",
+            "message": "The workflow repeatedly rejected this executable form.",
+            "repair_hint": ""
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": "tool_selection_failure",
+      "capacity_retries": 0
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "bare-deepseek-text-prompt-result-v1",
+  "paper_index": 1,
+  "pdf_path": "test/AI_reader_test/1.pdf",
+  "pdf_sha256": "74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+  "text_path": "docs/paper_evaluation/ai_reader_deepseek_bare_v4r2_20260729/texts/paper_01.txt",
+  "text_sha256": "d1236d397457479518fbdddeebf92189050482015db93c081ce0cfd19e0cb85c",
+  "model_id": "deepseek-v4-flash",
+  "prompt_style": "single small direct extraction prompt",
+  "status": "success",
+  "text_chars": 101248,
+  "pages": 14,
+  "entry_count": 4,
+  "entries": [
+    {
+      "target_pest": "Tuta absoluta",
+      "pest_stage": "first instar larvae",
+      "target_gene": "ryanodine receptor (RyR)",
+      "rna_type": "dsRNA",
+      "delivery_material": "chitosan (CS-TPP) nanoparticles",
+      "feeding_material": "tomato leaf tissue (via systemic uptake)",
+      "dosage": "1.75 μg/dsRNA/day (leaflet)",
+      "duration": "72 h",
+      "relative_mrna_level": 0.32,
+      "phenotypic_result": "Significant downregulation of RyR mRNA at 72 h compared to control",
+      "source_quote": "T. absoluta RyR transcript fold change values after 72 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were 1.03, 0.61 and 0.32 respectively, relative to the control group."
+    },
+    {
+      "target_pest": "Tuta absoluta",
+      "pest_stage": "first instar larvae",
+      "target_gene": "ryanodine receptor (RyR)",
+      "rna_type": "dsRNA",
+      "delivery_material": null,
+      "feeding_material": "tomato leaf tissue (via systemic uptake)",
+      "dosage": "1.75 μg/dsRNA/day (leaflet)",
+      "duration": "72 h",
+      "relative_mrna_level": 0.61,
+      "phenotypic_result": "Downregulation of RyR mRNA at 72 h, but less effective than formulated",
+      "source_quote": "T. absoluta RyR transcript fold change values after 72 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were 1.03, 0.61 and 0.32 respectively, relative to the control group."
+    },
+    {
+      "target_pest": "Tuta absoluta",
+      "pest_stage": "first instar larvae",
+      "target_gene": "ryanodine receptor (RyR)",
+      "rna_type": "dsRNA",
+      "delivery_material": "chitosan (CS-TPP) nanoparticles",
+      "feeding_material": "tomato leaf tissue (via systemic uptake from roots)",
+      "dosage": "5000 ng/dsRNA/day (whole plant)",
+      "duration": "10 days",
+      "relative_mrna_level": null,
+      "phenotypic_result": "62% corrected larval mortality and reduced adult emergence",
+      "source_quote": "Following 10 days exposure, corrected mortality(Abbott’s) in the TaRy dsRNA-CS-TPP treated group was 62 %, relative to the water control..."
+    },
+    {
+      "target_pest": "Tuta absoluta",
+      "pest_stage": "first instar larvae",
+      "target_gene": "ryanodine receptor (RyR)",
+      "rna_type": "dsRNA",
+      "delivery_material": null,
+      "feeding_material": "tomato leaf tissue (via systemic uptake from roots)",
+      "dosage": "5000 ng/dsRNA/day (whole plant)",
+      "duration": "10 days",
+      "relative_mrna_level": null,
+      "phenotypic_result": "23% corrected larval mortality",
+      "source_quote": "corrected mortality in the naked dsRNA treated group was 23 %."
+    }
+  ],
+  "raw_response": {
+    "id": "fd432489-e8d2-4e1f-aa2f-69c37005cd7f",
+    "object": "chat.completion",
+    "created": 1785308046,
+    "model": "deepseek-v4-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"entries\": [\n    {\n      \"target_pest\": \"Tuta absoluta\",\n      \"pest_stage\": \"first instar larvae\",\n      \"target_gene\": \"ryanodine receptor (RyR)\",\n      \"rna_type\": \"dsRNA\",\n      \"delivery_material\": \"chitosan (CS-TPP) nanoparticles\",\n      \"feeding_material\": \"tomato leaf tissue (via systemic uptake)\",\n      \"dosage\": \"1.75 μg/dsRNA/day (leaflet)\",\n      \"duration\": \"72 h\",\n      \"relative_mrna_level\": 0.32,\n      \"phenotypic_result\": \"Significant downregulation of RyR mRNA at 72 h compared to control\",\n      \"source_quote\": \"T. absoluta RyR transcript fold change values after 72 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were 1.03, 0.61 and 0.32 respectively, relative to the control group.\"\n    },\n    {\n      \"target_pest\": \"Tuta absoluta\",\n      \"pest_stage\": \"first instar larvae\",\n      \"target_gene\": \"ryanodine receptor (RyR)\",\n      \"rna_type\": \"dsRNA\",\n      \"delivery_material\": null,\n      \"feeding_material\": \"tomato leaf tissue (via systemic uptake)\",\n      \"dosage\": \"1.75 μg/dsRNA/day (leaflet)\",\n      \"duration\": \"72 h\",\n      \"relative_mrna_level\": 0.61,\n      \"phenotypic_result\": \"Downregulation of RyR mRNA at 72 h, but less effective than formulated\",\n      \"source_quote\": \"T. absoluta RyR transcript fold change values after 72 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were 1.03, 0.61 and 0.32 respectively, relative to the control group.\"\n    },\n    {\n      \"target_pest\": \"Tuta absoluta\",\n      \"pest_stage\": \"first instar larvae\",\n      \"target_gene\": \"ryanodine receptor (RyR)\",\n      \"rna_type\": \"dsRNA\",\n      \"delivery_material\": \"chitosan (CS-TPP) nanoparticles\",\n      \"feeding_material\": \"tomato leaf tissue (via systemic uptake from roots)\",\n      \"dosage\": \"5000 ng/dsRNA/day (whole plant)\",\n      \"duration\": \"10 days\",\n      \"relative_mrna_level\": null,\n      \"phenotypic_result\": \"62% corrected larval mortality and reduced adult emergence\",\n      \"source_quote\": \"Following 10 days exposure, corrected mortality(Abbott’s) in the TaRy dsRNA-CS-TPP treated group was 62 %, relative to the water control...\"\n    },\n    {\n      \"target_pest\": \"Tuta absoluta\",\n      \"pest_stage\": \"first instar larvae\",\n      \"target_gene\": \"ryanodine receptor (RyR)\",\n      \"rna_type\": \"dsRNA\",\n      \"delivery_material\": null,\n      \"feeding_material\": \"tomato leaf tissue (via systemic uptake from roots)\",\n      \"dosage\": \"5000 ng/dsRNA/day (whole plant)\",\n      \"duration\": \"10 days\",\n      \"relative_mrna_level\": null,\n      \"phenotypic_result\": \"23% corrected larval mortality\",\n      \"source_quote\": \"corrected mortality in the naked dsRNA treated group was 23 %.\"\n    }\n  ]\n}",
+          "reasoning_content": "We need to extract RNAi treatment entries from the paper. The paper describes experiments targeting Tuta absoluta with dsRNA targeting the ryanodine receptor (RyR). There are leaflet bioassays and whole plant bioassays. Also includes non-target biosafety studies, but those are not to be included per instructions (exclude controls, non-target, etc.). Only include distinct treatments: target pest, stage, gene, rna_type, delivery_material, feeding_material, dosage, duration, relative_mrna_level, phenotypic_result, source_quote.\n\nFrom leaflet bioassay: T. absoluta, first instar larvae, target gene TaRy (RyR), dsRNA, delivery material chitosan (CS-TPP) for the formulated one, feeding material tomato leaf tissue, dosage 1.75 μg/dsRNA/day? Actually they say \"daily dose of 1.75 μg/dsRNA/day\" but that's for the leaflet bioassay. In the leaflet bioassay, they also have naked TaRy dsRNA (no delivery material). Duration: 24h, 48h, 72h for expression; but survival was 10 days? The relative mRNA levels at 48h and 72h are given: for TaRy dsRNA-CS-TPP, fold change 0.41 at 48h and 0.32 at 72h; for naked TaRy, 0.69 and 0.61. Phenotypic result: mortality and reduced leaf damage; specifically, whole plant bioassay gave 62% corrected mortality for TaRy dsRNA-CS-TPP, 23% for naked.\n\nBut we need to keep entries separate. Also note that there is a control Kan dsRNA, but we exclude that as negative control. Also water control excluded.\n\nAlso there is the stability experiment but that's not a treatment on pest. Only include actual pest exposure treatments.\n\nThus likely two main entries: one for TaRy dsRNA-CS-TPP and one for naked TaRy dsRNA, but both target same gene and pest. However, they are distinct treatments (different delivery material). Also note the dose in leaflet is 1.75 μg/dsRNA/day, but in whole plant it's 5000 ng/dsRNA/day. So we may need separate entries for the different assay types? The instruction says \"keep distinct genes, doses, delivery materials, stages, and treatments separate.\" Since dosage differs and delivery material differs, we should have separate entries for each combination. Also pest stage: first instar larvae. Also duration: for gene expression, 48h and 72h; for survival, 10 days. But the expression is measured at those times, but the treatment duration for survival is 10 days. We can include both phenotypic results: gene downregulation and mortality. But the entry should capture the treatment and its effects. Possibly one entry for leaflet bioassay (with expression data) and one for whole plant bioassay (with survival data). But the leaflet also had survival? Actually leaflet bioassay only measured gene expression, not survival. The whole plant bioassay measured survival and adult emergence. So we can create entries for each.\n\nLet's extract:\n\nEntry 1: \n- target_pest: Tuta absoluta\n- pest_stage: first instar larvae\n- target_gene: RyR (ryanodine receptor)\n- rna_type: dsRNA\n- delivery_material: chitosan (CS-TPP) nanoparticles\n- feeding_material: tomato leaf tissue (via systemic uptake)\n- dosage: 1.75 μg/dsRNA/day (leaflet) but note that in leaflet they used cut stems? Actually leaflet bioassay: \"cut stems of tomato leaflets... submerged in 200 μL nuclease free water... daily dosing of this water... at a dose of 1.75 μg/dsRNA/day\". So dosage per leaflet.\n- duration: 72 h (max expression measurement)\n- relative_mrna_level: 0.32 fold change at 72h relative to control\n- phenotypic_result: significant downregulation (p=0.00002) and at 48h 0.41; also note that this entry is for the leaflet bioassay.\n- source_quote: \"T. absoluta RyR transcript fold change values after 72 h exposure to... TaRy dsRNA-CS-TPP were ... 0.32 respectively, relative to the control group.\"\n\nBut also the whole plant bioassay has different dose: 5000 ng/day. So separate entry.\n\nEntry 2: same as above but naked TaRy dsRNA (no delivery material). delivery_material: null. dosage: same? Actually they used same dose for leaflet? Yes they compared naked and formulated. So naked TaRy dsRNA: dosage 1.75 μg/day, duration 72h, relative mRNA 0.61 at 72h? Actually at 72h naked was 0.61. So include.\n\nEntry 3: whole plant bioassay with TaRy dsRNA-CS-TPP: dose 5000 ng/day, duration 10 days, phenotypic_result: 62% corrected mortality, reduced adult emergence.\n\nEntry 4: whole plant bioassay with naked TaRy dsRNA: dose 5000 ng/day, duration 10 days, phenotypic_result: 23% corrected mortality.\n\nAlso there may be entries for different target genes? Only RyR.\n\nAlso there is a Kan control but exclude.\n\nAlso the fluorescent microscopy is not a treatment, it's visualization.\n\nThus four entries. But also note that the leaflet bioassay also had a 48h time point, but we can just use the final 72h. Or we could separate by time point? The instruction says \"keep distinct ... treatments separate\". If the same treatment but different time points, it's still the same treatment; the relative mRNA level varies with time. We can choose to report the most effective or the one that is significant. Or we can include multiple entries for different durations? The instruction says \"Duration\" field, so we can include the duration for which the reported relative mRNA level was measured. Since both 48h and 72h have significant downregulation, we can include both? But that would be duplicate treatments. Better to combine into one entry with a duration range? Or pick the later time point. I'll go with the 72h data because it's the final.\n\nAlso note that the leaflet bioassay also used Kan dsRNA-CS-TPP as control, but that's excluded.\n\nAlso note the biosafety studies on other insects are not to be included because they are non-target effects and the instruction says \"exclude water-only, untreated, vehicle, non-target, positive/negative controls, and references.\" The biosafety studies on E. aurinia, B. terrestris, M. pygmaeus are non-target, so exclude them.\n\nThus only entries for T. absoluta.\n\nLet's compile.\n\nOne more thing: the paper also mentions earlier work (Askew et al., 2024) but that's a reference, not in this paper.\n\nThus JSON output.\n\nWe need to ensure each field is present with null if absent. For feeding_material, it's tomato leaf tissue. For rna_type, it's dsRNA. For delivery_material, \"chitosan (CS-TPP) nanoparticles\" for formulated, and null for naked.\n\nAlso dosage: specify unit. In leaflet they used 1.75 μg/dsRNA/day (per leaflet). In whole plant 5000 ng/day (5 μg/day). So convert to consistent: 1750 ng/day vs 5000 ng/day. Use ng.\n\nDuration: for leaflet expression, 72 h; for whole plant survival, 10 days.\n\nRelative_mrna_level: for leaflet, at 72h: naked: 0.61, formulated: 0.32. For whole plant, no expression data, so null.\n\nPhenotypic_result: for leaflet, \"significant downregulation of RyR mRNA\". For whole plant, \"62% corrected mortality and reduced adult emergence\" etc.\n\nSource_quote: exact text snippet.\n\nLet's extract quotes:\n\nFor leaflet formulated: \"T. absoluta RyR transcript fold change values after 72 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were ... 0.32 respectively, relative to the control group.\" Also previous sentence says significant differences. Use that.\n\nFor leaflet naked: same quote includes 0.61.\n\nFor whole plant formulated: \"Following 10 days exposure, corrected mortality(Abbott’s) in the TaRy dsRNA-CS-TPP treated group was 62 %\" and also \"TaRy dsRNA-CS-TPP significantly reduces T. absoluta larval survival (survival of 3 replicates are shown, n = 5 larvae per replicate, K-M survival Log Rank p = 0.0042, COXPH P = 0.010,)\"\n\nFor whole plant naked: \"corrected mortality in the naked dsRNA treated group was 23 %.\"\n\nAlso note that in whole plant they also had water control but exclude.\n\nThus four entries.\n\nWe must include pest_stage: first instar larvae for all (they introduced first instar). In whole plant they also introduced first instar.\n\nNow produce JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 26162,
+      "completion_tokens": 2730,
+      "total_tokens": 28892,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1958
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 26162
+    },
+    "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402"
+  },
+  "elapsed_seconds": 27.631
+}

@@ -10,6 +10,7 @@ from database import get_db, get_table_columns, normalize_api_record, rows_to_di
 from analytics import build_gc_len_heatmap_summary, build_gene_pest_heatmap_summary
 from search_index import build_search_index_clause, ensure_search_index_ready
 from schema_service import build_detail_sections, build_search_page_schema
+from services.data_exposure_policy import append_visible_row_filter, clamp_page_size, cache_scope_suffix, safe_error_message
 from table_metadata import get_table_data_version
 from sql_utils import build_filter_clause, build_order_clause, build_select_clause, quote_identifier
 
@@ -57,7 +58,7 @@ def get_table_data(table):
         return jsonify({"error": f"Invalid table: {table}"}), 400
 
     page = request.args.get("page", 1, type=int)
-    per_page = request.args.get("per_page", 20, type=int)
+    per_page = clamp_page_size(request.args.get("per_page", 20, type=int))
     q = request.args.get("q", "").strip()
     column = request.args.get("column", "").strip()
     fields_raw = request.args.get("fields", "").strip()
@@ -92,26 +93,21 @@ def get_table_data(table):
         if filter_clause:
             where_parts.append(filter_clause)
             params.extend(filter_params)
+        append_visible_row_filter(where_parts, params, table)
 
         where_clause = f'WHERE {" AND ".join(where_parts)}' if where_parts else ""
         count_sql = f"SELECT COUNT(*) AS cnt FROM {quote_identifier(table)} {where_clause}"
         total = conn.execute(count_sql, params).fetchone()["cnt"]
 
-        order_clause = build_order_clause(all_columns, sort_by, sort_order)
+        order_clause = build_order_clause(all_columns, sort_by, sort_order, table_name=table)
         select_cols = _build_table_select_columns(all_columns, requested_fields)
         select_clause = build_select_clause(select_cols)
 
-        if per_page == 0:
-            data_sql = f"SELECT {select_clause} FROM {quote_identifier(table)} {where_clause} {order_clause}"
-            rows = conn.execute(data_sql, params).fetchall()
-            result_page = 1
-            result_per_page = total
-        else:
-            offset = (page - 1) * per_page
-            data_sql = f"SELECT {select_clause} FROM {quote_identifier(table)} {where_clause} {order_clause} LIMIT %s OFFSET %s"
-            rows = conn.execute(data_sql, params + [per_page, offset]).fetchall()
-            result_page = page
-            result_per_page = per_page
+        offset = max(0, page - 1) * per_page
+        data_sql = f"SELECT {select_clause} FROM {quote_identifier(table)} {where_clause} {order_clause} LIMIT %s OFFSET %s"
+        rows = conn.execute(data_sql, params + [per_page, offset]).fetchall()
+        result_page = page
+        result_per_page = per_page
 
         return jsonify(
             {
@@ -138,7 +134,7 @@ def get_table_facets(table):
         ensure_search_index_ready(conn)
         all_columns = get_table_columns(conn, table)
         data_version = get_table_data_version(conn, table)
-        cache_key = (table, data_version, tuple(sorted(requested_columns)))
+        cache_key = (table, data_version, cache_scope_suffix(), tuple(sorted(requested_columns)))
         cached = _FACET_CACHE.get(cache_key)
         if cached is not None:
             return jsonify({"data": cached})
@@ -148,6 +144,9 @@ def get_table_facets(table):
         for column in requested_columns:
             if column not in all_columns or column == "row_id":
                 continue
+            visible_clause, visible_params = [], []
+            append_visible_row_filter(visible_clause, visible_params, table)
+            extra_where = f" AND {visible_clause[0]}" if visible_clause else ""
 
             facet_rows = conn.execute(
                 f"""
@@ -155,9 +154,11 @@ def get_table_facets(table):
                 FROM {quote_identifier(table)}
                 WHERE {quote_identifier(column)} IS NOT NULL
                   AND TRIM(CAST({quote_identifier(column)} AS TEXT)) != ''
+                  {extra_where}
                 GROUP BY {quote_identifier(column)}
                 ORDER BY count DESC, value ASC
-                """
+                """,
+                visible_params,
             ).fetchall()
 
             facets[column] = [
@@ -228,6 +229,7 @@ def get_heatmap_light(table):
         if filter_clause:
             where_parts.append(filter_clause)
             params.extend(filter_params)
+        append_visible_row_filter(where_parts, params, table)
 
         where_clause = f'WHERE {" AND ".join(where_parts)}' if where_parts else ""
         data_sql = f"SELECT {select_clause} FROM {quote_identifier(table)} {where_clause}"
@@ -250,9 +252,12 @@ def get_record(table, row_id):
 
     conn = get_db()
     try:
+        where_parts = [f"{quote_identifier('row_id')} = %s"]
+        params = [str(row_id)]
+        append_visible_row_filter(where_parts, params, table)
         row = conn.execute(
-            f"SELECT * FROM {quote_identifier(table)} WHERE {quote_identifier('row_id')} = %s",
-            (str(row_id),),
+            f"SELECT * FROM {quote_identifier(table)} WHERE {' AND '.join(where_parts)}",
+            params,
         ).fetchone()
 
         if row is None:
@@ -260,6 +265,6 @@ def get_record(table, row_id):
 
         return jsonify({"data": normalize_api_record(dict(row))})
     except Exception as exc:
-        return jsonify({"error": str(exc), "type": type(exc).__name__}), 500
+        return jsonify({"error": safe_error_message(exc), "type": type(exc).__name__}), 500
     finally:
         conn.close()

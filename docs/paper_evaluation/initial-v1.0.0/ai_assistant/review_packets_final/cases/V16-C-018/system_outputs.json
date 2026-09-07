@@ -1,0 +1,50 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+      "terminal": "correction",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-018:e1",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "count_by_field_value",
+          "source_params": {
+            "field_concept": "delivery_material",
+            "scope": [
+              {
+                "field_concept": "knockdown_efficiency",
+                "operator": "eq",
+                "value": "High"
+              }
+            ],
+            "limit": 10
+          },
+          "summary": "count_by_field_value rejected by compiler: compiler_invalid_intent_shape",
+          "facts": {
+            "offending_path": "argument_intent",
+            "diagnostics": {}
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "compiler_invalid_intent_shape",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 15518.03
+    },
+    "no_tool": {
+      "answer": "Based on general scientific knowledge, lipid nanoparticles (LNPs) and viral vectors (such as adeno-associated viruses) are commonly associated with high knockdown efficiency in RNAi studies. However, I cannot access the specific project database to determine which delivery materials appear most often with high knockdown efficiency in that benchmark. You would need to consult the database records directly for that frequency data.",
+      "latency_ms": 3116
+    }
+  }
+}

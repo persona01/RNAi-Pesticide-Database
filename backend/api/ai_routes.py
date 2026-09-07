@@ -6,6 +6,8 @@ Exposes /ai/chat/stream (SSE). The synchronous /ai/chat route has been retired.
 from __future__ import annotations
 
 import logging
+import queue
+import threading
 import time
 from uuid import uuid4
 
@@ -39,9 +41,13 @@ from services.contracts.sse import (
     ToolStartedPayload,
 )
 from services.request_limiter import RATE_LIMITER
+from services.data_exposure_policy import safe_error_message
 
 ai_bp = Blueprint("ai", __name__)
 ASSISTANT_RESPONSE_ADAPTER = TypeAdapter(AssistantResponse)
+SSE_HEARTBEAT_SECONDS = 5
+SSE_QUEUE_SIZE = 32
+_WORKER_DONE = object()
 
 
 def _client_ip() -> str:
@@ -133,7 +139,7 @@ def ai_chat_stream():
         return jsonify({"error": "No messages provided"}), 400
     plan_only = bool(data.get("plan_only"))
     session_id = str(data.get("session_id") or "").strip()
-    session_key = f"session:{session_id}" if session_id else actor_key
+    session_key = f"session:{session_id}" if session_id else f"anonymous:{uuid4()}"
     request_id = str(uuid4())
 
     def generate():
@@ -142,6 +148,12 @@ def ai_chat_stream():
         session_gate = None
         test_gate = None
         queued_emitted = False
+        worker_started = False
+        worker_thread = None
+        cancel_event = threading.Event()
+        event_queue: queue.Queue = queue.Queue(maxsize=SSE_QUEUE_SIZE)
+        stream_started = time.perf_counter()
+        last_stage = "running"
 
         def encode(event) -> str:
             return f"data: {event.model_dump_json()}\n\n"
@@ -169,6 +181,70 @@ def ai_chat_stream():
             )
             sequence += 1
             return encode(envelope)
+
+        def put_worker_event(item) -> bool:
+            while not cancel_event.is_set():
+                try:
+                    event_queue.put(item, timeout=1)
+                    return True
+                except queue.Full:
+                    continue
+            return False
+
+        def put_worker_status(status: str, detail: str = "") -> bool:
+            return put_worker_event({"type": "status", "status": status, "detail": detail})
+
+        def run_worker():
+            try:
+                for internal in get_ai_response_stream(
+                    messages,
+                    session_key,
+                    plan_only,
+                    request_id=request_id,
+                    emit_status=put_worker_status,
+                    cancel_event=cancel_event,
+                ):
+                    if cancel_event.is_set():
+                        break
+                    if not put_worker_event(internal):
+                        break
+                    if internal.get("type") == "result":
+                        break
+            except AssistantCapacityError as exc:
+                put_worker_event({
+                    "type": "worker_exception",
+                    "code": exc.code,
+                    "message": exc.message,
+                    "retryable": exc.retryable,
+                    "details": {
+                        "failure_category": "capacity_failure" if exc.code.startswith("QUEUE_") else "llm_failure",
+                        **dict(exc.metadata),
+                    },
+                })
+            except Exception as exc:
+                logging.getLogger(__name__).exception("ai_chat_stream worker failed")
+                put_worker_event({
+                    "type": "worker_exception",
+                    "code": "STREAM_FAILURE",
+                    "message": safe_error_message(exc, "Assistant stream worker failed."),
+                    "retryable": False,
+                    "details": {
+                        "failure_category": "stream_failure",
+                        "failure_reason": "worker_exception",
+                        "last_stage": last_stage,
+                    },
+                })
+            finally:
+                if test_gate:
+                    test_gate.release()
+                if session_gate:
+                    session_gate.release()
+                while not cancel_event.is_set():
+                    try:
+                        event_queue.put(_WORKER_DONE, timeout=1)
+                        break
+                    except queue.Full:
+                        continue
 
         def wait_for_admission():
             nonlocal queued_emitted, session_gate, test_gate
@@ -207,69 +283,83 @@ def ai_chat_stream():
             if queued_emitted:
                 yield emit_status("admitted", "Assistant capacity granted.")
             yield emit_status("running", "Processing request.")
+            worker_thread = threading.Thread(target=run_worker, name=f"ai-chat-stream-{request_id}", daemon=True)
+            worker_thread.start()
+            worker_started = True
 
-            try:
-                for internal in get_ai_response_stream(messages, session_key, plan_only, request_id=request_id):
-                    event_type = internal.get("type")
-                    if event_type == "status":
-                        envelope = StatusEvent(
-                            contract_version="2.0",
-                            request_id=request_id,
-                            sequence=sequence,
-                            payload=StatusPayload(
-                                status=str(internal.get("status") or ""),
-                                detail=str(internal.get("detail") or ""),
-                            ),
-                        )
-                    elif event_type == "tool":
-                        envelope = ToolStartedEvent(
-                            contract_version="2.0",
-                            request_id=request_id,
-                            sequence=sequence,
-                            payload=ToolStartedPayload(
-                                tool=str(internal.get("tool") or ""),
-                                subplan_id=internal.get("subplan_id"),
-                                summary=str(internal.get("summary") or ""),
-                            ),
-                        )
-                    elif event_type == "content":
-                        envelope = ContentDeltaEvent(
-                            contract_version="2.0",
-                            request_id=request_id,
-                            sequence=sequence,
-                            payload=ContentDeltaPayload(content=str(internal.get("content") or "")),
-                        )
-                    elif event_type == "result":
-                        response = ASSISTANT_RESPONSE_ADAPTER.validate_python(internal.get("data"))
-                        if response.kind == "error":
-                            envelope = _failed_event_from_response(request_id, sequence, response)
-                        else:
-                            envelope = CompleteEvent(
-                                contract_version="2.0",
-                                request_id=request_id,
-                                sequence=sequence,
-                                payload=response,
-                            )
-                        terminal_emitted = True
-                    elif event_type == "error":
-                        continue
+            while True:
+                try:
+                    internal = event_queue.get(timeout=SSE_HEARTBEAT_SECONDS)
+                except queue.Empty:
+                    elapsed_seconds = int(time.perf_counter() - stream_started)
+                    yield emit_status(
+                        "still_running",
+                        f"last_stage={last_stage}; elapsed_seconds={elapsed_seconds}",
+                    )
+                    continue
+
+                if internal is _WORKER_DONE:
+                    break
+
+                event_type = internal.get("type")
+                if event_type == "worker_exception":
+                    yield emit_failed(
+                        str(internal.get("code") or "STREAM_FAILURE"),
+                        str(internal.get("message") or "Assistant stream worker failed."),
+                        retryable=bool(internal.get("retryable")),
+                        details=dict(internal.get("details") or {}),
+                    )
+                    terminal_emitted = True
+                    return
+                if event_type == "status":
+                    last_stage = str(internal.get("status") or last_stage)
+                    envelope = StatusEvent(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        sequence=sequence,
+                        payload=StatusPayload(
+                            status=str(internal.get("status") or ""),
+                            detail=str(internal.get("detail") or ""),
+                        ),
+                    )
+                elif event_type == "tool":
+                    envelope = ToolStartedEvent(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        sequence=sequence,
+                        payload=ToolStartedPayload(
+                            tool=str(internal.get("tool") or ""),
+                            subplan_id=internal.get("subplan_id"),
+                            summary=str(internal.get("summary") or ""),
+                        ),
+                    )
+                elif event_type == "content":
+                    envelope = ContentDeltaEvent(
+                        contract_version="2.0",
+                        request_id=request_id,
+                        sequence=sequence,
+                        payload=ContentDeltaPayload(content=str(internal.get("content") or "")),
+                    )
+                elif event_type == "result":
+                    response = ASSISTANT_RESPONSE_ADAPTER.validate_python(internal.get("data"))
+                    if response.kind == "error":
+                        envelope = _failed_event_from_response(request_id, sequence, response)
                     else:
-                        continue
-                    yield encode(envelope)
-                    sequence += 1
-                    if terminal_emitted:
-                        return
-            except AssistantCapacityError as exc:
-                yield emit_failed(
-                    exc.code,
-                    exc.message,
-                    retryable=exc.retryable,
-                    details={
-                        "failure_category": "capacity_failure" if exc.code.startswith("QUEUE_") else "llm_failure",
-                        **dict(exc.metadata),
-                    },
-                )
-                return
+                        envelope = CompleteEvent(
+                            contract_version="2.0",
+                            request_id=request_id,
+                            sequence=sequence,
+                            payload=response,
+                        )
+                    terminal_emitted = True
+                elif event_type == "error":
+                    continue
+                else:
+                    continue
+                yield encode(envelope)
+                sequence += 1
+                if terminal_emitted:
+                    return
         except AssistantCapacityError as exc:
             yield emit_failed(
                 exc.code,
@@ -282,15 +372,16 @@ def ai_chat_stream():
             logging.getLogger(__name__).exception("ai_chat_stream generator failed")
             yield emit_failed(
                 "STREAM_FAILURE",
-                str(exc)[:300],
+                safe_error_message(exc, "Assistant stream failed."),
                 retryable=False,
                 details={"failure_category": "stream_failure", "failure_reason": "stream_exception", "last_stage": "stream_encode"},
             )
             return
         finally:
-            if test_gate:
+            cancel_event.set()
+            if not worker_started and test_gate:
                 test_gate.release()
-            if session_gate:
+            if not worker_started and session_gate:
                 session_gate.release()
 
         if not terminal_emitted:

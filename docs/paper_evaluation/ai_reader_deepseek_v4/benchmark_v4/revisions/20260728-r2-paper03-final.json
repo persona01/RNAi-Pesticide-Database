@@ -1,0 +1,29 @@
+{
+  "schema_version": "ai-reader-benchmark-standard-revision-v1",
+  "revision_id": "2026-07-28-r2-paper03-final",
+  "effective_benchmark_version": "ai-reader-benchmark-v4-r2",
+  "parent_benchmark_version": "ai-reader-benchmark-v4-r1",
+  "base_standard_revision_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/revisions/20260728-r2.json",
+  "applied_at": "2026-07-28T23:25:00+08:00",
+  "applied_after_prediction": true,
+  "reason": "Unified V4-r2 developmental-stage semantics for paper03: exact second-instar detail is not required, while the correctly predicted broad Larva/Nymph stage remains a matched launch-core fact.",
+  "standard_exclusions": [],
+  "prediction_scope_changes": [
+    {
+      "rule_id": "specific_instar_detail",
+      "disposition": "broad_stage_semantic_match",
+      "reason": "The public Larva/Nymph value preserves the useful developmental-stage context without requiring exact instar detail."
+    },
+    {
+      "rule_id": "delivery_material_broad_semantic_scoring",
+      "disposition": "headline_scored",
+      "reason": "Source-supported water or aqueous treatment medium remains acceptable when bound to the eligible RNA treatment."
+    }
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "unchanged_source_artifacts": {
+    "gold_path": "docs/paper_evaluation/ai_reader_deepseek_v4/gpt54_independent_v4_verification_20260728_paper03/gold/paper_03.json",
+    "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_v4/frozen_eligibility_retest_20260728_paper03/runs/single_pass/paper_03.json"
+  },
+  "audit_note": "This post-hoc correction changes only the Gold disposition of p03_g002 from standard-excluded to matched. FP-2, FP-6, and FP-9 remain retained; FP-4 remains removed."
+}

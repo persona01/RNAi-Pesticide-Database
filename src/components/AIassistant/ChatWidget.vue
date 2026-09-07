@@ -69,7 +69,11 @@
 
             <template v-if="msg.parts?.length">
               <template v-for="(part, pIdx) in msg.parts" :key="pIdx">
-                <div v-if="part.type === 'text'" class="plain-answer-text">{{ part.content }}</div>
+                <MarkdownAnswer
+                  v-if="part.type === 'text'"
+                  :content="part.content"
+                  class="plain-answer-markdown"
+                />
 
                 <div v-else-if="part.type === 'sql'" class="sql-block q-mt-sm">
                   <details class="sql-code-toggle q-mb-sm">
@@ -77,7 +81,7 @@
                       <q-icon name="code" size="16px" class="q-mr-xs" />
                       SQL query
                     </summary>
-                    <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption q-mt-sm sql-code-pre" style="overflow-x: auto; margin: 0;">
+                    <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption q-mt-sm sql-code-pre" style="overflow-x: hidden; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0;">
                       <code>{{ part.content }}</code>
                     </pre>
                   </details>
@@ -90,18 +94,13 @@
                     <q-icon name="error" /> {{ part.error }}
                   </div>
 
-                  <div v-if="part.data" class="sql-result-table q-mt-sm bg-white rounded-borders overflow-hidden">
-                    <q-table
-                      dense
-                      flat
-                      bordered
-                      :rows="part.data.rows"
-                      :columns="part.data.columns.map(c => ({ name: c, label: c, field: c, sortable: true, align: 'left' }))"
-                      :rows-per-page-options="[5, 10, 20]"
-                      class="text-caption"
-                      style="max-height: 280px;"
-                    />
-                  </div>
+                  <AssistantResultTable
+                    v-if="part.data"
+                    :columns="part.data.columns"
+                    :rows="part.data.rows"
+                    max-height="280px"
+                    class="sql-result-table q-mt-sm bg-white rounded-borders overflow-hidden"
+                  />
                 </div>
 
                 <div v-else-if="part.type === 'json' && part.intents" class="routing-intent-block q-mt-sm">
@@ -131,7 +130,11 @@
             <MarkdownAnswer v-else-if="msg.markdown" :content="msg.markdown" />
 
             <template v-else v-for="(part, pIdx) in (msg.parts?.length ? msg.parts : parseMessageContent(msg.content))" :key="pIdx">
-              <div v-if="part.type === 'text'" class="plain-answer-text">{{ part.content }}</div>
+              <MarkdownAnswer
+                v-if="part.type === 'text'"
+                :content="part.content"
+                class="plain-answer-markdown"
+              />
 
               <div v-else-if="part.type === 'sql'" class="sql-block q-mt-sm">
                 <details class="sql-code-toggle q-mb-sm">
@@ -139,7 +142,7 @@
                     <q-icon name="code" size="16px" class="q-mr-xs" />
                     SQL query
                   </summary>
-                  <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption q-mt-sm sql-code-pre" style="overflow-x: auto; margin: 0;">
+                  <pre class="bg-grey-2 q-pa-sm rounded-borders text-caption q-mt-sm sql-code-pre" style="overflow-x: hidden; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0;">
                     <code>{{ part.content }}</code>
                   </pre>
                 </details>
@@ -152,18 +155,13 @@
                   <q-icon name="error" /> {{ part.error }}
                 </div>
 
-                <div v-if="part.data" class="sql-result-table q-mt-sm bg-white rounded-borders overflow-hidden">
-                  <q-table
-                    dense
-                    flat
-                    bordered
-                    :rows="part.data.rows"
-                    :columns="part.data.columns.map(c => ({ name: c, label: c, field: c, sortable: true, align: 'left' }))"
-                    :rows-per-page-options="[5, 10, 20]"
-                    class="text-caption"
-                    style="max-height: 280px;"
-                  />
-                </div>
+                <AssistantResultTable
+                  v-if="part.data"
+                  :columns="part.data.columns"
+                  :rows="part.data.rows"
+                  max-height="280px"
+                  class="sql-result-table q-mt-sm bg-white rounded-borders overflow-hidden"
+                />
               </div>
 
               <div v-else-if="part.type === 'json' && part.intents" class="routing-intent-block q-mt-sm">
@@ -208,18 +206,31 @@
               </div>
             </div>
 
-            <div v-if="msg.correctionCandidates?.length" class="correction-actions q-mt-sm">
+            <div v-if="msg.followupQuestions?.length" class="assistant-actions q-mt-sm">
               <q-btn
-                v-for="candidate in msg.correctionCandidates"
-                :key="candidate.value"
+                v-for="question in msg.followupQuestions"
+                :key="question"
                 size="sm"
                 unelevated
                 color="primary"
                 icon="question_answer"
-                :label="candidate.label"
-                @click="retryAssistantQuery(candidate.value)"
+                :label="question"
+                @click="retryAssistantQuery(question)"
               />
             </div>
+
+            <div v-if="msg.clarificationOptions?.length" class="assistant-actions q-mt-sm">
+              <q-btn
+                v-for="option in msg.clarificationOptions"
+                :key="option.value"
+                size="sm"
+                unelevated
+                color="primary"
+                :label="option.label"
+                @click="sendClarificationChoice(option.value)"
+              />
+            </div>
+
           </div>
 
           <div v-if="msg.role === 'user'" class="avatar user-avatar">
@@ -265,6 +276,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAiChatStream } from 'src/composables/useAiChatStream.js'
+import AssistantResultTable from 'src/components/AIassistant/AssistantResultTable.vue'
 import MarkdownAnswer from 'src/components/AIassistant/MarkdownAnswer.vue'
 import {
   ERROR_MESSAGE,
@@ -300,7 +312,7 @@ type AiNavigation = {
   table: string;
 }
 
-type CorrectionCandidate = {
+type ClarificationOption = {
   label: string;
   value: string;
 }
@@ -312,7 +324,9 @@ interface Message {
   markdown?: string;
   searchableFocus?: SearchableFocus[];
   aiNavigation?: AiNavigation[];
-  correctionCandidates?: CorrectionCandidate[];
+  followupQuestions?: string[];
+  clarificationOptions?: ClarificationOption[];
+  clarificationChoice?: boolean;
   error?: boolean;
   retryQuery?: string;
 }
@@ -429,14 +443,25 @@ const retryAssistantQuery = async (query: string) => {
   await sendMessage()
 }
 
+const sendClarificationChoice = async (query: string) => {
+  if (!query || isLoading.value) return
+  await sendMessage({ text: query, clarificationChoice: true })
+}
 
-const sendMessage = async () => {
-  const text = newMessage.value.trim()
+const sendMessage = async (override: {
+  text?: string;
+  clarificationChoice?: boolean;
+} = {}) => {
+  const text = String(override.text ?? newMessage.value).trim()
   if (!text || isLoading.value) return
 
   const session = currentSession.value || createNewSession()
   const sessionId = session.id
-  appendMessageToSession(sessionId, { role: 'user', content: text })
+  appendMessageToSession(sessionId, {
+    role: 'user',
+    content: text,
+    clarificationChoice: Boolean(override.clarificationChoice),
+  })
   newMessage.value = ''
   isLoading.value = true
   await scrollToBottom()
@@ -446,6 +471,7 @@ const sendMessage = async () => {
     const messages = (activeSession?.messages || []).map((message) => ({
       role: message.role,
       content: message.content,
+      clarification_choice: Boolean(message.clarificationChoice),
     }))
 
     const assistantMsg = await sendStreamMessage(messages, { sessionId })
@@ -697,6 +723,7 @@ const sendMessage = async () => {
 }
 
 .bubble {
+  min-width: 0;
   padding: 10px 14px;
   border-radius: 14px;
   line-height: 1.5;
@@ -734,12 +761,6 @@ const sendMessage = async () => {
   background-color: #5a9638;
   color: white;
 }
-
-.plain-answer-text {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 
 .stream-progress-bubble {
   display: flex;
@@ -821,7 +842,7 @@ const sendMessage = async () => {
   gap: 8px;
 }
 
-.correction-actions {
+.assistant-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

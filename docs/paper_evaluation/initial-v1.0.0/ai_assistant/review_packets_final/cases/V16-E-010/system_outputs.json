@@ -1,0 +1,351 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "For target gene PxJHE, three numeric effect evidence items were extracted: (1) Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection. (2) Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56%, developmental duration prolonged by 1 day. (3) Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51%, developmental duration prolonged by 1 day.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-E-010:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "gene_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_gene",
+            "query": "PxJHE"
+          },
+          "summary": "gene_value_search returned 2 evidence item(s).",
+          "facts": {
+            "field_concept": "target_gene",
+            "query": "PxJHE",
+            "candidates": [
+              {
+                "value": "PxJHE",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "PxJHE",
+                "field_concept": "target_gene",
+                "count": 3
+              },
+              {
+                "value": "Juvenile Hormone Epoxide hydrolase (PxJHEH)",
+                "confidence": 0.82,
+                "source": "database_distinct_value",
+                "matched_alias": "PxJHE",
+                "field_concept": "target_gene",
+                "count": 1
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.48
+        },
+        {
+          "id": "session:v16-V16-E-010:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "effect_numeric_extract",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_gene",
+                "operator": "eq",
+                "value": "PxJHE",
+                "value_origin": "session:v16-V16-E-010:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-E-010:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 20,
+            "effect_fields": [
+              "knockdown_efficiency",
+              "phenotypic_result",
+              "rnai_efficiency_on_phenotype"
+            ]
+          },
+          "summary": "effect_numeric_extract returned 3 evidence item(s).",
+          "facts": {
+            "parse_request": {
+              "table_group": "all_rnai_tables",
+              "scope": [
+                {
+                  "field_concept": "target_gene",
+                  "operator": "eq",
+                  "value": "PxJHE",
+                  "value_origin": "session:v16-V16-E-010:e1",
+                  "value_from_evidence": {
+                    "evidence_id": "session:v16-V16-E-010:e1",
+                    "path": "candidates.0.value",
+                    "limit": 10
+                  }
+                }
+              ],
+              "limit": 20,
+              "effect_fields": [
+                "knockdown_efficiency",
+                "phenotypic_result",
+                "rnai_efficiency_on_phenotype"
+              ]
+            },
+            "effect_records": [
+              {
+                "id": "RNAI_OTHERS_04576",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "dsRNA",
+                "dosage": "350 ng in 70 nL per larva",
+                "duration": "30 hours",
+                "knockdown_efficiency": "High",
+                "relative_mrna_level": "reduced by 95.59% at 6 h post-injection",
+                "phenotype": "Other",
+                "rnai_efficiency_on_phenotype": "Low",
+                "phenotypic_result": "Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection (Fig. 2C)",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "phenotypic_result",
+                "source_table": "others",
+                "raw_text": "Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection (Fig. 2C)",
+                "has_numeric_token": true,
+                "metric": "percent",
+                "value": 29.63,
+                "unit": "%",
+                "direction": "decrease",
+                "matched_span": "decreased by 29.63%",
+                "parse_pattern": "percent_reduction",
+                "confidence": 0.9
+              },
+              {
+                "id": "RNAI_OTHERS_04577",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "miRNA",
+                "dosage": "100 μM, 100 nL per larva",
+                "duration": "24 hours",
+                "knockdown_efficiency": "Medium",
+                "relative_mrna_level": "reduced by 40.53% at 18 h post-injection",
+                "phenotype": "Growth Inhibition",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "phenotypic_result": "Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56% (Fig. 6A); developmental duration prolonged by 1 day",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "phenotypic_result",
+                "source_table": "others",
+                "raw_text": "Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56% (Fig. 6A); developmental duration prolonged by 1 day",
+                "has_numeric_token": true,
+                "metric": "percent",
+                "value": 50.0,
+                "unit": "%",
+                "direction": "decrease",
+                "matched_span": "reduced by 50%",
+                "parse_pattern": "percent_reduction",
+                "confidence": 0.9
+              },
+              {
+                "id": "RNAI_OTHERS_04578",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "miRNA",
+                "dosage": "100 μM, 100 nL per larva",
+                "duration": "24 hours",
+                "knockdown_efficiency": "High",
+                "relative_mrna_level": "reduced by 85.38% at 24 h post-injection",
+                "phenotype": "Growth Inhibition",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "phenotypic_result": "Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51% (Fig. 6B); developmental duration prolonged by 1 day",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "phenotypic_result",
+                "source_table": "others",
+                "raw_text": "Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51% (Fig. 6B); developmental duration prolonged by 1 day",
+                "has_numeric_token": true,
+                "metric": "percent",
+                "value": 57.0,
+                "unit": "%",
+                "direction": "decrease",
+                "matched_span": "reduced by 57%",
+                "parse_pattern": "percent_reduction",
+                "confidence": 0.9
+              }
+            ],
+            "raw_effect_records": [
+              {
+                "id": "RNAI_OTHERS_04576",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "dsRNA",
+                "dosage": "350 ng in 70 nL per larva",
+                "duration": "30 hours",
+                "knockdown_efficiency": "High",
+                "relative_mrna_level": "reduced by 95.59% at 6 h post-injection",
+                "phenotype": "Other",
+                "rnai_efficiency_on_phenotype": "Low",
+                "phenotypic_result": "Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection (Fig. 2C)",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "knockdown_efficiency",
+                "source_table": "others",
+                "raw_text": "High",
+                "has_numeric_token": false
+              },
+              {
+                "id": "RNAI_OTHERS_04577",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "miRNA",
+                "dosage": "100 μM, 100 nL per larva",
+                "duration": "24 hours",
+                "knockdown_efficiency": "Medium",
+                "relative_mrna_level": "reduced by 40.53% at 18 h post-injection",
+                "phenotype": "Growth Inhibition",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "phenotypic_result": "Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56% (Fig. 6A); developmental duration prolonged by 1 day",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "knockdown_efficiency",
+                "source_table": "others",
+                "raw_text": "Medium",
+                "has_numeric_token": false
+              },
+              {
+                "id": "RNAI_OTHERS_04578",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "miRNA",
+                "dosage": "100 μM, 100 nL per larva",
+                "duration": "24 hours",
+                "knockdown_efficiency": "High",
+                "relative_mrna_level": "reduced by 85.38% at 24 h post-injection",
+                "phenotype": "Growth Inhibition",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "phenotypic_result": "Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51% (Fig. 6B); developmental duration prolonged by 1 day",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "knockdown_efficiency",
+                "source_table": "others",
+                "raw_text": "High",
+                "has_numeric_token": false
+              },
+              {
+                "id": "RNAI_OTHERS_04576",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "dsRNA",
+                "dosage": "350 ng in 70 nL per larva",
+                "duration": "30 hours",
+                "knockdown_efficiency": "High",
+                "relative_mrna_level": "reduced by 95.59% at 6 h post-injection",
+                "phenotype": "Other",
+                "rnai_efficiency_on_phenotype": "Low",
+                "phenotypic_result": "Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection (Fig. 2C)",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "rnai_efficiency_on_phenotype",
+                "source_table": "others",
+                "raw_text": "Low",
+                "has_numeric_token": false
+              },
+              {
+                "id": "RNAI_OTHERS_04577",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "miRNA",
+                "dosage": "100 μM, 100 nL per larva",
+                "duration": "24 hours",
+                "knockdown_efficiency": "Medium",
+                "relative_mrna_level": "reduced by 40.53% at 18 h post-injection",
+                "phenotype": "Growth Inhibition",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "phenotypic_result": "Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56% (Fig. 6A); developmental duration prolonged by 1 day",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "rnai_efficiency_on_phenotype",
+                "source_table": "others",
+                "raw_text": "Medium",
+                "has_numeric_token": false
+              },
+              {
+                "id": "RNAI_OTHERS_04578",
+                "target_pest": "Plutella xylostella",
+                "target_gene": "PxJHE",
+                "gene_type": "Metamorphosis",
+                "gene_function": "Regulates juvenile hormone titer, involved in development and metamorphosis.",
+                "rna_type": "miRNA",
+                "dosage": "100 μM, 100 nL per larva",
+                "duration": "24 hours",
+                "knockdown_efficiency": "High",
+                "relative_mrna_level": "reduced by 85.38% at 24 h post-injection",
+                "phenotype": "Growth Inhibition",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "phenotypic_result": "Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51% (Fig. 6B); developmental duration prolonged by 1 day",
+                "reference": "Novel miR-108 and miR-234 target juvenile hormone esterase to regulate the response of Plutella xylostella to Cry1Ac protoxin",
+                "effect_field": "rnai_efficiency_on_phenotype",
+                "source_table": "others",
+                "raw_text": "Medium",
+                "has_numeric_token": false
+              }
+            ],
+            "records_examined": 9,
+            "unparsed_count": 6,
+            "qualitative_without_number_count": 6
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI2",
+            "source_evidence_ids": [
+              "session:v16-V16-E-010:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 24.01
+        }
+      ],
+      "latency_ms": 26500.5
+    },
+    "no_tool": {
+      "answer": "I am unable to access any database or evidence repository to retrieve numeric effect evidence for the target gene PxJHE. As a no-tool baseline assistant, I cannot extract, search, or verify project‑specific records, values, or counts. If you can describe the conceptual meaning of \"numeric effect evidence\" (for example, knockdown efficiency, growth inhibition, mortality rates, or gene expression fold‑changes), I can explain general principles, but I cannot provide any database‑specific data for PxJHE.",
+      "latency_ms": 3733
+    }
+  }
+}

@@ -1,13 +1,13 @@
 <template>
   <div v-if="resultData" class="q-pa-md">
-    <div v-if="resultData.is_irrelevant" class="column items-center q-pa-xl bg-orange-1 rounded-borders border-orange-2">
+    <div v-if="isIrrelevant" class="column items-center q-pa-xl bg-orange-1 rounded-borders border-orange-2">
       <q-icon name="report_problem" color="warning" size="4em" class="q-mb-md" />
       <div class="text-h6 text-weight-bold text-orange-9 q-mb-sm">Reference Relevance Check Failed</div>
       <div class="text-subtitle1 text-grey-8 text-center">
-        The uploaded paper does not appear to match the AI_article_search extraction scope.
+        The uploaded paper does not appear to match the AI Reader extraction scope.
       </div>
       <div class="q-mt-md text-caption text-grey-6 text-center" style="max-width: 500px">
-        <strong>Decision Logic:</strong> {{ resultData.classification_reasoning }}
+        <strong>Decision Logic:</strong> {{ classificationReasoning }}
       </div>
     </div>
 
@@ -16,14 +16,14 @@
         <div class="text-h6">Extraction Results</div>
         <q-space />
         <q-chip color="primary" text-color="white" icon="category">
-          Category: {{ String(resultData.category || '').toUpperCase() }}
+          Category: {{ String(primaryCategory).toUpperCase() }}
         </q-chip>
       </div>
 
       <q-card flat bordered class="q-mb-md">
         <q-card-section>
           <div class="text-subtitle2 text-grey-8">Classification Reasoning</div>
-          <div>{{ resultData.classification_reasoning }}</div>
+          <div>{{ classificationReasoning }}</div>
         </q-card-section>
       </q-card>
 
@@ -70,6 +70,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { getAIReaderDisplayModel } from './aiReaderResultAdapter.js'
 
 const props = defineProps({
   resultData: {
@@ -85,19 +86,25 @@ const displayRows = computed(() => {
 
   return displayRecords.value.map((record, index) => ({
     ...record,
-    __row_key: record.id ?? record.record_id ?? index,
+    __row_key: record.projection_id || index,
   }))
 })
+
+const displayModel = computed(() => (
+  props.resultData
+    ? getAIReaderDisplayModel(props.resultData)
+    : { columns: [], rows: [], classification: { isIrrelevant: false, primaryCategory: '', reasoning: '' } }
+))
+const isIrrelevant = computed(() => displayModel.value.classification.isIrrelevant)
+const primaryCategory = computed(() => displayModel.value.classification.primaryCategory)
+const classificationReasoning = computed(() => displayModel.value.classification.reasoning)
 
 const displayRecords = computed(() => {
   if (!props.resultData) {
     return []
   }
 
-  return props.resultData.display_records
-    || props.resultData.normalized_records
-    || props.resultData.records
-    || []
+  return displayModel.value.rows
 })
 
 const tableColumns = computed(() => {
@@ -120,12 +127,7 @@ const displayColumns = computed(() => {
     return []
   }
 
-  if (Array.isArray(props.resultData.display_columns) && props.resultData.display_columns.length > 0) {
-    return props.resultData.display_columns
-  }
-
-  const firstRecord = displayRecords.value[0]
-  return firstRecord ? Object.keys(firstRecord) : []
+  return displayModel.value.columns
 })
 </script>
 

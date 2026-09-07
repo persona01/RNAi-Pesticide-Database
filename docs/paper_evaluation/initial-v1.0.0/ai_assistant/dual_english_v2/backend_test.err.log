@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "D:\Profession\RNAi_Database\project\quasar-main\backend\app.py", line 56, in <module>
+    conn = get_db()
+  File "D:\Profession\RNAi_Database\project\quasar-main\backend\database.py", line 310, in get_db
+    return get_pooled_db()
+  File "D:\Profession\RNAi_Database\project\quasar-main\backend\database.py", line 306, in get_pooled_db
+    return DatabaseConnection()
+  File "D:\Profession\RNAi_Database\project\quasar-main\backend\database.py", line 202, in __init__
+    self._conn = self._acquire_connection()
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Profession\RNAi_Database\project\quasar-main\backend\database.py", line 212, in _acquire_connection
+    return pool.getconn()
+           ~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Roaming\Python\Python313\site-packages\psycopg_pool\pool.py", line 218, in getconn
+    raise PoolTimeout(
+        f"couldn't get a connection after {timeout:.2f} sec"
+    ) from None
+error connecting in 'pool-1': connection timeout expired
+psycopg_pool.PoolTimeout: couldn't get a connection after 5.00 sec
+error connecting in 'pool-1': connection timeout expired
+error connecting in 'pool-1': connection timeout expired

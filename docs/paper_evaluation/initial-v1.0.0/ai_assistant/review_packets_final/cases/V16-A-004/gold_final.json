@@ -1,0 +1,45 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-A-004",
+  "category": "concept",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "Knockdown efficiency（敲低效率）衡量目标基因的RNA或蛋白相对对照下降了多少，属于分子层面的读数。Phenotype effect（表型效应）衡量处理后可观察性状的变化，如死亡、生长、发育、取食或繁殖，属于功能结果。两者相关但不等价：强敲低可能因功能冗余、时间或阈值效应而表型较弱；明显表型也可能受到组织特异性、递送、非靶效应或一般毒性的影响，因此应分别测量并用适当对照解释。",
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Must define knockdown efficiency as reduction in target RNA and/or protein relative to a control.",
+    "Must define phenotype effect as a downstream observable biological outcome.",
+    "Must state that molecular knockdown and phenotype magnitude are not interchangeable.",
+    "Must allow strong knockdown with weak phenotype because of redundancy, timing, tissue, or threshold effects.",
+    "Must allow phenotype without proportional knockdown because of delivery effects, off-target effects, or nonspecific toxicity.",
+    "Must require appropriate controls or separate measurement when attributing phenotype to target knockdown."
+  ],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "basis": "scientific_rubric",
+      "detail": "Scientific rubric separates molecular target engagement from downstream organismal phenotype; causal interpretation depends on timing, tissue, redundancy, delivery, and controls."
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Concept-only gold; no database records were queried for the answer."
+  ]
+}

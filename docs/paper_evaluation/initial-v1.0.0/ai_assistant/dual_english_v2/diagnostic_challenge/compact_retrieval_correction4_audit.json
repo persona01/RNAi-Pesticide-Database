@@ -1,0 +1,410 @@
+[
+  {
+    "id": "V16-DG-E-004",
+    "original_result": {
+      "id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "answer": "Based on the supplied evidence, no raw effect records have low confidence due to numeric parsing failure. All 20 shown rows (from a total of 300 qualitiative effect records in the `sigs` source table) contain only qualitative text fields such as \"No significant reduction\" or \"Induced higher mortality.\" No numeric values (e.g., fold-change, p-value, percent knockdown) are present in the displayed fields that could fail parsing. Therefore, within this bounded set of example rows, there are zero records meeting the criterion. The database is truncated, but none of the provided examples involve numeric parsing failure.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "qualitative_effect_records",
+        "normalized": {},
+        "total_count": 300,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 63,
+            "higs": 14,
+            "migs": 21,
+            "vigs": 1,
+            "others": 201
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01013",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant lethal effect"
+          },
+          {
+            "record_id": "RNAI_SIGS_01015",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant lethal effect"
+          },
+          {
+            "record_id": "RNAI_SIGS_01016",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap",
+            "Relative mRNA Level": "Significantly suppressed",
+            "Phenotypic Result": "Induced higher mortality"
+          },
+          {
+            "record_id": "RNAI_SIGS_01108",
+            "source_table": "sigs",
+            "target_pest": "Ostrinia furnacalis",
+            "target_gene": "CHT10",
+            "Phenotypic Result": "Increased larval mortality"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)",
+            "Relative mRNA Level": "reduced transcript levels",
+            "Phenotypic Result": "Increased mortality"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht",
+            "Relative mRNA Level": "No significant reduction for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht",
+            "Relative mRNA Level": "No significant reduction for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01302",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp",
+            "Phenotypic Result": "No significant effects on mortality, gene expression, or dsRNA degradation (control for experiments)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01303",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp",
+            "Phenotypic Result": "No significant effects on mortality or gene expression (control for oral experiments)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01345",
+            "source_table": "sigs",
+            "target_pest": "Agrilus planipennis",
+            "target_gene": "OBP5",
+            "Relative mRNA Level": "No significant reduction observed"
+          },
+          {
+            "record_id": "RNAI_SIGS_01381",
+            "source_table": "sigs",
+            "target_pest": "Bactericera cockerelli",
+            "target_gene": "activating transcription factor 4",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant mortality or malformations observed in immature and adult psyllids."
+          },
+          {
+            "record_id": "RNAI_SIGS_01485",
+            "source_table": "sigs",
+            "target_pest": "Cosmopolites sordidus",
+            "target_gene": "lgl",
+            "Phenotypic Result": "No significant mortality above control levels."
+          },
+          {
+            "record_id": "RNAI_SIGS_01486",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-1",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01487",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01488",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01489",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 1",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01490",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01538",
+            "source_table": "sigs",
+            "target_pest": "Brassicogethes aeneus",
+            "target_gene": "green fluorescent protein",
+            "Phenotypic Result": "No significant effect on mortality or gene expression compared to control."
+          },
+          {
+            "record_id": "RNAI_SIGS_01578",
+            "source_table": "sigs",
+            "target_pest": "Plautia stali",
+            "target_gene": "multicopper oxidase 2",
+            "Phenotypic Result": "No mortality or phenotypic effects observed in fifth-instar nymphs."
+          },
+          {
+            "record_id": "RNAI_SIGS_01622",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdTorso",
+            "Relative mRNA Level": "reduced"
+          }
+        ]
+      },
+      "evidence_chars": 4581,
+      "usage": {
+        "prompt_tokens": 1383,
+        "completion_tokens": 428,
+        "total_tokens": 1811
+      },
+      "latency_ms": 6200,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "answer": "The database contains a total of 300 raw effect records with low confidence where numeric parsing failed (no parseable numeric value found in the raw effect text). These records are drawn from the `sigs` table (63), `higs` (14), `migs` (21), `vigs` (1), and other source tables (201). Only 20 example rows are shown due to truncation; the complete set is not displayed.\n\nAll shown records have `confidence: \"low\"` and `numeric_parse_status: \"failed_no_numeric_value\"`. Examples include:\n\n- **RNAI_SIGS_01013**: *Spodoptera litura*, target gene *mesh*, \"No significant reduction\" in mRNA, \"No significant lethal effect\".\n- **RNAI_SIGS_01016**: *S. litura*, gene *iap*, \"Significantly suppressed\" mRNA and \"Induced higher mortality\".\n- **RNAI_SIGS_01302**: *Euschistus heros*, GFP control, \"No significant effects on mortality…\".\n- **RNAI_SIGS_01486–01490**: *Nilaparvata lugens*, various trehalase/trehalose genes, \"Molting deformities and mortality observed (no quantitative data)\".\n- **RNAI_SIGS_01622**: *Leptinotarsa decemlineata*, gene *LdTorso*, \"reduced\" mRNA level.\n\nThese records represent qualitative outcomes (e.g., \"no significant reduction\", \"increased mortality\") that could not be converted to numeric values and are thus marked as low‑confidence raw evidence.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "qualitative_effect_records",
+        "normalized": {},
+        "total_count": 300,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 63,
+            "higs": 14,
+            "migs": 21,
+            "vigs": 1,
+            "others": 201
+          },
+          "selection_rule": "non-empty raw effect text with no parseable numeric value; retain as low-confidence raw evidence"
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01013",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant lethal effect",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01015",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant lethal effect",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01016",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap",
+            "Relative mRNA Level": "Significantly suppressed",
+            "Phenotypic Result": "Induced higher mortality",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01108",
+            "source_table": "sigs",
+            "target_pest": "Ostrinia furnacalis",
+            "target_gene": "CHT10",
+            "Phenotypic Result": "Increased larval mortality",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)",
+            "Relative mRNA Level": "reduced transcript levels",
+            "Phenotypic Result": "Increased mortality",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht",
+            "Relative mRNA Level": "No significant reduction for PxCht mRNA",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht",
+            "Relative mRNA Level": "No significant reduction for PxCht mRNA",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01302",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp",
+            "Phenotypic Result": "No significant effects on mortality, gene expression, or dsRNA degradation (control for experiments).",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01303",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp",
+            "Phenotypic Result": "No significant effects on mortality or gene expression (control for oral experiments).",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01345",
+            "source_table": "sigs",
+            "target_pest": "Agrilus planipennis",
+            "target_gene": "OBP5",
+            "Relative mRNA Level": "No significant reduction observed",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01381",
+            "source_table": "sigs",
+            "target_pest": "Bactericera cockerelli",
+            "target_gene": "activating transcription factor 4",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant mortality or malformations observed in immature and adult psyllids.",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01485",
+            "source_table": "sigs",
+            "target_pest": "Cosmopolites sordidus",
+            "target_gene": "lgl",
+            "Phenotypic Result": "No significant mortality above control levels.",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01486",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-1",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01487",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01488",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01489",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 1",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01490",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01538",
+            "source_table": "sigs",
+            "target_pest": "Brassicogethes aeneus",
+            "target_gene": "green fluorescent protein",
+            "Phenotypic Result": "No significant effect on mortality or gene expression compared to control.",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01578",
+            "source_table": "sigs",
+            "target_pest": "Plautia stali",
+            "target_gene": "multicopper oxidase 2",
+            "Phenotypic Result": "No mortality or phenotypic effects observed in fifth-instar nymphs.",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          },
+          {
+            "record_id": "RNAI_SIGS_01622",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdTorso",
+            "Relative mRNA Level": "reduced",
+            "numeric_parse_status": "failed_no_numeric_value",
+            "confidence": "low"
+          }
+        ]
+      },
+      "evidence_chars": 6139,
+      "usage": {
+        "prompt_tokens": 1716,
+        "completion_tokens": 553,
+        "total_tokens": 2269
+      },
+      "latency_ms": 6728,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+]

@@ -1,0 +1,894 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-X-002",
+      "run_key": "V16-NL-X-002",
+      "group": "natural cross_table",
+      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "correction",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [
+        "compare_distribution_between_scopes"
+      ],
+      "compiler_rejections": [],
+      "gate_rejections": [
+        {
+          "tool": "compare_distribution_between_scopes",
+          "reason_code": "non_canonical_intent_shape",
+          "offending_path": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+        }
+      ],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Compare the RNA type distributions in SIGS and HIGS.",
+          "terminal": "correction",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [
+            "compare_distribution_between_scopes"
+          ],
+          "compiler_rejections": [],
+          "gate_rejections": [
+            {
+              "tool": "compare_distribution_between_scopes",
+              "reason_code": "non_canonical_intent_shape",
+              "offending_path": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+            }
+          ],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 31637.88,
+            "route_ms": 0.09,
+            "planner_ms": 22316.16,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 29555.7,
+            "planner_input_chars": 991,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 247,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 213,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.12,
+            "llm_provider_ms": 29527.46,
+            "llm_input_chars": 14472,
+            "llm_output_chars": 1116
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "651ce43b-9fd8-47ff-82a3-23dc673c6d2a",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "correction",
+              "workflow": {
+                "request_id": "651ce43b-9fd8-47ff-82a3-23dc673c6d2a",
+                "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                "terminal": "correction",
+                "tasks": [
+                  {
+                    "id": "task1",
+                    "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                    "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-X-002:e1",
+                    "round": 1,
+                    "kind": "gate_rejected_evidence",
+                    "evidence_role": "rejected_evidence",
+                    "status": "rejected",
+                    "tool": "compare_distribution_between_scopes",
+                    "source_params": {
+                      "field_concept": "rna_type",
+                      "scopes": [
+                        {
+                          "table_group": "spray_induced_records"
+                        },
+                        {
+                          "table_group": "host_induced_records"
+                        }
+                      ]
+                    },
+                    "summary": "compare_distribution_between_scopes rejected before execution: non_canonical_intent_shape",
+                    "facts": {
+                      "offending_path": "tool_intents.0.argument_intent.scopes.0.0.table_group",
+                      "diagnostics": {
+                        "violations": [
+                          {
+                            "tool_intent_id": "tool1",
+                            "tool": "compare_distribution_between_scopes",
+                            "path": "tool_intents.0.argument_intent.scopes.0.0.table_group",
+                            "reason": "non_canonical_intent_shape"
+                          },
+                          {
+                            "tool_intent_id": "tool1",
+                            "tool": "compare_distribution_between_scopes",
+                            "path": "tool_intents.0.argument_intent.scopes.0.0",
+                            "reason": "non_canonical_intent_shape"
+                          },
+                          {
+                            "tool_intent_id": "tool1",
+                            "tool": "compare_distribution_between_scopes",
+                            "path": "tool_intents.0.argument_intent.scopes.0.0",
+                            "reason": "non_canonical_intent_shape"
+                          },
+                          {
+                            "tool_intent_id": "tool1",
+                            "tool": "compare_distribution_between_scopes",
+                            "path": "tool_intents.0.argument_intent.scopes.1.0.table_group",
+                            "reason": "non_canonical_intent_shape"
+                          }
+                        ]
+                      },
+                      "tool_intent_id": "tool1"
+                    },
+                    "coverage": {
+                      "executed_tables": []
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "tool1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "non_canonical_intent_shape",
+                    "elapsed_ms": 0.0
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Compare the RNA type distributions in SIGS and HIGS."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Compare the RNA type distributions in SIGS and HIGS."
+                  ]
+                },
+                "answer": {
+                  "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "claims": [],
+                  "limitations": [
+                    "non_canonical_intent_shape",
+                    "non_canonical_intent_shape"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                          "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "tool1",
+                          "task_id": "task1",
+                          "tool": "compare_distribution_between_scopes",
+                          "argument_intent": {
+                            "field_concept": "rna_type",
+                            "scopes": [
+                              {
+                                "table_group": "spray_induced_records"
+                              },
+                              {
+                                "table_group": "host_induced_records"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                          "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "tool1",
+                          "task_id": "task1",
+                          "tool": "compare_distribution_between_scopes",
+                          "argument_intent": {
+                            "field_concept": "rna_type",
+                            "scopes": [
+                              {
+                                "table_group": "spray_induced_records"
+                              },
+                              {
+                                "table_group": "host_induced_records"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "tool1",
+                        "task_id": "task1",
+                        "tool": "compare_distribution_between_scopes",
+                        "argument_intent": {
+                          "field_concept": "rna_type",
+                          "scopes": [
+                            {
+                              "table_group": "spray_induced_records"
+                            },
+                            {
+                              "table_group": "host_induced_records"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [],
+                    "compiler_results": [],
+                    "gate_results": [],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-X-002:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task1",
+                          "enough": false,
+                          "accepted_evidence_ids": [],
+                          "rejected_evidence": [],
+                          "missing_question_parts": [
+                            "Compare the RNA type distributions in SIGS and HIGS."
+                          ]
+                        }
+                      ],
+                      "uncovered_question_parts": [
+                        "Compare the RNA type distributions in SIGS and HIGS."
+                      ]
+                    },
+                    "planner_ms": 22316.16,
+                    "tool_ms": 0.0,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 991,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.09,
+                  "planner_ms": 22316.16,
+                  "gate_ms": 0.0,
+                  "tool_ms": 0.0,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 29555.7,
+                  "planner_input_chars": 991,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 247,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 213,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.12,
+                  "llm_provider_ms": 29527.46,
+                  "llm_input_chars": 14472,
+                  "llm_output_chars": 1116
+                },
+                "stop_reason": "correction",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-X-002",
+                  "next_evidence_number": 2,
+                  "last_question": "Compare the RNA type distributions in SIGS and HIGS.",
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                      "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {
+                    "original_question": "Compare the RNA type distributions in SIGS and HIGS.",
+                    "corrected_questions": [
+                      {
+                        "id": "cq1",
+                        "question": "Show the database evidence available for the answerable parts of: Compare the RNA type distributions in SIGS and HIGS.",
+                        "preserved_intent": "Keep the user's database evidence request.",
+                        "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                        "expected_route": "evidence",
+                        "confidence": "low"
+                      }
+                    ],
+                    "issues": [
+                      {
+                        "code": "non_canonical_intent_shape",
+                        "stage": "validator",
+                        "message": "compare_distribution_between_scopes could not execute the requested form.",
+                        "repair_hint": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+                      },
+                      {
+                        "code": "non_canonical_intent_shape",
+                        "stage": "validator",
+                        "message": "The workflow repeatedly rejected this executable form.",
+                        "repair_hint": ""
+                      }
+                    ]
+                  },
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": true,
+                  "message": "I can rewrite this into a version the current evidence workflow can answer.",
+                  "corrected_questions": [
+                    {
+                      "id": "cq1",
+                      "question": "Show the database evidence available for the answerable parts of: Compare the RNA type distributions in SIGS and HIGS.",
+                      "preserved_intent": "Keep the user's database evidence request.",
+                      "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                      "expected_route": "evidence",
+                      "confidence": "low"
+                    }
+                  ],
+                  "issues": [
+                    {
+                      "code": "non_canonical_intent_shape",
+                      "stage": "validator",
+                      "message": "compare_distribution_between_scopes could not execute the requested form.",
+                      "repair_hint": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+                    },
+                    {
+                      "code": "non_canonical_intent_shape",
+                      "stage": "validator",
+                      "message": "The workflow repeatedly rejected this executable form.",
+                      "repair_hint": ""
+                    }
+                  ],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Compare the RNA type distributions in SIGS and HIGS."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "correction",
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Compare the RNA type distributions in SIGS and HIGS.",
+                "preserved_intent": "Keep the user's database evidence request.",
+                "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "non_canonical_intent_shape",
+                "stage": "validator",
+                "message": "compare_distribution_between_scopes could not execute the requested form.",
+                "repair_hint": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+              },
+              {
+                "code": "non_canonical_intent_shape",
+                "stage": "validator",
+                "message": "The workflow repeatedly rejected this executable form.",
+                "repair_hint": ""
+              }
+            ],
+            "retryable": true
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 31638.08,
+        "route_ms": 0.09,
+        "planner_ms": 22316.16,
+        "gate_ms": 0.0,
+        "tool_ms": 0.0,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 29555.7,
+        "planner_input_chars": 991,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 247,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 213,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.12,
+        "llm_provider_ms": 29527.46,
+        "llm_input_chars": 14472,
+        "llm_output_chars": 1116
+      },
+      "event_count": 20,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "651ce43b-9fd8-47ff-82a3-23dc673c6d2a",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "correction",
+          "workflow": {
+            "request_id": "651ce43b-9fd8-47ff-82a3-23dc673c6d2a",
+            "question": "Compare the RNA type distributions in SIGS and HIGS.",
+            "terminal": "correction",
+            "tasks": [
+              {
+                "id": "task1",
+                "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-X-002:e1",
+                "round": 1,
+                "kind": "gate_rejected_evidence",
+                "evidence_role": "rejected_evidence",
+                "status": "rejected",
+                "tool": "compare_distribution_between_scopes",
+                "source_params": {
+                  "field_concept": "rna_type",
+                  "scopes": [
+                    {
+                      "table_group": "spray_induced_records"
+                    },
+                    {
+                      "table_group": "host_induced_records"
+                    }
+                  ]
+                },
+                "summary": "compare_distribution_between_scopes rejected before execution: non_canonical_intent_shape",
+                "facts": {
+                  "offending_path": "tool_intents.0.argument_intent.scopes.0.0.table_group",
+                  "diagnostics": {
+                    "violations": [
+                      {
+                        "tool_intent_id": "tool1",
+                        "tool": "compare_distribution_between_scopes",
+                        "path": "tool_intents.0.argument_intent.scopes.0.0.table_group",
+                        "reason": "non_canonical_intent_shape"
+                      },
+                      {
+                        "tool_intent_id": "tool1",
+                        "tool": "compare_distribution_between_scopes",
+                        "path": "tool_intents.0.argument_intent.scopes.0.0",
+                        "reason": "non_canonical_intent_shape"
+                      },
+                      {
+                        "tool_intent_id": "tool1",
+                        "tool": "compare_distribution_between_scopes",
+                        "path": "tool_intents.0.argument_intent.scopes.0.0",
+                        "reason": "non_canonical_intent_shape"
+                      },
+                      {
+                        "tool_intent_id": "tool1",
+                        "tool": "compare_distribution_between_scopes",
+                        "path": "tool_intents.0.argument_intent.scopes.1.0.table_group",
+                        "reason": "non_canonical_intent_shape"
+                      }
+                    ]
+                  },
+                  "tool_intent_id": "tool1"
+                },
+                "coverage": {
+                  "executed_tables": []
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "tool1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "non_canonical_intent_shape",
+                "elapsed_ms": 0.0
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task1",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [],
+                  "missing_question_parts": [
+                    "Compare the RNA type distributions in SIGS and HIGS."
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "Compare the RNA type distributions in SIGS and HIGS."
+              ]
+            },
+            "answer": {
+              "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+              "claims": [],
+              "limitations": [
+                "non_canonical_intent_shape",
+                "non_canonical_intent_shape"
+              ],
+              "confidence": "low",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                      "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "tool1",
+                      "task_id": "task1",
+                      "tool": "compare_distribution_between_scopes",
+                      "argument_intent": {
+                        "field_concept": "rna_type",
+                        "scopes": [
+                          {
+                            "table_group": "spray_induced_records"
+                          },
+                          {
+                            "table_group": "host_induced_records"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                      "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "tool1",
+                      "task_id": "task1",
+                      "tool": "compare_distribution_between_scopes",
+                      "argument_intent": {
+                        "field_concept": "rna_type",
+                        "scopes": [
+                          {
+                            "table_group": "spray_induced_records"
+                          },
+                          {
+                            "table_group": "host_induced_records"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "tool1",
+                    "task_id": "task1",
+                    "tool": "compare_distribution_between_scopes",
+                    "argument_intent": {
+                      "field_concept": "rna_type",
+                      "scopes": [
+                        {
+                          "table_group": "spray_induced_records"
+                        },
+                        {
+                          "table_group": "host_induced_records"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [],
+                "compiler_results": [],
+                "gate_results": [],
+                "evidence_ids": [
+                  "session:v16-V16-NL-X-002:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": false,
+                      "accepted_evidence_ids": [],
+                      "rejected_evidence": [],
+                      "missing_question_parts": [
+                        "Compare the RNA type distributions in SIGS and HIGS."
+                      ]
+                    }
+                  ],
+                  "uncovered_question_parts": [
+                    "Compare the RNA type distributions in SIGS and HIGS."
+                  ]
+                },
+                "planner_ms": 22316.16,
+                "tool_ms": 0.0,
+                "judge_ms": 0.0,
+                "planner_input_chars": 991,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.09,
+              "planner_ms": 22316.16,
+              "gate_ms": 0.0,
+              "tool_ms": 0.0,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 29555.7,
+              "planner_input_chars": 991,
+              "judge_input_chars": 0,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 247,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 213,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.12,
+              "llm_provider_ms": 29527.46,
+              "llm_input_chars": 14472,
+              "llm_output_chars": 1116
+            },
+            "stop_reason": "correction",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-X-002",
+              "next_evidence_number": 2,
+              "last_question": "Compare the RNA type distributions in SIGS and HIGS.",
+              "tasks": [
+                {
+                  "id": "task1",
+                  "question": "Compare the RNA type distributions in SIGS and HIGS.",
+                  "goal": "Use compare_distribution_between_scopes to compare rna_type distributions between spray_induced_records and host_induced_records.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {
+                "original_question": "Compare the RNA type distributions in SIGS and HIGS.",
+                "corrected_questions": [
+                  {
+                    "id": "cq1",
+                    "question": "Show the database evidence available for the answerable parts of: Compare the RNA type distributions in SIGS and HIGS.",
+                    "preserved_intent": "Keep the user's database evidence request.",
+                    "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                    "expected_route": "evidence",
+                    "confidence": "low"
+                  }
+                ],
+                "issues": [
+                  {
+                    "code": "non_canonical_intent_shape",
+                    "stage": "validator",
+                    "message": "compare_distribution_between_scopes could not execute the requested form.",
+                    "repair_hint": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+                  },
+                  {
+                    "code": "non_canonical_intent_shape",
+                    "stage": "validator",
+                    "message": "The workflow repeatedly rejected this executable form.",
+                    "repair_hint": ""
+                  }
+                ]
+              },
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": true,
+              "message": "I can rewrite this into a version the current evidence workflow can answer.",
+              "corrected_questions": [
+                {
+                  "id": "cq1",
+                  "question": "Show the database evidence available for the answerable parts of: Compare the RNA type distributions in SIGS and HIGS.",
+                  "preserved_intent": "Keep the user's database evidence request.",
+                  "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                  "expected_route": "evidence",
+                  "confidence": "low"
+                }
+              ],
+              "issues": [
+                {
+                  "code": "non_canonical_intent_shape",
+                  "stage": "validator",
+                  "message": "compare_distribution_between_scopes could not execute the requested form.",
+                  "repair_hint": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+                },
+                {
+                  "code": "non_canonical_intent_shape",
+                  "stage": "validator",
+                  "message": "The workflow repeatedly rejected this executable form.",
+                  "repair_hint": ""
+                }
+              ],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Compare the RNA type distributions in SIGS and HIGS."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "correction",
+        "message": "I can rewrite this into a version the current evidence workflow can answer.",
+        "corrected_questions": [
+          {
+            "id": "cq1",
+            "question": "Show the database evidence available for the answerable parts of: Compare the RNA type distributions in SIGS and HIGS.",
+            "preserved_intent": "Keep the user's database evidence request.",
+            "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+            "expected_route": "evidence",
+            "confidence": "low"
+          }
+        ],
+        "issues": [
+          {
+            "code": "non_canonical_intent_shape",
+            "stage": "validator",
+            "message": "compare_distribution_between_scopes could not execute the requested form.",
+            "repair_hint": "tool_intents.0.argument_intent.scopes.0.0.table_group"
+          },
+          {
+            "code": "non_canonical_intent_shape",
+            "stage": "validator",
+            "message": "The workflow repeatedly rejected this executable form.",
+            "repair_hint": ""
+          }
+        ],
+        "retryable": true
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-X-002",
+      "category": "cross_table",
+      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+      "answer": "In both SIGS (Spray-Induced Gene Silencing) and HIGS (Host-Induced Gene Silencing), the functional RNA types are primarily double-stranded RNA (dsRNA) and small interfering RNAs (siRNAs). However, their **distribution**—in terms of source, length, processing, and delivery—differs significantly:\n\n### SIGS (Spray-Induced Gene Silencing)\n- **Applied RNA types**: Exogenous dsRNA (typically 200–500 bp) or synthetic siRNAs (21–24 nt) are sprayed directly onto plant surfaces.\n- **Distribution**: The applied RNA must penetrate plant cuticles or be taken up by pathogens (e.g., fungi, bacteria, or insects) on the surface. Once inside the target organism, the dsRNA is processed by its own Dicer-like enzymes into siRNAs, which then guide silencing.\n- **Key features**: RNA type distribution is initially skewed heavily toward the applied long dsRNA or synthetic siRNAs. After processing, endogenous siRNAs appear, but their levels depend on the efficiency of uptake and Dicer activity in the target. No host-plant RNA processing is required for the initial trigger.\n\n### HIGS (Host-Induced Gene Silencing)\n- **Expressed RNA types**: The host plant is genetically engineered to express long dsRNA or hairpin RNA (usually >100 bp) from a transgene. This dsRNA is processed by the plant’s own Dicer-like proteins into siRNAs (mostly 21–22 nt, with a 24-nt class also possible).\n- **Distribution**: The siRNAs are produced within the host plant cells and then move systemically (via phloem or plasmodesmata) or are transferred to attacking pathogens (e.g., fungi, nematodes) through cross-kingdom RNAi. The distribution thus includes plant-produced siRNAs that are often of homogenous size (21–22 nt) and can be mobile.\n- **Key features**: The RNA type distribution in HIGS is dominated by endogenous plant-processed siRNAs. Very little full-length dsRNA remains intact; most is cleaved into small RNA populations. In contrast to SIGS, no exogenous RNA is introduced—the RNA is continually synthesized and processed by the host.\n\n### Summary Table\n\n| Aspect | SIGS | HIGS |\n|--------|------|------|\n| **Primary RNA type applied/expressed** | Exogenous dsRNA or siRNA | Endogenous dsRNA (transgene) |\n| **Processing location** | In the target organism (e.g., pest or pathogen) | In the host plant |\n| **Dominant small RNA species** | siRNAs derived from exogenous trigger, often heterogeneous in size | Plant‑produced siRNAs, predominantly 21–22 nt |\n| **Presence of full‑length dsRNA** | Present initially on the surface; transient | Rarely persists; rapidly processed in planta |\n| **Mobility** | Limited; requires direct contact or uptake | Systemically mobile within plant, and can transfer to pathogens |\n\nThus, the **distributions of RNA types** differ mainly in their source (exogenous vs. endogenous), processing site (target vs. host), and the length/size profile of the siRNAs generated. Both approaches ultimately rely on dsRNA and siRNAs, but the relative proportions of these species at any given time depend on the specific delivery and processing dynamics.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 11648,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

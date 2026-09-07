@@ -1,0 +1,32 @@
+{
+  "route": "mixed",
+  "terminal": "answer",
+  "evidence_terminal": "answer",
+  "tools": [
+    "text_field_search"
+  ],
+  "evidence_kinds": [
+    {
+      "id": "session:v16-V16-MX-002:e1",
+      "kind": "empty_evidence",
+      "role": "answer_evidence",
+      "tool": "text_field_search",
+      "reason_code": ""
+    }
+  ],
+  "judge": {
+    "tasks": [
+      {
+        "task_id": "task1",
+        "enough": true,
+        "accepted_evidence_ids": [
+          "session:v16-V16-MX-002:e1"
+        ],
+        "rejected_evidence": [],
+        "missing_question_parts": []
+      }
+    ],
+    "uncovered_question_parts": []
+  },
+  "stop_reason": "answer_evidence_ready"
+}

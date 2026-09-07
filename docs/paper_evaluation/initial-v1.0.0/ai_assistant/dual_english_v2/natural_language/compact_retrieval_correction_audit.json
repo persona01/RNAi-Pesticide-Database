@@ -1,0 +1,383 @@
+[
+  {
+    "id": "V16-NL-E-002",
+    "original_result": {
+      "id": "V16-NL-E-002",
+      "category": "single_entity",
+      "question": "Which RNAi records report an increase in mortality as a percentage?",
+      "answer": "Based on the supplied evidence bundle (2808 total records, truncated), the following RNAi records explicitly report a mortality percentage, indicating an increase over controls:\n\n- **RNAI_SIGS_00010** – 100% larval mortality in *Leptinotarsa decemlineata* (LdATPaseE)\n- **RNAI_SIGS_01000** – 51.37% mortality in *Tetranychus urticae* (TuCht10)\n- **RNAI_SIGS_01002** – 100% mortality in *Amphitetranychus viennensis* (AvV-ATPase A)\n- **RNAI_SIGS_01004** – 65.99% mortality in *A. viennensis* (CBP)\n- **RNAI_SIGS_01007** – 88.63% mortality in *T. urticae* (TuV-ATPase A)\n- **RNAI_SIGS_01009** – 62% corrected mortality in *Tuta absoluta* (RyR)\n- **RNAI_SIGS_01010** – 85.0% mortality (combined treatment) in *Megalurothrips usitatus* (MuDSP1)\n- **RNAI_SIGS_01011** – 75% mortality in *L. decemlineata* (PSMB5)\n- **RNAI_SIGS_01012** – Over 90% mortality in *L. decemlineata* (Actin)\n- **RNAI_SIGS_00102** – 70.1% mortality rate in *Locusta migratoria* (Chitinase 10)\n- **RNAI_SIGS_01021** – 30% mortality rate in *Spodoptera frugiperda* (CHSB)\n- **RNAI_SIGS_01022** – 24% mortality rate in *S. frugiperda* (Met)\n- **RNAI_SIGS_01023** – 76.6% mortality in *T. absoluta* (CYP9A306)\n- **RNAI_SIGS_01024** – 73.3% mortality in *T. absoluta* (CYB5R)\n- **RNAI_SIGS_01025** – 100% mortality within 14 d in *Psylliodes chrysocephala* (Pc-pros⊎1)\n- **RNAI_SIGS_01026** – 44.44% larval mortality in *S. frugiperda* (chitin synthase B)\n- **RNAI_SIGS_01027** – 34.92% larval",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "effect_evidence",
+        "normalized": {},
+        "total_count": 2808,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00010",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdATPaseE",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Larval mortality reached 100% after 6d (Fig. 4D) (2) Larval weight reduced by 50% after 5d (Fig. 4C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01000",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuCht10",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) 51.37% mortality (Table S3) (2) similar molting phenotypes as dsRNA alone, including molting failure and wrinkled cuticles (Fig. 4, Fig. 5B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01002",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "AvV-ATPase A",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) 100% mortality (Fig. 2B) (2) Fecundity reduced to 0 eggs per female (Fig. 2C) (3) Dark body color phenotype observed in larvae and adults (Fig. 2E, F)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01003",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "Belle",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Fecundity reduced by 74.45% (average 9.62 eggs per female vs. 37.65 in control) (Fig. 5C) (2) No significant mortality (Fig. 5B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01004",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "CBP",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality reached 65.99% by day-8 (Fig. 5B) (2) Fecundity increased (average 50.59 eggs per female vs. 37.65 in control) (Fig. 5C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01007",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuV-ATPase A",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality reached 88.63% at 256 ng/μL (Fig. 4E) (2) Dark body color phenotype observed (Fig. 4F)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01009",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "Ryanodine receptor (RyR)",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Significant reduction in larval survival with corrected mortality of 62% (Fig. 2B) (2) Reduced adult emergence to 20%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01010",
+            "source_table": "sigs",
+            "target_pest": "Megalurothrips usitatus",
+            "target_gene": "MuDSP1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality reached 85.0% at day 5 in the combined treatment of dsMuDSP1 and B. bassiana, compared to 55.8% in B. bassiana alone (Fig. 5A). (2) Median lethal time was reduced to 3.1d in the combined group, 1.7d earlie…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01011",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "PSMB5",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Significant larval mortality, with 75% mortality at 10^{-3} g/L by day 6 (Fig. 3D) (2) Reduced larval weight and leaf consumption (Fig. 7C, D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01012",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "Actin",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) High larval mortality, with over 90% dead by day 5 at 10^{-3} g/L (Fig. 3C) (2) Reduced larval weight and leaf consumption (Fig. 7C, D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00102",
+            "source_table": "sigs",
+            "target_pest": "Locusta migratoria",
+            "target_gene": "Chitinase 10",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) mRNA reduction of 68.5% observed 24 hours post-injection (Fig 3C); (2) Mortality rate of 70.1% due to molting failure (Fig 3D)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01021",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "CHSB",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality rate reached 30% (Fig. 9D) (2) Body weight decreased to 20.1 mg vs control 42.19 mg (Fig. 8C) (3) Body length decreased to 8.75 mm vs control 13.62 mm (Fig. 8B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01022",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "Met",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality rate reached 24% (survival rate 76% vs control 84%, Fig. 9D) (2) Body weight decreased to 27.61 mg vs control 42.19 mg (Fig. 8C) (3) Body length decreased to 11.01 mm vs control 13.62 mm (Fig. 8B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01023",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "CYP9A306",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "Mortality of 76.6% in dsCYP9A306/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01024",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "CYB5R",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "Mortality of 73.3% in dsCYB5R/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01025",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Pc-pros⊎1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) 100% mortality within 14d (Cedden et al. 2024 and this study) (2) up to 75% feeding inhibition within 5d (Cedden et al. 2024 and this study)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01026",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "chitin synthase B",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Larval mortality: 44.44% (Figure 9A); (2) Reduced body length (by 2.55 mm) and weight (by 72.74 mg) (Figure 8D, E); (3) Reduced pupation and adult emergence rates (Figure 9B, C); (4) Malformations in larvae, pupae, …"
+          },
+          {
+            "record_id": "RNAI_SIGS_01027",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "coatomer subunit beta-like",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Larval mortality: 34.92% (Figure 9A); (2) Reduced body length (by 2.46 mm) and weight (by 67.75 mg) (Figure 8D, E); (3) Reduced adult emergence rate (Figure 9C); (4) Malformations in larvae, pupae, and adults (Figur…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01028",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "Nrf2",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Increased insecticidal mortality with normalized synergistic ratios of 5.43–6.25 for chlorantraniliprole, 4.45–15.00 for emamectin benzoate, and 6.75–15.00 for spinetoram (Fig. 4a) (2) Improved leaf protection with …"
+          },
+          {
+            "record_id": "RNAI_SIGS_01029",
+            "source_table": "sigs",
+            "target_pest": "Odontotermes formosanus",
+            "target_gene": "OdfoP-gp1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased to 93.3% at 72 h when combined with RH-5849 (Fig 9C)"
+          }
+        ]
+      },
+      "evidence_chars": 6821,
+      "usage": {
+        "prompt_tokens": 2340,
+        "completion_tokens": 1000,
+        "total_tokens": 3340
+      },
+      "latency_ms": 9354,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-NL-E-002",
+      "category": "single_entity",
+      "question": "Which RNAi records report an increase in mortality as a percentage?",
+      "answer": "Based on the provided evidence, all 20 displayed RNAi records report an increase in mortality expressed as a percentage. Their record IDs are:\n\n- RNAI_SIGS_01004 (65.99% mortality)\n- RNAI_SIGS_01028 (synergistic mortality ratios)\n- RNAI_SIGS_01029 (93.3% mortality)\n- RNAI_SIGS_01030 (81.7% mortality)\n- RNAI_SIGS_01041 (70.80–93.77% mortality)\n- RNAI_SIGS_01043 (50.43% and 13.33% increases)\n- RNAI_SIGS_01044 (58.60% and 28.88% increases)\n- RNAI_SIGS_01045 (68.89% and 26.66% increases)\n- RNAI_SIGS_01046 (mortality increased from 25.49% to 69.20%, etc.)\n- RNAI_SIGS_00105 (6.7% increase)\n- RNAI_SIGS_01062 (nymph mortality increased, egg hatching reduced to 43.5%)\n- RNAI_SIGS_01068 (122.62% and 68.14% increases)\n- RNAI_SIGS_01084 (mortality elevated from 46% to 62%, etc.)\n- RNAI_SIGS_01086 (over 50% mortality)\n- RNAI_SIGS_00011 (41.0% mortality)\n- RNAI_SIGS_01119 (77.0% vs. 53.1% control)\n- RNAI_SIGS_01120 (11.1% increase)\n- RNAI_SIGS_01138 (19.48% increase)\n- RNAI_SIGS_01140 (21.25% and 38.75% increases)\n- RNAI_SIGS_01141 (21.56% and 25.00% increases)\n\nThe database contains 803 total records (truncated view); these 20 are representative examples.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "effect_evidence",
+        "normalized": {},
+        "total_count": 803,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01004",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "CBP",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality reached 65.99% by day-8 (Fig. 5B) (2) Fecundity increased (average 50.59 eggs per female vs. 37.65 in control) (Fig. 5C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01028",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "Nrf2",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Increased insecticidal mortality with normalized synergistic ratios of 5.43–6.25 for chlorantraniliprole, 4.45–15.00 for emamectin benzoate, and 6.75–15.00 for spinetoram (Fig. 4a) (2) Improved leaf protection with …"
+          },
+          {
+            "record_id": "RNAI_SIGS_01029",
+            "source_table": "sigs",
+            "target_pest": "Odontotermes formosanus",
+            "target_gene": "OdfoP-gp1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased to 93.3% at 72 h when combined with RH-5849 (Fig 9C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01030",
+            "source_table": "sigs",
+            "target_pest": "Odontotermes formosanus",
+            "target_gene": "OdfoP-gp3",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased to 81.7% at 72 h when combined with RH-5849 (Fig 9G)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01041",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP402C1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality significantly increased to 70.80% at 100 mg/L imidacloprid (vs. 29.84% in control), 81.14% at 200 mg/L (vs. 56.74%), and 93.77% at 400 mg/L (vs. 74.01%) (Fig. 6) (2) LC50 decreased from 186.46 mg/L to 47.0…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01043",
+            "source_table": "sigs",
+            "target_pest": "Grapholita molesta",
+            "target_gene": "CYP4L57",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased by 50.43% with L-cyhalothrin exposure (Fig. 8C) (2) Mortality increased by 13.33% with abamectin exposure (Fig. 8A)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01044",
+            "source_table": "sigs",
+            "target_pest": "Grapholita molesta",
+            "target_gene": "CYP9A114",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased by 58.60% with L-cyhalothrin exposure (Fig. 8C) (2) Mortality increased by 28.88% with abamectin exposure (Fig. 8A)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01045",
+            "source_table": "sigs",
+            "target_pest": "Grapholita molesta",
+            "target_gene": "CYP9A203",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased by 68.89% with L-cyhalothrin exposure (Fig. 8C) (2) Mortality increased by 26.66% with abamectin exposure (Fig. 8A)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01046",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "GST-d7",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality of B. tabaci MED increased from 25.49% to 69.20% at 50 μg/ml imidacloprid (Fig. 4C) (2) Mortality increased from 11.83% to 56.31% at 30 μg/ml imidacloprid (Fig. 4D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00105",
+            "source_table": "sigs",
+            "target_pest": "Locusta migratoria",
+            "target_gene": "Vacuolar-type H+-ATPase α subunit",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Significant mRNA reduction observed after 3d of feeding (Fig S4C); (2) Mortality rate increased by 6.7% compared to naked dsRNA."
+          },
+          {
+            "record_id": "RNAI_SIGS_01062",
+            "source_table": "sigs",
+            "target_pest": "Cacopsylla chinensis",
+            "target_gene": "lethal giant larvae (lgl)",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Egg hatching rate reduced to 43.5% (vs. 98% control; F = 314.30, P = 0.003) with shriveled eggs (Fig. 4D-E). (2) Nymph mortality increased (t = 21.56, P < 0.001); reduced locomotion and wax secretion (Fig. 4F-G). (3…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01068",
+            "source_table": "sigs",
+            "target_pest": "Bactrocera dorsalis",
+            "target_gene": "CYP304A1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "Silencing CYP304A1 significantly increased mortality by 122.62% with spinosad treatment and 68.14% with lambda-cyhalothrin treatment in resistant population (Fig. 3C)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01084",
+            "source_table": "sigs",
+            "target_pest": "Diaphorina citri",
+            "target_gene": "DcitCCE15",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality in D. citri significantly elevated from 46 to 62% after feeding dsDcitCCE15 for 48 h (Figure 6b) (2) Mortality in D. citri significantly increased from 19 to 63% after feeding dsDcitCCE15 for thiamethoxam …"
+          },
+          {
+            "record_id": "RNAI_SIGS_01086",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "NlsNPF",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased significantly at day 2, 3, and 7 post-application (Fig. 5A) (2) For NI + LDH_dsNlsNPF group, over 50% mortality at day 5"
+          },
+          {
+            "record_id": "RNAI_SIGS_00011",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "Ldp5cs",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Adult mortality increased to 41.0% after 6d (Figure 5D) (2) Flight speed decreased to 0.01 m/min (Figure 5A) (3) Flight distance shortened to 0.11 m (Figure 5C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01119",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP6DW4",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Increased mortality to 77.0% compared to control 53.1% (Fig. 5B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01120",
+            "source_table": "sigs",
+            "target_pest": "Myzus persicae",
+            "target_gene": "NHP, IDG, ACP2",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "Fusion dsRNA caused significant mortality in M. persicae adults, with higher efficiency than single-gene dsRNA (Fig 4B, 4C). In plant-mediated delivery, fusion dsRNA increased mortality by 11.1% compared to dsNHP."
+          },
+          {
+            "record_id": "RNAI_SIGS_01138",
+            "source_table": "sigs",
+            "target_pest": "Aphis gossypii",
+            "target_gene": "CYP6DA1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Mortality increased by 19.48% (Fig. 3B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01140",
+            "source_table": "sigs",
+            "target_pest": "Bradysia odoriphaga",
+            "target_gene": "CYP6QE1",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Increased larval mortality by 21.25% when exposed to λ-cyhalothrin (Figure 5C). (2) Increased larval mortality by 38.75% when exposed to imidacloprid (Figure 5C)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01141",
+            "source_table": "sigs",
+            "target_pest": "Bradysia odoriphaga",
+            "target_gene": "CYP6FV21",
+            "matched_field": "Phenotypic Result",
+            "matched_text": "(1) Increased larval mortality by 21.56% when exposed to λ-cyhalothrin (Figure 5D). (2) Increased larval mortality by 25.00% when exposed to imidacloprid (Figure 5D)."
+          }
+        ]
+      },
+      "evidence_chars": 6789,
+      "usage": {
+        "prompt_tokens": 2310,
+        "completion_tokens": 1036,
+        "total_tokens": 3346
+      },
+      "latency_ms": 10563,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-launch-semantic",
+  "effective_benchmark_version": "ai-reader-benchmark-v4-r2-paper03",
+  "paper_index": 3,
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_v4/frozen_eligibility_retest_20260728_paper03/runs/single_pass/paper_03.json",
+  "prediction_file_sha256": "ceeade6ffc995c42ffc96a7de21e8ba081144cd4f7de259d55fd630e8bead262",
+  "gold_path": "docs/paper_evaluation/ai_reader_deepseek_v4/gpt54_independent_v4_verification_20260728_paper03/gold/paper_03.json",
+  "gold_file_sha256": "e7788f98d126feac8cc7fe8c025515d6145e66c1180923da87f4cf193241d248",
+  "standard_revision_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/revisions/20260728-r2-paper03.json",
+  "standard_revision_manifest_sha256": "b9d15b38dd8844f81f8bcdef92506a19826c83b20029cd6677f992706962f357",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "judgment_method": "GPT-5.4 independent V4 audit with user-directed post-hoc scope revision",
+  "test_role": "retrospective_random_test",
+  "matched_gold_fact_ids": [
+    "p03_g001", "p03_g003", "p03_g004", "p03_g005", "p03_g006", "p03_g007",
+    "p03_g008", "p03_g009", "p03_g010", "p03_g011", "p03_g012", "p03_g014"
+  ],
+  "missing_gold_fact_ids": ["p03_g013"],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": ["p03_g002"],
+  "semantic_match_overrides": [],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "p03_np01",
+      "projection_id": "projection_f0c5ea4f88ecd2b6a37d",
+      "public_field": "RNA Length",
+      "public_value": "490",
+      "diagnostic": "sequence_not_reported_provisional_identity",
+      "reason": "The paper reports length but not the full nucleotide sequence; the provisional identity flag is non-penalizing under V4."
+    },
+    {
+      "issue_id": "p03_np02",
+      "projection_id": "projection_f0c5ea4f88ecd2b6a37d",
+      "public_field": "Target Gene",
+      "public_value": "PSMB5",
+      "diagnostic": "row_split_without_sequence",
+      "reason": "Multiple supported treatment records remain separate provisional entries because the sequence is not reported; row over-splitting is non-penalizing under V4."
+    }
+  ],
+  "unsupported_prediction_facts": [
+    {
+      "projection_id": "projection_f0c5ea4f88ecd2b6a37d",
+      "public_field": "Duration",
+      "public_value": "9 days",
+      "reason": "Observation duration substituted for the exposure/sampling owner in a mixed molecular/exposure record."
+    },
+    {
+      "projection_id": "projection_5ad2a7f1400b807b316e",
+      "public_field": "Duration",
+      "public_value": "9 days",
+      "reason": "Observation duration substituted for the exposure-duration owner."
+    },
+    {
+      "projection_id": "projection_6f53ee0e06f024752a9e",
+      "public_field": "Duration",
+      "public_value": "9 days",
+      "reason": "The source binds the 25×10^-6 g/L key result to 6 days, not 9 days."
+    },
+    {
+      "projection_id": "projection_9a3ebb105326dcf5412c",
+      "public_field": "Notes",
+      "public_value": "PSMB5 protein decreased 76-88%",
+      "reason": "The 76-88% protein knockdown is retained as an owner-binding error for the 24 h record under the original GPT-5.4 judgment."
+    }
+  ],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "strict_owner_misbindings": [
+    {
+      "projection_id": "projection_9a3ebb105326dcf5412c",
+      "public_field": "Notes",
+      "public_value": "PSMB5 protein decreased 76-88%",
+      "wrong_owner": "48/72 h exposure context rather than 24 h exposure"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "run_id": "v16-smoke-20260728T114703Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260728T114703Z",
+      "case_id": "V16-REAL-002",
+      "question": "How many database records target Plutella xylostella?",
+      "failed_stage": "planner",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "elapsed_ms": 72502.57
+      },
+      "reproduction_input": {
+        "id": "V16-REAL-002",
+        "group": "canonical_entity",
+        "question": "How many database records target Plutella xylostella?",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {
+        "tasks": [
+          {
+            "id": "T1",
+            "question": "How many database records target Plutella xylostella?",
+            "goal": "Count the number of records where the target pest is Plutella xylostella.",
+            "depends_on": [],
+            "requirements": {
+              "version": "2",
+              "task_id": "T1",
+              "answer_requirements": [
+                {
+                  "id": "AR1",
+                  "kind": "count",
+                  "field_concepts": [],
+                  "scope": [],
+                  "requested_operation": "",
+                  "source_clause": "How many database records target Plutella xylostella"
+                }
+              ],
+              "grounding_requirements": [
+                {
+                  "id": "T1:ground:entity_resolution",
+                  "kind": "entity_resolution",
+                  "source_clause": ""
+                }
+              ],
+              "optional_enrichments": [],
+              "validity_checks": [
+                {
+                  "id": "valid:execution_success",
+                  "kind": "execution_success"
+                },
+                {
+                  "id": "valid:task_alignment",
+                  "kind": "task_alignment"
+                },
+                {
+                  "id": "valid:semantic_provenance",
+                  "kind": "semantic_provenance"
+                },
+                {
+                  "id": "valid:dependency_lineage",
+                  "kind": "dependency_lineage"
+                },
+                {
+                  "id": "valid:pagination_contract",
+                  "kind": "pagination_contract"
+                }
+              ]
+            }
+          }
+        ],
+        "tool_intents": [
+          {
+            "id": "I1",
+            "task_id": "T1",
+            "tool": "entity_value_search",
+            "argument_intent": {
+              "field_concept": "target_pest",
+              "query": "Plutella xylostella",
+              "limit": 10
+            },
+            "semantic": {
+              "version": "1",
+              "operation": "ground_entity",
+              "field_scope": {
+                "mode": "explicit",
+                "concepts": [
+                  "target_pest"
+                ],
+                "mention_ids": []
+              }
+            }
+          },
+          {
+            "id": "I2",
+            "task_id": "T1",
+            "tool": "count_records",
+            "argument_intent": {
+              "scope": [
+                {
+                  "field_concept": "target_pest",
+                  "operator": "eq",
+                  "value_from": {
+                    "tool_intent_id": "I1",
+                    "output": "canonical_value"
+                  }
+                }
+              ],
+              "limit": 20
+            },
+            "semantic": {
+              "version": "1",
+              "operation": "count"
+            }
+          }
+        ],
+        "clarification": {
+          "needed": false
+        }
+      },
+      "workflow_outputs": null,
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {},
+      "error_category": "planner_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "planner output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw planner output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": {
+        "type": "V16WorkflowError",
+        "message": "Planner contract failed."
+      }
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

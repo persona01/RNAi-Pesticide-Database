@@ -1,0 +1,51 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+      "terminal": "correction",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-014:e1",
+          "round": 0,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "count_non_empty_field",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 20,
+            "field_concept": "reference"
+          },
+          "summary": "count_non_empty_field returned 7477 evidence item(s).",
+          "facts": {
+            "field_concept": "reference",
+            "count": 7477
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "intent_1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.8
+        }
+      ],
+      "latency_ms": 10664.99
+    },
+    "no_tool": {
+      "answer": "I cannot access the project database or any records, so I am unable to count non-empty Reference fields across records. This type of query requires database querying capabilities that I do not have.",
+      "latency_ms": 2011
+    }
+  }
+}

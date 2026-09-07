@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-07-10T19:34:08+0800",
+  "inputs": {
+    "assistant_report": "D:\\Profession\\RNAi_Database\\project\\quasar-main\\docs\\query_test\\v16_5_bcd_mixed_multitask_reviewed_runner1_result.json",
+    "reader_report": "D:\\Profession\\RNAi_Database\\project\\quasar-main\\test\\AI_reader_test\\ai_reader_diff_report.json"
+  },
+  "rows": [
+    {
+      "system": "AI assistant",
+      "benchmark": "RNAi assistant V16.5 reviewed mixed multitask gold",
+      "metric_name": "case pass rate",
+      "primary_score": 0.52,
+      "total": 25,
+      "passed": 13,
+      "failed": 12,
+      "check_pass_rate": 0.9141,
+      "median_latency_ms": 49383.68,
+      "mean_latency_ms": 53644.55,
+      "failure_categories": {
+        "tool_selection_failure": 10,
+        "value_grounding_failure": 1,
+        "compiler_failure": 1
+      },
+      "by_group": {
+        "B value_normalization": {
+          "total": 5,
+          "passed": 1,
+          "pass_rate": 0.2
+        },
+        "C precise_db_tools": {
+          "total": 5,
+          "passed": 3,
+          "pass_rate": 0.6
+        },
+        "D text_field_search_limited": {
+          "total": 5,
+          "passed": 5,
+          "pass_rate": 1.0
+        },
+        "multitask": {
+          "total": 5,
+          "passed": 2,
+          "pass_rate": 0.4
+        },
+        "mixed": {
+          "total": 5,
+          "passed": 2,
+          "pass_rate": 0.4
+        }
+      },
+      "source_report": "D:\\Profession\\RNAi_Database\\project\\quasar-main\\docs\\query_test\\v16_5_bcd_mixed_multitask_reviewed_runner1_result.json"
+    },
+    {
+      "system": "AI reader",
+      "benchmark": "RNAi PDF extraction gold vs curated database rows",
+      "metric_name": "accepted record F1",
+      "primary_score": 0.5333,
+      "paper_count": 3,
+      "ai_records_total": 9,
+      "db_records_total": 6,
+      "accepted_record_precision": 0.4444,
+      "accepted_record_recall": 0.6667,
+      "accepted_record_f1": 0.5333,
+      "lenient_record_f1": 0.5333,
+      "paper_exact_match_rate": 0.3333,
+      "count_match_rate": 0.3333,
+      "mean_pair_score": 0.5847,
+      "paired_record_count": 4,
+      "field_diff_count": 83,
+      "source_report": "D:\\Profession\\RNAi_Database\\project\\quasar-main\\test\\AI_reader_test\\ai_reader_diff_report.json"
+    },
+    {
+      "system": "Conventional DB/rule search",
+      "benchmark": "RNAi assistant gold capability coverage estimate",
+      "metric_name": "structured-query coverage",
+      "primary_score": 0.36,
+      "total": 25,
+      "supported_cases": 9,
+      "unsupported_cases": 16,
+      "unsupported_reasons": {
+        "needs value/entity normalization": 14,
+        "needs multi-step language planning": 2
+      },
+      "median_latency_ms": null,
+      "mean_latency_ms": null,
+      "source_report": "D:\\Profession\\RNAi_Database\\project\\quasar-main\\docs\\query_test\\v16_5_bcd_mixed_multitask_reviewed_runner1_result.json",
+      "note": "Coverage estimate for exact DB/search workflows; it is not an LLM answer-quality score."
+    }
+  ],
+  "notes": [
+    "Primary scores are task-specific and should not be interpreted as one universal metric.",
+    "Conventional DB/rule search is reported as capability coverage for exact structured workflows."
+  ]
+}

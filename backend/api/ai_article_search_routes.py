@@ -23,6 +23,8 @@ from config import (
     AI_ARTICLE_SEARCH_MAX_UPLOAD_MB,
     AI_ARTICLE_SEARCH_UPLOAD_DIR,
 )
+from services.data_exposure_policy import safe_error_message
+from services.ai_reader_pipeline.presentation import require_public_result
 
 ai_article_search_bp = Blueprint('AI_article_search', __name__)
 SESSION_HEADER = 'X-AI-Article-Search-Session'
@@ -60,7 +62,6 @@ def _row_to_task_payload(row):
         "task_id": row["id"],
         "session_id": row["session_id"],
         "source_file": row["source_file"],
-        "file_path": row["file_path"],
         "mime_type": row["mime_type"],
         "sha256": row["sha256"],
         "category": row["category"],
@@ -83,7 +84,7 @@ def _row_to_task_payload(row):
     }
 
     if result_data is not None:
-        payload["data"] = result_data
+        payload["data"] = require_public_result(result_data)
 
     return payload
 
@@ -186,7 +187,7 @@ def queue_pdf_extraction():
             pass
         return jsonify({
             "error": "Failed to queue extraction task",
-            "details": str(e),
+            "details": safe_error_message(e, "Task queueing failed."),
         }), 500
 
 

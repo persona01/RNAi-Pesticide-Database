@@ -70,7 +70,7 @@
             >
               <q-list style="min-width: 100px">
                 <q-item clickable to="/AI_article_search" class="blast-menu-item">
-                  <q-item-section>AI_article_search</q-item-section>
+                  <q-item-section>AI Reader</q-item-section>
                 </q-item>
                 <q-item clickable to="/assistant" class="blast-menu-item">
                   <q-item-section>AI assistant</q-item-section>
@@ -99,15 +99,10 @@
             to="/about"
           />
           <q-btn
+            v-if="downloadsEnabled"
             flat
             label="Download"
             to="/download"
-          />
-          <q-btn
-            flat
-            label="Perf Audit"
-            to="/perf-audit"
-            class="perf-audit-button"
           />
         </div>
 
@@ -119,7 +114,7 @@
     <div class="page-shell">
       <q-page-container>
         <router-view v-slot="{ Component, route }">
-          <RoutePerfFrame :key="`page:${route.fullPath}`" scope="page">
+          <RoutePerfFrame :key="route.path" scope="page">
             <component :is="Component" />
           </RoutePerfFrame>
         </router-view>
@@ -147,6 +142,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import RoutePerfFrame from 'src/components/perf/RoutePerfFrame.vue'
 import { timedAsyncComponent } from 'src/utils/perfTracker.js'
+import { downloadsEnabled } from 'src/api/api.js'
 
 const ChatWidget = timedAsyncComponent('ChatWidget', () => import('src/components/AIassistant/ChatWidget.vue'), {
   route: 'layout',
@@ -279,13 +275,6 @@ onBeforeUnmount(() => {
 }
 @font-face {
   font-family: 'Outfit';
-  src: url('/fonts/Outfit-500.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Outfit';
   src: url('/fonts/Outfit-700.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
@@ -390,12 +379,6 @@ onBeforeUnmount(() => {
 .blast-menu-item {
   color: #000 !important;
 }
-
-.perf-audit-button {
-  color: #1b5e20;
-  font-weight: 700;
-}
-
 
 .toolbar-title {
   font-family: 'Outfit', sans-serif; /* Applied Outfit font */

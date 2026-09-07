@@ -1,0 +1,110 @@
+{
+  "contract": "evidence-v16-real-llm-smoke",
+  "run_id": "v16-smoke-20260613T100907Z",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "case_id": "V16-6-A-001",
+      "ok": true,
+      "elapsed_ms": 4162.69,
+      "actual": {
+        "route": "answer",
+        "answer": "**Knockdown efficiency** in plain English means: **how well an RNAi treatment silences a specific gene.**\n\nThink of it like a dimmer switch. If you want to reduce a pest's ability to grow or reproduce, you target a key gene. Knockdown efficiency tells you how much that gene's activity has been turned down (e.g., 80% reduction vs. 50%). Higher efficiency means the gene is more effectively \"knocked down,\" leading to stronger effects on the pest (like slowed growth, reduced feeding, or death).",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": true,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.04
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-A-002",
+      "ok": false,
+      "elapsed_ms": 69.43,
+      "actual": {
+        "elapsed_ms": 69.42
+      }
+    },
+    {
+      "case_id": "V16-6-A-003",
+      "ok": true,
+      "elapsed_ms": 3382.4,
+      "actual": {
+        "route": "answer",
+        "answer": "Knockdown efficiency measures the proportion of pests that are temporarily incapacitated (e.g., paralyzed, disoriented, or unable to feed) after treatment, but these individuals may recover later. Mortality strictly measures the proportion that die. A high knockdown does not guarantee high mortality because some pests can recover from the knockdown effect. In RNAi pesticides, this distinction is important: the target gene silencing may cause temporary behavioral or physiological disruption without causing lethal effects.",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": true,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.03
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-E-001",
+      "ok": false,
+      "elapsed_ms": 26.18,
+      "actual": {
+        "elapsed_ms": 26.17
+      }
+    },
+    {
+      "case_id": "V16-6-E-002",
+      "ok": false,
+      "elapsed_ms": 27.84,
+      "actual": {
+        "elapsed_ms": 27.83
+      }
+    },
+    {
+      "case_id": "V16-6-E-003",
+      "ok": false,
+      "elapsed_ms": 14.99,
+      "actual": {
+        "elapsed_ms": 14.98
+      }
+    },
+    {
+      "case_id": "V16-6-E-004",
+      "ok": false,
+      "elapsed_ms": 13.41,
+      "actual": {
+        "elapsed_ms": 13.4
+      }
+    },
+    {
+      "case_id": "V16-6-M-001",
+      "ok": false,
+      "elapsed_ms": 13.71,
+      "actual": {
+        "elapsed_ms": 13.7
+      }
+    },
+    {
+      "case_id": "V16-6-M-002",
+      "ok": false,
+      "elapsed_ms": 16.04,
+      "actual": {
+        "elapsed_ms": 16.03
+      }
+    },
+    {
+      "case_id": "V16-6-M-003",
+      "ok": false,
+      "elapsed_ms": 12.86,
+      "actual": {
+        "elapsed_ms": 12.86
+      }
+    }
+  ],
+  "passed": 2,
+  "failed": 8
+}

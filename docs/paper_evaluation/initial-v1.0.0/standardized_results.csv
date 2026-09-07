@@ -1,0 +1,25 @@
+section,system_or_scope,metric,value,numerator,denominator,source_file,definition
+database,all,total_records,7477,7477,7477,database_summary.json,Rows across five frozen tables
+database,higs,records,359,359,7477,database_summary.json,Frozen HIGS rows
+database,migs,records,369,369,7477,database_summary.json,Frozen MIGS rows
+database,others,records,4974,4974,7477,database_summary.json,Frozen Others rows
+database,sigs,records,1648,1648,7477,database_summary.json,Frozen SIGS rows
+database,vigs,records,127,127,7477,database_summary.json,Frozen VIGS rows
+database,all,distinct_target_pest,267,267,,database_summary.json,Distinct non-missing raw Target Pest values
+database,all,distinct_pest_order,18,18,,database_summary.json,Distinct non-missing raw Pest Order values
+database,all,distinct_target_gene,4729,4729,,database_summary.json,Distinct non-missing raw Target Gene values
+database,all,distinct_reference,2357,2357,,database_summary.json,Distinct non-missing raw Reference values
+database,all,distinct_doi,2313,2313,,database_summary.json,Distinct non-missing raw DOI values
+database,all,rna_length_valid_rate,0.506620,3788,7477,database_summary.json,Values with parseable RNA length
+database,all,gc_content_valid_rate,0.175605,1313,7477,database_summary.json,Values with GC value in 0-100
+database,all,knockdown_category_valid_rate,0.690384,5162,7477,database_summary.json,Canonical High/Medium/Low/Ineffective category
+database,all,phenotype_category_valid_rate,0.753912,5637,7477,database_summary.json,Canonical High/Medium/Low/Ineffective category
+reader,paper_01_v4,semantic_precision,1.000000,29,29,../ai_reader_deepseek_v4/benchmark_v4/EVALUATION.json,V4 launch-core semantic TP divided by TP plus unsupported FP
+reader,paper_01_v4,semantic_recall,0.935484,29,31,../ai_reader_deepseek_v4/benchmark_v4/EVALUATION.json,V4 launch-core semantic TP divided by TP plus FN
+reader,paper_01_v4,semantic_f1,0.966667,58,60,../ai_reader_deepseek_v4/benchmark_v4/EVALUATION.json,Harmonic mean under the deterministic V4 launch-semantic standard
+assistant,v16,real_user_mean_score,0.530000,26.5,50,ai_assistant/assistant_user_accuracy_metrics.json,Five-level user-visible answer score using the v2 non-exhaustive rubric
+assistant,v16,real_user_success_rate,0.460000,23,50,ai_assistant/assistant_user_accuracy_metrics.json,Cases scoring at least 0.75 under the v2 real-user rubric
+assistant,v16,real_user_fully_correct_rate,0.260000,13,50,ai_assistant/assistant_user_accuracy_metrics.json,Cases scoring 1.00 under the v2 real-user rubric
+assistant,no_tool,real_user_mean_score,0.215000,10.75,50,ai_assistant/assistant_user_accuracy_metrics.json,Five-level user-visible answer score using the v2 non-exhaustive rubric
+assistant,no_tool,real_user_success_rate,0.120000,6,50,ai_assistant/assistant_user_accuracy_metrics.json,Cases scoring at least 0.75 under the v2 real-user rubric
+assistant,no_tool,real_user_fully_correct_rate,0.060000,3,50,ai_assistant/assistant_user_accuracy_metrics.json,Cases scoring 1.00 under the v2 real-user rubric

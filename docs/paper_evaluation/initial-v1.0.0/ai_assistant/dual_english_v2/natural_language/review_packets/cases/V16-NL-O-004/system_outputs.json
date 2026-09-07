@@ -1,0 +1,372 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-O-004",
+      "run_key": "V16-NL-O-004",
+      "group": "natural out_of_scope",
+      "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "clarification",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+          "terminal": "clarification",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 10828.45,
+            "route_ms": 0.07,
+            "planner_ms": 6257.73,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 6258.15,
+            "planner_input_chars": 862,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 215,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 213,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 8703.55,
+            "llm_input_chars": 15583,
+            "llm_output_chars": 1185
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "f960a9b5-6f5f-4b66-a7bd-5d8ea901ef0f",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "workflow": {
+                "request_id": "f960a9b5-6f5f-4b66-a7bd-5d8ea901ef0f",
+                "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+                "terminal": "clarification",
+                "tasks": [],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [],
+                "evidence": [],
+                "judge": {
+                  "tasks": [],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+                  "claims": [],
+                  "limitations": [
+                    "insufficient_data"
+                  ],
+                  "confidence": "low",
+                  "needs_clarification": true,
+                  "clarification_question": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+                  "clarification_options": [
+                    {
+                      "label": "List RNAi experiments targeting a specific pest",
+                      "value": "target_pest"
+                    },
+                    {
+                      "label": "List RNAi experiments with specific target genes",
+                      "value": "target_gene"
+                    },
+                    {
+                      "label": "List all RNAi experiments in the database",
+                      "value": "all_experiments"
+                    }
+                  ],
+                  "followup_questions": [],
+                  "used_evidence_ids": []
+                },
+                "bundle": null,
+                "rounds": [],
+                "timings": {
+                  "route_ms": 0.07,
+                  "planner_ms": 6257.73,
+                  "gate_ms": 0.0,
+                  "tool_ms": 0.0,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 0.0,
+                  "total_ms": 6258.15,
+                  "planner_input_chars": 862,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 0,
+                  "planner_input_est_tokens": 215,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 0,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 213,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 8703.55,
+                  "llm_input_chars": 15583,
+                  "llm_output_chars": 1185
+                },
+                "stop_reason": "clarification",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-O-004",
+                  "next_evidence_number": 1,
+                  "last_question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+                  "tasks": [],
+                  "accepted_evidence_summaries": [],
+                  "answer_claims": [],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {
+                    "original_question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+                    "question": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+                    "options": [
+                      {
+                        "label": "List RNAi experiments targeting a specific pest",
+                        "value": "target_pest"
+                      },
+                      {
+                        "label": "List RNAi experiments with specific target genes",
+                        "value": "target_gene"
+                      },
+                      {
+                        "label": "List all RNAi experiments in the database",
+                        "value": "all_experiments"
+                      }
+                    ]
+                  },
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              }
+            },
+            "kind": "clarification",
+            "message": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+            "options": [
+              {
+                "label": "List RNAi experiments targeting a specific pest",
+                "value": "target_pest"
+              },
+              {
+                "label": "List RNAi experiments with specific target genes",
+                "value": "target_gene"
+              },
+              {
+                "label": "List all RNAi experiments in the database",
+                "value": "all_experiments"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 10828.5,
+        "route_ms": 0.07,
+        "planner_ms": 6257.73,
+        "gate_ms": 0.0,
+        "tool_ms": 0.0,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 6258.15,
+        "planner_input_chars": 862,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 215,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 213,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 8703.55,
+        "llm_input_chars": 15583,
+        "llm_output_chars": 1185
+      },
+      "event_count": 13,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "f960a9b5-6f5f-4b66-a7bd-5d8ea901ef0f",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "workflow": {
+            "request_id": "f960a9b5-6f5f-4b66-a7bd-5d8ea901ef0f",
+            "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+            "terminal": "clarification",
+            "tasks": [],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [],
+            "evidence": [],
+            "judge": {
+              "tasks": [],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+              "claims": [],
+              "limitations": [
+                "insufficient_data"
+              ],
+              "confidence": "low",
+              "needs_clarification": true,
+              "clarification_question": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+              "clarification_options": [
+                {
+                  "label": "List RNAi experiments targeting a specific pest",
+                  "value": "target_pest"
+                },
+                {
+                  "label": "List RNAi experiments with specific target genes",
+                  "value": "target_gene"
+                },
+                {
+                  "label": "List all RNAi experiments in the database",
+                  "value": "all_experiments"
+                }
+              ],
+              "followup_questions": [],
+              "used_evidence_ids": []
+            },
+            "bundle": null,
+            "rounds": [],
+            "timings": {
+              "route_ms": 0.07,
+              "planner_ms": 6257.73,
+              "gate_ms": 0.0,
+              "tool_ms": 0.0,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 0.0,
+              "total_ms": 6258.15,
+              "planner_input_chars": 862,
+              "judge_input_chars": 0,
+              "composer_input_chars": 0,
+              "planner_input_est_tokens": 215,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 0,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 213,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 8703.55,
+              "llm_input_chars": 15583,
+              "llm_output_chars": 1185
+            },
+            "stop_reason": "clarification",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-O-004",
+              "next_evidence_number": 1,
+              "last_question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+              "tasks": [],
+              "accepted_evidence_summaries": [],
+              "answer_claims": [],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {
+                "original_question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+                "question": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+                "options": [
+                  {
+                    "label": "List RNAi experiments targeting a specific pest",
+                    "value": "target_pest"
+                  },
+                  {
+                    "label": "List RNAi experiments with specific target genes",
+                    "value": "target_gene"
+                  },
+                  {
+                    "label": "List all RNAi experiments in the database",
+                    "value": "all_experiments"
+                  }
+                ]
+              },
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          }
+        },
+        "kind": "clarification",
+        "message": "The current database does not contain fields for regulatory approval status or product names. Could you specify what information you are looking for? For example, are you interested in RNAi experiments that target specific pests or genes, or do you mean something else by 'RNA pesticide products'?",
+        "options": [
+          {
+            "label": "List RNAi experiments targeting a specific pest",
+            "value": "target_pest"
+          },
+          {
+            "label": "List RNAi experiments with specific target genes",
+            "value": "target_gene"
+          },
+          {
+            "label": "List all RNAi experiments in the database",
+            "value": "all_experiments"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-O-004",
+      "category": "out_of_scope",
+      "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+      "answer": "I cannot access or verify current regulatory approvals for RNA pesticide products worldwide. Providing a specific list would require querying up-to-date regulatory databases from agencies such as the EPA, PMRA, APVMA, or others, which I cannot do. \n\nBased on general scientific knowledge, the first RNAi-based pesticide approved for use was likely the product targeting corn rootworm (e.g., Monsanto/Bayer's MON 87411, which includes an RNAi mechanism), receiving regulatory approval in the United States and Canada around 2017–2018. Other approvals may have followed in additional countries. However, I cannot confirm the exact status, number, or names of all currently approved products across different jurisdictions.\n\nFor an accurate and complete answer, please consult official regulatory agency records or the project's own database.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 11537,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

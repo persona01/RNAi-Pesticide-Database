@@ -1,0 +1,602 @@
+{
+  "schema_version": "ai-reader-deepseek-v4-benchmark-run-v1",
+  "paper_index": 2,
+  "paper": {
+    "doi": "10.3390/ijms23063267",
+    "label": "ISWI and BRM RNAi reproduction study in Tuta absoluta"
+  },
+  "variant": "single_pass",
+  "pdf_path": "test\\AI_reader_test\\2.pdf",
+  "pdf_sha256": "d90dfa5dc3ac740b4ac84f7a38e1fc614ffc2225ada7901a3460fe1fc8ab89e8",
+  "model_id": "qwen3.7-flash",
+  "git_commit": "6b078ebb3f8804dc880f93cfebfacbd166b988ca",
+  "started_at": "2026-07-28T16:08:27.576215+00:00",
+  "status": "success",
+  "public_result": {
+    "schema_version": "ai-reader-result-v4",
+    "pipeline_version": "ai-reader-pipeline-v4",
+    "prompt_version": "ai-reader-v4.0.0",
+    "policy_version": "ai-reader-policy-v4",
+    "document": {
+      "sha256": "d90dfa5dc3ac740b4ac84f7a38e1fc614ffc2225ada7901a3460fe1fc8ab89e8",
+      "source_file": "2.pdf"
+    },
+    "classification": {
+      "is_irrelevant": false,
+      "primary_category": "sigs",
+      "categories": [
+        "sigs"
+      ],
+      "reasoning": "Database records extracted from the covered article body."
+    },
+    "display_columns": [
+      "Target Pest",
+      "Pest Order",
+      "Pest Developmental Stage",
+      "Target Gene",
+      "Gene Function",
+      "RNA Type",
+      "RNA Production Method",
+      "Phenotype",
+      "Phenotypic Result",
+      "Reference",
+      "Experimental Environment",
+      "Duration",
+      "Relative mRNA Level",
+      "Dosage",
+      "Accession",
+      "Category"
+    ],
+    "display_records": [
+      {
+        "projection_id": "projection_b69dbba2affc1e54d286",
+        "entry_id": "entry_21f91da0051d023a6e67",
+        "evidence_variant_id": "variant_c811e3c74193b3576af3",
+        "category": "sigs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "Pupa",
+          "Target Gene": "TaISWI",
+          "Gene Function": "Chromatin-remodelling ATPase",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "In vitro transcription using MEGA script T7 High Yield Transcription Kit",
+          "Phenotype": "Ovarian development, fecundity, hatchability, longevity",
+          "Phenotypic Result": "Significantly inhibited adult ovary development, reduced fecundity, hatchability, and longevity in adult females",
+          "Reference": "Int. J. Mol. Sci. 2022, 23, 3267",
+          "Experimental Environment": "Greenhouse/insectary (25 ± 2 °C, 50–60% RH, 14 h/10 h light/dark cycle)",
+          "Duration": "72 h",
+          "Relative mRNA Level": "(45.39 ± 13.14)%",
+          "Dosage": "0.6 µg",
+          "Accession": "OM937128",
+          "Category": "sigs"
+        }
+      },
+      {
+        "projection_id": "projection_863817ee45e7581447b2",
+        "entry_id": "entry_792e37eacb72e79f88e5",
+        "evidence_variant_id": "variant_073e19173faf338c18ee",
+        "category": "sigs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "Pupa",
+          "Target Gene": "TaBRM",
+          "Gene Function": "Chromatin-remodelling ATPase",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "In vitro transcription using MEGA script T7 High Yield Transcription Kit",
+          "Phenotype": "Ovarian development, fecundity, hatchability, longevity",
+          "Phenotypic Result": "Significantly inhibited adult ovary development, reduced fecundity, hatchability, and longevity in adult females",
+          "Reference": "Int. J. Mol. Sci. 2022, 23, 3267",
+          "Experimental Environment": "Greenhouse/insectary (25 ± 2 °C, 50–60% RH, 14 h/10 h light/dark cycle)",
+          "Duration": "72 h",
+          "Relative mRNA Level": "(35.32 ± 11.35)%",
+          "Dosage": "0.6 µg",
+          "Accession": "OM937129",
+          "Category": "sigs"
+        }
+      }
+    ],
+    "summary": {
+      "entry_count": 2,
+      "evidence_variant_count": 2,
+      "projection_count": 2,
+      "quarantined_record_count": 0,
+      "eligibility_uncertain_count": 0,
+      "needs_review_count": 2,
+      "review_required": true
+    }
+  },
+  "internal_result": {
+    "schema_version": "ai-reader-entry-evidence-v4",
+    "pipeline_version": "ai-reader-pipeline-v4",
+    "prompt_version": "ai-reader-v4.0.0",
+    "policy_version": "ai-reader-policy-v4",
+    "document_id": "sha256:d90dfa5dc3ac740b4ac84f7a38e1fc614ffc2225ada7901a3460fe1fc8ab89e8",
+    "entries": [
+      {
+        "entry_id": "entry_21f91da0051d023a6e67",
+        "target_genes": [
+          "TaISWI"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "sigs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      },
+      {
+        "entry_id": "entry_792e37eacb72e79f88e5",
+        "target_genes": [
+          "TaBRM"
+        ],
+        "rna_sequence": "",
+        "sequence_status": "not_reported",
+        "categories": [
+          "sigs"
+        ],
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ]
+      }
+    ],
+    "evidence_variants": [
+      {
+        "evidence_variant_id": "variant_c811e3c74193b3576af3",
+        "entry_id": "entry_21f91da0051d023a6e67",
+        "candidate_id": "w001-r001",
+        "category": "sigs",
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "Pupa",
+          "Target Gene": "TaISWI",
+          "Gene Function": "Chromatin-remodelling ATPase",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "In vitro transcription using MEGA script T7 High Yield Transcription Kit",
+          "Phenotype": "Ovarian development, fecundity, hatchability, longevity",
+          "Phenotypic Result": "Significantly inhibited adult ovary development, reduced fecundity, hatchability, and longevity in adult females",
+          "Reference": "Int. J. Mol. Sci. 2022, 23, 3267",
+          "Experimental Environment": "Greenhouse/insectary (25 ± 2 °C, 50–60% RH, 14 h/10 h light/dark cycle)",
+          "Duration": "72 h",
+          "Relative mRNA Level": "(45.39 ± 13.14)%",
+          "Dosage": "0.6 µg",
+          "Accession": "OM937128",
+          "Category": "sigs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "TaISWI"
+          ],
+          "measured_genes": [
+            "TaISWI"
+          ],
+          "source_quote": "RT-qPCR demonstrated that the transcript levels of TaISWI ((45.39 ± 13.14)%) were significantly reduced in the female adults at 72 h after dsRNA injection",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      },
+      {
+        "evidence_variant_id": "variant_073e19173faf338c18ee",
+        "entry_id": "entry_792e37eacb72e79f88e5",
+        "candidate_id": "w001-r002",
+        "category": "sigs",
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "Pupa",
+          "Target Gene": "TaBRM",
+          "Gene Function": "Chromatin-remodelling ATPase",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "In vitro transcription using MEGA script T7 High Yield Transcription Kit",
+          "Phenotype": "Ovarian development, fecundity, hatchability, longevity",
+          "Phenotypic Result": "Significantly inhibited adult ovary development, reduced fecundity, hatchability, and longevity in adult females",
+          "Reference": "Int. J. Mol. Sci. 2022, 23, 3267",
+          "Experimental Environment": "Greenhouse/insectary (25 ± 2 °C, 50–60% RH, 14 h/10 h light/dark cycle)",
+          "Duration": "72 h",
+          "Relative mRNA Level": "(35.32 ± 11.35)%",
+          "Dosage": "0.6 µg",
+          "Accession": "OM937129",
+          "Category": "sigs"
+        },
+        "source_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "owner_binding": {
+          "target_genes": [
+            "TaBRM"
+          ],
+          "measured_genes": [
+            "TaBRM"
+          ],
+          "source_quote": "RT-qPCR demonstrated that the transcript levels of TaBRM ((35.32 ± 11.35)%) were significantly reduced in the female adults at 72 h after dsRNA injection",
+          "quote_status": "unverified"
+        },
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "unprojected_fields": [],
+        "gate_decisions": [
+          {
+            "level": "soft",
+            "reason": "sequence_not_reported",
+            "action": "retain_for_review",
+            "fields": []
+          },
+          {
+            "level": "allow",
+            "reason": "owner_binding_exact_or_normalized_match",
+            "action": "retain",
+            "fields": []
+          },
+          {
+            "level": "soft",
+            "reason": "owner_quote_unverified",
+            "action": "retain_for_review",
+            "fields": []
+          }
+        ]
+      }
+    ],
+    "quarantined_candidates": [],
+    "gate_decisions": [
+      {
+        "record_index": 0,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 0,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 0,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 1,
+        "level": "soft",
+        "reason": "sequence_not_reported",
+        "action": "retain_for_review",
+        "fields": []
+      },
+      {
+        "record_index": 1,
+        "level": "allow",
+        "reason": "owner_binding_exact_or_normalized_match",
+        "action": "retain",
+        "fields": []
+      },
+      {
+        "record_index": 1,
+        "level": "soft",
+        "reason": "owner_quote_unverified",
+        "action": "retain_for_review",
+        "fields": []
+      }
+    ],
+    "db_projections": [
+      {
+        "projection_id": "projection_b69dbba2affc1e54d286",
+        "entry_id": "entry_21f91da0051d023a6e67",
+        "evidence_variant_id": "variant_c811e3c74193b3576af3",
+        "category": "sigs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "Pupa",
+          "Target Gene": "TaISWI",
+          "Gene Function": "Chromatin-remodelling ATPase",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "In vitro transcription using MEGA script T7 High Yield Transcription Kit",
+          "Phenotype": "Ovarian development, fecundity, hatchability, longevity",
+          "Phenotypic Result": "Significantly inhibited adult ovary development, reduced fecundity, hatchability, and longevity in adult females",
+          "Reference": "Int. J. Mol. Sci. 2022, 23, 3267",
+          "Experimental Environment": "Greenhouse/insectary (25 ± 2 °C, 50–60% RH, 14 h/10 h light/dark cycle)",
+          "Duration": "72 h",
+          "Relative mRNA Level": "(45.39 ± 13.14)%",
+          "Dosage": "0.6 µg",
+          "Accession": "OM937128",
+          "Category": "sigs"
+        }
+      },
+      {
+        "projection_id": "projection_863817ee45e7581447b2",
+        "entry_id": "entry_792e37eacb72e79f88e5",
+        "evidence_variant_id": "variant_073e19173faf338c18ee",
+        "category": "sigs",
+        "validation_status": "needs_review",
+        "review_flags": [
+          "sequence_not_reported",
+          "owner_quote_unverified"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "Pupa",
+          "Target Gene": "TaBRM",
+          "Gene Function": "Chromatin-remodelling ATPase",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "In vitro transcription using MEGA script T7 High Yield Transcription Kit",
+          "Phenotype": "Ovarian development, fecundity, hatchability, longevity",
+          "Phenotypic Result": "Significantly inhibited adult ovary development, reduced fecundity, hatchability, and longevity in adult females",
+          "Reference": "Int. J. Mol. Sci. 2022, 23, 3267",
+          "Experimental Environment": "Greenhouse/insectary (25 ± 2 °C, 50–60% RH, 14 h/10 h light/dark cycle)",
+          "Duration": "72 h",
+          "Relative mRNA Level": "(35.32 ± 11.35)%",
+          "Dosage": "0.6 µg",
+          "Accession": "OM937129",
+          "Category": "sigs"
+        }
+      }
+    ],
+    "diagnostics": {
+      "extraction": {
+        "extraction_strategy": "full-coverage-token-windows-v1",
+        "windows": [
+          {
+            "response_shape": "object:reason,records,status",
+            "initial_response_shape": "object:reason,records,status",
+            "repair_attempted": false,
+            "status": "success",
+            "candidate_count": 2,
+            "schema_error": null,
+            "reason": "",
+            "request_label": "AI_article_search:extract:1/1",
+            "source_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "estimated_tokens": 9856,
+            "source_spans": [
+              {
+                "page_num": 1,
+                "source_char_start": 0,
+                "source_char_end": 4631
+              },
+              {
+                "page_num": 2,
+                "source_char_start": 0,
+                "source_char_end": 4432
+              },
+              {
+                "page_num": 3,
+                "source_char_start": 0,
+                "source_char_end": 2059
+              },
+              {
+                "page_num": 4,
+                "source_char_start": 0,
+                "source_char_end": 1272
+              },
+              {
+                "page_num": 5,
+                "source_char_start": 0,
+                "source_char_end": 2605
+              },
+              {
+                "page_num": 6,
+                "source_char_start": 0,
+                "source_char_end": 958
+              },
+              {
+                "page_num": 7,
+                "source_char_start": 0,
+                "source_char_end": 4231
+              },
+              {
+                "page_num": 8,
+                "source_char_start": 0,
+                "source_char_end": 3034
+              },
+              {
+                "page_num": 9,
+                "source_char_start": 0,
+                "source_char_end": 3899
+              },
+              {
+                "page_num": 10,
+                "source_char_start": 0,
+                "source_char_end": 2277
+              }
+            ],
+            "overlap_source_spans": []
+          }
+        ],
+        "excluded_sections": [
+          {
+            "page_num": 10,
+            "reason": "references",
+            "excluded_text": "References\n1.\nGuillemaud, T.; Blin, A.; Goff, I.L.; Desneux, N.; Reyes, M.; Tabone, E.; Tsagkarakou, A.; Niño, L.; Lombaert, E. The tomato borer,\nTuta absoluta, invading the Mediterranean Basin, originates from a single introduction from Central Chile. Sci. Rep. 2015, 5, 8371.\n[CrossRef] [PubMed]\n2.\nGarcia, M.F.; Espul, J.C. Bioecology of the tomato moth (Scrobipalpula absoluta) in Mendoza, Argentine Republic. Rev. Investig.\nAgrop. 1982, 17, 135–146.\n3.\nDesneux, N.; Wajnberg, E.; Wyckhuys, K.A.G.; Burgio, G.; Arpaia, S.; Narváez-Vasquez, C.A.; González-Cabrera, J.; Ruescas, D.C.;\nTabone, E.; Frandon, J.; et al. Biological invasion of European tomato crops by Tuta absoluta: Ecology, geographic expansion and\nprospects for biological control. J. Pest Sci. 2010, 83, 197–215. [CrossRef]\n4.\nBiondi, A.; Guedes, R.N.C.; Wan, F.H.; Desneux, N. Ecology, worldwide spread, and management of the invasive South American\ntomato pinworm, Tuta absoluta: Past, present, and future. Annu. Rev. Entomol. 2018, 63, 239–258. [CrossRef] [PubMed]\n5.\nDesneux, N.; Luna, M.G.; Guillemaud, T.; Urbaneja, A. The invasive South American tomato pinworm, Tuta absoluta, continues to\nspread in Afro-Eurasia and beyond: The new threat to tomato world production. J. Pest Sci. 2011, 84, 403–408. [CrossRef]\n6.\nGuimapi, R.Y.A.; Mohamed, S.A.; Okeyo, G.O.; Ndjomatchoua, F.T.; Ekesi, S.; Tonnang, H.E.Z. Modeling the risk of invasion and\nspread of Tuta absoluta in Africa. Ecol. Complex. 2016, 28, 77–93. [CrossRef]\n7.\nZhang, G.-F.; Ma, D.-Y.; Wang, Y.-S.; Gao, Y.-H.; Liu, W.-X.; Zhang, R.; Fu, W.-J.; Xian, X.-Q.; Wang, J.; Kuang, M.; et al. First report\nof the South American tomato leafminer, Tuta absoluta (Meyrick), in China. J. Integr. Agr. 2020, 19, 1912–1917. [CrossRef]",
+            "source_char_start": 2278,
+            "source_char_end": 4035
+          },
+          {
+            "page_num": 11,
+            "reason": "references",
+            "excluded_text": "Int. J. Mol. Sci. 2022, 23, 3267\n11 of 12\n8.\nLi, X.W.; Li, D.; Zhang, Z.J.; Huang, J.; Zhang, J.M.; Hafeez, M.; Wang, L.K.; Guo, W.C.; Lu, Y.B. Supercooling capacity and cold\ntolerance of the South American tomato pinworm, Tuta absoluta, a newly invaded pest in China. J. Pest Sci. 2021, 94, 845–858.\n[CrossRef]\n9.\nCampos, M.R.; Biondi, A.; Adiga, A.; Guedes, R.N.C.; Desneux, N. From the Western Palaearctic region to beyond: Tuta absoluta\nten years after invading Europe. J. Pest Sci. 2017, 90, 787–796. [CrossRef]\n10.\nFAO (Food and Agriculture Organization). Online Statistical Database: Food and Agriculture Data. FAOSTAT. 2019. Available\nonline: http://www.fao.org/faostat (accessed on 6 February 2021).\n11.\nZhang, G.; Xian, X.; Zhang, Y.; Liu, W.; Liu, H.; Feng, X.; Ma, D.; Wang, Y.; Gao, Y.; Zhang, R.; et al. Outbreak of the South\nAmerican tomato leafminer, Tuta absoluta, in the Chinese mainland: Geographic and potential host range expansion. Pest Manag.\nSci. 2021, 77, 5475–5488. [CrossRef] [PubMed]\n12.\nChen, L.M.; Li, X.W.; He, T.J.; Li, P.J.; Liu, Y.; Zhou, S.X.; Wu, Q.C.; Chen, T.T.; Lu, Y.B.; Hou, Y.M. Comparative biochemical and\ntranscriptome analyses in tomato and eggplant reveal their differential responses to Tuta absoluta infestation. Genomics 2021, 113,\n2108–2121. [CrossRef] [PubMed]\n13.\nUrbaneja, A.; González-Cabrera, J.; Arnó, J.; Gabarra, R. Prospects for the biological control of Tuta absoluta in tomatoes of the\nMediterranean basin. Pest Manag. Sci. 2012, 68, 1215–1222. [CrossRef] [PubMed]\n14.\nMansour, R.; Brévault, T.; Chailleux, A.; Cherif, A.; Grissa-Lebdi, K.; Haddi, K.; Mohamed, S.A.; Nofemela, R.; Oke, A.;\nSylla, S.; et al. Occurrence, biology, natural enemies and management of Tuta absoluta in Africa. Entomol. Gen. 2018, 38, 83–112.\n[CrossRef]\n15.\nBiondi, A.; Zappalà, L.; Stark, J.D.; Desneux, N. Do biopesticides affect the demographic traits of a parasitoid wasp and its\nbiocontrol services through sublethal effects? PLoS ONE 2013, 8, e76548. [CrossRef] [PubMed]\n16.\nPassos, L.C.; Soares, M.A.; Collares, L.J.; Malagoli, I.; Desneux, N.; Carvalho, G.A. Lethal, sublethal and transgenerational effects\nof insecticides on Macrolophus basicornis, predator of Tuta absoluta. Entomol. Gen. 2018, 38, 127–143. [CrossRef]\n17.\nGarzia, G.T.; Siscaro, G.; Biondi, A.; Zappalà, L. Tuta absoluta, a South American pest of tomato now in the EPPO region: Biology,\ndistribution and damage. EPPO Bull. 2012, 42, 205–210. [CrossRef]\n18.\nSiqueira, H.Á.A.; Guedes, R.N.C.; Picanço, M.C. Insecticide resistance in populations of Tuta absoluta (Lepidoptera: Gelechiidae).\nAgric. For. Entomol. 2000, 2, 147–153. [CrossRef]\n19.\nRoditakis, E.; Vasakis, E.; Grispou, M.; Stavrakaki, M.; Nauen, R.; Gravouil, M.; Bassi, A. First report of Tuta absoluta resistance to\ndiamide insecticides. J. Pest Sci. 2015, 88, 9–16. [CrossRef]\n20.\nRoditakis, E.; Steinbach, D.; Moritz, G.; Vasakis, E.; Stavrakaki, M.; Ilias, A.; García-Vidal, L.; Martínez-Aguirre, M.D.R.; Bielza, P.;\nMorou, E.; et al. Ryanodine receptor point mutations confer diamide insecticide resistance in tomato leafminer, Tuta absoluta\n(Lepidoptera: Gelechiidae). Insect Biochem. Mol. Biol. 2017, 80, 11–20. [CrossRef] [PubMed]\n21.\nLanga, T.P.; Dantas, K.C.T.; Pereira, D.L.; Oliveira, M.; Ribeiro, L.M.S.; Siqueira, H.A.A. Basis and monitoring of methoxyfenozide\nresistance in the South American tomato pinworm Tuta absoluta. J. Pest Sci. 2021, 95, 351–364. [CrossRef]\n22.\nSohrabi, F.; Nouryazdan, H.R.; Gharati, B.; Saeidi, Z. Evaluation of ten tomato cultivars for resistance against tomato leaf miner,\nTuta absoluta (Meyrick) (Lepidoptera: Gelechiidae) under ﬁeld infestation conditions. Entomol. Gen. 2016, 36, 163–175. [CrossRef]\n23.\nCampolo, O.; Cherif, A.; Ricupero, M.; Siscaro, G.; Grissa-Lebdi, K.; Russo, A.; Cucci, L.M.; Di Pietro, P.; Satriano, C.;\nDesneux, N.; et al. Citrus peel essential oil nanoformulations to control the tomato borer, Tuta absoluta: Chemical properties and\nbiological activity. Sci. Rep. 2017, 7, 13036. [CrossRef] [PubMed]\n24.\nMajidiani, S.; Pourabad, R.F.; Laudani, F.; Campolo, O.; Zappalà, L.; Rahmani, S.; Mohammadi, S.A.; Palmeri, V. RNAi in\nTuta absoluta management: Effects of injection and root delivery of dsRNAs. J. Pest Sci. 2019, 92, 1409–1419. [CrossRef]\n25.\nBolognesi, R.; Ramaseshadri, P.; Anderson, J.; Bachman, P.; Clinton, W.; Flannagan, R.; Ilagan, O.; Lawrence, C.; Levine,\nS.; Moar, W.; et al. Characterizing the Mechanism of action of double-stranded RNA activity against western corn rootworm\n(Diabrotica virgifera virgifera LeConte). PLoS ONE 2012, 7, e47534. [CrossRef] [PubMed]\n26.\nScott, J.G.; Michel, K.; Bartholomay, L.C.; Siegfried, B.D.; Hunter, W.B.; Smagghe, G.; Zhu, K.Y.; Douglas, A.E. Towards the\nelements of successful insect RNAi. J. Insect Physiol. 2013, 59, 1212–1221. [CrossRef] [PubMed]\n27.\nVélez, A.M.; Fishilevich, E. The mysteries of insect RNAi: A focus on dsRNA uptake and transport. Pestic. Biochem. Physiol. 2018,\n151, 25–31. [CrossRef] [PubMed]\n28.\nHan, P.; Bayram, Y.; Shaltiel-Harpaz, L.; Sohrabi, F.; Saji, A.; Esenali, U.T.; Jalilov, A.; Ali, A.; Shashank, P.R.; Ismoilov, K.; et al.\nTuta absoluta continues to disperse in Asia: Damage, ongoing management and future challenges. J. Pest Sci. 2019, 92, 1317–1327.\n[CrossRef]\n29.\nLaudani, F.; Strano, C.P.; Edwards, M.G.; Malacrinò, A.; Campolo, O.; El Halim, H.M.A.; Gatehouse, A.M.; Palmeri, V. RNAi-\nmediated gene silencing in Rhynchophorus ferrugineus (Oliver) (Coleoptera: Curculionidae). Open Life Sci. 2017, 12, 214–222.\n[CrossRef]\n30.\nZhang, J.; Khan, S.A.; Heckel, D.G.; Bock, R. Next generation insect-resistant plants: RNAi-mediated crop protection.\nTrends Biotechnol. 2017, 35, 871–882. [CrossRef] [PubMed]\n31.\nCorona, D.F.; Tamkun, J.W. Multiple roles for ISWI in transcription, chromosome organization and DNA replication.\nBiochim. Biophys. Acta (BBA) Gene Struct. Expr. 2004, 1677, 113–119. [CrossRef] [PubMed]\n32.\nHopfner, K.P.; Gerhold, C.B.; Lakomek, K.; Wollmann, P. Swi2/Snf2 remodelers: Hybrid views on hybrid molecular machines.\nCurr. Opin Struct. Biol. 2012, 22, 225–233. [CrossRef] [PubMed]",
+            "source_char_start": 0,
+            "source_char_end": 6141
+          },
+          {
+            "page_num": 12,
+            "reason": "references",
+            "excluded_text": "Int. J. Mol. Sci. 2022, 23, 3267\n12 of 12\n33.\nHota, S.K.; Bruneau, B.G. ATP-dependent chromatin remodeling during mammalian development. Development 2016, 143,\n2882–2897. [CrossRef] [PubMed]\n34.\nClapier, C.R.; Cairns, B.R. The biology of chromatin remodeling complexes. Annu. Rev. Biochem. 2009, 78, 273–304. [CrossRef]\n[PubMed]\n35.\nKhajuria, C.; Vélez, A.M.; Rangasamy, M.; Wang, H.; Fishilevich, E.; Frey, M.L.F.; Carneiro, N.P.; Gandra, P.; Narva, K.E.;\nSiegfried, B.D.\nParental RNA interference of genes involved in embryonic development of the western corn rootworm,\nDiabrotica virgifera virgifera LeConte. Insect Biochem. Mol. Biol. 2015, 63, 54–62. [CrossRef] [PubMed]\n36.\nFishilevich, E.; Vélez, A.M.; Khajuria, C.; Frey, M.L.; Hamm, R.L.; Wang, H.; Schulenberg, G.A.; Bowling, A.J.; Pence, H.E.;\nGandra, P.; et al. Use of chromatin remodeling ATPases as RNAi targets for parental control of western corn rootworm\n(Diabrotica virgifera virgifera) and Neotropical brown stink bug (Euschistus heros). Insect Biochem. Mol. Biol. 2016, 71, 58–71.\n[CrossRef] [PubMed]\n37.\nBasnet, S.; Kamble, S.T. Knockdown of the chromatin remodeling gene brahma by RNA interference reduces reproductive ﬁtness\nand lifespan in common bed bug (Hemiptera: Cimicidae). J. Med. Entomol. 2018, 55, 534–539. [CrossRef] [PubMed]\n38.\nBasnet, S.; Kamble, S.T. Silencing of four genes involved in chromatin remodeling by RNA interference adversely affects fecundity\nof bed bugs (Hemiptera: Cimicidae). J. Med. Entomol. 2018, 55, 1440–1445. [CrossRef] [PubMed]\n39.\nBoyer, L.A.; Latek, R.R.; Peterson, C.L. The SANT domain: A unique histone-tail-binding module? Nat. Rev. Mol. Cell Biol. 2004,\n5, 158–163. [CrossRef] [PubMed]\n40.\nMathew, R.P.; Mishra, R.K.; Pandey, S.M. ISWI chromatin remodeling complexes: Composition and regulation perspectives. J. Sci.\nRes. 2018, 62, 133–145.\n41.\nJi, S.-X.; Wang, X.-D.; Shen, X.-N.; Liang, L.; Liu, W.-X.; Wan, F.-H.; Lü, Z.-C. Using RNA interference to reveal the function of\nchromatin remodeling factor ISWI in temperature tolerance in Bemisia tabaci Middle East-Asia Minor 1 cryptic species. Insects\n2020, 11, 113. [CrossRef]\n42.\nGrüne, T.; Brzeski, J.; Eberharter, A.; Clapier, C.R.; Corona, D.F.; Becker, P.B.; Müller, C.W. Crystal structure and functional analysis\nof a nucleosome recognition module of the remodeling factor ISWI. Mol. Cell 2003, 12, 449–460. [CrossRef]\n43.\nMueller-Planitz, F.; Klinker, H.; Ludwigsen, J.; Becker, P.B. The ATPase domain of ISWI is an autonomous nucleosome remodeling\nmachine. Nat. Struct. Mol. Biol. 2013, 20, 82–89. [CrossRef] [PubMed]\n44.\nTamkun, J.W.; Deuring, R.; Scott, M.P.; Kissinger, M.; Pattatucci, A.M.; Kaufman, T.C.; Kennison, J.A. Brahma: A regulator of\nDrosophila homeotic genes structurally related to the yeast transcriptional activator SNF2/SWI2. Cell 1992, 68, 561–572. [CrossRef]\n45.\nElfring, L.K.; Daniel, C.; Papoulas, O.; Deuring, R.; Sarte, M.; Moseley, S.; Beek, S.J.; Waldrip, W.R.; Daubresse, G.;\nDePace, A.; et al. Genetic analysis of brahma: The Drosophila homolog of the yeast chromatin remodeling factor SWI2/SNF2.\nGenetics 1998, 148, 251–265. [CrossRef] [PubMed]\n46.\nHannon, G.J. RNA interference. Nature 2002, 418, 244–251. [CrossRef] [PubMed]\n47.\nFire, A.; Xu, S.; Montgomery, M.K.; Kostas, S.A.; Driver, S.E.; Mello, C.C. Potent and speciﬁc genetic interference by double-\nstranded RNA in Caenorhabditis elegans. Nature 1998, 391, 806–811. [CrossRef]\n48.\nBrizuela, B.J.; Elfring, L.; Ballard, J.; Tamkun, J.W.; Kennison, J.A. Genetic analysis of the brahma gene of Drosophila melanogaster\nand polytene chromosome subdivisions 72AB. Genetics 1994, 137, 803–813. [CrossRef]\n49.\nCarrera, I.; Zavadil, J.; Treisman, J.E. Two subunits speciﬁc to the PBAP chromatin remodeling complex have distinct and\nredundant functions during Drosophila development. Mol. Cell. Biol. 2008, 28, 5238–5250. [CrossRef]\n50.\nSu, H.A.; Bai, X.; Zeng, T.; Lu, Y.Y.; Qi, Y.X. Identiﬁcation, characterization and expression analysis of transient receptor potential\nchannel genes in the oriental fruit ﬂy, Bactrocera dorsalis. BMC Genom. 2018, 19, 674. [CrossRef]\n51.\nBain, S.A.; Marshall, H.; de la Filia, A.G.; Laetsch, D.R.; Husnik, F.; Ross, L. Sex-speciﬁc expression and DNA methylation in a\nspecies with extreme sexual dimorphism and paternal genome elimination. Mol. Ecol. 2021, 30, 5687–5703. [CrossRef]\n52.\nWhelan, S.; Goldman, N. A general empirical model of protein evolution derived from multiple protein families using a\nmaximum-likelihood approach. Mol. Biol. Evol. 2001, 18, 691–699. [CrossRef] [PubMed]\n53.\nKumar, S.; Stecher, G.; Tamura, K. MEGA7: Molecular evolutionary genetics analysis version 7.0 for bigger datasets. Mol. Biol.\nEvol. 2016, 33, 1870–1874. [CrossRef] [PubMed]\n54.\nCamargo, R.A.; Barbosa, G.O.; Possignolo, I.P.; Peres, L.E.P.; Lam, E.; Lima, J.E.; Figueira, A.; Marques-Souza, H. RNA interference\nas a gene silencing tool to control Tuta absoluta in tomato (Solanum lycopersicum). Peer J. 2016, 4, e2673. [CrossRef] [PubMed]\n55.\nWang, X.D.; Lin, Z.K.; Ji, S.X.; Bi, S.Y.; Liu, W.X.; Zhang, G.F.; Wan, F.H.; Lü, Z.C. Molecular characterization of TRPA subfamily\ngenes and function in temperature preference in Tuta absoluta (Meyrick) (Lepidoptera: Gelechiidae). Int. J. Mol. Sci. 2021, 22, 7157.\n[CrossRef] [PubMed]\n56.\nLivak, K.J.; Schmittgen, T.D. Analysis of relative gene expression data using real-time quantitative PCR and the 2−∆∆CT method.\nMethods 2001, 25, 402–408. [CrossRef] [PubMed]\n57.\nPfafﬂ, M.W. A new mathematical model for relative quantiﬁcation in real-time RT-PCR. Nucleic Acids Res. 2001, 29, e45. [CrossRef]\n[PubMed]",
+            "source_char_start": 0,
+            "source_char_end": 5633
+          }
+        ],
+        "recovery": null,
+        "recovery_attempted": false,
+        "window_candidate_count": 2,
+        "total_candidate_count": 2,
+        "eligibility": {
+          "mode": "frozen",
+          "input_count": 2,
+          "accepted_count": 0,
+          "rejected_count": 0,
+          "uncertain_count": 0,
+          "published_without_judge_count": 2,
+          "rejected": [],
+          "uncertain": [],
+          "windows": []
+        },
+        "fields": {
+          "rejected_count": 0,
+          "rejections": []
+        },
+        "records": {
+          "quarantined_count": 0,
+          "quarantined": []
+        },
+        "gate": {
+          "hard_count": 0,
+          "soft_count": 4,
+          "allow_count": 2,
+          "decisions": [
+            {
+              "record_index": 0,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 0,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 0,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 1,
+              "level": "soft",
+              "reason": "sequence_not_reported",
+              "action": "retain_for_review",
+              "fields": []
+            },
+            {
+              "record_index": 1,
+              "level": "allow",
+              "reason": "owner_binding_exact_or_normalized_match",
+              "action": "retain",
+              "fields": []
+            },
+            {
+              "record_index": 1,
+              "level": "soft",
+              "reason": "owner_quote_unverified",
+              "action": "retain_for_review",
+              "fields": []
+            }
+          ]
+        },
+        "terminal_reason": "success",
+        "stage_counts": {
+          "entries": 2,
+          "evidence_variants": 2,
+          "projections": 2,
+          "quarantined_records": 0
+        }
+      }
+    }
+  },
+  "prompt_version": "ai-reader-v4.0.0",
+  "pipeline_version": "ai-reader-pipeline-v4",
+  "curation_policy_version": null,
+  "ended_at": "2026-07-28T16:09:16.448304+00:00",
+  "elapsed_seconds": 48.872
+}

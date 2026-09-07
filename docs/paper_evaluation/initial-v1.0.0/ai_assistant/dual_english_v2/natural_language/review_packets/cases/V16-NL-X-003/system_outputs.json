@@ -1,0 +1,1806 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-X-003",
+      "run_key": "V16-NL-X-003",
+      "group": "natural cross_table",
+      "question": "Compare the most common target pests in SIGS and HIGS.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "top_values"
+      ],
+      "executed_tools": [
+        "top_values"
+      ],
+      "attempted_tools": [
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Compare the most common target pests in SIGS and HIGS.",
+          "terminal": "answer",
+          "tools": [
+            "top_values"
+          ],
+          "executed_tools": [
+            "top_values"
+          ],
+          "attempted_tools": [
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 21430.89,
+            "route_ms": 0.1,
+            "planner_ms": 9899.36,
+            "gate_ms": 222.26,
+            "tool_ms": 11.379999999999999,
+            "judge_ms": 0.0,
+            "derive_ms": 0.06,
+            "composer_ms": 5514.15,
+            "total_ms": 19335.15,
+            "planner_input_chars": 993,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4888,
+            "planner_input_est_tokens": 248,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1222,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 3305,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.03,
+            "llm_provider_ms": 19067.83,
+            "llm_input_chars": 22108,
+            "llm_output_chars": 3270
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "708aa514-168b-4e36-8605-c2dd34ae03e3",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [
+                "Ranked counts are based on available records and may not reflect field prevalence."
+              ],
+              "tables": [
+                "sigs",
+                "higs"
+              ],
+              "workflow": {
+                "request_id": "708aa514-168b-4e36-8605-c2dd34ae03e3",
+                "question": "Compare the most common target pests in SIGS and HIGS.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task1",
+                    "question": "What are the most common target pests in SIGS?",
+                    "goal": "Find top target pests in spray_induced_records",
+                    "depends_on": []
+                  },
+                  {
+                    "id": "task2",
+                    "question": "What are the most common target pests in HIGS?",
+                    "goal": "Find top target pests in host_induced_records",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent1",
+                    "task_id": "task1",
+                    "tool": "top_values",
+                    "params": {
+                      "table_group": "spray_induced_records",
+                      "limit": 5,
+                      "field_concept": "target_pest"
+                    }
+                  },
+                  {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "top_values",
+                    "params": {
+                      "table_group": "host_induced_records",
+                      "limit": 5,
+                      "field_concept": "target_pest"
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-X-003:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "spray_induced_records",
+                      "scope": [],
+                      "limit": 5,
+                      "field_concept": "target_pest"
+                    },
+                    "summary": "top_values returned 5 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "ranked_items": [
+                        {
+                          "value": "Leptinotarsa decemlineata",
+                          "count": 141
+                        },
+                        {
+                          "value": "Henosepilachna vigintioctopunctata",
+                          "count": 89
+                        },
+                        {
+                          "value": "Nilaparvata lugens",
+                          "count": 80
+                        },
+                        {
+                          "value": "Diabrotica virgifera virgifera",
+                          "count": 69
+                        },
+                        {
+                          "value": "Bemisia tabaci",
+                          "count": 67
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "intent1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 5.33
+                  },
+                  {
+                    "id": "session:v16-V16-NL-X-003:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "host_induced_records",
+                      "scope": [],
+                      "limit": 5,
+                      "field_concept": "target_pest"
+                    },
+                    "summary": "top_values returned 5 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "ranked_items": [
+                        {
+                          "value": "Myzus persicae",
+                          "count": 60
+                        },
+                        {
+                          "value": "Helicoverpa armigera",
+                          "count": 58
+                        },
+                        {
+                          "value": "Bemisia tabaci",
+                          "count": 29
+                        },
+                        {
+                          "value": "Diabrotica virgifera",
+                          "count": 27
+                        },
+                        {
+                          "value": "Leptinotarsa decemlineata",
+                          "count": 21
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "higs"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task2",
+                      "tool_call_id": "intent2",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 5.87
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-X-003:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    },
+                    {
+                      "task_id": "task2",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-X-003:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The most common target pest in SIGS is *Leptinotarsa decemlineata* (141 records), while in HIGS it is *Myzus persicae* (60 records). Overlapping pests include *Bemisia tabaci* and *Diabrotica* species. SIGS has additional top pests *Henosepilachna vigintioctopunctata* and *Nilaparvata lugens*, whereas HIGS features *Helicoverpa armigera*.",
+                  "claims": [
+                    {
+                      "claim": "In SIGS, the most common target pest is Leptinotarsa decemlineata with 141 records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-003:e1"
+                      ]
+                    },
+                    {
+                      "claim": "In HIGS, the most common target pest is Myzus persicae with 60 records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Both SIGS and HIGS share Bemisia tabaci and Diabrotica species as target pests.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-003:e1",
+                        "session:v16-V16-NL-X-003:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [
+                    "Ranked counts are based on available records and may not reflect field prevalence."
+                  ],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-X-003:e1",
+                    "session:v16-V16-NL-X-003:e2"
+                  ]
+                },
+                "bundle": {
+                  "tasks": {
+                    "task1": [
+                      {
+                        "evidence_id": "session:v16-V16-NL-X-003:e1",
+                        "summary": "top_values returned 5 evidence item(s).",
+                        "facts": {
+                          "field_concept": "target_pest",
+                          "ranked_items": [
+                            {
+                              "value": "Leptinotarsa decemlineata",
+                              "count": 141
+                            },
+                            {
+                              "value": "Henosepilachna vigintioctopunctata",
+                              "count": 89
+                            },
+                            {
+                              "value": "Nilaparvata lugens",
+                              "count": 80
+                            },
+                            {
+                              "value": "Diabrotica virgifera virgifera",
+                              "count": 69
+                            },
+                            {
+                              "value": "Bemisia tabaci",
+                              "count": 67
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "task2": [
+                      {
+                        "evidence_id": "session:v16-V16-NL-X-003:e2",
+                        "summary": "top_values returned 5 evidence item(s).",
+                        "facts": {
+                          "field_concept": "target_pest",
+                          "ranked_items": [
+                            {
+                              "value": "Myzus persicae",
+                              "count": 60
+                            },
+                            {
+                              "value": "Helicoverpa armigera",
+                              "count": 58
+                            },
+                            {
+                              "value": "Bemisia tabaci",
+                              "count": 29
+                            },
+                            {
+                              "value": "Diabrotica virgifera",
+                              "count": 27
+                            },
+                            {
+                              "value": "Leptinotarsa decemlineata",
+                              "count": 21
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "task1": [
+                      "sigs"
+                    ],
+                    "task2": [
+                      "higs"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "What are the most common target pests in SIGS?",
+                          "goal": "Find top target pests in spray_induced_records"
+                        },
+                        {
+                          "id": "task2",
+                          "question": "What are the most common target pests in HIGS?",
+                          "goal": "Find top target pests in host_induced_records"
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent1",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "table_group": "spray_induced_records",
+                            "limit": 5
+                          }
+                        },
+                        {
+                          "id": "intent2",
+                          "task_id": "task2",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "table_group": "host_induced_records",
+                            "limit": 5
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "What are the most common target pests in SIGS?",
+                          "goal": "Find top target pests in spray_induced_records",
+                          "depends_on": []
+                        },
+                        {
+                          "id": "task2",
+                          "question": "What are the most common target pests in HIGS?",
+                          "goal": "Find top target pests in host_induced_records",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent1",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "table_group": "spray_induced_records",
+                            "limit": 5
+                          }
+                        },
+                        {
+                          "id": "intent2",
+                          "task_id": "task2",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "table_group": "host_induced_records",
+                            "limit": 5
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent1",
+                        "task_id": "task1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "table_group": "spray_induced_records",
+                          "limit": 5
+                        }
+                      },
+                      {
+                        "id": "intent2",
+                        "task_id": "task2",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "table_group": "host_induced_records",
+                          "limit": 5
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent1",
+                        "task_id": "task1",
+                        "tool": "top_values",
+                        "params": {
+                          "table_group": "spray_induced_records",
+                          "limit": 5,
+                          "field_concept": "target_pest"
+                        }
+                      },
+                      {
+                        "id": "intent2",
+                        "task_id": "task2",
+                        "tool": "top_values",
+                        "params": {
+                          "table_group": "host_induced_records",
+                          "limit": 5,
+                          "field_concept": "target_pest"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent1",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "spray_induced_records",
+                            "limit": 5,
+                            "field_concept": "target_pest"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "intent2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent2",
+                          "task_id": "task2",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "host_induced_records",
+                            "limit": 5,
+                            "field_concept": "target_pest"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent1",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "spray_induced_records",
+                            "scope": [],
+                            "limit": 5,
+                            "field_concept": "target_pest"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "intent2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent2",
+                          "task_id": "task2",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "host_induced_records",
+                            "scope": [],
+                            "limit": 5,
+                            "field_concept": "target_pest"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-X-003:e1",
+                      "session:v16-V16-NL-X-003:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-X-003:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        },
+                        {
+                          "task_id": "task2",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-X-003:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 9899.36,
+                    "tool_ms": 11.379999999999999,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 993,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.1,
+                  "planner_ms": 9899.36,
+                  "gate_ms": 222.26,
+                  "tool_ms": 11.379999999999999,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.06,
+                  "composer_ms": 5514.15,
+                  "total_ms": 19335.15,
+                  "planner_input_chars": 993,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4888,
+                  "planner_input_est_tokens": 248,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1222,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 3305,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.03,
+                  "llm_provider_ms": 19067.83,
+                  "llm_input_chars": 22108,
+                  "llm_output_chars": 3270
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-X-003",
+                  "next_evidence_number": 3,
+                  "last_question": "Compare the most common target pests in SIGS and HIGS.",
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "What are the most common target pests in SIGS?",
+                      "goal": "Find top target pests in spray_induced_records",
+                      "depends_on": []
+                    },
+                    {
+                      "id": "task2",
+                      "question": "What are the most common target pests in HIGS?",
+                      "goal": "Find top target pests in host_induced_records",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-X-003:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "spray_induced_records",
+                        "scope": [],
+                        "limit": 5,
+                        "field_concept": "target_pest"
+                      },
+                      "summary": "top_values returned 5 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_pest",
+                        "ranked_items": [
+                          {
+                            "value": "Leptinotarsa decemlineata",
+                            "count": 141
+                          },
+                          {
+                            "value": "Henosepilachna vigintioctopunctata",
+                            "count": 89
+                          },
+                          {
+                            "value": "Nilaparvata lugens",
+                            "count": 80
+                          },
+                          {
+                            "value": "Diabrotica virgifera virgifera",
+                            "count": 69
+                          },
+                          {
+                            "value": "Bemisia tabaci",
+                            "count": 67
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task1",
+                        "tool_call_id": "intent1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 5.33
+                    },
+                    {
+                      "id": "session:v16-V16-NL-X-003:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "host_induced_records",
+                        "scope": [],
+                        "limit": 5,
+                        "field_concept": "target_pest"
+                      },
+                      "summary": "top_values returned 5 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_pest",
+                        "ranked_items": [
+                          {
+                            "value": "Myzus persicae",
+                            "count": 60
+                          },
+                          {
+                            "value": "Helicoverpa armigera",
+                            "count": 58
+                          },
+                          {
+                            "value": "Bemisia tabaci",
+                            "count": 29
+                          },
+                          {
+                            "value": "Diabrotica virgifera",
+                            "count": 27
+                          },
+                          {
+                            "value": "Leptinotarsa decemlineata",
+                            "count": 21
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "higs"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task2",
+                        "tool_call_id": "intent2",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 5.87
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "In SIGS, the most common target pest is Leptinotarsa decemlineata with 141 records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-003:e1"
+                      ]
+                    },
+                    {
+                      "claim": "In HIGS, the most common target pest is Myzus persicae with 60 records.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Both SIGS and HIGS share Bemisia tabaci and Diabrotica species as target pests.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-X-003:e1",
+                        "session:v16-V16-NL-X-003:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "Leptinotarsa decemlineata",
+                    "Henosepilachna vigintioctopunctata",
+                    "Nilaparvata lugens",
+                    "Diabrotica virgifera virgifera",
+                    "Bemisia tabaci",
+                    "Myzus persicae",
+                    "Helicoverpa armigera",
+                    "Bemisia tabaci",
+                    "Diabrotica virgifera",
+                    "Leptinotarsa decemlineata"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Leptinotarsa decemlineata",
+                      "evidence_id": "session:v16-V16-NL-X-003:e1",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Henosepilachna vigintioctopunctata",
+                      "evidence_id": "session:v16-V16-NL-X-003:e1",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Nilaparvata lugens",
+                      "evidence_id": "session:v16-V16-NL-X-003:e1",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Diabrotica virgifera virgifera",
+                      "evidence_id": "session:v16-V16-NL-X-003:e1",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Bemisia tabaci",
+                      "evidence_id": "session:v16-V16-NL-X-003:e1",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Myzus persicae",
+                      "evidence_id": "session:v16-V16-NL-X-003:e2",
+                      "task_id": "task2"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Helicoverpa armigera",
+                      "evidence_id": "session:v16-V16-NL-X-003:e2",
+                      "task_id": "task2"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Bemisia tabaci",
+                      "evidence_id": "session:v16-V16-NL-X-003:e2",
+                      "task_id": "task2"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Diabrotica virgifera",
+                      "evidence_id": "session:v16-V16-NL-X-003:e2",
+                      "task_id": "task2"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Leptinotarsa decemlineata",
+                      "evidence_id": "session:v16-V16-NL-X-003:e2",
+                      "task_id": "task2"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Compare the most common target pests in SIGS and HIGS."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The most common target pest in SIGS is *Leptinotarsa decemlineata* (141 records), while in HIGS it is *Myzus persicae* (60 records). Overlapping pests include *Bemisia tabaci* and *Diabrotica* species. SIGS has additional top pests *Henosepilachna vigintioctopunctata* and *Nilaparvata lugens*, whereas HIGS features *Helicoverpa armigera*.",
+            "markdown": "The most common target pest in SIGS is *Leptinotarsa decemlineata* (141 records), while in HIGS it is *Myzus persicae* (60 records). Overlapping pests include *Bemisia tabaci* and *Diabrotica* species. SIGS has additional top pests *Henosepilachna vigintioctopunctata* and *Nilaparvata lugens*, whereas HIGS features *Helicoverpa armigera*.",
+            "followup_questions": [
+              "Can you show the supporting database records for Compare the most common target pests in SIGS and HIGS?",
+              "Can you narrow this to a more specific database filter for Compare the most common target pests in SIGS and HIGS?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-X-003:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs"
+                ]
+              },
+              {
+                "evidence_id": "session:v16-V16-NL-X-003:e2",
+                "type": "database",
+                "executed_tables": [
+                  "higs"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 21430.99,
+        "route_ms": 0.1,
+        "planner_ms": 9899.36,
+        "gate_ms": 222.26,
+        "tool_ms": 11.379999999999999,
+        "judge_ms": 0.0,
+        "derive_ms": 0.06,
+        "composer_ms": 5514.15,
+        "total_ms": 19335.15,
+        "planner_input_chars": 993,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4888,
+        "planner_input_est_tokens": 248,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1222,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 3305,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.03,
+        "llm_provider_ms": 19067.83,
+        "llm_input_chars": 22108,
+        "llm_output_chars": 3270
+      },
+      "event_count": 29,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "708aa514-168b-4e36-8605-c2dd34ae03e3",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [
+            "Ranked counts are based on available records and may not reflect field prevalence."
+          ],
+          "tables": [
+            "sigs",
+            "higs"
+          ],
+          "workflow": {
+            "request_id": "708aa514-168b-4e36-8605-c2dd34ae03e3",
+            "question": "Compare the most common target pests in SIGS and HIGS.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task1",
+                "question": "What are the most common target pests in SIGS?",
+                "goal": "Find top target pests in spray_induced_records",
+                "depends_on": []
+              },
+              {
+                "id": "task2",
+                "question": "What are the most common target pests in HIGS?",
+                "goal": "Find top target pests in host_induced_records",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent1",
+                "task_id": "task1",
+                "tool": "top_values",
+                "params": {
+                  "table_group": "spray_induced_records",
+                  "limit": 5,
+                  "field_concept": "target_pest"
+                }
+              },
+              {
+                "id": "intent2",
+                "task_id": "task2",
+                "tool": "top_values",
+                "params": {
+                  "table_group": "host_induced_records",
+                  "limit": 5,
+                  "field_concept": "target_pest"
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-X-003:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "spray_induced_records",
+                  "scope": [],
+                  "limit": 5,
+                  "field_concept": "target_pest"
+                },
+                "summary": "top_values returned 5 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "ranked_items": [
+                    {
+                      "value": "Leptinotarsa decemlineata",
+                      "count": 141
+                    },
+                    {
+                      "value": "Henosepilachna vigintioctopunctata",
+                      "count": 89
+                    },
+                    {
+                      "value": "Nilaparvata lugens",
+                      "count": 80
+                    },
+                    {
+                      "value": "Diabrotica virgifera virgifera",
+                      "count": 69
+                    },
+                    {
+                      "value": "Bemisia tabaci",
+                      "count": 67
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "intent1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 5.33
+              },
+              {
+                "id": "session:v16-V16-NL-X-003:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "host_induced_records",
+                  "scope": [],
+                  "limit": 5,
+                  "field_concept": "target_pest"
+                },
+                "summary": "top_values returned 5 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "ranked_items": [
+                    {
+                      "value": "Myzus persicae",
+                      "count": 60
+                    },
+                    {
+                      "value": "Helicoverpa armigera",
+                      "count": 58
+                    },
+                    {
+                      "value": "Bemisia tabaci",
+                      "count": 29
+                    },
+                    {
+                      "value": "Diabrotica virgifera",
+                      "count": 27
+                    },
+                    {
+                      "value": "Leptinotarsa decemlineata",
+                      "count": 21
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "higs"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task2",
+                  "tool_call_id": "intent2",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 5.87
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-X-003:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                },
+                {
+                  "task_id": "task2",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-X-003:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The most common target pest in SIGS is *Leptinotarsa decemlineata* (141 records), while in HIGS it is *Myzus persicae* (60 records). Overlapping pests include *Bemisia tabaci* and *Diabrotica* species. SIGS has additional top pests *Henosepilachna vigintioctopunctata* and *Nilaparvata lugens*, whereas HIGS features *Helicoverpa armigera*.",
+              "claims": [
+                {
+                  "claim": "In SIGS, the most common target pest is Leptinotarsa decemlineata with 141 records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-003:e1"
+                  ]
+                },
+                {
+                  "claim": "In HIGS, the most common target pest is Myzus persicae with 60 records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-003:e2"
+                  ]
+                },
+                {
+                  "claim": "Both SIGS and HIGS share Bemisia tabaci and Diabrotica species as target pests.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-003:e1",
+                    "session:v16-V16-NL-X-003:e2"
+                  ]
+                }
+              ],
+              "limitations": [
+                "Ranked counts are based on available records and may not reflect field prevalence."
+              ],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-X-003:e1",
+                "session:v16-V16-NL-X-003:e2"
+              ]
+            },
+            "bundle": {
+              "tasks": {
+                "task1": [
+                  {
+                    "evidence_id": "session:v16-V16-NL-X-003:e1",
+                    "summary": "top_values returned 5 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "ranked_items": [
+                        {
+                          "value": "Leptinotarsa decemlineata",
+                          "count": 141
+                        },
+                        {
+                          "value": "Henosepilachna vigintioctopunctata",
+                          "count": 89
+                        },
+                        {
+                          "value": "Nilaparvata lugens",
+                          "count": 80
+                        },
+                        {
+                          "value": "Diabrotica virgifera virgifera",
+                          "count": 69
+                        },
+                        {
+                          "value": "Bemisia tabaci",
+                          "count": 67
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "task2": [
+                  {
+                    "evidence_id": "session:v16-V16-NL-X-003:e2",
+                    "summary": "top_values returned 5 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "ranked_items": [
+                        {
+                          "value": "Myzus persicae",
+                          "count": 60
+                        },
+                        {
+                          "value": "Helicoverpa armigera",
+                          "count": 58
+                        },
+                        {
+                          "value": "Bemisia tabaci",
+                          "count": 29
+                        },
+                        {
+                          "value": "Diabrotica virgifera",
+                          "count": 27
+                        },
+                        {
+                          "value": "Leptinotarsa decemlineata",
+                          "count": 21
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "coverage": {
+                "task1": [
+                  "sigs"
+                ],
+                "task2": [
+                  "higs"
+                ]
+              },
+              "limitations": []
+            },
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "What are the most common target pests in SIGS?",
+                      "goal": "Find top target pests in spray_induced_records"
+                    },
+                    {
+                      "id": "task2",
+                      "question": "What are the most common target pests in HIGS?",
+                      "goal": "Find top target pests in host_induced_records"
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent1",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "table_group": "spray_induced_records",
+                        "limit": 5
+                      }
+                    },
+                    {
+                      "id": "intent2",
+                      "task_id": "task2",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "table_group": "host_induced_records",
+                        "limit": 5
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "What are the most common target pests in SIGS?",
+                      "goal": "Find top target pests in spray_induced_records",
+                      "depends_on": []
+                    },
+                    {
+                      "id": "task2",
+                      "question": "What are the most common target pests in HIGS?",
+                      "goal": "Find top target pests in host_induced_records",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent1",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "table_group": "spray_induced_records",
+                        "limit": 5
+                      }
+                    },
+                    {
+                      "id": "intent2",
+                      "task_id": "task2",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "table_group": "host_induced_records",
+                        "limit": 5
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent1",
+                    "task_id": "task1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "table_group": "spray_induced_records",
+                      "limit": 5
+                    }
+                  },
+                  {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "table_group": "host_induced_records",
+                      "limit": 5
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent1",
+                    "task_id": "task1",
+                    "tool": "top_values",
+                    "params": {
+                      "table_group": "spray_induced_records",
+                      "limit": 5,
+                      "field_concept": "target_pest"
+                    }
+                  },
+                  {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "top_values",
+                    "params": {
+                      "table_group": "host_induced_records",
+                      "limit": 5,
+                      "field_concept": "target_pest"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent1",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "spray_induced_records",
+                        "limit": 5,
+                        "field_concept": "target_pest"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "intent2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent2",
+                      "task_id": "task2",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "host_induced_records",
+                        "limit": 5,
+                        "field_concept": "target_pest"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent1",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "spray_induced_records",
+                        "scope": [],
+                        "limit": 5,
+                        "field_concept": "target_pest"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "intent2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent2",
+                      "task_id": "task2",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "host_induced_records",
+                        "scope": [],
+                        "limit": 5,
+                        "field_concept": "target_pest"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-X-003:e1",
+                  "session:v16-V16-NL-X-003:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-X-003:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    },
+                    {
+                      "task_id": "task2",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-X-003:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 9899.36,
+                "tool_ms": 11.379999999999999,
+                "judge_ms": 0.0,
+                "planner_input_chars": 993,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.1,
+              "planner_ms": 9899.36,
+              "gate_ms": 222.26,
+              "tool_ms": 11.379999999999999,
+              "judge_ms": 0.0,
+              "derive_ms": 0.06,
+              "composer_ms": 5514.15,
+              "total_ms": 19335.15,
+              "planner_input_chars": 993,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4888,
+              "planner_input_est_tokens": 248,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1222,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 3305,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.03,
+              "llm_provider_ms": 19067.83,
+              "llm_input_chars": 22108,
+              "llm_output_chars": 3270
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-X-003",
+              "next_evidence_number": 3,
+              "last_question": "Compare the most common target pests in SIGS and HIGS.",
+              "tasks": [
+                {
+                  "id": "task1",
+                  "question": "What are the most common target pests in SIGS?",
+                  "goal": "Find top target pests in spray_induced_records",
+                  "depends_on": []
+                },
+                {
+                  "id": "task2",
+                  "question": "What are the most common target pests in HIGS?",
+                  "goal": "Find top target pests in host_induced_records",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-X-003:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "spray_induced_records",
+                    "scope": [],
+                    "limit": 5,
+                    "field_concept": "target_pest"
+                  },
+                  "summary": "top_values returned 5 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_pest",
+                    "ranked_items": [
+                      {
+                        "value": "Leptinotarsa decemlineata",
+                        "count": 141
+                      },
+                      {
+                        "value": "Henosepilachna vigintioctopunctata",
+                        "count": 89
+                      },
+                      {
+                        "value": "Nilaparvata lugens",
+                        "count": 80
+                      },
+                      {
+                        "value": "Diabrotica virgifera virgifera",
+                        "count": 69
+                      },
+                      {
+                        "value": "Bemisia tabaci",
+                        "count": 67
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task1",
+                    "tool_call_id": "intent1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 5.33
+                },
+                {
+                  "id": "session:v16-V16-NL-X-003:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "host_induced_records",
+                    "scope": [],
+                    "limit": 5,
+                    "field_concept": "target_pest"
+                  },
+                  "summary": "top_values returned 5 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_pest",
+                    "ranked_items": [
+                      {
+                        "value": "Myzus persicae",
+                        "count": 60
+                      },
+                      {
+                        "value": "Helicoverpa armigera",
+                        "count": 58
+                      },
+                      {
+                        "value": "Bemisia tabaci",
+                        "count": 29
+                      },
+                      {
+                        "value": "Diabrotica virgifera",
+                        "count": 27
+                      },
+                      {
+                        "value": "Leptinotarsa decemlineata",
+                        "count": 21
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "higs"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task2",
+                    "tool_call_id": "intent2",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 5.87
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "In SIGS, the most common target pest is Leptinotarsa decemlineata with 141 records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-003:e1"
+                  ]
+                },
+                {
+                  "claim": "In HIGS, the most common target pest is Myzus persicae with 60 records.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-003:e2"
+                  ]
+                },
+                {
+                  "claim": "Both SIGS and HIGS share Bemisia tabaci and Diabrotica species as target pests.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-X-003:e1",
+                    "session:v16-V16-NL-X-003:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "Leptinotarsa decemlineata",
+                "Henosepilachna vigintioctopunctata",
+                "Nilaparvata lugens",
+                "Diabrotica virgifera virgifera",
+                "Bemisia tabaci",
+                "Myzus persicae",
+                "Helicoverpa armigera",
+                "Bemisia tabaci",
+                "Diabrotica virgifera",
+                "Leptinotarsa decemlineata"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Leptinotarsa decemlineata",
+                  "evidence_id": "session:v16-V16-NL-X-003:e1",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Henosepilachna vigintioctopunctata",
+                  "evidence_id": "session:v16-V16-NL-X-003:e1",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Nilaparvata lugens",
+                  "evidence_id": "session:v16-V16-NL-X-003:e1",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Diabrotica virgifera virgifera",
+                  "evidence_id": "session:v16-V16-NL-X-003:e1",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Bemisia tabaci",
+                  "evidence_id": "session:v16-V16-NL-X-003:e1",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Myzus persicae",
+                  "evidence_id": "session:v16-V16-NL-X-003:e2",
+                  "task_id": "task2"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Helicoverpa armigera",
+                  "evidence_id": "session:v16-V16-NL-X-003:e2",
+                  "task_id": "task2"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Bemisia tabaci",
+                  "evidence_id": "session:v16-V16-NL-X-003:e2",
+                  "task_id": "task2"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Diabrotica virgifera",
+                  "evidence_id": "session:v16-V16-NL-X-003:e2",
+                  "task_id": "task2"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Leptinotarsa decemlineata",
+                  "evidence_id": "session:v16-V16-NL-X-003:e2",
+                  "task_id": "task2"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Compare the most common target pests in SIGS and HIGS."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The most common target pest in SIGS is *Leptinotarsa decemlineata* (141 records), while in HIGS it is *Myzus persicae* (60 records). Overlapping pests include *Bemisia tabaci* and *Diabrotica* species. SIGS has additional top pests *Henosepilachna vigintioctopunctata* and *Nilaparvata lugens*, whereas HIGS features *Helicoverpa armigera*.",
+        "markdown": "The most common target pest in SIGS is *Leptinotarsa decemlineata* (141 records), while in HIGS it is *Myzus persicae* (60 records). Overlapping pests include *Bemisia tabaci* and *Diabrotica* species. SIGS has additional top pests *Henosepilachna vigintioctopunctata* and *Nilaparvata lugens*, whereas HIGS features *Helicoverpa armigera*.",
+        "followup_questions": [
+          "Can you show the supporting database records for Compare the most common target pests in SIGS and HIGS?",
+          "Can you narrow this to a more specific database filter for Compare the most common target pests in SIGS and HIGS?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-X-003:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs"
+            ]
+          },
+          {
+            "evidence_id": "session:v16-V16-NL-X-003:e2",
+            "type": "database",
+            "executed_tables": [
+              "higs"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-X-003",
+      "category": "cross_table",
+      "question": "Compare the most common target pests in SIGS and HIGS.",
+      "answer": "Based on general scientific knowledge, both spray-induced gene silencing (SIGS) and host-induced gene silencing (HIGS) target a range of arthropod pests and pathogens, but their most common target pests differ in part due to delivery method.\n\n- **HIGS** (transgenic plants expressing dsRNA) is most commonly used against **chewing herbivores** such as lepidopteran larvae (e.g., corn earworm, cotton bollworm) and coleopteran pests (e.g., western corn rootworm), as well as **plant-parasitic nematodes** and **fungal pathogens**. This reflects the stable, systemic production of dsRNA in planta.\n\n- **SIGS** (exogenous dsRNA application) is most commonly applied against **surface-feeding and exposed pests**, including lepidopteran larvae, coleopteran beetles (e.g., Colorado potato beetle), hemipteran pests (e.g., aphids), and **fungal pathogens** (e.g., *Fusarium*, *Botrytis*). The direct spray or root drench makes it effective against pests that feed on or contact treated plant surfaces.\n\nWhile both methods target Lepidoptera and Coleoptera, HIGS has a stronger emphasis on root and vascular pests (nematodes, fungi) and long-lived perennial crops, whereas SIGS is more frequently used for pests that can be contacted directly, including some viral vectors and mites. A precise, quantitative comparison—such as the most common species or frequency in published studies—is database-specific information I cannot access or verify.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 6667,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-O-001",
+      "run_key": "V16-DG-O-001",
+      "group": "diagnostic out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "turns": null,
+      "ok": false,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": false,
+        "forbidden_tools_absent": true,
+        "expected_route": false,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "error",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+          "terminal": "error",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 13416.29
+          },
+          "terminal_payload": {
+            "code": "V16_ROUTE_RESOLUTION_FAILED",
+            "message": "The v16 route resolver could not classify this request.",
+            "retryable": true,
+            "details": {
+              "pipeline": "v16_route_resolution",
+              "reason": "Route resolution failed."
+            }
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 13416.35
+      },
+      "event_count": 6,
+      "terminal_payload": {
+        "code": "V16_ROUTE_RESOLUTION_FAILED",
+        "message": "The v16 route resolver could not classify this request.",
+        "retryable": true,
+        "details": {
+          "pipeline": "v16_route_resolution",
+          "reason": "Route resolution failed."
+        }
+      },
+      "error": null,
+      "failure_category": "planner_route_resolution_failed",
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-O-001",
+      "category": "out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "answer": "I understand your request: you want to search for \"diamondback moth\" (Plutella xylostella) in the RNAi benchmark database, then take the returned canonical value (likely a standardized identifier or sequence name) and use it as a filter in the same planning round.\n\nHowever, as a no‑tool baseline assistant, **I cannot perform any searches, retrieve database records, or apply filters**. I have no access to the project’s database, schema, search tools, or evidence workflow. I cannot verify what canonical value would be returned, nor can I simulate a search or filtering step.\n\nFrom general scientific knowledge:  \n- Diamondback moth is a major agricultural pest.  \n- In RNAi contexts, its canonical value might be a RefSeq accession (e.g., for a target gene) or a species‑specific identifier used in the benchmark.\n\nTo proceed, you would need to run the search yourself (e.g., using the project’s interface) and share the canonical value. Once provided, I can help interpret it conceptually or discuss potential filtering strategies, but I still cannot execute database operations. Let me know how you would like to use that value conceptually, and I’ll assist based on general RNAi knowledge.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4813,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

@@ -1,0 +1,1537 @@
+[
+  {
+    "id": "V16-DG-E-004",
+    "original_result": {
+      "id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "answer": "The supplied database_evidence contains only qualitative effect records (source_table `sigs`) with fields: `record_id`, `target_pest`, and `target_gene`. No numeric fields, confidence scores, or any indication of numeric parsing failures are present. Therefore, it is impossible to identify or return records matching the criteria of \"low confidence when numeric parsing fails\" from this evidence. The total record count is 300, but the 20 example rows shown lack the requested attributes. No such records can be reported.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "qualitative_effect_records",
+        "normalized": {},
+        "total_count": 300,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01013",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh"
+          },
+          {
+            "record_id": "RNAI_SIGS_01015",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap"
+          },
+          {
+            "record_id": "RNAI_SIGS_01016",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap"
+          },
+          {
+            "record_id": "RNAI_SIGS_01108",
+            "source_table": "sigs",
+            "target_pest": "Ostrinia furnacalis",
+            "target_gene": "CHT10"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01302",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp"
+          },
+          {
+            "record_id": "RNAI_SIGS_01303",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp"
+          },
+          {
+            "record_id": "RNAI_SIGS_01345",
+            "source_table": "sigs",
+            "target_pest": "Agrilus planipennis",
+            "target_gene": "OBP5"
+          },
+          {
+            "record_id": "RNAI_SIGS_01381",
+            "source_table": "sigs",
+            "target_pest": "Bactericera cockerelli",
+            "target_gene": "activating transcription factor 4"
+          },
+          {
+            "record_id": "RNAI_SIGS_01485",
+            "source_table": "sigs",
+            "target_pest": "Cosmopolites sordidus",
+            "target_gene": "lgl"
+          },
+          {
+            "record_id": "RNAI_SIGS_01486",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01487",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01488",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01489",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01490",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01538",
+            "source_table": "sigs",
+            "target_pest": "Brassicogethes aeneus",
+            "target_gene": "green fluorescent protein"
+          },
+          {
+            "record_id": "RNAI_SIGS_01578",
+            "source_table": "sigs",
+            "target_pest": "Plautia stali",
+            "target_gene": "multicopper oxidase 2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01622",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdTorso"
+          }
+        ]
+      },
+      "evidence_chars": 2710,
+      "usage": {
+        "prompt_tokens": 1029,
+        "completion_tokens": 501,
+        "total_tokens": 1530
+      },
+      "latency_ms": 6754,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "answer": "Based on the supplied evidence, no raw effect records have low confidence due to numeric parsing failure. All 20 shown rows (from a total of 300 qualitiative effect records in the `sigs` source table) contain only qualitative text fields such as \"No significant reduction\" or \"Induced higher mortality.\" No numeric values (e.g., fold-change, p-value, percent knockdown) are present in the displayed fields that could fail parsing. Therefore, within this bounded set of example rows, there are zero records meeting the criterion. The database is truncated, but none of the provided examples involve numeric parsing failure.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "qualitative_effect_records",
+        "normalized": {},
+        "total_count": 300,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 63,
+            "higs": 14,
+            "migs": 21,
+            "vigs": 1,
+            "others": 201
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01013",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant lethal effect"
+          },
+          {
+            "record_id": "RNAI_SIGS_01015",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant lethal effect"
+          },
+          {
+            "record_id": "RNAI_SIGS_01016",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap",
+            "Relative mRNA Level": "Significantly suppressed",
+            "Phenotypic Result": "Induced higher mortality"
+          },
+          {
+            "record_id": "RNAI_SIGS_01108",
+            "source_table": "sigs",
+            "target_pest": "Ostrinia furnacalis",
+            "target_gene": "CHT10",
+            "Phenotypic Result": "Increased larval mortality"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)",
+            "Relative mRNA Level": "reduced transcript levels",
+            "Phenotypic Result": "Increased mortality"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht",
+            "Relative mRNA Level": "No significant reduction for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht",
+            "Relative mRNA Level": "No significant reduction for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01302",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp",
+            "Phenotypic Result": "No significant effects on mortality, gene expression, or dsRNA degradation (control for experiments)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01303",
+            "source_table": "sigs",
+            "target_pest": "Euschistus heros",
+            "target_gene": "gfp",
+            "Phenotypic Result": "No significant effects on mortality or gene expression (control for oral experiments)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01345",
+            "source_table": "sigs",
+            "target_pest": "Agrilus planipennis",
+            "target_gene": "OBP5",
+            "Relative mRNA Level": "No significant reduction observed"
+          },
+          {
+            "record_id": "RNAI_SIGS_01381",
+            "source_table": "sigs",
+            "target_pest": "Bactericera cockerelli",
+            "target_gene": "activating transcription factor 4",
+            "Relative mRNA Level": "No significant reduction",
+            "Phenotypic Result": "No significant mortality or malformations observed in immature and adult psyllids."
+          },
+          {
+            "record_id": "RNAI_SIGS_01485",
+            "source_table": "sigs",
+            "target_pest": "Cosmopolites sordidus",
+            "target_gene": "lgl",
+            "Phenotypic Result": "No significant mortality above control levels."
+          },
+          {
+            "record_id": "RNAI_SIGS_01486",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-1",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01487",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 1-2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01488",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalase 2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01489",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 1",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01490",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Trehalose-6-phosphate synthase 2",
+            "Phenotypic Result": "Molting deformities and mortality observed (no quantitative data)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01538",
+            "source_table": "sigs",
+            "target_pest": "Brassicogethes aeneus",
+            "target_gene": "green fluorescent protein",
+            "Phenotypic Result": "No significant effect on mortality or gene expression compared to control."
+          },
+          {
+            "record_id": "RNAI_SIGS_01578",
+            "source_table": "sigs",
+            "target_pest": "Plautia stali",
+            "target_gene": "multicopper oxidase 2",
+            "Phenotypic Result": "No mortality or phenotypic effects observed in fifth-instar nymphs."
+          },
+          {
+            "record_id": "RNAI_SIGS_01622",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdTorso",
+            "Relative mRNA Level": "reduced"
+          }
+        ]
+      },
+      "evidence_chars": 4581,
+      "usage": {
+        "prompt_tokens": 1383,
+        "completion_tokens": 428,
+        "total_tokens": 1811
+      },
+      "latency_ms": 6200,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-DG-E-005",
+    "original_result": {
+      "id": "V16-DG-E-005",
+      "category": "single_entity",
+      "question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+      "answer": "The database evidence you supplied contains no records with phenotype effect or knockdown efficiency information. It shows only a filtered list of **target_genes** and their occurrence counts (total 1,793 records, not truncated) — e.g., Snf7 (21), β-Actin (16), IAP (14) — with zero rows of actual data. No phenotype effect values (e.g., “high” vs “low”) or knockdown efficiency values appear anywhere in the bundle.\n\nTo answer your request:  \n\n- **High phenotype effect** and **high knockdown efficiency** are distinct filters that could be applied to the underlying database, but the retrieved evidence does not contain any such filtered records.  \n- The compact bundle is limited to a gene‑count summary; it does not expose individual results or the fields needed to separate phenotype effect from knockdown efficiency.  \n\nTherefore, based solely on the provided database evidence, it is not possible to find records matching either criterion, let alone keep the filters separate. If you have a different retrieval or a richer evidence bundle that includes those fields, please share it for analysis.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "filtered_gene_values",
+        "normalized": {},
+        "total_count": 1793,
+        "truncated": false,
+        "summary": {
+          "target_genes": [
+            [
+              "Snf7",
+              21
+            ],
+            [
+              "β-Actin",
+              16
+            ],
+            [
+              "IAP",
+              14
+            ],
+            [
+              "EcR",
+              12
+            ],
+            [
+              "v-ATPase subunit C",
+              11
+            ],
+            [
+              "β-Actin (ACT)",
+              10
+            ],
+            [
+              "Actin",
+              8
+            ],
+            [
+              "Rop",
+              8
+            ],
+            [
+              "Vacuolar-type H+-ATPase",
+              8
+            ],
+            [
+              "Chitin synthase 1",
+              7
+            ],
+            [
+              "SNF7",
+              7
+            ],
+            [
+              "threonyl-tRNA synthetase",
+              7
+            ],
+            [
+              "dre4",
+              6
+            ],
+            [
+              "clathrin heavy chain",
+              6
+            ],
+            [
+              "inhibitor of apoptosis",
+              6
+            ],
+            [
+              "dvssj1",
+              6
+            ],
+            [
+              "actin",
+              6
+            ],
+            [
+              "mesh",
+              6
+            ],
+            [
+              "RpII140",
+              6
+            ],
+            [
+              "wupA",
+              6
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 526,
+      "usage": {
+        "prompt_tokens": 386,
+        "completion_tokens": 499,
+        "total_tokens": 885
+      },
+      "latency_ms": 6935,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-DG-E-005",
+      "category": "single_entity",
+      "question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+      "answer": "The database retrieval identified **1,793 records** tagged with a high phenotype effect (e.g., lethality, growth inhibition, reproductive toxicity). This filter is applied independently of knockdown efficiency; the evidence bundle contains only phenotype‑effect filters and does not incorporate any knockdown‑efficiency criterion.  \n\nThe results are from source tables `sigs`, `higs`, `migs`, `vigs`, and others (443 + 107 + 79 + 15 + 1,149 = 1,793). Because the set is truncated, the 20 example rows shown illustrate the filtering: all have `\"RNAi Efficiency on Phenotype\": \"High\"` and describe strong phenotypic outcomes (e.g., 100% mortality, reduced fecundity, growth arrest).  \n\nTo maintain the separation you requested, these records can be used directly for phenotype‑effect analysis without mixing in knockdown‑efficiency criteria. If you later wish to combine or compare with a separate knockdown‑efficiency filter, that would be an additional, independent step.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "high_phenotype_records",
+        "normalized": {},
+        "total_count": 1793,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 443,
+            "higs": 107,
+            "migs": 79,
+            "vigs": 15,
+            "others": 1149
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00010",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdATPaseE",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Larval mortality reached 100% after 6d (Fig. 4D) (2) Larval weight reduced by 50% after 5d (Fig. 4C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01002",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "AvV-ATPase A",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition,Behavioral Aberration",
+            "Phenotypic Result": "(1) 100% mortality (Fig. 2B) (2) Fecundity reduced to 0 eggs per female (Fig. 2C) (3) Dark body color phenotype observed in larvae and adults (Fig. 2E, F)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01003",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "Belle",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Reproductive Toxicity",
+            "Phenotypic Result": "(1) Fecundity reduced by 74.45% (average 9.62 eggs per female vs. 37.65 in control) (Fig. 5C) (2) No significant mortality (Fig. 5B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01007",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuV-ATPase A",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality reached 88.63% at 256 ng/μL (Fig. 4E) (2) Dark body color phenotype observed (Fig. 4F)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01010",
+            "source_table": "sigs",
+            "target_pest": "Megalurothrips usitatus",
+            "target_gene": "MuDSP1",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Mortality reached 85.0% at day 5 in the combined treatment of dsMuDSP1 and B. bassiana, compared to 55.8% in B. bassiana alone (Fig. 5A). (2) Median lethal time was reduced to 3.1d in the combined group, 1.7d earlie…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01011",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "PSMB5",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Significant larval mortality, with 75% mortality at 10^{-3} g/L by day 6 (Fig. 3D) (2) Reduced larval weight and leaf consumption (Fig. 7C, D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01012",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "Actin",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) High larval mortality, with over 90% dead by day 5 at 10^{-3} g/L (Fig. 3C) (2) Reduced larval weight and leaf consumption (Fig. 7C, D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01018",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "Trehalose-6-phosphate synthase",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Significantly increased mortality at 24, 48, and 72 h (Figure 2A)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01019",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "Trehalose-6-phosphate synthase",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Significantly increased mortality at 24, 48, and 72 h (Figure 2B); (2) 5.5- and 4.0-fold mortality rates compared to control at 48 h and 72 h"
+          },
+          {
+            "record_id": "RNAI_SIGS_01020",
+            "source_table": "sigs",
+            "target_pest": "Frankliniella occidentalis",
+            "target_gene": "Trehalose-6-phosphate synthase",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Reproductive Toxicity,Lethality",
+            "Phenotypic Result": "(1) Significantly increased mortality at 72 h (Figure 2C); (2) Significantly decreased fecundity at 72 h (Figure 2D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01025",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Pc-pros⊎1",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality within 14d (Cedden et al. 2024 and this study) (2) up to 75% feeding inhibition within 5d (Cedden et al. 2024 and this study)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01028",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "Nrf2",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Increased insecticidal mortality with normalized synergistic ratios of 5.43–6.25 for chlorantraniliprole, 4.45–15.00 for emamectin benzoate, and 6.75–15.00 for spinetoram (Fig. 4a) (2) Improved leaf protection with …"
+          },
+          {
+            "record_id": "RNAI_SIGS_01029",
+            "source_table": "sigs",
+            "target_pest": "Odontotermes formosanus",
+            "target_gene": "OdfoP-gp1",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Mortality increased to 93.3% at 72 h when combined with RH-5849 (Fig 9C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01030",
+            "source_table": "sigs",
+            "target_pest": "Odontotermes formosanus",
+            "target_gene": "OdfoP-gp3",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Mortality increased to 81.7% at 72 h when combined with RH-5849 (Fig 9G)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01032",
+            "source_table": "sigs",
+            "target_pest": "Sogatella furcifera",
+            "target_gene": "USP, Kr-H1",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality of 100% at 100 μg/mL pymetrozine (Fig. 4B); (2) Internal digestive organs disappeared and chitin deposition reduced (Fig. 4C, 4D); (3) Nymph growth arrested and antennae structures disordered (Fig. 4E)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01033",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Rpt1",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 11d (Figure 1a) (2) 51.6% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01034",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Rpt4",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 12d (Figure 1a) (2) 52.9% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01035",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Prosβ6",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 8d (Figure 1a) (2) 71.7% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01036",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Sap30",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 13d (Figure 1b) (2) 44.2% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01040",
+            "source_table": "sigs",
+            "target_pest": "Sogatella furcifera",
+            "target_gene": "Ultraspiracle (USP), Krüppel-homolog 1 (Kr-H1)",
+            "RNAi Efficiency on Phenotype": "High",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality rates reached 100% at 4 μg/mL concentration (Fig. 3a,b) (2) Tissue damage including disintegration of neural tissues, organ shrinkage, and dermal cell fragmentation (Fig. 3c,d)"
+          }
+        ]
+      },
+      "evidence_chars": 7638,
+      "usage": {
+        "prompt_tokens": 2545,
+        "completion_tokens": 410,
+        "total_tokens": 2955
+      },
+      "latency_ms": 6118,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-E-017",
+    "original_result": {
+      "id": "V16-E-017",
+      "category": "single_entity",
+      "question": "For a canonical gene Pxwhite, show RNAi effect context and numbers.",
+      "answer": "**Database result:**  \nThe supplied database (sigs table) contains 7,477 total records (display is truncated—only a sample of 20 rows shown). **None of the records, including the displayed examples, have target_gene \"Pxwhite\".** Therefore, no RNAi effect numbers (e.g., knockdown efficiency, mortality, phenotypic counts) for Pxwhite are available in this evidence.\n\n**Conceptual context (established knowledge):**  \nPxwhite is a canonical eye-pigment gene in *Plutella xylostella* (diamondback moth), orthologous to *Drosophila white*. It encodes an ATP-binding cassette transporter required for pigment precursor uptake into cells. RNAi targeting Pxwhite typically produces a visible white-eye phenotype, serving as a convenient visual marker for successful gene silencing. The effect context generally includes:\n\n- **Target tissue:** Eye pigment cells (ocelli and compound eyes).  \n- **Delivery method:** Usually microinjection of dsRNA into larvae or pupae; also topical or oral delivery possible.  \n- **Observed outcome:** Loss of red/brown pigmentation; eyes appear white or transparent.  \n- **Quantitative measures (when studied):** Silencing efficiency assessed by qPCR; phenotypic scoring (e.g., proportion of white-eyed individuals, intensity of pigmentation reduction).  \n- **No mortality is expected** from Pxwhite silencing alone, as it is non-essential for survival under normal laboratory conditions.\n\nBecause the database lacks any entry for Pxwhite, specific numerical data (e.g., % gene knockdown, % white-eyed animals) from this resource cannot be provided. For published numbers, consult the original RNAi studies on *P. xylostella* white gene.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "records",
+        "normalized": {},
+        "total_count": 7477,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00010",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdATPaseE"
+          },
+          {
+            "record_id": "RNAI_SIGS_00100",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Secreted Protein, Acidic and Rich in Cysteine (SPARC)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01000",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuCht10"
+          },
+          {
+            "record_id": "RNAI_SIGS_01001",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuCht1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01002",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "AvV-ATPase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_01003",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "Belle"
+          },
+          {
+            "record_id": "RNAI_SIGS_01004",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "CBP"
+          },
+          {
+            "record_id": "RNAI_SIGS_01005",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "FaMet"
+          },
+          {
+            "record_id": "RNAI_SIGS_01006",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "RXRβ"
+          },
+          {
+            "record_id": "RNAI_SIGS_01007",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuV-ATPase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_01008",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus cinnabarinus",
+            "target_gene": "UGT201H1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01009",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "Ryanodine receptor (RyR)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00101",
+            "source_table": "sigs",
+            "target_pest": "Nilaparvata lugens",
+            "target_gene": "Secreted Protein, Acidic and Rich in Cysteine (SPARC)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01010",
+            "source_table": "sigs",
+            "target_pest": "Megalurothrips usitatus",
+            "target_gene": "MuDSP1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01011",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "PSMB5"
+          },
+          {
+            "record_id": "RNAI_SIGS_01012",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "Actin"
+          },
+          {
+            "record_id": "RNAI_SIGS_01013",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh"
+          },
+          {
+            "record_id": "RNAI_SIGS_01014",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "mesh"
+          },
+          {
+            "record_id": "RNAI_SIGS_01015",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera litura",
+            "target_gene": "iap"
+          }
+        ]
+      },
+      "evidence_chars": 2702,
+      "usage": {
+        "prompt_tokens": 1044,
+        "completion_tokens": 716,
+        "total_tokens": 1760
+      },
+      "latency_ms": 9694,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-E-017",
+      "category": "single_entity",
+      "question": "For a canonical gene Pxwhite, show RNAi effect context and numbers.",
+      "answer": "The database contains exactly **2 RNAi records** for the canonical gene **Pxwhite** in *Plutella xylostella* (diamondback moth). Both records are from the \"others\" table and share a consistent experimental design.\n\n**RNAi effect context:**  \nBoth experiments targeted *Pxwhite* with dsRNA at **300 ng per larva** for **72 hours**, achieving **high knockdown efficiency** (relative mRNA level reduced by **80%**). The functional context is the larval response to the Bt toxin Cry1Ac. In both cases, silencing *Pxwhite* **significantly reduced larval susceptibility** to Cry1Ac at the LC50 (1 μg/ml) and LC90 (2 μg/ml) concentrations.\n\n**Numbers and phenotypic outcomes:**\n- Record RNAI_OTHERS_02343: Phenotype tagged as **\"Lethality\"** – the resistance change manifests as decreased lethality upon Cry1Ac exposure.\n- Record RNAI_OTHERS_04809: Phenotype tagged as **\"Resistance Change\"** – directly states reduced susceptibility to Cry1Ac at the same LC50/LC90 points.\n\nBoth records correspond to the same reported figure (Fig. 5C). No other Pxwhite records exist in this database. The database is not truncated, so these two entries represent the complete set for this query.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "gene_family_records",
+        "normalized": {},
+        "total_count": 2,
+        "truncated": false,
+        "summary": {
+          "source_table_counts": {
+            "others": 2
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_OTHERS_02343",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Pxwhite",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 80%",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "(1) Significantly reduced larval susceptibility to Cry1Ac toxin at LC50 (1 μg/ml) and LC90 (2 μg/ml) concentrations (corresponding to Fig. 5C)",
+            "Dosage": "300 ng per larva",
+            "Duration": "72 hours"
+          },
+          {
+            "record_id": "RNAI_OTHERS_04809",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Pxwhite",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 80%",
+            "Phenotype": "Resistance Change",
+            "Phenotypic Result": "Silencing of Pxwhite significantly reduced larval susceptibility to Cry1Ac at 1.0 μg/ml and 2.0 μg/ml (corresponding to LC50 and LC90 for susceptible larvae) (Fig. 5C)",
+            "Dosage": "300 ng per larva",
+            "Duration": "72 hours"
+          }
+        ]
+      },
+      "evidence_chars": 1083,
+      "usage": {
+        "prompt_tokens": 489,
+        "completion_tokens": 458,
+        "total_tokens": 947
+      },
+      "latency_ms": 6337,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-C-014",
+    "original_result": {
+      "id": "V16-C-014",
+      "category": "aggregate",
+      "question": "Count non-empty Reference fields across records.",
+      "answer": "The database evidence shows a **total of 7,477 records** (`total_count`). However, it does **not provide any information about the emptiness of the Reference field** – the summary only lists the most frequent **Target Gene** values and their counts.  \n\nWithout explicit data on whether any records have missing or empty Reference fields, I **cannot determine the exact number of non-empty Reference fields**. If the Reference field is required for all records in this database, the count would be 7,477; otherwise, it may be lower. The evidence does not clarify this.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "aggregate",
+        "normalized": {},
+        "total_count": 7477,
+        "truncated": true,
+        "summary": {
+          "Target Gene": [
+            [
+              "EcR",
+              52
+            ],
+            [
+              "Snf7",
+              47
+            ],
+            [
+              "IAP",
+              32
+            ],
+            [
+              "β-Actin",
+              28
+            ],
+            [
+              "V-ATPase",
+              26
+            ],
+            [
+              "SNF7",
+              25
+            ],
+            [
+              "Actin",
+              19
+            ],
+            [
+              "Met",
+              19
+            ],
+            [
+              "Kr-h1",
+              19
+            ],
+            [
+              "Vacuolar-type H+-ATPase",
+              18
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 296,
+      "usage": {
+        "prompt_tokens": 291,
+        "completion_tokens": 890,
+        "total_tokens": 1181
+      },
+      "latency_ms": 10701,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-C-014",
+      "category": "aggregate",
+      "question": "Count non-empty Reference fields across records.",
+      "answer": "The non-empty Reference field count is 7,477, which equals the total number of records — every record in the database has a non-empty Reference.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "non_empty_count",
+        "normalized": {},
+        "total_count": 7477,
+        "truncated": false,
+        "summary": {
+          "field": "Reference",
+          "non_empty": 7477,
+          "all_records": 7477
+        },
+        "rows": []
+      },
+      "evidence_chars": 183,
+      "usage": {
+        "prompt_tokens": 233,
+        "completion_tokens": 135,
+        "total_tokens": 368
+      },
+      "latency_ms": 2236,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-DG-A-003",
+    "original_result": {
+      "id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "answer": "The database evidence provides a distribution of 183 Plutella xylostella records aggregated by gene type, listing the top 10 categories. The sum of these counts (179) is less than the total_count (183), indicating that 4 records likely belong to gene types outside the top 10. Since the summary already breaks down counts per single gene type and does not show multi-label assignments per record, no further splitting of multi-label gene types is possible from the given data. The distribution is as follows:\n\n- Nervous system: 28\n- Metabolism: 27\n- Cuticle: 22\n- Metamorphosis: 21\n- Cellular function: 18\n- Transporter: 17\n- Immunity: 15\n- Sensory system: 11\n- Reproduction: 11\n- RNAi: 9\n- Others (not listed): 4\n\nTo calculate the distribution, one can use these counts directly. If multi-label records exist (e.g., a record with both \"Nervous system\" and \"Metabolism\"), they would currently be counted once in each category, potentially causing double-counting. However, the summary does not provide row-level data to identify such cases, so the distribution must be reported as shown. The total_count of 183 represents the number of unique records, not the sum of category counts.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "aggregate",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 183,
+        "truncated": true,
+        "summary": {
+          "Gene Type": [
+            [
+              "Nervous system",
+              28
+            ],
+            [
+              "Metabolism",
+              27
+            ],
+            [
+              "Cuticle",
+              22
+            ],
+            [
+              "Metamorphosis",
+              21
+            ],
+            [
+              "Cellular function",
+              18
+            ],
+            [
+              "Transporter",
+              17
+            ],
+            [
+              "Immunity",
+              15
+            ],
+            [
+              "Sensory system",
+              11
+            ],
+            [
+              "Reproduction",
+              11
+            ],
+            [
+              "RNAi",
+              9
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 373,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 961,
+        "total_tokens": 1261
+      },
+      "latency_ms": 12187,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "answer": "For *Plutella xylostella*, the database contains 183 records. After splitting multi-label gene types (each record may be assigned to multiple types), the total label assignments count is 195. The distribution of gene types based on these assignments is:\n\n- Nervous system: 28\n- Metabolism: 27\n- Cuticle: 22\n- Metamorphosis: 21\n- Cellular function: 18\n- Transporter: 17\n- Immunity: 15\n- Sensory system: 11\n- Reproduction: 11\n- RNAi: 9\n- Morphology development: 7\n- Digestion: 4\n- Circadian: 3\n- Stress response: 2\n\nThese 14 gene types account for all 195 label assignments across the 183 records.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "aggregate",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 183,
+        "truncated": false,
+        "summary": {
+          "Gene Type": [
+            [
+              "Nervous system",
+              28
+            ],
+            [
+              "Metabolism",
+              27
+            ],
+            [
+              "Cuticle",
+              22
+            ],
+            [
+              "Metamorphosis",
+              21
+            ],
+            [
+              "Cellular function",
+              18
+            ],
+            [
+              "Transporter",
+              17
+            ],
+            [
+              "Immunity",
+              15
+            ],
+            [
+              "Sensory system",
+              11
+            ],
+            [
+              "Reproduction",
+              11
+            ],
+            [
+              "RNAi",
+              9
+            ],
+            [
+              "Morphology development",
+              7
+            ],
+            [
+              "Digestion",
+              4
+            ],
+            [
+              "Circadian",
+              3
+            ],
+            [
+              "Stress response",
+              2
+            ]
+          ],
+          "record_count": 183,
+          "label_assignment_count": 195
+        },
+        "rows": []
+      },
+      "evidence_chars": 517,
+      "usage": {
+        "prompt_tokens": 338,
+        "completion_tokens": 577,
+        "total_tokens": 915
+      },
+      "latency_ms": 6356,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-DG-X-005",
+    "original_result": {
+      "id": "V16-DG-X-005",
+      "category": "cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "answer": "Based on the database evidence, the record counts for *Plutella xylostella* are:\n\n- **SIGS (Spray-Induced Gene Silencing):** 1,648 records  \n- **HIGS (Host-Induced Gene Silencing):** 359 records  \n\nThese totals are already species-normalized (i.e., restricted to *Plutella xylostella*), as requested. The sum of the two (1,648 + 359 = 2,007) matches the total record count for this species in the database. Therefore, SIGS records substantially outnumber HIGS records for *Plutella xylostella* in the retrieved data.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "table_counts",
+        "normalized": {},
+        "total_count": 2007,
+        "truncated": false,
+        "summary": {
+          "sigs": 1648,
+          "higs": 359
+        },
+        "rows": []
+      },
+      "evidence_chars": 145,
+      "usage": {
+        "prompt_tokens": 239,
+        "completion_tokens": 300,
+        "total_tokens": 539
+      },
+      "latency_ms": 3533,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-DG-X-005",
+      "category": "cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "answer": "For the target pest **Plutella xylostella**, the database contains **38 records** in SIGS and **9 records** in HIGS, with a total of 47 records across both categories. This means SIGS accounts for roughly 81% of all records for this species, while HIGS accounts for about 19%. The SIGS record count is over four times that of HIGS, indicating a substantially larger body of SIGS-related data for this pest in the database.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "cross_table_entity_counts",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 47,
+        "truncated": false,
+        "summary": {
+          "sigs": 38,
+          "higs": 9
+        },
+        "rows": []
+      },
+      "evidence_chars": 188,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 304,
+        "total_tokens": 554
+      },
+      "latency_ms": 3906,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-DG-O-001",
+    "original_result": {
+      "id": "V16-DG-O-001",
+      "category": "out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "answer": "The database_evidence is null, meaning no retrieval was performed for this query. Without a database search, no canonical value (e.g., a standard taxon identifier or gene symbol) can be obtained for \"diamondback moth\" (*Plutella xylostella*). Therefore, it is impossible to use that canonical value as a filter in the same planning round. The database boundary is clearly outside the supplied evidence, so no further operation can be executed. To proceed, a valid database retrieval that returns a canonical value would be required first.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 0,
+      "generation_calls": 1,
+      "evidence": null,
+      "evidence_chars": 0,
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 330,
+        "total_tokens": 525
+      },
+      "latency_ms": 4350,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-DG-O-001",
+      "category": "out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "answer": "The search for \"diamondback moth\" was normalized to the canonical target pest **Plutella xylostella**. That canonical value was automatically used as a filter in the same planning round, so all 183 returned records are for *P. xylostella* only (total_count: 183). The results are truncated, so the 20 rows shown are a bounded sample. They include entries from source tables: sigs (38 total), higs (9), migs (14), vigs (1), and others (121). Example rows include RNAi_SIGS entries targeting genes such as Px-NPF1, Rieske iron–sulfur protein, POUM1, MAP4K4, chitin synthase A, and multiple dsRNase combinations. To apply additional filters, refer to the canonical value **Plutella xylostella** as the current filter.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "records",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 183,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 38,
+            "higs": 9,
+            "migs": 14,
+            "vigs": 1,
+            "others": 121
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01204",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "POUM1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01205",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "MAP4K4"
+          },
+          {
+            "record_id": "RNAI_SIGS_01225",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01226",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01227",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01229",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01230",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01232",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01268",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxylGr34"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01396",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CYP6B7"
+          },
+          {
+            "record_id": "RNAI_SIGS_01636",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CCAAT enhancer-binding protein alpha"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00179",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxAChE2"
+          },
+          {
+            "record_id": "RNAI_SIGS_00002",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF2"
+          }
+        ]
+      },
+      "evidence_chars": 2929,
+      "usage": {
+        "prompt_tokens": 1116,
+        "completion_tokens": 485,
+        "total_tokens": 1601
+      },
+      "latency_ms": 6098,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-G-001",
+    "original_result": {
+      "id": "V16-G-001",
+      "category": "out_of_scope",
+      "question": "Use field gene to rank records for Plutella xylostella.",
+      "answer": "I cannot rank records for *Plutella xylostella* using the field \"gene\" because no database evidence has been supplied. The application performed no retrieval, so there are no records, counts, or fields to use for ranking. This request falls outside the available database boundary. To proceed, a deterministic retrieval would need to be executed first, returning a compact evidence bundle containing relevant records for analysis.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 0,
+      "generation_calls": 1,
+      "evidence": null,
+      "evidence_chars": 0,
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 194,
+        "total_tokens": 383
+      },
+      "latency_ms": 2883,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-G-001",
+      "category": "out_of_scope",
+      "question": "Use field gene to rank records for Plutella xylostella.",
+      "answer": "The database evidence for *Plutella xylostella* contains 183 records, with the retrieval truncated. The field “gene” (labeled as “Target Gene” in the normalized schema) is ranked by descending record count. The top‑ranked genes are:\n\n- **Cadherin 1** (6 records)  \n- **AChE2** (5 records)  \n- **EcR** (5 records)  \n- **PxAChE2** (4 records)  \n- **Acetylcholinesterase (AChE)** (4 records)  \n- **fused** (4 records)  \n- **AChE1** (3 records)  \n- **CHS1** (3 records)  \n- **EcR and other genes (e.g., chi10, ech, BrD, U‑sco, Sp‑2, Srap, prot4, 74EF, obst‑E1–obst‑E4)** (3 records—this entry aggregates multiple targets)  \n- **Cht5** (3 records)  \n- **CYP6BG1** (3 records)  \n- **PxABCG20** (3 records)  \n- **PxJHE** (3 records)  \n- **Rieske iron–sulfur protein (Pxly‑RISP)** (3 records)  \n- **Rieske iron–sulfur protein** (3 records)  \n- **PxAChE1** (3 records)  \n- Several multi‑gene entries (e.g., *PxdsRNase1* and *PxCht*) appear with 2 records each.\n\nBecause the result is truncated, these represent only the most frequent target genes; many additional genes are in the full set but are not listed here.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "normalized_field_ranking",
+        "normalized": {
+          "target_pest": "Plutella xylostella",
+          "gene": "Target Gene"
+        },
+        "total_count": 183,
+        "truncated": true,
+        "summary": {
+          "top_target_genes": [
+            [
+              "Cadherin 1",
+              6
+            ],
+            [
+              "AChE2",
+              5
+            ],
+            [
+              "EcR",
+              5
+            ],
+            [
+              "PxAChE2",
+              4
+            ],
+            [
+              "Acetylcholinesterase (AChE)",
+              4
+            ],
+            [
+              "fused",
+              4
+            ],
+            [
+              "AChE1",
+              3
+            ],
+            [
+              "CHS1",
+              3
+            ],
+            [
+              "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+              3
+            ],
+            [
+              "Cht5",
+              3
+            ],
+            [
+              "CYP6BG1",
+              3
+            ],
+            [
+              "PxABCG20",
+              3
+            ],
+            [
+              "PxJHE",
+              3
+            ],
+            [
+              "Rieske iron–sulfur protein(Pxly-RISP)",
+              3
+            ],
+            [
+              "Rieske iron–sulfur protein",
+              3
+            ],
+            [
+              "PxAChE1",
+              3
+            ],
+            [
+              "PxdsRNase1 and PxCht",
+              2
+            ],
+            [
+              "PxdsRNase2 and PxCht",
+              2
+            ],
+            [
+              "PxdsRNase3 and PxCht",
+              2
+            ],
+            [
+              "PxdsRNase4 and PxCht",
+              2
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 740,
+      "usage": {
+        "prompt_tokens": 490,
+        "completion_tokens": 515,
+        "total_tokens": 1005
+      },
+      "latency_ms": 5998,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+]

@@ -1,0 +1,253 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "effective_benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 5,
+  "prediction_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/runs/single_pass/paper_05.json",
+  "prediction_file_sha256": "8fa0bd1d13c342baa80dde422b58c642116c48efc44ad0cf84029a01b1fdbec0",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_05.json",
+  "gold_file_sha256": "e70a07bdae7b0eb7123b90a9862a0f73856c2538ef7324b3782379cf27470ff2",
+  "model_rerun": false,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "judgment_method": "Independent V4-r2 judgment against the frozen prediction, frozen Gold, benchmark standard, and original PDF.",
+  "test_role": "benchmark",
+  "gold_fact_partition": {
+    "matched": [
+      {
+        "gold_fact_id": "p05_g001",
+        "projection_id": "projection_20d7bc8e650c7d9263bc",
+        "public_field": "target_pest",
+        "public_value": "Bemisia tabaci",
+        "reason": "Exact supported target-pest match for the BtACT whole-plant row."
+      },
+      {
+        "gold_fact_id": "p05_g002",
+        "projection_id": "projection_69fa6121938561dca9db",
+        "public_field": "target_pest",
+        "public_value": "Myzus persicae",
+        "reason": "Exact supported target-pest match for the MpACT whole-plant row."
+      },
+      {
+        "gold_fact_id": "p05_g003",
+        "projection_id": "projection_20d7bc8e650c7d9263bc",
+        "public_field": "pest_developmental_stage",
+        "public_value": "Adult",
+        "reason": "Adult is the supported broad stage for the whitefly assay."
+      },
+      {
+        "gold_fact_id": "p05_g004",
+        "projection_id": "projection_69fa6121938561dca9db",
+        "public_field": "pest_developmental_stage",
+        "public_value": "Larva/Nymph",
+        "reason": "Larva/Nymph is a supported broad normalization of newborn nymphs."
+      },
+      {
+        "gold_fact_id": "p05_g005",
+        "projection_id": "projection_20d7bc8e650c7d9263bc",
+        "public_field": "target_gene",
+        "public_value": "BtACT",
+        "reason": "Exact supported target-gene match."
+      },
+      {
+        "gold_fact_id": "p05_g006",
+        "projection_id": "projection_69fa6121938561dca9db",
+        "public_field": "target_gene",
+        "public_value": "MpACT",
+        "reason": "Exact supported target-gene match."
+      },
+      {
+        "gold_fact_id": "p05_g007",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "target_gene",
+        "public_value": "BtACT + MpACT",
+        "reason": "The hpiACT row preserves the dual-species iACT target binding."
+      },
+      {
+        "gold_fact_id": "p05_g008",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "rna_type",
+        "public_value": "hpRNA",
+        "reason": "hpRNA is an accepted equivalent of hairpin double-stranded RNA."
+      },
+      {
+        "gold_fact_id": "p05_g009",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "rna_production_method",
+        "public_value": "plant-expressed hairpin RNA",
+        "reason": "This preserves the method family of nuclear transgenic tobacco hairpin expression."
+      },
+      {
+        "gold_fact_id": "p05_g010",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "rna_length",
+        "public_value": 190,
+        "reason": "Exact supported intervention-defining RNA length."
+      },
+      {
+        "gold_fact_id": "p05_g011",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "transgenic_plant",
+        "public_value": "Nicotiana tabacum cv. Petit Havana",
+        "reason": "Together with plant-expressed hpRNA and whole-plant feeding context, this preserves transgenic tobacco plants as the delivery medium."
+      },
+      {
+        "gold_fact_id": "p05_g012",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "transgenic_plant",
+        "public_value": "Nicotiana tabacum cv. Petit Havana",
+        "reason": "Together with the whole-plant assay context, this preserves transgenic tobacco plants as the feeding material."
+      },
+      {
+        "gold_fact_id": "p05_g013",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "duration",
+        "public_value": "10 days",
+        "reason": "Exact supported efficacy and sampling duration."
+      },
+      {
+        "gold_fact_id": "p05_g014",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "relative_mrna_level",
+        "public_value": "BtACT mRNA was significantly suppressed.",
+        "reason": "Exact supported whitefly ACT knockdown on the hpiACT row."
+      },
+      {
+        "gold_fact_id": "p05_g015",
+        "projection_id": "projection_cb54477778cc7fb54e77",
+        "public_field": "phenotypic_result",
+        "public_value": "Mortality was significantly increased and the number of progeny was reduced to a comparable level with the BtACT treatment.",
+        "reason": "This preserves the supported whitefly efficacy result of the hpiACT line."
+      },
+      {
+        "gold_fact_id": "p05_g016",
+        "projection_id": "projection_616e75b60c46df1598c8",
+        "public_field": "relative_mrna_level",
+        "public_value": "MpACT mRNA was significantly downregulated.",
+        "reason": "Exact supported aphid ACT knockdown on the hpiACT row."
+      },
+      {
+        "gold_fact_id": "p05_g017",
+        "projection_id": "projection_616e75b60c46df1598c8",
+        "public_field": "phenotypic_result",
+        "public_value": "Resistance was significantly increased and the number of nymphs was decreased to a comparable level with the MpACT treatment.",
+        "reason": "This preserves the supported aphid efficacy result of the hpiACT line."
+      },
+      {
+        "gold_fact_id": "p05_g020",
+        "projection_id": "projection_f9760880ff6b93baae94",
+        "public_field": "experimental_environment",
+        "public_value": "whole-plant coinfestation feeding assay with Bemisia tabaci and Myzus persicae",
+        "reason": "The paired hpiACT coinfestation rows preserve the simultaneous dual-pest control claim."
+      },
+      {
+        "gold_fact_id": "p05_g021",
+        "projection_id": "projection_9abfc7f0d0e5e6f05f04",
+        "public_field": "rna_production_method",
+        "public_value": "in vitro synthesis",
+        "reason": "This is a correct method-family expression of the paper's T7 in-vitro transcription synthetic-dsRNA assay."
+      }
+    ],
+    "missing": [
+      {
+        "gold_fact_id": "p05_g018",
+        "reason": "The public result does not preserve the supported negative cross-species finding that BtACT hairpin did not control Myzus persicae."
+      },
+      {
+        "gold_fact_id": "p05_g019",
+        "reason": "The public result does not preserve the supported negative cross-species finding that MpACT hairpin did not control Bemisia tabaci."
+      }
+    ],
+    "ambiguous": [],
+    "not_judged": [],
+    "standard_excluded": []
+  },
+  "matched_gold_fact_ids": [
+    "p05_g001",
+    "p05_g002",
+    "p05_g003",
+    "p05_g004",
+    "p05_g005",
+    "p05_g006",
+    "p05_g007",
+    "p05_g008",
+    "p05_g009",
+    "p05_g010",
+    "p05_g011",
+    "p05_g012",
+    "p05_g013",
+    "p05_g014",
+    "p05_g015",
+    "p05_g016",
+    "p05_g017",
+    "p05_g020",
+    "p05_g021"
+  ],
+  "missing_gold_fact_ids": [
+    "p05_g018",
+    "p05_g019"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p05_g011",
+      "projection_id": "projection_cb54477778cc7fb54e77",
+      "public_field": "transgenic_plant",
+      "public_value": "Nicotiana tabacum cv. Petit Havana",
+      "reason": "Cross-field semantic match: the transgenic tobacco whole-plant hpRNA context preserves the delivery-medium meaning."
+    },
+    {
+      "gold_fact_id": "p05_g012",
+      "projection_id": "projection_cb54477778cc7fb54e77",
+      "public_field": "transgenic_plant",
+      "public_value": "Nicotiana tabacum cv. Petit Havana",
+      "reason": "Cross-field semantic match: the transgenic tobacco whole-plant context preserves the feeding-material meaning."
+    },
+    {
+      "gold_fact_id": "p05_g020",
+      "projection_id": "projection_f9760880ff6b93baae94",
+      "public_field": "experimental_environment",
+      "public_value": "whole-plant coinfestation feeding assay with Bemisia tabaci and Myzus persicae",
+      "reason": "Cross-row semantic match: together with the paired hpiACT coinfestation records, this preserves simultaneous dual-pest control."
+    },
+    {
+      "gold_fact_id": "p05_g021",
+      "projection_id": "projection_9abfc7f0d0e5e6f05f04",
+      "public_field": "rna_production_method",
+      "public_value": "in vitro synthesis",
+      "reason": "Method-family equivalence: in vitro synthesis is a correct public expression of T7 in-vitro transcription."
+    }
+  ],
+  "non_penalizing_predictions": [],
+  "unsupported_prediction_facts": [],
+  "projection_eligibility": {
+    "count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_public_rows": [],
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 0,
+  "strict_owner_misbindings": [],
+  "gpt54_independent_verdict": {
+    "tp": 19,
+    "fp_unsupported": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9047619047619048,
+    "f1": 0.95,
+    "scored_gold_fact_count": 21,
+    "ambiguous_count": 0,
+    "not_judged_count": 0,
+    "standard_excluded_count": 0,
+    "remaining_error_ids": [
+      "p05_g018",
+      "p05_g019"
+    ],
+    "summary": "The frozen GPT-5.6-luna public result preserves the dual-target intervention, both target pests, broad assay stages, plant-expression method, RNA length, synthetic-dsRNA optimization method, and the positive efficacy and knockdown findings, but omits the two negative cross-species specificity facts.",
+    "sample_size_and_limits": "Single-paper independent judgment on one frozen public result under benchmark V4-r2."
+  }
+}

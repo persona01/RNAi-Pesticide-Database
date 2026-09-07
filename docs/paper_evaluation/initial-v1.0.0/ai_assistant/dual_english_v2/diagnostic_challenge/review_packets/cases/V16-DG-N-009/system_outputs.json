@@ -1,0 +1,2812 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-N-009",
+      "run_key": "V16-DG-N-009",
+      "group": "diagnostic normalization",
+      "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "gene_value_search",
+        "rows_by_filters"
+      ],
+      "executed_tools": [
+        "gene_value_search",
+        "rows_by_filters"
+      ],
+      "attempted_tools": [
+        "gene_value_search",
+        "rows_by_filters"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+          "terminal": "answer",
+          "tools": [
+            "gene_value_search",
+            "rows_by_filters"
+          ],
+          "executed_tools": [
+            "gene_value_search",
+            "rows_by_filters"
+          ],
+          "attempted_tools": [
+            "gene_value_search",
+            "rows_by_filters"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 54385.55,
+            "route_ms": 0.11,
+            "planner_ms": 38838.1,
+            "gate_ms": 116.92,
+            "tool_ms": 269.36,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 5173.11,
+            "total_ms": 52296.63,
+            "planner_input_chars": 3567,
+            "judge_input_chars": 0,
+            "composer_input_chars": 3226,
+            "planner_input_est_tokens": 891,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 806,
+            "catalog_input_chars": 11616,
+            "evidence_input_chars": 4760,
+            "session_input_chars": 548,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 51884.130000000005,
+            "llm_input_chars": 34969,
+            "llm_output_chars": 3154
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "66886690-2637-4c18-bd61-e1ca486f337c",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "66886690-2637-4c18-bd61-e1ca486f337c",
+                "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Find the dsRNase family members",
+                    "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "limit": 50,
+                      "field_concept": "target_gene",
+                      "query": "dsRNase"
+                    }
+                  },
+                  {
+                    "id": "ti_1",
+                    "task_id": "task_1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "limit": 100,
+                      "field_concepts": [
+                        "target_gene"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-009:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-N-009:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-N-009:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "gene_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 50,
+                      "field_concept": "target_gene",
+                      "query": "dsRNase"
+                    },
+                    "summary": "gene_value_search returned 35 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "query": "dsRNase",
+                      "candidates": [
+                        {
+                          "value": "dsRNase",
+                          "confidence": 1.0,
+                          "source": "database_distinct_value+gene_index",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "dsRNase1",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 3
+                        },
+                        {
+                          "value": "dsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 3
+                        },
+                        {
+                          "value": "PxdsRNase1 and PxCht",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "PxdsRNase2 and PxCht",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "PxdsRNase3 and PxCht",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "PxdsRNase4 and PxCht",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "dsRNase3",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 2
+                        },
+                        {
+                          "value": "AldsRNase",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aquaporin 1; dsRNase1; dsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CcVha68-1, CcdsRNase1, CcdsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmCHS and CmdsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmdsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmdsRNase5",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmdsRNase5 and CmCHS",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmdsRNase5, CmdsRNase6, and CmCHS",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmdsRNase6",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "CmdsRNase6 and CmCHS",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxdsRNase1",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxdsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxdsRNase3",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxdsRNase4",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxdsRNase5",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxdsRNase6",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "SfdsRNase1",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "SfdsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "SfdsRNase3",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "SfdsRNase4",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "Sucrase 1; dsRNase1; dsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "ZcCOPI-alpha, ZcdsRNase1",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "ZcCOPI-alpha, ZcdsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "dsRNase-2 and BicC",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "dsRNase4",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        },
+                        {
+                          "value": "yellow, dsRNase1, dsRNase2",
+                          "confidence": 0.82,
+                          "source": "database_distinct_value",
+                          "matched_alias": "dsRNase",
+                          "field_concept": "target_gene",
+                          "count": 1
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 252.46
+                  },
+                  {
+                    "id": "session:v16-V16-DG-N-009:e2",
+                    "round": 2,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "rows_by_filters",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value": [
+                            "dsRNase",
+                            "dsRNase1",
+                            "dsRNase2",
+                            "PxdsRNase1 and PxCht",
+                            "PxdsRNase2 and PxCht",
+                            "PxdsRNase3 and PxCht",
+                            "PxdsRNase4 and PxCht",
+                            "dsRNase3",
+                            "AldsRNase",
+                            "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2"
+                          ],
+                          "value_origin": "session:v16-V16-DG-N-009:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-009:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 100,
+                      "field_concepts": [
+                        "target_gene"
+                      ]
+                    },
+                    "summary": "rows_by_filters returned 20 evidence item(s).",
+                    "facts": {
+                      "rows": [
+                        {
+                          "id": "RNAI_SIGS_00610",
+                          "target_gene": "dsRNase",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00368",
+                          "target_gene": "AldsRNase",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01229",
+                          "target_gene": "PxdsRNase1 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00786",
+                          "target_gene": "dsRNase1",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01230",
+                          "target_gene": "PxdsRNase2 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00787",
+                          "target_gene": "dsRNase2",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01225",
+                          "target_gene": "PxdsRNase1 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00792",
+                          "target_gene": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01226",
+                          "target_gene": "PxdsRNase2 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_01279",
+                          "target_gene": "dsRNase2",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01227",
+                          "target_gene": "PxdsRNase3 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_01280",
+                          "target_gene": "dsRNase3",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01228",
+                          "target_gene": "PxdsRNase4 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_01797",
+                          "target_gene": "dsRNase",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01231",
+                          "target_gene": "PxdsRNase3 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00527",
+                          "target_gene": "dsRNase1",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_SIGS_01232",
+                          "target_gene": "PxdsRNase4 and PxCht",
+                          "source_table": "sigs"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00528",
+                          "target_gene": "dsRNase2",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00529",
+                          "target_gene": "dsRNase3",
+                          "source_table": "others"
+                        },
+                        {
+                          "id": "RNAI_OTHERS_00813",
+                          "target_gene": "dsRNase1",
+                          "source_table": "others"
+                        }
+                      ],
+                      "row_count": 20
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "ti_1",
+                      "source_evidence_ids": [
+                        "session:v16-V16-DG-N-009:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 16.76
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-N-009:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The dsRNase family members found in the accepted evidence include: dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, dsRNase3. These are present in entries from the 'sigs' and 'others' source tables.",
+                  "claims": [
+                    {
+                      "claim": "The dsRNase family includes dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, and dsRNase3.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-009:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [],
+                  "used_evidence_ids": [
+                    "session:v16-V16-DG-N-009:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Find the dsRNase family members",
+                          "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1"
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "gene_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "query": "dsRNase",
+                            "limit": 50
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Find the dsRNase family members",
+                          "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "gene_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "query": "dsRNase",
+                            "limit": 50
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "gene_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "query": "dsRNase",
+                          "limit": 50
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "gene_value_search",
+                        "params": {
+                          "limit": 50,
+                          "field_concept": "target_gene",
+                          "query": "dsRNase"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "gene_value_search",
+                          "params": {
+                            "limit": 50,
+                            "field_concept": "target_gene",
+                            "query": "dsRNase"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "gene_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 50,
+                            "field_concept": "target_gene",
+                            "query": "dsRNase"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-N-009:e1"
+                    ],
+                    "judge_raw": {},
+                    "judge_output": {
+                      "tasks": [],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 9483.08,
+                    "tool_ms": 252.54,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 851,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  },
+                  {
+                    "round": 2,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Find the dsRNase family members",
+                          "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value_from": {
+                                  "evidence_id": "session:v16-V16-DG-N-009:e1",
+                                  "output": "canonical_values"
+                                }
+                              }
+                            ],
+                            "field_concepts": [
+                              "target_gene"
+                            ],
+                            "limit": 100
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Find the dsRNase family members",
+                          "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "argument_intent": {
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value_from": {
+                                  "evidence_id": "session:v16-V16-DG-N-009:e1",
+                                  "output": "canonical_values"
+                                }
+                              }
+                            ],
+                            "field_concepts": [
+                              "target_gene"
+                            ],
+                            "limit": 100
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti_1",
+                        "task_id": "task_1",
+                        "tool": "rows_by_filters",
+                        "argument_intent": {
+                          "scope": [
+                            {
+                              "field_concept": "target_gene",
+                              "operator": "in",
+                              "value_from": {
+                                "evidence_id": "session:v16-V16-DG-N-009:e1",
+                                "output": "canonical_values"
+                              }
+                            }
+                          ],
+                          "field_concepts": [
+                            "target_gene"
+                          ],
+                          "limit": 100
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "gene_value_search",
+                        "params": {
+                          "limit": 50,
+                          "field_concept": "target_gene",
+                          "query": "dsRNase"
+                        }
+                      },
+                      {
+                        "id": "ti_1",
+                        "task_id": "task_1",
+                        "tool": "rows_by_filters",
+                        "params": {
+                          "limit": 100,
+                          "field_concepts": [
+                            "target_gene"
+                          ],
+                          "scope": [
+                            {
+                              "field_concept": "target_gene",
+                              "operator": "in",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-DG-N-009:e1",
+                                "path": "candidates.*.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-DG-N-009:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "limit": 100,
+                            "field_concepts": [
+                              "target_gene"
+                            ],
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-N-009:e1",
+                                  "path": "candidates.*.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-DG-N-009:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti_1",
+                          "task_id": "task_1",
+                          "tool": "rows_by_filters",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_gene",
+                                "operator": "in",
+                                "value": null,
+                                "value_origin": "session:v16-V16-DG-N-009:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-N-009:e1",
+                                  "path": "candidates.*.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 100,
+                            "field_concepts": [
+                              "target_gene"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-N-009:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-DG-N-009:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 29355.02,
+                    "tool_ms": 16.82,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 2716,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.11,
+                  "planner_ms": 38838.1,
+                  "gate_ms": 116.92,
+                  "tool_ms": 269.36,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 5173.11,
+                  "total_ms": 52296.63,
+                  "planner_input_chars": 3567,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 3226,
+                  "planner_input_est_tokens": 891,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 806,
+                  "catalog_input_chars": 11616,
+                  "evidence_input_chars": 4760,
+                  "session_input_chars": 548,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 51884.130000000005,
+                  "llm_input_chars": 34969,
+                  "llm_output_chars": 3154
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-N-009",
+                  "next_evidence_number": 3,
+                  "last_question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find the dsRNase family members",
+                      "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-DG-N-009:e2",
+                      "round": 2,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "rows_by_filters",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value": [
+                              "dsRNase",
+                              "dsRNase1",
+                              "dsRNase2",
+                              "PxdsRNase1 and PxCht",
+                              "PxdsRNase2 and PxCht",
+                              "PxdsRNase3 and PxCht",
+                              "PxdsRNase4 and PxCht",
+                              "dsRNase3",
+                              "AldsRNase",
+                              "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2"
+                            ],
+                            "value_origin": "session:v16-V16-DG-N-009:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-009:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 100,
+                        "field_concepts": [
+                          "target_gene"
+                        ]
+                      },
+                      "summary": "rows_by_filters returned 20 evidence item(s).",
+                      "facts": {
+                        "rows": [
+                          {
+                            "id": "RNAI_SIGS_00610",
+                            "target_gene": "dsRNase",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00368",
+                            "target_gene": "AldsRNase",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01229",
+                            "target_gene": "PxdsRNase1 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00786",
+                            "target_gene": "dsRNase1",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01230",
+                            "target_gene": "PxdsRNase2 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00787",
+                            "target_gene": "dsRNase2",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01225",
+                            "target_gene": "PxdsRNase1 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00792",
+                            "target_gene": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01226",
+                            "target_gene": "PxdsRNase2 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_01279",
+                            "target_gene": "dsRNase2",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01227",
+                            "target_gene": "PxdsRNase3 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_01280",
+                            "target_gene": "dsRNase3",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01228",
+                            "target_gene": "PxdsRNase4 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_01797",
+                            "target_gene": "dsRNase",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01231",
+                            "target_gene": "PxdsRNase3 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00527",
+                            "target_gene": "dsRNase1",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_SIGS_01232",
+                            "target_gene": "PxdsRNase4 and PxCht",
+                            "source_table": "sigs"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00528",
+                            "target_gene": "dsRNase2",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00529",
+                            "target_gene": "dsRNase3",
+                            "source_table": "others"
+                          },
+                          {
+                            "id": "RNAI_OTHERS_00813",
+                            "target_gene": "dsRNase1",
+                            "source_table": "others"
+                          }
+                        ],
+                        "row_count": 20
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task_1",
+                        "tool_call_id": "ti_1",
+                        "source_evidence_ids": [
+                          "session:v16-V16-DG-N-009:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 16.76
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "The dsRNase family includes dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, and dsRNase3.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-009:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [],
+                  "reference_context": [],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": []
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Find the dsRNase family without reducing it to only PxdsRNase1."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The dsRNase family members found in the accepted evidence include: dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, dsRNase3. These are present in entries from the 'sigs' and 'others' source tables.",
+            "markdown": "The dsRNase family members found in the accepted evidence include: dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, dsRNase3. These are present in entries from the 'sigs' and 'others' source tables.",
+            "followup_questions": [
+              "Can you show more records for ['dsRNase', 'dsRNase1', 'dsRNase2', 'PxdsRNase1 and PxCht', 'PxdsRNase2 and PxCht', 'PxdsRNase3 and PxCht', 'PxdsRNase4 and PxCht', 'dsRNase3', 'AldsRNase', 'Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2']?",
+              "Can you narrow these results by Target Gene?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-DG-N-009:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [
+              {
+                "tool": "rows_by_filters",
+                "subplan_id": "ti_1",
+                "columns": [
+                  "id",
+                  "target_gene",
+                  "source_table"
+                ],
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_00610",
+                    "target_gene": "dsRNase",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00368",
+                    "target_gene": "AldsRNase",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01229",
+                    "target_gene": "PxdsRNase1 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00786",
+                    "target_gene": "dsRNase1",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01230",
+                    "target_gene": "PxdsRNase2 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00787",
+                    "target_gene": "dsRNase2",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01225",
+                    "target_gene": "PxdsRNase1 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00792",
+                    "target_gene": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01226",
+                    "target_gene": "PxdsRNase2 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_01279",
+                    "target_gene": "dsRNase2",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01227",
+                    "target_gene": "PxdsRNase3 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_01280",
+                    "target_gene": "dsRNase3",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01228",
+                    "target_gene": "PxdsRNase4 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_01797",
+                    "target_gene": "dsRNase",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01231",
+                    "target_gene": "PxdsRNase3 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00527",
+                    "target_gene": "dsRNase1",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01232",
+                    "target_gene": "PxdsRNase4 and PxCht",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00528",
+                    "target_gene": "dsRNase2",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00529",
+                    "target_gene": "dsRNase3",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00813",
+                    "target_gene": "dsRNase1",
+                    "source_table": "others"
+                  }
+                ],
+                "row_count": 20,
+                "warnings": [],
+                "sql": null
+              }
+            ],
+            "searchable_focus": [
+              {
+                "label": "Target Gene - ['dsRNase', 'dsRNase1', 'dsRNase2', 'PxdsRNase1 and PxCht', 'PxdsRNase2 and PxCht', 'PxdsRNase3 and PxCht', 'PxdsRNase4 and PxCht', 'dsRNase3', 'AldsRNase', 'Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2']",
+                "value": "['dsRNase', 'dsRNase1', 'dsRNase2', 'PxdsRNase1 and PxCht', 'PxdsRNase2 and PxCht', 'PxdsRNase3 and PxCht', 'PxdsRNase4 and PxCht', 'dsRNase3', 'AldsRNase', 'Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2']",
+                "column": "Target Gene",
+                "operator": "in",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 54385.62,
+        "route_ms": 0.11,
+        "planner_ms": 38838.1,
+        "gate_ms": 116.92,
+        "tool_ms": 269.36,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 5173.11,
+        "total_ms": 52296.63,
+        "planner_input_chars": 3567,
+        "judge_input_chars": 0,
+        "composer_input_chars": 3226,
+        "planner_input_est_tokens": 891,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 806,
+        "catalog_input_chars": 11616,
+        "evidence_input_chars": 4760,
+        "session_input_chars": 548,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 51884.130000000005,
+        "llm_input_chars": 34969,
+        "llm_output_chars": 3154
+      },
+      "event_count": 41,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "66886690-2637-4c18-bd61-e1ca486f337c",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "66886690-2637-4c18-bd61-e1ca486f337c",
+            "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Find the dsRNase family members",
+                "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "gene_value_search",
+                "params": {
+                  "limit": 50,
+                  "field_concept": "target_gene",
+                  "query": "dsRNase"
+                }
+              },
+              {
+                "id": "ti_1",
+                "task_id": "task_1",
+                "tool": "rows_by_filters",
+                "params": {
+                  "limit": 100,
+                  "field_concepts": [
+                    "target_gene"
+                  ],
+                  "scope": [
+                    {
+                      "field_concept": "target_gene",
+                      "operator": "in",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-N-009:e1",
+                        "path": "candidates.*.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-DG-N-009:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-N-009:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "gene_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 50,
+                  "field_concept": "target_gene",
+                  "query": "dsRNase"
+                },
+                "summary": "gene_value_search returned 35 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "query": "dsRNase",
+                  "candidates": [
+                    {
+                      "value": "dsRNase",
+                      "confidence": 1.0,
+                      "source": "database_distinct_value+gene_index",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "dsRNase1",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 3
+                    },
+                    {
+                      "value": "dsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 3
+                    },
+                    {
+                      "value": "PxdsRNase1 and PxCht",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "PxdsRNase2 and PxCht",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "PxdsRNase3 and PxCht",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "PxdsRNase4 and PxCht",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "dsRNase3",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 2
+                    },
+                    {
+                      "value": "AldsRNase",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aquaporin 1; dsRNase1; dsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CcVha68-1, CcdsRNase1, CcdsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmCHS and CmdsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmdsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmdsRNase5",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmdsRNase5 and CmCHS",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmdsRNase5, CmdsRNase6, and CmCHS",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmdsRNase6",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "CmdsRNase6 and CmCHS",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxdsRNase1",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxdsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxdsRNase3",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxdsRNase4",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxdsRNase5",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxdsRNase6",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "SfdsRNase1",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "SfdsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "SfdsRNase3",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "SfdsRNase4",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "Sucrase 1; dsRNase1; dsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "ZcCOPI-alpha, ZcdsRNase1",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "ZcCOPI-alpha, ZcdsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "dsRNase-2 and BicC",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "dsRNase4",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    },
+                    {
+                      "value": "yellow, dsRNase1, dsRNase2",
+                      "confidence": 0.82,
+                      "source": "database_distinct_value",
+                      "matched_alias": "dsRNase",
+                      "field_concept": "target_gene",
+                      "count": 1
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 252.46
+              },
+              {
+                "id": "session:v16-V16-DG-N-009:e2",
+                "round": 2,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_gene",
+                      "operator": "in",
+                      "value": [
+                        "dsRNase",
+                        "dsRNase1",
+                        "dsRNase2",
+                        "PxdsRNase1 and PxCht",
+                        "PxdsRNase2 and PxCht",
+                        "PxdsRNase3 and PxCht",
+                        "PxdsRNase4 and PxCht",
+                        "dsRNase3",
+                        "AldsRNase",
+                        "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2"
+                      ],
+                      "value_origin": "session:v16-V16-DG-N-009:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-N-009:e1",
+                        "path": "candidates.*.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 100,
+                  "field_concepts": [
+                    "target_gene"
+                  ]
+                },
+                "summary": "rows_by_filters returned 20 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00610",
+                      "target_gene": "dsRNase",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00368",
+                      "target_gene": "AldsRNase",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01229",
+                      "target_gene": "PxdsRNase1 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00786",
+                      "target_gene": "dsRNase1",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01230",
+                      "target_gene": "PxdsRNase2 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00787",
+                      "target_gene": "dsRNase2",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01225",
+                      "target_gene": "PxdsRNase1 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00792",
+                      "target_gene": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01226",
+                      "target_gene": "PxdsRNase2 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_01279",
+                      "target_gene": "dsRNase2",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01227",
+                      "target_gene": "PxdsRNase3 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_01280",
+                      "target_gene": "dsRNase3",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01228",
+                      "target_gene": "PxdsRNase4 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_01797",
+                      "target_gene": "dsRNase",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01231",
+                      "target_gene": "PxdsRNase3 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00527",
+                      "target_gene": "dsRNase1",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01232",
+                      "target_gene": "PxdsRNase4 and PxCht",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00528",
+                      "target_gene": "dsRNase2",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00529",
+                      "target_gene": "dsRNase3",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00813",
+                      "target_gene": "dsRNase1",
+                      "source_table": "others"
+                    }
+                  ],
+                  "row_count": 20
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "ti_1",
+                  "source_evidence_ids": [
+                    "session:v16-V16-DG-N-009:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 16.76
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-DG-N-009:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The dsRNase family members found in the accepted evidence include: dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, dsRNase3. These are present in entries from the 'sigs' and 'others' source tables.",
+              "claims": [
+                {
+                  "claim": "The dsRNase family includes dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, and dsRNase3.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-009:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [],
+              "used_evidence_ids": [
+                "session:v16-V16-DG-N-009:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find the dsRNase family members",
+                      "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1"
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "gene_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "query": "dsRNase",
+                        "limit": 50
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find the dsRNase family members",
+                      "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "gene_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "query": "dsRNase",
+                        "limit": 50
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "gene_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "query": "dsRNase",
+                      "limit": 50
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "limit": 50,
+                      "field_concept": "target_gene",
+                      "query": "dsRNase"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "gene_value_search",
+                      "params": {
+                        "limit": 50,
+                        "field_concept": "target_gene",
+                        "query": "dsRNase"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "gene_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 50,
+                        "field_concept": "target_gene",
+                        "query": "dsRNase"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-N-009:e1"
+                ],
+                "judge_raw": {},
+                "judge_output": {
+                  "tasks": [],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 9483.08,
+                "tool_ms": 252.54,
+                "judge_ms": 0.0,
+                "planner_input_chars": 851,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              },
+              {
+                "round": 2,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find the dsRNase family members",
+                      "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value_from": {
+                              "evidence_id": "session:v16-V16-DG-N-009:e1",
+                              "output": "canonical_values"
+                            }
+                          }
+                        ],
+                        "field_concepts": [
+                          "target_gene"
+                        ],
+                        "limit": 100
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Find the dsRNase family members",
+                      "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "argument_intent": {
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value_from": {
+                              "evidence_id": "session:v16-V16-DG-N-009:e1",
+                              "output": "canonical_values"
+                            }
+                          }
+                        ],
+                        "field_concepts": [
+                          "target_gene"
+                        ],
+                        "limit": 100
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti_1",
+                    "task_id": "task_1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value_from": {
+                            "evidence_id": "session:v16-V16-DG-N-009:e1",
+                            "output": "canonical_values"
+                          }
+                        }
+                      ],
+                      "field_concepts": [
+                        "target_gene"
+                      ],
+                      "limit": 100
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "gene_value_search",
+                    "params": {
+                      "limit": 50,
+                      "field_concept": "target_gene",
+                      "query": "dsRNase"
+                    }
+                  },
+                  {
+                    "id": "ti_1",
+                    "task_id": "task_1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "limit": 100,
+                      "field_concepts": [
+                        "target_gene"
+                      ],
+                      "scope": [
+                        {
+                          "field_concept": "target_gene",
+                          "operator": "in",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-009:e1",
+                            "path": "candidates.*.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-N-009:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "limit": 100,
+                        "field_concepts": [
+                          "target_gene"
+                        ],
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-009:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-DG-N-009:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti_1",
+                      "task_id": "task_1",
+                      "tool": "rows_by_filters",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_gene",
+                            "operator": "in",
+                            "value": null,
+                            "value_origin": "session:v16-V16-DG-N-009:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-009:e1",
+                              "path": "candidates.*.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 100,
+                        "field_concepts": [
+                          "target_gene"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-N-009:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-N-009:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 29355.02,
+                "tool_ms": 16.82,
+                "judge_ms": 0.0,
+                "planner_input_chars": 2716,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.11,
+              "planner_ms": 38838.1,
+              "gate_ms": 116.92,
+              "tool_ms": 269.36,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 5173.11,
+              "total_ms": 52296.63,
+              "planner_input_chars": 3567,
+              "judge_input_chars": 0,
+              "composer_input_chars": 3226,
+              "planner_input_est_tokens": 891,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 806,
+              "catalog_input_chars": 11616,
+              "evidence_input_chars": 4760,
+              "session_input_chars": 548,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 51884.130000000005,
+              "llm_input_chars": 34969,
+              "llm_output_chars": 3154
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-N-009",
+              "next_evidence_number": 3,
+              "last_question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Find the dsRNase family members",
+                  "goal": "Retrieve the dsRNase family gene names without restricting to PxdsRNase1",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-DG-N-009:e2",
+                  "round": 2,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "rows_by_filters",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_gene",
+                        "operator": "in",
+                        "value": [
+                          "dsRNase",
+                          "dsRNase1",
+                          "dsRNase2",
+                          "PxdsRNase1 and PxCht",
+                          "PxdsRNase2 and PxCht",
+                          "PxdsRNase3 and PxCht",
+                          "PxdsRNase4 and PxCht",
+                          "dsRNase3",
+                          "AldsRNase",
+                          "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2"
+                        ],
+                        "value_origin": "session:v16-V16-DG-N-009:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-DG-N-009:e1",
+                          "path": "candidates.*.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 100,
+                    "field_concepts": [
+                      "target_gene"
+                    ]
+                  },
+                  "summary": "rows_by_filters returned 20 evidence item(s).",
+                  "facts": {
+                    "rows": [
+                      {
+                        "id": "RNAI_SIGS_00610",
+                        "target_gene": "dsRNase",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00368",
+                        "target_gene": "AldsRNase",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01229",
+                        "target_gene": "PxdsRNase1 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00786",
+                        "target_gene": "dsRNase1",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01230",
+                        "target_gene": "PxdsRNase2 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00787",
+                        "target_gene": "dsRNase2",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01225",
+                        "target_gene": "PxdsRNase1 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00792",
+                        "target_gene": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01226",
+                        "target_gene": "PxdsRNase2 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_01279",
+                        "target_gene": "dsRNase2",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01227",
+                        "target_gene": "PxdsRNase3 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_01280",
+                        "target_gene": "dsRNase3",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01228",
+                        "target_gene": "PxdsRNase4 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_01797",
+                        "target_gene": "dsRNase",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01231",
+                        "target_gene": "PxdsRNase3 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00527",
+                        "target_gene": "dsRNase1",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_SIGS_01232",
+                        "target_gene": "PxdsRNase4 and PxCht",
+                        "source_table": "sigs"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00528",
+                        "target_gene": "dsRNase2",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00529",
+                        "target_gene": "dsRNase3",
+                        "source_table": "others"
+                      },
+                      {
+                        "id": "RNAI_OTHERS_00813",
+                        "target_gene": "dsRNase1",
+                        "source_table": "others"
+                      }
+                    ],
+                    "row_count": 20
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task_1",
+                    "tool_call_id": "ti_1",
+                    "source_evidence_ids": [
+                      "session:v16-V16-DG-N-009:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 16.76
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "The dsRNase family includes dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, and dsRNase3.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-009:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [],
+              "reference_context": [],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": []
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Find the dsRNase family without reducing it to only PxdsRNase1."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The dsRNase family members found in the accepted evidence include: dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, dsRNase3. These are present in entries from the 'sigs' and 'others' source tables.",
+        "markdown": "The dsRNase family members found in the accepted evidence include: dsRNase, AldsRNase, PxdsRNase1, PxdsRNase2, PxdsRNase3, PxdsRNase4, dsRNase1, dsRNase2, dsRNase3. These are present in entries from the 'sigs' and 'others' source tables.",
+        "followup_questions": [
+          "Can you show more records for ['dsRNase', 'dsRNase1', 'dsRNase2', 'PxdsRNase1 and PxCht', 'PxdsRNase2 and PxCht', 'PxdsRNase3 and PxCht', 'PxdsRNase4 and PxCht', 'dsRNase3', 'AldsRNase', 'Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2']?",
+          "Can you narrow these results by Target Gene?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-DG-N-009:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [
+          {
+            "tool": "rows_by_filters",
+            "subplan_id": "ti_1",
+            "columns": [
+              "id",
+              "target_gene",
+              "source_table"
+            ],
+            "rows": [
+              {
+                "id": "RNAI_SIGS_00610",
+                "target_gene": "dsRNase",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00368",
+                "target_gene": "AldsRNase",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01229",
+                "target_gene": "PxdsRNase1 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00786",
+                "target_gene": "dsRNase1",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01230",
+                "target_gene": "PxdsRNase2 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00787",
+                "target_gene": "dsRNase2",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01225",
+                "target_gene": "PxdsRNase1 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00792",
+                "target_gene": "Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01226",
+                "target_gene": "PxdsRNase2 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_01279",
+                "target_gene": "dsRNase2",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01227",
+                "target_gene": "PxdsRNase3 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_01280",
+                "target_gene": "dsRNase3",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01228",
+                "target_gene": "PxdsRNase4 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_01797",
+                "target_gene": "dsRNase",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01231",
+                "target_gene": "PxdsRNase3 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00527",
+                "target_gene": "dsRNase1",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_SIGS_01232",
+                "target_gene": "PxdsRNase4 and PxCht",
+                "source_table": "sigs"
+              },
+              {
+                "id": "RNAI_OTHERS_00528",
+                "target_gene": "dsRNase2",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_00529",
+                "target_gene": "dsRNase3",
+                "source_table": "others"
+              },
+              {
+                "id": "RNAI_OTHERS_00813",
+                "target_gene": "dsRNase1",
+                "source_table": "others"
+              }
+            ],
+            "row_count": 20,
+            "warnings": [],
+            "sql": null
+          }
+        ],
+        "searchable_focus": [
+          {
+            "label": "Target Gene - ['dsRNase', 'dsRNase1', 'dsRNase2', 'PxdsRNase1 and PxCht', 'PxdsRNase2 and PxCht', 'PxdsRNase3 and PxCht', 'PxdsRNase4 and PxCht', 'dsRNase3', 'AldsRNase', 'Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2']",
+            "value": "['dsRNase', 'dsRNase1', 'dsRNase2', 'PxdsRNase1 and PxCht', 'PxdsRNase2 and PxCht', 'PxdsRNase3 and PxCht', 'PxdsRNase4 and PxCht', 'dsRNase3', 'AldsRNase', 'Aquaporin 1; Sucrase 1; dsRNase1; dsRNase2']",
+            "column": "Target Gene",
+            "operator": "in",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-N-009",
+      "category": "normalization",
+      "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+      "answer": "The dsRNase family refers to a group of enzymes that specifically degrade double-stranded RNA (dsRNA). These are often studied in arthropods, particularly insects, where they can limit the effectiveness of RNAi-based pest control by cleaving exogenous dsRNA before it enters the RNAi pathway.\n\nKnown members beyond **PxdsRNase1** (from *Plutella xylostella*) include, for example, **PxdsRNase2** in the same species, as well as orthologs in other insects such as *DsRNase1*, *DsRNase2*, *DsRNase3* in *Drosophila melanogaster*, and various *REase*‑like enzymes in lepidopterans and coleopterans. However, I cannot retrieve, verify, or provide a comprehensive list of all family members from any database because I do not have access to search tools or project records.\n\nFor a complete and validated enumeration of dsRNase family members across species, you would need to consult a curated sequence database (e.g., NCBI, UniProt) or the specific RNAi benchmark project's internal data.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 5816,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

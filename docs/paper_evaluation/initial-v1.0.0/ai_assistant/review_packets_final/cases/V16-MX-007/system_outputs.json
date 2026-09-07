@@ -1,0 +1,43 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "在RNAi农药研究中，**mortality（死亡率）** 指实验对象最终死亡的个体比例，通常在整个观察期结束时统计。而**knockdown（击倒）** 指昆虫在短时间内（如24小时内）丧失正常运动能力（如仰翻、不能爬行），但不一定导致死亡——部分个体可能随后恢复。因此， knockdown 是瞬时效应指标， mortality 是最终致死结果，两者不能等同。\n\nThe available database evidence is insufficient for a fully supported answer.",
+      "terminal": "insufficient",
+      "evidence": [
+        {
+          "id": "session:v16-V16-MX-007:e1",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "planner",
+          "source_params": {},
+          "summary": "planner rejected before execution: premature_clarification",
+          "facts": {
+            "offending_path": "clarification",
+            "diagnostics": {
+              "question": "您提到的“mortality effect numbers”具体指哪个字段？可选字段包括：knockdown_efficiency（击倒效率，高/中/低）、rnai_efficiency_on_phenotype（RNAi表型效率，高/中/低/无效）、phenotypic_result（表型结果，自由文本）、relat"
+            },
+            "tool_intent_id": "session:v16-V16-MX-007:e1"
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "session:v16-V16-MX-007:e1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "premature_clarification",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 21375.0
+    },
+    "no_tool": {
+      "answer": "## 为什么 mortality 不等于 knockdown\n\n在 RNAi 研究中，**mortality**（死亡率）和 **knockdown**（基因沉默效率）是两个不同的指标：\n\n- **Knockdown** 指通过 RNAi 技术使目标基因的 mRNA 表达水平降低的程度（通常用 qPCR 或测序检测相对表达量变化），反映的是基因沉默在分子层面的效果。\n- **Mortality** 指实验群体中个体死亡的比例（如用死亡计数/n 总个体），是一个宏观表型结果。  \n- 两者不直接等同的原因包括：\n  1. **基因沉默不一定导致死亡**：许多基因的沉默可能产生非致死表型（如生长迟缓、不育、行为改变），只有沉默某些必需基因（如管家基因）才可能致死。\n  2. **补偿机制与非特异性效应**：生物体可能通过代偿途径抵消部分沉默效果；同时 RNAi 的 off-target 效应也可能额外诱导死亡，使死亡率与目标基因沉默水平脱钩。\n  3. **剂量与时间依赖**：即使同一基因，沉默效率高但暴露时间短、或组织特异性沉默，也可能不产生死亡率。\n  4. **检测方法差异**：knockdown 是分子水平的连续变量，mortality 是二分类表型，两者需通过严格的关联实验才能建立因果关系。\n\n---\n\n## 关于数据库查询的限制\n\n**我无法访问任何实际数据库**（包括项目数据库、GeneBank、FlyBase、RNAi 数据库等），因此**不能从数据库中列出** Plutella xylostella 的具体 **mortality effect numbers** 及其对应的 **target gene**。  \n\n如果您需要这类数据，请使用以下方法自行查询：\n- 访问 **NCBI PubMed** 或 **TrEMBL/UniProt** 搜索 *Plutella xylostella* RNAi 相关文献。\n- 使用专业 RNAi 数据库（如 **GenAge**, **RNAiDB**, **FlyRNAi** 或 **iBeetle** 等，注意这些数据库可能主要覆盖模式生物）。\n- 在文献中检索特定 dsRNA 处理后的死亡率数据（如 Zhang et al., 2021 等小菜蛾 RNAi 研究）。\n\n若您能提供具体的靶基因名称或已有文献列表，我可以尝试根据公开知识帮助分析概念，但无法生成数据库记录。",
+      "latency_ms": 9018
+    }
+  }
+}

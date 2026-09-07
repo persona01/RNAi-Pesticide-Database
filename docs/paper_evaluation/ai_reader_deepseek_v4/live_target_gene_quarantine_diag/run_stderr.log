@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Profession\RNAi_Database\project\quasar-main\tools\paper_evaluation\run_ai_reader_deepseek_v4_benchmark.py", line 243, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\Profession\RNAi_Database\project\quasar-main\tools\paper_evaluation\run_ai_reader_deepseek_v4_benchmark.py", line 238, in main
+    run_one(paper_index, variant, args.output, force=args.force)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Profession\RNAi_Database\project\quasar-main\tools\paper_evaluation\run_ai_reader_deepseek_v4_benchmark.py", line 172, in run_one
+    raise RuntimeError(
+        f"paper_{paper_index:02d} {variant} failed: {payload['error']}"
+    )
+RuntimeError: paper_01 single_pass failed: {'type': 'EligibilityJudgeError', 'message': 'Eligibility judge repair failed: source_quote for w002-r001 must be a non-empty substring of the source window.'}

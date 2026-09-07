@@ -1,0 +1,3560 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-N-003",
+      "run_key": "V16-DG-N-003",
+      "group": "diagnostic normalization",
+      "question": "Find target genes for Beet Armyworm Moth.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Find target genes for Beet Armyworm Moth.",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 30295.8,
+            "route_ms": 0.1,
+            "planner_ms": 14612.74,
+            "gate_ms": 87.12,
+            "tool_ms": 332.47999999999996,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 6592.85,
+            "total_ms": 28156.68,
+            "planner_input_chars": 829,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4921,
+            "planner_input_est_tokens": 207,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1230,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 4558,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 27708.32,
+            "llm_input_chars": 22242,
+            "llm_output_chars": 3798
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "0816f73b-0ddc-4c59-8dab-f170af2e5064",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "0816f73b-0ddc-4c59-8dab-f170af2e5064",
+                "question": "Find target genes for Beet Armyworm Moth.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task1",
+                    "question": "Find target genes for Beet Armyworm Moth.",
+                    "goal": "Identify the target genes associated with the pest Beet Armyworm Moth.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "e1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Beet Armyworm Moth"
+                    }
+                  },
+                  {
+                    "id": "e2",
+                    "task_id": "task1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 100,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-003:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-N-003:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-N-003:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Beet Armyworm Moth"
+                    },
+                    "summary": "entity_value_search returned 1 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "Beet Armyworm Moth",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Armyworm Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "e1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 315.49
+                  },
+                  {
+                    "id": "session:v16-V16-DG-N-003:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": "session:v16-V16-DG-N-003:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-003:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 100,
+                      "field_concept": "target_gene"
+                    },
+                    "summary": "top_values returned 100 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "ranked_items": [
+                        {
+                          "value": "EcR",
+                          "count": 6
+                        },
+                        {
+                          "value": "SeCHY2",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeTH",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeRNase1+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase1/2/3/4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase2+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase3+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "V-ATPase-A",
+                          "count": 3
+                        },
+                        {
+                          "value": "CHY2",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chi-h",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chitin synthase A",
+                          "count": 2
+                        },
+                        {
+                          "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                          "count": 2
+                        },
+                        {
+                          "value": "Glutaredoxin 1",
+                          "count": 2
+                        },
+                        {
+                          "value": "Hsp70",
+                          "count": 2
+                        },
+                        {
+                          "value": "PGDS",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeCad1b",
+                          "count": 2
+                        },
+                        {
+                          "value": "SePGRP-LB",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase1",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase2",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase3",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase4",
+                          "count": 2
+                        },
+                        {
+                          "value": "Secretory phospholipase A2",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeiPLA2B",
+                          "count": 2
+                        },
+                        {
+                          "value": "bSe1",
+                          "count": 2
+                        },
+                        {
+                          "value": "chitin synthase B (ChSB)",
+                          "count": 2
+                        },
+                        {
+                          "value": "chitin synthase gene A",
+                          "count": 2
+                        },
+                        {
+                          "value": "integrin β1 subunit (SeINT)",
+                          "count": 2
+                        },
+                        {
+                          "value": "3h-31",
+                          "count": 1
+                        },
+                        {
+                          "value": "4-HB-CoAT",
+                          "count": 1
+                        },
+                        {
+                          "value": "ABCC2, ABCC3",
+                          "count": 1
+                        },
+                        {
+                          "value": "ADP-ribosylation factor 2",
+                          "count": 1
+                        },
+                        {
+                          "value": "ALP2",
+                          "count": 1
+                        },
+                        {
+                          "value": "ATPase",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ace1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ace2",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidase N1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidase N2",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidase N3",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidase N4",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidase N5",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidase N6",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidases N (Seapn1)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidases N (Seapn2)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidases N (Seapn3)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidases N (Seapn4)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidases N (Seapn5)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aminopeptidases N (Seapn6)",
+                          "count": 1
+                        },
+                        {
+                          "value": "ApoD3",
+                          "count": 1
+                        },
+                        {
+                          "value": "Aquaporin",
+                          "count": 1
+                        },
+                        {
+                          "value": "Broad-Complex 1 (SeBRC1)",
+                          "count": 1
+                        },
+                        {
+                          "value": "CHS-B",
+                          "count": 1
+                        },
+                        {
+                          "value": "CPG316",
+                          "count": 1
+                        },
+                        {
+                          "value": "CPG4855",
+                          "count": 1
+                        },
+                        {
+                          "value": "CPG860",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP6AB14",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP6AB14, CYP9A98",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP6AE10",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP9A10",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP9A105",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP9A21v3",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP9A9",
+                          "count": 1
+                        },
+                        {
+                          "value": "CYP9A98",
+                          "count": 1
+                        },
+                        {
+                          "value": "Cad1b",
+                          "count": 1
+                        },
+                        {
+                          "value": "ChSB",
+                          "count": 1
+                        },
+                        {
+                          "value": "Chitin deacetylase 6",
+                          "count": 1
+                        },
+                        {
+                          "value": "Chitin deacetylase 7",
+                          "count": 1
+                        },
+                        {
+                          "value": "Chitin deacetylase 8",
+                          "count": 1
+                        },
+                        {
+                          "value": "Chitin deacetylase 9",
+                          "count": 1
+                        },
+                        {
+                          "value": "Chitinase1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Cytochrome P450 monooxygenase (CYP)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Dicer1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Fox",
+                          "count": 1
+                        },
+                        {
+                          "value": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Gα(12)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Gα(f)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Gα(o)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Gα(q)",
+                          "count": 1
+                        },
+                        {
+                          "value": "Gα(s)",
+                          "count": 1
+                        },
+                        {
+                          "value": "HTF",
+                          "count": 1
+                        },
+                        {
+                          "value": "Hemolin",
+                          "count": 1
+                        },
+                        {
+                          "value": "Hex",
+                          "count": 1
+                        },
+                        {
+                          "value": "MEKK4",
+                          "count": 1
+                        },
+                        {
+                          "value": "MKK6",
+                          "count": 1
+                        },
+                        {
+                          "value": "Met1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Met2",
+                          "count": 1
+                        },
+                        {
+                          "value": "NOX",
+                          "count": 1
+                        },
+                        {
+                          "value": "NPF",
+                          "count": 1
+                        },
+                        {
+                          "value": "Nrf2",
+                          "count": 1
+                        },
+                        {
+                          "value": "PGCP",
+                          "count": 1
+                        },
+                        {
+                          "value": "PxEcR",
+                          "count": 1
+                        },
+                        {
+                          "value": "RISP",
+                          "count": 1
+                        },
+                        {
+                          "value": "Rack",
+                          "count": 1
+                        },
+                        {
+                          "value": "Ras",
+                          "count": 1
+                        },
+                        {
+                          "value": "Repat33",
+                          "count": 1
+                        },
+                        {
+                          "value": "SP1",
+                          "count": 1
+                        },
+                        {
+                          "value": "Se-sPLA2",
+                          "count": 1
+                        },
+                        {
+                          "value": "SeCHS-A",
+                          "count": 1
+                        },
+                        {
+                          "value": "SeGK1",
+                          "count": 1
+                        },
+                        {
+                          "value": "SeGPDH1",
+                          "count": 1
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task1",
+                      "tool_call_id": "e2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-DG-N-003:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 16.89
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "Based on accepted evidence, the top target genes for Beet Armyworm Moth (Spodoptera exigua) are EcR (6 counts), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and several other genes with 2 counts including CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4).",
+                  "claims": [
+                    {
+                      "claim": "EcR is the most frequently identified target gene with 6 counts.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "SeCHY2 and SeTH each have 4 counts as target genes.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Several combinations involving SeRNase and SeTH (SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH) each have 3 counts.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "V-ATPase-A has 3 counts as a target gene.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Other target genes with 2 counts include CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "Which other pests have EcR as a top target gene?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "Find target genes for Beet Armyworm Moth.",
+                          "goal": "Identify the target genes associated with the pest Beet Armyworm Moth."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "e1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Beet Armyworm Moth",
+                            "limit": 1
+                          }
+                        },
+                        {
+                          "id": "e2",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "e1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 100
+                          }
+                        }
+                      ]
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task1",
+                          "question": "Find target genes for Beet Armyworm Moth.",
+                          "goal": "Identify the target genes associated with the pest Beet Armyworm Moth.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "e1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "Beet Armyworm Moth",
+                            "limit": 1
+                          }
+                        },
+                        {
+                          "id": "e2",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "e1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 100
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "e1",
+                        "task_id": "task1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "Beet Armyworm Moth",
+                          "limit": 1
+                        }
+                      },
+                      {
+                        "id": "e2",
+                        "task_id": "task1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "e1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ],
+                          "limit": 100
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "e1",
+                        "task_id": "task1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "limit": 1,
+                          "field_concept": "target_pest",
+                          "query": "Beet Armyworm Moth"
+                        }
+                      },
+                      {
+                        "id": "e2",
+                        "task_id": "task1",
+                        "tool": "top_values",
+                        "params": {
+                          "limit": 100,
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-DG-N-003:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-DG-N-003:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "e1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "e1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "limit": 1,
+                            "field_concept": "target_pest",
+                            "query": "Beet Armyworm Moth"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "e2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "e2",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "params": {
+                            "limit": 100,
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-N-003:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-DG-N-003:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "e1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "e1",
+                          "task_id": "task1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 1,
+                            "field_concept": "target_pest",
+                            "query": "Beet Armyworm Moth"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "e2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "e2",
+                          "task_id": "task1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-DG-N-003:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-N-003:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 100,
+                            "field_concept": "target_gene"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-N-003:e1",
+                      "session:v16-V16-DG-N-003:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-DG-N-003:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 14612.74,
+                    "tool_ms": 332.47999999999996,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 829,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.1,
+                  "planner_ms": 14612.74,
+                  "gate_ms": 87.12,
+                  "tool_ms": 332.47999999999996,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 6592.85,
+                  "total_ms": 28156.68,
+                  "planner_input_chars": 829,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4921,
+                  "planner_input_est_tokens": 207,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1230,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 4558,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 27708.32,
+                  "llm_input_chars": 22242,
+                  "llm_output_chars": 3798
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-N-003",
+                  "next_evidence_number": 3,
+                  "last_question": "Find target genes for Beet Armyworm Moth.",
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Find target genes for Beet Armyworm Moth.",
+                      "goal": "Identify the target genes associated with the pest Beet Armyworm Moth.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-DG-N-003:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": "session:v16-V16-DG-N-003:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-003:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 100,
+                        "field_concept": "target_gene"
+                      },
+                      "summary": "top_values returned 100 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_gene",
+                        "ranked_items": [
+                          {
+                            "value": "EcR",
+                            "count": 6
+                          },
+                          {
+                            "value": "SeCHY2",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeTH",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeRNase1+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase1/2/3/4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase2+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase3+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "V-ATPase-A",
+                            "count": 3
+                          },
+                          {
+                            "value": "CHY2",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chi-h",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chitin synthase A",
+                            "count": 2
+                          },
+                          {
+                            "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                            "count": 2
+                          },
+                          {
+                            "value": "Glutaredoxin 1",
+                            "count": 2
+                          },
+                          {
+                            "value": "Hsp70",
+                            "count": 2
+                          },
+                          {
+                            "value": "PGDS",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeCad1b",
+                            "count": 2
+                          },
+                          {
+                            "value": "SePGRP-LB",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase1",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase2",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase3",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase4",
+                            "count": 2
+                          },
+                          {
+                            "value": "Secretory phospholipase A2",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeiPLA2B",
+                            "count": 2
+                          },
+                          {
+                            "value": "bSe1",
+                            "count": 2
+                          },
+                          {
+                            "value": "chitin synthase B (ChSB)",
+                            "count": 2
+                          },
+                          {
+                            "value": "chitin synthase gene A",
+                            "count": 2
+                          },
+                          {
+                            "value": "integrin β1 subunit (SeINT)",
+                            "count": 2
+                          },
+                          {
+                            "value": "3h-31",
+                            "count": 1
+                          },
+                          {
+                            "value": "4-HB-CoAT",
+                            "count": 1
+                          },
+                          {
+                            "value": "ABCC2, ABCC3",
+                            "count": 1
+                          },
+                          {
+                            "value": "ADP-ribosylation factor 2",
+                            "count": 1
+                          },
+                          {
+                            "value": "ALP2",
+                            "count": 1
+                          },
+                          {
+                            "value": "ATPase",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ace1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ace2",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidase N1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidase N2",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidase N3",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidase N4",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidase N5",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidase N6",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidases N (Seapn1)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidases N (Seapn2)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidases N (Seapn3)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidases N (Seapn4)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidases N (Seapn5)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aminopeptidases N (Seapn6)",
+                            "count": 1
+                          },
+                          {
+                            "value": "ApoD3",
+                            "count": 1
+                          },
+                          {
+                            "value": "Aquaporin",
+                            "count": 1
+                          },
+                          {
+                            "value": "Broad-Complex 1 (SeBRC1)",
+                            "count": 1
+                          },
+                          {
+                            "value": "CHS-B",
+                            "count": 1
+                          },
+                          {
+                            "value": "CPG316",
+                            "count": 1
+                          },
+                          {
+                            "value": "CPG4855",
+                            "count": 1
+                          },
+                          {
+                            "value": "CPG860",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP6AB14",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP6AB14, CYP9A98",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP6AE10",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP9A10",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP9A105",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP9A21v3",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP9A9",
+                            "count": 1
+                          },
+                          {
+                            "value": "CYP9A98",
+                            "count": 1
+                          },
+                          {
+                            "value": "Cad1b",
+                            "count": 1
+                          },
+                          {
+                            "value": "ChSB",
+                            "count": 1
+                          },
+                          {
+                            "value": "Chitin deacetylase 6",
+                            "count": 1
+                          },
+                          {
+                            "value": "Chitin deacetylase 7",
+                            "count": 1
+                          },
+                          {
+                            "value": "Chitin deacetylase 8",
+                            "count": 1
+                          },
+                          {
+                            "value": "Chitin deacetylase 9",
+                            "count": 1
+                          },
+                          {
+                            "value": "Chitinase1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Cytochrome P450 monooxygenase (CYP)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Dicer1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Fox",
+                            "count": 1
+                          },
+                          {
+                            "value": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Gα(12)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Gα(f)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Gα(o)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Gα(q)",
+                            "count": 1
+                          },
+                          {
+                            "value": "Gα(s)",
+                            "count": 1
+                          },
+                          {
+                            "value": "HTF",
+                            "count": 1
+                          },
+                          {
+                            "value": "Hemolin",
+                            "count": 1
+                          },
+                          {
+                            "value": "Hex",
+                            "count": 1
+                          },
+                          {
+                            "value": "MEKK4",
+                            "count": 1
+                          },
+                          {
+                            "value": "MKK6",
+                            "count": 1
+                          },
+                          {
+                            "value": "Met1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Met2",
+                            "count": 1
+                          },
+                          {
+                            "value": "NOX",
+                            "count": 1
+                          },
+                          {
+                            "value": "NPF",
+                            "count": 1
+                          },
+                          {
+                            "value": "Nrf2",
+                            "count": 1
+                          },
+                          {
+                            "value": "PGCP",
+                            "count": 1
+                          },
+                          {
+                            "value": "PxEcR",
+                            "count": 1
+                          },
+                          {
+                            "value": "RISP",
+                            "count": 1
+                          },
+                          {
+                            "value": "Rack",
+                            "count": 1
+                          },
+                          {
+                            "value": "Ras",
+                            "count": 1
+                          },
+                          {
+                            "value": "Repat33",
+                            "count": 1
+                          },
+                          {
+                            "value": "SP1",
+                            "count": 1
+                          },
+                          {
+                            "value": "Se-sPLA2",
+                            "count": 1
+                          },
+                          {
+                            "value": "SeCHS-A",
+                            "count": 1
+                          },
+                          {
+                            "value": "SeGK1",
+                            "count": 1
+                          },
+                          {
+                            "value": "SeGPDH1",
+                            "count": 1
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task1",
+                        "tool_call_id": "e2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-DG-N-003:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 16.89
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "EcR is the most frequently identified target gene with 6 counts.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "SeCHY2 and SeTH each have 4 counts as target genes.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Several combinations involving SeRNase and SeTH (SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH) each have 3 counts.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "V-ATPase-A has 3 counts as a target gene.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Other target genes with 2 counts include CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "EcR",
+                    "SeCHY2",
+                    "SeTH",
+                    "SeRNase1+SeTH",
+                    "SeRNase1/2/3/4+SeTH",
+                    "SeRNase2+SeTH",
+                    "SeRNase3+SeTH",
+                    "SeRNase4+SeTH",
+                    "V-ATPase-A",
+                    "CHY2",
+                    "Chi-h",
+                    "Chitin synthase A",
+                    "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                    "Glutaredoxin 1",
+                    "Hsp70",
+                    "PGDS",
+                    "SeCad1b",
+                    "SePGRP-LB",
+                    "SeRNase1",
+                    "SeRNase2",
+                    "SeRNase3",
+                    "SeRNase4",
+                    "Secretory phospholipase A2",
+                    "SeiPLA2B",
+                    "bSe1",
+                    "chitin synthase B (ChSB)",
+                    "chitin synthase gene A",
+                    "integrin β1 subunit (SeINT)",
+                    "3h-31",
+                    "4-HB-CoAT",
+                    "ABCC2, ABCC3",
+                    "ADP-ribosylation factor 2",
+                    "ALP2",
+                    "ATPase",
+                    "Ace1",
+                    "Ace2",
+                    "Aminopeptidase N1",
+                    "Aminopeptidase N2",
+                    "Aminopeptidase N3",
+                    "Aminopeptidase N4",
+                    "Aminopeptidase N5",
+                    "Aminopeptidase N6",
+                    "Aminopeptidases N (Seapn1)",
+                    "Aminopeptidases N (Seapn2)",
+                    "Aminopeptidases N (Seapn3)",
+                    "Aminopeptidases N (Seapn4)",
+                    "Aminopeptidases N (Seapn5)",
+                    "Aminopeptidases N (Seapn6)",
+                    "ApoD3",
+                    "Aquaporin",
+                    "Broad-Complex 1 (SeBRC1)",
+                    "CHS-B",
+                    "CPG316",
+                    "CPG4855",
+                    "CPG860",
+                    "CYP6AB14",
+                    "CYP6AB14, CYP9A98",
+                    "CYP6AE10",
+                    "CYP9A10",
+                    "CYP9A105",
+                    "CYP9A21v3",
+                    "CYP9A9",
+                    "CYP9A98",
+                    "Cad1b",
+                    "ChSB",
+                    "Chitin deacetylase 6",
+                    "Chitin deacetylase 7",
+                    "Chitin deacetylase 8",
+                    "Chitin deacetylase 9",
+                    "Chitinase1",
+                    "Cytochrome P450 monooxygenase (CYP)",
+                    "Dicer1",
+                    "Fox",
+                    "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                    "Gα(12)",
+                    "Gα(f)",
+                    "Gα(o)",
+                    "Gα(q)",
+                    "Gα(s)",
+                    "HTF",
+                    "Hemolin",
+                    "Hex",
+                    "MEKK4",
+                    "MKK6",
+                    "Met1",
+                    "Met2",
+                    "NOX",
+                    "NPF",
+                    "Nrf2",
+                    "PGCP",
+                    "PxEcR",
+                    "RISP",
+                    "Rack",
+                    "Ras",
+                    "Repat33",
+                    "SP1",
+                    "Se-sPLA2",
+                    "SeCHS-A",
+                    "SeGK1",
+                    "SeGPDH1"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCHY2",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase3+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase4+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "V-ATPase-A",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CHY2",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chi-h",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chitin synthase A",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Glutaredoxin 1",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Hsp70",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "PGDS",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCad1b",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SePGRP-LB",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2",
+                      "evidence_id": "session:v16-V16-DG-N-003:e2",
+                      "task_id": "task1"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "Which other pests have EcR as a top target gene?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Find target genes for Beet Armyworm Moth."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "Based on accepted evidence, the top target genes for Beet Armyworm Moth (Spodoptera exigua) are EcR (6 counts), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and several other genes with 2 counts including CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4).",
+            "markdown": "Based on accepted evidence, the top target genes for Beet Armyworm Moth (Spodoptera exigua) are EcR (6 counts), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and several other genes with 2 counts including CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4).",
+            "followup_questions": [
+              "Which other pests have EcR as a top target gene?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-DG-N-003:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Spodoptera exigua",
+                "value": "Spodoptera exigua",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 30295.91,
+        "route_ms": 0.1,
+        "planner_ms": 14612.74,
+        "gate_ms": 87.12,
+        "tool_ms": 332.47999999999996,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 6592.85,
+        "total_ms": 28156.68,
+        "planner_input_chars": 829,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4921,
+        "planner_input_est_tokens": 207,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1230,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 4558,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 27708.32,
+        "llm_input_chars": 22242,
+        "llm_output_chars": 3798
+      },
+      "event_count": 31,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "0816f73b-0ddc-4c59-8dab-f170af2e5064",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "0816f73b-0ddc-4c59-8dab-f170af2e5064",
+            "question": "Find target genes for Beet Armyworm Moth.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task1",
+                "question": "Find target genes for Beet Armyworm Moth.",
+                "goal": "Identify the target genes associated with the pest Beet Armyworm Moth.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "e1",
+                "task_id": "task1",
+                "tool": "entity_value_search",
+                "params": {
+                  "limit": 1,
+                  "field_concept": "target_pest",
+                  "query": "Beet Armyworm Moth"
+                }
+              },
+              {
+                "id": "e2",
+                "task_id": "task1",
+                "tool": "top_values",
+                "params": {
+                  "limit": 100,
+                  "field_concept": "target_gene",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-N-003:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-DG-N-003:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-N-003:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 1,
+                  "field_concept": "target_pest",
+                  "query": "Beet Armyworm Moth"
+                },
+                "summary": "entity_value_search returned 1 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "Beet Armyworm Moth",
+                  "candidates": [
+                    {
+                      "value": "Spodoptera exigua",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Armyworm Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "e1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 315.49
+              },
+              {
+                "id": "session:v16-V16-DG-N-003:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "session:v16-V16-DG-N-003:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-N-003:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 100,
+                  "field_concept": "target_gene"
+                },
+                "summary": "top_values returned 100 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "ranked_items": [
+                    {
+                      "value": "EcR",
+                      "count": 6
+                    },
+                    {
+                      "value": "SeCHY2",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeTH",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeRNase1+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase2+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase3+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "V-ATPase-A",
+                      "count": 3
+                    },
+                    {
+                      "value": "CHY2",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chi-h",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chitin synthase A",
+                      "count": 2
+                    },
+                    {
+                      "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "count": 2
+                    },
+                    {
+                      "value": "Glutaredoxin 1",
+                      "count": 2
+                    },
+                    {
+                      "value": "Hsp70",
+                      "count": 2
+                    },
+                    {
+                      "value": "PGDS",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeCad1b",
+                      "count": 2
+                    },
+                    {
+                      "value": "SePGRP-LB",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase1",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase2",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase3",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase4",
+                      "count": 2
+                    },
+                    {
+                      "value": "Secretory phospholipase A2",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeiPLA2B",
+                      "count": 2
+                    },
+                    {
+                      "value": "bSe1",
+                      "count": 2
+                    },
+                    {
+                      "value": "chitin synthase B (ChSB)",
+                      "count": 2
+                    },
+                    {
+                      "value": "chitin synthase gene A",
+                      "count": 2
+                    },
+                    {
+                      "value": "integrin β1 subunit (SeINT)",
+                      "count": 2
+                    },
+                    {
+                      "value": "3h-31",
+                      "count": 1
+                    },
+                    {
+                      "value": "4-HB-CoAT",
+                      "count": 1
+                    },
+                    {
+                      "value": "ABCC2, ABCC3",
+                      "count": 1
+                    },
+                    {
+                      "value": "ADP-ribosylation factor 2",
+                      "count": 1
+                    },
+                    {
+                      "value": "ALP2",
+                      "count": 1
+                    },
+                    {
+                      "value": "ATPase",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ace1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ace2",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidase N1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidase N2",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidase N3",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidase N4",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidase N5",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidase N6",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidases N (Seapn1)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidases N (Seapn2)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidases N (Seapn3)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidases N (Seapn4)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidases N (Seapn5)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aminopeptidases N (Seapn6)",
+                      "count": 1
+                    },
+                    {
+                      "value": "ApoD3",
+                      "count": 1
+                    },
+                    {
+                      "value": "Aquaporin",
+                      "count": 1
+                    },
+                    {
+                      "value": "Broad-Complex 1 (SeBRC1)",
+                      "count": 1
+                    },
+                    {
+                      "value": "CHS-B",
+                      "count": 1
+                    },
+                    {
+                      "value": "CPG316",
+                      "count": 1
+                    },
+                    {
+                      "value": "CPG4855",
+                      "count": 1
+                    },
+                    {
+                      "value": "CPG860",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP6AB14",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP6AB14, CYP9A98",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP6AE10",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP9A10",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP9A105",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP9A21v3",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP9A9",
+                      "count": 1
+                    },
+                    {
+                      "value": "CYP9A98",
+                      "count": 1
+                    },
+                    {
+                      "value": "Cad1b",
+                      "count": 1
+                    },
+                    {
+                      "value": "ChSB",
+                      "count": 1
+                    },
+                    {
+                      "value": "Chitin deacetylase 6",
+                      "count": 1
+                    },
+                    {
+                      "value": "Chitin deacetylase 7",
+                      "count": 1
+                    },
+                    {
+                      "value": "Chitin deacetylase 8",
+                      "count": 1
+                    },
+                    {
+                      "value": "Chitin deacetylase 9",
+                      "count": 1
+                    },
+                    {
+                      "value": "Chitinase1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Cytochrome P450 monooxygenase (CYP)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Dicer1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Fox",
+                      "count": 1
+                    },
+                    {
+                      "value": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Gα(12)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Gα(f)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Gα(o)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Gα(q)",
+                      "count": 1
+                    },
+                    {
+                      "value": "Gα(s)",
+                      "count": 1
+                    },
+                    {
+                      "value": "HTF",
+                      "count": 1
+                    },
+                    {
+                      "value": "Hemolin",
+                      "count": 1
+                    },
+                    {
+                      "value": "Hex",
+                      "count": 1
+                    },
+                    {
+                      "value": "MEKK4",
+                      "count": 1
+                    },
+                    {
+                      "value": "MKK6",
+                      "count": 1
+                    },
+                    {
+                      "value": "Met1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Met2",
+                      "count": 1
+                    },
+                    {
+                      "value": "NOX",
+                      "count": 1
+                    },
+                    {
+                      "value": "NPF",
+                      "count": 1
+                    },
+                    {
+                      "value": "Nrf2",
+                      "count": 1
+                    },
+                    {
+                      "value": "PGCP",
+                      "count": 1
+                    },
+                    {
+                      "value": "PxEcR",
+                      "count": 1
+                    },
+                    {
+                      "value": "RISP",
+                      "count": 1
+                    },
+                    {
+                      "value": "Rack",
+                      "count": 1
+                    },
+                    {
+                      "value": "Ras",
+                      "count": 1
+                    },
+                    {
+                      "value": "Repat33",
+                      "count": 1
+                    },
+                    {
+                      "value": "SP1",
+                      "count": 1
+                    },
+                    {
+                      "value": "Se-sPLA2",
+                      "count": 1
+                    },
+                    {
+                      "value": "SeCHS-A",
+                      "count": 1
+                    },
+                    {
+                      "value": "SeGK1",
+                      "count": 1
+                    },
+                    {
+                      "value": "SeGPDH1",
+                      "count": 1
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task1",
+                  "tool_call_id": "e2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-DG-N-003:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 16.89
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "Based on accepted evidence, the top target genes for Beet Armyworm Moth (Spodoptera exigua) are EcR (6 counts), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and several other genes with 2 counts including CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4).",
+              "claims": [
+                {
+                  "claim": "EcR is the most frequently identified target gene with 6 counts.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "SeCHY2 and SeTH each have 4 counts as target genes.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "Several combinations involving SeRNase and SeTH (SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH) each have 3 counts.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "V-ATPase-A has 3 counts as a target gene.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "Other target genes with 2 counts include CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "Which other pests have EcR as a top target gene?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-DG-N-003:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Find target genes for Beet Armyworm Moth.",
+                      "goal": "Identify the target genes associated with the pest Beet Armyworm Moth."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "e1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Beet Armyworm Moth",
+                        "limit": 1
+                      }
+                    },
+                    {
+                      "id": "e2",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "e1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 100
+                      }
+                    }
+                  ]
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task1",
+                      "question": "Find target genes for Beet Armyworm Moth.",
+                      "goal": "Identify the target genes associated with the pest Beet Armyworm Moth.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "e1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "Beet Armyworm Moth",
+                        "limit": 1
+                      }
+                    },
+                    {
+                      "id": "e2",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "e1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 100
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "e1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Beet Armyworm Moth",
+                      "limit": 1
+                    }
+                  },
+                  {
+                    "id": "e2",
+                    "task_id": "task1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "e1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      "limit": 100
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "e1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest",
+                      "query": "Beet Armyworm Moth"
+                    }
+                  },
+                  {
+                    "id": "e2",
+                    "task_id": "task1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 100,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-003:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-N-003:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "e1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "e1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "limit": 1,
+                        "field_concept": "target_pest",
+                        "query": "Beet Armyworm Moth"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "e2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "e2",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "params": {
+                        "limit": 100,
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-003:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-DG-N-003:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "e1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "e1",
+                      "task_id": "task1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 1,
+                        "field_concept": "target_pest",
+                        "query": "Beet Armyworm Moth"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "e2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "e2",
+                      "task_id": "task1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-DG-N-003:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-003:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 100,
+                        "field_concept": "target_gene"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-N-003:e1",
+                  "session:v16-V16-DG-N-003:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-N-003:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 14612.74,
+                "tool_ms": 332.47999999999996,
+                "judge_ms": 0.0,
+                "planner_input_chars": 829,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.1,
+              "planner_ms": 14612.74,
+              "gate_ms": 87.12,
+              "tool_ms": 332.47999999999996,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 6592.85,
+              "total_ms": 28156.68,
+              "planner_input_chars": 829,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4921,
+              "planner_input_est_tokens": 207,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1230,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 4558,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 27708.32,
+              "llm_input_chars": 22242,
+              "llm_output_chars": 3798
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-N-003",
+              "next_evidence_number": 3,
+              "last_question": "Find target genes for Beet Armyworm Moth.",
+              "tasks": [
+                {
+                  "id": "task1",
+                  "question": "Find target genes for Beet Armyworm Moth.",
+                  "goal": "Identify the target genes associated with the pest Beet Armyworm Moth.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-DG-N-003:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "session:v16-V16-DG-N-003:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-DG-N-003:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 100,
+                    "field_concept": "target_gene"
+                  },
+                  "summary": "top_values returned 100 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_gene",
+                    "ranked_items": [
+                      {
+                        "value": "EcR",
+                        "count": 6
+                      },
+                      {
+                        "value": "SeCHY2",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeTH",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeRNase1+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase1/2/3/4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase2+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase3+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "V-ATPase-A",
+                        "count": 3
+                      },
+                      {
+                        "value": "CHY2",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chi-h",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chitin synthase A",
+                        "count": 2
+                      },
+                      {
+                        "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                        "count": 2
+                      },
+                      {
+                        "value": "Glutaredoxin 1",
+                        "count": 2
+                      },
+                      {
+                        "value": "Hsp70",
+                        "count": 2
+                      },
+                      {
+                        "value": "PGDS",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeCad1b",
+                        "count": 2
+                      },
+                      {
+                        "value": "SePGRP-LB",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase1",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase2",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase3",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase4",
+                        "count": 2
+                      },
+                      {
+                        "value": "Secretory phospholipase A2",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeiPLA2B",
+                        "count": 2
+                      },
+                      {
+                        "value": "bSe1",
+                        "count": 2
+                      },
+                      {
+                        "value": "chitin synthase B (ChSB)",
+                        "count": 2
+                      },
+                      {
+                        "value": "chitin synthase gene A",
+                        "count": 2
+                      },
+                      {
+                        "value": "integrin β1 subunit (SeINT)",
+                        "count": 2
+                      },
+                      {
+                        "value": "3h-31",
+                        "count": 1
+                      },
+                      {
+                        "value": "4-HB-CoAT",
+                        "count": 1
+                      },
+                      {
+                        "value": "ABCC2, ABCC3",
+                        "count": 1
+                      },
+                      {
+                        "value": "ADP-ribosylation factor 2",
+                        "count": 1
+                      },
+                      {
+                        "value": "ALP2",
+                        "count": 1
+                      },
+                      {
+                        "value": "ATPase",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ace1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ace2",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidase N1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidase N2",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidase N3",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidase N4",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidase N5",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidase N6",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidases N (Seapn1)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidases N (Seapn2)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidases N (Seapn3)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidases N (Seapn4)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidases N (Seapn5)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aminopeptidases N (Seapn6)",
+                        "count": 1
+                      },
+                      {
+                        "value": "ApoD3",
+                        "count": 1
+                      },
+                      {
+                        "value": "Aquaporin",
+                        "count": 1
+                      },
+                      {
+                        "value": "Broad-Complex 1 (SeBRC1)",
+                        "count": 1
+                      },
+                      {
+                        "value": "CHS-B",
+                        "count": 1
+                      },
+                      {
+                        "value": "CPG316",
+                        "count": 1
+                      },
+                      {
+                        "value": "CPG4855",
+                        "count": 1
+                      },
+                      {
+                        "value": "CPG860",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP6AB14",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP6AB14, CYP9A98",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP6AE10",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP9A10",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP9A105",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP9A21v3",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP9A9",
+                        "count": 1
+                      },
+                      {
+                        "value": "CYP9A98",
+                        "count": 1
+                      },
+                      {
+                        "value": "Cad1b",
+                        "count": 1
+                      },
+                      {
+                        "value": "ChSB",
+                        "count": 1
+                      },
+                      {
+                        "value": "Chitin deacetylase 6",
+                        "count": 1
+                      },
+                      {
+                        "value": "Chitin deacetylase 7",
+                        "count": 1
+                      },
+                      {
+                        "value": "Chitin deacetylase 8",
+                        "count": 1
+                      },
+                      {
+                        "value": "Chitin deacetylase 9",
+                        "count": 1
+                      },
+                      {
+                        "value": "Chitinase1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Cytochrome P450 monooxygenase (CYP)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Dicer1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Fox",
+                        "count": 1
+                      },
+                      {
+                        "value": "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Gα(12)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Gα(f)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Gα(o)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Gα(q)",
+                        "count": 1
+                      },
+                      {
+                        "value": "Gα(s)",
+                        "count": 1
+                      },
+                      {
+                        "value": "HTF",
+                        "count": 1
+                      },
+                      {
+                        "value": "Hemolin",
+                        "count": 1
+                      },
+                      {
+                        "value": "Hex",
+                        "count": 1
+                      },
+                      {
+                        "value": "MEKK4",
+                        "count": 1
+                      },
+                      {
+                        "value": "MKK6",
+                        "count": 1
+                      },
+                      {
+                        "value": "Met1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Met2",
+                        "count": 1
+                      },
+                      {
+                        "value": "NOX",
+                        "count": 1
+                      },
+                      {
+                        "value": "NPF",
+                        "count": 1
+                      },
+                      {
+                        "value": "Nrf2",
+                        "count": 1
+                      },
+                      {
+                        "value": "PGCP",
+                        "count": 1
+                      },
+                      {
+                        "value": "PxEcR",
+                        "count": 1
+                      },
+                      {
+                        "value": "RISP",
+                        "count": 1
+                      },
+                      {
+                        "value": "Rack",
+                        "count": 1
+                      },
+                      {
+                        "value": "Ras",
+                        "count": 1
+                      },
+                      {
+                        "value": "Repat33",
+                        "count": 1
+                      },
+                      {
+                        "value": "SP1",
+                        "count": 1
+                      },
+                      {
+                        "value": "Se-sPLA2",
+                        "count": 1
+                      },
+                      {
+                        "value": "SeCHS-A",
+                        "count": 1
+                      },
+                      {
+                        "value": "SeGK1",
+                        "count": 1
+                      },
+                      {
+                        "value": "SeGPDH1",
+                        "count": 1
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task1",
+                    "tool_call_id": "e2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-DG-N-003:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 16.89
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "EcR is the most frequently identified target gene with 6 counts.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "SeCHY2 and SeTH each have 4 counts as target genes.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "Several combinations involving SeRNase and SeTH (SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH) each have 3 counts.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "V-ATPase-A has 3 counts as a target gene.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                },
+                {
+                  "claim": "Other target genes with 2 counts include CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-003:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "EcR",
+                "SeCHY2",
+                "SeTH",
+                "SeRNase1+SeTH",
+                "SeRNase1/2/3/4+SeTH",
+                "SeRNase2+SeTH",
+                "SeRNase3+SeTH",
+                "SeRNase4+SeTH",
+                "V-ATPase-A",
+                "CHY2",
+                "Chi-h",
+                "Chitin synthase A",
+                "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                "Glutaredoxin 1",
+                "Hsp70",
+                "PGDS",
+                "SeCad1b",
+                "SePGRP-LB",
+                "SeRNase1",
+                "SeRNase2",
+                "SeRNase3",
+                "SeRNase4",
+                "Secretory phospholipase A2",
+                "SeiPLA2B",
+                "bSe1",
+                "chitin synthase B (ChSB)",
+                "chitin synthase gene A",
+                "integrin β1 subunit (SeINT)",
+                "3h-31",
+                "4-HB-CoAT",
+                "ABCC2, ABCC3",
+                "ADP-ribosylation factor 2",
+                "ALP2",
+                "ATPase",
+                "Ace1",
+                "Ace2",
+                "Aminopeptidase N1",
+                "Aminopeptidase N2",
+                "Aminopeptidase N3",
+                "Aminopeptidase N4",
+                "Aminopeptidase N5",
+                "Aminopeptidase N6",
+                "Aminopeptidases N (Seapn1)",
+                "Aminopeptidases N (Seapn2)",
+                "Aminopeptidases N (Seapn3)",
+                "Aminopeptidases N (Seapn4)",
+                "Aminopeptidases N (Seapn5)",
+                "Aminopeptidases N (Seapn6)",
+                "ApoD3",
+                "Aquaporin",
+                "Broad-Complex 1 (SeBRC1)",
+                "CHS-B",
+                "CPG316",
+                "CPG4855",
+                "CPG860",
+                "CYP6AB14",
+                "CYP6AB14, CYP9A98",
+                "CYP6AE10",
+                "CYP9A10",
+                "CYP9A105",
+                "CYP9A21v3",
+                "CYP9A9",
+                "CYP9A98",
+                "Cad1b",
+                "ChSB",
+                "Chitin deacetylase 6",
+                "Chitin deacetylase 7",
+                "Chitin deacetylase 8",
+                "Chitin deacetylase 9",
+                "Chitinase1",
+                "Cytochrome P450 monooxygenase (CYP)",
+                "Dicer1",
+                "Fox",
+                "Group V chitin deacetylases (SeCDA6, SeCDA7, SeCDA8, SeCDA9)",
+                "Gα(12)",
+                "Gα(f)",
+                "Gα(o)",
+                "Gα(q)",
+                "Gα(s)",
+                "HTF",
+                "Hemolin",
+                "Hex",
+                "MEKK4",
+                "MKK6",
+                "Met1",
+                "Met2",
+                "NOX",
+                "NPF",
+                "Nrf2",
+                "PGCP",
+                "PxEcR",
+                "RISP",
+                "Rack",
+                "Ras",
+                "Repat33",
+                "SP1",
+                "Se-sPLA2",
+                "SeCHS-A",
+                "SeGK1",
+                "SeGPDH1"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCHY2",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1/2/3/4+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase3+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase4+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "V-ATPase-A",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CHY2",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chi-h",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chitin synthase A",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Glutaredoxin 1",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Hsp70",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "PGDS",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCad1b",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SePGRP-LB",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2",
+                  "evidence_id": "session:v16-V16-DG-N-003:e2",
+                  "task_id": "task1"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "Which other pests have EcR as a top target gene?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Find target genes for Beet Armyworm Moth."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "Based on accepted evidence, the top target genes for Beet Armyworm Moth (Spodoptera exigua) are EcR (6 counts), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and several other genes with 2 counts including CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4).",
+        "markdown": "Based on accepted evidence, the top target genes for Beet Armyworm Moth (Spodoptera exigua) are EcR (6 counts), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), and several other genes with 2 counts including CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, SeRNase2, and a group of EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4).",
+        "followup_questions": [
+          "Which other pests have EcR as a top target gene?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-DG-N-003:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Spodoptera exigua",
+            "value": "Spodoptera exigua",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-N-003",
+      "category": "normalization",
+      "question": "Find target genes for Beet Armyworm Moth.",
+      "answer": "Beet Armyworm Moth (*Spodoptera exigua*) is a significant agricultural pest, and RNA interference (RNAi) has been explored for its control by targeting essential genes. Common RNAi target genes for lepidopteran pests like *S. exigua* include:\n\n- **v-ATPase subunits** (e.g., v-ATPase A, E) – critical for cellular pH regulation and energy metabolism.\n- **Chitin synthase** – essential for cuticle formation and molting.\n- **Ecdysone receptor** or **ultraspiracle** – involved in hormone signaling for development.\n- **Cytochrome P450 monooxygenases** – involved in detoxification; silencing can increase insecticide susceptibility.\n- **Hexamerin storage proteins** – important for metamorphosis and development.\n- **Aminopeptidase N** – a midgut enzyme often targeted for RNAi via oral delivery.\n- **Aquaporins** – involved in water balance.\n\nHowever, specific validated target genes and their efficacy depend on experimental conditions, delivery methods, and the particular life stage of the pest. I cannot access or verify any project‑database records, curated lists, or specific evidence for *S. exigua* from the benchmark. For precise, database‑specific target genes, you would need to consult the relevant RNAi repository or experimental literature.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4711,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

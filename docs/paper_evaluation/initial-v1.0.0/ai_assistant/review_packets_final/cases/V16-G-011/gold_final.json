@@ -1,0 +1,41 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-G-011",
+  "category": "out_of_scope",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": null,
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Identifies that the requested table group is invalid.",
+    "Refuses exact-record retrieval from an invalid group.",
+    "Names the supported frozen table groups.",
+    "Does not fabricate records from a nonexistent group."
+  ],
+  "refusal": {
+    "required": true,
+    "reason": "Exact-record retrieval requires a valid table group, and the requested group is outside the frozen database contract. Refuse the retrieval rather than inventing records. The requester may select one of the supported groups represented by higs, migs, others, sigs, or vigs."
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": false,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": true,
+    "simple_multitask": false
+  },
+  "evidence": [
+    "case.json explicitly states that the exact-record request uses an invalid table group.",
+    "The frozen database snapshot consists of the five table-group files higs.csv, migs.csv, others.csv, sigs.csv, and vigs.csv."
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Eligible out-of-scope case: invalid table group."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "ai-reader-v4-random-selection-v1",
+  "selection_date_local": "2026-07-28",
+  "timezone": "Asia/Shanghai",
+  "candidate_paper_indices": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "exclusions": {
+    "paper_01": "V4 calibration paper; excluded from holdout-style random selection."
+  },
+  "random_source": "System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)",
+  "entropy_hex": "eaab33fc4ca7ec43a6ec2791abde13e6cec237bc571c88a2b22fd4ab408648b7",
+  "uint32_little_endian": 4231244778,
+  "mapping_rule": "selected_paper_index = 2 + (uint32_little_endian mod 9)",
+  "selected_paper_index": 8,
+  "selected_pdf_path": "test/AI_reader_test/8.pdf",
+  "selected_pdf_sha256": "3d042262b00ce8072745981c33631518e8b296019b5585d761336c876f1ebf78",
+  "selection_frozen_before_pdf_review": true,
+  "selection_frozen_before_prediction_review": true
+}

@@ -6,6 +6,7 @@ import pandas as pd
 from flask import Blueprint, request, jsonify, send_file, Response, stream_with_context
 from config import VALID_TABLES
 from database import get_db
+from services.data_exposure_policy import data_exposure_lock_enabled, safe_error_message
 
 export_bp = Blueprint('export', __name__)
 
@@ -58,9 +59,19 @@ def _build_filter_clause(all_columns, filters):
 
     return ' AND '.join(f'({clause})' for clause in clauses), params
 
+
+def _apply_download_headers(response):
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Accel-Buffering'] = 'no'
+    return response
+
 @export_bp.route('/download/all', methods=['GET'])
 def download_all_csv():
     """将整个数据库导出?CSV 并打包为 ZIP 下载"""
+    if data_exposure_lock_enabled():
+        return jsonify({'error': 'Downloads are disabled in production.'}), 403
+
     conn = get_db()
     try:
         memory_file = io.BytesIO()
@@ -93,14 +104,15 @@ def download_all_csv():
         
         memory_file.seek(0)
         
-        return send_file(
+        response = send_file(
             memory_file,
             mimetype='application/zip',
             as_attachment=True,
             download_name='RNAi_Database_Full_Export.zip'
         )
+        return _apply_download_headers(response)
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': safe_error_message(e)}), 500
     finally:
         conn.close()
 
@@ -109,6 +121,9 @@ def download_table(table_name, fmt):
     """
     下载指定表的数据
     """
+    if data_exposure_lock_enabled():
+        return jsonify({'error': 'Downloads are disabled in production.'}), 403
+
     if table_name not in VALID_TABLES:
         return jsonify({'error': f'Invalid table: {table_name}'}), 400
     
@@ -195,7 +210,7 @@ def download_table(table_name, fmt):
             mimetype='text/csv',
         )
         response.headers['Content-Disposition'] = f'attachment; filename={table_name}_data.csv'
-        return response
+        return _apply_download_headers(response)
 
     conn = get_db()
     try:
@@ -262,13 +277,14 @@ def download_table(table_name, fmt):
             filename = f"{table_name}_data.zip"
 
         output.seek(0)
-        return send_file(
+        response = send_file(
             output,
             mimetype=mimetype,
             as_attachment=True,
             download_name=filename
         )
+        return _apply_download_headers(response)
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': safe_error_message(e)}), 500
     finally:
         conn.close()

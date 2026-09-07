@@ -1,0 +1,50 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 1,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 30,
+  "scored_gold_fact_count": 29,
+  "content_counts": {
+    "tp": 25,
+    "fp_unsupported": 0,
+    "fn": 4,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 1
+  },
+  "content_scores": {
+    "precision": 1.0,
+    "recall": 0.8620689655172413,
+    "f1": 0.9259259259259259
+  },
+  "projection_eligibility": {
+    "eligible": true,
+    "reason": null,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0,
+  "semantic_match_override_count": 16,
+  "non_penalizing_diagnostic_count": 3,
+  "remaining_missing_gold_fact_ids": [
+    "P01-G004",
+    "P01-G006",
+    "P01-G007",
+    "P01-G029"
+  ],
+  "standard_excluded_gold_fact_ids": [
+    "P01-G030"
+  ],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [],
+  "limits": [
+    "One frozen paper-01 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

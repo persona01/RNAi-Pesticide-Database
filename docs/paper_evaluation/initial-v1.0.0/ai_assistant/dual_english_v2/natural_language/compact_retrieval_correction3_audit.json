@@ -1,0 +1,2198 @@
+[
+  {
+    "id": "V16-6-M-001",
+    "original_result": {
+      "id": "V16-6-M-001",
+      "category": "simple_multitask",
+      "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+      "answer": "Based on the database evidence for **Plutella xylostella**, there are **54 total records**, but the retrieved rows do not include any knockdown efficiency values. The query filtered only by target pest, not by efficiency level. Therefore, I cannot identify which specific records have high knockdown efficiency from this data. Below are 20 example rows (the database is truncated, showing a bounded page of results) with their target genes; none are annotated with efficiency.\n\n**Example records (source, target gene):**  \n- RNAI_SIGS_01109 – Rieske iron–sulfur protein (RISP)  \n- RNAI_SIGS_01378, 01379 – ATP-binding cassette transporter subfamily H member 1  \n- RNAI_SIGS_00164 – chitin synthase A  \n- RNAI_SIGS_00315 – AChE2  \n- RNAI_SIGS_00392 – b1 integrin subunit  \n- RNAI_SIGS_00612, 00613, 00614 – Acetylcholinesterase (AChE)  \n- RNAI_SIGS_00757 – Juvenile Hormone Epoxide hydrolase (JHEH); Ecdysteroid receptor (EcR)  \n- RNAI_HIGS_00340 – HYD1  \n- RNAI_",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "filtered_records",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 54,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00315",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE2"
+          },
+          {
+            "record_id": "RNAI_SIGS_00392",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "b1 integrin subunit"
+          },
+          {
+            "record_id": "RNAI_SIGS_00612",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00613",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00614",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00757",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Juvenile Hormone Epoxide hydrolase (JHEH); Ecdysteroid receptor (EcR)"
+          },
+          {
+            "record_id": "RNAI_HIGS_00340",
+            "source_table": "higs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "HYD1"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01157",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "fused"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01158",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "fused"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00128",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Juvenile Hormone Epoxide hydrolase (PxJHEH)"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00129",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Ecdysteroid receptor (PxEcR)"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01467",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "fused"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01984",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Cadherin 1"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01985",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Cadherin 1"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01987",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Cadherin 1"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01992",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Insulin-like peptide 1"
+          }
+        ]
+      },
+      "evidence_chars": 2965,
+      "usage": {
+        "prompt_tokens": 1079,
+        "completion_tokens": 650,
+        "total_tokens": 1729
+      },
+      "latency_ms": 7157,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-6-M-001",
+      "category": "simple_multitask",
+      "question": "Show me the Plutella xylostella records with high knockdown efficiency, and explain what that usually means.",
+      "answer": "The database contains **54 records** for *Plutella xylostella* with “High” knockdown efficiency (the result is truncated; the rows below are examples from that set). All shown entries report high target‑gene silencing.\n\n**Example records (21 of 54 shown):**\n\n| ID | Source | Target gene | Knockdown efficiency | Relative mRNA level |\n|----|--------|-------------|----------------------|---------------------|\n| RNAI_SIGS_01109 | sigs | Rieske iron‑sulfur protein (RISP) | High | reduced transcript levels |\n| RNAI_SIGS_01378 | sigs | ABC transporter subfamily H member 1 | High | Reduced by >90% |\n| RNAI_SIGS_01379 | sigs | ABC transporter subfamily H member 1 | High | Reduced by ~90% |\n| RNAI_SIGS_00164 | sigs | chitin synthase A | High | 8.33‑fold reduction (88.0%) |\n| RNAI_SIGS_00315 | sigs | AChE2 | High | reduced 5.7‑fold |\n| RNAI_SIGS_00392 | sigs | β1 integrin subunit | High | reduced ≥75% |\n| RNAI_SIGS_00612 | sigs | Acetylcholinesterase (AChE) | High | reduced 81% |\n| RNAI_SIGS_00613 | sigs | Acetylcholinesterase (AChE) | High | reduced 75% |\n| RNAI_SIGS_00614 | sigs | Acetylcholinesterase (AChE) | High | reduced 75% |\n| RNAI_SIGS_00757 | sigs | JHEH; EcR | High | JHEH: >80% (20 µg/µl, 96 h); EcR: >80% |\n| RNAI_HIGS_00340 | higs | HYD1 | High | reduced 99% |\n| RNAI_OTHERS_01157 | others | fused | High | reduced >80% |\n| RNAI_OTHERS_01158 | others | fused | High | reduced ~80% |\n| RNAI_OTHERS_00128 | others | PxJHEH | High | lowest at 20 µg/µl, 96 h |\n| RNAI_OTHERS_00129 | others | PxEcR | High | lowest at 20 µg/µl, 96 h |\n| RNAI_OTHERS_01467 | others | fused | High | reduced >80% |\n| RNAI_OTHERS_01984 | others | Cadherin 1 | High | strong silencing 48–96 h |\n| RNAI_OTHERS_01985 | others | Cadherin 1 | High | strong silencing 48–96 h |\n| RNAI_OTHERS_01987 | others | Cadherin 1 | High | strong silencing 48–96 h |\n| RNAI_OTHERS_01992 | others | Insulin‑like peptide 1 | High | ~80% reduction |\n\n**What “high knockdown efficiency” usually means:**  \nIn RNAi experiments, knockdown efficiency refers to the percentage reduction in the target gene’s mRNA level after dsRNA treatment compared to a control. A “high” designation typically indicates ≥70–80% reduction in transcript abundance, often measured by qRT‑PCR. Such strong silencing usually leads to detectable loss of protein function and can cause observable phenotypic effects (e.g., mortality, growth defects, or reduced fecundity) in the pest. The exact threshold varies by study, but in this database the included records consistently show ≥75% reduction (many >80–99%), confirming robust gene suppression.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "filtered_records",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 54,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 10,
+            "higs": 1,
+            "others": 43
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced transcript levels"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Reduced by >90%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Reduced by ~90%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "8.33-fold reduction (88.0% reduction)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00315",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE2",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 5.7-fold"
+          },
+          {
+            "record_id": "RNAI_SIGS_00392",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "b1 integrin subunit",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 75% or more"
+          },
+          {
+            "record_id": "RNAI_SIGS_00612",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 81%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00613",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 75%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00614",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 75%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00757",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Juvenile Hormone Epoxide hydrolase (JHEH); Ecdysteroid receptor (EcR)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "JHEH: reduced by >80% (20 µg/µl at 96 h); EcR: reduced by >80% (20 µg/µl at 96 h)"
+          },
+          {
+            "record_id": "RNAI_HIGS_00340",
+            "source_table": "higs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "HYD1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 99%"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01157",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "fused",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by >80%"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01158",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "fused",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by approximately 80%"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00128",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Juvenile Hormone Epoxide hydrolase (PxJHEH)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Significantly downregulated with increasing concentration and time; lowest relative expression at 20 μg/μl and 96 h."
+          },
+          {
+            "record_id": "RNAI_OTHERS_00129",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Ecdysteroid receptor (PxEcR)",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Significantly downregulated with increasing concentration and time; lowest relative expression at 20 μg/μl and 96 h."
+          },
+          {
+            "record_id": "RNAI_OTHERS_01467",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "fused",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by >80%"
+          },
+          {
+            "record_id": "RNAI_OTHERS_01984",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Cadherin 1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Strong gene silencing was observed for transcript 48 h postfeeding, and remained at low levels until 96 h post-treatment."
+          },
+          {
+            "record_id": "RNAI_OTHERS_01985",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Cadherin 1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Strong gene silencing was observed for transcript 48 h postfeeding, and remained at low levels until 96 h post-treatment."
+          },
+          {
+            "record_id": "RNAI_OTHERS_01987",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Cadherin 1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "Strong gene silencing was observed for transcript 48 h postfeeding, and remained at low levels until 96 h post-treatment."
+          },
+          {
+            "record_id": "RNAI_OTHERS_01992",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Insulin-like peptide 1",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "PxILP1 mRNA level was significantly suppressed (approximately 80% reduction compared to dsCON control) (Fig 4A)."
+          }
+        ]
+      },
+      "evidence_chars": 5238,
+      "usage": {
+        "prompt_tokens": 1606,
+        "completion_tokens": 1024,
+        "total_tokens": 2630
+      },
+      "latency_ms": 10205,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-NL-N-003",
+    "original_result": {
+      "id": "V16-NL-N-003",
+      "category": "normalization",
+      "question": "What RNAi target genes are recorded for brown planthopper?",
+      "answer": "The database contains 715 recorded RNAi target genes for brown planthopper (Nilaparvata lugens). The most frequently targeted are: CYP6ER1 (11 records), Calmodulin (8), Secreted Protein, Acidic and Rich in Cysteine (SPARC) (5), Target of rapamycin (5), Kr‑h1 (5), Notch (5), ix (5), ecdysone receptor (EcR) (4), Nlddc (4), NlCPR (4), CYP6CS1 (4), Nox5 (4), CHS1 (3), Autophagy‑related gene 3 (3), FTZ‑F1 (3), NlCYP6ER1 (3), CYP439A1 (3), FAR5 (3), FAR6 (3), and FAR9 (3). Many additional target genes are recorded but are not shown in this summary.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "target_gene_values",
+        "normalized": {
+          "target_pest": "Nilaparvata lugens"
+        },
+        "total_count": 715,
+        "truncated": false,
+        "summary": {
+          "target_genes": [
+            [
+              "CYP6ER1",
+              11
+            ],
+            [
+              "Calmodulin",
+              8
+            ],
+            [
+              "Secreted Protein, Acidic and Rich in Cysteine (SPARC)",
+              5
+            ],
+            [
+              "Target of rapamycin",
+              5
+            ],
+            [
+              "Kr-h1",
+              5
+            ],
+            [
+              "Notch",
+              5
+            ],
+            [
+              "ix",
+              5
+            ],
+            [
+              "ecdysone receptor (EcR)",
+              4
+            ],
+            [
+              "Nlddc",
+              4
+            ],
+            [
+              "NlCPR",
+              4
+            ],
+            [
+              "CYP6CS1",
+              4
+            ],
+            [
+              "Nox5",
+              4
+            ],
+            [
+              "CHS1",
+              3
+            ],
+            [
+              "Autophagy-related gene 3",
+              3
+            ],
+            [
+              "FTZ-F1",
+              3
+            ],
+            [
+              "NlCYP6ER1",
+              3
+            ],
+            [
+              "CYP439A1",
+              3
+            ],
+            [
+              "FAR5",
+              3
+            ],
+            [
+              "FAR6",
+              3
+            ],
+            [
+              "FAR9",
+              3
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 565,
+      "usage": {
+        "prompt_tokens": 404,
+        "completion_tokens": 518,
+        "total_tokens": 922
+      },
+      "latency_ms": 5248,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-NL-N-003",
+      "category": "normalization",
+      "question": "What RNAi target genes are recorded for brown planthopper?",
+      "answer": "The database contains **715 RNAi target gene records** for the brown planthopper (*Nilaparvata lugens*), covering **554 distinct target genes**. Since the results are truncated, only the most frequently recorded targets are shown. The top 20 include:\n\n- **CYP6ER1** (11 records)  \n- **Calmodulin** (8)  \n- **Secreted Protein, Acidic and Rich in Cysteine (SPARC)** (5)  \n- **Target of rapamycin** (5)  \n- **Kr-h1** (5)  \n- **Notch** (5)  \n- **ix** (5)  \n- **ecdysone receptor (EcR)** (4)  \n- **Nlddc** (4)  \n- **NlCPR** (4)  \n- **CYP6CS1** (4)  \n- **Nox5** (4)  \n- **CHS1** (3)  \n- **Autophagy-related gene 3** (3)  \n- **FTZ-F1** (3)  \n- **NlCYP6ER1** (3)  \n- **CYP439A1** (3)  \n- **FAR5** (3)  \n- **FAR6** (3)  \n- **FAR9** (3)  \n\nThese examples illustrate the range of genes targeted in RNAi studies against this pest. The complete set of 554 distinct targets is not enumerated here.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "target_gene_values",
+        "normalized": {
+          "target_pest": "Nilaparvata lugens"
+        },
+        "total_count": 715,
+        "truncated": true,
+        "summary": {
+          "record_count": 715,
+          "distinct_target_gene_values": 554,
+          "top_target_genes": [
+            [
+              "CYP6ER1",
+              11
+            ],
+            [
+              "Calmodulin",
+              8
+            ],
+            [
+              "Secreted Protein, Acidic and Rich in Cysteine (SPARC)",
+              5
+            ],
+            [
+              "Target of rapamycin",
+              5
+            ],
+            [
+              "Kr-h1",
+              5
+            ],
+            [
+              "Notch",
+              5
+            ],
+            [
+              "ix",
+              5
+            ],
+            [
+              "ecdysone receptor (EcR)",
+              4
+            ],
+            [
+              "Nlddc",
+              4
+            ],
+            [
+              "NlCPR",
+              4
+            ],
+            [
+              "CYP6CS1",
+              4
+            ],
+            [
+              "Nox5",
+              4
+            ],
+            [
+              "CHS1",
+              3
+            ],
+            [
+              "Autophagy-related gene 3",
+              3
+            ],
+            [
+              "FTZ-F1",
+              3
+            ],
+            [
+              "NlCYP6ER1",
+              3
+            ],
+            [
+              "CYP439A1",
+              3
+            ],
+            [
+              "FAR5",
+              3
+            ],
+            [
+              "FAR6",
+              3
+            ],
+            [
+              "FAR9",
+              3
+            ]
+          ]
+        },
+        "rows": []
+      },
+      "evidence_chars": 625,
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 528,
+        "total_tokens": 947
+      },
+      "latency_ms": 5207,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-NL-N-004",
+    "original_result": {
+      "id": "V16-NL-N-004",
+      "category": "normalization",
+      "question": "Which RNAi records involve sweet potato whitefly?",
+      "answer": "The database contains **293 RNAi records** targeting the sweet potato whitefly (*Bemisia tabaci*), all from the `sigs` table. Since the result is truncated, only 20 example records are shown. These include target genes such as:\n\n- BtSC5DL  \n- CYP402C1, GST-d7, CYP6DW4, CYP6DW2, CYP4G68  \n- Ecdysis triggering hormone receptor (ETHr) (two records)  \n- Vacuolar-type ATPase subunit B (multiple records)  \n- Doublesex, BTβ1, Acetylcholine receptor subunit α, Alpha glucosidase 1, Aquaporin 1, Heat shock protein 70, Thymidylate synthase, Thymidine kinase  \n\nThe full set of 293 records is not displayed, but the examples illustrate the diversity of targeted genes for *Bemisia tabaci* RNAi experiments.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "records",
+        "normalized": {
+          "target_pest": "Bemisia tabaci"
+        },
+        "total_count": 293,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01031",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "BtSC5DL"
+          },
+          {
+            "record_id": "RNAI_SIGS_01041",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP402C1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01046",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "GST-d7"
+          },
+          {
+            "record_id": "RNAI_SIGS_01048",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Ecdysis triggering hormone receptor (ETHr)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01049",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Ecdysis triggering hormone receptor (ETHr)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00110",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01110",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "doublesex"
+          },
+          {
+            "record_id": "RNAI_SIGS_01119",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP6DW4"
+          },
+          {
+            "record_id": "RNAI_SIGS_00112",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00114",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01154",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "BTβ1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00116",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00118",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Acetylcholine receptor subunit α"
+          },
+          {
+            "record_id": "RNAI_SIGS_00119",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Alpha glucosidase 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00120",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Aquaporin 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00121",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Heat shock protein 70"
+          },
+          {
+            "record_id": "RNAI_SIGS_01212",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP6DW2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01213",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP4G68"
+          },
+          {
+            "record_id": "RNAI_SIGS_01214",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "thymidylate synthase"
+          },
+          {
+            "record_id": "RNAI_SIGS_01215",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "thymidine kinase"
+          }
+        ]
+      },
+      "evidence_chars": 2722,
+      "usage": {
+        "prompt_tokens": 1020,
+        "completion_tokens": 301,
+        "total_tokens": 1321
+      },
+      "latency_ms": 3677,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-NL-N-004",
+      "category": "normalization",
+      "question": "Which RNAi records involve sweet potato whitefly?",
+      "answer": "The database contains **293 RNAi records** that involve the sweet potato whitefly (*Bemisia tabaci*). Because the result is **truncated**, only a sample of 20 records is shown, all from the **sigs** source table (67 sigs records total). The full set also includes 29 **higs**, 2 **migs**, 22 **vigs**, and 173 records from other source tables. The 20 example records target genes such as *BtSC5DL*, *CYP402C1*, *GST-d7*, ecdysis triggering hormone receptor (*ETHr*), vacuolar-type ATPase subunit B, *doublesex*, *CYP6DW4*, *BTβ1*, acetylcholine receptor subunit α, alpha glucosidase 1, aquaporin 1, heat shock protein 70, *CYP6DW2*, *CYP4G68*, thymidylate synthase, and thymidine kinase. The database cannot list all 293 records here; these examples illustrate the type of entries available.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "records",
+        "normalized": {
+          "target_pest": "Bemisia tabaci"
+        },
+        "total_count": 293,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 67,
+            "higs": 29,
+            "migs": 2,
+            "vigs": 22,
+            "others": 173
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01031",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "BtSC5DL"
+          },
+          {
+            "record_id": "RNAI_SIGS_01041",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP402C1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01046",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "GST-d7"
+          },
+          {
+            "record_id": "RNAI_SIGS_01048",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Ecdysis triggering hormone receptor (ETHr)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01049",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Ecdysis triggering hormone receptor (ETHr)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00110",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01110",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "doublesex"
+          },
+          {
+            "record_id": "RNAI_SIGS_01119",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP6DW4"
+          },
+          {
+            "record_id": "RNAI_SIGS_00112",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00114",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01154",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "BTβ1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00116",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "vacuolar type ATPase subunit B"
+          },
+          {
+            "record_id": "RNAI_SIGS_00118",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Acetylcholine receptor subunit α"
+          },
+          {
+            "record_id": "RNAI_SIGS_00119",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Alpha glucosidase 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00120",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Aquaporin 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00121",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "Heat shock protein 70"
+          },
+          {
+            "record_id": "RNAI_SIGS_01212",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP6DW2"
+          },
+          {
+            "record_id": "RNAI_SIGS_01213",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "CYP4G68"
+          },
+          {
+            "record_id": "RNAI_SIGS_01214",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "thymidylate synthase"
+          },
+          {
+            "record_id": "RNAI_SIGS_01215",
+            "source_table": "sigs",
+            "target_pest": "Bemisia tabaci",
+            "target_gene": "thymidine kinase"
+          }
+        ]
+      },
+      "evidence_chars": 2805,
+      "usage": {
+        "prompt_tokens": 1047,
+        "completion_tokens": 422,
+        "total_tokens": 1469
+      },
+      "latency_ms": 5320,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-NL-N-007",
+    "original_result": {
+      "id": "V16-NL-N-007",
+      "category": "normalization",
+      "question": "What RNAi effect evidence is available for PxJHE?",
+      "answer": "The database contains exactly three records for **PxJHE** in *Plutella xylostella* (diamondback moth), all sourced from the \"others\" table (RNAI_OTHERS_04576, RNAI_OTHERS_04577, RNAI_OTHERS_04578). The evidence bundle provides only these record identifiers and their metadata; it does **not** include actual RNAi effect data such as knockdown efficiency, mortality rates, developmental phenotypes, or any measurable outcome of RNAi treatment. Therefore, based on the supplied evidence, we can confirm that three entries exist in the database for PxJHE, but the specific experimental results (e.g., silencing confirmation, phenotypic effects) are not recorded in this compact output. To obtain detailed effect information, one would need to retrieve and examine the full content of each record or consult the original literature cited in those records. Conceptually, RNAi effect evidence for a target gene like PxJHE could include reduced juvenile hormone esterase activity, impaired development, or increased mortality, but such details are absent from the provided database evidence.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "gene_family_records",
+        "normalized": {},
+        "total_count": 3,
+        "truncated": false,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_OTHERS_04576",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxJHE"
+          },
+          {
+            "record_id": "RNAI_OTHERS_04577",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxJHE"
+          },
+          {
+            "record_id": "RNAI_OTHERS_04578",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxJHE"
+          }
+        ]
+      },
+      "evidence_chars": 496,
+      "usage": {
+        "prompt_tokens": 337,
+        "completion_tokens": 432,
+        "total_tokens": 769
+      },
+      "latency_ms": 6032,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-NL-N-007",
+      "category": "normalization",
+      "question": "What RNAi effect evidence is available for PxJHE?",
+      "answer": "The database contains three RNAi effect records for **PxJHE** in *Plutella xylostella* (diamondback moth):\n\n1. **High knockdown (95.59% mRNA reduction at 6 h)** – Phenotype: \"Other\" (low effect); mortality decreased by 29.63% when larvae were exposed to LC50 Cry1Ac protoxin (24 h post-injection). Dosage: 350 ng in 70 nL per larva; duration 30 h.\n\n2. **Medium knockdown (40.53% mRNA reduction at 18 h)** – Phenotype: Growth Inhibition (medium effect); body weight reduced by 50%, body length by 21%, pupation rate by 75.56%, and developmental duration prolonged by 1 day. Dosage: 100 μM, 100 nL per larva; duration 24 h.\n\n3. **High knockdown (85.38% mRNA reduction at 24 h)** – Phenotype: Growth Inhibition (medium effect); body weight reduced by 57%, body length by 24.33%, pupation rate by 70.83%, adult emergence rate by 40.51%, and developmental duration prolonged by 1 day. Dosage: 100 μM, 100 nL per larva; duration 24 h.\n\nAll three records come from the \"others\" source table. No additional records exist beyond these three.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "gene_family_records",
+        "normalized": {},
+        "total_count": 3,
+        "truncated": false,
+        "summary": {
+          "source_table_counts": {
+            "others": 3
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_OTHERS_04576",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxJHE",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 95.59% at 6 h post-injection",
+            "Phenotype": "Other",
+            "RNAi Efficiency on Phenotype": "Low",
+            "Phenotypic Result": "Mortality decreased by 29.63% when exposed to LC50 Cry1Ac protoxin at 24 h post-injection (Fig. 2C)",
+            "Dosage": "350 ng in 70 nL per larva",
+            "Duration": "30 hours"
+          },
+          {
+            "record_id": "RNAI_OTHERS_04577",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxJHE",
+            "Knockdown Efficiency": "Medium",
+            "Relative mRNA Level": "reduced by 40.53% at 18 h post-injection",
+            "Phenotype": "Growth Inhibition",
+            "RNAi Efficiency on Phenotype": "Medium",
+            "Phenotypic Result": "Body weight reduced by 50%, body length reduced by 21%, pupation rate reduced by 75.56% (Fig. 6A); developmental duration prolonged by 1 day",
+            "Dosage": "100 μM, 100 nL per larva",
+            "Duration": "24 hours"
+          },
+          {
+            "record_id": "RNAI_OTHERS_04578",
+            "source_table": "others",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxJHE",
+            "Knockdown Efficiency": "High",
+            "Relative mRNA Level": "reduced by 85.38% at 24 h post-injection",
+            "Phenotype": "Growth Inhibition",
+            "RNAi Efficiency on Phenotype": "Medium",
+            "Phenotypic Result": "Body weight reduced by 57%, body length reduced by 24.33%, pupation rate reduced by 70.83%, adult emergence rate reduced by 40.51% (Fig. 6B); developmental duration prolonged by 1 day",
+            "Dosage": "100 μM, 100 nL per larva",
+            "Duration": "24 hours"
+          }
+        ]
+      },
+      "evidence_chars": 1725,
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 381,
+        "total_tokens": 1052
+      },
+      "latency_ms": 4757,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-E-001",
+    "original_result": {
+      "id": "V16-E-001",
+      "category": "single_entity",
+      "question": "For Plutella xylostella, what numeric RNAi effect evidence is available?",
+      "answer": "For *Plutella xylostella*, the database contains **171 total records** of numeric RNAi effect evidence, all from the `sigs` source table. However, the evidence bundle only shows a truncated list of 20 example rows; the actual numeric effect values (e.g., percent mortality, gene silencing efficiency) are **not displayed** in the provided rows. The rows shown only include record IDs and target gene names (e.g., *Px-NPF1*, *POUM1*, *chitin synthase A*). Therefore, based on the supplied evidence, the only numeric information is the total record count of 171; no specific numeric effect data can be reported.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "numeric_effect_evidence",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 171,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01204",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "POUM1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01205",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "MAP4K4"
+          },
+          {
+            "record_id": "RNAI_SIGS_01225",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01226",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01227",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01229",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01230",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01232",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01268",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxylGr34"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01396",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CYP6B7"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00179",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxAChE2"
+          },
+          {
+            "record_id": "RNAI_SIGS_00002",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF2"
+          },
+          {
+            "record_id": "RNAI_SIGS_00003",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPFR"
+          },
+          {
+            "record_id": "RNAI_SIGS_00309",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00310",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00311",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE1"
+          }
+        ]
+      },
+      "evidence_chars": 2776,
+      "usage": {
+        "prompt_tokens": 1069,
+        "completion_tokens": 466,
+        "total_tokens": 1535
+      },
+      "latency_ms": 6389,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-E-001",
+      "category": "single_entity",
+      "question": "For Plutella xylostella, what numeric RNAi effect evidence is available?",
+      "answer": "The database contains 171 numeric RNAi effect records for **Plutella xylostella**, distributed across source tables (33 sigs, 9 higs, 14 migs, 115 others). Because the result is truncated, only a bounded sample (20 rows shown) is provided, not the complete database.\n\nExamples of numeric RNAi evidence from the shown records:\n\n- **Relative mRNA level reductions** (gene silencing quantified by qPCR):  \n  - *Px‑NPF1*: reduced by 34%  \n  - *POUM1*: no numeric knockdown given, but phenotypic mortality data  \n  - *PxylGr34*: reduced by 50%  \n  - *ATP‑binding cassette transporter subfamily H member 1*: reduced by >90% and ~90%  \n  - *CYP6B7*: reduced by 40%  \n  - *chitin synthase A*: 8.33‑fold reduction (88.0%)  \n  - *PxCht* (co‑silencing with dsRNases): reduced by 60% or 40%\n\n- **Numeric phenotypic outcomes** (mortality, weight, pupation, etc.):  \n  - *Px‑NPF1*: larval weight reduced ~52.4%; pupation rate 41.7%  \n  - *Px‑NPF2*: weight reduced ~46.9%; mortality 35%  \n  - *Px‑NPFR*: weight reduced ~48.3%; mortality 36.7%  \n  - *AChE1*: 58%, 68%, and 73.7% mortality at 72 h  \n  - *PxAChE2*: 58.8% mortality at 200 µg/mL  \n  - *chitin synthase A*: 70% pupal lethality; 64% larval weight reduction  \n  - *ATP‑binding cassette transporter subfamily H member 1*: >95% larval mortality; 0% eclosion\n\nThese examples illustrate the numeric RNAi effect evidence available for *Plutella xylostella*: both direct mRNA knockdown percentages and quantitative phenotypic impacts (mortality, weight, development). The full database contains additional similar records.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "numeric_effect_evidence",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 171,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 33,
+            "higs": 9,
+            "migs": 14,
+            "others": 115
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1",
+            "Relative mRNA Level": "reduced by 34%",
+            "Phenotypic Result": "(1) Reduced larval weight by approximately 52.4% at 72 h post-injection (Fig. 5D) (2) Decreased pupation rate to 41.7% at 144 h post-injection (Fig. 5E) (3) Altered energy metabolism: glycogen decreased by 34.7%, trehal…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01204",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "POUM1",
+            "Phenotypic Result": "(1) Silencing POUM1 reduced PxABCG1 expression and increased larval tolerance to Cry1Ac toxin, with reduced mortality in bioassays (Fig 5)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01205",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "MAP4K4",
+            "Phenotypic Result": "(1) Silencing MAP4K4 increased expression of POUM1 and ABCG1 genes in the midgut (Fig 6)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01225",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht",
+            "Relative mRNA Level": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01226",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht",
+            "Relative mRNA Level": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01227",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht",
+            "Relative mRNA Level": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01229",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht",
+            "Relative mRNA Level": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01230",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht",
+            "Relative mRNA Level": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01232",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht",
+            "Relative mRNA Level": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01268",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxylGr34",
+            "Relative mRNA Level": "Reduced by 50%",
+            "Phenotypic Result": "(1) Abolished feeding deterrence to brassinolide (BL) in dual-choice assays: No significant preference between control and BL-treated discs (p=0.1864). (2) Control larvae (ddH₂O/GFP siRNA) avoided BL-treated discs (p<0.…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "Relative mRNA Level": "Reduced by >90%",
+            "Phenotypic Result": "(1) Larval mortality >95% at 120 h post-treatment (Fig 5B, 5D, 5F) (2) Reduced pupation rate (44.44-55.56%) and 0% eclosion rate (Table 1) (3) Observed larval desiccation phenotype"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "Relative mRNA Level": "Reduced by ~90%",
+            "Phenotypic Result": "(1) Larval mortality >93% at 120 h post-treatment (Fig 5F) (2) Reduced pupation rate (44.44-55.56%) and 0% eclosion rate (Table 1) (3) Observed larval desiccation phenotype"
+          },
+          {
+            "record_id": "RNAI_SIGS_01396",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CYP6B7",
+            "Relative mRNA Level": "Reduced by 40%",
+            "Phenotypic Result": "(1) Mortality of larvae injected with dsCYP6B7 and exposed to CAP was 60%, compared to 25% in dsGFP-injected controls (Fig 3B)."
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A",
+            "Relative mRNA Level": "8.33-fold reduction (88.0% reduction)",
+            "Phenotypic Result": "(1) 'Black body' phenotype in larval/pupal stage at 48-72 h (Fig3C); (2) Cramped, shrinked, melanized phenotypes (Fig3C); (3) 70.0% lethality at pupal stage (Fig4C); (4) 64.0% larval weight reduction at 48-72 h (Fig4C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00179",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxAChE2",
+            "Phenotypic Result": "The mortality is 58.8% for 5d at concentrations of 200 μg/ml."
+          },
+          {
+            "record_id": "RNAI_SIGS_00002",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF2",
+            "Relative mRNA Level": "reduced by 31%",
+            "Phenotypic Result": "(1) Reduced larval weight by approximately 46.9% at 72 h post-injection (Fig. 5D) (2) Decreased pupation rate to 48.3% at 144 h post-injection (Fig. 5E) (3) Increased mortality rate to 35% at 144 h post-injection (Fig. …"
+          },
+          {
+            "record_id": "RNAI_SIGS_00003",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPFR",
+            "Relative mRNA Level": "reduced by 30%",
+            "Phenotypic Result": "(1) Reduced larval weight by approximately 48.3% at 72 h post-injection (Fig. 5D) (2) Decreased pupation rate to 45% at 144 h post-injection (Fig. 5E) (3) Increased mortality rate to 36.7% at 144 h post-injection (Fig. …"
+          },
+          {
+            "record_id": "RNAI_SIGS_00309",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE1",
+            "Phenotypic Result": "Approximately 58% mortality at 72 hours (Figure 1)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00310",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE1",
+            "Phenotypic Result": "Approximately 68% mortality at 72 hours (Figure 1)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00311",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "AChE1",
+            "Phenotypic Result": "73.7% mortality at 72 hours (Figure 1)"
+          }
+        ]
+      },
+      "evidence_chars": 5890,
+      "usage": {
+        "prompt_tokens": 2029,
+        "completion_tokens": 620,
+        "total_tokens": 2649
+      },
+      "latency_ms": 7114,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-E-002",
+    "original_result": {
+      "id": "V16-E-002",
+      "category": "single_entity",
+      "question": "Which Plutella xylostella records report knockdown percentages?",
+      "answer": "The provided database evidence for *Plutella xylostella* includes 183 records (truncated, with 20 example rows) from the `sigs` table. However, the evidence only shows `record_id`, `target_pest`, and `target_gene`; no column for knockdown percentage is present in the displayed fields. Therefore, based on the supplied evidence, it is **not possible** to determine which records report knockdown percentages. The database may contain such data in other columns not included in this retrieval, but the compact bundle does not provide that information.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "records",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 183,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01109",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Rieske iron–sulfur protein (RISP)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01204",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "POUM1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01205",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "MAP4K4"
+          },
+          {
+            "record_id": "RNAI_SIGS_01225",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01226",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01227",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01228",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01229",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01230",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01231",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01232",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht"
+          },
+          {
+            "record_id": "RNAI_SIGS_01268",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxylGr34"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01396",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CYP6B7"
+          },
+          {
+            "record_id": "RNAI_SIGS_01636",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CCAAT enhancer-binding protein alpha"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_00179",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxAChE2"
+          },
+          {
+            "record_id": "RNAI_SIGS_00002",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF2"
+          }
+        ]
+      },
+      "evidence_chars": 2847,
+      "usage": {
+        "prompt_tokens": 1081,
+        "completion_tokens": 465,
+        "total_tokens": 1546
+      },
+      "latency_ms": 5581,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-E-002",
+      "category": "single_entity",
+      "question": "Which Plutella xylostella records report knockdown percentages?",
+      "answer": "According to the database, there are **105 total records** reporting knockdown percentages for *Plutella xylostella*, though the evidence is truncated to a subset. The retrieved sample includes **20 records from the `sigs` table**, all expressing knockdown as a relative mRNA level reduction (percentage or fold-change). Examples include:\n\n- **RNAI_SIGS_00001** – *Px-NPF1*: reduced by 34%  \n- **RNAI_SIGS_01225** – *PxdsRNase1 and PxCht*: 60% reduction for *PxCht*  \n- **RNAI_SIGS_01268** – *PxylGr34*: reduced by 50%  \n- **RNAI_SIGS_01378** – *ATP-binding cassette transporter subfamily H member 1*: >90% reduction  \n- **RNAI_SIGS_00164** – *chitin synthase A*: 88.0% reduction (8.33-fold)  \n- **RNAI_SIGS_00392** – *b1 integrin subunit*: reduced by 75% or more  \n- **RNAI_SIGS_00611** – *Acetylcholinesterase (AChE)*: reduced by 50%  \n- **RNAI_SIGS_00757** – *JHEH and EcR*: both reduced by >80%\n\nThe complete set also includes 5 records from `higs`, 7 from `migs`, and 73 from other source tables, all containing similar knockdown percentage data for this pest.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "knockdown_percentage_evidence",
+        "normalized": {
+          "target_pest": "Plutella xylostella"
+        },
+        "total_count": 105,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 20,
+            "higs": 5,
+            "migs": 7,
+            "others": 73
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 34%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01225",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01226",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01227",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase3 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 60% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01229",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase1 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01230",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase2 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01232",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxdsRNase4 and PxCht",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40% for PxCht mRNA"
+          },
+          {
+            "record_id": "RNAI_SIGS_01268",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "PxylGr34",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 50%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01378",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by >90%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01379",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "ATP-binding cassette transporter subfamily H member 1",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by ~90%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01396",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "CYP6B7",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "Reduced by 40%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00164",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "chitin synthase A",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "8.33-fold reduction (88.0% reduction)"
+          },
+          {
+            "record_id": "RNAI_SIGS_00002",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF2",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 31%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00003",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPFR",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 30%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00392",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "b1 integrin subunit",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 75% or more"
+          },
+          {
+            "record_id": "RNAI_SIGS_00611",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 50%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00612",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 81%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00613",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 75%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00614",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Acetylcholinesterase (AChE)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "reduced by 75%"
+          },
+          {
+            "record_id": "RNAI_SIGS_00757",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Juvenile Hormone Epoxide hydrolase (JHEH); Ecdysteroid receptor (EcR)",
+            "matched_field": "Relative mRNA Level",
+            "matched_text": "JHEH: reduced by >80% (20 µg/µl at 96 h); EcR: reduced by >80% (20 µg/µl at 96 h)"
+          }
+        ]
+      },
+      "evidence_chars": 4684,
+      "usage": {
+        "prompt_tokens": 1530,
+        "completion_tokens": 465,
+        "total_tokens": 1995
+      },
+      "latency_ms": 5384,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-NL-E-001",
+    "original_result": {
+      "id": "V16-NL-E-001",
+      "category": "single_entity",
+      "question": "Which Tuta absoluta records mention LC50 values?",
+      "answer": "Based on the supplied database evidence, none of the four **Tuta absoluta** records explicitly mention **LC50 values**. The retrieved rows display record IDs, source tables, target pest, and target genes only, without any indication of LC50 data. Since the evidence is complete (total_count: 4, truncated: false), the database contains no records for *Tuta absoluta* that mention LC50 values.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "text_evidence",
+        "normalized": {
+          "target_pest": "Tuta absoluta"
+        },
+        "total_count": 4,
+        "truncated": false,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01023",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "CYP9A306"
+          },
+          {
+            "record_id": "RNAI_SIGS_01024",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "CYB5R"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00037",
+            "source_table": "others",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "v-ATPase"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00038",
+            "source_table": "others",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "JHBP"
+          }
+        ]
+      },
+      "evidence_chars": 617,
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 356,
+        "total_tokens": 728
+      },
+      "latency_ms": 4024,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-NL-E-001",
+      "category": "single_entity",
+      "question": "Which Tuta absoluta records mention LC50 values?",
+      "answer": "All four retrieved records explicitly mention LC50 values:\n\n- **RNAI_SIGS_01023** and **RNAI_SIGS_01024** (source table `sigs`): both describe mortality after exposure to the LC50 of cyantraniliprole (e.g., “Mortality of 76.6% … after exposure to LC50 of cyantraniliprole”).\n- **RNAI_OTHERS_00037** and **RNAI_OTHERS_00038** (source table `others`): both include a `Notes` field stating a specific LC50 value (3.426 μg/μL for v-ATPase and 4.121 μg/μL for JHBP).\n\nThese are the only records in the database (total_count = 4, not truncated), so all four mention LC50 values.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "text_evidence",
+        "normalized": {
+          "target_pest": "Tuta absoluta"
+        },
+        "total_count": 4,
+        "truncated": false,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 2,
+            "others": 2
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_01023",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "CYP9A306",
+            "Dosage": "500 ng/mL",
+            "Relative mRNA Level": "reduced by 57%",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "Mortality of 76.6% in dsCYP9A306/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+            "Notes": "(1) Stability: Protected from RNase degradation by SPc nanocarrier (2) Experiment conducted on cyantraniliprole-resistant strain (CyanRS); cytochrome P450 enzyme activity reduced by 26.92%"
+          },
+          {
+            "record_id": "RNAI_SIGS_01024",
+            "source_table": "sigs",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "CYB5R",
+            "Dosage": "500 ng/mL",
+            "Relative mRNA Level": "reduced by 59%",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "Mortality of 73.3% in dsCYB5R/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+            "Notes": "(1) Stability: Protected from RNase degradation by SPc nanocarrier (2) Experiment conducted on cyantraniliprole-resistant strain (CyanRS); cytochrome P450 enzyme activity reduced by 32.82%"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00037",
+            "source_table": "others",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "v-ATPase",
+            "Dosage": "10, 20, 30, 40, 50 μg/cm² leaf",
+            "Relative mRNA Level": "Downregulated by ~2.6 fold(50μg/cm², 72h).",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "Mortality increased with concentration and time: at 50 μg/cm², mortality was highest at 72 h.",
+            "Notes": "LC50: 3.426μg/μl"
+          },
+          {
+            "record_id": "RNAI_OTHERS_00038",
+            "source_table": "others",
+            "target_pest": "Tuta absoluta",
+            "target_gene": "JHBP",
+            "Dosage": "10, 20, 30, 40, 50 μg/cm² leaf",
+            "Relative mRNA Level": "Downregulated by ~3.1 fold(50μg/cm², 72h).",
+            "Phenotype": "Lethality",
+            "Phenotypic Result": "Mortality increased with concentration and time: at 50 μg/cm², mortality was highest at 72 h.",
+            "Notes": "LC50: 4.121μg/μl"
+          }
+        ]
+      },
+      "evidence_chars": 2085,
+      "usage": {
+        "prompt_tokens": 821,
+        "completion_tokens": 410,
+        "total_tokens": 1231
+      },
+      "latency_ms": 4078,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  },
+  {
+    "id": "V16-NL-E-003",
+    "original_result": {
+      "id": "V16-NL-E-003",
+      "category": "single_entity",
+      "question": "Which records report growth inhibition after RNAi treatment?",
+      "answer": "The supplied database evidence contains 2,114 effect-evidence records, but the displayed rows only list record IDs, target pests, and target genes—they do not include any effect description (e.g., “growth inhibition”). Therefore, based solely on the provided information, I cannot identify which specific records report growth inhibition. The 20 example rows (e.g., RNAI_SIGS_00001, RNAI_SIGS_00010, etc.) are a truncated page of a larger set, but their effects are not stated. To determine records that specifically mention growth inhibition, one would need to view the full database with effect details.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "effect_evidence",
+        "normalized": {},
+        "total_count": 2114,
+        "truncated": true,
+        "summary": null,
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1"
+          },
+          {
+            "record_id": "RNAI_SIGS_00010",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdATPaseE"
+          },
+          {
+            "record_id": "RNAI_SIGS_01000",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuCht10"
+          },
+          {
+            "record_id": "RNAI_SIGS_01002",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "AvV-ATPase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_01007",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuV-ATPase A"
+          },
+          {
+            "record_id": "RNAI_SIGS_01011",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "PSMB5"
+          },
+          {
+            "record_id": "RNAI_SIGS_01012",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "Actin"
+          },
+          {
+            "record_id": "RNAI_SIGS_01017",
+            "source_table": "sigs",
+            "target_pest": "Halyomorpha halys",
+            "target_gene": "clathrin heavy chain"
+          },
+          {
+            "record_id": "RNAI_SIGS_01021",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "CHSB"
+          },
+          {
+            "record_id": "RNAI_SIGS_01022",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "Met"
+          },
+          {
+            "record_id": "RNAI_SIGS_01025",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Pc-pros⊎1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01026",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "chitin synthase B"
+          },
+          {
+            "record_id": "RNAI_SIGS_01027",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "coatomer subunit beta-like"
+          },
+          {
+            "record_id": "RNAI_SIGS_01032",
+            "source_table": "sigs",
+            "target_pest": "Sogatella furcifera",
+            "target_gene": "USP, Kr-H1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01033",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Rpt1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01034",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Rpt4"
+          },
+          {
+            "record_id": "RNAI_SIGS_01035",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Prosβ6"
+          },
+          {
+            "record_id": "RNAI_SIGS_01036",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Sap30"
+          },
+          {
+            "record_id": "RNAI_SIGS_01038",
+            "source_table": "sigs",
+            "target_pest": "Helicoverpa armigera",
+            "target_gene": "HAS1"
+          },
+          {
+            "record_id": "RNAI_SIGS_01039",
+            "source_table": "sigs",
+            "target_pest": "Apolygus lucorum",
+            "target_gene": "Al106"
+          }
+        ]
+      },
+      "evidence_chars": 2651,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 485,
+        "total_tokens": 1520
+      },
+      "latency_ms": 5550,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    },
+    "replacement_result": {
+      "id": "V16-NL-E-003",
+      "category": "single_entity",
+      "question": "Which records report growth inhibition after RNAi treatment?",
+      "answer": "Based on the supplied database evidence page (truncated from a total of 2,114 records), **all 20 example rows report growth inhibition** after RNAi treatment, as indicated by the \"Phenotype\" field containing \"Growth Inhibition\". The records are:\n\n- RNAi_SIGS_00001 (Px-NPF1, *Plutella xylostella*)\n- RNAi_SIGS_00010 (LdATPaseE, *Leptinotarsa decemlineata*)\n- RNAi_SIGS_01000 (TuCht10, *Tetranychus urticae*)\n- RNAi_SIGS_01002 (AvV-ATPase A, *Amphitetranychus viennensis*)\n- RNAi_SIGS_01007 (TuV-ATPase A, *T. urticae*)\n- RNAi_SIGS_01011 (PSMB5, *L. decemlineata*)\n- RNAi_SIGS_01012 (Actin, *L. decemlineata*)\n- RNAi_SIGS_01017 (clathrin heavy chain, *Halyomorpha halys*) – growth inhibition without accompanying lethality\n- RNAi_SIGS_01021 (CHSB, *Spodoptera frugiperda*)\n- RNAi_SIGS_01022 (Met, *S. frugiperda*)\n- RNAi_SIGS_01025 (Pc-pros⊎1, *Psylliodes chrysocephala*)\n- RNAi_SIGS_01026 (chitin synthase B, *S. frugiperda*)\n- RNAi_SIGS_01027 (coatomer subunit beta-like, *S. frugiperda*)\n- RNAi_SIGS_01032 (USP, Kr-H1, *Sogatella furcifera*)\n- RNAi_SIGS_01033 (Rpt1, *P. chrysocephala*)\n- RNAi_SIGS_01034 (Rpt4, *P. chrysocephala*)\n- RNAi_SIGS_01035 (Prosβ6, *P. chrysocephala*)\n- RNAi_SIGS_01036 (Sap30, *P. chrysocephala*)\n- RNAi_SIGS_01038 (HAS1, *Helicoverpa armigera*)\n- RNAi_SIGS_01039 (Al106, *Apolygus lucorum*)\n\nMost of these records also list \"Lethality\" (and occasionally \"Behavioral Aberration\" or \"Teratogenicity\") as co‑occurring phenotypes. The full database contains many more such records (total_count = 2,114) that are not displayed due to truncation.",
+      "model": "deepseek-v4-flash",
+      "retrieval_calls": 1,
+      "generation_calls": 1,
+      "evidence": {
+        "retrieval_kind": "effect_evidence",
+        "normalized": {},
+        "total_count": 2114,
+        "truncated": true,
+        "summary": {
+          "source_table_counts": {
+            "sigs": 519,
+            "higs": 188,
+            "migs": 152,
+            "vigs": 35,
+            "others": 1220
+          }
+        },
+        "rows": [
+          {
+            "record_id": "RNAI_SIGS_00001",
+            "source_table": "sigs",
+            "target_pest": "Plutella xylostella",
+            "target_gene": "Px-NPF1",
+            "Phenotype": "Growth Inhibition,Lethality",
+            "Phenotypic Result": "(1) Reduced larval weight by approximately 52.4% at 72 h post-injection (Fig. 5D) (2) Decreased pupation rate to 41.7% at 144 h post-injection (Fig. 5E) (3) Altered energy metabolism: glycogen decreased by 34.7%, trehal…"
+          },
+          {
+            "record_id": "RNAI_SIGS_00010",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "LdATPaseE",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Larval mortality reached 100% after 6d (Fig. 4D) (2) Larval weight reduced by 50% after 5d (Fig. 4C)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01000",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuCht10",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 51.37% mortality (Table S3) (2) similar molting phenotypes as dsRNA alone, including molting failure and wrinkled cuticles (Fig. 4, Fig. 5B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01002",
+            "source_table": "sigs",
+            "target_pest": "Amphitetranychus viennensis",
+            "target_gene": "AvV-ATPase A",
+            "Phenotype": "Lethality,Growth Inhibition,Behavioral Aberration",
+            "Phenotypic Result": "(1) 100% mortality (Fig. 2B) (2) Fecundity reduced to 0 eggs per female (Fig. 2C) (3) Dark body color phenotype observed in larvae and adults (Fig. 2E, F)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01007",
+            "source_table": "sigs",
+            "target_pest": "Tetranychus urticae",
+            "target_gene": "TuV-ATPase A",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality reached 88.63% at 256 ng/μL (Fig. 4E) (2) Dark body color phenotype observed (Fig. 4F)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01011",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "PSMB5",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Significant larval mortality, with 75% mortality at 10^{-3} g/L by day 6 (Fig. 3D) (2) Reduced larval weight and leaf consumption (Fig. 7C, D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01012",
+            "source_table": "sigs",
+            "target_pest": "Leptinotarsa decemlineata",
+            "target_gene": "Actin",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) High larval mortality, with over 90% dead by day 5 at 10^{-3} g/L (Fig. 3C) (2) Reduced larval weight and leaf consumption (Fig. 7C, D)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01017",
+            "source_table": "sigs",
+            "target_pest": "Halyomorpha halys",
+            "target_gene": "clathrin heavy chain",
+            "Phenotype": "Growth Inhibition",
+            "Phenotypic Result": "No significant mortality increase (Figure S3)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01021",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "CHSB",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality rate reached 30% (Fig. 9D) (2) Body weight decreased to 20.1 mg vs control 42.19 mg (Fig. 8C) (3) Body length decreased to 8.75 mm vs control 13.62 mm (Fig. 8B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01022",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "Met",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality rate reached 24% (survival rate 76% vs control 84%, Fig. 9D) (2) Body weight decreased to 27.61 mg vs control 42.19 mg (Fig. 8C) (3) Body length decreased to 11.01 mm vs control 13.62 mm (Fig. 8B)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01025",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Pc-pros⊎1",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality within 14d (Cedden et al. 2024 and this study) (2) up to 75% feeding inhibition within 5d (Cedden et al. 2024 and this study)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01026",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "chitin synthase B",
+            "Phenotype": "Lethality,Growth Inhibition,Teratogenicity",
+            "Phenotypic Result": "(1) Larval mortality: 44.44% (Figure 9A); (2) Reduced body length (by 2.55 mm) and weight (by 72.74 mg) (Figure 8D, E); (3) Reduced pupation and adult emergence rates (Figure 9B, C); (4) Malformations in larvae, pupae, …"
+          },
+          {
+            "record_id": "RNAI_SIGS_01027",
+            "source_table": "sigs",
+            "target_pest": "Spodoptera frugiperda",
+            "target_gene": "coatomer subunit beta-like",
+            "Phenotype": "Lethality,Growth Inhibition,Teratogenicity",
+            "Phenotypic Result": "(1) Larval mortality: 34.92% (Figure 9A); (2) Reduced body length (by 2.46 mm) and weight (by 67.75 mg) (Figure 8D, E); (3) Reduced adult emergence rate (Figure 9C); (4) Malformations in larvae, pupae, and adults (Figur…"
+          },
+          {
+            "record_id": "RNAI_SIGS_01032",
+            "source_table": "sigs",
+            "target_pest": "Sogatella furcifera",
+            "target_gene": "USP, Kr-H1",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Mortality of 100% at 100 μg/mL pymetrozine (Fig. 4B); (2) Internal digestive organs disappeared and chitin deposition reduced (Fig. 4C, 4D); (3) Nymph growth arrested and antennae structures disordered (Fig. 4E)."
+          },
+          {
+            "record_id": "RNAI_SIGS_01033",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Rpt1",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 11d (Figure 1a) (2) 51.6% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01034",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Rpt4",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 12d (Figure 1a) (2) 52.9% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01035",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Prosβ6",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 8d (Figure 1a) (2) 71.7% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01036",
+            "source_table": "sigs",
+            "target_pest": "Psylliodes chrysocephala",
+            "target_gene": "Sap30",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) 100% mortality in 13d (Figure 1b) (2) 44.2% reduction in leaf consumption at 5d post-treatment (Figure 4c)"
+          },
+          {
+            "record_id": "RNAI_SIGS_01038",
+            "source_table": "sigs",
+            "target_pest": "Helicoverpa armigera",
+            "target_gene": "HAS1",
+            "Phenotype": "Growth Inhibition",
+            "Phenotypic Result": "Larvae fed on cotton leaves transiently expressing dsHAS1 (dHAS1) grew more slowly"
+          },
+          {
+            "record_id": "RNAI_SIGS_01039",
+            "source_table": "sigs",
+            "target_pest": "Apolygus lucorum",
+            "target_gene": "Al106",
+            "Phenotype": "Lethality,Growth Inhibition",
+            "Phenotypic Result": "(1) Survival rate significantly reduced (Fig. 3b) (2) Honeydew excretion decreased (Fig. 3c) (3) Feeding time (ingestion phase) reduced (Fig. 3d,e)"
+          }
+        ]
+      },
+      "evidence_chars": 7055,
+      "usage": {
+        "prompt_tokens": 2416,
+        "completion_tokens": 1352,
+        "total_tokens": 3768
+      },
+      "latency_ms": 10358,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+]

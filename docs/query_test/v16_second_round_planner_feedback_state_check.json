@@ -1,0 +1,570 @@
+{
+  "context_keys": [
+    "constraints",
+    "explain_marks",
+    "explain_reason_codes",
+    "explain_requested",
+    "feedback_state",
+    "question",
+    "question_mentions",
+    "round",
+    "session",
+    "task_context"
+  ],
+  "has_old_feedback": false,
+  "feedback_state": {
+    "accepted_answer_sources": [],
+    "usable_binding_sources": [],
+    "unusable_sources": [
+      {
+        "evidence_id": "session:v16-V16-MX-002:e1",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "kind": "empty_evidence",
+        "evidence_role": "answer_evidence",
+        "summary": "text_field_search returned 0 evidence item(s).",
+        "outputs": [
+          "rows",
+          "record_ids",
+          "matched_rows",
+          "matched_values"
+        ],
+        "preview_values": [],
+        "source_params": {
+          "field_concept": "notes",
+          "query": "HIGS",
+          "limit": 100
+        },
+        "reason_code": "",
+        "availability": "empty",
+        "row_count": 0,
+        "available_outputs": [],
+        "blocked_downstream": []
+      }
+    ],
+    "coverage_gaps": [
+      {
+        "task_id": "task1",
+        "enough": false,
+        "missing_question_parts": [
+          "RNAi effect evidence related to HIGS"
+        ]
+      },
+      {
+        "task_id": "",
+        "enough": false,
+        "missing_question_parts": [
+          "RNAi effect evidence related to HIGS"
+        ]
+      }
+    ],
+    "execution_failures": [],
+    "repair_targets": [
+      {
+        "target_type": "task",
+        "task_id": "task1",
+        "tool_intent_id": "",
+        "evidence_id": "",
+        "reason_code": "coverage_gap",
+        "source_reason": "judge_missing_question_parts"
+      }
+    ]
+  },
+  "planner_output": {
+    "tasks": [
+      {
+        "id": "task1",
+        "question": "Find RNAi effect evidence related to HIGS",
+        "goal": "Retrieve RNAi effect fields from HIGS-related records.",
+        "depends_on": []
+      }
+    ],
+    "tool_intents": [
+      {
+        "id": "intent1",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "argument_intent": {
+          "field_concept": "gene_function",
+          "query": "HIGS",
+          "limit": 100
+        }
+      },
+      {
+        "id": "intent2",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "argument_intent": {
+          "field_concept": "phenotypic_result",
+          "query": "HIGS",
+          "limit": 100
+        }
+      },
+      {
+        "id": "intent3",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "argument_intent": {
+          "field_concept": "reference",
+          "query": "HIGS",
+          "limit": 100
+        }
+      },
+      {
+        "id": "intent4",
+        "task_id": "task1",
+        "tool": "effect_numeric_extract",
+        "argument_intent": {
+          "effect_fields": [
+            "knockdown_efficiency",
+            "phenotypic_result",
+            "relative_mrna_level",
+            "rnai_efficiency_on_phenotype"
+          ],
+          "scope": [
+            {
+              "field_concept": "id",
+              "operator": "in",
+              "value_from": {
+                "tool_intent_id": "intent1",
+                "output": "record_ids"
+              }
+            }
+          ],
+          "limit": 100
+        }
+      },
+      {
+        "id": "intent5",
+        "task_id": "task1",
+        "tool": "effect_numeric_extract",
+        "argument_intent": {
+          "effect_fields": [
+            "knockdown_efficiency",
+            "phenotypic_result",
+            "relative_mrna_level",
+            "rnai_efficiency_on_phenotype"
+          ],
+          "scope": [
+            {
+              "field_concept": "id",
+              "operator": "in",
+              "value_from": {
+                "tool_intent_id": "intent2",
+                "output": "record_ids"
+              }
+            }
+          ],
+          "limit": 100
+        }
+      },
+      {
+        "id": "intent6",
+        "task_id": "task1",
+        "tool": "effect_numeric_extract",
+        "argument_intent": {
+          "effect_fields": [
+            "knockdown_efficiency",
+            "phenotypic_result",
+            "relative_mrna_level",
+            "rnai_efficiency_on_phenotype"
+          ],
+          "scope": [
+            {
+              "field_concept": "id",
+              "operator": "in",
+              "value_from": {
+                "tool_intent_id": "intent3",
+                "output": "record_ids"
+              }
+            }
+          ],
+          "limit": 100
+        }
+      }
+    ],
+    "clarification": {
+      "needed": false,
+      "question": "",
+      "reason_code": "",
+      "options": []
+    }
+  },
+  "compiler_results": [
+    {
+      "tool_intent_id": "intent1",
+      "allowed": true,
+      "tool_call": {
+        "id": "intent1",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "params": {
+          "limit": 100,
+          "field_concept": "gene_function",
+          "query": "HIGS"
+        }
+      },
+      "reason_code": "",
+      "offending_path": "",
+      "diagnostics": {}
+    },
+    {
+      "tool_intent_id": "intent2",
+      "allowed": true,
+      "tool_call": {
+        "id": "intent2",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "params": {
+          "limit": 100,
+          "field_concept": "phenotypic_result",
+          "query": "HIGS"
+        }
+      },
+      "reason_code": "",
+      "offending_path": "",
+      "diagnostics": {}
+    },
+    {
+      "tool_intent_id": "intent3",
+      "allowed": true,
+      "tool_call": {
+        "id": "intent3",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "params": {
+          "limit": 100,
+          "field_concept": "reference",
+          "query": "HIGS"
+        }
+      },
+      "reason_code": "",
+      "offending_path": "",
+      "diagnostics": {}
+    },
+    {
+      "tool_intent_id": "intent4",
+      "allowed": true,
+      "tool_call": {
+        "id": "intent4",
+        "task_id": "task1",
+        "tool": "effect_numeric_extract",
+        "params": {
+          "effect_fields": [
+            "knockdown_efficiency",
+            "phenotypic_result",
+            "relative_mrna_level",
+            "rnai_efficiency_on_phenotype"
+          ],
+          "limit": 100,
+          "scope": [
+            {
+              "field_concept": "id",
+              "operator": "in",
+              "value_from_evidence": {
+                "evidence_id": "session:v16-V16-MX-002:e2",
+                "path": "rows.*.id",
+                "limit": 10
+              },
+              "value_origin": "session:v16-V16-MX-002:e2"
+            }
+          ]
+        }
+      },
+      "reason_code": "",
+      "offending_path": "",
+      "diagnostics": {}
+    },
+    {
+      "tool_intent_id": "intent5",
+      "allowed": true,
+      "tool_call": {
+        "id": "intent5",
+        "task_id": "task1",
+        "tool": "effect_numeric_extract",
+        "params": {
+          "effect_fields": [
+            "knockdown_efficiency",
+            "phenotypic_result",
+            "relative_mrna_level",
+            "rnai_efficiency_on_phenotype"
+          ],
+          "limit": 100,
+          "scope": [
+            {
+              "field_concept": "id",
+              "operator": "in",
+              "value_from_evidence": {
+                "evidence_id": "session:v16-V16-MX-002:e3",
+                "path": "rows.*.id",
+                "limit": 10
+              },
+              "value_origin": "session:v16-V16-MX-002:e3"
+            }
+          ]
+        }
+      },
+      "reason_code": "",
+      "offending_path": "",
+      "diagnostics": {}
+    },
+    {
+      "tool_intent_id": "intent6",
+      "allowed": true,
+      "tool_call": {
+        "id": "intent6",
+        "task_id": "task1",
+        "tool": "effect_numeric_extract",
+        "params": {
+          "effect_fields": [
+            "knockdown_efficiency",
+            "phenotypic_result",
+            "relative_mrna_level",
+            "rnai_efficiency_on_phenotype"
+          ],
+          "limit": 100,
+          "scope": [
+            {
+              "field_concept": "id",
+              "operator": "in",
+              "value_from_evidence": {
+                "evidence_id": "session:v16-V16-MX-002:e4",
+                "path": "rows.*.id",
+                "limit": 10
+              },
+              "value_origin": "session:v16-V16-MX-002:e4"
+            }
+          ]
+        }
+      },
+      "reason_code": "",
+      "offending_path": "",
+      "diagnostics": {}
+    }
+  ],
+  "gate_results": [
+    {
+      "tool_call_id": "intent1",
+      "allowed": true,
+      "reason_code": null,
+      "offending_path": "",
+      "normalized_call": {
+        "id": "intent1",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "params": {
+          "table_group": "all_rnai_tables",
+          "scope": [],
+          "limit": 100,
+          "field_concept": "gene_function",
+          "query": "HIGS"
+        }
+      }
+    },
+    {
+      "tool_call_id": "intent2",
+      "allowed": true,
+      "reason_code": null,
+      "offending_path": "",
+      "normalized_call": {
+        "id": "intent2",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "params": {
+          "table_group": "all_rnai_tables",
+          "scope": [],
+          "limit": 100,
+          "field_concept": "phenotypic_result",
+          "query": "HIGS"
+        }
+      }
+    },
+    {
+      "tool_call_id": "intent3",
+      "allowed": true,
+      "reason_code": null,
+      "offending_path": "",
+      "normalized_call": {
+        "id": "intent3",
+        "task_id": "task1",
+        "tool": "text_field_search",
+        "params": {
+          "table_group": "all_rnai_tables",
+          "scope": [],
+          "limit": 100,
+          "field_concept": "reference",
+          "query": "HIGS"
+        }
+      }
+    },
+    {
+      "tool_call_id": "intent4",
+      "allowed": false,
+      "reason_code": "dependency_not_ready",
+      "offending_path": "params.scope.0",
+      "normalized_call": null
+    },
+    {
+      "tool_call_id": "intent5",
+      "allowed": false,
+      "reason_code": "dependency_not_ready",
+      "offending_path": "params.scope.0",
+      "normalized_call": null
+    },
+    {
+      "tool_call_id": "intent6",
+      "allowed": false,
+      "reason_code": "dependency_not_ready",
+      "offending_path": "params.scope.0",
+      "normalized_call": null
+    }
+  ],
+  "executed": [
+    {
+      "id": "session:v16-V16-MX-002:e2",
+      "round": 2,
+      "kind": "empty_evidence",
+      "evidence_role": "answer_evidence",
+      "status": "empty",
+      "tool": "text_field_search",
+      "source_params": {
+        "table_group": "all_rnai_tables",
+        "scope": [],
+        "limit": 100,
+        "field_concept": "gene_function",
+        "query": "HIGS"
+      },
+      "summary": "text_field_search returned 0 evidence item(s).",
+      "facts": {
+        "rows": [],
+        "row_count": 0
+      },
+      "coverage": {
+        "executed_tables": [
+          "sigs",
+          "higs",
+          "migs",
+          "vigs",
+          "others"
+        ]
+      },
+      "lineage": {
+        "task_id": "task1",
+        "tool_call_id": "intent1",
+        "source_evidence_ids": []
+      },
+      "reason_code": "",
+      "elapsed_ms": 29.65
+    },
+    {
+      "id": "session:v16-V16-MX-002:e3",
+      "round": 2,
+      "kind": "empty_evidence",
+      "evidence_role": "answer_evidence",
+      "status": "empty",
+      "tool": "text_field_search",
+      "source_params": {
+        "table_group": "all_rnai_tables",
+        "scope": [],
+        "limit": 100,
+        "field_concept": "phenotypic_result",
+        "query": "HIGS"
+      },
+      "summary": "text_field_search returned 0 evidence item(s).",
+      "facts": {
+        "rows": [],
+        "row_count": 0
+      },
+      "coverage": {
+        "executed_tables": [
+          "sigs",
+          "higs",
+          "migs",
+          "vigs",
+          "others"
+        ]
+      },
+      "lineage": {
+        "task_id": "task1",
+        "tool_call_id": "intent2",
+        "source_evidence_ids": []
+      },
+      "reason_code": "",
+      "elapsed_ms": 42.65
+    },
+    {
+      "id": "session:v16-V16-MX-002:e4",
+      "round": 2,
+      "kind": "content_evidence",
+      "evidence_role": "answer_evidence",
+      "status": "ok",
+      "tool": "text_field_search",
+      "source_params": {
+        "table_group": "all_rnai_tables",
+        "scope": [],
+        "limit": 100,
+        "field_concept": "reference",
+        "query": "HIGS"
+      },
+      "summary": "text_field_search returned 2 evidence item(s).",
+      "facts": {
+        "rows": [
+          {
+            "id": "RNAI_HIGS_00088",
+            "target_pest": "Aphis gossypii",
+            "target_gene": "Aphis gossypii Decaprenyl Diphposphate Synthase 1(AgDPPS1)",
+            "gene_type": "Metabolism",
+            "gene_function": "RNAi,Metabolic blockade,Phenotypic effect",
+            "rna_type": "dsRNA",
+            "duration": "3 days",
+            "knockdown_efficiency": "N/A",
+            "relative_mrna_level": "N/A",
+            "phenotype": "Lethality,Reproductive Toxicity",
+            "rnai_efficiency_on_phenotype": "Medium",
+            "phenotypic_result": "Laboratory: The mortality rate within three days is approximately 50%.",
+            "reference": "<scp>HIGS</scp>\u2010mediated crop protection against cotton aphids",
+            "matched_text": "<scp>HIGS</scp>\u2010mediated crop protection against cotton aphids",
+            "matched_field": "reference",
+            "source_table": "higs"
+          },
+          {
+            "id": "RNAI_HIGS_00089",
+            "target_pest": "Aphis gossypii",
+            "target_gene": "Aphis gossypii Decaprenyl Diphposphate Synthase 1(AgDPPS1)",
+            "gene_type": "Metabolism",
+            "gene_function": "RNAi,Metabolic blockade,Phenotypic effect",
+            "rna_type": "dsRNA",
+            "duration": "3 days",
+            "knockdown_efficiency": "N/A",
+            "relative_mrna_level": "N/A",
+            "phenotype": "Lethality,Reproductive Toxicity",
+            "rnai_efficiency_on_phenotype": "Medium",
+            "phenotypic_result": "Field: The number of aphids in genetically modified plants is significantly lower than that in the wild type",
+            "reference": "<scp>HIGS</scp>\u2010mediated crop protection against cotton aphids",
+            "matched_text": "<scp>HIGS</scp>\u2010mediated crop protection against cotton aphids",
+            "matched_field": "reference",
+            "source_table": "higs"
+          }
+        ],
+        "row_count": 2
+      },
+      "coverage": {
+        "executed_tables": [
+          "sigs",
+          "higs",
+          "migs",
+          "vigs",
+          "others"
+        ]
+      },
+      "lineage": {
+        "task_id": "task1",
+        "tool_call_id": "intent3",
+        "source_evidence_ids": []
+      },
+      "reason_code": "",
+      "elapsed_ms": 26.44
+    }
+  ],
+  "success": true
+}

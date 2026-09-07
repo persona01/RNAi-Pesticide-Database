@@ -1,0 +1,152 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The most common target genes for Plutella xylostella, ranked by frequency, are: 1. Cadherin 1 (6 occurrences), 2. AChE2 (5), 3. EcR (5), 4. Acetylcholinesterase (AChE) (4), 5. PxAChE2 (4), 6. fused (4), 7. AChE1 (3), 8. CHS1 (3), 9. CYP6BG1 (3), 10. Cht5 (3).",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-B-002:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "ok",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 20,
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella"
+          },
+          "summary": "entity_value_search returned 1 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "Plutella xylostella",
+            "candidates": [
+              {
+                "value": "Plutella xylostella",
+                "confidence": 1.0,
+                "source": "database_distinct_value",
+                "matched_alias": "Plutella xylostella",
+                "field_concept": "target_pest",
+                "count": 183
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 8.42
+        },
+        {
+          "id": "session:v16-V16-B-002:e2",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "top_values",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value": "Plutella xylostella",
+                "value_origin": "session:v16-V16-B-002:e1",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-B-002:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                }
+              }
+            ],
+            "limit": 10,
+            "field_concept": "target_gene"
+          },
+          "summary": "top_values returned 10 evidence item(s).",
+          "facts": {
+            "field_concept": "target_gene",
+            "ranked_items": [
+              {
+                "value": "Cadherin 1",
+                "count": 6
+              },
+              {
+                "value": "AChE2",
+                "count": 5
+              },
+              {
+                "value": "EcR",
+                "count": 5
+              },
+              {
+                "value": "Acetylcholinesterase (AChE)",
+                "count": 4
+              },
+              {
+                "value": "PxAChE2",
+                "count": 4
+              },
+              {
+                "value": "fused",
+                "count": 4
+              },
+              {
+                "value": "AChE1",
+                "count": 3
+              },
+              {
+                "value": "CHS1",
+                "count": 3
+              },
+              {
+                "value": "CYP6BG1",
+                "count": 3
+              },
+              {
+                "value": "Cht5",
+                "count": 3
+              }
+            ]
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "t1",
+            "tool_call_id": "ti2",
+            "source_evidence_ids": [
+              "session:v16-V16-B-002:e1"
+            ]
+          },
+          "reason_code": "",
+          "elapsed_ms": 7.24
+        }
+      ],
+      "latency_ms": 23393.08
+    },
+    "no_tool": {
+      "answer": "I cannot access or verify database records, literature counts, or experimental frequencies for *Plutella xylostella* target genes. Based on general scientific knowledge, common RNAi target genes in this pest include those involved in essential processes such as chitin metabolism (e.g., *chitin synthase*), detoxification (e.g., *cytochrome P450*), hormone regulation (e.g., *juvenile hormone esterase*), and neural function (e.g., *acetylcholinesterase*). However, a precise ranking by \"most common\" would require systematic data from published RNAi studies or project databases, which I cannot provide. For an authoritative rank, please consult the specific database or literature meta-analyses.",
+      "latency_ms": 4280
+    }
+  }
+}

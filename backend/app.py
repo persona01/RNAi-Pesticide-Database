@@ -12,6 +12,7 @@ validate_required_env()
 from flask import Flask
 from flask_cors import CORS
 from flask_compress import Compress
+from werkzeug.exceptions import HTTPException
 from database import get_db, initialize_connection_pool
 
 from api.data_routes import data_bp
@@ -22,11 +23,23 @@ from api.export_routes import export_bp
 from api.ai_routes import ai_bp
 from api.ai_article_search_routes import ai_article_search_bp
 from scripts.ai_article_search_worker import start_background_workers as start_ai_article_search_workers
+from services.anti_scraping import normalize_cors_origins, register_anti_scraping, validate_production_cors
+from services.data_exposure_policy import safe_error_message
 
 app = Flask(__name__)
-allowed_origins = [origin.strip() for origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if origin.strip()]
+allowed_origins = normalize_cors_origins(os.getenv("CORS_ALLOWED_ORIGINS", ""))
+validate_production_cors(allowed_origins)
 CORS(app, origins=allowed_origins or "*")
 Compress(app)
+register_anti_scraping(app)
+
+
+@app.errorhandler(Exception)
+def handle_unexpected_error(exc):
+    if isinstance(exc, HTTPException):
+        return {"error": exc.name}, exc.code
+    app.logger.exception("Unhandled backend error")
+    return {"error": safe_error_message(exc)}, 500
 
 app.register_blueprint(data_bp, url_prefix='/api')
 app.register_blueprint(search_bp, url_prefix='/api')
@@ -57,6 +70,6 @@ if __name__ == '__main__':
         start_ai_article_search_workers()
 
     host = os.getenv('BACKEND_HOST', '127.0.0.1')
-    port = int(os.getenv('BACKEND_PORT', '5001'))
+    port = int(os.getenv('BACKEND_PORT', '5000'))
     print(f"[INFO] backend starting | env={app_env} | debug={debug_enabled} | reload={debug_enabled}")
     app.run(debug=debug_enabled, host=host, port=port, use_reloader=debug_enabled)

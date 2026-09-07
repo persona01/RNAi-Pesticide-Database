@@ -1,0 +1,2968 @@
+{
+  "contract": "evidence-v16-real-llm-smoke",
+  "run_id": "v16-smoke-20260613T085116Z",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "case_id": "V16-6-A-001",
+      "ok": true,
+      "elapsed_ms": 3292.82,
+      "actual": {
+        "route": "answer",
+        "answer": "Knockdown efficiency is a fancy term for **how well a gene-silencing treatment (like RNAi) stops a specific gene from working.**  \n\nThink of it like turning down the volume on a radio:  \n- **100% efficiency** = total silence (the gene is completely shut off).  \n- **50% efficiency** = half volume (the gene still works, but less).  \n\nIn pest control, a high knockdown efficiency means the treatment successfully destroys the target gene in the insect, leading to its death or inability to cause damage.",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": true,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.05
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-A-002",
+      "ok": true,
+      "elapsed_ms": 6267.23,
+      "actual": {
+        "route": "answer",
+        "answer": "**LC50** stands for **Lethal Concentration 50%**. It is the concentration of a substance (e.g., an RNAi pesticide in water or air) that kills 50% of a test population (typically aquatic invertebrates or other organisms) within a specified exposure period. A lower LC50 value indicates higher acute toxicity. In study summaries, it is a standard metric for comparing the acute lethal effects of different compounds.",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": true,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.03
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-A-003",
+      "ok": true,
+      "elapsed_ms": 4446.9,
+      "actual": {
+        "route": "answer",
+        "answer": "Knockdown efficiency measures the reduction in target gene expression at the molecular level (e.g., mRNA or protein), while mortality measures the proportion of organisms that die as a result of the RNAi treatment. They are not equivalent because:\n\n- **Partial knockdown** may not reach a lethal threshold.\n- **Non-essential genes** can be effectively knocked down without causing death.\n- **Compensatory mechanisms** (e.g., redundant pathways) can maintain survival despite gene silencing.\n- **Temporal effects** – knockdown may be transient, delaying or preventing death.\n- **Phenotypic vs. molecular endpoints** – mortality is a whole-organism outcome influenced by many factors beyond gene silencing efficiency.",
+        "checks": {
+          "terminal_allowed": true,
+          "concept_no_database": true,
+          "answer_nonempty": true
+        },
+        "stage_timings": {
+          "route_ms": 0.03
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-E-001",
+      "ok": true,
+      "elapsed_ms": 26933.0,
+      "actual": {
+        "checks": {
+          "terminal_allowed": true,
+          "citations_accepted": true,
+          "no_error_evidence_cited": true,
+          "planner_schema_hidden": true
+        },
+        "result": {
+          "request_id": "V16-6-E-001",
+          "question": "Show me records for Plutella xylostella with dsRNA.",
+          "terminal": "answer",
+          "tasks": [
+            {
+              "id": "T1",
+              "question": "Find records for Plutella xylostella with dsRNA.",
+              "goal": "Retrieve rows where target_pest is Plutella xylostella and rna_type is dsRNA.",
+              "depends_on": []
+            }
+          ],
+          "compiled_tool_calls": [
+            {
+              "id": "TI1",
+              "task_id": "T1",
+              "tool": "rows_by_filters",
+              "params": {
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value": "Plutella xylostella"
+                  },
+                  {
+                    "field_concept": "rna_type",
+                    "operator": "eq",
+                    "value": "dsRNA"
+                  }
+                ]
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "id": "smoke:V16-6-E-001:e1",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "rows_by_filters",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value": "Plutella xylostella",
+                    "value_origin": null,
+                    "value_from_evidence": null
+                  },
+                  {
+                    "field_concept": "rna_type",
+                    "operator": "eq",
+                    "value": "dsRNA",
+                    "value_origin": null,
+                    "value_from_evidence": null
+                  }
+                ],
+                "limit": 20,
+                "field_concepts": []
+              },
+              "summary": "rows_by_filters returned 20 evidence item(s).",
+              "facts": {
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_00001",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00032",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-40",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_VIGS_00078",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "vigs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00002",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01229",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00033",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-56",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00031",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00002",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00034",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-57",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00032",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00003",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00055",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-106",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "migs"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00045",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_SIGS_00164",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_HIGS_00340",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "higs"
+                  },
+                  {
+                    "id": "RP_ID: MIGS-102",
+                    "target_pest": "Plutella xylostella",
+                    "rna_type": "dsRNA",
+                    "source_table": "migs"
+                  }
+                ],
+                "row_count": 20
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "T1",
+                "tool_call_id": "TI1",
+                "source_evidence_ids": []
+              },
+              "reason_code": "",
+              "elapsed_ms": 19.53
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "T1",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-6-E-001:e1"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              }
+            ],
+            "uncovered_question_parts": []
+          },
+          "answer": {
+            "answer": "There are 20 records for Plutella xylostella with dsRNA. Example records include: RNAI_SIGS_00001 (source: sigs), RNAI_HIGS_00032 (source: higs), and RP_ID: MIGS-40 (source: migs).",
+            "claims": [
+              {
+                "claim": "There are 20 records for Plutella xylostella with dsRNA.",
+                "evidence_ids": [
+                  "smoke:V16-6-E-001:e1"
+                ]
+              },
+              {
+                "claim": "Example records include RNAI_SIGS_00001, RNAI_HIGS_00032, and RP_ID: MIGS-40.",
+                "evidence_ids": [
+                  "smoke:V16-6-E-001:e1"
+                ]
+              }
+            ],
+            "limitations": [],
+            "confidence": "high",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [],
+            "used_evidence_ids": [
+              "smoke:V16-6-E-001:e1"
+            ]
+          },
+          "bundle": null,
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "question": "Find records for Plutella xylostella with dsRNA.",
+                    "goal": "Retrieve rows where target_pest is Plutella xylostella and rna_type is dsRNA."
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        },
+                        {
+                          "field_concept": "rna_type",
+                          "operator": "eq",
+                          "value": "dsRNA"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "clarification": {}
+              },
+              "planner_output": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "question": "Find records for Plutella xylostella with dsRNA.",
+                    "goal": "Retrieve rows where target_pest is Plutella xylostella and rna_type is dsRNA.",
+                    "depends_on": []
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "rows_by_filters",
+                    "argument_intent": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        },
+                        {
+                          "field_concept": "rna_type",
+                          "operator": "eq",
+                          "value": "dsRNA"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false,
+                  "question": "",
+                  "reason_code": "",
+                  "options": []
+                }
+              },
+              "tool_intents": [
+                {
+                  "id": "TI1",
+                  "task_id": "T1",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella"
+                      },
+                      {
+                        "field_concept": "rna_type",
+                        "operator": "eq",
+                        "value": "dsRNA"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "compiled_tool_calls": [
+                {
+                  "id": "TI1",
+                  "task_id": "T1",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella"
+                      },
+                      {
+                        "field_concept": "rna_type",
+                        "operator": "eq",
+                        "value": "dsRNA"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "compiler_results": [
+                {
+                  "tool_intent_id": "TI1",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella"
+                        },
+                        {
+                          "field_concept": "rna_type",
+                          "operator": "eq",
+                          "value": "dsRNA"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                }
+              ],
+              "gate_results": [
+                {
+                  "tool_call_id": "TI1",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "rows_by_filters",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Plutella xylostella",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        },
+                        {
+                          "field_concept": "rna_type",
+                          "operator": "eq",
+                          "value": "dsRNA",
+                          "value_origin": null,
+                          "value_from_evidence": null
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concepts": []
+                    }
+                  }
+                }
+              ],
+              "evidence_ids": [
+                "smoke:V16-6-E-001:e1"
+              ],
+              "judge_raw": {
+                "synthetic": true,
+                "coverage_enabled": false
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "T1",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-6-E-001:e1"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "planner_ms": 8853.31,
+              "tool_ms": 19.57,
+              "judge_ms": 0.0,
+              "planner_input_chars": 797,
+              "judge_input_chars": 0,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [],
+              "tool_path_warnings": []
+            }
+          ],
+          "timings": {
+            "route_ms": 0.02,
+            "planner_ms": 8853.31,
+            "gate_ms": 17.92,
+            "tool_ms": 19.57,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 6061.97,
+            "total_ms": 26904.86,
+            "planner_input_chars": 797,
+            "judge_input_chars": 0,
+            "composer_input_chars": 1277,
+            "planner_input_est_tokens": 199,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 319,
+            "catalog_input_chars": 3860,
+            "evidence_input_chars": 807,
+            "session_input_chars": 212,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 26859.760000000002,
+            "llm_input_chars": 15199,
+            "llm_output_chars": 2839
+          },
+          "stop_reason": "answer_evidence_ready",
+          "session_state": {
+            "session_id": "smoke:V16-6-E-001",
+            "next_evidence_number": 2,
+            "last_question": "Show me records for Plutella xylostella with dsRNA.",
+            "tasks": [
+              {
+                "id": "T1",
+                "question": "Find records for Plutella xylostella with dsRNA.",
+                "goal": "Retrieve rows where target_pest is Plutella xylostella and rna_type is dsRNA.",
+                "depends_on": []
+              }
+            ],
+            "accepted_evidence_summaries": [
+              {
+                "id": "smoke:V16-6-E-001:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "rows_by_filters",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    },
+                    {
+                      "field_concept": "rna_type",
+                      "operator": "eq",
+                      "value": "dsRNA",
+                      "value_origin": null,
+                      "value_from_evidence": null
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concepts": []
+                },
+                "summary": "rows_by_filters returned 20 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_00001",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00032",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-40",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_VIGS_00078",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "vigs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00002",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01229",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00033",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-56",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00031",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00002",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00034",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-57",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00032",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00003",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00055",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-106",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "migs"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00045",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_SIGS_00164",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_HIGS_00340",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "higs"
+                    },
+                    {
+                      "id": "RP_ID: MIGS-102",
+                      "target_pest": "Plutella xylostella",
+                      "rna_type": "dsRNA",
+                      "source_table": "migs"
+                    }
+                  ],
+                  "row_count": 20
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "TI1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 19.53
+              }
+            ],
+            "answer_claims": [
+              {
+                "claim": "There are 20 records for Plutella xylostella with dsRNA.",
+                "evidence_ids": [
+                  "smoke:V16-6-E-001:e1"
+                ]
+              },
+              {
+                "claim": "Example records include RNAI_SIGS_00001, RNAI_HIGS_00032, and RP_ID: MIGS-40.",
+                "evidence_ids": [
+                  "smoke:V16-6-E-001:e1"
+                ]
+              }
+            ],
+            "canonical_values": [],
+            "ranked_values": [],
+            "reference_context": [],
+            "pending_clarification": {},
+            "pending_correction": {},
+            "pending_followups": []
+          },
+          "failure": null,
+          "correction": {
+            "needed": false,
+            "message": "",
+            "corrected_questions": [],
+            "issues": [],
+            "retryable": true
+          }
+        },
+        "accepted_evidence": [
+          "smoke:V16-6-E-001:e1"
+        ],
+        "rejected_evidence": [],
+        "reason_codes": [],
+        "round_trace": [
+          {
+            "round": 1,
+            "planner_raw": {
+              "tasks": [
+                {
+                  "id": "T1",
+                  "question": "Find records for Plutella xylostella with dsRNA.",
+                  "goal": "Retrieve rows where target_pest is Plutella xylostella and rna_type is dsRNA."
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "TI1",
+                  "task_id": "T1",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella"
+                      },
+                      {
+                        "field_concept": "rna_type",
+                        "operator": "eq",
+                        "value": "dsRNA"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "clarification": {}
+            },
+            "planner_output": {
+              "tasks": [
+                {
+                  "id": "T1",
+                  "question": "Find records for Plutella xylostella with dsRNA.",
+                  "goal": "Retrieve rows where target_pest is Plutella xylostella and rna_type is dsRNA.",
+                  "depends_on": []
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "TI1",
+                  "task_id": "T1",
+                  "tool": "rows_by_filters",
+                  "argument_intent": {
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella"
+                      },
+                      {
+                        "field_concept": "rna_type",
+                        "operator": "eq",
+                        "value": "dsRNA"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false,
+                "question": "",
+                "reason_code": "",
+                "options": []
+              }
+            },
+            "tool_intents": [
+              {
+                "id": "TI1",
+                "task_id": "T1",
+                "tool": "rows_by_filters",
+                "argument_intent": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella"
+                    },
+                    {
+                      "field_concept": "rna_type",
+                      "operator": "eq",
+                      "value": "dsRNA"
+                    }
+                  ]
+                }
+              }
+            ],
+            "compiled_tool_calls": [
+              {
+                "id": "TI1",
+                "task_id": "T1",
+                "tool": "rows_by_filters",
+                "params": {
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Plutella xylostella"
+                    },
+                    {
+                      "field_concept": "rna_type",
+                      "operator": "eq",
+                      "value": "dsRNA"
+                    }
+                  ]
+                }
+              }
+            ],
+            "compiler_results": [
+              {
+                "tool_intent_id": "TI1",
+                "allowed": true,
+                "tool_call": {
+                  "id": "TI1",
+                  "task_id": "T1",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella"
+                      },
+                      {
+                        "field_concept": "rna_type",
+                        "operator": "eq",
+                        "value": "dsRNA"
+                      }
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              }
+            ],
+            "gate_results": [
+              {
+                "tool_call_id": "TI1",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "TI1",
+                  "task_id": "T1",
+                  "tool": "rows_by_filters",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Plutella xylostella",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      },
+                      {
+                        "field_concept": "rna_type",
+                        "operator": "eq",
+                        "value": "dsRNA",
+                        "value_origin": null,
+                        "value_from_evidence": null
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concepts": []
+                  }
+                }
+              }
+            ],
+            "evidence_ids": [
+              "smoke:V16-6-E-001:e1"
+            ],
+            "judge_raw": {
+              "synthetic": true,
+              "coverage_enabled": false
+            },
+            "judge_output": {
+              "tasks": [
+                {
+                  "task_id": "T1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "smoke:V16-6-E-001:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "planner_ms": 8853.31,
+            "tool_ms": 19.57,
+            "judge_ms": 0.0,
+            "planner_input_chars": 797,
+            "judge_input_chars": 0,
+            "deferred_intents_count": 0,
+            "db_tool_soft_limit_warnings": [],
+            "tool_path_warnings": []
+          }
+        ],
+        "stage_timings": {
+          "route_ms": 0.02,
+          "planner_ms": 8853.31,
+          "gate_ms": 17.92,
+          "tool_ms": 19.57,
+          "judge_ms": 0.0,
+          "derive_ms": 0.0,
+          "composer_ms": 6061.97,
+          "total_ms": 26904.86,
+          "planner_input_chars": 797,
+          "judge_input_chars": 0,
+          "composer_input_chars": 1277,
+          "planner_input_est_tokens": 199,
+          "judge_input_est_tokens": 0,
+          "composer_input_est_tokens": 319,
+          "catalog_input_chars": 3860,
+          "evidence_input_chars": 807,
+          "session_input_chars": 212,
+          "llm_queue_wait_ms": 0.0,
+          "llm_provider_ms": 26859.760000000002,
+          "llm_input_chars": 15199,
+          "llm_output_chars": 2839
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-E-002",
+      "ok": true,
+      "elapsed_ms": 253089.96,
+      "actual": {
+        "checks": {
+          "terminal_allowed": true,
+          "citations_accepted": true,
+          "no_error_evidence_cited": true,
+          "planner_schema_hidden": true
+        },
+        "result": {
+          "request_id": "V16-6-E-002",
+          "question": "Find the studies that mention LC50 for Tuta absoluta.",
+          "terminal": "answer",
+          "tasks": [
+            {
+              "id": "task2",
+              "question": "Find studies that mention LC50 for Tuta absoluta.",
+              "goal": "Retrieve records where target_pest matches Tuta absoluta and text fields contain 'LC50'.",
+              "depends_on": []
+            }
+          ],
+          "compiled_tool_calls": [
+            {
+              "id": "intent1",
+              "task_id": "task2",
+              "tool": "entity_value_search",
+              "params": {
+                "field_concept": "target_pest",
+                "query": "Tuta absoluta"
+              }
+            },
+            {
+              "id": "intent2",
+              "task_id": "task2",
+              "tool": "text_field_search",
+              "params": {
+                "field_concept": "dosage",
+                "query": "LC50",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-6-E-002:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    },
+                    "value_origin": "smoke:V16-6-E-002:e1"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "intent3",
+              "task_id": "task2",
+              "tool": "text_field_search",
+              "params": {
+                "field_concept": "phenotypic_result",
+                "query": "LC50",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-6-E-002:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    },
+                    "value_origin": "smoke:V16-6-E-002:e1"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "intent4",
+              "task_id": "task2",
+              "tool": "text_field_search",
+              "params": {
+                "field_concept": "notes",
+                "query": "LC50",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-6-E-002:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    },
+                    "value_origin": "smoke:V16-6-E-002:e1"
+                  }
+                ]
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "id": "smoke:V16-6-E-002:e1",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "binding_evidence",
+              "status": "ok",
+              "tool": "entity_value_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [],
+                "limit": 20,
+                "field_concept": "target_pest",
+                "query": "Tuta absoluta"
+              },
+              "summary": "entity_value_search returned 2 evidence item(s).",
+              "facts": {
+                "field_concept": "target_pest",
+                "query": "Tuta absoluta",
+                "candidates": [
+                  {
+                    "value": "Tuta absoluta",
+                    "confidence": 1.0,
+                    "source": "database_distinct_value+entity_index",
+                    "matched_alias": "Tuta absoluta",
+                    "field_concept": "target_pest",
+                    "count": 60
+                  },
+                  {
+                    "value": "Plautia stali",
+                    "confidence": 0.4577,
+                    "source": "entity_index",
+                    "matched_alias": "Plautia stali",
+                    "field_concept": "target_pest",
+                    "count": 0
+                  }
+                ]
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "task2",
+                "tool_call_id": "intent1",
+                "source_evidence_ids": []
+              },
+              "reason_code": "",
+              "elapsed_ms": 854.64
+            },
+            {
+              "id": "smoke:V16-6-E-002:e2",
+              "round": 1,
+              "kind": "empty_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "empty",
+              "tool": "text_field_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value": "Tuta absoluta",
+                    "value_origin": "smoke:V16-6-E-002:e1",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-6-E-002:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    }
+                  }
+                ],
+                "limit": 20,
+                "field_concept": "dosage",
+                "query": "LC50"
+              },
+              "summary": "text_field_search returned 0 evidence item(s).",
+              "facts": {
+                "rows": [],
+                "row_count": 0,
+                "tool_path_warning": "effect_numeric_may_fit_better",
+                "tool_path_hint": "use effect_numeric_extract for RNAi effect metrics/text"
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "migs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "task2",
+                "tool_call_id": "intent2",
+                "source_evidence_ids": [
+                  "smoke:V16-6-E-002:e1"
+                ]
+              },
+              "reason_code": "",
+              "elapsed_ms": 33.7
+            },
+            {
+              "id": "smoke:V16-6-E-002:e3",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "text_field_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value": "Tuta absoluta",
+                    "value_origin": "smoke:V16-6-E-002:e1",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-6-E-002:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    }
+                  }
+                ],
+                "limit": 20,
+                "field_concept": "phenotypic_result",
+                "query": "LC50"
+              },
+              "summary": "text_field_search returned 2 evidence item(s).",
+              "facts": {
+                "rows": [
+                  {
+                    "id": "RNAI_SIGS_01023",
+                    "target_pest": "Tuta absoluta",
+                    "target_gene": "CYP9A306",
+                    "gene_type": "Metabolism",
+                    "gene_function": "CYP9A306 plays a specific role in enhancing detoxification",
+                    "rna_type": "dsRNA",
+                    "dosage": "500 ng/mL",
+                    "duration": "120 hours",
+                    "knockdown_efficiency": "Medium",
+                    "relative_mrna_level": "reduced by 57%",
+                    "phenotype": "Lethality",
+                    "rnai_efficiency_on_phenotype": "Medium",
+                    "phenotypic_result": "Mortality of 76.6% in dsCYP9A306/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                    "reference": "Corrigendum: Nanocarrier-mediated RNAi of CYP9E2 and CYB5R enhance susceptibility of invasive tomato pest, Tuta absoluta to cyantraniliprole",
+                    "matched_text": "Mortality of 76.6% in dsCYP9A306/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                    "matched_field": "phenotypic_result",
+                    "source_table": "sigs"
+                  },
+                  {
+                    "id": "RNAI_SIGS_01024",
+                    "target_pest": "Tuta absoluta",
+                    "target_gene": "CYB5R",
+                    "gene_type": "Metabolism",
+                    "gene_function": "CYB5R is crucial for electron transfer",
+                    "rna_type": "dsRNA",
+                    "dosage": "500 ng/mL",
+                    "duration": "120 hours",
+                    "knockdown_efficiency": "Medium",
+                    "relative_mrna_level": "reduced by 59%",
+                    "phenotype": "Lethality",
+                    "rnai_efficiency_on_phenotype": "Medium",
+                    "phenotypic_result": "Mortality of 73.3% in dsCYB5R/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                    "reference": "Corrigendum: Nanocarrier-mediated RNAi of CYP9E2 and CYB5R enhance susceptibility of invasive tomato pest, Tuta absoluta to cyantraniliprole",
+                    "matched_text": "Mortality of 73.3% in dsCYB5R/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                    "matched_field": "phenotypic_result",
+                    "source_table": "sigs"
+                  }
+                ],
+                "row_count": 2,
+                "tool_path_warning": "effect_numeric_may_fit_better",
+                "tool_path_hint": "use effect_numeric_extract for RNAi effect metrics/text"
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "task2",
+                "tool_call_id": "intent3",
+                "source_evidence_ids": [
+                  "smoke:V16-6-E-002:e1"
+                ]
+              },
+              "reason_code": "",
+              "elapsed_ms": 158.84
+            },
+            {
+              "id": "smoke:V16-6-E-002:e4",
+              "round": 1,
+              "kind": "content_evidence",
+              "evidence_role": "answer_evidence",
+              "status": "ok",
+              "tool": "text_field_search",
+              "source_params": {
+                "table_group": "all_rnai_tables",
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value": "Tuta absoluta",
+                    "value_origin": "smoke:V16-6-E-002:e1",
+                    "value_from_evidence": {
+                      "evidence_id": "smoke:V16-6-E-002:e1",
+                      "path": "candidates.0.value",
+                      "limit": 10
+                    }
+                  }
+                ],
+                "limit": 20,
+                "field_concept": "notes",
+                "query": "LC50"
+              },
+              "summary": "text_field_search returned 2 evidence item(s).",
+              "facts": {
+                "rows": [
+                  {
+                    "id": "RNAI_OTHERS_00037",
+                    "target_pest": "Tuta absoluta",
+                    "target_gene": "v-ATPase",
+                    "gene_type": "Transporter",
+                    "gene_function": "vATPase functions as an ATP hydrolysis-mediated proton pump that drives acidification of Golgi bodies, lysosomes/vacuoles, and other intracellular organelles.",
+                    "rna_type": "dsRNA",
+                    "dosage": "10, 20, 30, 40, 50 μg/cm² leaf",
+                    "duration": "5 days",
+                    "knockdown_efficiency": "Medium",
+                    "relative_mrna_level": "Downregulated by ~2.6 fold(50μg/cm², 72h).",
+                    "phenotype": "Lethality",
+                    "rnai_efficiency_on_phenotype": "Medium",
+                    "phenotypic_result": "Mortality increased with concentration and time: at 50 μg/cm², mortality was highest at 72 h.",
+                    "reference": "RNA interference suppression of the receptor tyrosine kinase Torso gene impaired pupation and adult emergence in Leptinotarsa decemlineata",
+                    "matched_text": null,
+                    "matched_field": "notes",
+                    "source_table": "others"
+                  },
+                  {
+                    "id": "RNAI_OTHERS_00038",
+                    "target_pest": "Tuta absoluta",
+                    "target_gene": "JHBP",
+                    "gene_type": "Metamorphosis",
+                    "gene_function": "Juvenile Hormone (JH) is essential for regulating the maturation, reproduction, and development of insects. It is transported into the target cells via JH binding protein (JHBP).",
+                    "rna_type": "dsRNA",
+                    "dosage": "10, 20, 30, 40, 50 μg/cm² leaf",
+                    "duration": "5 days",
+                    "knockdown_efficiency": "Medium",
+                    "relative_mrna_level": "Downregulated by ~3.1 fold(50μg/cm², 72h).",
+                    "phenotype": "Lethality",
+                    "rnai_efficiency_on_phenotype": "Medium",
+                    "phenotypic_result": "Mortality increased with concentration and time: at 50 μg/cm², mortality was highest at 72 h.",
+                    "reference": "RNA interference suppression of the receptor tyrosine kinase Torso gene impaired pupation and adult emergence in Leptinotarsa decemlineata",
+                    "matched_text": null,
+                    "matched_field": "notes",
+                    "source_table": "others"
+                  }
+                ],
+                "row_count": 2,
+                "tool_path_warning": "effect_numeric_may_fit_better",
+                "tool_path_hint": "use effect_numeric_extract for RNAi effect metrics/text"
+              },
+              "coverage": {
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              },
+              "lineage": {
+                "task_id": "task2",
+                "tool_call_id": "intent4",
+                "source_evidence_ids": [
+                  "smoke:V16-6-E-002:e1"
+                ]
+              },
+              "reason_code": "",
+              "elapsed_ms": 62.28
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "task2",
+                "enough": true,
+                "accepted_evidence_ids": [
+                  "smoke:V16-6-E-002:e2",
+                  "smoke:V16-6-E-002:e3",
+                  "smoke:V16-6-E-002:e4"
+                ],
+                "rejected_evidence": [],
+                "missing_question_parts": []
+              }
+            ],
+            "uncovered_question_parts": []
+          },
+          "answer": {
+            "answer": "Two studies mention LC50 for Tuta absoluta: study RNAI_SIGS_01023 (target gene CYP9A306) and RNAI_SIGS_01024 (target gene CYB5R), both in the context of exposure to LC50 of cyantraniliprole.",
+            "claims": [
+              {
+                "claim": "Study RNAI_SIGS_01023 and RNAI_SIGS_01024 mention LC50 for Tuta absoluta in their phenotypic results.",
+                "evidence_ids": [
+                  "smoke:V16-6-E-002:e3"
+                ]
+              }
+            ],
+            "limitations": [
+              "Two additional records (RNAI_OTHERS_00037 and RNAI_OTHERS_00038) were returned but did not contain LC50 in the matched text."
+            ],
+            "confidence": "high",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [],
+            "used_evidence_ids": [
+              "smoke:V16-6-E-002:e3"
+            ]
+          },
+          "bundle": null,
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [
+                  {
+                    "id": "task1",
+                    "question": "What is the canonical value for Tuta absoluta as a target pest?",
+                    "goal": "Retrieve canonical identifier for Tuta absoluta to use in subsequent queries."
+                  },
+                  {
+                    "id": "task2",
+                    "question": "Find studies that mention LC50 for Tuta absoluta.",
+                    "goal": "Retrieve records where target_pest matches Tuta absoluta and text fields contain 'LC50'.",
+                    "depends_on": [
+                      "task1"
+                    ]
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "intent1",
+                    "task_id": "task1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Tuta absoluta"
+                    }
+                  },
+                  {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "argument_intent": {
+                      "field_concept": "dosage",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent3",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "argument_intent": {
+                      "field_concept": "phenotypic_result",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent4",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "argument_intent": {
+                      "field_concept": "notes",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "planner_output": {
+                "tasks": [
+                  {
+                    "id": "task2",
+                    "question": "Find studies that mention LC50 for Tuta absoluta.",
+                    "goal": "Retrieve records where target_pest matches Tuta absoluta and text fields contain 'LC50'.",
+                    "depends_on": []
+                  }
+                ],
+                "tool_intents": [
+                  {
+                    "id": "intent1",
+                    "task_id": "task2",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "Tuta absoluta"
+                    }
+                  },
+                  {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "argument_intent": {
+                      "field_concept": "dosage",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent3",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "argument_intent": {
+                      "field_concept": "phenotypic_result",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "intent4",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "argument_intent": {
+                      "field_concept": "notes",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "clarification": {
+                  "needed": false,
+                  "question": "",
+                  "reason_code": "",
+                  "options": []
+                }
+              },
+              "tool_intents": [
+                {
+                  "id": "intent1",
+                  "task_id": "task2",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Tuta absoluta"
+                  }
+                },
+                {
+                  "id": "intent2",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "dosage",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent3",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "phenotypic_result",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent4",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "notes",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "compiled_tool_calls": [
+                {
+                  "id": "intent1",
+                  "task_id": "task2",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "field_concept": "target_pest",
+                    "query": "Tuta absoluta"
+                  }
+                },
+                {
+                  "id": "intent2",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "field_concept": "dosage",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-6-E-002:e1"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent3",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "field_concept": "phenotypic_result",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-6-E-002:e1"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent4",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "field_concept": "notes",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-6-E-002:e1"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "compiler_results": [
+                {
+                  "tool_intent_id": "intent1",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "intent1",
+                    "task_id": "task2",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "Tuta absoluta"
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                },
+                {
+                  "tool_intent_id": "intent2",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "params": {
+                      "field_concept": "dosage",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-6-E-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-6-E-002:e1"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                },
+                {
+                  "tool_intent_id": "intent3",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "intent3",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "params": {
+                      "field_concept": "phenotypic_result",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-6-E-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-6-E-002:e1"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                },
+                {
+                  "tool_intent_id": "intent4",
+                  "allowed": true,
+                  "tool_call": {
+                    "id": "intent4",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "params": {
+                      "field_concept": "notes",
+                      "query": "LC50",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-6-E-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "smoke:V16-6-E-002:e1"
+                        }
+                      ]
+                    }
+                  },
+                  "reason_code": "",
+                  "offending_path": "",
+                  "diagnostics": {}
+                }
+              ],
+              "gate_results": [
+                {
+                  "tool_call_id": "intent1",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "intent1",
+                    "task_id": "task2",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "Tuta absoluta"
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "intent2",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "intent2",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-6-E-002:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-6-E-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concept": "dosage",
+                      "query": "LC50"
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "intent3",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "intent3",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-6-E-002:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-6-E-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concept": "phenotypic_result",
+                      "query": "LC50"
+                    }
+                  }
+                },
+                {
+                  "tool_call_id": "intent4",
+                  "allowed": true,
+                  "reason_code": null,
+                  "offending_path": "",
+                  "normalized_call": {
+                    "id": "intent4",
+                    "task_id": "task2",
+                    "tool": "text_field_search",
+                    "params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": null,
+                          "value_origin": "smoke:V16-6-E-002:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "smoke:V16-6-E-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concept": "notes",
+                      "query": "LC50"
+                    }
+                  }
+                }
+              ],
+              "evidence_ids": [
+                "smoke:V16-6-E-002:e1",
+                "smoke:V16-6-E-002:e2",
+                "smoke:V16-6-E-002:e3",
+                "smoke:V16-6-E-002:e4"
+              ],
+              "judge_raw": {
+                "synthetic": true,
+                "coverage_enabled": false
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "task2",
+                    "enough": true,
+                    "accepted_evidence_ids": [
+                      "smoke:V16-6-E-002:e2",
+                      "smoke:V16-6-E-002:e3",
+                      "smoke:V16-6-E-002:e4"
+                    ],
+                    "rejected_evidence": [],
+                    "missing_question_parts": []
+                  }
+                ],
+                "uncovered_question_parts": []
+              },
+              "planner_ms": 31618.38,
+              "tool_ms": 1109.9699999999998,
+              "judge_ms": 0.0,
+              "planner_input_chars": 793,
+              "judge_input_chars": 0,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [
+                {
+                  "task_id": "task2",
+                  "tool_call_id": "intent4",
+                  "tool": "text_field_search",
+                  "count_before": 2
+                }
+              ],
+              "tool_path_warnings": [
+                {
+                  "tool_intent_id": "intent2",
+                  "tool": "text_field_search",
+                  "warning": "effect_numeric_may_fit_better",
+                  "hint": "use effect_numeric_extract for RNAi effect metrics/text"
+                },
+                {
+                  "tool_intent_id": "intent3",
+                  "tool": "text_field_search",
+                  "warning": "effect_numeric_may_fit_better",
+                  "hint": "use effect_numeric_extract for RNAi effect metrics/text"
+                },
+                {
+                  "tool_intent_id": "intent4",
+                  "tool": "text_field_search",
+                  "warning": "effect_numeric_may_fit_better",
+                  "hint": "use effect_numeric_extract for RNAi effect metrics/text"
+                }
+              ]
+            }
+          ],
+          "timings": {
+            "route_ms": 0.03,
+            "planner_ms": 31618.38,
+            "gate_ms": 1317.6,
+            "tool_ms": 1109.9699999999998,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 215907.75,
+            "total_ms": 253024.36,
+            "planner_input_chars": 793,
+            "judge_input_chars": 0,
+            "composer_input_chars": 2400,
+            "planner_input_est_tokens": 198,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 600,
+            "catalog_input_chars": 3860,
+            "evidence_input_chars": 1862,
+            "session_input_chars": 212,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 247510.8,
+            "llm_input_chars": 15136,
+            "llm_output_chars": 2885
+          },
+          "stop_reason": "answer_evidence_ready",
+          "session_state": {
+            "session_id": "smoke:V16-6-E-002",
+            "next_evidence_number": 5,
+            "last_question": "Find the studies that mention LC50 for Tuta absoluta.",
+            "tasks": [
+              {
+                "id": "task2",
+                "question": "Find studies that mention LC50 for Tuta absoluta.",
+                "goal": "Retrieve records where target_pest matches Tuta absoluta and text fields contain 'LC50'.",
+                "depends_on": []
+              }
+            ],
+            "accepted_evidence_summaries": [
+              {
+                "id": "smoke:V16-6-E-002:e2",
+                "round": 1,
+                "kind": "empty_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "empty",
+                "tool": "text_field_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Tuta absoluta",
+                      "value_origin": "smoke:V16-6-E-002:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-6-E-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concept": "dosage",
+                  "query": "LC50"
+                },
+                "summary": "text_field_search returned 0 evidence item(s).",
+                "facts": {
+                  "rows": [],
+                  "row_count": 0,
+                  "tool_path_warning": "effect_numeric_may_fit_better",
+                  "tool_path_hint": "use effect_numeric_extract for RNAi effect metrics/text"
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "migs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task2",
+                  "tool_call_id": "intent2",
+                  "source_evidence_ids": [
+                    "smoke:V16-6-E-002:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 33.7
+              },
+              {
+                "id": "smoke:V16-6-E-002:e3",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "text_field_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Tuta absoluta",
+                      "value_origin": "smoke:V16-6-E-002:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-6-E-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concept": "phenotypic_result",
+                  "query": "LC50"
+                },
+                "summary": "text_field_search returned 2 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_SIGS_01023",
+                      "target_pest": "Tuta absoluta",
+                      "target_gene": "CYP9A306",
+                      "gene_type": "Metabolism",
+                      "gene_function": "CYP9A306 plays a specific role in enhancing detoxification",
+                      "rna_type": "dsRNA",
+                      "dosage": "500 ng/mL",
+                      "duration": "120 hours",
+                      "knockdown_efficiency": "Medium",
+                      "relative_mrna_level": "reduced by 57%",
+                      "phenotype": "Lethality",
+                      "rnai_efficiency_on_phenotype": "Medium",
+                      "phenotypic_result": "Mortality of 76.6% in dsCYP9A306/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                      "reference": "Corrigendum: Nanocarrier-mediated RNAi of CYP9E2 and CYB5R enhance susceptibility of invasive tomato pest, Tuta absoluta to cyantraniliprole",
+                      "matched_text": "Mortality of 76.6% in dsCYP9A306/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                      "matched_field": "phenotypic_result",
+                      "source_table": "sigs"
+                    },
+                    {
+                      "id": "RNAI_SIGS_01024",
+                      "target_pest": "Tuta absoluta",
+                      "target_gene": "CYB5R",
+                      "gene_type": "Metabolism",
+                      "gene_function": "CYB5R is crucial for electron transfer",
+                      "rna_type": "dsRNA",
+                      "dosage": "500 ng/mL",
+                      "duration": "120 hours",
+                      "knockdown_efficiency": "Medium",
+                      "relative_mrna_level": "reduced by 59%",
+                      "phenotype": "Lethality",
+                      "rnai_efficiency_on_phenotype": "Medium",
+                      "phenotypic_result": "Mortality of 73.3% in dsCYB5R/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                      "reference": "Corrigendum: Nanocarrier-mediated RNAi of CYP9E2 and CYB5R enhance susceptibility of invasive tomato pest, Tuta absoluta to cyantraniliprole",
+                      "matched_text": "Mortality of 73.3% in dsCYB5R/SPc treated T. absoluta after exposure to LC50 of cyantraniliprole (Figure 4d)",
+                      "matched_field": "phenotypic_result",
+                      "source_table": "sigs"
+                    }
+                  ],
+                  "row_count": 2,
+                  "tool_path_warning": "effect_numeric_may_fit_better",
+                  "tool_path_hint": "use effect_numeric_extract for RNAi effect metrics/text"
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task2",
+                  "tool_call_id": "intent3",
+                  "source_evidence_ids": [
+                    "smoke:V16-6-E-002:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 158.84
+              },
+              {
+                "id": "smoke:V16-6-E-002:e4",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "text_field_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Tuta absoluta",
+                      "value_origin": "smoke:V16-6-E-002:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-6-E-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concept": "notes",
+                  "query": "LC50"
+                },
+                "summary": "text_field_search returned 2 evidence item(s).",
+                "facts": {
+                  "rows": [
+                    {
+                      "id": "RNAI_OTHERS_00037",
+                      "target_pest": "Tuta absoluta",
+                      "target_gene": "v-ATPase",
+                      "gene_type": "Transporter",
+                      "gene_function": "vATPase functions as an ATP hydrolysis-mediated proton pump that drives acidification of Golgi bodies, lysosomes/vacuoles, and other intracellular organelles.",
+                      "rna_type": "dsRNA",
+                      "dosage": "10, 20, 30, 40, 50 μg/cm² leaf",
+                      "duration": "5 days",
+                      "knockdown_efficiency": "Medium",
+                      "relative_mrna_level": "Downregulated by ~2.6 fold(50μg/cm², 72h).",
+                      "phenotype": "Lethality",
+                      "rnai_efficiency_on_phenotype": "Medium",
+                      "phenotypic_result": "Mortality increased with concentration and time: at 50 μg/cm², mortality was highest at 72 h.",
+                      "reference": "RNA interference suppression of the receptor tyrosine kinase Torso gene impaired pupation and adult emergence in Leptinotarsa decemlineata",
+                      "matched_text": null,
+                      "matched_field": "notes",
+                      "source_table": "others"
+                    },
+                    {
+                      "id": "RNAI_OTHERS_00038",
+                      "target_pest": "Tuta absoluta",
+                      "target_gene": "JHBP",
+                      "gene_type": "Metamorphosis",
+                      "gene_function": "Juvenile Hormone (JH) is essential for regulating the maturation, reproduction, and development of insects. It is transported into the target cells via JH binding protein (JHBP).",
+                      "rna_type": "dsRNA",
+                      "dosage": "10, 20, 30, 40, 50 μg/cm² leaf",
+                      "duration": "5 days",
+                      "knockdown_efficiency": "Medium",
+                      "relative_mrna_level": "Downregulated by ~3.1 fold(50μg/cm², 72h).",
+                      "phenotype": "Lethality",
+                      "rnai_efficiency_on_phenotype": "Medium",
+                      "phenotypic_result": "Mortality increased with concentration and time: at 50 μg/cm², mortality was highest at 72 h.",
+                      "reference": "RNA interference suppression of the receptor tyrosine kinase Torso gene impaired pupation and adult emergence in Leptinotarsa decemlineata",
+                      "matched_text": null,
+                      "matched_field": "notes",
+                      "source_table": "others"
+                    }
+                  ],
+                  "row_count": 2,
+                  "tool_path_warning": "effect_numeric_may_fit_better",
+                  "tool_path_hint": "use effect_numeric_extract for RNAi effect metrics/text"
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task2",
+                  "tool_call_id": "intent4",
+                  "source_evidence_ids": [
+                    "smoke:V16-6-E-002:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 62.28
+              }
+            ],
+            "answer_claims": [
+              {
+                "claim": "Study RNAI_SIGS_01023 and RNAI_SIGS_01024 mention LC50 for Tuta absoluta in their phenotypic results.",
+                "evidence_ids": [
+                  "smoke:V16-6-E-002:e3"
+                ]
+              }
+            ],
+            "canonical_values": [],
+            "ranked_values": [],
+            "reference_context": [],
+            "pending_clarification": {},
+            "pending_correction": {},
+            "pending_followups": []
+          },
+          "failure": null,
+          "correction": {
+            "needed": false,
+            "message": "",
+            "corrected_questions": [],
+            "issues": [],
+            "retryable": true
+          }
+        },
+        "accepted_evidence": [
+          "smoke:V16-6-E-002:e2",
+          "smoke:V16-6-E-002:e3",
+          "smoke:V16-6-E-002:e4"
+        ],
+        "rejected_evidence": [],
+        "reason_codes": [],
+        "round_trace": [
+          {
+            "round": 1,
+            "planner_raw": {
+              "tasks": [
+                {
+                  "id": "task1",
+                  "question": "What is the canonical value for Tuta absoluta as a target pest?",
+                  "goal": "Retrieve canonical identifier for Tuta absoluta to use in subsequent queries."
+                },
+                {
+                  "id": "task2",
+                  "question": "Find studies that mention LC50 for Tuta absoluta.",
+                  "goal": "Retrieve records where target_pest matches Tuta absoluta and text fields contain 'LC50'.",
+                  "depends_on": [
+                    "task1"
+                  ]
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "intent1",
+                  "task_id": "task1",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Tuta absoluta"
+                  }
+                },
+                {
+                  "id": "intent2",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "dosage",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent3",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "phenotypic_result",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent4",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "notes",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "planner_output": {
+              "tasks": [
+                {
+                  "id": "task2",
+                  "question": "Find studies that mention LC50 for Tuta absoluta.",
+                  "goal": "Retrieve records where target_pest matches Tuta absoluta and text fields contain 'LC50'.",
+                  "depends_on": []
+                }
+              ],
+              "tool_intents": [
+                {
+                  "id": "intent1",
+                  "task_id": "task2",
+                  "tool": "entity_value_search",
+                  "argument_intent": {
+                    "field_concept": "target_pest",
+                    "query": "Tuta absoluta"
+                  }
+                },
+                {
+                  "id": "intent2",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "dosage",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent3",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "phenotypic_result",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "intent4",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "argument_intent": {
+                    "field_concept": "notes",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "tool_intent_id": "intent1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "clarification": {
+                "needed": false,
+                "question": "",
+                "reason_code": "",
+                "options": []
+              }
+            },
+            "tool_intents": [
+              {
+                "id": "intent1",
+                "task_id": "task2",
+                "tool": "entity_value_search",
+                "argument_intent": {
+                  "field_concept": "target_pest",
+                  "query": "Tuta absoluta"
+                }
+              },
+              {
+                "id": "intent2",
+                "task_id": "task2",
+                "tool": "text_field_search",
+                "argument_intent": {
+                  "field_concept": "dosage",
+                  "query": "LC50",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from": {
+                        "tool_intent_id": "intent1",
+                        "output": "canonical_value"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "intent3",
+                "task_id": "task2",
+                "tool": "text_field_search",
+                "argument_intent": {
+                  "field_concept": "phenotypic_result",
+                  "query": "LC50",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from": {
+                        "tool_intent_id": "intent1",
+                        "output": "canonical_value"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "intent4",
+                "task_id": "task2",
+                "tool": "text_field_search",
+                "argument_intent": {
+                  "field_concept": "notes",
+                  "query": "LC50",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from": {
+                        "tool_intent_id": "intent1",
+                        "output": "canonical_value"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "compiled_tool_calls": [
+              {
+                "id": "intent1",
+                "task_id": "task2",
+                "tool": "entity_value_search",
+                "params": {
+                  "field_concept": "target_pest",
+                  "query": "Tuta absoluta"
+                }
+              },
+              {
+                "id": "intent2",
+                "task_id": "task2",
+                "tool": "text_field_search",
+                "params": {
+                  "field_concept": "dosage",
+                  "query": "LC50",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-6-E-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-6-E-002:e1"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "intent3",
+                "task_id": "task2",
+                "tool": "text_field_search",
+                "params": {
+                  "field_concept": "phenotypic_result",
+                  "query": "LC50",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-6-E-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-6-E-002:e1"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "intent4",
+                "task_id": "task2",
+                "tool": "text_field_search",
+                "params": {
+                  "field_concept": "notes",
+                  "query": "LC50",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "smoke:V16-6-E-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "smoke:V16-6-E-002:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "compiler_results": [
+              {
+                "tool_intent_id": "intent1",
+                "allowed": true,
+                "tool_call": {
+                  "id": "intent1",
+                  "task_id": "task2",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "field_concept": "target_pest",
+                    "query": "Tuta absoluta"
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              },
+              {
+                "tool_intent_id": "intent2",
+                "allowed": true,
+                "tool_call": {
+                  "id": "intent2",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "field_concept": "dosage",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-6-E-002:e1"
+                      }
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              },
+              {
+                "tool_intent_id": "intent3",
+                "allowed": true,
+                "tool_call": {
+                  "id": "intent3",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "field_concept": "phenotypic_result",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-6-E-002:e1"
+                      }
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              },
+              {
+                "tool_intent_id": "intent4",
+                "allowed": true,
+                "tool_call": {
+                  "id": "intent4",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "field_concept": "notes",
+                    "query": "LC50",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        },
+                        "value_origin": "smoke:V16-6-E-002:e1"
+                      }
+                    ]
+                  }
+                },
+                "reason_code": "",
+                "offending_path": "",
+                "diagnostics": {}
+              }
+            ],
+            "gate_results": [
+              {
+                "tool_call_id": "intent1",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "intent1",
+                  "task_id": "task2",
+                  "tool": "entity_value_search",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 20,
+                    "field_concept": "target_pest",
+                    "query": "Tuta absoluta"
+                  }
+                }
+              },
+              {
+                "tool_call_id": "intent2",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "intent2",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": null,
+                        "value_origin": "smoke:V16-6-E-002:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concept": "dosage",
+                    "query": "LC50"
+                  }
+                }
+              },
+              {
+                "tool_call_id": "intent3",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "intent3",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": null,
+                        "value_origin": "smoke:V16-6-E-002:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concept": "phenotypic_result",
+                    "query": "LC50"
+                  }
+                }
+              },
+              {
+                "tool_call_id": "intent4",
+                "allowed": true,
+                "reason_code": null,
+                "offending_path": "",
+                "normalized_call": {
+                  "id": "intent4",
+                  "task_id": "task2",
+                  "tool": "text_field_search",
+                  "params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": null,
+                        "value_origin": "smoke:V16-6-E-002:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "smoke:V16-6-E-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concept": "notes",
+                    "query": "LC50"
+                  }
+                }
+              }
+            ],
+            "evidence_ids": [
+              "smoke:V16-6-E-002:e1",
+              "smoke:V16-6-E-002:e2",
+              "smoke:V16-6-E-002:e3",
+              "smoke:V16-6-E-002:e4"
+            ],
+            "judge_raw": {
+              "synthetic": true,
+              "coverage_enabled": false
+            },
+            "judge_output": {
+              "tasks": [
+                {
+                  "task_id": "task2",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "smoke:V16-6-E-002:e2",
+                    "smoke:V16-6-E-002:e3",
+                    "smoke:V16-6-E-002:e4"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "planner_ms": 31618.38,
+            "tool_ms": 1109.9699999999998,
+            "judge_ms": 0.0,
+            "planner_input_chars": 793,
+            "judge_input_chars": 0,
+            "deferred_intents_count": 0,
+            "db_tool_soft_limit_warnings": [
+              {
+                "task_id": "task2",
+                "tool_call_id": "intent4",
+                "tool": "text_field_search",
+                "count_before": 2
+              }
+            ],
+            "tool_path_warnings": [
+              {
+                "tool_intent_id": "intent2",
+                "tool": "text_field_search",
+                "warning": "effect_numeric_may_fit_better",
+                "hint": "use effect_numeric_extract for RNAi effect metrics/text"
+              },
+              {
+                "tool_intent_id": "intent3",
+                "tool": "text_field_search",
+                "warning": "effect_numeric_may_fit_better",
+                "hint": "use effect_numeric_extract for RNAi effect metrics/text"
+              },
+              {
+                "tool_intent_id": "intent4",
+                "tool": "text_field_search",
+                "warning": "effect_numeric_may_fit_better",
+                "hint": "use effect_numeric_extract for RNAi effect metrics/text"
+              }
+            ]
+          }
+        ],
+        "stage_timings": {
+          "route_ms": 0.03,
+          "planner_ms": 31618.38,
+          "gate_ms": 1317.6,
+          "tool_ms": 1109.9699999999998,
+          "judge_ms": 0.0,
+          "derive_ms": 0.01,
+          "composer_ms": 215907.75,
+          "total_ms": 253024.36,
+          "planner_input_chars": 793,
+          "judge_input_chars": 0,
+          "composer_input_chars": 2400,
+          "planner_input_est_tokens": 198,
+          "judge_input_est_tokens": 0,
+          "composer_input_est_tokens": 600,
+          "catalog_input_chars": 3860,
+          "evidence_input_chars": 1862,
+          "session_input_chars": 212,
+          "llm_queue_wait_ms": 0.01,
+          "llm_provider_ms": 247510.8,
+          "llm_input_chars": 15136,
+          "llm_output_chars": 2885
+        }
+      }
+    },
+    {
+      "case_id": "V16-6-E-003",
+      "ok": false,
+      "elapsed_ms": 227633.8,
+      "actual": {
+        "elapsed_ms": 227633.79
+      }
+    },
+    {
+      "case_id": "V16-6-E-004",
+      "ok": false,
+      "elapsed_ms": 2906110.29,
+      "actual": {
+        "elapsed_ms": 2906110.25
+      }
+    },
+    {
+      "case_id": "V16-6-M-001",
+      "ok": false,
+      "elapsed_ms": 2906106.55,
+      "actual": {
+        "elapsed_ms": 2906106.51
+      }
+    },
+    {
+      "case_id": "V16-6-M-002",
+      "ok": false,
+      "elapsed_ms": 6804.34,
+      "actual": {
+        "elapsed_ms": 6804.33
+      }
+    },
+    {
+      "case_id": "V16-6-M-003",
+      "ok": false,
+      "elapsed_ms": 6257.52,
+      "actual": {
+        "elapsed_ms": 6257.51
+      }
+    }
+  ],
+  "passed": 5,
+  "failed": 5
+}

@@ -1,6 +1,6 @@
 <template>
   <router-view v-slot="{ Component, route }">
-    <RoutePerfFrame :key="`shell:${route.fullPath}`" scope="shell">
+    <RoutePerfFrame scope="shell">
       <component :is="Component" />
     </RoutePerfFrame>
   </router-view>

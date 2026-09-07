@@ -1,0 +1,383 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-launch-semantic",
+  "effective_benchmark_version": "ai-reader-benchmark-v4-r1",
+  "paper_index": 8,
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/random_tests/20260728_paper_08/runs/single_pass/paper_08.json",
+  "prediction_file_sha256": "c2762c0aaf2a163727cc16db9570aa5fba7f9231efe99407641a7c04f71832d5",
+  "gold_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/random_tests/20260728_paper_08/gold/paper_08.json",
+  "gold_file_sha256": "0267654876269a326c1f1b7bb1f0c643419b75fc19f6670f06a5aaaae174116b",
+  "freeze_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/random_tests/20260728_paper_08/FREEZE.json",
+  "freeze_manifest_sha256": "9057c0c0a1e68002fcc13988c106fa66c830bc767c748444e7ff44400b3648b3",
+  "standard_revision_manifest_path": "docs/paper_evaluation/ai_reader_deepseek_v4/benchmark_v4/revisions/20260728-r1.json",
+  "standard_revision_manifest_sha256": "562e993b808c988e76f99ac0094f249d57b3661b5b857637998a86bca383c5b6",
+  "model_rerun": true,
+  "independent_gpt_judgment": false,
+  "judgment_method": "deterministic V4 original-paper audit after pre-run Gold freeze; unique semantic facts deduplicated by scientific meaning and owner",
+  "test_role": "retrospective_random_test",
+  "standard_revision": "2026-07-28-r1",
+  "standard_revision_applied_after_prediction": true,
+  "matched_gold_fact_ids": [
+    "p08_g001",
+    "p08_g002",
+    "p08_g003",
+    "p08_g004",
+    "p08_g005",
+    "p08_g006",
+    "p08_g007",
+    "p08_g008",
+    "p08_g009",
+    "p08_g010",
+    "p08_g011",
+    "p08_g012",
+    "p08_g013",
+    "p08_g014",
+    "p08_g015",
+    "p08_g016",
+    "p08_g017",
+    "p08_g018",
+    "p08_g019",
+    "p08_g020",
+    "p08_g023",
+    "p08_g024",
+    "p08_g025",
+    "p08_g026",
+    "p08_g029",
+    "p08_g030",
+    "p08_g031",
+    "p08_g032",
+    "p08_g033",
+    "p08_g034",
+    "p08_g035",
+    "p08_g036",
+    "p08_g037",
+    "p08_g038",
+    "p08_g039",
+    "p08_g040",
+    "p08_g041",
+    "p08_g042",
+    "p08_g043",
+    "p08_g044",
+    "p08_g047",
+    "p08_g048",
+    "p08_g049",
+    "p08_g050",
+    "p08_g051",
+    "p08_g052",
+    "p08_g053",
+    "p08_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p08_g027",
+    "p08_g028"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p08_g021",
+    "p08_g022",
+    "p08_g045",
+    "p08_g046"
+  ],
+  "unsupported_prediction_facts": [
+    {
+      "issue_id": "fp01",
+      "projection_id": "projection_c3f2a23962d378b6c496",
+      "public_field": "RNA Type",
+      "public_value": "dsRNA",
+      "semantic_fact": "Myzus persicae treatment used dsRNA as the explicitly identified molecular RNA type",
+      "owner": "Myzus persicae treatments",
+      "reason": "The paper establishes plant-expressed RNAi constructs but does not explicitly identify the produced molecule as dsRNA. Repetitions across all aphid rows are one owner-level fact."
+    },
+    {
+      "issue_id": "fp02",
+      "projection_id": "projection_0631ff30db77791d1eb6",
+      "public_field": "RNA Type",
+      "public_value": "dsRNA",
+      "semantic_fact": "Bactericera cockerelli treatment used dsRNA as the explicitly identified molecular RNA type",
+      "owner": "Bactericera cockerelli treatments",
+      "reason": "The paper establishes plant-expressed RNAi constructs but does not explicitly identify the produced molecule as dsRNA. Repetitions across all psyllid rows are one owner-level fact."
+    },
+    {
+      "issue_id": "fp03",
+      "projection_id": "projection_7940247a6cb6981c5f63",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.5 (50% reduction) relative to GFP control",
+      "semantic_fact": "MpST4-only treatment caused approximately 50% transcript reduction",
+      "owner": "MpST4-only aphid treatment",
+      "reason": "The paper reports that MpST4 expression was significantly reduced only in the three-gene treatment; the MpST4-only group did not differ significantly from control."
+    },
+    {
+      "issue_id": "fp04",
+      "projection_id": "projection_0c48029afb6f5437ffb4",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.25-0.5 (25-50% reduction) for each target gene",
+      "semantic_fact": "MpAQP1+MpSUC1 pair caused the stated transcript reductions",
+      "owner": "MpAQP1+MpSUC1 aphid treatment",
+      "reason": "The paper's expression analysis does not report this pairwise treatment or these quantitative reductions."
+    },
+    {
+      "issue_id": "fp05",
+      "projection_id": "projection_0c48029afb6f5437ffb4",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "MpAQP1+MpSUC1 pair significantly increased osmotic pressure",
+      "owner": "MpAQP1+MpSUC1 aphid treatment",
+      "reason": "The osmotic-pressure experiment reports single-gene and three-gene treatments, not this pairwise owner."
+    },
+    {
+      "issue_id": "fp06",
+      "projection_id": "projection_0c48029afb6f5437ffb4",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "MpAQP1+MpSUC1 pair significantly reduced fecundity",
+      "owner": "MpAQP1+MpSUC1 aphid treatment",
+      "reason": "The reproductive-output experiment reports the three genes tested singly, not this pairwise owner."
+    },
+    {
+      "issue_id": "fp07",
+      "projection_id": "projection_df39477625c7c6a5ad45",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.25-0.5 (25-50% reduction) for each target gene",
+      "semantic_fact": "MpAQP1+MpST4 pair caused the stated transcript reductions",
+      "owner": "MpAQP1+MpST4 aphid treatment",
+      "reason": "The paper's expression analysis does not report this pairwise treatment or these quantitative reductions."
+    },
+    {
+      "issue_id": "fp08",
+      "projection_id": "projection_df39477625c7c6a5ad45",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "MpAQP1+MpST4 pair significantly increased osmotic pressure",
+      "owner": "MpAQP1+MpST4 aphid treatment",
+      "reason": "The osmotic-pressure experiment reports single-gene and three-gene treatments, not this pairwise owner."
+    },
+    {
+      "issue_id": "fp09",
+      "projection_id": "projection_df39477625c7c6a5ad45",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "MpAQP1+MpST4 pair significantly reduced fecundity",
+      "owner": "MpAQP1+MpST4 aphid treatment",
+      "reason": "The reproductive-output experiment reports the three genes tested singly, not this pairwise owner."
+    },
+    {
+      "issue_id": "fp10",
+      "projection_id": "projection_e4f7e84c054e78702e5a",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.25-0.5 (25-50% reduction) for each target gene",
+      "semantic_fact": "MpSUC1+MpST4 pair caused the stated transcript reductions",
+      "owner": "MpSUC1+MpST4 aphid treatment",
+      "reason": "The paper's expression analysis does not report this pairwise treatment or these quantitative reductions."
+    },
+    {
+      "issue_id": "fp11",
+      "projection_id": "projection_e4f7e84c054e78702e5a",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "MpSUC1+MpST4 pair significantly increased osmotic pressure",
+      "owner": "MpSUC1+MpST4 aphid treatment",
+      "reason": "The osmotic-pressure experiment reports single-gene and three-gene treatments, not this pairwise owner."
+    },
+    {
+      "issue_id": "fp12",
+      "projection_id": "projection_e4f7e84c054e78702e5a",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "MpSUC1+MpST4 pair significantly reduced fecundity",
+      "owner": "MpSUC1+MpST4 aphid treatment",
+      "reason": "The reproductive-output experiment reports the three genes tested singly, not this pairwise owner."
+    },
+    {
+      "issue_id": "fp13",
+      "projection_id": "projection_f3e08038375b84146b78",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.25 (25% reduction) for each target gene",
+      "semantic_fact": "Three-gene treatment reduced all three transcripts to approximately 0.25 of control",
+      "owner": "MpAQP1+MpSUC1+MpST4 aphid treatment",
+      "reason": "The quantitative claim is unsupported and contradicts the reported non-significant MpAQP1 result in the combined group."
+    },
+    {
+      "issue_id": "fp14",
+      "projection_id": "projection_f3e08038375b84146b78",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure (p<0.001), reduction in weight (p<0.001) and fecundity (p<0.001)",
+      "semantic_fact": "Three-gene treatment significantly reduced aphid fecundity",
+      "owner": "MpAQP1+MpSUC1+MpST4 aphid treatment",
+      "reason": "The reproductive-output experiment reports the three genes tested singly; it does not report a three-gene fecundity treatment."
+    },
+    {
+      "issue_id": "fp15",
+      "projection_id": "projection_0631ff30db77791d1eb6",
+      "public_field": "Phenotypic Result",
+      "public_value": "No significant difference in osmotic pressure or survivorship compared to control",
+      "semantic_fact": "BcSUC1 treatment caused no significant osmotic-pressure change over the assay",
+      "owner": "BcSUC1 psyllid treatment without a time qualifier",
+      "reason": "The paper shows a significant day-4 osmotic-pressure increase for this treatment; only the later day-8 comparison is non-significant."
+    },
+    {
+      "issue_id": "fp16",
+      "projection_id": "projection_a16aab6c6c6047d44d50",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in mortality (chi-square, p=0.027); no significant change in osmotic pressure",
+      "semantic_fact": "BcAQP2 treatment caused no significant osmotic-pressure change over the assay",
+      "owner": "BcAQP2 psyllid treatment without a time qualifier",
+      "reason": "The paper shows a significant day-4 osmotic-pressure increase for this treatment; only the later day-8 comparison is non-significant."
+    },
+    {
+      "issue_id": "fp17",
+      "projection_id": "projection_dab9ff55bd7f48857409",
+      "public_field": "Phenotype",
+      "public_value": "Increased hemolymph osmotic pressure and increased mortality",
+      "semantic_fact": "SUC treatment increased psyllid mortality",
+      "owner": "SUC psyllid treatment",
+      "reason": "The significant survival effect is reported for the AQP treatment, not for SUC."
+    },
+    {
+      "issue_id": "fp18",
+      "projection_id": "projection_b8d0b852e74834f07905",
+      "public_field": "Phenotype",
+      "public_value": "Increased hemolymph osmotic pressure and increased mortality",
+      "semantic_fact": "five-ST treatment increased psyllid mortality",
+      "owner": "five-sugar-transporter psyllid treatment",
+      "reason": "The significant survival effect is reported for the AQP treatment, not for the five-ST treatment."
+    },
+    {
+      "issue_id": "fp19",
+      "projection_id": "projection_6f270738c0fe3cc1cc11",
+      "public_field": "Phenotype",
+      "public_value": "Increased hemolymph osmotic pressure and increased mortality",
+      "semantic_fact": "all-target treatment increased psyllid mortality",
+      "owner": "all-target psyllid treatment",
+      "reason": "The significant survival effect is reported for the AQP treatment, not for the all-target treatment."
+    }
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p08_g003",
+      "projection_id": "projection_c3f2a23962d378b6c496",
+      "public_field": "Pest Developmental Stage",
+      "public_value": "Larva/Nymph",
+      "reason": "The less-specific nymph label is correct and user-sufficient for the exposure that began with nymphs and continued to adulthood."
+    },
+    {
+      "gold_fact_id": "p08_g006",
+      "projection_id": "projection_0631ff30db77791d1eb6",
+      "public_field": "Pest Developmental Stage",
+      "public_value": "Adult",
+      "reason": "Adult is a supported, user-sufficient simplification of teneral adult."
+    },
+    {
+      "gold_fact_id": "p08_g017",
+      "projection_id": "projection_c3f2a23962d378b6c496",
+      "public_field": "Gene Function",
+      "public_value": "Aquaporin",
+      "reason": "The class-level aquaporin label preserves the supported molecular role without unsupported mechanistic detail."
+    },
+    {
+      "gold_fact_id": "p08_g018",
+      "projection_id": "projection_ebf287742a1451f26c30",
+      "public_field": "Gene Function",
+      "public_value": "Sucrase",
+      "reason": "The class-level sucrase label is a correct and user-sufficient expression of the source-supported function."
+    },
+    {
+      "gold_fact_id": "p08_g019",
+      "projection_id": "projection_7940247a6cb6981c5f63",
+      "public_field": "Gene Function",
+      "public_value": "Sugar transporter",
+      "reason": "The class-level transporter label is a correct and user-sufficient expression of the source-supported function."
+    },
+    {
+      "gold_fact_id": "p08_g020",
+      "projection_id": "projection_dab9ff55bd7f48857409",
+      "public_field": "RNA Production Method",
+      "public_value": "In planta expression via TRV2 viral vector",
+      "reason": "The plant-expressed RNAi intervention is clearly preserved in a semantically appropriate public field."
+    },
+    {
+      "gold_fact_id": "p08_g024",
+      "projection_id": "projection_c3f2a23962d378b6c496",
+      "public_field": "Application Method",
+      "public_value": "Insects caged on leaves of virus-infected plants",
+      "reason": "The public record clearly expresses plant-mediated oral delivery even though the output schema has no Delivery Material column."
+    },
+    {
+      "gold_fact_id": "p08_g029",
+      "projection_id": "projection_c3f2a23962d378b6c496",
+      "public_field": "Duration",
+      "public_value": "8 days",
+      "reason": "Within the fecundity-bearing record, 8 days correctly preserves the subsequent reproductive scoring interval."
+    },
+    {
+      "gold_fact_id": "p08_g030",
+      "projection_id": "projection_4734499ea378bb2b865b",
+      "public_field": "Phenotype",
+      "public_value": "Increased hemolymph osmotic pressure at day-4; mortality not significantly affected",
+      "reason": "This record preserves the day-4 psyllid assessment."
+    },
+    {
+      "gold_fact_id": "p08_g030",
+      "projection_id": "projection_89ac5e58cabc5644d467",
+      "public_field": "Phenotype",
+      "public_value": "Increased hemolymph osmotic pressure at day-8; mortality not significantly affected",
+      "reason": "Together with the day-4 record, this preserves the two psyllid assessment times."
+    },
+    {
+      "gold_fact_id": "p08_g031",
+      "projection_id": "projection_c3f2a23962d378b6c496",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.5 (50% reduction) relative to GFP control",
+      "reason": "The supported core fact is significant MpAQP1 reduction in the single-gene treatment; the incorrect combined-group claim is counted separately as FP13."
+    },
+    {
+      "gold_fact_id": "p08_g032",
+      "projection_id": "projection_ebf287742a1451f26c30",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.5 (50% reduction) relative to GFP control",
+      "reason": "The record correctly preserves MpSUC1 reduction in the single-gene treatment; combined-treatment coverage is present in the three-gene record."
+    },
+    {
+      "gold_fact_id": "p08_g033",
+      "projection_id": "projection_f3e08038375b84146b78",
+      "public_field": "Relative mRNA Level",
+      "public_value": "Approximately 0.25 (25% reduction) for each target gene",
+      "reason": "The record preserves the supported qualitative MpST4 reduction in the three-gene owner; its unsupported exact all-gene quantity is counted separately as FP13."
+    },
+    {
+      "gold_fact_id": "p08_g042",
+      "projection_id": "projection_f3e08038375b84146b78",
+      "public_field": "Phenotype",
+      "public_value": "Increased hemolymph osmotic pressure (significant); reduced weight and fecundity",
+      "reason": "Together with the supported MpSUC1 and MpST4 single-treatment rows, this expresses the accepted V4 variant that all three relevant owners elevated osmotic pressure."
+    },
+    {
+      "gold_fact_id": "p08_g048",
+      "projection_id": "projection_89ac5e58cabc5644d467",
+      "public_field": "Phenotypic Result",
+      "public_value": "Significant increase in osmotic pressure at day-8 (p=0.016); no significant mortality",
+      "reason": "The five-ST day-8 result is explicit; the all-target day-8 increase is represented in the generic all-target record with an 8-day duration."
+    },
+    {
+      "gold_fact_id": "p08_g049",
+      "projection_id": "projection_0c48029afb6f5437ffb4",
+      "public_field": "Target Gene",
+      "public_value": "MpAQP1, MpSUC1",
+      "reason": "The seven aphid records collectively preserve all three single, all three pairwise, and the triple target combinations."
+    },
+    {
+      "gold_fact_id": "p08_g050",
+      "projection_id": "projection_4734499ea378bb2b865b",
+      "public_field": "Target Gene",
+      "public_value": "BcSUC1, BcAQP2, BcST1, BcST11, BcST21a, BcST21b, BcST21c",
+      "reason": "Together with the BcAQP2, BcSUC1, and five-ST records, this preserves the four psyllid treatment owners."
+    }
+  ],
+  "non_penalizing_predictions": [],
+  "projection_eligibility": {
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 14,
+  "deduplication_note": "Repeated dsRNA values are collapsed to one unsupported fact per pest owner. A compound public cell may yield more than one FP only when it asserts distinct scientific outcomes, such as osmotic pressure and fecundity, for the same unsupported treatment owner."
+}

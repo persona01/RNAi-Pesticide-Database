@@ -1,0 +1,63 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 9,
+  "formal_status": "deterministic_v4_with_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "test_role": "benchmark",
+  "source_gold_fact_count": 20,
+  "scored_gold_fact_count": 20,
+  "content_counts": {
+    "tp": 18,
+    "fp_unsupported": 2,
+    "fn": 2,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 0
+  },
+  "content_scores": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9
+  },
+  "projection_eligibility": {
+    "count": 0,
+    "unique_ineligible_contexts": 0,
+    "affected_public_rows": [],
+    "affected_projection_rows": 0,
+    "leaked_control_contexts": [],
+    "leaked_projection_ids": []
+  },
+  "strict_owner_misbinding_count": 1,
+  "semantic_match_override_count": 6,
+  "non_penalizing_diagnostic_count": 4,
+  "remaining_missing_gold_fact_ids": [
+    "p09_g007",
+    "p09_g008"
+  ],
+  "standard_excluded_gold_fact_ids": [],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "issue_id": "p09_fp01",
+      "projection_id": "projection_9ff8efe6f383ee02a65b",
+      "public_field": "target_gene",
+      "public_value": "NlthrS",
+      "reason": "For WBPH, the paper supports a homologous thrS target hit by dsNlthrS, not the BPH-specific gene identity NlthrS. The same unsupported label is repeated on the paired dsNlthrS-2 WBPH row."
+    },
+    {
+      "issue_id": "p09_fp02",
+      "projection_id": "projection_1302fc7d5f3389b8d057",
+      "public_field": "target_gene",
+      "public_value": "NlthrS",
+      "reason": "For SBPH, the paper supports a homologous thrS target hit by dsNlthrS, not the BPH-specific gene identity NlthrS. The same unsupported label is repeated on the paired dsNlthrS-2 SBPH row."
+    }
+  ],
+  "limits": [
+    "One frozen paper-09 run only.",
+    "Independent judgment performed by gpt-5.4.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

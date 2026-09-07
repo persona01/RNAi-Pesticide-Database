@@ -1,0 +1,853 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "HIGS (Host-Induced Gene Silencing) is a biotechnology approach in which a host plant is genetically engineered to produce small RNA molecules (e.g., double-stranded RNA or hairpin RNA) that target essential genes of a pest or pathogen. When the pest feeds on the plant, it takes up these RNAs, triggering RNA interference (RNAi) that silences the target gene, leading to pest control. HIGS is a key strategy for developing RNAi-based pesticides, offering a way to protect crops without conventional chemical sprays.\n\nThe HIGS RNAi effect evidence from the host_induced_records table group includes 100 records. Examples show varying knockdown efficiencies and phenotypic outcomes: high efficiency (e.g., RNAI_HIGS_00190: ~80% mRNA reduction, high mortality in B. tabaci and M. persicae; RNAI_HIGS_00158: 80-95% emergence reduction in WCR), medium efficiency (e.g., RNAI_HIGS_00106: 65% mortality, ~75-80% mRNA reduction; RNAI_HIGS_00088: ~50% mortality in 3 days), and low efficiency (e.g., RNAI_HIGS_00020: 36-51% mRNA reduction, suppressed population but with 60-64% damage reduction; RNAI_HIGS_00305: up to 90% mRNA reduction, 38-81% nymph mortality). Some records show no significant knockdown or unclear phenotypic effects.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-F-006:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "rows_by_filters",
+          "source_params": {
+            "table_group": "host_induced_records",
+            "scope": [],
+            "limit": 100,
+            "field_concepts": [
+              "knockdown_efficiency",
+              "phenotypic_result",
+              "relative_mrna_level",
+              "rnai_efficiency_on_phenotype"
+            ]
+          },
+          "summary": "rows_by_filters returned 100 evidence item(s).",
+          "facts": {
+            "rows": [
+              {
+                "id": "RNAI_HIGS_00190",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Significantly higher mortality of B. tabaci co-infested on Nt-hpiACT#12 transgenic plants compared to wild-type control after 10 days of feeding (Figure 4a).\n(2) Significantly higher mortality of M. persicae co-infested on Nt-hpiACT#12 transgenic plants compared to wild-type control after 10 days of feeding (Figure 4b).\n(3) Significant downregulation of ACT mRNA level in B. tabaci co-infested on Nt-hpiACT#12 transgenic plants after 10 days of feeding (Figure 4c).\n(4) Significant downregulation of ACT mRNA level in M. persicae co-infested on Nt-hpiACT#12 transgenic plants after 10 days of feeding (Figure 4d).\n(5) Significantly reduced number of progeny of B. tabaci co-infested on Nt-hpiACT#12 transgenic plants after 10 days of feeding (Figure 4e).\n(6) Significantly reduced number of progeny of M. persicae co-infested on Nt-hpiACT#12 transgenic plants after 10 days of feeding (Figure 4f).",
+                "relative_mrna_level": "Reduced by ~80% in B. tabaci and ~80% in M. persicae after 10 days of co-infestation feeding",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00158",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) DvSnf7 reduced WCR emergence by approximately 80-95% (Abstract). (2) Estimated reduction in WCR adult emergence: 87.7% (SSP vs SS) and 92.5% (MON 87411 vs VT3P) (Table 10). (3) SmartStax PRO significantly reduced root damage compared to SmartStax under high CRW pressure (Fig 3).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00132",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Reduction in nymph production (Figure 1C)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00106",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "65% mortality after 6 days.(~16% mortality in control)",
+                "relative_mrna_level": "AQP: ~75% at 1 day;  ~80% at 3 days and 6 days.\nAGLU: ~60% reduction at 1 and 3 days;  >90% at 6 days.",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00020",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Development of the A. suturalis population was significantly suppressed, with 12-14 plant bugs per transgenic plant vs. >20 per control plant (Fig 7a). (2) The number of damage holes on transgenic plants was reduced by 60-64% (Fig 7d, g). (3) Plant height of control plants was reduced by c. 19-22% compared with transgenic plants (Fig 7c, f). (4) The number of branches per plant of control plants was significantly increased by 62-68% (Fig 7e, h).",
+                "relative_mrna_level": "36–51% reduction of AsFAR transcription level in A. suturalis adults at 3 d post-feeding on transgenic cotton plants.",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00323",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Nymph survival reduced to 43-50% (vs 90% in wild type); (2) Nymphal development period reduced to 7-9 days (vs 11.7 days in wild type) (Fig. 7d)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00324",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Nymph survival reduced to 43-50% (Fig. 7d)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00325",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Nymph survival reduced to 43-50% (Fig. 7d)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00088",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Laboratory: The mortality rate within three days is approximately 50%.",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00089",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Field: The number of aphids in genetically modified plants is significantly lower than that in the wild type",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00202",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Developmental time of third- and fourth-instar nymphs prolonged by 0.5 days (Fig. 1) (2) Body length and width significantly reduced in third- and fourth-instar aphids (Fig. 2) (3) Cumulative mortality increased (Fig. 3A) (4) Cumulative reproduction decreased (Fig. 3B) (5) Increased susceptibility to imidacloprid and acetamiprid, with mortality increased by 28.49% and 73.77% respectively (Fig. 6)",
+                "relative_mrna_level": "reduced by 47.3% at 48 h",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00319",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Aphid colonization rate significantly lower in CsPP2-A1-OE plants (Fig. 2C) (2) Number of aphid reproductions reduced to 226.20 in OE vs 328.60 in WT on day 10 (Fig. 2F) (3) Less leaf crumpling in OE plants after aphid attack (Fig. 1)",
+                "relative_mrna_level": "Increased in overexpressed plants, decreased in RNAi plants",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00330",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) LPH transcript level reduced by 39.9% at 48h (Fig 3A). (2) LPH lactase activity reduced by 28.7% at 48h (Fig 3B). (3) LPH phlorizin hydrolase activity reduced by 20.1% at 48h (Fig 3C).",
+                "relative_mrna_level": "LPH transcript level was reduced by 39.9% at 48h and 28.4% at 72h compared to nontransgenic cotton (Fig 3A).",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00230",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Mortality rates significantly increased from Day 2 (Figure 5C); (2) Mortality reached 80% at Day 7 (control: 13.50%) (Figure 5C)",
+                "relative_mrna_level": "reduced by 85.92%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00231",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Mortality rates significantly increased from Day 2 (Figure 5D); (2) Mortality reached 71.79% (line 1.1), 72.47% (line 1.4), 58.48% (line 1.7) at Day 7 (control: 29.76%) (Figure 5D)",
+                "relative_mrna_level": "reduced by 85.92%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00215",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) No significant differences between resistant and susceptible colonies on the vector stack; resistant larvae showed similar host recognition response as susceptible larvae (Fig. 2).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00305",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Mortality rate of 38-81% in nymphs (Figure 2d,e) (2) In field trials, reduced number of A. lucorum per plant from 21.5-24.1 to 8.1-10.1 (Figure 7a) (3) Reduced plant damage, with decreased leaf damage holes by 46-53% and increased single boll weight (Figure 7e-h)",
+                "relative_mrna_level": "Reduced by up to 90% at 1 day post-injection",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00239",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Increased hemolymph osmotic pressure at day-8 (Fig 4A)",
+                "relative_mrna_level": "no significant reduction",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00240",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "N/A",
+                "relative_mrna_level": "no significant reduction",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00241",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "50% mortality (Fig 4B)",
+                "relative_mrna_level": "no significant reduction",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00242",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Increased hemolymph osmotic pressure at day-4 (Fig 4A); mortality observed (Fig 4B)",
+                "relative_mrna_level": "no significant reduction",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00062",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Leaf disk bioassay：Genetically modified tobacco plants cause a whitefly mortality rate as high as 83% within six days",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00063",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "After whiteflies consumed genetically modified plants, the mRNA level of v-ATPaseA decreased by 62%",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00064",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "The transgenic plants did not show leaf drooping, while the control group had leaves that lost water and wilted due to severe pest infestation",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00061",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "In vivo bioassay:The survival rate of whiteflies released from genetically modified plants is only 10-15% after 15 days.",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00105",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "78% mortality after 6 days.(~16% mortality in control)",
+                "relative_mrna_level": "AQP: ~90% reduction at 1 day; ~80% at 3 days; Nearly undetectable at 6 days.\nAGLU: ~60% reduction at 1 and 3 days; >90% at 6 days",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00128",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Mortality of whiteflies reached 83.58% at day 6 in transgenic line 7 (Table 2) (2) Population reduction of whiteflies on transgenic plants compared to control (Figure 3) (3) No drooping of leaves and no significant reduction in sugar content in transgenic plants (Figure 4)",
+                "relative_mrna_level": "reduced by 62%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00153",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "More than 70% mortality observed after six days of feeding",
+                "relative_mrna_level": "AQP reduced by 90% at 24h, AGLU reduced by 90% at 6 days",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00160",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Full-length ds-GFP detected in whiteflies; small RNAs not detected. Phloem-mobility confirmed via grafting (Fig. 1D).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00166",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Survival rate of Bemisia tabaci adults reduced significantly compared to wild-type (Fig. 2A) (2) Number of nymphs decreased to ~348 and ~111 for Nt-nuACT#2 and Nt-nuACT#9, respectively, versus ~1310 for wild-type (Fig. 2C, D)",
+                "relative_mrna_level": "reduced by 60-70%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00167",
+                "knockdown_efficiency": "Low",
+                "phenotypic_result": "No significant effects on survival or nymph production compared to wild-type (Fig. 2A, C)",
+                "relative_mrna_level": "no significant change",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00178",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Adult mortality of 79.3% after 7 days (Fig 6I); (2) Fecundity reduced to ~80 eggs/female (control: ~150) (Fig 6J); (3) Development time increased to 26.35 days (control: 22.45 days) (Fig 6K); (4) Molting rate of fourth-instar nymphs reduced to 15.1% (control: 84.4%) (Fig 6L)",
+                "relative_mrna_level": "reduced by 89.6% in adults at 4 days, 91.9% in adults at 7 days",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00179",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Adult mortality of 69.4% after 7 days (Fig 6I); (2) Fecundity reduced to ~80 eggs/female (control: ~150) (Fig 6J); (3) Development time increased to 26.10 days (control: 22.45 days) (Fig 6K); (4) Molting rate of fourth-instar nymphs reduced to 6.9% (control: 84.4%) (Fig 6L)",
+                "relative_mrna_level": "reduced by 85.0% in adults at 4 days, 91.1% in adults at 7 days",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00180",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Adult mortality of 95.4% after 7 days (Fig 6I); (2) Fecundity reduced to ~60 eggs/female (control: ~150) (Fig 6J); (3) Development time increased to 31.35 days (control: 22.45 days) (Fig 6K); (4) Molting rate of fourth-instar nymphs reduced to 3.8% (control: 84.4%) (Fig 6L)",
+                "relative_mrna_level": "BtTPS1 reduced by 91.9% in adults at 7 days; BtTPS2 reduced by 91.1% in adults at 7 days",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00186",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Significantly higher mortality of B. tabaci fed on Nt-hpBtACT#9 transgenic plants compared to wild-type control after 10 days of feeding (Figure 3a).\n(2) Significant downregulation of ACT mRNA level in B. tabaci fed on Nt-hpBtACT#9 transgenic plants after 10 days of feeding (Figure 3c).\n(3) Significantly reduced number of progeny of B. tabaci fed on Nt-hpBtACT#9 transgenic plants after 10 days of feeding (Figure 3e).",
+                "relative_mrna_level": "Reduced by ~80% after 10 days of feeding",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00188",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Significantly higher mortality of B. tabaci fed on Nt-hpiACT#12 transgenic plants compared to wild-type control after 10 days of feeding (Figure 3a).\n(2) Significant downregulation of ACT mRNA level in B. tabaci fed on Nt-hpiACT#12 transgenic plants after 10 days of feeding (Figure 3c).\n(3) Significantly reduced number of progeny of B. tabaci fed on Nt-hpiACT#12 transgenic plants after 10 days of feeding (Figure 3e).",
+                "relative_mrna_level": "Reduced by ~80% after 10 days of feeding",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00223",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Survival rate significantly reduced (Fig. 2A) (2) Number of nymphs decreased to approximately 348 and 111 for Nt-nuACT#2 and Nt-nuACT#9, respectively, compared to ~1310 on wild-type (Fig. 2C)",
+                "relative_mrna_level": "significantly down-regulated",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00224",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "No significant effects on survival rate or nymph number compared to wild-type (Fig. 2A, 2C)",
+                "relative_mrna_level": "no difference to wild-type plants",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00244",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Mortality rate of 57.1% in adult whiteflies (Fig. 3a) (2) Higher mortality in 2nd instar nymphs (16.7% vs 0% in control) (Table 2) (3) Development of 3rd instar nymphs was longer than control (Fig. 3c) (4) Number of eggs laid significantly lower (22.75 vs 154.5 in control) (Table 3)",
+                "relative_mrna_level": "reduced by 50.2%",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00246",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) >90% mortality after three days (Fig. 6)",
+                "relative_mrna_level": "reduced by 98%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00247",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Mortality rate of 83.8-98.1% within five days of feeding (Fig. 3) (2) Reduced number of eggs (95 fold less) (Fig. 4a) (3) Delayed pupation and adult emergence (Fig. 4c, d)",
+                "relative_mrna_level": "significantly reduced",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00251",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) 95.4% mortality in adults after 7 days (Fig 6I); (2) reduced fecundity (Fig 6J); (3) prolonged development duration (31.35 days vs 22.45 days in control) (Fig 6K); (4) reduced molting rate to 3.8% (Fig 6L)",
+                "relative_mrna_level": "reduced by 91.9% for BtTPS1 and 91.1% for BtTPS2 in adults after 7 days",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00252",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Prolonged developmental period of nymphs by 2-3 days (from 36.15 days to 38.16-39.48 days) (Fig. 5); (2) Reduced population growth over the season by 79.3-88.8% (seasonal cost per generation of 23-31%)",
+                "relative_mrna_level": "reduced by 57%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00287",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Silencing BtOBP1 significantly reduced the repellent behavior of whiteflies to R-curcumene at 10 ng (χ2=6.25, P=0.012) and 100 ng (χ2=10.27, P=0.001) (Figure 6B, 6C)",
+                "relative_mrna_level": "reduced to 33.21% that of control",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00289",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) After feeding on transgenic leaves, B. tabaci population reduced up to 91% compared to non-transformed leaves (Fig. 10b). (2) In whole plant assay, maximum 78% B. tabaci mortality observed (Fig. 11).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00295",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Mortality reached 81.8% in adults (Fig 6A). (2) Fecundity reduced by 38.6% (Fig 6A). (3) Phenotypic abnormalities: nymphs irregular in shape and dried, adults with curled wings (Fig 4G-I).",
+                "relative_mrna_level": "reduced by 66.7%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00296",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Mortality reached 85.6% in adults (Fig 6A). (2) Fecundity reduced by 19.4% (Fig 6A). (3) Nymphs became flat and thin, edges transparent and dissolved; adults with curled wings (Fig 4J-L).",
+                "relative_mrna_level": "reduced by 75%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00329",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Reduced percentage of whiteflies responding to host plant: 58.20% non-responders in treatment vs 30.65% in control (Fig. 6A) (2) Prolonged response time: 28.97 min in treatment vs 22.57 min in control (Fig. 6B) (3) Decreased egg production: 50 eggs in treatment vs 103 eggs in control, 50% reduction (Fig. 7)",
+                "relative_mrna_level": "reduced by 60%",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00334",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Silencing BtE3 reduced adult survival by approximately 75% after 7 days when feeding on control plants (Fig. 6A). (2) Fecundity was reduced by approximately 66.7% (Fig. 6D). (3) Feeding behavior analysis showed reduced phloem ingestion and increased pathway phase duration (Fig. 5, Supplementary Table S2).",
+                "relative_mrna_level": "reduced by approximately 80%",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00255",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Mortality exceeded 60% after 8 days (Fig. 4C) (2) Mortality reached 90% at pupation (Fig. 4C) (3) Reduced body weight observed (Fig. 4D) (4) Abnormal black body phenotype in some larvae (Fig. 4G)",
+                "relative_mrna_level": "significantly reduced",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00054",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Significant growth inhibition after 7 days (Fig. 2d)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00042",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Causes significant larval mortality in Chilo suppressalis (as per previous studies)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00043",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Larval mortality increased from 12% to 42% in susceptible strain after 7 days (Fig 4A) (2) Pupal deformity rate increased significantly at 200 fmol g⁻¹ in diet assay (Fig 3B) (3) Adult eclosion rate decreased (Fig 3C)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00288",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) TrypPI activity decreased by 45% in ir-lrr lines (Fig. 7a) (2) SSB larval weight increased by ~60% on ir-lrr lines (Fig. 7b) (3) ir-lrr plants showed complete mortality after SSB infestation vs mild symptoms in WT (Fig. 7g)",
+                "relative_mrna_level": "Reduced by 70-80% in ir-lrr lines",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00235",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "N/A",
+                "relative_mrna_level": "reduced by up to 50%",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00045",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Average body weight reduced by 57.1% after 7 days (Fig. 2c) (2) Pupation delayed by 4 days (Fig. 3b)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00046",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Significant growth inhibition similar to csu-15 rice (Fig. 2d)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00053",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Average body weight decreased by 57.1% after 7 days (Fig. 2c); Pupation delayed by 4 days (Fig. 3b)",
+                "relative_mrna_level": "at least six SSB unigenes significantly changed (up- or down-regulated)",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00164",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Mortality reached over 80% at 12 days after feeding on C#24 rice (Figure 6a); (2) Developmental defects included early or delayed pupation (Figure 6c,d); (3) No damage observed in T1 C#24 plants after 50 days of infestation (Figure 7)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00181",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Larval mortality exceeded 60% after 8 days and reached 90% at pupation (Fig. 4C) (2) Significant reduction in body weight observed at 4 days post feeding (Fig. 4D,G) (3) Abnormal 'black body' phenotype in some larvae (Fig. 4G)",
+                "relative_mrna_level": "Significantly reduced",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00182",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Larval mortality increased to 74%-85% on p38-rice lines compared to 50.0% on cry1Ca-only rice (1CH1-2) and 18.3% on non-transgenic rice (MH86) after 7 days of feeding (Figure 7a). (2) Continuous feeding assays showed 88%-95% mortality on p38-rice lines versus 74% on 1CH1-2 and 26% on MH86 throughout larval development (Figure 7c). (3) Field trials demonstrated reduced dead heart rates (6%-21% on p38-rice vs. 39% on 1CH1-2 and 87% on MH86) at 45 days post-infestation (Figure 7e,f).",
+                "relative_mrna_level": "significantly suppressed",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00203",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Mortality rate reached 80% on L#10 rice line (Figure 6a) (2) Larval epidermis darkened and growth inhibited (Figure 6b,d)",
+                "relative_mrna_level": "reduced by 89%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00276",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "No significant phenotypic effect observed (Fig. 6C)",
+                "relative_mrna_level": "Reduced expression (Fig. S5)",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00314",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Inhibited larval growth (Fig 2c,g) (2) Delayed pupation by approximately 7 days (Fig 2d) (3) Reduced pupal weight (female: 15.3-21.7%, male: 11.8-19.9%) (Fig 2e) (4) Decreased eclosion rate by 42.5-44.7% (Fig 2f)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00320",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) Larval mortality increased to 66.7% in transgenic lines (Fig. 6a) (2) Pupal weight significantly reduced (Fig. 6d,e)",
+                "relative_mrna_level": "reduced by 76.1%",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00009",
+                "knockdown_efficiency": "Medium",
+                "phenotypic_result": "(1) B4 line: 80% cumulative mortality in C. anastomosis larvae at day 7 (Fig 5C). (2) Chitinase activity was significantly reduced in larvae fed on B4 and G7 leaves (Fig 5A).\n(3) G7 line: 70% cumulative mortality in C. anastomosis larvae at day 7 (Fig 5C).",
+                "relative_mrna_level": "Reduced to 42% (line B4) and 43% (line G7) of the wild-type level (Fig 5B)",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00044",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Pupal deformity rate increased by 27.6% after 21 days (Fig 5C) (2) No significant effect on larval mortality (Fig 5B)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00225",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) LF larval mass gain increased by 81.4% in OsCOI1 RNAi vs 44.5% in WT (Fig 1b) (2) No induced TrypPI levels in RNAi plants (Fig 3b)",
+                "relative_mrna_level": "Silencing OsCOI1 reduced plant resistance to rice leaffolder and compromised rice-induced defense",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00104",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) MON 87411-produced DvSnf7 dsRNA showed concentration-dependent mortality on SCR with geometric mean LC50 of 6.51 ng/ml diet (Table 2, Fig 2).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00195",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Significant reduction in egg hatch rate (80.8 ± 5.6–92.7 ± 2.7%) (Fig. 6b) (2) Net Reduction in Fecundity (NRF) of 84.1 ± 5.8 to 95.3 ± 2.2% (Fig. 6a,b)",
+                "relative_mrna_level": "Suppressed (qRT-PCR and ISH confirmed)",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00039",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) 78% pass frequency (root rating ≤0.5 on 0–1 NIS) in T0 events (Table 2)\n(2) Root damage ratings similar to Cry34/35Ab1-expressing plants (Fig 4(b))",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00040",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) 69% pass frequency (root rating ≤0.5 on 0–1 NIS) in T0 events (Table 2)\n(2) Root damage ratings similar to Cry34/35Ab1-expressing plants (Fig 4(c))",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00060",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Obvious reductions in root damage compared to control hybrid line (Fig. 2b, 2c)\n(2) One of eight F₁ crosses scored at or lower than the accepted economic threshold nodal injury score of 0.25 (Fig. 2b)\n(3) Transgenic events with detectable dsRNA transcript expressed both full-size transcript and ~21 bp siRNAs (Fig. 3a, 3c)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00066",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Down-regulation of DvSnf7 gene leads to mortality in corn rootworm larvae.",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00144",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Transgenic maize events expressing v-ATPase C hairpin dsRNA had an average root damage rating (RDR) <0.25, while negative controls had RDR=0.88 (Fig. 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00145",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "Transgenic maize events expressing v-ATPase C hairpin dsRNA had an average root damage rating (RDR) of <0.25, while negative controls had RDR=0.88 (Fig. 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00150",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "Node injury scores reduced to 0.12–0.61 vs. 1.5 in control (Fig. 6)",
+                "relative_mrna_level": "mRNA suppression confirmed",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00196",
+                "knockdown_efficiency": "Low",
+                "phenotypic_result": "(1) Two transgenic lines showed reduced egg production (Fig. 6c) (2) No significant reduction in egg hatch rate (Fig. 6d)",
+                "relative_mrna_level": "Reduced in diet assays but not sustained in planta",
+                "rnai_efficiency_on_phenotype": "Low",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00207",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Root protection in T0 maize (Fig. 3) (2) 46% plants passed bioassay (root rating ≤0.5) (Table 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00198",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Beetle emergence: 2.6% for Gass-S and 4.4% for Gass-R on DvSnf7/GUS (Table 5) (2) No significant difference in emergence between susceptible and Cry3Bb1-resistant colonies",
+                "relative_mrna_level": "mRNA reduction >80%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00201",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Suppression of DvSnf7 mRNA within 24 hours, followed by protein suppression and onset of mortality by day 5.",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00205",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Root protection in T0 maize (Fig. 3) (2) 73% plants passed bioassay (root rating ≤0.5) (Table 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00206",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Root protection in T0 maize (Fig. 3) (2) 46% plants passed bioassay (root rating ≤0.5) (Table 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "Medium",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00208",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Superior root protection (Fig. 3, Fig. 4A-B) (2) 94% plants passed bioassay (root rating ≤0.5) (Table 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00209",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Superior root protection (Fig. 3) (2) 80% plants passed bioassay (root rating ≤0.5) (Table 3)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00212",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Susceptible larvae exposed to RNAi roots had significantly longer path, moved farther from origin, moved faster, turned less often and crossed their own path less than resistant larvae (Fig. 2).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00213",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Resistant larvae exposed to RNAi roots showed more localized search behavior (shorter path, closer to origin, slower velocity, more turns and path crossings) compared to susceptible larvae (Fig. 2).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00214",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) No significant differences between susceptible and resistant colonies on the vector stack (RNAi + Cry3Bb1) for all parameters measured (Fig. 2). Both colonies exhibited localized search behavior.",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00245",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) T0 root rating ≤0.5 on node-injury scale (2) T1 median root rating ≤0.5 on 0-3 scale",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00268",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) 92.9% mortality in WCR larvae fed 210 bp dsRNA (Table 3) (2) Significant reduction in root damage (nodal injury score <0.625 vs 1.6 in controls; Fig 5D)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00277",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Causes mortality in target pest Diabrotica virgifera virgifera; no adverse effects observed in non-target organisms.",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00300",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Protection of corn plants from root damage",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00301",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "Growth inhibition within 5 days; lethality; root protection",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00306",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "(1) Mortality of larvae (2) Stunted growth",
+                "relative_mrna_level": "reduced",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00322",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "Larval and adult mortality",
+                "relative_mrna_level": "reduced by 94%",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00352",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Adult emergence was reduced by 97.1–99.7% in SmartStax® PRO plots relative to non-rootworm Bt corn plots (Table 1).\n(2) The aggregate number of days after tent placement to 50% adult emergence was delayed: males 25d vs 14d, females 33d vs 18d (S1 Fig).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00353",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Single-plant bioassays showed that the Colfax Co. WCR population had complete resistance to Cry3Bb1 and incomplete resistance to SmartStax® (Cry3Bb1 + Cry34/35Ab1) (Fig 4).\n(2) The Saunders Co. population and lab control colonies had very low survival on both Cry3Bb1 and SmartStax® hybrids (Fig 4).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00293",
+                "knockdown_efficiency": "High",
+                "phenotypic_result": "No significant effect on larval consumption or growth compared to controls (Fig. 4a, 4c)",
+                "relative_mrna_level": "mRNA levels decreased to 1.2-18.9% of normal",
+                "rnai_efficiency_on_phenotype": "N/A",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00354",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) Adult SmartStax® PRO dietary exposure significantly decreased mean male and female longevity by 7–10 days (Fig 3A, 3B).\n(2) Larval exposure to SmartStax® PRO significantly reduced adult head capsule width (Fig 1B, 2B).\n(3) Lifetime exposure to SmartStax® PRO reduced female egg production by 88.5% in 2019 (Fig 1C).\n(4) Adult exposure to SmartStax® PRO reduced female egg production by approximately 85–88% in 2019 and 2020 (Fig 3E).\n(5) Egg viability was not significantly affected by SmartStax® PRO exposure (Fig 1D, 2D, 3F).\n(6) Male exposure to SmartStax® PRO prior to mating did not affect female fecundity or egg viability (Fig 2C, 2D).",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              },
+              {
+                "id": "RNAI_HIGS_00355",
+                "knockdown_efficiency": "N/A",
+                "phenotypic_result": "(1) At Bt-susceptible site (Saunders), root injury reduction was 98.5-99.0% for both SmartStax and SmartStax PRO (Fig 1)\n(2) At Bt-resistant site (Stanton), root injury reduction was 82.3% for SmartStax and 90.6% for SmartStax PRO (Fig 1)\n(3) At Bt-resistant site (Cuming 1), root injury reduction was 50.9% for SmartStax and 97.1% for SmartStax PRO (Fig 1)",
+                "relative_mrna_level": "N/A",
+                "rnai_efficiency_on_phenotype": "High",
+                "source_table": "higs"
+              }
+            ],
+            "row_count": 100
+          },
+          "coverage": {
+            "executed_tables": [
+              "higs"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 4.81
+        }
+      ],
+      "latency_ms": 38038.11
+    },
+    "no_tool": {
+      "answer": "Host-Induced Gene Silencing (HIGS) is a biotechnology strategy used to control pests and pathogens by leveraging RNA interference (RNAi). In HIGS, a host plant is genetically engineered to produce double‑stranded RNA (dsRNA) molecules that target essential genes of a pest or pathogen (e.g., insects, fungi, viruses). When the pest feeds on or infects the plant, it takes up the dsRNA, which is processed into small interfering RNAs (siRNAs) by the pest’s own RNAi machinery, leading to silencing of the target gene and impaired growth or death of the pest.\n\nHIGS has been demonstrated in various crop–pest systems, such as cotton against bollworms, maize against corn rootworm, and wheat against fungal diseases. The RNAi effect is typically evaluated through molecular assays (qPCR, Northern blot, siRNA detection) and phenotypic observations (reduced pest survival, fecundity, or disease symptoms).\n\nRegarding your request to **find HIGS RNAi effect evidence** (e.g., specific publications, datasets, or experimental results), I cannot access or retrieve any database records, literature, or project‑specific information. As a no‑tool baseline assistant, I cannot search for or verify such evidence. For conceptual understanding, I can provide general knowledge, but for concrete evidence you would need to consult scientific databases (e.g., PubMed, Web of Science) or the specific RNAi benchmark project resources.",
+      "latency_ms": 5972
+    }
+  }
+}

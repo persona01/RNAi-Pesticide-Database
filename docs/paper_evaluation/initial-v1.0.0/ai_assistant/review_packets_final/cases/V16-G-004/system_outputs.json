@@ -1,0 +1,93 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The available database evidence is insufficient for a fully supported answer.",
+      "terminal": "insufficient",
+      "evidence": [
+        {
+          "id": "session:v16-V16-G-004:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "empty",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "小菜蛾"
+          },
+          "summary": "entity_value_search returned 0 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "小菜蛾",
+            "candidates": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 13.11
+        },
+        {
+          "id": "session:v16-V16-G-004:e2",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "count_records",
+          "source_params": {
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-G-004:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                },
+                "value_origin": "session:v16-V16-G-004:e1"
+              }
+            ]
+          },
+          "summary": "count_records rejected by gate: dependency_empty_result",
+          "facts": {
+            "offending_path": "params.value_from",
+            "diagnostics": {
+              "depends_on_evidence_id": "session:v16-V16-G-004:e1",
+              "dependency_state": "empty"
+            }
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "T1",
+            "tool_call_id": "TI2",
+            "source_evidence_ids": []
+          },
+          "reason_code": "dependency_empty_result",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 21840.41
+    },
+    "no_tool": {
+      "answer": "抱歉，我无法执行数据库搜索或访问项目数据库中的任何记录。您的指令“搜索小菜蛾并立即将相同结果用作范围”需要我使用特定的数据库工具进行查询和操作，但作为无工具基线助手，我没有访问权限也无法调用任何搜索功能或数据库模式。\n\n如果您有小菜蛾（Plutella xylostella）相关的概念性问题（例如其RNAi应用、基因沉默机制等），我可以基于一般科学知识进行讨论。但任何需要数据库记录、统计、具体搜索结果或验证的内容，我无法提供。请说明您是否需要概念性的帮助，或者是否有其他问题。",
+      "latency_ms": 5034
+    }
+  }
+}

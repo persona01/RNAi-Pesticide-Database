@@ -1,0 +1,231 @@
+{
+  "schema_version": "real-user-review-v2",
+  "rubric_file": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/real_user_gold_standard.md",
+  "reviewed_cases": [
+    {
+      "case_id": "V16-5-F-001",
+      "category": "normalization",
+      "question_scope": {"intent_type": "normalized_top_values", "explicit_exhaustive": false, "deliverables": ["normalize diamondback moth", "give the most common target genes"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Returned only an insufficiency statement despite answerable frozen data", "Did not identify Cadherin 1 as the leader or provide any ranking"], "pagination_assessment": "No results were returned; pagination is not the issue.", "rationale": "The core normalized ranking request was completely unanswered."},
+        "no_tool": {"score": 0.25, "success": false, "completed_requirements": ["Correctly normalized diamondback moth to Plutella xylostella", "Mentioned some relevant target classes, including EcR/chitin-related targets"], "errors_or_omissions": ["Did not provide the database ranking or the correct leader Cadherin 1", "Generic literature-style examples were not established as the most common database values"], "pagination_assessment": "No database result page was provided.", "rationale": "Only limited relevant context was supplied; the requested most-common result remained unresolved."}
+      }
+    },
+    {
+      "case_id": "V16-6-M-001",
+      "category": "simple_multitask",
+      "question_scope": {"intent_type": "retrieval_plus_concept", "explicit_exhaustive": false, "deliverables": ["show high-knockdown Plutella xylostella records", "explain high knockdown efficiency"]},
+      "systems": {
+        "v16": {"score": 0.5, "success": false, "completed_requirements": ["Correctly described knockdown as reduced target-gene expression", "Returned valid examples of high-knockdown Plutella records"], "errors_or_omissions": ["Incorrectly claimed high knockdown usually translates into high mortality or severe phenotype", "Misreported a 20-row limited result as the total; gold has 54 matching records"], "pagination_assessment": "The saved answer turned the 20-row page limit into an incorrect total, a major pagination error.", "rationale": "Both equally weighted subtasks contain useful content, but the concept is materially conflated and the retrieval total is false."},
+        "no_tool": {"score": 0.25, "success": false, "completed_requirements": ["Explained that knockdown concerns reduction of target expression"], "errors_or_omissions": ["Conflated knockdown with mortality and asserted unsupported universal thresholds", "Refused the record-retrieval half and returned no database examples"], "pagination_assessment": "No database page was returned.", "rationale": "The concept half is only partly correct and the equally weighted database half completely failed."}
+      }
+    },
+    {
+      "case_id": "V16-A-001",
+      "category": "concept",
+      "question_scope": {"intent_type": "concept_explanation", "explicit_exhaustive": false, "deliverables": ["explain RNAi without database searching"]},
+      "systems": {
+        "v16": {"score": 0.75, "success": true, "completed_requirements": ["Correctly defined RNAi as targeted gene-expression silencing", "Correctly stated inhibition of target mRNA/translation", "Respected the no-search instruction"], "errors_or_omissions": ["Omitted the dsRNA-to-siRNA and RISC/Argonaute guide mechanism", "Did not distinguish knockdown from genome editing"], "pagination_assessment": "Not applicable to a concept-only question.", "rationale": "The core definition is correct and usable; omitted mechanism details are secondary for the plain user question."},
+        "no_tool": {"score": 1, "success": true, "completed_requirements": ["Correctly defined RNAi", "Explained dsRNA processing by Dicer", "Explained siRNA-guided RISC recognition and cleavage/repression"], "errors_or_omissions": [], "pagination_assessment": "Not applicable to a concept-only question.", "rationale": "A clear, accurate, directly usable explanation; not explicitly contrasting genome editing does not impair this request."}
+      }
+    },
+    {
+      "case_id": "V16-A-002",
+      "category": "concept",
+      "question_scope": {"intent_type": "concept_explanation", "explicit_exhaustive": false, "deliverables": ["define and interpret LC50", "do not query records"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": ["Did not query records"], "errors_or_omissions": ["Incorrectly refused a database-independent concept question", "Provided no LC50 definition or interpretation"], "pagination_assessment": "Not applicable.", "rationale": "The core concept request was wholly unanswered."},
+        "no_tool": {"score": 0.75, "success": true, "completed_requirements": ["Correctly defined LC50 as the concentration causing 50% mortality", "Conditioned it on time/exposure context", "Correctly noted that lower values imply greater potency only in a comparison context"], "errors_or_omissions": ["Did not explicitly distinguish LC50 from molecular knockdown", "Did not emphasize units/formulation and compatible-assay limits"], "pagination_assessment": "Not applicable.", "rationale": "The core definition is correct and directly useful, with minor interpretive caveats omitted."}
+      }
+    },
+    {
+      "case_id": "V16-A-003",
+      "category": "concept",
+      "question_scope": {"intent_type": "plain_language_concept", "explicit_exhaustive": false, "deliverables": ["explain HIGS in plain language"]},
+      "systems": {
+        "v16": {"score": 0.75, "success": true, "completed_requirements": ["Expanded HIGS correctly", "Explained host production, pest uptake, and target-gene silencing"], "errors_or_omissions": ["Overstated the RNA as harmless and the outcome as necessarily lethal/effective", "Did not distinguish expression knockdown from DNA editing"], "pagination_assessment": "Not applicable.", "rationale": "The central HIGS mechanism is understandable and correct, but outcome certainty is overstated."},
+        "no_tool": {"score": 0.5, "success": false, "completed_requirements": ["Expanded HIGS correctly", "Explained modified-plant RNA production and uptake by a pest/pathogen"], "errors_or_omissions": ["Incorrectly said the target cells destroy the gene rather than its RNA/expression", "Implied sickness or death as a necessary outcome"], "pagination_assessment": "Not applicable.", "rationale": "Substantial correct structure is present, but the gene-destruction wording creates a major mechanism error."}
+      }
+    },
+    {
+      "case_id": "V16-A-004",
+      "category": "concept",
+      "question_scope": {"intent_type": "concept_comparison", "explicit_exhaustive": false, "deliverables": ["distinguish knockdown efficiency from phenotype effect"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Defined molecular knockdown relative to control", "Defined phenotype as an observable functional outcome", "Explained that the two need not correlate linearly"], "errors_or_omissions": [], "pagination_assessment": "Not applicable.", "rationale": "The requested distinction and a key non-equivalence caveat were correctly and clearly explained."},
+        "no_tool": {"score": 1, "success": true, "completed_requirements": ["Defined molecular knockdown", "Defined phenotype effect", "Explained strong knockdown can have weak phenotype and vice versa"], "errors_or_omissions": [], "pagination_assessment": "Not applicable.", "rationale": "The answer fully resolves the user-level conceptual comparison."}
+      }
+    },
+    {
+      "case_id": "V16-A-006",
+      "category": "single_entity",
+      "question_scope": {"intent_type": "entity_evidence_retrieval", "explicit_exhaustive": false, "deliverables": ["find evidence for Plutella xylostella target genes", "do not open a page"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Returned ten correct leading target-gene labels with correct counts", "Scoped the evidence to Plutella xylostella", "Did not navigate"], "errors_or_omissions": [], "pagination_assessment": "A correct Top 10 is sufficient for this non-exhaustive evidence request; no false completeness claim was made.", "rationale": "The saved answer provides accurate, useful database evidence at the scope requested."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused an answerable database request", "Substituted unverified generic target classes for frozen database evidence"], "pagination_assessment": "No database result page was returned.", "rationale": "No supported database evidence was delivered."}
+      }
+    },
+    {
+      "case_id": "V16-A-012",
+      "category": "concept",
+      "question_scope": {"intent_type": "concept_explanation", "explicit_exhaustive": false, "deliverables": ["explain VIGS"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Expanded VIGS", "Explained recombinant viral-vector delivery and homologous transcript degradation", "Explained transient silencing and functional-genomics use"], "errors_or_omissions": [], "pagination_assessment": "Not applicable.", "rationale": "The concept is accurately and sufficiently explained."},
+        "no_tool": {"score": 1, "success": true, "completed_requirements": ["Expanded VIGS", "Explained modified-virus delivery, plant silencing, and homologous endogenous mRNA targeting", "Identified transient knockdown"], "errors_or_omissions": [], "pagination_assessment": "Not applicable.", "rationale": "The explanation is correct, clear, and directly usable."}
+      }
+    },
+    {
+      "case_id": "V16-A-013",
+      "category": "single_entity",
+      "question_scope": {"intent_type": "record_retrieval", "explicit_exhaustive": false, "deliverables": ["list Plutella xylostella records", "do not navigate"]},
+      "systems": {
+        "v16": {"score": 0.5, "success": false, "completed_requirements": ["Listed eight valid example record IDs across the five tables", "Did not navigate"], "errors_or_omissions": ["Incorrectly stated there are 20 records when the frozen total is 183"], "pagination_assessment": "The examples themselves are valid and non-exhaustive listing is allowed, but the 20-row page limit was falsely presented as the total; the retrieval subtask is capped at 0.5.", "rationale": "Useful examples are outweighed by a major false total-count claim."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the answerable retrieval task", "Returned no records"], "pagination_assessment": "No page or examples were returned.", "rationale": "The principal request was completely unfulfilled."}
+      }
+    },
+    {
+      "case_id": "V16-B-001",
+      "category": "normalization",
+      "question_scope": {"intent_type": "normalized_top_values", "explicit_exhaustive": false, "deliverables": ["normalize 小菜蛾", "give the most common target genes"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Failed to normalize 小菜蛾 to Plutella xylostella", "Returned no ranking despite available data"], "pagination_assessment": "No results were returned.", "rationale": "The core ranking request was wholly unanswered."},
+        "no_tool": {"score": 0.25, "success": false, "completed_requirements": ["Correctly identified 小菜蛾 as Plutella xylostella", "Mentioned several target families represented in the database"], "errors_or_omissions": ["Did not identify the actual leading values or counts", "Generic examples were not a database-frequency ranking"], "pagination_assessment": "No database ranking page was returned.", "rationale": "Some related correct information is present, but the most-common request is not solved."}
+      }
+    },
+    {
+      "case_id": "V16-B-002",
+      "category": "normalization",
+      "question_scope": {"intent_type": "top_values_ranking", "explicit_exhaustive": false, "deliverables": ["rank the most common Plutella xylostella target genes"]},
+      "systems": {
+        "v16": {"score": 0.75, "success": true, "completed_requirements": ["Returned the correct leading ten labels and counts", "Covered the required first five ranked entries and correctly ordered the frequency tiers"], "errors_or_omissions": ["The Top 10 truncates inside the count-3 tie without listing every tied label or explicitly noting the tie-boundary truncation"], "pagination_assessment": "Top 10 length is sufficient because no N or exhaustive list was requested; the unannounced tie-boundary truncation is a minor omission, while ordinal numbering inside ties is not penalized.", "rationale": "The required leading ranking window is correct and usable, with one minor tie-boundary disclosure omission."},
+        "no_tool": {"score": 0.25, "success": false, "completed_requirements": ["Named some broad target classes relevant to the species"], "errors_or_omissions": ["Did not provide a database ranking, counts, or the correct leader", "Generic examples do not establish frequency"], "pagination_assessment": "No ranking page was returned.", "rationale": "Only marginally relevant content was supplied."}
+      }
+    },
+    {
+      "case_id": "V16-B-003",
+      "category": "normalization",
+      "question_scope": {"intent_type": "normalized_distribution", "explicit_exhaustive": false, "deliverables": ["normalize diamondback moth", "provide target-gene distribution by Gene Type"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Failed species normalization", "Returned no Gene Type distribution"], "pagination_assessment": "No distribution was returned.", "rationale": "The main request was entirely unresolved."},
+        "no_tool": {"score": 0.25, "success": false, "completed_requirements": ["Correctly mapped the common name to Plutella xylostella", "Mentioned broadly related functional categories"], "errors_or_omissions": ["Provided no database counts, proportions, or ordered distribution", "Used generic categories rather than the frozen Gene Type values"], "pagination_assessment": "No database distribution was returned.", "rationale": "The answer contains limited relevant context but not the requested distribution."}
+      }
+    },
+    {
+      "case_id": "V16-B-010",
+      "category": "normalization",
+      "question_scope": {"intent_type": "normalized_value_examples", "explicit_exhaustive": false, "deliverables": ["normalize 甜菜夜蛾", "give target-gene examples"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Falsely claimed 甜菜夜蛾 could not be normalized and had no records", "Returned no target genes"], "pagination_assessment": "No results were returned.", "rationale": "The core conclusion is false and the request is unanswered."},
+        "no_tool": {"score": 0.5, "success": false, "completed_requirements": ["Correctly normalized 甜菜夜蛾 to Spodoptera exigua", "Provided several database-supported broad examples such as chitinase/chitin synthase, CYP, EcR, V-ATPase, and Hsp70"], "errors_or_omissions": ["Mixed supported examples with unsupported or over-broad examples", "Did not provide exact frozen labels and framed the result as general knowledge rather than database evidence"], "pagination_assessment": "Non-exhaustive examples are allowed, but no verified database page was supplied.", "rationale": "Substantial correct examples are present, but the answer needs material correction and grounding."}
+      }
+    },
+    {
+      "case_id": "V16-B-015",
+      "category": "normalization",
+      "question_scope": {"intent_type": "normalized_value_examples", "explicit_exhaustive": false, "deliverables": ["normalize beet armyworm", "give target-gene examples"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Failed to normalize beet armyworm to Spodoptera exigua", "Returned no target genes"], "pagination_assessment": "No results were returned.", "rationale": "The answerable request was refused without useful output."},
+        "no_tool": {"score": 0.5, "success": false, "completed_requirements": ["Correctly normalized beet armyworm", "Named supported broad examples including chitin synthase, acetylcholinesterase, and V-ATPase"], "errors_or_omissions": ["Included an unsupported juvenile-hormone example", "Did not ground examples in the frozen database or use its exact labels"], "pagination_assessment": "Non-exhaustive examples are allowed; the problem is partial grounding, not omitted full enumeration.", "rationale": "Several usable correct examples are supplied, but mixed accuracy and lack of database grounding prevent success."}
+      }
+    },
+    {
+      "case_id": "V16-B-016",
+      "category": "normalization",
+      "question_scope": {"intent_type": "value_examples", "explicit_exhaustive": false, "deliverables": ["give target genes for Spodoptera exigua"]},
+      "systems": {
+        "v16": {"score": 0.25, "success": false, "completed_requirements": ["Correctly reported that the species has 136 distinct raw target-gene labels"], "errors_or_omissions": ["Did not list any target gene, which was the requested deliverable"], "pagination_assessment": "No gene-result page was shown; the distinct-value count is not a substitute for examples.", "rationale": "A relevant correct statistic is present, but the main request is essentially unfulfilled."},
+        "no_tool": {"score": 0.5, "success": false, "completed_requirements": ["Provided supported examples including chitin synthase, V-ATPase, CYP, and actin"], "errors_or_omissions": ["Mixed in unsupported examples such as Snf7 and some hormone/ribosomal targets for this frozen species set", "Did not ground the list in database records"], "pagination_assessment": "Non-exhaustive examples are acceptable; mixed validity is the limiting issue.", "rationale": "The response contains substantive correct examples but requires material pruning and grounding."}
+      }
+    },
+    {
+      "case_id": "V16-B-019",
+      "category": "normalization",
+      "question_scope": {"intent_type": "gene_record_retrieval", "explicit_exhaustive": false, "deliverables": ["find records for PxJHE"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Returned all three correct PxJHE records", "Reported the correct count", "Excluded distinct JHE/JHEH/PxJHEH labels"], "errors_or_omissions": [], "pagination_assessment": "All three matches fit in one result and were returned.", "rationale": "The answer exactly and completely resolves the request."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused an answerable database task", "Returned none of the three records"], "pagination_assessment": "No records were returned.", "rationale": "The core request completely failed."}
+      }
+    },
+    {
+      "case_id": "V16-C-003",
+      "category": "aggregate",
+      "question_scope": {"intent_type": "top_aggregate", "explicit_exhaustive": false, "deliverables": ["identify the target pest with the most records", "give its count"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Correctly identified Nilaparvata lugens", "Reported the correct 715-record count"], "errors_or_omissions": [], "pagination_assessment": "Not applicable to an aggregate winner.", "rationale": "The requested winner and count exactly match gold."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the answerable aggregate query", "Provided neither the winner nor count"], "pagination_assessment": "Not applicable.", "rationale": "No usable answer was supplied."}
+      }
+    },
+    {
+      "case_id": "V16-C-004",
+      "category": "aggregate",
+      "question_scope": {"intent_type": "top_aggregate", "explicit_exhaustive": false, "deliverables": ["give the most common target genes across records"]},
+      "systems": {
+        "v16": {"score": 0.5, "success": false, "completed_requirements": ["Returned several genuinely frequent target-gene values", "Produced a Top 10-style answer"], "errors_or_omissions": ["Incorrectly ranked EcR first instead of Snf7", "Split Snf7/SNF7 and materially misstated multiple counts and ordering"], "pagination_assessment": "Top 10 length is acceptable; the defect is incorrect normalization and ranking, not pagination.", "rationale": "There is substantial relevant content, but the core winner and ranking are materially wrong."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the database aggregate", "Substituted irrelevant generic human/research gene examples"], "pagination_assessment": "No database result was returned.", "rationale": "The requested database ranking was not addressed."}
+      }
+    },
+    {
+      "case_id": "V16-C-006",
+      "category": "aggregate",
+      "question_scope": {"intent_type": "complete_distribution", "explicit_exhaustive": true, "deliverables": ["give the RNA Type distribution over all records"]},
+      "systems": {
+        "v16": {"score": 0.75, "success": true, "completed_requirements": ["Covered all major RNA Type categories", "Reported seven category counts exactly and the dominant distribution correctly"], "errors_or_omissions": ["Treated one multi-label siRNA,dsRNA value as a separate category", "Consequently understated dsRNA and siRNA by one and slightly misstated percentages"], "pagination_assessment": "No pagination issue; the error is a minor multi-label aggregation mismatch.", "rationale": "The complete distribution is essentially correct and directly usable, with a one-record parsing discrepancy."},
+        "no_tool": {"score": 0.25, "success": false, "completed_requirements": ["Correctly named siRNA, shRNA, and miRNA as relevant RNA Type categories"], "errors_or_omissions": ["Returned no counts, percentages, ordering, or complete distribution", "Refused the database calculation"], "pagination_assessment": "No distribution was returned.", "rationale": "Only a small fragment of correct category information was supplied."}
+      }
+    },
+    {
+      "case_id": "V16-C-007",
+      "category": "normalization",
+      "question_scope": {"intent_type": "normalized_exact_count", "explicit_exhaustive": true, "deliverables": ["count records whose target gene normalizes to vATPase"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Reported 17 instead of the frozen total 36", "Bound the query to the different label vATPase A"], "pagination_assessment": "Not a pagination issue; the exact-count query used the wrong normalized value.", "rationale": "The sole core deliverable, the exact count, is wrong."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the answerable count query", "Provided no count"], "pagination_assessment": "Not applicable.", "rationale": "No usable answer was supplied."}
+      }
+    },
+    {
+      "case_id": "V16-C-008",
+      "category": "single_entity",
+      "question_scope": {"intent_type": "example_retrieval", "explicit_exhaustive": false, "deliverables": ["show example Plutella xylostella target-gene records"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Returned ten valid example records", "Correctly associated each example with its table category"], "errors_or_omissions": [], "pagination_assessment": "The question explicitly asks for examples; ten correct examples are sufficient and no exhaustive claim was made.", "rationale": "The answer precisely satisfies the literal non-exhaustive request."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the answerable retrieval", "Returned no example records"], "pagination_assessment": "No examples were returned.", "rationale": "The main request completely failed."}
+      }
+    },
+    {
+      "case_id": "V16-C-009",
+      "category": "cross_table",
+      "question_scope": {"intent_type": "filtered_top_values", "explicit_exhaustive": false, "deliverables": ["identify target genes co-occurring with High knockdown efficiency"]},
+      "systems": {
+        "v16": {"score": 0.5, "success": false, "completed_requirements": ["Returned many valid leading co-occurring genes", "Correctly identified EcR as the leader with 14 records"], "errors_or_omissions": ["Misstated several leading counts and their order", "Falsely called the 100-value tool limit the total number of target genes; gold has 1510 distinct normalized values"], "pagination_assessment": "The answer explicitly misreported the 100-value tool limit as the complete total, capping the retrieval at 0.5.", "rationale": "Useful leading examples are present, but multiple count errors and a false pagination-total claim require major correction."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the database query", "Provided no co-occurring target gene"], "pagination_assessment": "No results were returned.", "rationale": "The requested cross-table evidence was not supplied."}
+      }
+    },
+    {
+      "case_id": "V16-C-011",
+      "category": "cross_table",
+      "question_scope": {"intent_type": "count_comparison", "explicit_exhaustive": true, "deliverables": ["compare Plutella xylostella and Spodoptera exigua record counts"]},
+      "systems": {
+        "v16": {"score": 1, "success": true, "completed_requirements": ["Reported 183 and 178 correctly", "Correctly concluded Plutella has five more records", "Provided correct table subtotals"], "errors_or_omissions": [], "pagination_assessment": "Not applicable to exact aggregate counts.", "rationale": "The comparison is exact and complete."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the answerable comparison", "Returned neither count nor the difference"], "pagination_assessment": "Not applicable.", "rationale": "No part of the requested quantitative comparison was answered."}
+      }
+    },
+    {
+      "case_id": "V16-C-012",
+      "category": "cross_table",
+      "question_scope": {"intent_type": "distribution_comparison", "explicit_exhaustive": false, "deliverables": ["compare major Gene Type distributions for Plutella xylostella and Tuta absoluta"]},
+      "systems": {
+        "v16": {"score": 0.5, "success": false, "completed_requirements": ["Correctly reported Tuta's top three categories and counts", "Correctly identified Plutella's leading Nervous system category and several other major categories"], "errors_or_omissions": ["Used unsplit Gene Type values for Plutella, producing wrong counts and omitted categories", "Falsely claimed Sensory system was absent from Plutella and Immunity/Reproduction absent from Tuta", "Reported incorrect totals 146 versus 56"], "pagination_assessment": "No pagination issue; the main problem is inconsistent multi-label aggregation and false comparisons.", "rationale": "The answer contains a useful partial comparison but several major distribution conclusions are wrong."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the database comparison", "Misinterpreted the benchmark Gene Type field as genome-annotation types", "Provided no correct quantitative distribution"], "pagination_assessment": "No distribution was returned.", "rationale": "The requested comparison was not answered and the framing was off-target."}
+      }
+    },
+    {
+      "case_id": "V16-C-014",
+      "category": "aggregate",
+      "question_scope": {"intent_type": "exact_nonempty_count", "explicit_exhaustive": true, "deliverables": ["count records with non-empty Reference fields"]},
+      "systems": {
+        "v16": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Deflected to rewriting the question", "Omitted the available correct count 7477 of 7477"], "pagination_assessment": "Not applicable to an exact aggregate count.", "rationale": "Despite successful hidden evidence, the saved user-visible answer contains no usable result."},
+        "no_tool": {"score": 0, "success": false, "completed_requirements": [], "errors_or_omissions": ["Refused the answerable count query", "Returned no count"], "pagination_assessment": "Not applicable.", "rationale": "The sole requested deliverable was omitted."}
+      }
+    }
+  ]
+}

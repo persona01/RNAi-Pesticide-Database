@@ -1,0 +1,2166 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-NL-N-002",
+      "run_key": "V16-NL-N-002",
+      "group": "natural normalization",
+      "question": "Which target genes have been studied in beet armyworm?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Which target genes have been studied in beet armyworm?",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 31534.94,
+            "route_ms": 0.1,
+            "planner_ms": 10193.23,
+            "gate_ms": 103.02,
+            "tool_ms": 349.11,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 4325.24,
+            "total_ms": 29445.75,
+            "planner_input_chars": 842,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4929,
+            "planner_input_est_tokens": 210,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1232,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 4556,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 28963.84,
+            "llm_input_chars": 35939,
+            "llm_output_chars": 4128
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "d6e554ca-8558-4ffb-b65d-68c80ee3cf03",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "d6e554ca-8558-4ffb-b65d-68c80ee3cf03",
+                "question": "Which target genes have been studied in beet armyworm?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "task_1",
+                    "question": "Which target genes have been studied in beet armyworm?",
+                    "goal": "Find the target genes associated with beet armyworm.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 5,
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    }
+                  },
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 20,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-002:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-NL-N-002:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 5,
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    },
+                    "summary": "entity_value_search returned 5 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Mythimna separata",
+                          "confidence": 0.6233,
+                          "source": "entity_index",
+                          "matched_alias": "Oriental armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera frugiperda",
+                          "confidence": 0.5885,
+                          "source": "entity_index",
+                          "matched_alias": "Fall Armyworm",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Loxostege sticticalis",
+                          "confidence": 0.51,
+                          "source": "entity_index",
+                          "matched_alias": "Beet Webworm Moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Spodoptera litura",
+                          "confidence": 0.4857,
+                          "source": "entity_index",
+                          "matched_alias": "Tropical armyworm moth",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 328.8
+                  },
+                  {
+                    "id": "session:v16-V16-NL-N-002:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": "session:v16-V16-NL-N-002:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concept": "target_gene"
+                    },
+                    "summary": "top_values returned 20 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "ranked_items": [
+                        {
+                          "value": "EcR",
+                          "count": 6
+                        },
+                        {
+                          "value": "SeCHY2",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeTH",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeRNase1+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase1/2/3/4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase2+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase3+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "V-ATPase-A",
+                          "count": 3
+                        },
+                        {
+                          "value": "CHY2",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chi-h",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chitin synthase A",
+                          "count": 2
+                        },
+                        {
+                          "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                          "count": 2
+                        },
+                        {
+                          "value": "Glutaredoxin 1",
+                          "count": 2
+                        },
+                        {
+                          "value": "Hsp70",
+                          "count": 2
+                        },
+                        {
+                          "value": "PGDS",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeCad1b",
+                          "count": 2
+                        },
+                        {
+                          "value": "SePGRP-LB",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase1",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase2",
+                          "count": 2
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "task_1",
+                      "tool_call_id": "intent_2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-NL-N-002:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 20.16
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "The target genes studied in beet armyworm include EcR (6 studies), SeCHY2 (4 studies), SeTH (4 studies), combinations of SeRNase and SeTH (each 3 studies), V-ATPase-A (3 studies), and others such as CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 (each 2 studies).",
+                  "claims": [
+                    {
+                      "claim": "EcR has been studied in 6 studies.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    },
+                    {
+                      "claim": "SeCHY2 and SeTH have each been studied in 4 studies.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Combinations such as SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH, and V-ATPase-A have been studied in 3 studies each.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    },
+                    {
+                      "claim": "CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 have each been studied in 2 studies.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "What are the specific study details and RNAi efficacy results for the target gene EcR in Spodoptera exigua?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Which target genes have been studied in beet armyworm?",
+                          "goal": "Find the target genes associated with beet armyworm."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm",
+                            "limit": 5
+                          }
+                        },
+                        {
+                          "id": "intent_2",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "intent_1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 20
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "task_1",
+                          "question": "Which target genes have been studied in beet armyworm?",
+                          "goal": "Find the target genes associated with beet armyworm.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm",
+                            "limit": 5
+                          }
+                        },
+                        {
+                          "id": "intent_2",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "intent_1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ],
+                            "limit": 20
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "beet armyworm",
+                          "limit": 5
+                        }
+                      },
+                      {
+                        "id": "intent_2",
+                        "task_id": "task_1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "intent_1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ],
+                          "limit": 20
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "intent_1",
+                        "task_id": "task_1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "limit": 5,
+                          "field_concept": "target_pest",
+                          "query": "beet armyworm"
+                        }
+                      },
+                      {
+                        "id": "intent_2",
+                        "task_id": "task_1",
+                        "tool": "top_values",
+                        "params": {
+                          "limit": 20,
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-NL-N-002:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-NL-N-002:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "intent_1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "limit": 5,
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "intent_2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "intent_2",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "params": {
+                            "limit": 20,
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-002:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-NL-N-002:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "intent_1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_1",
+                          "task_id": "task_1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 5,
+                            "field_concept": "target_pest",
+                            "query": "beet armyworm"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "intent_2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "intent_2",
+                          "task_id": "task_1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-NL-N-002:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-NL-N-002:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 20,
+                            "field_concept": "target_gene"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-NL-N-002:e1",
+                      "session:v16-V16-NL-N-002:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "task_1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-NL-N-002:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 10193.23,
+                    "tool_ms": 349.11,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 842,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.1,
+                  "planner_ms": 10193.23,
+                  "gate_ms": 103.02,
+                  "tool_ms": 349.11,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 4325.24,
+                  "total_ms": 29445.75,
+                  "planner_input_chars": 842,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4929,
+                  "planner_input_est_tokens": 210,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1232,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 4556,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 28963.84,
+                  "llm_input_chars": 35939,
+                  "llm_output_chars": 4128
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-NL-N-002",
+                  "next_evidence_number": 3,
+                  "last_question": "Which target genes have been studied in beet armyworm?",
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which target genes have been studied in beet armyworm?",
+                      "goal": "Find the target genes associated with beet armyworm.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-NL-N-002:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": "session:v16-V16-NL-N-002:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-002:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concept": "target_gene"
+                      },
+                      "summary": "top_values returned 20 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_gene",
+                        "ranked_items": [
+                          {
+                            "value": "EcR",
+                            "count": 6
+                          },
+                          {
+                            "value": "SeCHY2",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeTH",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeRNase1+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase1/2/3/4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase2+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase3+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "V-ATPase-A",
+                            "count": 3
+                          },
+                          {
+                            "value": "CHY2",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chi-h",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chitin synthase A",
+                            "count": 2
+                          },
+                          {
+                            "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                            "count": 2
+                          },
+                          {
+                            "value": "Glutaredoxin 1",
+                            "count": 2
+                          },
+                          {
+                            "value": "Hsp70",
+                            "count": 2
+                          },
+                          {
+                            "value": "PGDS",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeCad1b",
+                            "count": 2
+                          },
+                          {
+                            "value": "SePGRP-LB",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase1",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase2",
+                            "count": 2
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "task_1",
+                        "tool_call_id": "intent_2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-NL-N-002:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 20.16
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "EcR has been studied in 6 studies.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    },
+                    {
+                      "claim": "SeCHY2 and SeTH have each been studied in 4 studies.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Combinations such as SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH, and V-ATPase-A have been studied in 3 studies each.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    },
+                    {
+                      "claim": "CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 have each been studied in 2 studies.",
+                      "evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "EcR",
+                    "SeCHY2",
+                    "SeTH",
+                    "SeRNase1+SeTH",
+                    "SeRNase1/2/3/4+SeTH",
+                    "SeRNase2+SeTH",
+                    "SeRNase3+SeTH",
+                    "SeRNase4+SeTH",
+                    "V-ATPase-A",
+                    "CHY2",
+                    "Chi-h",
+                    "Chitin synthase A",
+                    "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                    "Glutaredoxin 1",
+                    "Hsp70",
+                    "PGDS",
+                    "SeCad1b",
+                    "SePGRP-LB",
+                    "SeRNase1",
+                    "SeRNase2"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCHY2",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeTH",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1+SeTH",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2+SeTH",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase3+SeTH",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase4+SeTH",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "V-ATPase-A",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CHY2",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chi-h",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chitin synthase A",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Glutaredoxin 1",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Hsp70",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "PGDS",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCad1b",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SePGRP-LB",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2",
+                      "evidence_id": "session:v16-V16-NL-N-002:e2",
+                      "task_id": "task_1"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "What are the specific study details and RNAi efficacy results for the target gene EcR in Spodoptera exigua?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Which target genes have been studied in beet armyworm?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The target genes studied in beet armyworm include EcR (6 studies), SeCHY2 (4 studies), SeTH (4 studies), combinations of SeRNase and SeTH (each 3 studies), V-ATPase-A (3 studies), and others such as CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 (each 2 studies).",
+            "markdown": "The target genes studied in beet armyworm include EcR (6 studies), SeCHY2 (4 studies), SeTH (4 studies), combinations of SeRNase and SeTH (each 3 studies), V-ATPase-A (3 studies), and others such as CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 (each 2 studies).",
+            "followup_questions": [
+              "What are the specific study details and RNAi efficacy results for the target gene EcR in Spodoptera exigua?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-NL-N-002:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Spodoptera exigua",
+                "value": "Spodoptera exigua",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 31535.0,
+        "route_ms": 0.1,
+        "planner_ms": 10193.23,
+        "gate_ms": 103.02,
+        "tool_ms": 349.11,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 4325.24,
+        "total_ms": 29445.75,
+        "planner_input_chars": 842,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4929,
+        "planner_input_est_tokens": 210,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1232,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 4556,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 28963.84,
+        "llm_input_chars": 35939,
+        "llm_output_chars": 4128
+      },
+      "event_count": 32,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "d6e554ca-8558-4ffb-b65d-68c80ee3cf03",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "d6e554ca-8558-4ffb-b65d-68c80ee3cf03",
+            "question": "Which target genes have been studied in beet armyworm?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Which target genes have been studied in beet armyworm?",
+                "goal": "Find the target genes associated with beet armyworm.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "intent_1",
+                "task_id": "task_1",
+                "tool": "entity_value_search",
+                "params": {
+                  "limit": 5,
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm"
+                }
+              },
+              {
+                "id": "intent_2",
+                "task_id": "task_1",
+                "tool": "top_values",
+                "params": {
+                  "limit": 20,
+                  "field_concept": "target_gene",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-NL-N-002:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-NL-N-002:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 5,
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm"
+                },
+                "summary": "entity_value_search returned 5 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "beet armyworm",
+                  "candidates": [
+                    {
+                      "value": "Spodoptera exigua",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Mythimna separata",
+                      "confidence": 0.6233,
+                      "source": "entity_index",
+                      "matched_alias": "Oriental armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera frugiperda",
+                      "confidence": 0.5885,
+                      "source": "entity_index",
+                      "matched_alias": "Fall Armyworm",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Loxostege sticticalis",
+                      "confidence": 0.51,
+                      "source": "entity_index",
+                      "matched_alias": "Beet Webworm Moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Spodoptera litura",
+                      "confidence": 0.4857,
+                      "source": "entity_index",
+                      "matched_alias": "Tropical armyworm moth",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 328.8
+              },
+              {
+                "id": "session:v16-V16-NL-N-002:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "session:v16-V16-NL-N-002:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-NL-N-002:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concept": "target_gene"
+                },
+                "summary": "top_values returned 20 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "ranked_items": [
+                    {
+                      "value": "EcR",
+                      "count": 6
+                    },
+                    {
+                      "value": "SeCHY2",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeTH",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeRNase1+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase2+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase3+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "V-ATPase-A",
+                      "count": 3
+                    },
+                    {
+                      "value": "CHY2",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chi-h",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chitin synthase A",
+                      "count": 2
+                    },
+                    {
+                      "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "count": 2
+                    },
+                    {
+                      "value": "Glutaredoxin 1",
+                      "count": 2
+                    },
+                    {
+                      "value": "Hsp70",
+                      "count": 2
+                    },
+                    {
+                      "value": "PGDS",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeCad1b",
+                      "count": 2
+                    },
+                    {
+                      "value": "SePGRP-LB",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase1",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase2",
+                      "count": 2
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "task_1",
+                  "tool_call_id": "intent_2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-NL-N-002:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 20.16
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "The target genes studied in beet armyworm include EcR (6 studies), SeCHY2 (4 studies), SeTH (4 studies), combinations of SeRNase and SeTH (each 3 studies), V-ATPase-A (3 studies), and others such as CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 (each 2 studies).",
+              "claims": [
+                {
+                  "claim": "EcR has been studied in 6 studies.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                {
+                  "claim": "SeCHY2 and SeTH have each been studied in 4 studies.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                {
+                  "claim": "Combinations such as SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH, and V-ATPase-A have been studied in 3 studies each.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                {
+                  "claim": "CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 have each been studied in 2 studies.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "What are the specific study details and RNAi efficacy results for the target gene EcR in Spodoptera exigua?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-NL-N-002:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which target genes have been studied in beet armyworm?",
+                      "goal": "Find the target genes associated with beet armyworm."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm",
+                        "limit": 5
+                      }
+                    },
+                    {
+                      "id": "intent_2",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "intent_1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 20
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "task_1",
+                      "question": "Which target genes have been studied in beet armyworm?",
+                      "goal": "Find the target genes associated with beet armyworm.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm",
+                        "limit": 5
+                      }
+                    },
+                    {
+                      "id": "intent_2",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "intent_1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ],
+                        "limit": 20
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm",
+                      "limit": 5
+                    }
+                  },
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "intent_1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ],
+                      "limit": 20
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "intent_1",
+                    "task_id": "task_1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "limit": 5,
+                      "field_concept": "target_pest",
+                      "query": "beet armyworm"
+                    }
+                  },
+                  {
+                    "id": "intent_2",
+                    "task_id": "task_1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 20,
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-NL-N-002:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-NL-N-002:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "intent_1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "limit": 5,
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "intent_2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "intent_2",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "params": {
+                        "limit": 20,
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-002:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-NL-N-002:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "intent_1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_1",
+                      "task_id": "task_1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 5,
+                        "field_concept": "target_pest",
+                        "query": "beet armyworm"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "intent_2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "intent_2",
+                      "task_id": "task_1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-NL-N-002:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-NL-N-002:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concept": "target_gene"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-NL-N-002:e1",
+                  "session:v16-V16-NL-N-002:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "task_1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-NL-N-002:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 10193.23,
+                "tool_ms": 349.11,
+                "judge_ms": 0.0,
+                "planner_input_chars": 842,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.1,
+              "planner_ms": 10193.23,
+              "gate_ms": 103.02,
+              "tool_ms": 349.11,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 4325.24,
+              "total_ms": 29445.75,
+              "planner_input_chars": 842,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4929,
+              "planner_input_est_tokens": 210,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1232,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 4556,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 28963.84,
+              "llm_input_chars": 35939,
+              "llm_output_chars": 4128
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-NL-N-002",
+              "next_evidence_number": 3,
+              "last_question": "Which target genes have been studied in beet armyworm?",
+              "tasks": [
+                {
+                  "id": "task_1",
+                  "question": "Which target genes have been studied in beet armyworm?",
+                  "goal": "Find the target genes associated with beet armyworm.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-NL-N-002:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "session:v16-V16-NL-N-002:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-NL-N-002:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concept": "target_gene"
+                  },
+                  "summary": "top_values returned 20 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_gene",
+                    "ranked_items": [
+                      {
+                        "value": "EcR",
+                        "count": 6
+                      },
+                      {
+                        "value": "SeCHY2",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeTH",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeRNase1+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase1/2/3/4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase2+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase3+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "V-ATPase-A",
+                        "count": 3
+                      },
+                      {
+                        "value": "CHY2",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chi-h",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chitin synthase A",
+                        "count": 2
+                      },
+                      {
+                        "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                        "count": 2
+                      },
+                      {
+                        "value": "Glutaredoxin 1",
+                        "count": 2
+                      },
+                      {
+                        "value": "Hsp70",
+                        "count": 2
+                      },
+                      {
+                        "value": "PGDS",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeCad1b",
+                        "count": 2
+                      },
+                      {
+                        "value": "SePGRP-LB",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase1",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase2",
+                        "count": 2
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "task_1",
+                    "tool_call_id": "intent_2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-NL-N-002:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 20.16
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "EcR has been studied in 6 studies.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                {
+                  "claim": "SeCHY2 and SeTH have each been studied in 4 studies.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                {
+                  "claim": "Combinations such as SeRNase1+SeTH, SeRNase1/2/3/4+SeTH, SeRNase2+SeTH, SeRNase3+SeTH, SeRNase4+SeTH, and V-ATPase-A have been studied in 3 studies each.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                },
+                {
+                  "claim": "CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 have each been studied in 2 studies.",
+                  "evidence_ids": [
+                    "session:v16-V16-NL-N-002:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "EcR",
+                "SeCHY2",
+                "SeTH",
+                "SeRNase1+SeTH",
+                "SeRNase1/2/3/4+SeTH",
+                "SeRNase2+SeTH",
+                "SeRNase3+SeTH",
+                "SeRNase4+SeTH",
+                "V-ATPase-A",
+                "CHY2",
+                "Chi-h",
+                "Chitin synthase A",
+                "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                "Glutaredoxin 1",
+                "Hsp70",
+                "PGDS",
+                "SeCad1b",
+                "SePGRP-LB",
+                "SeRNase1",
+                "SeRNase2"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCHY2",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeTH",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1+SeTH",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1/2/3/4+SeTH",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2+SeTH",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase3+SeTH",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase4+SeTH",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "V-ATPase-A",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CHY2",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chi-h",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chitin synthase A",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Glutaredoxin 1",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Hsp70",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "PGDS",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCad1b",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SePGRP-LB",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2",
+                  "evidence_id": "session:v16-V16-NL-N-002:e2",
+                  "task_id": "task_1"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "What are the specific study details and RNAi efficacy results for the target gene EcR in Spodoptera exigua?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Which target genes have been studied in beet armyworm?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The target genes studied in beet armyworm include EcR (6 studies), SeCHY2 (4 studies), SeTH (4 studies), combinations of SeRNase and SeTH (each 3 studies), V-ATPase-A (3 studies), and others such as CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 (each 2 studies).",
+        "markdown": "The target genes studied in beet armyworm include EcR (6 studies), SeCHY2 (4 studies), SeTH (4 studies), combinations of SeRNase and SeTH (each 3 studies), V-ATPase-A (3 studies), and others such as CHY2, Chi-h, Chitin synthase A, Glutaredoxin 1, Hsp70, PGDS, SeCad1b, SePGRP-LB, SeRNase1, and SeRNase2 (each 2 studies).",
+        "followup_questions": [
+          "What are the specific study details and RNAi efficacy results for the target gene EcR in Spodoptera exigua?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-NL-N-002:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Spodoptera exigua",
+            "value": "Spodoptera exigua",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-NL-N-002",
+      "category": "normalization",
+      "question": "Which target genes have been studied in beet armyworm?",
+      "answer": "I cannot access a database or retrieve specific project records, so I cannot provide a definitive list of target genes from the benchmark’s dataset. Based on general scientific knowledge, RNAi studies in beet armyworm (*Spodoptera exigua*) have commonly targeted genes involved in essential physiological processes, such as chitin synthase, juvenile hormone esterase, ecdysone receptor, vacuolar ATPase, and various cytochrome P450s. However, for the precise set of target genes in your specific benchmark, you would need to consult the project’s database directly.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 3435,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

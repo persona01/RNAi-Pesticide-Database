@@ -1,0 +1,1691 @@
+{
+  "schema_version": "ai-reader-semantic-gold-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-launch-semantic",
+  "paper_index": 1,
+  "pdf_sha256": "74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+  "truth_boundary": "original_paper_only",
+  "migration": {
+    "source_version": "ai-reader-benchmark-v2-schema-facts",
+    "method": "deterministic launch-core filtering; no model or GPT judge"
+  },
+  "fact_count": 31,
+  "facts": [
+    {
+      "gold_fact_id": "p01_g001",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Target Pest",
+      "canonical_value": "Tuta absoluta",
+      "accepted_variants": [
+        "T. absoluta",
+        "tomato leafminer"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "ryanodine receptor",
+                "RyR",
+                "TaRy"
+              ]
+            },
+            {
+              "physical_column": "RNA Type",
+              "accepted_values": [
+                "dsRNA",
+                "long double-stranded RNA"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 1,
+          "quote": "This study uses RNAi to target RyR transcripts of T. absoluta."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The paper explicitly identifies the current-study target pest.",
+      "semantic_class": "target_pest",
+      "preferred_public_fields": [
+        "Target Pest"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g002",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Pest Order",
+      "canonical_value": "Lepidoptera",
+      "accepted_variants": [
+        "lepidopteran",
+        "lepidopteran moth"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 1,
+          "quote": "many lepidopteran species are recalcitrant to RNAi, Tuta absoluta"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The paper explicitly describes T. absoluta in the lepidopteran context.",
+      "semantic_class": "pest_order",
+      "preferred_public_fields": [
+        "Pest Order"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g003",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Pest Developmental Stage",
+      "canonical_value": "first-instar larvae",
+      "accepted_variants": [
+        "1st instar larvae",
+        "first instar T. absoluta larvae"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "tomato leaflets",
+                "whole tomato plants",
+                "tomato leaf tissue"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 3,
+          "quote": "first instar larvae were placed on leaflets to feed and mine the leaf tissue"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The target-pest stage used in efficacy bioassays is explicit.",
+      "semantic_class": "pest_developmental_stage",
+      "preferred_public_fields": [
+        "Pest Developmental Stage"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g004",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Pest Developmental Stage",
+      "canonical_value": "fourth-instar larvae",
+      "accepted_variants": [
+        "4th instar larvae",
+        "fourth instar T. absoluta larvae"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 4,
+          "quote": "Fourth instar T. absoluta larvae were then allowed to feed on leaves of treated plants for 24 h."
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The current-study fluorescent delivery experiment explicitly used fourth-instar target larvae.",
+      "semantic_class": "pest_developmental_stage",
+      "preferred_public_fields": [
+        "Pest Developmental Stage"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g005",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Target Gene",
+      "canonical_value": "ryanodine receptor (RyR; TaRy)",
+      "accepted_variants": [
+        "RyR",
+        "TaRy",
+        "ryanodine receptor",
+        "T. absoluta ryanodine receptor"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "RNA Type",
+              "accepted_values": [
+                "dsRNA",
+                "long double-stranded RNA"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 1,
+          "quote": "This study uses RNAi to target RyR transcripts of T. absoluta."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The current-study RNAi target gene is stated directly.",
+      "semantic_class": "target_gene",
+      "preferred_public_fields": [
+        "Target Gene"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g007",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Gene Function",
+      "canonical_value": "intracellular calcium channel regulating Ca2+ release",
+      "accepted_variants": [
+        "regulates intracellular calcium release",
+        "calcium-release channel",
+        "regulating Ca2+ release in the post-synaptic axon"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 1,
+          "quote": "Ryanodine receptors (RyRs) are intracellular calcium channels regulating Ca2+ release in the post-synaptic axon."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The target-gene molecular function is stated in the paper.",
+      "semantic_class": "gene_function",
+      "preferred_public_fields": [
+        "Gene Function"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g008",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "RNA Type",
+      "canonical_value": "long double-stranded RNA (dsRNA)",
+      "accepted_variants": [
+        "dsRNA",
+        "long dsRNA",
+        "TaRy dsRNA"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 4,
+          "quote": "A Thermo MEGAscript RNAi kit was then used to synthesise dsRNA from the T7 dsRNA template."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The active RNA molecule is explicitly double-stranded RNA.",
+      "semantic_class": "rna_type",
+      "preferred_public_fields": [
+        "RNA Type"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g009",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "RNA Production Method",
+      "canonical_value": "T7 in-vitro transcription using a Thermo MEGAscript RNAi kit",
+      "accepted_variants": [
+        "T7 transcription",
+        "T7 RNA polymerase in-vitro transcription",
+        "MEGAscript RNAi kit"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "RNA Type",
+              "accepted_values": [
+                "dsRNA",
+                "long double-stranded RNA"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 4,
+          "quote": "A Thermo MEGAscript RNAi kit was then used to synthesise dsRNA from the T7 dsRNA template."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The paper gives the dsRNA synthesis method.",
+      "semantic_class": "rna_production_method",
+      "preferred_public_fields": [
+        "RNA Production Method"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g010",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "RNA Length",
+      "canonical_value": "486 bp",
+      "accepted_variants": [
+        "486-base pair",
+        "486 base pairs",
+        "486"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "RNA Type",
+              "accepted_values": [
+                "dsRNA",
+                "long double-stranded RNA"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 3,
+          "quote": "A 486-base pair (bp) sequence in the coding sequence was identified as a suitable target site."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The dsRNA target length is explicit.",
+      "semantic_class": "rna_length",
+      "preferred_public_fields": [
+        "RNA Length"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g012",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Delivery Material",
+      "canonical_value": "chitosan-sodium tripolyphosphate (CS-TPP) nanoparticles at a 5:1 CS:TPP ratio",
+      "accepted_variants": [
+        "CS-TPP nanoparticles",
+        "chitosan nanoparticles",
+        "chitosan-sodium tripolyphosphate nanoparticles",
+        "TaRy dsRNA-CS-TPP"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "RNA Type",
+              "accepted_values": [
+                "dsRNA",
+                "long double-stranded RNA"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 2,
+          "quote": "A ratio of 5:1 CS:TPP was used to formulate 250 μg of dsRNA."
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The tested carrier formulation is an explicit SIGS delivery material.",
+      "semantic_class": "delivery_material",
+      "preferred_public_fields": [
+        "Delivery Material"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g013",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Delivery Material",
+      "canonical_value": "unformulated (naked dsRNA; no carrier)",
+      "accepted_variants": [
+        "naked TaRy dsRNA",
+        "unformulated TaRy dsRNA",
+        "naked dsRNA"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "RNA Type",
+              "accepted_values": [
+                "dsRNA",
+                "long double-stranded RNA"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 2,
+          "quote": "naked TaRy dsRNA, naked Kan dsRNA, or TaRy dsRNA-CS-TPP"
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The paper explicitly distinguishes the carrier-free comparator as naked dsRNA.",
+      "semantic_class": "formulation_status",
+      "preferred_public_fields": [
+        "Delivery Material",
+        "Notes"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g014",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Feeding Material",
+      "canonical_value": "detached tomato leaflets",
+      "accepted_variants": [
+        "tomato leaflets",
+        "tomato leaf tissue",
+        "treated tomato leaves"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Pest Developmental Stage",
+              "accepted_values": [
+                "first-instar larvae",
+                "1st instar larvae"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 3,
+          "quote": "first instar larvae were placed on leaflets to feed and mine the leaf tissue containing treatments."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The target larvae consumed treated detached tomato leaflets.",
+      "semantic_class": "feeding_material",
+      "preferred_public_fields": [
+        "Feeding Material"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g015",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Feeding Material",
+      "canonical_value": "whole tomato plants",
+      "accepted_variants": [
+        "tomato plants",
+        "tomato leaves on whole plants",
+        "whole-plant tomato leaf tissue"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Pest Developmental Stage",
+              "accepted_values": [
+                "first-instar larvae",
+                "1st instar larvae"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 3,
+          "quote": "Five first instar larvae were introduced to each tomato plant on day 1"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The whole-plant assay exposed target larvae while feeding on tomato plants.",
+      "semantic_class": "feeding_material",
+      "preferred_public_fields": [
+        "Feeding Material"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g016",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Dosage",
+      "canonical_value": "1.75 μg dsRNA per day",
+      "accepted_variants": [
+        "1.75 μg/dsRNA/day",
+        "1750 ng dsRNA per day",
+        "1.75 µg/day"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "detached tomato leaflets",
+                "tomato leaflets"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "detached tomato leaflets",
+                "tomato leaflets"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 2,
+          "quote": "Dosing of leaflets was performed daily at 0 h, 24 h and 48 h at a dose of 1.75 μg/dsRNA/day"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "This is the explicit daily dsRNA exposure dose in the leaflet efficacy assay.",
+      "semantic_class": "dosage",
+      "preferred_public_fields": [
+        "Dosage"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g017",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Dosage",
+      "canonical_value": "5000 ng dsRNA per day",
+      "accepted_variants": [
+        "5 μg dsRNA per day",
+        "5000 ng/dsRNA/day",
+        "approximately 5000 ng dsRNA uptake per day"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 3,
+          "quote": "Dosing rates were equivalent to 5000 ng/dsRNA/day in dsRNA or dsRNA-CS-TPP treatment groups."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "This is the explicit daily dose in the whole-plant target-pest assay.",
+      "semantic_class": "dosage",
+      "preferred_public_fields": [
+        "Dosage"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g018",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Dosage",
+      "canonical_value": "20 μL of approximately 800 ng/μL Cy3-labelled 486 bp TaRy dsRNA (53.27 pmol)",
+      "accepted_variants": [
+        "20 μL labelled TaRy dsRNA-CS-TPP at approximately 800 ng/μL",
+        "20 μL of approximately 800 ng/μL labelled dsRNA",
+        "20 μL Cy3-labelled TaRy dsRNA-CS-TPP"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Pest Developmental Stage",
+              "accepted_values": [
+                "fourth-instar larvae",
+                "4th instar larvae"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants with intact roots"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 4,
+          "quote": "20 μL of approximately 800 ng/μL 486 bp TaRy dsRNA (53.27 pmol) was labelled."
+        },
+        {
+          "page": 4,
+          "quote": "Tomato plants with intact roots were supplied with 20 μL labelled dsRNA-CS-TPP as above for 24 h."
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The paper explicitly reports the RNA dose administered in the fluorescent delivery experiment.",
+      "semantic_class": "dosage",
+      "preferred_public_fields": [
+        "Dosage"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g020",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Duration",
+      "canonical_value": "dosed at 0, 24, and 48 h; gene expression assessed at 24, 48, and 72 h",
+      "accepted_variants": [
+        "24, 48, and 72 h",
+        "0 h, 24 h and 48 h dosing; 24 h, 48 h and 72 h sampling"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "detached tomato leaflets",
+                "tomato leaflets"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "1.75 μg dsRNA per day",
+                "1750 ng dsRNA per day"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 2,
+          "quote": "Dosing of leaflets was performed daily at 0 h, 24 h and 48 h"
+        },
+        {
+          "page": 3,
+          "quote": "Sampling for gene expression analysis was performed at 24 h, 48 h and 72 h"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The leaflet assay dosing and RNA-measurement time points are explicit.",
+      "semantic_class": "duration",
+      "preferred_public_fields": [
+        "Duration"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g021",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Duration",
+      "canonical_value": "daily dosing for 10 days",
+      "accepted_variants": [
+        "10 days",
+        "10-day exposure",
+        "dosed daily for 10 days"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "5000 ng dsRNA per day",
+                "5 μg dsRNA per day"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 3,
+          "quote": "with daily dosing repeated for 10 days."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The whole-plant survival exposure duration is explicit.",
+      "semantic_class": "duration",
+      "preferred_public_fields": [
+        "Duration"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g023",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Duration",
+      "canonical_value": "24 h root exposure followed by 24 h larval feeding",
+      "accepted_variants": [
+        "24 h plant-root uptake then 24 h larval feeding",
+        "roots supplied with labelled dsRNA-CS-TPP for 24 h; fourth-instar larvae fed for 24 h",
+        "24 h root treatment plus 24 h feeding"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Pest Developmental Stage",
+              "accepted_values": [
+                "fourth-instar larvae",
+                "4th instar larvae"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants with intact roots"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "20 μL of approximately 800 ng/μL Cy3-labelled 486 bp TaRy dsRNA",
+                "20 μL labelled TaRy dsRNA-CS-TPP at approximately 800 ng/μL"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 4,
+          "quote": "Tomato plants with intact roots were supplied with 20 μL labelled dsRNA-CS-TPP as above for 24 h. Fourth instar T. absoluta larvae were then allowed to feed on leaves of treated plants for 24 h."
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The two stages distinguish plant-root uptake from subsequent target-larva exposure and are therefore scored.",
+      "semantic_class": "duration",
+      "preferred_public_fields": [
+        "Duration"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g024",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "0.69-fold at 48 h",
+      "accepted_variants": [
+        "0.69 at 48 h",
+        "RyR transcript fold change 0.69 after 48 h"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "1.75 μg dsRNA per day",
+                "1750 ng dsRNA per day"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 6,
+          "quote": "T. absoluta RyR transcript fold change values after 48 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were 1.02, 0.69 and 0.41, respectively"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The paper explicitly reports the naked-TaRy relative transcript level at 48 h.",
+      "semantic_class": "relative_mrna_level",
+      "preferred_public_fields": [
+        "Relative mRNA Level"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g025",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "0.41-fold at 48 h",
+      "accepted_variants": [
+        "0.41 at 48 h",
+        "RyR transcript fold change 0.41 after 48 h"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "1.75 μg dsRNA per day",
+                "1750 ng dsRNA per day"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 6,
+          "quote": "T. absoluta RyR transcript fold change values after 48 h exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP were 1.02, 0.69 and 0.41, respectively"
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The paper explicitly reports the nanoformulated-TaRy relative transcript level at 48 h.",
+      "semantic_class": "relative_mrna_level",
+      "preferred_public_fields": [
+        "Relative mRNA Level"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g026",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "0.61-fold at 72 h",
+      "accepted_variants": [
+        "0.61 at 72 h",
+        "RyR transcript fold change 0.61 after 72 h"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "1.75 μg dsRNA per day",
+                "1750 ng dsRNA per day"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 6,
+          "quote": "T. absoluta RyR transcript fold change at 72 h following exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP"
+        },
+        {
+          "page": 6,
+          "quote": "were 1.03, 0.61 and 0.32 respectively"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The ordered treatment list and ordered values explicitly identify the naked-TaRy 72 h result.",
+      "semantic_class": "relative_mrna_level",
+      "preferred_public_fields": [
+        "Relative mRNA Level"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g027",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Relative mRNA Level",
+      "canonical_value": "0.32-fold at 72 h",
+      "accepted_variants": [
+        "0.32 at 72 h",
+        "RyR transcript fold change 0.32 after 72 h"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "1.75 μg dsRNA per day",
+                "1750 ng dsRNA per day"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 6,
+          "quote": "T. absoluta RyR transcript fold change at 72 h following exposure to Kan dsRNA-CS-TPP, naked TaRy dsRNA or TaRy dsRNA-CS-TPP"
+        },
+        {
+          "page": 6,
+          "quote": "were 1.03, 0.61 and 0.32 respectively"
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The ordered treatment list and ordered values explicitly identify the nanoformulated-TaRy 72 h result.",
+      "semantic_class": "relative_mrna_level",
+      "preferred_public_fields": [
+        "Relative mRNA Level"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g028",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Phenotype",
+      "canonical_value": "reduced larval survival",
+      "accepted_variants": [
+        "increased larval mortality",
+        "significant insect mortality",
+        "reduced T. absoluta survival"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 7,
+          "quote": "TaRy dsRNA-CS-TPP significantly reduces T. absoluta larval survival"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The principal whole-plant phenotype is stated directly.",
+      "semantic_class": "phenotype",
+      "preferred_public_fields": [
+        "Phenotype"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g029",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Phenotype",
+      "canonical_value": "reduced adult emergence",
+      "accepted_variants": [
+        "decreased adult emergence",
+        "reduced emergence"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Target Gene",
+              "accepted_values": [
+                "RyR",
+                "TaRy",
+                "ryanodine receptor"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "whole tomato plants",
+                "tomato plants"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 11,
+          "quote": "This RNAi effect was further demonstrated by a significantly reduced adult emergence in the dsRNA-CS-TPP treated group"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "Adult emergence is an explicit target-pest phenotype.",
+      "semantic_class": "phenotype",
+      "preferred_public_fields": [
+        "Phenotype"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g031",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Phenotypic Result",
+      "canonical_value": "62% corrected larval mortality after 10 days",
+      "accepted_variants": [
+        "62% corrected mortality",
+        "62 % mortality after 10 days"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "5000 ng dsRNA per day",
+                "5 μg dsRNA per day"
+              ]
+            },
+            {
+              "physical_column": "Duration",
+              "accepted_values": [
+                "10 days",
+                "daily dosing for 10 days"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 7,
+          "quote": "Following 10 days exposure, corrected mortality (Abbott’s) in the TaRy dsRNA-CS-TPP treated group was 62 %"
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The nanoformulated whole-plant mortality result is explicit and linked to dose and duration.",
+      "semantic_class": "phenotypic_result",
+      "preferred_public_fields": [
+        "Phenotypic Result"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g032",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Phenotypic Result",
+      "canonical_value": "23% corrected larval mortality after 10 days",
+      "accepted_variants": [
+        "23% corrected mortality",
+        "23 % mortality after 10 days"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            },
+            {
+              "physical_column": "Dosage",
+              "accepted_values": [
+                "5000 ng dsRNA per day",
+                "5 μg dsRNA per day"
+              ]
+            },
+            {
+              "physical_column": "Duration",
+              "accepted_values": [
+                "10 days",
+                "daily dosing for 10 days"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 7,
+          "quote": "corrected mortality in the naked dsRNA treated group was 23 %."
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The naked-dsRNA whole-plant mortality result is explicit.",
+      "semantic_class": "phenotypic_result",
+      "preferred_public_fields": [
+        "Phenotypic Result"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g033",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Phenotypic Result",
+      "canonical_value": "20% adult emergence",
+      "accepted_variants": [
+        "20 % emergence",
+        "adult emergence 20%"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Duration",
+              "accepted_values": [
+                "day 30",
+                "adult emergence assessed at day 30"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 11,
+          "quote": "20 % emergence in the dsRNA-CS-TPP group vs 60 % in the naked dsRNA group"
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The nanoformulated treatment's adult-emergence value is explicit.",
+      "semantic_class": "phenotypic_result",
+      "preferred_public_fields": [
+        "Phenotypic Result"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g034",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Phenotypic Result",
+      "canonical_value": "60% adult emergence",
+      "accepted_variants": [
+        "60 % emergence",
+        "adult emergence 60%"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            },
+            {
+              "physical_column": "Duration",
+              "accepted_values": [
+                "day 30",
+                "adult emergence assessed at day 30"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 11,
+          "quote": "20 % emergence in the dsRNA-CS-TPP group vs 60 % in the naked dsRNA group"
+        }
+      ],
+      "role": "primary_target",
+      "applicability_reason": "The naked-dsRNA treatment's adult-emergence value is explicit.",
+      "semantic_class": "phenotypic_result",
+      "preferred_public_fields": [
+        "Phenotypic Result"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g044",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Duration",
+      "canonical_value": "10 min, 30 min, and 24 h stability incubations",
+      "accepted_variants": [
+        "10 minutes, 30 minutes or 24 hours",
+        "10 min, 30 min or 24 h at 20 °C"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "unformulated (naked dsRNA; no carrier)",
+                "naked TaRy dsRNA"
+              ]
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 2,
+          "quote": "Incubations were allowed to proceed for 10 min, 30 min or 24 h at 20 ◦C."
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "The formulation-stability sampling schedule is explicit.",
+      "semantic_class": "duration",
+      "preferred_public_fields": [
+        "Duration"
+      ]
+    },
+    {
+      "gold_fact_id": "p01_g054",
+      "gold_categories": [
+        "sigs"
+      ],
+      "physical_column": "Duration",
+      "canonical_value": "24, 48, and 72 h after a single tomato-leaf dose",
+      "accepted_variants": [
+        "24, 48 and 72 h post application",
+        "72-hour tomato-leaf stability observation"
+      ],
+      "valid_bindings": [
+        {
+          "claims": [
+            {
+              "physical_column": "Target Pest",
+              "accepted_values": [
+                "Tuta absoluta",
+                "T. absoluta"
+              ]
+            },
+            {
+              "physical_column": "Delivery Material",
+              "accepted_values": [
+                "CS-TPP nanoparticles",
+                "chitosan-sodium tripolyphosphate nanoparticles"
+              ]
+            },
+            {
+              "physical_column": "Feeding Material",
+              "accepted_values": [
+                "tomato leaflets",
+                "tomato leaf tissue"
+              ]
+            }
+          ]
+        }
+      ],
+      "source_evidence": [
+        {
+          "page": 10,
+          "quote": "dsRNA was detected at similar levels in the leaf tip region after a single dose, 24, 48 and 72 h post application to tomato leaves."
+        }
+      ],
+      "role": "optimization",
+      "applicability_reason": "This is the distinct single-dose in-planta stability time series.",
+      "semantic_class": "duration",
+      "preferred_public_fields": [
+        "Duration"
+      ]
+    }
+  ]
+}

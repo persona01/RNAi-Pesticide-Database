@@ -2,7 +2,14 @@ import { ref } from 'vue'
 import { buildAssistantMessage } from 'src/components/AIassistant/assistantResponseAdapter.js'
 import { AssistantSseParser } from 'src/contracts/sseParser.js'
 
-const DEFAULT_TIMEOUT_MS = 60_000
+const BACKEND_CHAT_TIMEOUT_MS = 300_000
+
+const parseTimeoutMs = (value) => {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : BACKEND_CHAT_TIMEOUT_MS
+}
+
+const DEFAULT_TIMEOUT_MS = parseTimeoutMs(import.meta.env.VITE_AI_CHAT_TIMEOUT_MS)
 
 export async function consumeSSEStream(reader, onEvent) {
   const decoder = new TextDecoder()

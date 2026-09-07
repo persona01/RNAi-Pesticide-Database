@@ -1,0 +1,88 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 2,
+  "paper_doi": "10.3390/ijms23063267",
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_bare_v4r2_20260729/evaluated_runs/paper_02.json",
+  "prediction_public_result_pointer": "/public_result",
+  "prediction_file_sha256": "0a36e2fa417e4c75e70069c743d776d65ece452d3578f8dddb855b89cce9efb2",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_02.json",
+  "gold_file_sha256": "5da0b627c4d46947a0b17f531b699c85cd95fdcacaeb4aed3c3b7edc1a1d6f62",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "matched_gold_fact_ids": [
+    "p02_g001",
+    "p02_g002",
+    "p02_g003",
+    "p02_g004",
+    "p02_g007",
+    "p02_g009",
+    "p02_g010",
+    "p02_g011",
+    "p02_g012",
+    "p02_g013",
+    "p02_g014",
+    "p02_g015",
+    "p02_g016",
+    "p02_g017",
+    "p02_g018",
+    "p02_g019",
+    "p02_g020"
+  ],
+  "missing_gold_fact_ids": [
+    "p02_g005",
+    "p02_g006",
+    "p02_g008"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p02_g009",
+      "projection_id": "projection_c7b7ad640590924c2003",
+      "public_field": "delivery_material",
+      "public_value": "injection",
+      "reason": "Cross-field semantic match: the public field stores the source-supported application route rather than a material name."
+    },
+    {
+      "gold_fact_id": "p02_g010",
+      "projection_id": "projection_c7b7ad640590924c2003",
+      "public_field": "dosage",
+      "public_value": "0.6 µg",
+      "reason": "Semantic equivalence: the record context already fixes injected dsRNA in late female pupae, so omission of 'dsRNA per female pupa' is non-material."
+    },
+    {
+      "gold_fact_id": "p02_g015",
+      "projection_id": "projection_c7b7ad640590924c2003",
+      "public_field": "phenotypic_result",
+      "public_value": "significantly reduced ovary development, fecundity (total oviposition 32.84 ± 18.36 eggs per female), hatchability (58.39% ± 16.68%), and longevity (8.21 ± 2.15 d)",
+      "reason": "Source-supported qualitative summary preserves the ovary-development phenotype without reproducing the full 'fewer mature oocytes in 4 d females' wording."
+    }
+  ],
+  "non_penalizing_predictions": [
+    {
+      "issue_id": "p02_np_001",
+      "projection_id": "projection_c7b7ad640590924c2003",
+      "public_field": "delivery_material",
+      "public_value": "injection",
+      "reason": "Source-supported but placed in a broad delivery/material field instead of an application-method field; scored via semantic override rather than as an unsupported fact."
+    },
+    {
+      "issue_id": "p02_np_002",
+      "projection_id": "projection_c55ae108e2d80bb48010",
+      "public_field": "delivery_material",
+      "public_value": "injection",
+      "reason": "Same non-penalizing field-placement issue as the TaISWI row."
+    }
+  ],
+  "unsupported_prediction_facts": [],
+  "projection_eligibility": {
+    "eligible": true,
+    "reason": null,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0
+}

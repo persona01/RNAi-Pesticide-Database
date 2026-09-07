@@ -48,13 +48,13 @@
               <h5>{{ section.title }}</h5>
               <p>{{ section.body }}</p>
               <div v-if="section.images && section.images.length" class="help-image-group">
-                <img
+                <LazyImage
                   v-for="img in section.images"
                   :key="img.src"
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  loading="lazy"
+                  aspect-ratio="16 / 9"
                 />
               </div>
             </div>
@@ -75,13 +75,13 @@
               <h3>{{ section.title }}</h3>
               <p>{{ section.body }}</p>
               <div v-if="section.images && section.images.length" class="help-image-group">
-                <img
+                <LazyImage
                   v-for="img in section.images"
                   :key="img.src"
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  loading="lazy"
+                  aspect-ratio="16 / 9"
                 />
               </div>
             </article>
@@ -99,13 +99,13 @@
               <h3>{{ section.title }}</h3>
               <p>{{ section.body }}</p>
               <div v-if="section.images && section.images.length" class="help-image-group">
-                <img
+                <LazyImage
                   v-for="img in section.images"
                   :key="img.src"
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  loading="lazy"
+                  aspect-ratio="16 / 9"
                 />
               </div>
             </article>
@@ -123,13 +123,13 @@
               <h5>{{ section.title }}</h5>
               <p>{{ section.body }}</p>
               <div v-if="section.images && section.images.length" class="help-image-group">
-                <img
+                <LazyImage
                   v-for="img in section.images"
                   :key="img.src"
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  loading="lazy"
+                  aspect-ratio="16 / 9"
                 />
               </div>
             </div>
@@ -170,6 +170,7 @@
 </template>
 
 <script setup>
+import LazyImage from 'src/components/LazyImage.vue'
 const tocItems = [
   { id: 'introduction', label: 'Introduction' },
   { id: 'browse-tutorial', label: 'Browse Page User Tutorial' },
@@ -189,7 +190,7 @@ const introductionSections = [
     body:
       'Publications were collected from PubMed and Web of Science using RNA pesticide retrieval terms, duplicate and irrelevant studies were removed, and the extracted research data were categorized by mode of action into SIGS, HIGS, MIGS, VIGS, and OTHERS.',
     images: [
-      { src: '/picture/help/help-intro-data-processing.webp', alt: 'Data processing workflow for RNA pesticide database' },
+      { src: '/picture/help/optimized/help-intro-data-processing.webp', alt: 'Data processing workflow for RNA pesticide database' },
     ],
   },
   {
@@ -212,8 +213,8 @@ const browseTutorials = [
     body:
       'Users can open the SIGS page from the BROWSE menu. The page displays RNA pesticide records based on the SIGS mechanism, mainly including Target pest, RNA pesticide, Target gene, Experimental condition, RNAi effect, and Reference. Users can show or hide table columns, click detail to view complete entry information, use search and filtering tools, and review statistical visualizations related to the SIGS dataset.',
     images: [
-      { src: '/picture/help/help-browse-sigs-filters.webp', alt: 'SIGS page column filters' },
-      { src: '/picture/help/help-browse-sigs-detail.webp', alt: 'SIGS entry detail view' },
+      { src: '/picture/help/optimized/help-browse-sigs-filters.webp', alt: 'SIGS page column filters' },
+      { src: '/picture/help/optimized/help-browse-sigs-detail.webp', alt: 'SIGS entry detail view' },
     ],
   },
 ]
@@ -224,8 +225,8 @@ const functionTutorials = [
     body:
       'Open the Blast page from the top navigation bar, enter the nucleotide sequence of interest, select the target dataset and parameters, run the alignment, and review the returned results. Result entries can be opened to inspect the corresponding detail page.',
     images: [
-      { src: '/picture/help/help-func-blast-input.webp', alt: 'BLAST sequence input interface' },
-      { src: '/picture/help/help-func-blast-result.webp', alt: 'BLAST alignment results' },
+      { src: '/picture/help/optimized/help-func-blast-input.webp', alt: 'BLAST sequence input interface' },
+      { src: '/picture/help/optimized/help-func-blast-result.webp', alt: 'BLAST alignment results' },
     ],
   },
   {
@@ -233,8 +234,8 @@ const functionTutorials = [
     body:
       'AI Reader is an AI-assisted reading tool that extracts RNA pesticide-related information from uploaded papers. Users can open the page from the top navigation bar, upload a paper or drag a document into the upload window, and then review the structured extraction results after processing.',
     images: [
-      { src: '/picture/help/help-func-ai-reader-upload.webp', alt: 'AI Reader paper upload interface' },
-      { src: '/picture/help/help-func-ai-reader-result.webp', alt: 'AI Reader extraction results' },
+      { src: '/picture/help/optimized/help-func-ai-reader-upload.webp', alt: 'AI Reader paper upload interface' },
+      { src: '/picture/help/optimized/help-func-ai-reader-result.webp', alt: 'AI Reader extraction results' },
     ],
   },
   {
@@ -242,8 +243,8 @@ const functionTutorials = [
     body:
       'AI Assistant is an AI-powered helper for the RNA pesticide database. It can answer conceptual questions about RNA pesticides, handle database retrieval requests, and assist with comparative or summary-style analysis queries so users can explore the database more efficiently.',
     images: [
-      { src: '/picture/help/help-func-ai-assistant-entry.webp', alt: 'AI Assistant entry point' },
-      { src: '/picture/help/help-func-ai-assistant-chat.webp', alt: 'AI Assistant chat interface' },
+      { src: '/picture/help/optimized/help-func-ai-assistant-entry.webp', alt: 'AI Assistant entry point' },
+      { src: '/picture/help/optimized/help-func-ai-assistant-chat.webp', alt: 'AI Assistant chat interface' },
     ],
   },
 ]
@@ -254,8 +255,8 @@ const searchDownloadSections = [
     body:
       'Users can enter keywords in the homepage search bar and select a search scope from the drop-down menu on the left side. The search results can be further refined using column header filters.',
     images: [
-      { src: '/picture/help/help-search-home-input.webp', alt: 'Homepage search bar' },
-      { src: '/picture/help/help-search-home-results.webp', alt: 'Homepage search results' },
+      { src: '/picture/help/optimized/help-search-home-input.webp', alt: 'Homepage search bar' },
+      { src: '/picture/help/optimized/help-search-home-results.webp', alt: 'Homepage search results' },
     ],
   },
   {
@@ -263,8 +264,8 @@ const searchDownloadSections = [
     body:
       'Each dataset page provides its own search bar and column filtering functions, allowing precise retrieval and targeted screening within the corresponding module.',
     images: [
-      { src: '/picture/help/help-search-subpage-filter.webp', alt: 'Subpage search and filter' },
-      { src: '/picture/help/help-search-subpage-filter-2.webp', alt: 'Subpage column filtering' },
+      { src: '/picture/help/optimized/help-search-subpage-filter.webp', alt: 'Subpage search and filter' },
+      { src: '/picture/help/optimized/help-search-subpage-filter-2.webp', alt: 'Subpage column filtering' },
     ],
   },
   {
@@ -272,9 +273,9 @@ const searchDownloadSections = [
     body:
       'Partial data can be exported by clicking the Download button below the dataset on the current page. Full dataset downloads are available on the Download page, where CSV, XLSX, and ZIP formats are supported.',
     images: [
-      { src: '/picture/help/help-download-partial.webp', alt: 'Partial data download button' },
-      { src: '/picture/help/help-download-full.webp', alt: 'Full dataset download page' },
-      { src: '/picture/help/help-download-full-2.webp', alt: 'Download format options' },
+      { src: '/picture/help/optimized/help-download-partial.webp', alt: 'Partial data download button' },
+      { src: '/picture/help/optimized/help-download-full.webp', alt: 'Full dataset download page' },
+      { src: '/picture/help/optimized/help-download-full-2.webp', alt: 'Download format options' },
     ],
   },
 ]
@@ -667,6 +668,7 @@ h1 {
 .help-image {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
   border: 1px solid #e5e7eb;
   border-radius: 6px;

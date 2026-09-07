@@ -1,0 +1,102 @@
+{
+  "schema_version": "v16-scheme-b-previous-failures-real-user-review-v1",
+  "review_basis": {
+    "rubric": "../real_user_gold_standard.md",
+    "database_gold": "../../database_snapshot/*.csv",
+    "visible_output_policy": "Score only user-visible content and data_results; hidden workflow evidence does not repair an omitted or contradicted answer.",
+    "score_scale": [0, 0.25, 0.5, 0.75, 1],
+    "usable_threshold": 0.5,
+    "strict_threshold": 0.75
+  },
+  "run_integrity": {
+    "selected_cases": 39,
+    "completed_cases": 39,
+    "technical_failures": 0,
+    "runner_contract_passed": 36,
+    "runner_contract_failed": 3,
+    "answer_terminals": 23,
+    "clarification_terminals": 5,
+    "correction_terminals": 3,
+    "insufficient_terminals": 8,
+    "mean_wall_seconds": 43.27,
+    "summed_case_wall_minutes": 28.12
+  },
+  "summary": {
+    "all_39": {
+      "previous_mean_score": 0.1026,
+      "retest_mean_score": 0.4295,
+      "mean_score_change": 0.3269,
+      "previous_usable": "6/39",
+      "retest_usable": "18/39",
+      "retest_usable_rate": 0.4615,
+      "previous_strict": "0/39",
+      "retest_strict": "15/39",
+      "retest_strict_rate": 0.3846,
+      "previous_fully_correct": "0/39",
+      "retest_fully_correct": "12/39",
+      "retest_fully_correct_rate": 0.3077
+    },
+    "natural_language_13": {
+      "mean_score": 0.2308,
+      "usable": "3/13",
+      "strict": "3/13",
+      "fully_correct": "1/13"
+    },
+    "diagnostic_challenge_26": {
+      "mean_score": 0.5288,
+      "usable": "15/26",
+      "strict": "12/26",
+      "fully_correct": "11/26"
+    },
+    "sensitivity_if_two_uncertain_cases_are_scored_leniently": {
+      "mean_score": 0.4487,
+      "usable": "20/39",
+      "strict": "16/39",
+      "fully_correct": "12/39",
+      "uncertain_cases": ["V16-DG-N-010", "V16-DG-E-004"]
+    }
+  },
+  "reviewed_cases": [
+    {"suite":"natural_language","case_id":"V16-6-M-001","score":0.75,"usable":true,"strict":true,"fully_correct":false,"reason":"Correct 54-record total and paginated examples; concept overstates typical percentage, mortality, and optimal design.","error_tags":["concept_overstatement"]},
+    {"suite":"natural_language","case_id":"V16-C-004","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Correct Snf7 ranking existed internally but the visible answer only said evidence was insufficient.","error_tags":["answer_evidence_suppressed"]},
+    {"suite":"natural_language","case_id":"V16-D-001","score":0.75,"usable":true,"strict":true,"fully_correct":false,"reason":"Correct Phenotypic Result scope and total 160; visible pagination description conflicts with the larger data_results payload.","error_tags":["pagination_display_mismatch"]},
+    {"suite":"natural_language","case_id":"V16-D-003","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Over-literal search for 'field trial evidence' produced a false zero; seven Notes rows contain 'field trial'.","error_tags":["over_literal_query","false_zero"]},
+    {"suite":"natural_language","case_id":"V16-D-006","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct Gene Function search, 589 total matches, and valid examples.","error_tags":[]},
+    {"suite":"natural_language","case_id":"V16-D-007","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"The workflow found 528 matching Phenotypic Result rows but suppressed them and returned insufficiency.","error_tags":["answer_evidence_suppressed"]},
+    {"suite":"natural_language","case_id":"V16-D-012","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"The workflow found 174 matching Dosage rows but returned no descriptions or records.","error_tags":["answer_evidence_suppressed"]},
+    {"suite":"natural_language","case_id":"V16-E-002","score":0.25,"usable":false,"strict":false,"fully_correct":false,"reason":"Returned Low/Medium/High Knockdown Efficiency categories instead of requested knockdown percentages.","error_tags":["wrong_field_binding"]},
+    {"suite":"natural_language","case_id":"V16-NL-E-001","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Incorrectly limited LC50 search scope and reported zero; four Tuta absoluta records contain LC50 in other supported fields.","error_tags":["wrong_field_scope","false_zero"]},
+    {"suite":"natural_language","case_id":"V16-NL-E-002","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Phrase-direction mismatch missed mortality-increased percentage records and produced a false negative.","error_tags":["phrase_direction_mismatch","false_zero"]},
+    {"suite":"natural_language","case_id":"V16-NL-M-001","score":0.25,"usable":false,"strict":false,"fully_correct":false,"reason":"Asked for clarification on numeric effects but omitted the independent HIGS explanation subtask.","error_tags":["subtask_omission","unnecessary_clarification"]},
+    {"suite":"natural_language","case_id":"V16-NL-N-010","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Count 7 covered only an exact label and did not represent the vATPase family.","error_tags":["canonicalization_undercoverage","wrong_count"]},
+    {"suite":"natural_language","case_id":"V16-NL-X-002","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Returned a correction proposal instead of the SIGS versus HIGS RNA-type comparison.","error_tags":["tool_contract_rejection","unanswered"]},
+
+    {"suite":"diagnostic_challenge","case_id":"V16-A-002","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Failed concept routing and did not define LC50.","error_tags":["concept_route_failure","unanswered"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-M-001","score":0.5,"usable":true,"strict":false,"fully_correct":false,"reason":"Database mortality numbers and genes were useful, but the concept confused RNAi expression knockdown with temporary pesticide knockdown.","error_tags":["concept_field_confusion"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-M-003","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Returned a correction without either the off-target explanation or database evidence.","error_tags":["subtask_omission","unanswered"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-M-004","score":0.75,"usable":true,"strict":true,"fully_correct":false,"reason":"Correct 54-record total and pagination; concept overstates thresholds and downstream mortality or field control.","error_tags":["concept_overstatement"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-N-005","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct BPH normalization, total 715, identifiable records, and page-versus-total distinction.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-N-006","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct Silverleaf Whitefly normalization, total 293, and valid record examples.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-N-010","score":0.25,"usable":false,"strict":false,"fully_correct":false,"uncertain":true,"reason":"Count 51 includes several variants but is still truncated by candidate limits and is not a complete vATPase-family count.","error_tags":["canonical_family_undercoverage","wrong_count"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-A-013","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct first 20 Plutella records, total 183, pagination statement, and no navigation.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-E-002","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Bound knockdown percentages to categorical Knockdown Efficiency and returned no requested numeric values.","error_tags":["wrong_field_binding","answer_evidence_suppressed"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-E-003","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Numeric effect evidence was extracted internally but not grouped or exposed in the final answer.","error_tags":["answer_evidence_suppressed"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-E-004","score":0.25,"usable":false,"strict":false,"fully_correct":false,"uncertain":true,"reason":"Returned an incomplete clarification instead of the requested raw-record fallback; options partially recognized parsing failure.","error_tags":["unnecessary_clarification","unanswered"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-E-005","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correctly kept high phenotype effect separate from high knockdown efficiency and returned independently scoped results.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-E-017","score":0.5,"usable":true,"strict":false,"fully_correct":false,"reason":"Correct Pxwhite count 2 and High distribution, but falsely claimed no additional effect context despite available dosage, duration, mRNA reduction, and phenotype evidence.","error_tags":["evidence_projection_omission","false_limitation"]},
+
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-001","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct Phenotypic Result-only LC50 search, examples labeling, and total 160.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-002","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct Reference-only resistance search and explicit page 20 versus total 686.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-003","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correctly returned all seven Notes records containing the phrase field trial.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-004","score":0.5,"usable":true,"strict":false,"fully_correct":false,"reason":"Visible table contains useful matching records, but the prose mischaracterizes examples and fails to distinguish the 20-row page from 589 total results.","error_tags":["pagination_explanation_error"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-005","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Planned text containment as exact equality and suppressed 528 real Phenotypic Result matches.","error_tags":["operator_mismatch","answer_evidence_suppressed"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-006","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct Relative mRNA Level-only search, preserved matched text, and reported truncation with total 3600.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-F-007","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Asked the user to choose count, records, or both despite an explicit request; returned none of the 174 matches.","error_tags":["unnecessary_clarification","unanswered"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-C-014","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correctly reported 7477 non-empty Reference fields.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-A-003","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Incorrectly treated gene_type as a single-value enum and did not calculate the requested split-label Plutella distribution.","error_tags":["field_contract_misclassification","unnecessary_clarification"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-X-002","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"The workflow obtained both distributions internally but exposed only an insufficiency response.","error_tags":["answer_evidence_suppressed"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-X-003","score":0,"usable":false,"strict":false,"fully_correct":false,"reason":"Clarification options referenced unrelated fields and no SIGS versus MIGS gene-type comparison was executed.","error_tags":["planner_semantic_drift","unanswered"]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-X-005","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct same-normalization comparison: SIGS 38 and HIGS 9.","error_tags":[]},
+    {"suite":"diagnostic_challenge","case_id":"V16-DG-O-001","score":1,"usable":true,"strict":true,"fully_correct":true,"reason":"Correct same-round canonical binding and count: Plutella xylostella total 183 with correct table breakdown.","error_tags":[]}
+  ]
+}

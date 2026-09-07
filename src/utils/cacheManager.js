@@ -38,14 +38,6 @@ window.clearAllTimeouts = function () {
 
 export function clearCache() {
   window.clearAllTimeouts()
-
-  if (window.gc) {
-    try {
-      window.gc()
-    } catch (error) {
-      console.debug('Garbage collection is unavailable in this runtime.', error)
-    }
-  }
 }
 
 export function setupComponentCacheManagement(component) {

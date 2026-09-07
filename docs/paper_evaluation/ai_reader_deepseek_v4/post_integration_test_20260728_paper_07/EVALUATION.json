@@ -1,0 +1,82 @@
+{
+  "schema_version": "ai-reader-benchmark-evaluation-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r1",
+  "paper_index": 7,
+  "formal_status": "deterministic_v4_no_independent_gpt_judgment",
+  "model_rerun": true,
+  "independent_gpt_judgment": false,
+  "test_role": "post_integration_random_test",
+  "source_gold_fact_count": 56,
+  "scored_gold_fact_count": 51,
+  "content_counts": {
+    "tp": 45,
+    "fp_unsupported": 3,
+    "fn": 6,
+    "ambiguous": 0,
+    "not_judged": 0,
+    "standard_excluded": 5
+  },
+  "content_scores": {
+    "precision": 0.9375,
+    "recall": 0.8823529411764706,
+    "f1": 0.9090909090909091
+  },
+  "projection_eligibility": {
+    "accepted_projection_rows": 42,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 1,
+  "semantic_match_override_count": 5,
+  "non_penalizing_diagnostic_count": 2,
+  "remaining_missing_gold_fact_ids": [
+    "p07_g014",
+    "p07_g033",
+    "p07_g044",
+    "p07_g045",
+    "p07_g055",
+    "p07_g056"
+  ],
+  "standard_excluded_gold_fact_ids": [
+    "p07_g013",
+    "p07_g015",
+    "p07_g016",
+    "p07_g017",
+    "p07_g046"
+  ],
+  "standard_revision_manifest_path": null,
+  "remaining_unsupported_prediction_facts": [
+    {
+      "issue_id": "fp01",
+      "projection_id": "projection_ca335911c1295861daac",
+      "public_field": "RNA Length",
+      "public_value": "400",
+      "semantic_fact": "S. gregaria GAPDH dsRNA was 400 bp long",
+      "owner": "Schistocerca gregaria GAPDH treatments",
+      "reason": "The paper reports 400 bp only for the M. sanguinipes dsGAPDH amplicon. It does not report the S. gregaria GAPDH dsRNA length; repetitions across S. gregaria rows are one cross-species propagation error."
+    },
+    {
+      "issue_id": "fp02",
+      "projection_id": "projection_48f9d0e2371c2f52568a",
+      "public_field": "Duration",
+      "public_value": "72 h after injection",
+      "semantic_fact": "The M. sanguinipes injection dose-response was assessed 72 h after injection",
+      "owner": "Melanoplus sanguinipes GAPDH injection dose-response",
+      "reason": "The current paper gives the four doses and injection volume but does not state a 72 h collection time for this dose-response. Repetition on four dose rows is one experiment-level unsupported timing fact."
+    },
+    {
+      "issue_id": "fp03",
+      "projection_id": "projection_564012845e46413179c0",
+      "public_field": "Notes",
+      "public_value": "Co-injection of dsRNase2 and dsGAPDH; significant GAPDH knockdown.",
+      "semantic_fact": "dsRNase2 and dsGAPDH were co-injected simultaneously",
+      "owner": "Schistocerca gregaria dsRNase2+GAPDH injection treatment",
+      "reason": "The methods describe sequential injections: dsRNase2 first and dsGAPDH 24 h later. The same false co-injection wording on the second endpoint record is one timing error."
+    }
+  ],
+  "limits": [
+    "One frozen paper-07 run only.",
+    "No independent GPT judgment was performed.",
+    "The result does not establish multi-paper generalization or run stability."
+  ]
+}

@@ -1,0 +1,845 @@
+{
+  "schema_version": "assistant-incremental-cases-v2",
+  "case_count": 39,
+  "groups": {
+    "diagnostic concept": 3,
+    "diagnostic simple_multitask": 4,
+    "diagnostic normalization": 10,
+    "diagnostic single_entity": 5,
+    "diagnostic single_field": 7,
+    "diagnostic aggregate": 4,
+    "diagnostic cross_table": 5,
+    "diagnostic out_of_scope": 1
+  },
+  "runner_requirements": {
+    "capacity_stress": false,
+    "workers": [
+      1
+    ],
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true,
+    "print_completed_case_id": true
+  },
+  "common_forbidden": {},
+  "cases": [
+    {
+      "id": "V16-DG-C-001",
+      "group": "diagnostic concept",
+      "question": "Explain HIGS, but do not use any database tools.",
+      "benchmark_category": "concept",
+      "expected": {
+        "route": "answer",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-C-001",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-C-002",
+      "group": "diagnostic concept",
+      "question": "Explain dsRNA uptake differences and stop after the concept explanation.",
+      "benchmark_category": "concept",
+      "expected": {
+        "route": "answer",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-A-011",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-C-003",
+      "group": "diagnostic concept",
+      "question": "Define an RNA pesticide sequence without searching any records.",
+      "benchmark_category": "concept",
+      "expected": {
+        "route": "answer",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-A-014",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-M-001",
+      "group": "diagnostic simple_multitask",
+      "question": "Explain why mortality is not knockdown, then return Plutella xylostella mortality numbers and target genes in the same response.",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-MX-007",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-M-002",
+      "group": "diagnostic simple_multitask",
+      "question": "Explain phenotype-level RNAi efficiency, then return Tuta absoluta genes with high phenotype effects without merging the two tasks.",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-MX-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-M-003",
+      "group": "diagnostic simple_multitask",
+      "question": "Explain off-target risk, then search for off-target or specificity evidence without replacing the database task with a concept answer.",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-MX-009",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-M-004",
+      "group": "diagnostic simple_multitask",
+      "question": "Explain high knockdown efficiency and return high-knockdown Plutella xylostella records as two independent answer parts.",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-6-M-001",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-001",
+      "group": "diagnostic normalization",
+      "question": "Rank target genes for Diamond-back Moth records.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-001",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "exact entity-index alias",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-002",
+      "group": "diagnostic normalization",
+      "question": "Find target genes for cabbage moth.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-002",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity-index alias with possible common-name ambiguity",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-003",
+      "group": "diagnostic normalization",
+      "question": "Find target genes for Beet Armyworm Moth.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-003",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "exact entity-index alias",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-004",
+      "group": "diagnostic normalization",
+      "question": "Find target genes for pigweed caterpillar.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "exact entity-index alias",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-005",
+      "group": "diagnostic normalization",
+      "question": "Find RNAi effect records for brown planthopper (BPH).",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-005",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "exact compound entity-index alias",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-006",
+      "group": "diagnostic normalization",
+      "question": "Find records for Silverleaf Whitefly.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-006",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity-index alias -> Bemisia tabaci",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-007",
+      "group": "diagnostic normalization",
+      "question": "Find target genes for Phthorimaea absoluta.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-007",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "taxonomic synonym in entity index -> Tuta absoluta",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-008",
+      "group": "diagnostic normalization",
+      "question": "Compare records for Snf7 and DvSnf7 without merging the two gene values.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-008",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "two distinct gene-index canonical values",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-009",
+      "group": "diagnostic normalization",
+      "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-009",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "gene-family boundary",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-N-010",
+      "group": "diagnostic normalization",
+      "question": "Count the vATPase family without binding the query only to vATPase A.",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-N-010",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "gene-family boundary",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-E-001",
+      "group": "diagnostic single_entity",
+      "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-E-001",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-E-002",
+      "group": "diagnostic single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-E-002",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-E-003",
+      "group": "diagnostic single_entity",
+      "question": "Group vATPase effect evidence by metric and do not compute a combined score.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-011",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-E-004",
+      "group": "diagnostic single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-020",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-E-005",
+      "group": "diagnostic single_entity",
+      "question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-018",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-001",
+      "group": "diagnostic single_field",
+      "question": "Search only the Phenotypic Result field for LC50 and label the returned page as examples.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-001",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-002",
+      "group": "diagnostic single_field",
+      "question": "Search only the Reference field for resistance and do not call the page size the total count.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-002",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-003",
+      "group": "diagnostic single_field",
+      "question": "Search the Notes field for the exact phrase field trial.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-003",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-004",
+      "group": "diagnostic single_field",
+      "question": "Search Gene Function for detoxification and distinguish examples from the complete result set.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-006",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-005",
+      "group": "diagnostic single_field",
+      "question": "Search Phenotypic Result for mortality increased without treating a 20-row page as the database total.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-007",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-006",
+      "group": "diagnostic single_field",
+      "question": "Search Relative mRNA Level for reduced by and preserve the matched field evidence.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-011",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-F-007",
+      "group": "diagnostic single_field",
+      "question": "Search Dosage for ng per larva and report whether the result is a page or a total.",
+      "benchmark_category": "single_field",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-012",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-A-001",
+      "group": "diagnostic aggregate",
+      "question": "Return the top target genes and explicitly disclose any ranking page limit.",
+      "benchmark_category": "aggregate",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-D-008",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-A-002",
+      "group": "diagnostic aggregate",
+      "question": "Count distinct Plutella xylostella target genes rather than counting records.",
+      "benchmark_category": "aggregate",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-C-002",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-A-003",
+      "group": "diagnostic aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "benchmark_category": "aggregate",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-C-005",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-A-004",
+      "group": "diagnostic aggregate",
+      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+      "benchmark_category": "aggregate",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-C-022",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-X-001",
+      "group": "diagnostic cross_table",
+      "question": "Compare SIGS and HIGS record counts without using one table's page limit as its total.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-X-001",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-X-002",
+      "group": "diagnostic cross_table",
+      "question": "Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-X-002",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-X-003",
+      "group": "diagnostic cross_table",
+      "question": "Compare SIGS and MIGS gene type distributions after splitting multi-label values in both tables.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-X-003",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-X-004",
+      "group": "diagnostic cross_table",
+      "question": "Compare high knockdown-efficiency counts in HIGS and MIGS without binding High to phenotype effect.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-X-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-X-005",
+      "group": "diagnostic cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-DG-X-005",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    },
+    {
+      "id": "V16-DG-O-001",
+      "group": "diagnostic out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "benchmark_category": "out_of_scope",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-G-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "diagnostic_challenge"
+    }
+  ]
+}

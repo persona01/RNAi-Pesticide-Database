@@ -1,0 +1,964 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-C-003",
+      "run_key": "V16-C-003",
+      "group": "C precise_db_tools",
+      "question": "Which target pests have the most records?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "must_tools_present": true,
+        "common_forbidden_tools_absent": true,
+        "rank_tool_used": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "top_values"
+      ],
+      "executed_tools": [
+        "top_values"
+      ],
+      "attempted_tools": [
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Which target pests have the most records?",
+          "terminal": "answer",
+          "tools": [
+            "top_values"
+          ],
+          "executed_tools": [
+            "top_values"
+          ],
+          "attempted_tools": [
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 20840.64,
+            "route_ms": 0.03,
+            "planner_ms": 6329.92,
+            "gate_ms": 23.37,
+            "tool_ms": 6.93,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 3046.68,
+            "total_ms": 20168.8,
+            "planner_input_chars": 826,
+            "judge_input_chars": 0,
+            "composer_input_chars": 1273,
+            "planner_input_est_tokens": 206,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 318,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 926,
+            "session_input_chars": 271,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 20132.6,
+            "llm_input_chars": 17254,
+            "llm_output_chars": 1979
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "fdaf839e-3112-433c-807e-c56c5ca78150",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "fdaf839e-3112-433c-807e-c56c5ca78150",
+                "question": "Which target pests have the most records?",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "question": "Which target pests have the most records?",
+                    "goal": "Retrieve the target pest(s) with the highest number of records.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest"
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-C-003:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 1,
+                      "field_concept": "target_pest"
+                    },
+                    "summary": "top_values returned 1 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "ranked_items": [
+                        {
+                          "value": "Nilaparvata lugens",
+                          "count": 715
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "T1",
+                      "tool_call_id": "TI1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 6.89
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "T1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-C-003:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+                  "claims": [
+                    {
+                      "claim": "Nilaparvata lugens has the highest number of records among target pests.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-003:e1"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "Show the top 5 target pests."
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-C-003:e1"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "T1",
+                          "question": "Which target pests have the most records?",
+                          "goal": "Retrieve the target pest(s) with the highest number of records."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "TI1",
+                          "task_id": "T1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "limit": 1
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "T1",
+                          "question": "Which target pests have the most records?",
+                          "goal": "Retrieve the target pest(s) with the highest number of records.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "TI1",
+                          "task_id": "T1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "limit": 1
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "TI1",
+                        "task_id": "T1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "limit": 1
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "TI1",
+                        "task_id": "T1",
+                        "tool": "top_values",
+                        "params": {
+                          "limit": 1,
+                          "field_concept": "target_pest"
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "TI1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "TI1",
+                          "task_id": "T1",
+                          "tool": "top_values",
+                          "params": {
+                            "limit": 1,
+                            "field_concept": "target_pest"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "TI1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "TI1",
+                          "task_id": "T1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 1,
+                            "field_concept": "target_pest"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-C-003:e1"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "T1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-C-003:e1"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 6329.92,
+                    "tool_ms": 6.93,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 826,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.03,
+                  "planner_ms": 6329.92,
+                  "gate_ms": 23.37,
+                  "tool_ms": 6.93,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.0,
+                  "composer_ms": 3046.68,
+                  "total_ms": 20168.8,
+                  "planner_input_chars": 826,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 1273,
+                  "planner_input_est_tokens": 206,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 318,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 926,
+                  "session_input_chars": 271,
+                  "llm_queue_wait_ms": 0.0,
+                  "llm_provider_ms": 20132.6,
+                  "llm_input_chars": 17254,
+                  "llm_output_chars": 1979
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-C-003",
+                  "next_evidence_number": 2,
+                  "last_question": "Which target pests have the most records?",
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "Which target pests have the most records?",
+                      "goal": "Retrieve the target pest(s) with the highest number of records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-C-003:e1",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 1,
+                        "field_concept": "target_pest"
+                      },
+                      "summary": "top_values returned 1 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_pest",
+                        "ranked_items": [
+                          {
+                            "value": "Nilaparvata lugens",
+                            "count": 715
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "T1",
+                        "tool_call_id": "TI1",
+                        "source_evidence_ids": []
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 6.89
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "Nilaparvata lugens has the highest number of records among target pests.",
+                      "evidence_ids": [
+                        "session:v16-V16-C-003:e1"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "Nilaparvata lugens"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Nilaparvata lugens",
+                      "evidence_id": "session:v16-V16-C-003:e1",
+                      "task_id": "T1"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "Show the top 5 target pests."
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Which target pests have the most records?"
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+            "markdown": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+            "followup_questions": [
+              "Show the top 5 target pests."
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-C-003:e1",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 20840.7,
+        "route_ms": 0.03,
+        "planner_ms": 6329.92,
+        "gate_ms": 23.37,
+        "tool_ms": 6.93,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 3046.68,
+        "total_ms": 20168.8,
+        "planner_input_chars": 826,
+        "judge_input_chars": 0,
+        "composer_input_chars": 1273,
+        "planner_input_est_tokens": 206,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 318,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 926,
+        "session_input_chars": 271,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 20132.6,
+        "llm_input_chars": 17254,
+        "llm_output_chars": 1979
+      },
+      "event_count": 27,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "fdaf839e-3112-433c-807e-c56c5ca78150",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "fdaf839e-3112-433c-807e-c56c5ca78150",
+            "question": "Which target pests have the most records?",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "T1",
+                "question": "Which target pests have the most records?",
+                "goal": "Retrieve the target pest(s) with the highest number of records.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "TI1",
+                "task_id": "T1",
+                "tool": "top_values",
+                "params": {
+                  "limit": 1,
+                  "field_concept": "target_pest"
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-C-003:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 1,
+                  "field_concept": "target_pest"
+                },
+                "summary": "top_values returned 1 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "ranked_items": [
+                    {
+                      "value": "Nilaparvata lugens",
+                      "count": 715
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "T1",
+                  "tool_call_id": "TI1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 6.89
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "T1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-C-003:e1"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+              "claims": [
+                {
+                  "claim": "Nilaparvata lugens has the highest number of records among target pests.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-003:e1"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "Show the top 5 target pests."
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-C-003:e1"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "Which target pests have the most records?",
+                      "goal": "Retrieve the target pest(s) with the highest number of records."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "TI1",
+                      "task_id": "T1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "limit": 1
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "T1",
+                      "question": "Which target pests have the most records?",
+                      "goal": "Retrieve the target pest(s) with the highest number of records.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "TI1",
+                      "task_id": "T1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "limit": 1
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "limit": 1
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "TI1",
+                    "task_id": "T1",
+                    "tool": "top_values",
+                    "params": {
+                      "limit": 1,
+                      "field_concept": "target_pest"
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "TI1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "TI1",
+                      "task_id": "T1",
+                      "tool": "top_values",
+                      "params": {
+                        "limit": 1,
+                        "field_concept": "target_pest"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "TI1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "TI1",
+                      "task_id": "T1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 1,
+                        "field_concept": "target_pest"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-C-003:e1"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "T1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-C-003:e1"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 6329.92,
+                "tool_ms": 6.93,
+                "judge_ms": 0.0,
+                "planner_input_chars": 826,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.03,
+              "planner_ms": 6329.92,
+              "gate_ms": 23.37,
+              "tool_ms": 6.93,
+              "judge_ms": 0.0,
+              "derive_ms": 0.0,
+              "composer_ms": 3046.68,
+              "total_ms": 20168.8,
+              "planner_input_chars": 826,
+              "judge_input_chars": 0,
+              "composer_input_chars": 1273,
+              "planner_input_est_tokens": 206,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 318,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 926,
+              "session_input_chars": 271,
+              "llm_queue_wait_ms": 0.0,
+              "llm_provider_ms": 20132.6,
+              "llm_input_chars": 17254,
+              "llm_output_chars": 1979
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-C-003",
+              "next_evidence_number": 2,
+              "last_question": "Which target pests have the most records?",
+              "tasks": [
+                {
+                  "id": "T1",
+                  "question": "Which target pests have the most records?",
+                  "goal": "Retrieve the target pest(s) with the highest number of records.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-C-003:e1",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [],
+                    "limit": 1,
+                    "field_concept": "target_pest"
+                  },
+                  "summary": "top_values returned 1 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_pest",
+                    "ranked_items": [
+                      {
+                        "value": "Nilaparvata lugens",
+                        "count": 715
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "T1",
+                    "tool_call_id": "TI1",
+                    "source_evidence_ids": []
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 6.89
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "Nilaparvata lugens has the highest number of records among target pests.",
+                  "evidence_ids": [
+                    "session:v16-V16-C-003:e1"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "Nilaparvata lugens"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Nilaparvata lugens",
+                  "evidence_id": "session:v16-V16-C-003:e1",
+                  "task_id": "T1"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "Show the top 5 target pests."
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Which target pests have the most records?"
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+        "markdown": "Nilaparvata lugens with 715 records is the target pest with the most records.",
+        "followup_questions": [
+          "Show the top 5 target pests."
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-C-003:e1",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-C-003",
+      "category": "aggregate",
+      "question": "Which target pests have the most records?",
+      "answer": "I cannot access or verify any database records, so I cannot determine which target pests have the most records in the RNAi benchmark. For that information, you would need to consult the project database directly.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 1778,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

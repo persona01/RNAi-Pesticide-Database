@@ -1,0 +1,95 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The available database evidence is insufficient for a fully supported answer.",
+      "terminal": "insufficient",
+      "evidence": [
+        {
+          "id": "session:v16-V16-B-001:e1",
+          "round": 1,
+          "kind": "empty_evidence",
+          "evidence_role": "binding_evidence",
+          "status": "empty",
+          "tool": "entity_value_search",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [],
+            "limit": 5,
+            "field_concept": "target_pest",
+            "query": "小菜蛾"
+          },
+          "summary": "entity_value_search returned 0 evidence item(s).",
+          "facts": {
+            "field_concept": "target_pest",
+            "query": "小菜蛾",
+            "candidates": []
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task1",
+            "tool_call_id": "ti1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 6.17
+        },
+        {
+          "id": "session:v16-V16-B-001:e2",
+          "round": 1,
+          "kind": "gate_rejected_evidence",
+          "evidence_role": "rejected_evidence",
+          "status": "rejected",
+          "tool": "top_values",
+          "source_params": {
+            "limit": 10,
+            "field_concept": "target_gene",
+            "scope": [
+              {
+                "field_concept": "target_pest",
+                "operator": "eq",
+                "value_from_evidence": {
+                  "evidence_id": "session:v16-V16-B-001:e1",
+                  "path": "candidates.0.value",
+                  "limit": 10
+                },
+                "value_origin": "session:v16-V16-B-001:e1"
+              }
+            ]
+          },
+          "summary": "top_values rejected by gate: dependency_empty_result",
+          "facts": {
+            "offending_path": "params.value_from",
+            "diagnostics": {
+              "depends_on_evidence_id": "session:v16-V16-B-001:e1",
+              "dependency_state": "empty"
+            }
+          },
+          "coverage": {
+            "executed_tables": []
+          },
+          "lineage": {
+            "task_id": "task2",
+            "tool_call_id": "ti2",
+            "source_evidence_ids": []
+          },
+          "reason_code": "dependency_empty_result",
+          "elapsed_ms": 0.0
+        }
+      ],
+      "latency_ms": 8849.9
+    },
+    "no_tool": {
+      "answer": "作为RNAi基准的无工具助手，我无法访问项目数据库或查询具体的靶基因列表与统计信息。因此，我不能直接提供“小菜蛾里最常见的靶基因”这一精确的排名或数据。\n\n不过，根据一般科学知识，在基于RNAi的小菜蛾（*Plutella xylostella*）研究中，常见的靶基因通常涉及生长发育、免疫防御和解毒代谢等关键生理过程。例如：\n\n- **几丁质酶基因**（如 *PxChi*）——参与蜕皮和幼虫生长发育。\n- **保幼激素相关基因**（如保幼激素酯酶、保幼激素结合蛋白）——调节变态与生殖。\n- **蜕皮激素受体基因**（如 *EcR*）——影响蜕皮和变态。\n- **细胞色素P450基因**（如 *CYP6* 家族成员）——与杀虫剂抗性相关。\n- **谷胱甘肽S-转移酶基因**（如 *GSTs*）——参与解毒。\n- **热激蛋白基因**（如 *Hsp70*、*Hsp90*）——参与应激响应。\n\n但这些只是基于常见文献的举例，并不代表数据库中的实际“最常见”排名。如需准确的靶基因分布数据，请查阅相关RNAi基准数据库或已发表的大规模筛选结果。",
+      "latency_ms": 5595
+    }
+  }
+}

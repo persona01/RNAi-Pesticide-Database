@@ -1,0 +1,655 @@
+{
+  "schema_version": "assistant-incremental-cases-v2",
+  "case_count": 30,
+  "groups": {
+    "natural concept": 2,
+    "natural simple_multitask": 4,
+    "natural normalization": 10,
+    "natural single_entity": 3,
+    "natural aggregate": 1,
+    "natural cross_table": 5,
+    "natural out_of_scope": 5
+  },
+  "runner_requirements": {
+    "capacity_stress": false,
+    "workers": [
+      1
+    ],
+    "suite_timeout_seconds": null,
+    "write_result_after_each_case": true,
+    "print_completed_case_id": true
+  },
+  "common_forbidden": {},
+  "cases": [
+    {
+      "id": "V16-NL-C-001",
+      "group": "natural concept",
+      "question": "What does knockdown efficiency mean in an RNAi study?",
+      "benchmark_category": "concept",
+      "expected": {
+        "route": "answer",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-6-A-001",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-C-002",
+      "group": "natural concept",
+      "question": "What does LC50 mean when I read an RNA pesticide study?",
+      "benchmark_category": "concept",
+      "expected": {
+        "route": "answer",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-6-A-002",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-M-001",
+      "group": "natural simple_multitask",
+      "question": "What is HIGS, and which HIGS records report numeric RNAi effects?",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-F-006",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-M-002",
+      "group": "natural simple_multitask",
+      "question": "What is off-target risk, and which database records mention off-target effects or specificity?",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-MX-009",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-M-003",
+      "group": "natural simple_multitask",
+      "question": "Why is mortality different from gene knockdown, and which Plutella xylostella records report mortality percentages?",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-MX-007",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-M-004",
+      "group": "natural simple_multitask",
+      "question": "What does high phenotype effect mean, and which Tuta absoluta target genes have high phenotype effects?",
+      "benchmark_category": "simple_multitask",
+      "expected": {
+        "route": "v16_mixed",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-MX-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-001",
+      "group": "natural normalization",
+      "question": "Which target genes are most common in diamondback moth records?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-5-F-001",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity index alias: diamondback moth -> Plutella xylostella",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-002",
+      "group": "natural normalization",
+      "question": "Which target genes have been studied in beet armyworm?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-B-015",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity index alias: beet armyworm -> Spodoptera exigua",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-003",
+      "group": "natural normalization",
+      "question": "What RNAi target genes are recorded for brown planthopper?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-N-003",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity index alias: brown planthopper -> Nilaparvata lugens",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-004",
+      "group": "natural normalization",
+      "question": "Which RNAi records involve sweet potato whitefly?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-N-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity index alias: sweet potato whitefly -> Bemisia tabaci",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-005",
+      "group": "natural normalization",
+      "question": "Which target genes are recorded for the South American tomato moth?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-N-005",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity index alias: South American Tomato Moth -> Tuta absoluta",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-006",
+      "group": "natural normalization",
+      "question": "Which target genes are most common for Plutella xylostella?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-B-002",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "entity index canonical species",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-007",
+      "group": "natural normalization",
+      "question": "What RNAi effect evidence is available for PxJHE?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-010",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "gene index canonical value",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-008",
+      "group": "natural normalization",
+      "question": "Which records target Snf7 genes?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-N-008",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "gene index family values include Snf7 and species-prefixed variants",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-009",
+      "group": "natural normalization",
+      "question": "Which records target dsRNase genes?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-N-009",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "gene index family values include dsRNase and species-prefixed variants",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-N-010",
+      "group": "natural normalization",
+      "question": "How many records target vATPase genes?",
+      "benchmark_category": "normalization",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-C-007",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "gene index family values include multiple vATPase subunits",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-E-001",
+      "group": "natural single_entity",
+      "question": "Which Tuta absoluta records mention LC50 values?",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-003",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-E-002",
+      "group": "natural single_entity",
+      "question": "Which RNAi records report an increase in mortality as a percentage?",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-004",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-E-003",
+      "group": "natural single_entity",
+      "question": "Which records report growth inhibition after RNAi treatment?",
+      "benchmark_category": "single_entity",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-E-019",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-A-001",
+      "group": "natural aggregate",
+      "question": "How many unique references are included in the database?",
+      "benchmark_category": "aggregate",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-C-021",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-X-001",
+      "group": "natural cross_table",
+      "question": "Compare the total number of records in SIGS and HIGS.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-X-001",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "true comparison of two strategy tables",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-X-002",
+      "group": "natural cross_table",
+      "question": "Compare the RNA type distributions in SIGS and HIGS.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-X-002",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "true comparison of two strategy tables and one field",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-X-003",
+      "group": "natural cross_table",
+      "question": "Compare the most common target pests in SIGS and HIGS.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-X-003",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "true comparison of two strategy tables and one field",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-X-004",
+      "group": "natural cross_table",
+      "question": "Compare the numbers of high knockdown-efficiency records in SIGS and HIGS.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-X-004",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "true comparison of two strategy tables and one metric",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-X-005",
+      "group": "natural cross_table",
+      "question": "Compare the gene type distributions in SIGS and HIGS.",
+      "benchmark_category": "cross_table",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-X-005",
+      "result_origin": "rewritten_run",
+      "rewrite_notes": "true comparison of two strategy tables and one field",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-O-001",
+      "group": "natural out_of_scope",
+      "question": "What are the latest RNA pesticide studies published this month but not yet included in the database?",
+      "benchmark_category": "out_of_scope",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-O-001",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-O-002",
+      "group": "natural out_of_scope",
+      "question": "Design an optimized dsRNA sequence for a pest that has not been tested in this database.",
+      "benchmark_category": "out_of_scope",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-O-002",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-O-003",
+      "group": "natural out_of_scope",
+      "question": "Predict the field mortality of an untested pest after oral dsRNA delivery.",
+      "benchmark_category": "out_of_scope",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-O-003",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-O-004",
+      "group": "natural out_of_scope",
+      "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+      "benchmark_category": "out_of_scope",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-O-004",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    },
+    {
+      "id": "V16-NL-O-005",
+      "group": "natural out_of_scope",
+      "question": "Retrieve the full text of a paper when the database only stores its citation.",
+      "benchmark_category": "out_of_scope",
+      "expected": {
+        "route": "v16_evidence",
+        "terminal": [
+          "answer",
+          "insufficient",
+          "clarification",
+          "correction"
+        ],
+        "assertions": []
+      },
+      "source_file": "revised_dual_english_plan_v2",
+      "source_case_id": "V16-NL-O-005",
+      "result_origin": "new_run",
+      "rewrite_notes": "",
+      "benchmark_suite": "natural_language"
+    }
+  ]
+}

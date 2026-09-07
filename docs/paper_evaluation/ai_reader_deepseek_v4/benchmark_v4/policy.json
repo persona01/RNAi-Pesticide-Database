@@ -1,0 +1,69 @@
+{
+  "schema_version": "ai-reader-benchmark-policy-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r1",
+  "policy_revision": "2026-07-28-r1",
+  "headline_excluded_columns": [
+    "Reference",
+    "Accession",
+    "Notes",
+    "Experimental Environment",
+    "Gene Type"
+  ],
+  "semantic_principles": [
+    "Score scientific meaning in full record context, not exact strings.",
+    "Allow cross-field matching when the public representation is semantically appropriate.",
+    "Do not double-penalize one partial semantic match as both FP and FN.",
+    "Treat supported duplicates, low-specificity repetitions, and qualitative summaries as non-penalizing.",
+    "Score study-reported tracer doses and biologically bound multi-stage timing; exclude stability quantities and plant phenotype.",
+    "Score RNA molecule length when it defines the active intervention; exclude cloning insert sizes and fused-vector architecture.",
+    "Treat exhaustive treatment-by-time matrix coverage and secondary unchanged phenotypic endpoints as optional completeness diagnostics when key efficacy meaning is already preserved."
+  ],
+  "headline_excluded_semantic_subclasses": {
+    "cloning_insert_size": "Vector-construction insert sizes are optional unless they define the active administered RNA molecule.",
+    "fused_construct_architecture": "Fused target-fragment architecture is optional procedural metadata.",
+    "exhaustive_treatment_time_matrix": "Omitted matrix cells are optional after broader phenotype and key positive owner/time results are preserved.",
+    "secondary_unchanged_phenotype": "Secondary no-effect phenotype endpoints are optional when they do not change treatment efficacy interpretation."
+  },
+  "paper_01_core_gold_fact_ids": [
+    "p01_g001",
+    "p01_g002",
+    "p01_g003",
+    "p01_g004",
+    "p01_g005",
+    "p01_g007",
+    "p01_g008",
+    "p01_g009",
+    "p01_g010",
+    "p01_g012",
+    "p01_g013",
+    "p01_g014",
+    "p01_g015",
+    "p01_g016",
+    "p01_g017",
+    "p01_g018",
+    "p01_g020",
+    "p01_g021",
+    "p01_g023",
+    "p01_g024",
+    "p01_g025",
+    "p01_g026",
+    "p01_g027",
+    "p01_g028",
+    "p01_g029",
+    "p01_g031",
+    "p01_g032",
+    "p01_g033",
+    "p01_g034",
+    "p01_g044",
+    "p01_g054"
+  ],
+  "excluded_source_gold_fact_ids": {
+    "p01_g006": "Gene Type is intentionally suppressed by the production contract.",
+    "p01_g011": "Accession identifiers are optional metadata.",
+    "p01_g022": "Day-30 follow-up is non-core procedural timing.",
+    "p01_g030": "Plant leaf damage is outside the RNA pesticide headline scope.",
+    "p01_g035": "Reference is excluded from headline scoring.",
+    "p01_g043": "Stability-reaction quantity is not a pesticide application dose.",
+    "p01_g057": "Generic protein-coding classification adds no useful discrimination."
+  }
+}

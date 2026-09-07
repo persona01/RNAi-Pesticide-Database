@@ -1,0 +1,84 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-F-004",
+      "run_key": "V16-DG-F-004",
+      "group": "diagnostic single_field",
+      "question": "Search Gene Function for detoxification and distinguish examples from the complete result set.",
+      "turns": null,
+      "ok": false,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": false,
+        "forbidden_tools_absent": true,
+        "expected_route": false,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "error",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Search Gene Function for detoxification and distinguish examples from the complete result set.",
+          "terminal": "error",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 11338.64
+          },
+          "terminal_payload": {
+            "code": "V16_ROUTE_RESOLUTION_FAILED",
+            "message": "The v16 route resolver could not classify this request.",
+            "retryable": true,
+            "details": {
+              "pipeline": "v16_route_resolution",
+              "reason": "Route resolution failed."
+            }
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 11338.68
+      },
+      "event_count": 5,
+      "terminal_payload": {
+        "code": "V16_ROUTE_RESOLUTION_FAILED",
+        "message": "The v16 route resolver could not classify this request.",
+        "retryable": true,
+        "details": {
+          "pipeline": "v16_route_resolution",
+          "reason": "Route resolution failed."
+        }
+      },
+      "error": null,
+      "failure_category": "planner_route_resolution_failed",
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-F-004",
+      "category": "single_field",
+      "question": "Search Gene Function for detoxification and distinguish examples from the complete result set.",
+      "answer": "I cannot perform a search for \"detoxification\" in any gene function database, nor can I access or retrieve any records, examples, or result sets. As a no-tool assistant, I have no access to project databases, search tools, or evidence workflows.\n\nIf you have a general scientific question about genes involved in detoxification (e.g., cytochrome P450s, glutathione S-transferases, etc.), I can answer that based on general knowledge—but I cannot provide specific database examples, counts, or distinguish examples from a complete set. Please let me know how you would like to proceed.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 5734,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

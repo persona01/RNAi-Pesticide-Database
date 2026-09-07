@@ -6,6 +6,7 @@ from rapidfuzz import process, fuzz
 from config import VALID_TABLES
 from database import get_db
 from search_index import (
+    build_search_index_clause,
     ensure_search_index_ready,
     get_fuzzy_search_cache,
     search_index_counts,
@@ -13,6 +14,9 @@ from search_index import (
 )
 from search_text import normalize_search_text
 from schema_service import get_table_columns
+from services.data_exposure_policy import append_visible_row_filter, data_exposure_lock_enabled
+from services.data_exposure_policy import safe_error_message
+from sql_utils import build_select_clause, quote_identifier
 
 search_bp = Blueprint('search', __name__)
 
@@ -21,6 +25,46 @@ def _search_fields(all_columns, column, default_fields):
     if column and column in all_columns:
         return [column]
     return [field for field in default_fields if field in all_columns]
+
+
+def _visible_row_ids(conn, table):
+    where_parts, params = [], []
+    append_visible_row_filter(where_parts, params, table)
+    if not where_parts:
+        return None
+    rows = conn.execute(
+        f'SELECT {quote_identifier("row_id")} FROM {quote_identifier(table)} WHERE {" AND ".join(where_parts)}',
+        params,
+    ).fetchall()
+    return {str(row["row_id"]) for row in rows}
+
+
+def _locked_search_counts_and_suggestions(conn, table, all_columns, search_fields, q, column):
+    where_parts, params = [], []
+    search_clause, search_params = build_search_index_clause(table, all_columns, q, column)
+    if search_clause:
+        where_parts.append(search_clause)
+        params.extend(search_params)
+    append_visible_row_filter(where_parts, params, table)
+    where_clause = f'WHERE {" AND ".join(where_parts)}' if where_parts else ''
+    count = conn.execute(
+        f'SELECT COUNT(*) AS cnt FROM {quote_identifier(table)} {where_clause}',
+        params,
+    ).fetchone()["cnt"]
+
+    suggestions = set()
+    if search_fields:
+        select_clause = build_select_clause(["row_id", *search_fields])
+        rows = conn.execute(
+            f'SELECT {select_clause} FROM {quote_identifier(table)} {where_clause} LIMIT %s',
+            params + [5],
+        ).fetchall()
+        for row in rows:
+            for field in search_fields:
+                value = row.get(field)
+                if value not in (None, ""):
+                    suggestions.add(str(value))
+    return int(count), suggestions
 
 
 @search_bp.route('/search', methods=['GET'])
@@ -46,9 +90,15 @@ def global_search():
                 counts[table] = 0
                 continue
 
-            counts[table] = search_index_counts(conn, [table], search_fields, normalized_q).get(table, 0)
-            for suggestion in search_index_suggestions(conn, [table], search_fields, normalized_q, limit=5):
-                suggestions.add(suggestion)
+            if data_exposure_lock_enabled():
+                counts[table], locked_suggestions = _locked_search_counts_and_suggestions(
+                    conn, table, all_columns, search_fields, normalized_q, column
+                )
+                suggestions.update(locked_suggestions)
+            else:
+                counts[table] = search_index_counts(conn, [table], search_fields, normalized_q).get(table, 0)
+                for suggestion in search_index_suggestions(conn, [table], search_fields, normalized_q, limit=5):
+                    suggestions.add(suggestion)
 
         fuzzy_threshold = 60
         for table in VALID_TABLES:
@@ -56,10 +106,12 @@ def global_search():
             search_fields = _search_fields(all_columns, column, default_fields)
             if not search_fields:
                 continue
+            visible_ids = _visible_row_ids(conn, table)
 
             for field in search_fields:
                 cache = get_fuzzy_search_cache(table, field)
                 normalized_vals = cache["normalized_unique_vals"]
+                normalized_val_to_ids = cache["normalized_val_to_ids"]
                 if not normalized_vals:
                     continue
 
@@ -71,6 +123,9 @@ def global_search():
                     score_cutoff=fuzzy_threshold,
                 )
                 for match_val, score, idx in matches:
+                    ids = {str(item) for item in normalized_val_to_ids.get(match_val, [])}
+                    if visible_ids is not None and not ids.intersection(visible_ids):
+                        continue
                     suggestions.add(cache["normalized_val_to_display"].get(match_val, match_val))
 
         return jsonify({"counts": counts, "suggestions": sorted(suggestions)[:10]})
@@ -108,6 +163,7 @@ def fuzzy_search():
                 continue
 
             table_matched_ids = set()
+            visible_ids = _visible_row_ids(conn, table)
             for field in search_fields:
                 cache = get_fuzzy_search_cache(table, field)
                 normalized_vals = cache["normalized_unique_vals"]
@@ -123,8 +179,13 @@ def fuzzy_search():
                     score_cutoff=threshold,
                 )
                 for match_val, score, idx in matches:
+                    ids = {str(item) for item in normalized_val_to_ids.get(match_val, [])}
+                    if visible_ids is not None:
+                        ids = ids.intersection(visible_ids)
+                    if not ids:
+                        continue
                     suggestions.add(cache["normalized_val_to_display"].get(match_val, match_val))
-                    table_matched_ids.update(normalized_val_to_ids.get(match_val, []))
+                    table_matched_ids.update(ids)
 
             counts[table] = len(table_matched_ids)
             matched_ids[table] = list(table_matched_ids)
@@ -137,7 +198,7 @@ def fuzzy_search():
             }
         )
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": safe_error_message(e)}), 500
     finally:
         conn.close()
 

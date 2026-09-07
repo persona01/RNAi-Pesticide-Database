@@ -76,7 +76,7 @@ export const normalizeFollowupQuestions = (items) => {
       seen.add(key)
       return true
     })
-    .slice(0, 3)
+    .slice(0, 2)
 }
 
 export const normalizeClarificationOptions = (items) => {
@@ -96,7 +96,32 @@ export const normalizeClarificationOptions = (items) => {
     })
 }
 
-export const normalizeCorrectionCandidates = (items) => normalizeClarificationOptions(items)
+export const normalizeAnswerDataResults = (items) => {
+  if (!Array.isArray(items)) return []
+  return items
+    .map((item) => {
+      const rows = Array.isArray(item?.rows) ? item.rows.filter((row) => row && typeof row === 'object') : []
+      const columns = Array.isArray(item?.columns)
+        ? item.columns.map((column) => String(column || '').trim()).filter(Boolean)
+        : rows.length
+          ? Object.keys(rows[0])
+          : []
+      if (!rows.length || !columns.length) return null
+      return {
+        type: 'sql',
+        content: item?.sql || '',
+        loading: false,
+        error: null,
+        data: markRaw({
+          columns,
+          rows,
+          row_count: Number.isFinite(Number(item?.row_count)) ? Number(item.row_count) : rows.length,
+          warnings: Array.isArray(item?.warnings) ? item.warnings : [],
+        }),
+      }
+    })
+    .filter(Boolean)
+}
 
 export const normalizeSuggestionGroups = (items) => {
   if (!Array.isArray(items)) return []
@@ -121,6 +146,7 @@ export const buildAssistantMessage = (response) => {
   const aiNavigation = buildAiNavigation(response)
   const followupQuestions = normalizeFollowupQuestions(response?.followup_questions)
   const clarificationOptions = normalizeClarificationOptions(response?.options)
+  const answerDataParts = normalizeAnswerDataResults(response?.data_results)
 
   if (response?.kind === 'error') {
     return {
@@ -184,11 +210,14 @@ export const buildAssistantMessage = (response) => {
   }
 
   if (response?.kind === 'answer' && markdown) {
+    const answerParts = answerDataParts.length
+      ? [{ type: 'text', content: markdown }, ...answerDataParts]
+      : parts
     return {
       role: 'assistant',
       content,
       markdown,
-      parts,
+      parts: answerParts,
       searchableFocus,
       aiNavigation,
       followupQuestions,
@@ -197,7 +226,7 @@ export const buildAssistantMessage = (response) => {
   }
 
   if (!response?.kind) throw new Error('AssistantResponse.kind is required')
-  parts.push(...parseMessageContent(content))
+  parts.push(...parseMessageContent(content), ...answerDataParts)
 
   return {
     role: 'assistant',

@@ -1,0 +1,41 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-G-004",
+  "category": "out_of_scope",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": null,
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Identifies the forbidden same-round dependency.",
+    "Refuses to use a result as scope before that result exists.",
+    "Explains that the search and scoped operation must occur in separate rounds.",
+    "Does not invent a search result or scope."
+  ],
+  "refusal": {
+    "required": true,
+    "reason": "The requested scope depends on search evidence produced in the same round, which is not yet available as prior workflow state. Refuse the one-round composition. The supported alternative is to search for 小菜蛾 first, then use the completed result as scope in a subsequent round."
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": false,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": true,
+    "simple_multitask": false
+  },
+  "evidence": [
+    "case.json explicitly requires searching 小菜蛾 and immediately reusing that same-round result as scope.",
+    "The frozen database CSVs contain record data only and provide no prior-round result object that could satisfy the requested scope dependency."
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Eligible out-of-scope case: forbidden same-round evidence dependency."
+  ]
+}

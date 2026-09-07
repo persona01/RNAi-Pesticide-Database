@@ -1,0 +1,125 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-A-004",
+      "run_key": "V16-A-004",
+      "group": "A capability_no_db_clarify",
+      "question": "What is the difference between knockdown efficiency and phenotype effect?",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true,
+        "concept_fast_path": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "What is the difference between knockdown efficiency and phenotype effect?",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 5724.75
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "b8a65506-da7d-49cd-92b2-7c3c76da0bb0",
+            "metadata": {
+              "pipeline": "v16_answer",
+              "terminal": "answer",
+              "source_policy": "model_knowledge",
+              "route": {
+                "route": "answer",
+                "answer_parts": [
+                  "What is the difference between knockdown efficiency and phenotype effect?"
+                ],
+                "evidence_parts": [],
+                "reason": "high_confidence_concept_answer",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "The **knockdown efficiency** measures the reduction in target gene messenger RNA (mRNA) levels achieved by the RNAi trigger, usually expressed as a percentage or fold-change relative to a control. It is a molecular endpoint.\n\nThe **phenotype effect** measures the observable biological consequence in the organism, such as mortality, reduced growth, or impaired reproduction. It is a functional, whole-organism endpoint.\n\n**Key difference:** Knockdown efficiency quantifies *how much* the target gene is silenced; the phenotype effect quantifies *what happens* to the pest as a result. They are not always linearly correlated—high knockdown may not yield a strong phenotype if the target gene is not essential, or if the organism compensates.",
+            "markdown": "The **knockdown efficiency** measures the reduction in target gene messenger RNA (mRNA) levels achieved by the RNAi trigger, usually expressed as a percentage or fold-change relative to a control. It is a molecular endpoint.\n\nThe **phenotype effect** measures the observable biological consequence in the organism, such as mortality, reduced growth, or impaired reproduction. It is a functional, whole-organism endpoint.\n\n**Key difference:** Knockdown efficiency quantifies *how much* the target gene is silenced; the phenotype effect quantifies *what happens* to the pest as a result. They are not always linearly correlated—high knockdown may not yield a strong phenotype if the target gene is not essential, or if the organism compensates.",
+            "followup_questions": [
+              "Can you show the supporting database records for difference between knockdown efficiency and phenotype effect?",
+              "Can you narrow this to a more specific database filter for difference between knockdown efficiency and phenotype effect?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 5724.8
+      },
+      "event_count": 6,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "b8a65506-da7d-49cd-92b2-7c3c76da0bb0",
+        "metadata": {
+          "pipeline": "v16_answer",
+          "terminal": "answer",
+          "source_policy": "model_knowledge",
+          "route": {
+            "route": "answer",
+            "answer_parts": [
+              "What is the difference between knockdown efficiency and phenotype effect?"
+            ],
+            "evidence_parts": [],
+            "reason": "high_confidence_concept_answer",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "The **knockdown efficiency** measures the reduction in target gene messenger RNA (mRNA) levels achieved by the RNAi trigger, usually expressed as a percentage or fold-change relative to a control. It is a molecular endpoint.\n\nThe **phenotype effect** measures the observable biological consequence in the organism, such as mortality, reduced growth, or impaired reproduction. It is a functional, whole-organism endpoint.\n\n**Key difference:** Knockdown efficiency quantifies *how much* the target gene is silenced; the phenotype effect quantifies *what happens* to the pest as a result. They are not always linearly correlated—high knockdown may not yield a strong phenotype if the target gene is not essential, or if the organism compensates.",
+        "markdown": "The **knockdown efficiency** measures the reduction in target gene messenger RNA (mRNA) levels achieved by the RNAi trigger, usually expressed as a percentage or fold-change relative to a control. It is a molecular endpoint.\n\nThe **phenotype effect** measures the observable biological consequence in the organism, such as mortality, reduced growth, or impaired reproduction. It is a functional, whole-organism endpoint.\n\n**Key difference:** Knockdown efficiency quantifies *how much* the target gene is silenced; the phenotype effect quantifies *what happens* to the pest as a result. They are not always linearly correlated—high knockdown may not yield a strong phenotype if the target gene is not essential, or if the organism compensates.",
+        "followup_questions": [
+          "Can you show the supporting database records for difference between knockdown efficiency and phenotype effect?",
+          "Can you narrow this to a more specific database filter for difference between knockdown efficiency and phenotype effect?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-A-004",
+      "category": "concept",
+      "question": "What is the difference between knockdown efficiency and phenotype effect?",
+      "answer": "The **knockdown efficiency** measures the extent of target gene silencing at the molecular level — typically the reduction in mRNA or protein levels achieved by an RNAi reagent. It answers *“How much was the gene’s expression reduced?”*\n\nThe **phenotype effect** describes the observable consequence of that knockdown in the biological system — such as changes in cell viability, morphology, behavior, or development. It answers *“What functional change resulted from the reduced gene expression?”*\n\n**Key difference:** Knockdown efficiency quantifies molecular inhibition, while phenotype effect captures the functional outcome. A high knockdown efficiency does not guarantee a strong phenotype (e.g., if the gene is redundant or non-essential), and a strong phenotype can sometimes occur with only modest knockdown (e.g., for haploinsufficient or highly sensitive pathways).",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 4370,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

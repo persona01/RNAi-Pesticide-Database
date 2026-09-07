@@ -1,0 +1,5408 @@
+{
+  "schema_version": "ai-reader-deepseek-v4-benchmark-run-v1",
+  "paper_index": 1,
+  "paper": {
+    "doi": "10.1016/j.pestbp.2025.106558",
+    "label": "nanoparticle and naked dsRNA systemic delivery"
+  },
+  "variant": "single_pass",
+  "pdf_path": "test\\AI_reader_test\\1.pdf",
+  "pdf_sha256": "74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+  "model_id": "deepseek-v4-flash",
+  "git_commit": "6b078ebb3f8804dc880f93cfebfacbd166b988ca",
+  "started_at": "2026-07-24T12:06:40.894706+00:00",
+  "status": "success",
+  "public_result": {
+    "schema_version": "ai-reader-result-v2",
+    "pipeline_version": "ai-reader-pipeline-v4",
+    "prompt_version": "ai-reader-v4.0.0",
+    "policy_version": "db-curation-v3",
+    "document": {
+      "sha256": "74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+      "source_file": "1.pdf"
+    },
+    "classification": {
+      "is_irrelevant": false,
+      "primary_category": "sigs",
+      "categories": [
+        "sigs"
+      ],
+      "reasoning": "Exogenous dsRNA applied via hydroponic root uptake (plant uptake) for RNAi against Tuta absoluta."
+    },
+    "display_columns": [
+      "Target Pest",
+      "Pest Order",
+      "Pest Developmental Stage",
+      "Target Gene",
+      "Gene Type",
+      "Gene Function",
+      "RNA Type",
+      "RNA Production Method",
+      "RNA Pesticide sequence",
+      "RNA Length",
+      "Knockdown Efficiency",
+      "Phenotype",
+      "Phenotypic Result",
+      "Reference",
+      "Notes",
+      "Experimental Environment",
+      "Duration",
+      "Relative mRNA Level",
+      "Delivery Material",
+      "Feeding Material",
+      "Dosage",
+      "Accession",
+      "Category",
+      "RNAi Efficiency on Phenotype"
+    ],
+    "display_records": [
+      {
+        "projection_id": "projection_30a0aa3c5a7196cc3769",
+        "category": "sigs",
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "first instar larvae",
+          "Target Gene": "RyR",
+          "Gene Type": "ryanodine receptor",
+          "Gene Function": "intracellular calcium channel regulating Ca2+ release",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "RNA Pesticide sequence": "486-base pair sequence in the coding sequence from KX519762",
+          "RNA Length": "486",
+          "Knockdown Efficiency": "significantly downregulate expression of the target gene",
+          "Phenotype": "mortality, reduced leaf damage",
+          "Phenotypic Result": "significant insect mortality and reduced leaf damage",
+          "Reference": "Askew et al., 2025",
+          "Notes": "Naked TaRy dsRNA in leaflet bioassay; TaRy dsRNA-CS-TPP formulation in leaflet bioassay",
+          "Experimental Environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "Duration": "72 h",
+          "Relative mRNA Level": "quantified by RT-qPCR, 2–ΔΔCt method",
+          "Delivery Material": "Chitosan-TPP nanoparticles",
+          "Feeding Material": "tomato leaflets",
+          "Dosage": "1.75 μg/dsRNA/day",
+          "Accession": "KX519762",
+          "Category": "sigs"
+        }
+      },
+      {
+        "projection_id": "projection_55ee30eeb4f4a1e50731",
+        "category": "sigs",
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "larvae",
+          "Target Gene": "RyR",
+          "Gene Function": "ryanodine receptor",
+          "RNA Type": "dsRNA",
+          "RNA Length": "486 bp",
+          "Knockdown Efficiency": "significant downregulation at 48 and 72 h",
+          "Phenotype": "mortality, reduced adult emergence",
+          "Phenotypic Result": "62% corrected mortality at 10 days",
+          "RNAi Efficiency on Phenotype": "significant survival reduction (K-M p=0.0042)",
+          "Experimental Environment": "laboratory, semi-hydroponic system",
+          "Duration": "10 days (survival), 72 h (expression)",
+          "Relative mRNA Level": "downregulated",
+          "Delivery Material": "chitosan nanoparticles (CS-TPP)",
+          "Feeding Material": "tomato leaf tissue",
+          "Dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "Category": "sigs"
+        }
+      },
+      {
+        "projection_id": "projection_a110216bc1bea71ab62b",
+        "category": "sigs",
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "first instar larvae",
+          "Target Gene": "RyR",
+          "Gene Type": "ryanodine receptor",
+          "Gene Function": "intracellular calcium channel regulating Ca2+ release",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "RNA Pesticide sequence": "486-base pair sequence in the coding sequence from KX519762",
+          "RNA Length": "486",
+          "Knockdown Efficiency": "significantly downregulate expression of the target gene",
+          "Phenotype": "mortality, adult emergence",
+          "Phenotypic Result": "significant insect mortality and reduced adult emergence",
+          "Reference": "Askew et al., 2025",
+          "Notes": "Naked TaRy dsRNA in whole plant bioassay (referred to as 'naked TaRy dsRNA-CS-TPP' in text, likely typo); TaRy dsRNA-CS-TPP formulation in whole plant bioassay",
+          "Experimental Environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "Duration": "10 days (survival), 30 days (adult emergence)",
+          "Delivery Material": "Chitosan-TPP nanoparticles",
+          "Feeding Material": "tomato plants",
+          "Dosage": "5000 ng/dsRNA/day",
+          "Accession": "KX519762",
+          "Category": "sigs"
+        }
+      }
+    ],
+    "summary": {
+      "observation_count": 29,
+      "treatment_arm_count": 27,
+      "curation_group_count": 26,
+      "unresolved_count": 0,
+      "projection_count": 3,
+      "review_required": true
+    }
+  },
+  "internal_result": {
+    "schema_version": "evidence-graph-v3",
+    "pipeline_version": "ai-reader-pipeline-v4",
+    "prompt_version": "ai-reader-v4.0.0",
+    "policy_version": "db-curation-v3",
+    "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+    "review_flags": [
+      "field_binding_mismatch"
+    ],
+    "unresolved_observation_ids": [],
+    "observations": [
+      {
+        "observation_id": "obs_0adc6733aeb988e7a898",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "primary_target",
+        "values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "Naked TaRy dsRNA in whole plant bioassay (referred to as 'naked TaRy dsRNA-CS-TPP' in text, likely typo)",
+          "application_method": "root immersion",
+          "duration": "10 days (survival), 30 days (adult emergence)",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "phenotype": "mortality, adult emergence",
+          "rna_length": "486",
+          "dosage": "5000 ng/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced adult emergence",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "canonical_values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "Naked TaRy dsRNA in whole plant bioassay (referred to as 'naked TaRy dsRNA-CS-TPP' in text, likely typo)",
+          "application_method": "root immersion",
+          "duration": "10 days (survival), 30 days (adult emergence)",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "phenotype": "mortality, adult emergence",
+          "rna_length": "486",
+          "dosage": "5000 ng/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced adult emergence",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera (moth family Gelechiidae)",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "Ryanodine Receptor (RyR)",
+              "page": null
+            }
+          ],
+          "gene_type": [
+            {
+              "quote": "ryanodine receptor",
+              "page": null
+            }
+          ],
+          "gene_function": [
+            {
+              "quote": "intracellular calcium channels regulating Ca2+ release",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "486-base pair sequence in the coding sequence from KX519762",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "486-base pair (bp)",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "significantly downregulate expression of the target gene",
+              "page": null
+            }
+          ],
+          "phenotype": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days (survival), 30 days (adult emergence)",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato plants",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "5000 ng/dsRNA/day",
+              "page": null
+            }
+          ],
+          "accession": [
+            {
+              "quote": "KX519762",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C9",
+        "experiment_group_hint": "EG2",
+        "treatment_arm_hint": "TA9",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [
+          {
+            "measurement_id": "measurement_5b6ffca317bb95b82c97",
+            "endpoint": "survival",
+            "raw_value": "reduced compared to controls",
+            "unit": "proportion",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 3,
+            "quote": "Larvae were observed daily for survival... Kaplan-Meier Survival Analyses"
+          },
+          {
+            "measurement_id": "measurement_648d7ec98e3402788a61",
+            "endpoint": "adult emergence",
+            "raw_value": "reduced compared to controls",
+            "unit": "count",
+            "time_point": "30 days",
+            "tissue": "adult moths",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 3,
+            "quote": "Test units were assessed at day 30 for adult emergence. Anova analyses"
+          }
+        ],
+        "source_pages": [
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_202f2f30d7024033d817",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "feeding_material": "50% w/v sucrose diet",
+          "application_method": "dietary exposure",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline",
+          "experimental_environment": "laboratory, acute exposure bioassay",
+          "construct_label": "sucrose control",
+          "pest_order": "Hymenoptera",
+          "phenotypic_result": "0% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "feeding_material": "50% w/v sucrose diet",
+          "application_method": "dietary exposure",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline",
+          "experimental_environment": "laboratory, acute exposure bioassay",
+          "construct_label": "sucrose control",
+          "pest_order": "Hymenoptera",
+          "phenotypic_result": "0% corrected mortality"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "corrected B. terrestris mortality was (0.0 %)",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "10",
+        "experiment_group_hint": "exp3",
+        "treatment_arm_hint": "arm8",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_3b5abd25cef35f394688",
+            "endpoint": "survival",
+            "raw_value": "0% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole adult",
+            "comparison_arm": "",
+            "source_page": 8,
+            "quote": "corrected B. terrestris mortality was (0.0 %)"
+          }
+        ],
+        "source_pages": [
+          8
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_22ddf7d6a490e9fbbed9",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "application_method": "systemic via detached leaflet",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect",
+          "dosage": "approximately 5000 ng dsRNA per day",
+          "experimental_environment": "laboratory, detached leaflet system",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "7% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "application_method": "systemic via detached leaflet",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect",
+          "dosage": "approximately 5000 ng dsRNA per day",
+          "experimental_environment": "laboratory, detached leaflet system",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "7% corrected mortality"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality in the Kan dsRNA-CS-TPP treated group was 7 %",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "6",
+        "experiment_group_hint": "exp2",
+        "treatment_arm_hint": "arm6",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_0d54353a400c1ced7aed",
+            "endpoint": "survival",
+            "raw_value": "7% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control",
+            "source_page": 8,
+            "quote": "corrected mortality in the Kan dsRNA-CS-TPP treated group was 7 %"
+          }
+        ],
+        "source_pages": [
+          8
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_27847585a1e2f3be9d32",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "notes": "Water control for E. aurinia biosafety study",
+          "application_method": "stem uptake",
+          "duration": "until pupation",
+          "category": "sigs",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "canonical_values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "notes": "Water control for E. aurinia biosafety study",
+          "application_method": "stem uptake",
+          "duration": "until pupation",
+          "category": "sigs",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Euphydryas aurinia",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "Overwintered 2nd instar larvae",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "until all larvae in a group had pupated",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "Lonicera periclymenum leaflets",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C10",
+        "experiment_group_hint": "EG3",
+        "treatment_arm_hint": "TA10",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          4
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_3a91cf9e0100b234c8fb",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "review",
+        "values": {
+          "accession": "KX519762",
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "feeding_material": "50 % sucrose solution",
+          "notes": "Biosafety assessment of TaRy dsRNA-CS-TPP on non-target B. terrestris",
+          "application_method": "oral feeding",
+          "duration": "10 days",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "survival",
+          "rna_length": "486",
+          "dosage": "35 ng/μL dsRNA-CS-TPP",
+          "target_gene": "RyR (homologue)",
+          "experimental_environment": "25 °C ± 2 °C, constant darkness, ca. 60 % ± 20 % humidity",
+          "knockdown_efficiency": "no significant effect on survival",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "no significant differences compared to controls",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "canonical_values": {
+          "accession": "KX519762",
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "feeding_material": "50 % sucrose solution",
+          "notes": "Biosafety assessment of TaRy dsRNA-CS-TPP on non-target B. terrestris",
+          "application_method": "oral feeding",
+          "duration": "10 days",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "survival",
+          "rna_length": "486",
+          "dosage": "35 ng/μL dsRNA-CS-TPP",
+          "target_gene": "RyR (homologue)",
+          "experimental_environment": "25 °C ± 2 °C, constant darkness, ca. 60 % ± 20 % humidity",
+          "knockdown_efficiency": "no significant effect on survival",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "no significant differences compared to controls",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Bombus terrestris",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Hymenoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "adult bees",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "Ryanodine Receptor (RyR) - homology",
+              "page": null
+            }
+          ],
+          "gene_type": [
+            {
+              "quote": "ryanodine receptor",
+              "page": null
+            }
+          ],
+          "gene_function": [
+            {
+              "quote": "intracellular calcium channels regulating Ca2+ release",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "486-base pair sequence in the coding sequence from KX519762",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "486-base pair (bp)",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "no significant effect",
+              "page": null
+            }
+          ],
+          "phenotype": [
+            {
+              "quote": "survival",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "no significant differences in survival",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "constant darkness at 25 °C ± 2 °C, ca. 60 % ± 20 % humidity",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "50 % (w/v) sucrose solution dosed with an estimated 35 ng/μL dsRNA-CS-TPP solution",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "35 ng/μL dsRNA-CS-TPP",
+              "page": null
+            }
+          ],
+          "accession": [
+            {
+              "quote": "KX519762",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C15",
+        "experiment_group_hint": "EG4",
+        "treatment_arm_hint": "TA15",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [
+          {
+            "measurement_id": "measurement_cb608167fa8f34fea83c",
+            "endpoint": "survival",
+            "raw_value": "no significant difference",
+            "unit": "proportion",
+            "time_point": "10 days",
+            "tissue": "adult bees",
+            "comparison_arm": "sucrose control, Kan dsRNA-CS-TPP",
+            "source_page": 5,
+            "quote": "Differences in Bumblebee survival were analysed with a Kaplan-Meir survival model with Log-rank"
+          }
+        ],
+        "source_pages": [
+          4,
+          5
+        ],
+        "validation_flags": [
+          "field_binding_mismatch"
+        ]
+      },
+      {
+        "observation_id": "obs_50b758f3e3877dcc0ba5",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "primary_target",
+        "values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "TaRy dsRNA-CS-TPP formulation in whole plant bioassay",
+          "application_method": "root immersion",
+          "duration": "10 days (survival), 30 days (adult emergence)",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "mortality, adult emergence",
+          "rna_length": "486",
+          "dosage": "5000 ng/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced adult emergence",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "canonical_values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "TaRy dsRNA-CS-TPP formulation in whole plant bioassay",
+          "application_method": "root immersion",
+          "duration": "10 days (survival), 30 days (adult emergence)",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "mortality, adult emergence",
+          "rna_length": "486",
+          "dosage": "5000 ng/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced adult emergence",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera (moth family Gelechiidae)",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "Ryanodine Receptor (RyR)",
+              "page": null
+            }
+          ],
+          "gene_type": [
+            {
+              "quote": "ryanodine receptor",
+              "page": null
+            }
+          ],
+          "gene_function": [
+            {
+              "quote": "intracellular calcium channels regulating Ca2+ release",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "486-base pair sequence in the coding sequence from KX519762",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "486-base pair (bp)",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "significantly downregulate expression of the target gene",
+              "page": null
+            }
+          ],
+          "phenotype": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days (survival), 30 days (adult emergence)",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato plants",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "5000 ng/dsRNA/day",
+              "page": null
+            }
+          ],
+          "accession": [
+            {
+              "quote": "KX519762",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C8",
+        "experiment_group_hint": "EG2",
+        "treatment_arm_hint": "TA8",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [
+          {
+            "measurement_id": "measurement_6158584349935a69aa74",
+            "endpoint": "survival",
+            "raw_value": "significant reduction in survival",
+            "unit": "proportion",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 3,
+            "quote": "Larvae were observed daily for survival... Kaplan-Meier Survival Analyses"
+          },
+          {
+            "measurement_id": "measurement_dae4c0298e7f5c54c4b7",
+            "endpoint": "adult emergence",
+            "raw_value": "significant reduction in adult emergence",
+            "unit": "count",
+            "time_point": "30 days",
+            "tissue": "adult moths",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 3,
+            "quote": "Test units were assessed at day 30 for adult emergence. Anova analyses"
+          }
+        ],
+        "source_pages": [
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_646db496be39fcd851fd",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival",
+          "dosage": "1750 ng/day (expression) or 5000 ng/day (survival)",
+          "target_gene": "kanamycin resistance (control)",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "knockdown_efficiency": "no specific knockdown expected",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "baseline mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival",
+          "dosage": "1750 ng/day (expression) or 5000 ng/day (survival)",
+          "target_gene": "kanamycin resistance (control)",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "knockdown_efficiency": "no specific knockdown expected",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "baseline mortality"
+        },
+        "field_evidence": {
+          "delivery_material": [
+            {
+              "quote": "Kan dsRNA-CS-TPP",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "Kan dsRNA-CS-TPP control group",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "3",
+        "experiment_group_hint": "exp1",
+        "treatment_arm_hint": "arm2",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_474c5a420a58cab4b6b7",
+            "endpoint": "survival",
+            "raw_value": "not significantly different from water control",
+            "unit": "",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control",
+            "source_page": 7,
+            "quote": "No significant difference in survival between Kan dsRNA-CS-TPP and water control (implied)"
+          }
+        ],
+        "source_pages": [
+          7
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_66479fc8ece632ccd25f",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Naked Kan dsRNA negative control for leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "category": "sigs",
+          "dosage": "1.75 μg/dsRNA/day",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Naked Kan dsRNA negative control for leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "category": "sigs",
+          "dosage": "1.75 μg/dsRNA/day",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "Kanamycin-resistance gene from pSC-A-amp/Kan vector",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "72 h",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato leaflets",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "1.75 μg/dsRNA/day",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C4",
+        "experiment_group_hint": "EG1",
+        "treatment_arm_hint": "TA4",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          2,
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_6dbc22efd031a8fb5547",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "primary_target",
+        "values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Naked TaRy dsRNA in leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "phenotype": "mortality, reduced leaf damage",
+          "rna_length": "486",
+          "relative_mrna_level": "quantified by RT-qPCR, 2–ΔΔCt method",
+          "dosage": "1.75 μg/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced leaf damage",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "canonical_values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Naked TaRy dsRNA in leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "phenotype": "mortality, reduced leaf damage",
+          "rna_length": "486",
+          "relative_mrna_level": "quantified by RT-qPCR, 2–ΔΔCt method",
+          "dosage": "1.75 μg/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced leaf damage",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera (moth family Gelechiidae)",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "Ryanodine Receptor (RyR)",
+              "page": null
+            }
+          ],
+          "gene_type": [
+            {
+              "quote": "ryanodine receptor",
+              "page": null
+            }
+          ],
+          "gene_function": [
+            {
+              "quote": "intracellular calcium channels regulating Ca2+ release",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "486-base pair sequence in the coding sequence from KX519762",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "486-base pair (bp)",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "significantly downregulate expression of the target gene",
+              "page": null
+            }
+          ],
+          "phenotype": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "72 h (sampling at 24, 48, 72 h)",
+              "page": null
+            }
+          ],
+          "relative_mrna_level": [
+            {
+              "quote": "Relative endogenous expression of RyR quantified by RT-qPCR, 2–ΔΔCt method",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato leaflets",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "1.75 μg/dsRNA/day",
+              "page": null
+            }
+          ],
+          "accession": [
+            {
+              "quote": "KX519762",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C3",
+        "experiment_group_hint": "EG1",
+        "treatment_arm_hint": "TA3",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [
+          {
+            "measurement_id": "measurement_7e6f7b09b7d4e8aa73fe",
+            "endpoint": "relative mRNA level",
+            "raw_value": "significantly lower than controls",
+            "unit": "fold change",
+            "time_point": "24, 48, 72 h",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control, blank CS-TPP, naked Kan dsRNA",
+            "source_page": 3,
+            "quote": "dsRNA treatments resulted in significantly downregulate expression of the target gene"
+          }
+        ],
+        "source_pages": [
+          2,
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_7f24b2d899d68a1ecda2",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "experimental_environment": "laboratory",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Hemiptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "23.08% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "experimental_environment": "laboratory",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Hemiptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "23.08% corrected mortality"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "12",
+        "experiment_group_hint": "exp4",
+        "treatment_arm_hint": "arm12",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_66001c7ab37d350cfeef",
+            "endpoint": "survival",
+            "raw_value": "23.08% corrected mortality (assumed for Kan dsRNA-CS-TPP)",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole insect",
+            "comparison_arm": "water control",
+            "source_page": 9,
+            "quote": "corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively"
+          }
+        ],
+        "source_pages": [
+          9
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_84e6c13cfadf00d4f6f8",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "notes": "Water control mortality not explicitly given but used as baseline for Abbott's correction.",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline",
+          "experimental_environment": "laboratory",
+          "construct_label": "water",
+          "pest_order": "Hemiptera",
+          "phenotypic_result": "0% corrected mortality (assumed)"
+        },
+        "canonical_values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "notes": "Water control mortality not explicitly given but used as baseline for Abbott's correction.",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline",
+          "experimental_environment": "laboratory",
+          "construct_label": "water",
+          "pest_order": "Hemiptera",
+          "phenotypic_result": "0% corrected mortality (assumed)"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "water control (baseline)",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "14",
+        "experiment_group_hint": "exp4",
+        "treatment_arm_hint": "arm11",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_76799486cd5c6cea2bc2",
+            "endpoint": "survival",
+            "raw_value": "baseline (0% corrected mortality by definition)",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole insect",
+            "comparison_arm": "",
+            "source_page": 9,
+            "quote": "water control group"
+          }
+        ],
+        "source_pages": [
+          9
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_8b0c954cff568847de1c",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "review",
+        "values": {
+          "accession": "KX519762",
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "notes": "Biosafety assessment of TaRy dsRNA-CS-TPP on non-target E. aurinia",
+          "application_method": "stem uptake",
+          "duration": "until pupation",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "survival, time to pupation, adult emergence",
+          "rna_length": "486",
+          "relative_mrna_level": "dsRNA delivery assessed by RT-qPCR",
+          "dosage": "5000 ng/day",
+          "target_gene": "RyR (homologue)",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "no significant effect on survival or development",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "no significant differences compared to controls",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "canonical_values": {
+          "accession": "KX519762",
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "notes": "Biosafety assessment of TaRy dsRNA-CS-TPP on non-target E. aurinia",
+          "application_method": "stem uptake",
+          "duration": "until pupation",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "survival, time to pupation, adult emergence",
+          "rna_length": "486",
+          "relative_mrna_level": "dsRNA delivery assessed by RT-qPCR",
+          "dosage": "5000 ng/day",
+          "target_gene": "RyR (homologue)",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "no significant effect on survival or development",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "no significant differences compared to controls",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Euphydryas aurinia",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "Overwintered 2nd instar larvae",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "Ryanodine Receptor (RyR) - homology",
+              "page": null
+            }
+          ],
+          "gene_type": [
+            {
+              "quote": "ryanodine receptor",
+              "page": null
+            }
+          ],
+          "gene_function": [
+            {
+              "quote": "intracellular calcium channels regulating Ca2+ release",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "486-base pair sequence in the coding sequence from KX519762",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "486-base pair (bp)",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "no significant effect",
+              "page": null
+            }
+          ],
+          "phenotype": [
+            {
+              "quote": "survival, time to pupation, adult emergence",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "no significant differences in survival, time to pupation, or adult emergence",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "until all larvae in a group had pupated",
+              "page": null
+            }
+          ],
+          "relative_mrna_level": [
+            {
+              "quote": "RT-qPCR performed on E. aurinia larvae and L. periclymenum leaves to assess TaRy dsRNA-CS-TPP delivery",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "Lonicera periclymenum leaflets",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "5000 ng/day",
+              "page": null
+            }
+          ],
+          "accession": [
+            {
+              "quote": "KX519762",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C12",
+        "experiment_group_hint": "EG3",
+        "treatment_arm_hint": "TA12",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [
+          {
+            "measurement_id": "measurement_dfcea6d2e96c755111e0",
+            "endpoint": "survival",
+            "raw_value": "no significant difference",
+            "unit": "proportion",
+            "time_point": "until pupation",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 4,
+            "quote": "Differences in larval survival were analysed with a Kaplan-Meir survival model with Log-rank"
+          },
+          {
+            "measurement_id": "measurement_cd8a6d428e5e42738344",
+            "endpoint": "time to pupation",
+            "raw_value": "no significant difference",
+            "unit": "days",
+            "time_point": "until pupation",
+            "tissue": "pupae",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 4,
+            "quote": "Differences in time to pupation and adult emergence were analysed with a Kruskal-Wallace model"
+          },
+          {
+            "measurement_id": "measurement_95a9f75b1e02df0a11d8",
+            "endpoint": "adult emergence",
+            "raw_value": "no significant difference",
+            "unit": "count",
+            "time_point": "until pupation",
+            "tissue": "adults",
+            "comparison_arm": "water control, Kan dsRNA-CS-TPP",
+            "source_page": 4,
+            "quote": "Differences in time to pupation and adult emergence were analysed with a Kruskal-Wallace model"
+          }
+        ],
+        "source_pages": [
+          4
+        ],
+        "validation_flags": [
+          "field_binding_mismatch"
+        ]
+      },
+      {
+        "observation_id": "obs_8bcf189982cb02cfe329",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "Water only control for whole plant bioassay",
+          "application_method": "root immersion",
+          "duration": "10 days",
+          "category": "sigs",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "Water only control for whole plant bioassay",
+          "application_method": "root immersion",
+          "duration": "10 days",
+          "category": "sigs",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato plants",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C6",
+        "experiment_group_hint": "EG2",
+        "treatment_arm_hint": "TA6",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_8e64afa471a955756f37",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "safety",
+        "values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "notes": "Mortality numbers ambiguous: text states 'corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively' for water, Kan, TaRy, naked; likely 30.77% is for TaRy dsRNA-CS-TPP.",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival",
+          "rna_length": "486 bp",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "experimental_environment": "laboratory",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "pest_order": "Hemiptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "30.77% corrected mortality (ambiguous assignment)"
+        },
+        "canonical_values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "notes": "Mortality numbers ambiguous: text states 'corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively' for water, Kan, TaRy, naked; likely 30.77% is for TaRy dsRNA-CS-TPP.",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival",
+          "rna_length": "486 bp",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "experimental_environment": "laboratory",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "pest_order": "Hemiptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "30.77% corrected mortality (ambiguous assignment)"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "M. pygmaeus",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively (Abbott’s)",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "11",
+        "experiment_group_hint": "exp4",
+        "treatment_arm_hint": "arm13",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_30b68f371769856c37d6",
+            "endpoint": "survival",
+            "raw_value": "30.77% corrected mortality (assumed for TaRy dsRNA-CS-TPP)",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole insect",
+            "comparison_arm": "water control",
+            "source_page": 9,
+            "quote": "corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively"
+          }
+        ],
+        "source_pages": [
+          9
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_9f4487b253e94cd37be0",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "safety",
+        "values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "feeding_material": "50% w/v sucrose diet",
+          "application_method": "dietary exposure (oral)",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival or feeding",
+          "rna_length": "486 bp",
+          "dosage": "ad libitum (concentration not specified)",
+          "experimental_environment": "laboratory, acute exposure bioassay (modification of OECD 247)",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "8.3% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "feeding_material": "50% w/v sucrose diet",
+          "application_method": "dietary exposure (oral)",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival or feeding",
+          "rna_length": "486 bp",
+          "dosage": "ad libitum (concentration not specified)",
+          "experimental_environment": "laboratory, acute exposure bioassay (modification of OECD 247)",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "8.3% corrected mortality"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "B. terrestris",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "corrected B. terrestris mortality was ... 8.3 % respectively",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "TaRy dsRNA-CS-TPP",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "8",
+        "experiment_group_hint": "exp3",
+        "treatment_arm_hint": "arm10",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_dc292d878bbef9ffc50c",
+            "endpoint": "survival",
+            "raw_value": "8.3% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole adult",
+            "comparison_arm": "sucrose control",
+            "source_page": 8,
+            "quote": "corrected B. terrestris mortality was (0.0 %), 4.2 % and 8.3 % respectively"
+          },
+          {
+            "measurement_id": "measurement_981db12501e7b6498ad9",
+            "endpoint": "feeding consumption",
+            "raw_value": "0.45 μL/day mean consumption",
+            "unit": "μL per day",
+            "time_point": "daily over 10 days",
+            "tissue": "whole adult",
+            "comparison_arm": "sucrose control (0.47 μL/day)",
+            "source_page": 9,
+            "quote": "mean daily consumption per B. terrestris adult 0.47, 0.45 and 0.45 μL respectively"
+          }
+        ],
+        "source_pages": [
+          8,
+          9
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_9f5730cd61bf324a479a",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "feeding_material": "50% w/v sucrose diet",
+          "application_method": "dietary exposure (oral)",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect",
+          "dosage": "ad libitum",
+          "experimental_environment": "laboratory, acute exposure bioassay",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "4.2% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "feeding_material": "50% w/v sucrose diet",
+          "application_method": "dietary exposure (oral)",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect",
+          "dosage": "ad libitum",
+          "experimental_environment": "laboratory, acute exposure bioassay",
+          "construct_label": "Kan dsRNA-CS-TPP",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "4.2% corrected mortality"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "corrected B. terrestris mortality was (0.0 %), 4.2 % and 8.3 % respectively",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "9",
+        "experiment_group_hint": "exp3",
+        "treatment_arm_hint": "arm9",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_11c9e0e05394b99779be",
+            "endpoint": "survival",
+            "raw_value": "4.2% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole adult",
+            "comparison_arm": "sucrose control",
+            "source_page": 8,
+            "quote": "corrected B. terrestris mortality was (0.0 %), 4.2 % and 8.3 % respectively"
+          }
+        ],
+        "source_pages": [
+          8
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_a525b28c164c9eae71ae",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "safety",
+        "values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "application_method": "systemic via detached leaflet",
+          "duration": "10 days (survival), monitored pupation and emergence",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival, pupation, or emergence",
+          "rna_length": "486 bp",
+          "dosage": "approximately 5000 ng dsRNA per day",
+          "experimental_environment": "laboratory, detached leaflet system",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "0% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "application_method": "systemic via detached leaflet",
+          "duration": "10 days (survival), monitored pupation and emergence",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "no significant effect on survival, pupation, or emergence",
+          "rna_length": "486 bp",
+          "dosage": "approximately 5000 ng dsRNA per day",
+          "experimental_environment": "laboratory, detached leaflet system",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "0% corrected mortality"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "E. aurinia",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality in the TaRy dsRNA-CS-TPP treated group was 0 %",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "approximately 5000 ng dsRNA per day",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "TaRy dsRNA-CS-TPP",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "5",
+        "experiment_group_hint": "exp2",
+        "treatment_arm_hint": "arm7",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_21af3cbb30947dee0258",
+            "endpoint": "survival",
+            "raw_value": "0% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control",
+            "source_page": 8,
+            "quote": "corrected mortality in the TaRy dsRNA-CS-TPP treated group was 0 %"
+          },
+          {
+            "measurement_id": "measurement_449e934e2448f953f413",
+            "endpoint": "time to pupation",
+            "raw_value": "median 22.3 days",
+            "unit": "days",
+            "time_point": "until pupation",
+            "tissue": "pupa",
+            "comparison_arm": "water (20.8 days) and Kan (20.7 days)",
+            "source_page": 8,
+            "quote": "Median time to pupation was 20.8, 20.7 and 22.3 days for Water, Kan dsRNA-CS-TPP and TaRy dsRNA-CS-TPP, respectively"
+          },
+          {
+            "measurement_id": "measurement_cef46661f75c93114afe",
+            "endpoint": "adult emergence",
+            "raw_value": "80% median emergence",
+            "unit": "percent",
+            "time_point": "after pupation",
+            "tissue": "adult",
+            "comparison_arm": "water (93.33%) and Kan (86.67%)",
+            "source_page": 8,
+            "quote": "Median percent emergence was 93.33, 86.67 and 80.00 for Water, Kan dsRNA-CS-TPP and TaRy dsRNA-CS-TPP respectively"
+          }
+        ],
+        "source_pages": [
+          8,
+          9
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_a7af267281bf436e1cd3",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "Kan dsRNA-CS-TPP negative control for whole plant bioassay",
+          "application_method": "root immersion",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "dosage": "5000 ng/dsRNA/day",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato plants",
+          "notes": "Kan dsRNA-CS-TPP negative control for whole plant bioassay",
+          "application_method": "root immersion",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "dosage": "5000 ng/dsRNA/day",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "Kanamycin-resistance gene",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato plants",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "5000 ng/dsRNA/day",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C7",
+        "experiment_group_hint": "EG2",
+        "treatment_arm_hint": "TA7",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_acf5f8f9476518a4b5a0",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "review",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days (survival), 72 h (expression)",
+          "category": "sigs",
+          "phenotype": "mortality",
+          "rna_length": "486 bp",
+          "relative_mrna_level": "downregulated",
+          "dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "target_gene": "ryanodine receptor",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "knockdown_efficiency": "downregulation at 48 and 72 h",
+          "gene_function": "ryanodine receptor",
+          "construct_label": "naked TaRy dsRNA",
+          "rnai_efficiency_on_phenotype": "less effective than nanoformulation",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "23% corrected mortality at 10 days"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days (survival), 72 h (expression)",
+          "category": "sigs",
+          "phenotype": "mortality",
+          "rna_length": "486 bp",
+          "relative_mrna_level": "downregulated",
+          "dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "target_gene": "RyR",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "knockdown_efficiency": "downregulation at 48 and 72 h",
+          "gene_function": "ryanodine receptor",
+          "construct_label": "naked TaRy dsRNA",
+          "rnai_efficiency_on_phenotype": "less effective than nanoformulation",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "23% corrected mortality at 10 days"
+        },
+        "field_evidence": {
+          "target_gene": [
+            {
+              "quote": "naked TaRy dsRNA",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "approximately 5000 ng dsRNA per day",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality in the naked dsRNA treated group was 23 %",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "2",
+        "experiment_group_hint": "exp1",
+        "treatment_arm_hint": "arm3",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_95f2841f4f8b41a27bb0",
+            "endpoint": "survival",
+            "raw_value": "23% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control",
+            "source_page": 7,
+            "quote": "corrected mortality in the naked dsRNA treated group was 23 %"
+          }
+        ],
+        "source_pages": [
+          7
+        ],
+        "validation_flags": [
+          "field_binding_mismatch"
+        ]
+      },
+      {
+        "observation_id": "obs_b3b851e8142b5269d55c",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "primary_target",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days (survival), 72 h (expression)",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "mortality, reduced adult emergence",
+          "rna_length": "486 bp",
+          "relative_mrna_level": "downregulated",
+          "dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "target_gene": "ryanodine receptor",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "knockdown_efficiency": "significant downregulation at 48 and 72 h",
+          "gene_function": "ryanodine receptor",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "rnai_efficiency_on_phenotype": "significant survival reduction (K-M p=0.0042)",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "62% corrected mortality at 10 days"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days (survival), 72 h (expression)",
+          "category": "sigs",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "phenotype": "mortality, reduced adult emergence",
+          "rna_length": "486 bp",
+          "relative_mrna_level": "downregulated",
+          "dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "target_gene": "RyR",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "knockdown_efficiency": "significant downregulation at 48 and 72 h",
+          "gene_function": "ryanodine receptor",
+          "construct_label": "TaRy dsRNA-CS-TPP",
+          "rnai_efficiency_on_phenotype": "significant survival reduction (K-M p=0.0042)",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "62% corrected mortality at 10 days"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "T. absoluta",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "T. absoluta RyR transcript",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "the entire 486 bp TaRy dsRNA sequence",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "TaRy dsRNA-CS-TPP",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "approximately 5000 ng dsRNA per day",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality in the TaRy dsRNA-CS-TPP treated group was 62 %",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "Downregulation of the T. absoluta RyR transcript was observed at 48 and 72 h",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "1",
+        "experiment_group_hint": "exp1",
+        "treatment_arm_hint": "arm4",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_9652b77effc2908fd90d",
+            "endpoint": "relative mRNA level",
+            "raw_value": "downregulated",
+            "unit": "fold change",
+            "time_point": "48 h",
+            "tissue": "whole larvae",
+            "comparison_arm": "Kan dsRNA-CS-TPP",
+            "source_page": 7,
+            "quote": "Downregulation of the T. absoluta RyR transcript was observed at 48 and 72 h after continuous delivery of naked TaRy dsRNA and TaRy DsRNA-CS-TPP to tomato leaflets"
+          },
+          {
+            "measurement_id": "measurement_01c79340504da08de560",
+            "endpoint": "survival",
+            "raw_value": "62% corrected mortality",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control",
+            "source_page": 7,
+            "quote": "corrected mortality in the TaRy dsRNA-CS-TPP treated group was 62 %"
+          },
+          {
+            "measurement_id": "measurement_530bd0e37b552063cb2e",
+            "endpoint": "adult emergence",
+            "raw_value": "20% emergence",
+            "unit": "percent",
+            "time_point": "after exposure",
+            "tissue": "adult",
+            "comparison_arm": "naked dsRNA group (60%)",
+            "source_page": 11,
+            "quote": "20 % emergence in the dsRNA-CS-TPP group vs 60 % in the naked dsRNA group"
+          }
+        ],
+        "source_pages": [
+          7,
+          8,
+          11
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_bb0ff9a4cd83e12c9af3",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "comparator",
+        "values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "no significant effect",
+          "rna_length": "486 bp",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "experimental_environment": "laboratory",
+          "construct_label": "naked TaRy dsRNA",
+          "pest_order": "Hemiptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "7.69% corrected mortality"
+        },
+        "canonical_values": {
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "no significant effect",
+          "rna_length": "486 bp",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "experimental_environment": "laboratory",
+          "construct_label": "naked TaRy dsRNA",
+          "pest_order": "Hemiptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "7.69% corrected mortality"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "13",
+        "experiment_group_hint": "exp4",
+        "treatment_arm_hint": "arm14",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_1e2e8b147de92fef8905",
+            "endpoint": "survival",
+            "raw_value": "7.69% corrected mortality (assumed for naked TaRy dsRNA)",
+            "unit": "percent",
+            "time_point": "10 days",
+            "tissue": "whole insect",
+            "comparison_arm": "water control",
+            "source_page": 9,
+            "quote": "corrected mortality for M. pygmaeus was 23.08 %, 30.77 % and 7.69 % respectively"
+          }
+        ],
+        "source_pages": [
+          9
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_c2ec6688255c0c495c52",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "feeding_material": "50 % sucrose solution",
+          "notes": "Kan dsRNA-CS-TPP negative control for B. terrestris biosafety study",
+          "application_method": "oral feeding",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "dosage": "35 ng/μL dsRNA-CS-TPP",
+          "experimental_environment": "25 °C ± 2 °C, constant darkness, ca. 60 % ± 20 % humidity",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "canonical_values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "feeding_material": "50 % sucrose solution",
+          "notes": "Kan dsRNA-CS-TPP negative control for B. terrestris biosafety study",
+          "application_method": "oral feeding",
+          "duration": "10 days",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "dosage": "35 ng/μL dsRNA-CS-TPP",
+          "experimental_environment": "25 °C ± 2 °C, constant darkness, ca. 60 % ± 20 % humidity",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Hymenoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Bombus terrestris",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Hymenoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "adult bees",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "Kanamycin-resistance gene",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "constant darkness at 25 °C ± 2 °C, ca. 60 % ± 20 % humidity",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "50 % (w/v) sucrose solution dosed with an estimated 35 ng/μL dsRNA-CS-TPP solution",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "35 ng/μL dsRNA-CS-TPP",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C14",
+        "experiment_group_hint": "EG4",
+        "treatment_arm_hint": "TA14",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          4,
+          5
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_d3abf33309c9f0dfb1d7",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "application_method": "systemic via detached leaflet",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline",
+          "experimental_environment": "laboratory, detached leaflet system",
+          "construct_label": "water",
+          "pest_order": "Lepidoptera",
+          "phenotypic_result": "no treatment"
+        },
+        "canonical_values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "application_method": "systemic via detached leaflet",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline",
+          "experimental_environment": "laboratory, detached leaflet system",
+          "construct_label": "water",
+          "pest_order": "Lepidoptera",
+          "phenotypic_result": "no treatment"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "water control",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "7",
+        "experiment_group_hint": "exp2",
+        "treatment_arm_hint": "arm5",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_7bdabdf0acadb080a741",
+            "endpoint": "survival",
+            "raw_value": "baseline",
+            "unit": "",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "",
+            "source_page": 8,
+            "quote": "water control group"
+          }
+        ],
+        "source_pages": [
+          8
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_da722c9bf064de7327b6",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "reference_control",
+        "values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "notes": "Kan dsRNA-CS-TPP negative control for E. aurinia biosafety study",
+          "application_method": "stem uptake",
+          "duration": "until pupation",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "dosage": "5000 ng/day",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "canonical_values": {
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "notes": "Kan dsRNA-CS-TPP negative control for E. aurinia biosafety study",
+          "application_method": "stem uptake",
+          "duration": "until pupation",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "dosage": "5000 ng/day",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "construct_label": "Kan dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "Kanamycin-resistance gene sequence"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Euphydryas aurinia",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "Overwintered 2nd instar larvae",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "Kanamycin-resistance gene",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "until pupation",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "Lonicera periclymenum leaflets",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "5000 ng/day",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C11",
+        "experiment_group_hint": "EG3",
+        "treatment_arm_hint": "TA11",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          4
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_db8fd9ad632edab5e0f8",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline survival",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "construct_label": "water",
+          "pest_order": "Lepidoptera",
+          "phenotypic_result": "no treatment effect"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "feeding_material": "tomato leaf tissue",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "duration": "10 days",
+          "category": "sigs",
+          "phenotype": "baseline survival",
+          "experimental_environment": "laboratory, semi-hydroponic system",
+          "construct_label": "water",
+          "pest_order": "Lepidoptera",
+          "phenotypic_result": "no treatment effect"
+        },
+        "field_evidence": {
+          "phenotypic_result": [
+            {
+              "quote": "water control",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "4",
+        "experiment_group_hint": "exp1",
+        "treatment_arm_hint": "arm1",
+        "parent_arm_hint": "",
+        "source_window_index": 2,
+        "measurements": [
+          {
+            "measurement_id": "measurement_7748edca42cb23d26928",
+            "endpoint": "survival",
+            "raw_value": "baseline",
+            "unit": "",
+            "time_point": "10 days",
+            "tissue": "whole larvae",
+            "comparison_arm": "",
+            "source_page": 7,
+            "quote": "water control group"
+          }
+        ],
+        "source_pages": [
+          7
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_e05b6d17234c7796a40e",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "feeding_material": "50 % sucrose solution",
+          "notes": "Sucrose control for B. terrestris biosafety study",
+          "application_method": "oral feeding",
+          "duration": "10 days",
+          "category": "sigs",
+          "experimental_environment": "25 °C ± 2 °C, constant darkness, ca. 60 % ± 20 % humidity",
+          "pest_order": "Hymenoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "canonical_values": {
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "feeding_material": "50 % sucrose solution",
+          "notes": "Sucrose control for B. terrestris biosafety study",
+          "application_method": "oral feeding",
+          "duration": "10 days",
+          "category": "sigs",
+          "experimental_environment": "25 °C ± 2 °C, constant darkness, ca. 60 % ± 20 % humidity",
+          "pest_order": "Hymenoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Bombus terrestris",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Hymenoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "adult bees",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "constant darkness at 25 °C ± 2 °C, ca. 60 % ± 20 % humidity",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "10 days",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "50 % (w/v) sucrose solution",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C13",
+        "experiment_group_hint": "EG4",
+        "treatment_arm_hint": "TA13",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          4,
+          5
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_e10dde54951ddec3bec4",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Blank CS-TPP nanoparticle control for leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Blank CS-TPP nanoparticle control for leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "72 h",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato leaflets",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C2",
+        "experiment_group_hint": "EG1",
+        "treatment_arm_hint": "TA2",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          2,
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_eedb4216adefdcbdea6e",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "primary_target",
+        "values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "TaRy dsRNA-CS-TPP formulation in leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "mortality, reduced leaf damage",
+          "rna_length": "486",
+          "relative_mrna_level": "quantified by RT-qPCR, 2–ΔΔCt method",
+          "dosage": "1.75 μg/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced leaf damage",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "canonical_values": {
+          "accession": "KX519762",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "TaRy dsRNA-CS-TPP formulation in leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "gene_type": "ryanodine receptor",
+          "category": "sigs",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "phenotype": "mortality, reduced leaf damage",
+          "rna_length": "486",
+          "relative_mrna_level": "quantified by RT-qPCR, 2–ΔΔCt method",
+          "dosage": "1.75 μg/dsRNA/day",
+          "target_gene": "RyR",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "knockdown_efficiency": "significantly downregulate expression of the target gene",
+          "rna_production_method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "gene_function": "intracellular calcium channel regulating Ca2+ release",
+          "construct_label": "TaRy dsRNA",
+          "pest_order": "Lepidoptera",
+          "rna_type": "dsRNA",
+          "phenotypic_result": "significant insect mortality and reduced leaf damage",
+          "reference": "Askew et al., 2025",
+          "rna_sequence": "486-base pair sequence in the coding sequence from KX519762"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera (moth family Gelechiidae)",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "target_gene": [
+            {
+              "quote": "Ryanodine Receptor (RyR)",
+              "page": null
+            }
+          ],
+          "gene_type": [
+            {
+              "quote": "ryanodine receptor",
+              "page": null
+            }
+          ],
+          "gene_function": [
+            {
+              "quote": "intracellular calcium channels regulating Ca2+ release",
+              "page": null
+            }
+          ],
+          "rna_type": [
+            {
+              "quote": "dsRNA",
+              "page": null
+            }
+          ],
+          "rna_production_method": [
+            {
+              "quote": "Thermo MEGAscript RNAi kit; further dsRNA synthesis by Genolution",
+              "page": null
+            }
+          ],
+          "rna_sequence": [
+            {
+              "quote": "486-base pair sequence in the coding sequence from KX519762",
+              "page": null
+            }
+          ],
+          "rna_length": [
+            {
+              "quote": "486-base pair (bp)",
+              "page": null
+            }
+          ],
+          "knockdown_efficiency": [
+            {
+              "quote": "significantly downregulate expression of the target gene",
+              "page": null
+            }
+          ],
+          "phenotype": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "phenotypic_result": [
+            {
+              "quote": "significant insect mortality and reduced leaf damage",
+              "page": null
+            }
+          ],
+          "reference": [
+            {
+              "quote": "This study",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "72 h (sampling at 24, 48, 72 h)",
+              "page": null
+            }
+          ],
+          "relative_mrna_level": [
+            {
+              "quote": "Relative endogenous expression of RyR quantified by RT-qPCR, 2–ΔΔCt method",
+              "page": null
+            }
+          ],
+          "delivery_material": [
+            {
+              "quote": "chitosan (CS) - sodium Tripolyphosphate (TPP) nanoparticles",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato leaflets",
+              "page": null
+            }
+          ],
+          "dosage": [
+            {
+              "quote": "1.75 μg/dsRNA/day",
+              "page": null
+            }
+          ],
+          "accession": [
+            {
+              "quote": "KX519762",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C5",
+        "experiment_group_hint": "EG1",
+        "treatment_arm_hint": "TA5",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [
+          {
+            "measurement_id": "measurement_02924afbc1ef569ee00e",
+            "endpoint": "relative mRNA level",
+            "raw_value": "significantly lower than controls",
+            "unit": "fold change",
+            "time_point": "24, 48, 72 h",
+            "tissue": "whole larvae",
+            "comparison_arm": "water control, blank CS-TPP, naked Kan dsRNA",
+            "source_page": 3,
+            "quote": "dsRNA treatments resulted in significantly downregulate expression of the target gene"
+          }
+        ],
+        "source_pages": [
+          2,
+          3
+        ],
+        "validation_flags": []
+      },
+      {
+        "observation_id": "obs_f6d6538849121582222c",
+        "document_id": "sha256:74a2cd7c61167b88f6b0c96809928b46d714e29e863ab265c113730877e5f5fe",
+        "category": "sigs",
+        "author_stated_role": "control",
+        "values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Water control for leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "category": "sigs",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "canonical_values": {
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "feeding_material": "tomato leaflets",
+          "notes": "Water control for leaflet bioassay",
+          "application_method": "stem uptake",
+          "duration": "72 h",
+          "category": "sigs",
+          "experimental_environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "pest_order": "Lepidoptera",
+          "reference": "Askew et al., 2025"
+        },
+        "field_evidence": {
+          "target_pest": [
+            {
+              "quote": "Tuta absoluta",
+              "page": null
+            }
+          ],
+          "pest_order": [
+            {
+              "quote": "Lepidoptera (moth family Gelechiidae)",
+              "page": null
+            }
+          ],
+          "pest_developmental_stage": [
+            {
+              "quote": "first instar larvae",
+              "page": null
+            }
+          ],
+          "experimental_environment": [
+            {
+              "quote": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+              "page": null
+            }
+          ],
+          "duration": [
+            {
+              "quote": "72 h",
+              "page": null
+            }
+          ],
+          "feeding_material": [
+            {
+              "quote": "tomato leaflets",
+              "page": null
+            }
+          ]
+        },
+        "candidate_hint": "C1",
+        "experiment_group_hint": "EG1",
+        "treatment_arm_hint": "TA1",
+        "parent_arm_hint": "",
+        "source_window_index": 1,
+        "measurements": [],
+        "source_pages": [
+          2,
+          3
+        ],
+        "validation_flags": []
+      }
+    ],
+    "treatment_arms": [
+      {
+        "arm_id": "arm_0119f1bde750d1fe236b",
+        "observation_ids": [
+          "obs_202f2f30d7024033d817"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult",
+          "application_method": "dietary exposure",
+          "feeding_material": "50% w/v sucrose diet",
+          "construct_label": "sucrose control"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_202f2f30d7024033d817"
+          ],
+          "target_pest": [
+            "obs_202f2f30d7024033d817"
+          ],
+          "pest_developmental_stage": [
+            "obs_202f2f30d7024033d817"
+          ],
+          "application_method": [
+            "obs_202f2f30d7024033d817"
+          ],
+          "feeding_material": [
+            "obs_202f2f30d7024033d817"
+          ],
+          "construct_label": [
+            "obs_202f2f30d7024033d817"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_0608a0140cfda5cbcd31",
+        "observation_ids": [
+          "obs_66479fc8ece632ccd25f"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "stem uptake",
+          "feeding_material": "tomato leaflets",
+          "dosage": "1.75 μg/dsRNA/day",
+          "construct_label": "Kan dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "target_pest": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "rna_type": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "pest_developmental_stage": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "application_method": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "feeding_material": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "dosage": [
+            "obs_66479fc8ece632ccd25f"
+          ],
+          "construct_label": [
+            "obs_66479fc8ece632ccd25f"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_1b47ae13270014b50359",
+        "observation_ids": [
+          "obs_84e6c13cfadf00d4f6f8"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Macrolophus pygmaeus",
+          "pest_developmental_stage": "adult (likely)",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "construct_label": "water"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_84e6c13cfadf00d4f6f8"
+          ],
+          "target_pest": [
+            "obs_84e6c13cfadf00d4f6f8"
+          ],
+          "pest_developmental_stage": [
+            "obs_84e6c13cfadf00d4f6f8"
+          ],
+          "application_method": [
+            "obs_84e6c13cfadf00d4f6f8"
+          ],
+          "feeding_material": [
+            "obs_84e6c13cfadf00d4f6f8"
+          ],
+          "construct_label": [
+            "obs_84e6c13cfadf00d4f6f8"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_430b18dc1fe3feb323c6",
+        "observation_ids": [
+          "obs_db8fd9ad632edab5e0f8"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "larvae",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "feeding_material": "tomato leaf tissue",
+          "construct_label": "water"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_db8fd9ad632edab5e0f8"
+          ],
+          "target_pest": [
+            "obs_db8fd9ad632edab5e0f8"
+          ],
+          "pest_developmental_stage": [
+            "obs_db8fd9ad632edab5e0f8"
+          ],
+          "application_method": [
+            "obs_db8fd9ad632edab5e0f8"
+          ],
+          "feeding_material": [
+            "obs_db8fd9ad632edab5e0f8"
+          ],
+          "construct_label": [
+            "obs_db8fd9ad632edab5e0f8"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_43a523bf1dffc8e8168d",
+        "observation_ids": [
+          "obs_a7af267281bf436e1cd3"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "root immersion",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "tomato plants",
+          "dosage": "5000 ng/dsRNA/day",
+          "construct_label": "Kan dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "target_pest": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "rna_type": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "pest_developmental_stage": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "application_method": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "delivery_material": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "feeding_material": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "dosage": [
+            "obs_a7af267281bf436e1cd3"
+          ],
+          "construct_label": [
+            "obs_a7af267281bf436e1cd3"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_469c96e5ab3c080ad1f6",
+        "observation_ids": [
+          "obs_8e64afa471a955756f37"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Macrolophus pygmaeus",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult (likely)",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "construct_label": "TaRy dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "target_pest": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "rna_type": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "pest_developmental_stage": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "application_method": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "delivery_material": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "feeding_material": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "dosage": [
+            "obs_8e64afa471a955756f37"
+          ],
+          "construct_label": [
+            "obs_8e64afa471a955756f37"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_489699d6df314a283980",
+        "observation_ids": [
+          "obs_a525b28c164c9eae71ae"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Euphydryas aurinia",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "larvae",
+          "application_method": "systemic via detached leaflet",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "dosage": "approximately 5000 ng dsRNA per day",
+          "construct_label": "TaRy dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "target_pest": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "rna_type": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "pest_developmental_stage": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "application_method": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "delivery_material": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "feeding_material": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "dosage": [
+            "obs_a525b28c164c9eae71ae"
+          ],
+          "construct_label": [
+            "obs_a525b28c164c9eae71ae"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_4e1c4364b9ba5827bf4e",
+        "observation_ids": [
+          "obs_7f24b2d899d68a1ecda2"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Macrolophus pygmaeus",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult (likely)",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "construct_label": "Kan dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "target_pest": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "rna_type": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "pest_developmental_stage": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "application_method": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "delivery_material": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "feeding_material": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "dosage": [
+            "obs_7f24b2d899d68a1ecda2"
+          ],
+          "construct_label": [
+            "obs_7f24b2d899d68a1ecda2"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_52a10284ec566356ccf0",
+        "observation_ids": [
+          "obs_22ddf7d6a490e9fbbed9"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Euphydryas aurinia",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "larvae",
+          "application_method": "systemic via detached leaflet",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "dosage": "approximately 5000 ng dsRNA per day",
+          "construct_label": "Kan dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "target_pest": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "rna_type": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "pest_developmental_stage": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "application_method": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "delivery_material": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "feeding_material": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "dosage": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ],
+          "construct_label": [
+            "obs_22ddf7d6a490e9fbbed9"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_58e573a36d9656493c1e",
+        "observation_ids": [
+          "obs_acf5f8f9476518a4b5a0"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "target_gene": "RyR",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "larvae",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "feeding_material": "tomato leaf tissue",
+          "dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "construct_label": "naked TaRy dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "target_pest": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "target_gene": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "rna_type": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "pest_developmental_stage": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "application_method": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "feeding_material": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "dosage": [
+            "obs_acf5f8f9476518a4b5a0"
+          ],
+          "construct_label": [
+            "obs_acf5f8f9476518a4b5a0"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_624aee94779f09442098",
+        "observation_ids": [
+          "obs_3a91cf9e0100b234c8fb"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Bombus terrestris",
+          "target_gene": "RyR (homologue)",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult worker bees",
+          "application_method": "oral feeding",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "50 % sucrose solution",
+          "dosage": "35 ng/μL dsRNA-CS-TPP",
+          "construct_label": "TaRy dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "target_pest": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "target_gene": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "rna_type": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "pest_developmental_stage": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "application_method": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "delivery_material": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "feeding_material": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "dosage": [
+            "obs_3a91cf9e0100b234c8fb"
+          ],
+          "construct_label": [
+            "obs_3a91cf9e0100b234c8fb"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_6b23963c6fbadf8fe2c5",
+        "observation_ids": [
+          "obs_bb0ff9a4cd83e12c9af3"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Macrolophus pygmaeus",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult (likely)",
+          "application_method": "dietary exposure via tomato leaflet and T. absoluta larvae",
+          "feeding_material": "tomato leaflet tissue and T. absoluta larvae",
+          "dosage": "approximately 5000 ng dsRNA per day (estimated)",
+          "construct_label": "naked TaRy dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "target_pest": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "rna_type": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "pest_developmental_stage": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "application_method": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "feeding_material": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "dosage": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ],
+          "construct_label": [
+            "obs_bb0ff9a4cd83e12c9af3"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_816b7bc7c7dd772ef09f",
+        "observation_ids": [
+          "obs_8b0c954cff568847de1c"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Euphydryas aurinia",
+          "target_gene": "RyR (homologue)",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "application_method": "stem uptake",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "dosage": "5000 ng/day",
+          "construct_label": "TaRy dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "target_pest": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "target_gene": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "rna_type": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "pest_developmental_stage": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "application_method": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "delivery_material": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "feeding_material": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "dosage": [
+            "obs_8b0c954cff568847de1c"
+          ],
+          "construct_label": [
+            "obs_8b0c954cff568847de1c"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_8cb521fb15fdcdd3327b",
+        "observation_ids": [
+          "obs_c2ec6688255c0c495c52"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Bombus terrestris",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult worker bees",
+          "application_method": "oral feeding",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "50 % sucrose solution",
+          "dosage": "35 ng/μL dsRNA-CS-TPP",
+          "construct_label": "Kan dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "target_pest": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "rna_type": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "pest_developmental_stage": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "application_method": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "delivery_material": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "feeding_material": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "dosage": [
+            "obs_c2ec6688255c0c495c52"
+          ],
+          "construct_label": [
+            "obs_c2ec6688255c0c495c52"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_9a17378260aae4a98fa9",
+        "observation_ids": [
+          "obs_b3b851e8142b5269d55c"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "target_gene": "RyR",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "larvae",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "tomato leaf tissue",
+          "dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)",
+          "construct_label": "TaRy dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "target_pest": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "target_gene": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "rna_type": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "pest_developmental_stage": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "application_method": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "delivery_material": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "feeding_material": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "dosage": [
+            "obs_b3b851e8142b5269d55c"
+          ],
+          "construct_label": [
+            "obs_b3b851e8142b5269d55c"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_9ebd9b4d1c851df6776d",
+        "observation_ids": [
+          "obs_da722c9bf064de7327b6"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Euphydryas aurinia",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "application_method": "stem uptake",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "Lonicera periclymenum leaflets",
+          "dosage": "5000 ng/day",
+          "construct_label": "Kan dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "target_pest": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "rna_type": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "pest_developmental_stage": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "application_method": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "delivery_material": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "feeding_material": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "dosage": [
+            "obs_da722c9bf064de7327b6"
+          ],
+          "construct_label": [
+            "obs_da722c9bf064de7327b6"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_a7f1713f6c304c6bec7a",
+        "observation_ids": [
+          "obs_646db496be39fcd851fd"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "target_gene": "kanamycin resistance (control)",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "larvae",
+          "application_method": "root uptake (systemic via hydroponics)",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "tomato leaf tissue",
+          "dosage": "1750 ng/day (expression) or 5000 ng/day (survival)",
+          "construct_label": "Kan dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "target_pest": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "target_gene": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "rna_type": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "pest_developmental_stage": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "application_method": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "delivery_material": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "feeding_material": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "dosage": [
+            "obs_646db496be39fcd851fd"
+          ],
+          "construct_label": [
+            "obs_646db496be39fcd851fd"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_ac2c9fcca47ebb1c46bc",
+        "observation_ids": [
+          "obs_e10dde54951ddec3bec4"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "stem uptake",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "tomato leaflets"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_e10dde54951ddec3bec4"
+          ],
+          "target_pest": [
+            "obs_e10dde54951ddec3bec4"
+          ],
+          "pest_developmental_stage": [
+            "obs_e10dde54951ddec3bec4"
+          ],
+          "application_method": [
+            "obs_e10dde54951ddec3bec4"
+          ],
+          "delivery_material": [
+            "obs_e10dde54951ddec3bec4"
+          ],
+          "feeding_material": [
+            "obs_e10dde54951ddec3bec4"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_af025fd04f85f44c8082",
+        "observation_ids": [
+          "obs_6dbc22efd031a8fb5547",
+          "obs_eedb4216adefdcbdea6e"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "target_gene": "RyR",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "stem uptake",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "tomato leaflets",
+          "dosage": "1.75 μg/dsRNA/day",
+          "construct_label": "TaRy dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "target_pest": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "target_gene": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "rna_type": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "pest_developmental_stage": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "application_method": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "delivery_material": [
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "feeding_material": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "dosage": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ],
+          "construct_label": [
+            "obs_6dbc22efd031a8fb5547",
+            "obs_eedb4216adefdcbdea6e"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_bb9700680bd06a418e78",
+        "observation_ids": [
+          "obs_0adc6733aeb988e7a898",
+          "obs_50b758f3e3877dcc0ba5"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "target_gene": "RyR",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "root immersion",
+          "delivery_material": "Chitosan-TPP nanoparticles",
+          "feeding_material": "tomato plants",
+          "dosage": "5000 ng/dsRNA/day",
+          "construct_label": "TaRy dsRNA"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "target_pest": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "target_gene": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "rna_type": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "pest_developmental_stage": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "application_method": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "delivery_material": [
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "feeding_material": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "dosage": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ],
+          "construct_label": [
+            "obs_0adc6733aeb988e7a898",
+            "obs_50b758f3e3877dcc0ba5"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_bf0dbf5c4fd30d5c9c1e",
+        "observation_ids": [
+          "obs_9f5730cd61bf324a479a"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Bombus terrestris",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult",
+          "application_method": "dietary exposure (oral)",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "50% w/v sucrose diet",
+          "dosage": "ad libitum",
+          "construct_label": "Kan dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "target_pest": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "rna_type": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "pest_developmental_stage": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "application_method": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "delivery_material": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "feeding_material": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "dosage": [
+            "obs_9f5730cd61bf324a479a"
+          ],
+          "construct_label": [
+            "obs_9f5730cd61bf324a479a"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_c4f4aa3498ad02e60518",
+        "observation_ids": [
+          "obs_9f4487b253e94cd37be0"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Bombus terrestris",
+          "rna_type": "dsRNA",
+          "pest_developmental_stage": "adult",
+          "application_method": "dietary exposure (oral)",
+          "delivery_material": "chitosan nanoparticles (CS-TPP)",
+          "feeding_material": "50% w/v sucrose diet",
+          "dosage": "ad libitum (concentration not specified)",
+          "construct_label": "TaRy dsRNA-CS-TPP"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "target_pest": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "rna_type": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "pest_developmental_stage": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "application_method": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "delivery_material": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "feeding_material": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "dosage": [
+            "obs_9f4487b253e94cd37be0"
+          ],
+          "construct_label": [
+            "obs_9f4487b253e94cd37be0"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_d9115c02e9b00ceaa935",
+        "observation_ids": [
+          "obs_27847585a1e2f3be9d32"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "second instar larvae (overwintered)",
+          "application_method": "stem uptake",
+          "feeding_material": "Lonicera periclymenum leaflets"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_27847585a1e2f3be9d32"
+          ],
+          "target_pest": [
+            "obs_27847585a1e2f3be9d32"
+          ],
+          "pest_developmental_stage": [
+            "obs_27847585a1e2f3be9d32"
+          ],
+          "application_method": [
+            "obs_27847585a1e2f3be9d32"
+          ],
+          "feeding_material": [
+            "obs_27847585a1e2f3be9d32"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_ee0a915fed1a76178965",
+        "observation_ids": [
+          "obs_8bcf189982cb02cfe329"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "root immersion",
+          "feeding_material": "tomato plants"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_8bcf189982cb02cfe329"
+          ],
+          "target_pest": [
+            "obs_8bcf189982cb02cfe329"
+          ],
+          "pest_developmental_stage": [
+            "obs_8bcf189982cb02cfe329"
+          ],
+          "application_method": [
+            "obs_8bcf189982cb02cfe329"
+          ],
+          "feeding_material": [
+            "obs_8bcf189982cb02cfe329"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_ef96cea7569fc24c71ef",
+        "observation_ids": [
+          "obs_f6d6538849121582222c"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Tuta absoluta",
+          "pest_developmental_stage": "first instar larvae",
+          "application_method": "stem uptake",
+          "feeding_material": "tomato leaflets"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_f6d6538849121582222c"
+          ],
+          "target_pest": [
+            "obs_f6d6538849121582222c"
+          ],
+          "pest_developmental_stage": [
+            "obs_f6d6538849121582222c"
+          ],
+          "application_method": [
+            "obs_f6d6538849121582222c"
+          ],
+          "feeding_material": [
+            "obs_f6d6538849121582222c"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_f7d15c5b28b7c5b5512e",
+        "observation_ids": [
+          "obs_e05b6d17234c7796a40e"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Bombus terrestris",
+          "pest_developmental_stage": "adult worker bees",
+          "application_method": "oral feeding",
+          "feeding_material": "50 % sucrose solution"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_e05b6d17234c7796a40e"
+          ],
+          "target_pest": [
+            "obs_e05b6d17234c7796a40e"
+          ],
+          "pest_developmental_stage": [
+            "obs_e05b6d17234c7796a40e"
+          ],
+          "application_method": [
+            "obs_e05b6d17234c7796a40e"
+          ],
+          "feeding_material": [
+            "obs_e05b6d17234c7796a40e"
+          ]
+        }
+      },
+      {
+        "arm_id": "arm_fa0f688aaba8e391b2c2",
+        "observation_ids": [
+          "obs_d3abf33309c9f0dfb1d7"
+        ],
+        "values": {
+          "category": "sigs",
+          "target_pest": "Euphydryas aurinia",
+          "pest_developmental_stage": "larvae",
+          "application_method": "systemic via detached leaflet",
+          "feeding_material": "Lonicera periclymenum leaf tissue",
+          "construct_label": "water"
+        },
+        "field_provenance": {
+          "category": [
+            "obs_d3abf33309c9f0dfb1d7"
+          ],
+          "target_pest": [
+            "obs_d3abf33309c9f0dfb1d7"
+          ],
+          "pest_developmental_stage": [
+            "obs_d3abf33309c9f0dfb1d7"
+          ],
+          "application_method": [
+            "obs_d3abf33309c9f0dfb1d7"
+          ],
+          "feeding_material": [
+            "obs_d3abf33309c9f0dfb1d7"
+          ],
+          "construct_label": [
+            "obs_d3abf33309c9f0dfb1d7"
+          ]
+        }
+      }
+    ],
+    "curation_groups": [
+      {
+        "group_id": "curation_0586bd09b1c5e525c705",
+        "source_arm_ids": [
+          "arm_0119f1bde750d1fe236b"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_240e53942c761d8af8fd",
+        "source_arm_ids": [
+          "arm_43a523bf1dffc8e8168d"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_2795c3f29d43aa8689f1",
+        "source_arm_ids": [
+          "arm_430b18dc1fe3feb323c6"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_2837b4a9da9efcf5afcc",
+        "source_arm_ids": [
+          "arm_c4f4aa3498ad02e60518"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_40d98ebddb1d4bf80154",
+        "source_arm_ids": [
+          "arm_469c96e5ab3c080ad1f6"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_4da5d6039c3dbcb375fe",
+        "source_arm_ids": [
+          "arm_58e573a36d9656493c1e"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_4db4522d7cfc966b5a93",
+        "source_arm_ids": [
+          "arm_bf0dbf5c4fd30d5c9c1e"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_5f27b6a55177f411acfe",
+        "source_arm_ids": [
+          "arm_9ebd9b4d1c851df6776d"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_61b0887ef81004262093",
+        "source_arm_ids": [
+          "arm_816b7bc7c7dd772ef09f"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_66dd9488f92f4a0213df",
+        "source_arm_ids": [
+          "arm_6b23963c6fbadf8fe2c5"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_6e4beba6cb564910692f",
+        "source_arm_ids": [
+          "arm_ac2c9fcca47ebb1c46bc",
+          "arm_ef96cea7569fc24c71ef"
+        ],
+        "merge_reasons": [
+          "compatible_curation_identity"
+        ],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_73748b67e4c216f4f040",
+        "source_arm_ids": [
+          "arm_af025fd04f85f44c8082"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_799cbcc970622abada86",
+        "source_arm_ids": [
+          "arm_f7d15c5b28b7c5b5512e"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_821182ba680ab0f6458c",
+        "source_arm_ids": [
+          "arm_ee0a915fed1a76178965"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_8a2176824de416a05c8d",
+        "source_arm_ids": [
+          "arm_0608a0140cfda5cbcd31"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_8dadf5def06d4aec7b0f",
+        "source_arm_ids": [
+          "arm_fa0f688aaba8e391b2c2"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_9243df8c0759379fabd3",
+        "source_arm_ids": [
+          "arm_bb9700680bd06a418e78"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_a1f9df65dbca83ba1b75",
+        "source_arm_ids": [
+          "arm_8cb521fb15fdcdd3327b"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_a4d9ee6758f0b4284465",
+        "source_arm_ids": [
+          "arm_4e1c4364b9ba5827bf4e"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_a6c2c3374611823ce354",
+        "source_arm_ids": [
+          "arm_489699d6df314a283980"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_b94225ffad699e07dfc8",
+        "source_arm_ids": [
+          "arm_52a10284ec566356ccf0"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_bcc5bd4308fe35d80079",
+        "source_arm_ids": [
+          "arm_1b47ae13270014b50359"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_bec717a7715037c519a9",
+        "source_arm_ids": [
+          "arm_d9115c02e9b00ceaa935"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_c64158bd7931af01339c",
+        "source_arm_ids": [
+          "arm_624aee94779f09442098"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_ca4c2056a82ede7d80c4",
+        "source_arm_ids": [
+          "arm_9a17378260aae4a98fa9"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      },
+      {
+        "group_id": "curation_f518801509631b6c84b1",
+        "source_arm_ids": [
+          "arm_a7f1713f6c304c6bec7a"
+        ],
+        "merge_reasons": [],
+        "review_flags": []
+      }
+    ],
+    "db_projections": [
+      {
+        "projection_id": "projection_30a0aa3c5a7196cc3769",
+        "policy_version": "db-curation-v3",
+        "category": "sigs",
+        "source_arm_ids": [
+          "arm_af025fd04f85f44c8082"
+        ],
+        "source_observation_ids": [
+          "obs_6dbc22efd031a8fb5547",
+          "obs_eedb4216adefdcbdea6e"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "first instar larvae",
+          "Target Gene": "RyR",
+          "Gene Type": "ryanodine receptor",
+          "Gene Function": "intracellular calcium channel regulating Ca2+ release",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "RNA Pesticide sequence": "486-base pair sequence in the coding sequence from KX519762",
+          "RNA Length": "486",
+          "Knockdown Efficiency": "significantly downregulate expression of the target gene",
+          "Phenotype": "mortality, reduced leaf damage",
+          "Phenotypic Result": "significant insect mortality and reduced leaf damage",
+          "Reference": "Askew et al., 2025",
+          "Notes": "Naked TaRy dsRNA in leaflet bioassay; TaRy dsRNA-CS-TPP formulation in leaflet bioassay",
+          "Experimental Environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "Duration": "72 h",
+          "Relative mRNA Level": "quantified by RT-qPCR, 2–ΔΔCt method",
+          "Delivery Material": "Chitosan-TPP nanoparticles",
+          "Feeding Material": "tomato leaflets",
+          "Dosage": "1.75 μg/dsRNA/day",
+          "Accession": "KX519762"
+        },
+        "field_provenance": {
+          "Target Pest": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Pest Order": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Pest Developmental Stage": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Target Gene": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Gene Type": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Gene Function": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Type": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Production Method": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Pesticide sequence": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Length": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Knockdown Efficiency": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Phenotype": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Phenotypic Result": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Reference": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Notes": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Experimental Environment": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Duration": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Relative mRNA Level": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Delivery Material": {
+            "observation_ids": [
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Feeding Material": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Dosage": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Accession": {
+            "observation_ids": [
+              "obs_6dbc22efd031a8fb5547",
+              "obs_eedb4216adefdcbdea6e"
+            ],
+            "transform_rule": "source_value"
+          }
+        },
+        "merge_reasons": [
+          "compatible_method_result_evidence"
+        ]
+      },
+      {
+        "projection_id": "projection_55ee30eeb4f4a1e50731",
+        "policy_version": "db-curation-v3",
+        "category": "sigs",
+        "source_arm_ids": [
+          "arm_9a17378260aae4a98fa9"
+        ],
+        "source_observation_ids": [
+          "obs_b3b851e8142b5269d55c"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "larvae",
+          "Target Gene": "RyR",
+          "Gene Function": "ryanodine receptor",
+          "RNA Type": "dsRNA",
+          "RNA Length": "486 bp",
+          "Knockdown Efficiency": "significant downregulation at 48 and 72 h",
+          "Phenotype": "mortality, reduced adult emergence",
+          "Phenotypic Result": "62% corrected mortality at 10 days",
+          "RNAi Efficiency on Phenotype": "significant survival reduction (K-M p=0.0042)",
+          "Experimental Environment": "laboratory, semi-hydroponic system",
+          "Duration": "10 days (survival), 72 h (expression)",
+          "Relative mRNA Level": "downregulated",
+          "Delivery Material": "chitosan nanoparticles (CS-TPP)",
+          "Feeding Material": "tomato leaf tissue",
+          "Dosage": "5000 ng dsRNA/day (survival); 1750 ng/day (expression)"
+        },
+        "field_provenance": {
+          "Target Pest": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Pest Order": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Pest Developmental Stage": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Target Gene": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Gene Function": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Type": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Length": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Knockdown Efficiency": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Phenotype": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Phenotypic Result": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNAi Efficiency on Phenotype": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Experimental Environment": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Duration": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Relative mRNA Level": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Delivery Material": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Feeding Material": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Dosage": {
+            "observation_ids": [
+              "obs_b3b851e8142b5269d55c"
+            ],
+            "transform_rule": "source_value"
+          }
+        },
+        "merge_reasons": []
+      },
+      {
+        "projection_id": "projection_a110216bc1bea71ab62b",
+        "policy_version": "db-curation-v3",
+        "category": "sigs",
+        "source_arm_ids": [
+          "arm_bb9700680bd06a418e78"
+        ],
+        "source_observation_ids": [
+          "obs_0adc6733aeb988e7a898",
+          "obs_50b758f3e3877dcc0ba5"
+        ],
+        "record": {
+          "Target Pest": "Tuta absoluta",
+          "Pest Order": "Lepidoptera",
+          "Pest Developmental Stage": "first instar larvae",
+          "Target Gene": "RyR",
+          "Gene Type": "ryanodine receptor",
+          "Gene Function": "intracellular calcium channel regulating Ca2+ release",
+          "RNA Type": "dsRNA",
+          "RNA Production Method": "Thermo MEGAscript RNAi kit; further synthesis by Genolution",
+          "RNA Pesticide sequence": "486-base pair sequence in the coding sequence from KX519762",
+          "RNA Length": "486",
+          "Knockdown Efficiency": "significantly downregulate expression of the target gene",
+          "Phenotype": "mortality, adult emergence",
+          "Phenotypic Result": "significant insect mortality and reduced adult emergence",
+          "Reference": "Askew et al., 2025",
+          "Notes": "Naked TaRy dsRNA in whole plant bioassay (referred to as 'naked TaRy dsRNA-CS-TPP' in text, likely typo); TaRy dsRNA-CS-TPP formulation in whole plant bioassay",
+          "Experimental Environment": "25 ± 2 °C, 60 ± 10 % relative humidity, with a 12 h photoperiod",
+          "Duration": "10 days (survival), 30 days (adult emergence)",
+          "Delivery Material": "Chitosan-TPP nanoparticles",
+          "Feeding Material": "tomato plants",
+          "Dosage": "5000 ng/dsRNA/day",
+          "Accession": "KX519762"
+        },
+        "field_provenance": {
+          "Target Pest": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Pest Order": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Pest Developmental Stage": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Target Gene": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Gene Type": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Gene Function": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Type": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Production Method": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Pesticide sequence": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "RNA Length": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Knockdown Efficiency": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Phenotype": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Phenotypic Result": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Reference": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Notes": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Experimental Environment": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Duration": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Delivery Material": {
+            "observation_ids": [
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Feeding Material": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Dosage": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          },
+          "Accession": {
+            "observation_ids": [
+              "obs_0adc6733aeb988e7a898",
+              "obs_50b758f3e3877dcc0ba5"
+            ],
+            "transform_rule": "source_value"
+          }
+        },
+        "merge_reasons": [
+          "compatible_method_result_evidence"
+        ]
+      }
+    ],
+    "diagnostics": {
+      "extraction": {
+        "extraction_strategy": "single-pass-v1",
+        "windows": [
+          {
+            "response_shape": "object:reason,records,status",
+            "initial_response_shape": "object:reason,records,status",
+            "repair_attempted": false,
+            "status": "success",
+            "candidate_count": 15,
+            "schema_error": null,
+            "reason": "",
+            "request_label": "AI_article_search:extract:1/3",
+            "source_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "response_shape": "object:reason,records,status",
+            "initial_response_shape": "object:records,status",
+            "repair_attempted": true,
+            "status": "success",
+            "candidate_count": 14,
+            "schema_error": null,
+            "reason": "",
+            "request_label": "AI_article_search:extract:2/3",
+            "source_pages": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "response_shape": "object:reason,records,status",
+            "initial_response_shape": "object:reason,records,status",
+            "repair_attempted": false,
+            "status": "no_evidence",
+            "candidate_count": 0,
+            "schema_error": null,
+            "reason": "The provided pages contain only references and a declaration of competing interest, with no experimental results or evidence candidates for RNAi-mediated pest control.",
+            "request_label": "AI_article_search:extract:3/3",
+            "source_pages": [
+              13,
+              14
+            ]
+          }
+        ],
+        "recovery": null,
+        "recovery_attempted": false,
+        "window_candidate_count": 29,
+        "total_candidate_count": 29,
+        "terminal_reason": "success",
+        "stage_counts": {
+          "observations": 29,
+          "treatment_arms": 27,
+          "curation_groups": 26,
+          "unresolved": 0,
+          "projections": 3
+        }
+      }
+    }
+  },
+  "prompt_version": "ai-reader-v4.0.0",
+  "pipeline_version": "ai-reader-pipeline-v4",
+  "curation_policy_version": null,
+  "ended_at": "2026-07-24T12:11:16.411578+00:00",
+  "elapsed_seconds": 275.517
+}

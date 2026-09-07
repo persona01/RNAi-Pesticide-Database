@@ -1,0 +1,583 @@
+{
+  "run_id": "v16-smoke-20260613T101100Z",
+  "environment_and_config": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "failures": [
+    {
+      "run_id": "v16-smoke-20260613T101100Z",
+      "case_id": "V16-6-M-003",
+      "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+      "failed_stage": "acceptance",
+      "expected": {
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "actual": {
+        "route": "mixed",
+        "answer": "The RNAi pesticide database catalogs dsRNA sequences and their target organisms, enabling the discovery and design of sequence-specific RNA interference (RNAi) pesticides.\n\nI can rewrite this into a version the current evidence workflow can answer.",
+        "checks": {
+          "terminal_allowed": false,
+          "concept_no_database": true,
+          "answer_nonempty": true,
+          "citations_accepted": true
+        },
+        "result": {
+          "request_id": "V16-6-M-003",
+          "question": "Give me the records where delivery materials seem to matter",
+          "terminal": "correction",
+          "tasks": [
+            {
+              "id": "task_1",
+              "question": "Give me the records where delivery materials seem to matter",
+              "goal": "answer with database evidence",
+              "depends_on": []
+            }
+          ],
+          "compiled_tool_calls": [],
+          "evidence": [
+            {
+              "id": "smoke:V16-6-M-003:e1",
+              "round": 1,
+              "kind": "gate_rejected_evidence",
+              "evidence_role": "rejected_evidence",
+              "status": "rejected",
+              "tool": "planner",
+              "source_params": {},
+              "summary": "planner rejected before execution: premature_clarification",
+              "facts": {
+                "offending_path": "clarification",
+                "diagnostics": {
+                  "question": "Do you want records that have any delivery material recorded, or records where different delivery materials lead to different knockdown efficiencies?"
+                },
+                "tool_intent_id": "smoke:V16-6-M-003:e1"
+              },
+              "coverage": {
+                "executed_tables": []
+              },
+              "lineage": {
+                "task_id": "task_1",
+                "tool_call_id": "smoke:V16-6-M-003:e1",
+                "source_evidence_ids": []
+              },
+              "reason_code": "premature_clarification",
+              "elapsed_ms": 0.0
+            }
+          ],
+          "judge": {
+            "tasks": [
+              {
+                "task_id": "task_1",
+                "enough": false,
+                "accepted_evidence_ids": [],
+                "rejected_evidence": [],
+                "missing_question_parts": [
+                  "Give me the records where delivery materials seem to matter"
+                ]
+              }
+            ],
+            "uncovered_question_parts": [
+              "Give me the records where delivery materials seem to matter"
+            ]
+          },
+          "answer": {
+            "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+            "claims": [],
+            "limitations": [
+              "premature_clarification"
+            ],
+            "confidence": "low",
+            "needs_clarification": false,
+            "clarification_question": "",
+            "clarification_options": [],
+            "followup_questions": [],
+            "used_evidence_ids": []
+          },
+          "bundle": null,
+          "rounds": [
+            {
+              "round": 1,
+              "planner_raw": {
+                "tasks": [],
+                "clarification": {
+                  "needed": true,
+                  "question": "Do you want records that have any delivery material recorded, or records where different delivery materials lead to different knockdown efficiencies?",
+                  "reason_code": "ambiguous_request",
+                  "options": [
+                    {
+                      "label": "Any delivery material recorded",
+                      "value": "records_with_delivery_material"
+                    },
+                    {
+                      "label": "Delivery material affects knockdown efficiency",
+                      "value": "delivery_affects_knockdown"
+                    }
+                  ]
+                }
+              },
+              "planner_output": {
+                "tasks": [],
+                "tool_intents": [],
+                "clarification": {
+                  "needed": true,
+                  "question": "Do you want records that have any delivery material recorded, or records where different delivery materials lead to different knockdown efficiencies?",
+                  "reason_code": "ambiguous_request",
+                  "options": [
+                    {
+                      "label": "Any delivery material recorded",
+                      "value": "records_with_delivery_material"
+                    },
+                    {
+                      "label": "Delivery material affects knockdown efficiency",
+                      "value": "delivery_affects_knockdown"
+                    }
+                  ]
+                }
+              },
+              "tool_intents": [],
+              "compiled_tool_calls": [],
+              "compiler_results": [],
+              "gate_results": [],
+              "evidence_ids": [
+                "smoke:V16-6-M-003:e1"
+              ],
+              "judge_raw": {
+                "synthetic": true,
+                "coverage_enabled": false
+              },
+              "judge_output": {
+                "tasks": [
+                  {
+                    "task_id": "task_1",
+                    "enough": false,
+                    "accepted_evidence_ids": [],
+                    "rejected_evidence": [],
+                    "missing_question_parts": [
+                      "Give me the records where delivery materials seem to matter"
+                    ]
+                  }
+                ],
+                "uncovered_question_parts": [
+                  "Give me the records where delivery materials seem to matter"
+                ]
+              },
+              "planner_ms": 15864.31,
+              "tool_ms": 0.0,
+              "judge_ms": 0.0,
+              "planner_input_chars": 869,
+              "judge_input_chars": 0,
+              "deferred_intents_count": 0,
+              "db_tool_soft_limit_warnings": [],
+              "tool_path_warnings": []
+            }
+          ],
+          "timings": {
+            "route_ms": 0.03,
+            "planner_ms": 15864.31,
+            "gate_ms": 0.0,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "derive_ms": 0.0,
+            "composer_ms": 0.0,
+            "total_ms": 21599.91,
+            "planner_input_chars": 869,
+            "judge_input_chars": 0,
+            "composer_input_chars": 0,
+            "planner_input_est_tokens": 217,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 0,
+            "catalog_input_chars": 3931,
+            "evidence_input_chars": 62,
+            "session_input_chars": 212,
+            "llm_queue_wait_ms": 0.0,
+            "llm_provider_ms": 21594.04,
+            "llm_input_chars": 11876,
+            "llm_output_chars": 1115
+          },
+          "stop_reason": "correction",
+          "session_state": {
+            "session_id": "smoke:V16-6-M-003",
+            "next_evidence_number": 2,
+            "last_question": "Give me the records where delivery materials seem to matter",
+            "tasks": [
+              {
+                "id": "task_1",
+                "question": "Give me the records where delivery materials seem to matter",
+                "goal": "answer with database evidence",
+                "depends_on": []
+              }
+            ],
+            "accepted_evidence_summaries": [],
+            "answer_claims": [],
+            "canonical_values": [],
+            "ranked_values": [],
+            "reference_context": [],
+            "pending_clarification": {},
+            "pending_correction": {
+              "original_question": "Give me the records where delivery materials seem to matter",
+              "corrected_questions": [
+                {
+                  "id": "cq1",
+                  "question": "Show the database evidence available for the answerable parts of: Give me the records where delivery materials seem to matter",
+                  "preserved_intent": "Keep the user's database evidence request.",
+                  "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                  "expected_route": "evidence",
+                  "confidence": "low"
+                }
+              ],
+              "issues": [
+                {
+                  "code": "premature_clarification",
+                  "stage": "planner",
+                  "message": "planner could not execute the requested form.",
+                  "repair_hint": "clarification"
+                }
+              ]
+            },
+            "pending_followups": []
+          },
+          "failure": null,
+          "correction": {
+            "needed": true,
+            "message": "I can rewrite this into a version the current evidence workflow can answer.",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Give me the records where delivery materials seem to matter",
+                "preserved_intent": "Keep the user's database evidence request.",
+                "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "premature_clarification",
+                "stage": "planner",
+                "message": "planner could not execute the requested form.",
+                "repair_hint": "clarification"
+              }
+            ],
+            "retryable": true
+          }
+        },
+        "stage_timings": {
+          "route_ms": 0.03,
+          "planner_ms": 15864.31,
+          "gate_ms": 0.0,
+          "tool_ms": 0.0,
+          "judge_ms": 0.0,
+          "derive_ms": 0.0,
+          "composer_ms": 0.0,
+          "total_ms": 21599.91,
+          "planner_input_chars": 869,
+          "judge_input_chars": 0,
+          "composer_input_chars": 0,
+          "planner_input_est_tokens": 217,
+          "judge_input_est_tokens": 0,
+          "composer_input_est_tokens": 0,
+          "catalog_input_chars": 3931,
+          "evidence_input_chars": 62,
+          "session_input_chars": 212,
+          "llm_queue_wait_ms": 0.0,
+          "llm_provider_ms": 21594.04,
+          "llm_input_chars": 11876,
+          "llm_output_chars": 1115
+        }
+      },
+      "reproduction_input": {
+        "id": "V16-6-M-003",
+        "group": "mixed",
+        "question": "Give me the records where delivery materials seem to matter, and summarize the pattern in one sentence.",
+        "allowed_terminals": [
+          "answer",
+          "insufficient"
+        ]
+      },
+      "raw_stage_output": {},
+      "workflow_outputs": {
+        "request_id": "V16-6-M-003",
+        "question": "Give me the records where delivery materials seem to matter",
+        "terminal": "correction",
+        "tasks": [
+          {
+            "id": "task_1",
+            "question": "Give me the records where delivery materials seem to matter",
+            "goal": "answer with database evidence",
+            "depends_on": []
+          }
+        ],
+        "compiled_tool_calls": [],
+        "evidence": [
+          {
+            "id": "smoke:V16-6-M-003:e1",
+            "round": 1,
+            "kind": "gate_rejected_evidence",
+            "evidence_role": "rejected_evidence",
+            "status": "rejected",
+            "tool": "planner",
+            "source_params": {},
+            "summary": "planner rejected before execution: premature_clarification",
+            "facts": {
+              "offending_path": "clarification",
+              "diagnostics": {
+                "question": "Do you want records that have any delivery material recorded, or records where different delivery materials lead to different knockdown efficiencies?"
+              },
+              "tool_intent_id": "smoke:V16-6-M-003:e1"
+            },
+            "coverage": {
+              "executed_tables": []
+            },
+            "lineage": {
+              "task_id": "task_1",
+              "tool_call_id": "smoke:V16-6-M-003:e1",
+              "source_evidence_ids": []
+            },
+            "reason_code": "premature_clarification",
+            "elapsed_ms": 0.0
+          }
+        ],
+        "judge": {
+          "tasks": [
+            {
+              "task_id": "task_1",
+              "enough": false,
+              "accepted_evidence_ids": [],
+              "rejected_evidence": [],
+              "missing_question_parts": [
+                "Give me the records where delivery materials seem to matter"
+              ]
+            }
+          ],
+          "uncovered_question_parts": [
+            "Give me the records where delivery materials seem to matter"
+          ]
+        },
+        "answer": {
+          "answer": "I can rewrite this into a version the current evidence workflow can answer.",
+          "claims": [],
+          "limitations": [
+            "premature_clarification"
+          ],
+          "confidence": "low",
+          "needs_clarification": false,
+          "clarification_question": "",
+          "clarification_options": [],
+          "followup_questions": [],
+          "used_evidence_ids": []
+        },
+        "bundle": null,
+        "rounds": [
+          {
+            "round": 1,
+            "planner_raw": {
+              "tasks": [],
+              "clarification": {
+                "needed": true,
+                "question": "Do you want records that have any delivery material recorded, or records where different delivery materials lead to different knockdown efficiencies?",
+                "reason_code": "ambiguous_request",
+                "options": [
+                  {
+                    "label": "Any delivery material recorded",
+                    "value": "records_with_delivery_material"
+                  },
+                  {
+                    "label": "Delivery material affects knockdown efficiency",
+                    "value": "delivery_affects_knockdown"
+                  }
+                ]
+              }
+            },
+            "planner_output": {
+              "tasks": [],
+              "tool_intents": [],
+              "clarification": {
+                "needed": true,
+                "question": "Do you want records that have any delivery material recorded, or records where different delivery materials lead to different knockdown efficiencies?",
+                "reason_code": "ambiguous_request",
+                "options": [
+                  {
+                    "label": "Any delivery material recorded",
+                    "value": "records_with_delivery_material"
+                  },
+                  {
+                    "label": "Delivery material affects knockdown efficiency",
+                    "value": "delivery_affects_knockdown"
+                  }
+                ]
+              }
+            },
+            "tool_intents": [],
+            "compiled_tool_calls": [],
+            "compiler_results": [],
+            "gate_results": [],
+            "evidence_ids": [
+              "smoke:V16-6-M-003:e1"
+            ],
+            "judge_raw": {
+              "synthetic": true,
+              "coverage_enabled": false
+            },
+            "judge_output": {
+              "tasks": [
+                {
+                  "task_id": "task_1",
+                  "enough": false,
+                  "accepted_evidence_ids": [],
+                  "rejected_evidence": [],
+                  "missing_question_parts": [
+                    "Give me the records where delivery materials seem to matter"
+                  ]
+                }
+              ],
+              "uncovered_question_parts": [
+                "Give me the records where delivery materials seem to matter"
+              ]
+            },
+            "planner_ms": 15864.31,
+            "tool_ms": 0.0,
+            "judge_ms": 0.0,
+            "planner_input_chars": 869,
+            "judge_input_chars": 0,
+            "deferred_intents_count": 0,
+            "db_tool_soft_limit_warnings": [],
+            "tool_path_warnings": []
+          }
+        ],
+        "timings": {
+          "route_ms": 0.03,
+          "planner_ms": 15864.31,
+          "gate_ms": 0.0,
+          "tool_ms": 0.0,
+          "judge_ms": 0.0,
+          "derive_ms": 0.0,
+          "composer_ms": 0.0,
+          "total_ms": 21599.91,
+          "planner_input_chars": 869,
+          "judge_input_chars": 0,
+          "composer_input_chars": 0,
+          "planner_input_est_tokens": 217,
+          "judge_input_est_tokens": 0,
+          "composer_input_est_tokens": 0,
+          "catalog_input_chars": 3931,
+          "evidence_input_chars": 62,
+          "session_input_chars": 212,
+          "llm_queue_wait_ms": 0.0,
+          "llm_provider_ms": 21594.04,
+          "llm_input_chars": 11876,
+          "llm_output_chars": 1115
+        },
+        "stop_reason": "correction",
+        "session_state": {
+          "session_id": "smoke:V16-6-M-003",
+          "next_evidence_number": 2,
+          "last_question": "Give me the records where delivery materials seem to matter",
+          "tasks": [
+            {
+              "id": "task_1",
+              "question": "Give me the records where delivery materials seem to matter",
+              "goal": "answer with database evidence",
+              "depends_on": []
+            }
+          ],
+          "accepted_evidence_summaries": [],
+          "answer_claims": [],
+          "canonical_values": [],
+          "ranked_values": [],
+          "reference_context": [],
+          "pending_clarification": {},
+          "pending_correction": {
+            "original_question": "Give me the records where delivery materials seem to matter",
+            "corrected_questions": [
+              {
+                "id": "cq1",
+                "question": "Show the database evidence available for the answerable parts of: Give me the records where delivery materials seem to matter",
+                "preserved_intent": "Keep the user's database evidence request.",
+                "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+                "expected_route": "evidence",
+                "confidence": "low"
+              }
+            ],
+            "issues": [
+              {
+                "code": "premature_clarification",
+                "stage": "planner",
+                "message": "planner could not execute the requested form.",
+                "repair_hint": "clarification"
+              }
+            ]
+          },
+          "pending_followups": []
+        },
+        "failure": null,
+        "correction": {
+          "needed": true,
+          "message": "I can rewrite this into a version the current evidence workflow can answer.",
+          "corrected_questions": [
+            {
+              "id": "cq1",
+              "question": "Show the database evidence available for the answerable parts of: Give me the records where delivery materials seem to matter",
+              "preserved_intent": "Keep the user's database evidence request.",
+              "changed_requirement": "Remove the unsupported or non-executable requirement reported by the workflow.",
+              "expected_route": "evidence",
+              "confidence": "low"
+            }
+          ],
+          "issues": [
+            {
+              "code": "premature_clarification",
+              "stage": "planner",
+              "message": "planner could not execute the requested form.",
+              "repair_hint": "clarification"
+            }
+          ],
+          "retryable": true
+        }
+      },
+      "accepted_evidence": [],
+      "rejected_evidence": [],
+      "reason_codes": [],
+      "round_trace": [],
+      "stage_timings": {
+        "route_ms": 0.03,
+        "planner_ms": 15864.31,
+        "gate_ms": 0.0,
+        "tool_ms": 0.0,
+        "judge_ms": 0.0,
+        "derive_ms": 0.0,
+        "composer_ms": 0.0,
+        "total_ms": 21599.91,
+        "planner_input_chars": 869,
+        "judge_input_chars": 0,
+        "composer_input_chars": 0,
+        "planner_input_est_tokens": 217,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 0,
+        "catalog_input_chars": 3931,
+        "evidence_input_chars": 62,
+        "session_input_chars": 212,
+        "llm_queue_wait_ms": 0.0,
+        "llm_provider_ms": 21594.04,
+        "llm_input_chars": 11876,
+        "llm_output_chars": 1115
+      },
+      "error_category": "test_expectation_failure",
+      "impact_and_policy_violation": "Smoke acceptance failed; chain remained frozen.",
+      "initial_hypotheses": [
+        "acceptance output violated strict v16 contract or policy.",
+        "Catalog coverage or physical schema differs from requested business concepts.",
+        "Evidence coverage was insufficient for requested answer."
+      ],
+      "suggested_diagnostic_probes": [
+        "Replay raw acceptance output through corresponding Pydantic contract.",
+        "Replay captured calls through Gate and fixed SQL executor.",
+        "Compare accepted evidence with Composer claims and numeric values."
+      ],
+      "exception": null
+    }
+  ],
+  "chain_modified_during_smoke": false
+}

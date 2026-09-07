@@ -1,0 +1,159 @@
+{
+  "schema_version": "ai-reader-semantic-judgment-v4",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "paper_index": 7,
+  "paper_doi": "10.1016/j.jinsphys.2025.104825",
+  "prediction_path": "docs/paper_evaluation/ai_reader_deepseek_bare_v4r2_20260729/evaluated_runs/paper_07.json",
+  "prediction_public_result_pointer": "/public_result",
+  "prediction_file_sha256": "8495aba691aa308e86683c36e2b80b5ade6a549204f6eb3d6e4db6b57ed2179d",
+  "gold_path": "docs/paper_evaluation/ai_reader_gpt56_luna_v4r2_20260729/gold/paper_07.json",
+  "gold_file_sha256": "b602f7e121150a8e77af6bb3baca4350a11a126ce9f2b38cb1ad635598525f0e",
+  "model_rerun": true,
+  "independent_gpt_judgment": true,
+  "judge_model": "gpt-5.4",
+  "matched_gold_fact_ids": [
+    "p07_g001",
+    "p07_g002",
+    "p07_g005",
+    "p07_g006",
+    "p07_g007",
+    "p07_g008",
+    "p07_g009",
+    "p07_g010",
+    "p07_g011",
+    "p07_g012",
+    "p07_g013",
+    "p07_g015",
+    "p07_g016",
+    "p07_g017",
+    "p07_g018",
+    "p07_g024",
+    "p07_g025",
+    "p07_g026",
+    "p07_g027",
+    "p07_g028",
+    "p07_g030",
+    "p07_g031",
+    "p07_g032",
+    "p07_g035",
+    "p07_g037",
+    "p07_g038",
+    "p07_g039",
+    "p07_g040",
+    "p07_g041",
+    "p07_g042",
+    "p07_g046",
+    "p07_g047",
+    "p07_g048",
+    "p07_g049",
+    "p07_g050",
+    "p07_g051",
+    "p07_g052",
+    "p07_g053",
+    "p07_g054"
+  ],
+  "missing_gold_fact_ids": [
+    "p07_g014",
+    "p07_g019",
+    "p07_g020",
+    "p07_g021",
+    "p07_g022",
+    "p07_g023",
+    "p07_g029",
+    "p07_g033",
+    "p07_g034",
+    "p07_g036",
+    "p07_g043",
+    "p07_g044",
+    "p07_g045"
+  ],
+  "ambiguous_gold_fact_ids": [],
+  "not_judged_gold_fact_ids": [],
+  "standard_excluded_gold_fact_ids": [
+    "p07_g003",
+    "p07_g004",
+    "p07_g055",
+    "p07_g056"
+  ],
+  "semantic_match_overrides": [
+    {
+      "gold_fact_id": "p07_g013",
+      "projection_id": "projection_ba93d5fa9a132d604b02",
+      "public_field": "target_gene",
+      "public_value": "GAPDH",
+      "rationale": "The prediction uses the GAPDH gene symbol, which semantically preserves the same enzyme identity expressed in the Gold full-name function label."
+    },
+    {
+      "gold_fact_id": "p07_g015",
+      "projection_id": "projection_0e81cd52205b043fc5ec",
+      "public_field": "target_gene",
+      "public_value": "CHS1",
+      "rationale": "The CHS1 symbol preserves the same chitin synthase 1 identity as the Gold expanded-name function fact."
+    },
+    {
+      "gold_fact_id": "p07_g016",
+      "projection_id": "projection_4971bc12ee609eb22401",
+      "public_field": "target_gene",
+      "public_value": "Sec23",
+      "rationale": "The public target-gene field preserves the same Sec23 identity that the Gold expresses as the expanded secretory-pathway protein name."
+    },
+    {
+      "gold_fact_id": "p07_g017",
+      "projection_id": "projection_96facd9475f4d664f547",
+      "public_field": "target_gene",
+      "public_value": "AChE",
+      "rationale": "The AChE symbol is a standard alias for acetylcholinesterase and preserves the same gene identity as the Gold expanded-name function fact."
+    },
+    {
+      "gold_fact_id": "p07_g024",
+      "projection_id": "projection_bf13ac73c492daa3d60f",
+      "public_field": "feeding_material",
+      "public_value": "lettuce disc",
+      "rationale": "The public singular form 'lettuce disc' is semantically equivalent to the Gold 'lettuce discs' feeding-material fact."
+    },
+    {
+      "gold_fact_id": "p07_g025",
+      "projection_id": "projection_ba93d5fa9a132d604b02",
+      "public_field": "delivery_material",
+      "public_value": "injection",
+      "rationale": "The Gold application-method fact is preserved by the public delivery-mode field identifying abdominal dsRNA injection."
+    },
+    {
+      "gold_fact_id": "p07_g030",
+      "projection_id": "projection_bf13ac73c492daa3d60f",
+      "public_field": "delivery_material",
+      "public_value": "oral feeding",
+      "rationale": "The public record preserves the Gold oral-application meaning through the delivery-mode field."
+    },
+    {
+      "gold_fact_id": "p07_g030",
+      "projection_id": "projection_bf13ac73c492daa3d60f",
+      "public_field": "feeding_material",
+      "public_value": "lettuce disc",
+      "rationale": "The same public record also preserves the Gold lettuce-disc application context needed for the oral-feeding method fact."
+    },
+    {
+      "gold_fact_id": "p07_g041",
+      "projection_id": "projection_0404d2fe438af0daa10d",
+      "public_field": "delivery_material",
+      "public_value": "injection then PLGA nanoparticle oral feeding",
+      "rationale": "Although phrased as a full regimen, the public delivery-material field explicitly preserves the PLGA nanoparticle carrier required by the Gold fact."
+    },
+    {
+      "gold_fact_id": "p07_g046",
+      "projection_id": "projection_dbff6925f29defb50bde",
+      "public_field": "delivery_material",
+      "public_value": "PLA-PEG nanoparticle oral feeding",
+      "rationale": "The prediction preserves the PLA-PEG dsRNA carrier identity; the omitted 10:1 formulation ratio is ancillary preparation detail rather than distinct headline meaning."
+    }
+  ],
+  "non_penalizing_predictions": [],
+  "unsupported_prediction_facts": [],
+  "projection_eligibility": {
+    "eligible": true,
+    "reason": null,
+    "unique_ineligible_contexts": 0,
+    "affected_projection_rows": 0
+  },
+  "strict_owner_misbinding_count": 0
+}

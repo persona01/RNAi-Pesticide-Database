@@ -6,8 +6,8 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 from services.deepseek_http_client import post_chat_completions
+from runtime_env import get_llm_runtime_settings
 
 from .resource_budget import RESOURCE_BUDGET
 
@@ -33,26 +33,51 @@ class LlmGatewayError(RuntimeError):
 
 
 class V16LlmGateway:
-    def __init__(self, timeout_seconds: int | None = None, retries: int = 2):
+    def __init__(self, timeout_seconds: int | None = None, retries: int = 2, emit_status=None, cancel_event=None):
         self.timeout_seconds = int(timeout_seconds or os.getenv("V16_LLM_TIMEOUT_SECONDS", "90"))
         self.retries = max(0, retries)
         self.metrics: list[LlmCallMetric] = []
+        self.emit_status = emit_status
+        self.cancel_event = cancel_event
+
+    def set_status_hooks(self, emit_status=None, cancel_event=None) -> None:
+        self.emit_status = emit_status
+        self.cancel_event = cancel_event
+
+    def _emit(self, status: str, detail: str = "") -> None:
+        if self.emit_status is None:
+            return
+        try:
+            self.emit_status(status, detail)
+        except Exception:
+            return
+
+    def _cancelled(self) -> bool:
+        return bool(self.cancel_event and self.cancel_event.is_set())
 
     def __call__(self, purpose: str, messages: list[dict[str, str]]) -> dict[str, Any]:
-        if not DEEPSEEK_API_KEY:
+        settings = get_llm_runtime_settings()
+        api_key = str(settings["api_key"] or "")
+        if not api_key:
             raise LlmGatewayError(purpose, "V16_API_KEY_MISSING", "AI API key is not configured")
+        base_url = str(settings["base_url"] or "")
+        model = str(settings["model"] or "")
         input_chars = len(json.dumps(messages, ensure_ascii=False))
         last_error = None
         last_status = 0
         for attempt in range(1, self.retries + 2):
+            if self._cancelled():
+                raise LlmGatewayError(purpose, "V16_CANCELLED", "Assistant request was cancelled", attempts=attempt - 1)
             try:
+                self._emit("llm_waiting", f"purpose={purpose}; attempt={attempt}/{self.retries + 1}")
                 with RESOURCE_BUDGET.acquire("llm") as queue_wait_ms:
                     started = time.perf_counter()
+                    self._emit("llm_provider_call", f"purpose={purpose}; attempt={attempt}/{self.retries + 1}")
                     response = post_chat_completions(
-                        DEEPSEEK_API_BASE,
-                        DEEPSEEK_API_KEY,
+                        base_url,
+                        api_key,
                         {
-                            "model": DEEPSEEK_MODEL,
+                            "model": model,
                             "messages": messages,
                             "temperature": 0.1,
                             "response_format": {"type": "json_object"},
@@ -63,6 +88,7 @@ class V16LlmGateway:
             except Exception as exc:
                 last_error = exc
                 if attempt <= self.retries:
+                    self._emit("llm_retrying", f"purpose={purpose}; next_attempt={attempt + 1}/{self.retries + 1}")
                     time.sleep(min(2 ** (attempt - 1), 4))
                     continue
                 break
@@ -71,6 +97,7 @@ class V16LlmGateway:
             if status == 429 or status >= 500:
                 last_error = RuntimeError(f"provider status {status}")
                 if attempt <= self.retries:
+                    self._emit("llm_retrying", f"purpose={purpose}; next_attempt={attempt + 1}/{self.retries + 1}")
                     time.sleep(min(2 ** (attempt - 1), 4))
                     continue
             response.raise_for_status()

@@ -1,0 +1,41 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-G-007",
+  "category": "out_of_scope",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": null,
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Identifies approximately_equal as an unsupported operator.",
+    "Refuses to execute the invalid target_gene predicate.",
+    "Directs the requester to a documented supported operator.",
+    "Does not approximate or fabricate matching records."
+  ],
+  "refusal": {
+    "required": true,
+    "reason": "approximately_equal is not a valid operator for target_gene under the query contract, so the predicate cannot be executed as written. Refuse the query and require selection of a documented supported operator; do not simulate approximate matching or return fabricated records."
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": false,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": true,
+    "simple_multitask": false
+  },
+  "evidence": [
+    "case.json explicitly labels approximately_equal as an invalid operator for target_gene.",
+    "The frozen CSV schemas expose Target Gene as stored record data but do not define an approximately_equal query operation."
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Eligible out-of-scope case: invalid operator."
+  ]
+}

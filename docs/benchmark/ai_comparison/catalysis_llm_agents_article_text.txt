@@ -1,0 +1,1195 @@
+
+
+===== PAGE 1 =====
+Distilling Knowledge from Catalysis Literature with Long-Context
+Large Language Model Agents
+Honghao Chen, Hongxuan Liu, Yishen Tew, Xiaotian Ren, Xiaojin Tang, and Xiaonan Wang*
+Cite This: ACS Catal. 2025, 15, 18244−18254
+ Read Online
+ACCESS
+Metrics & More
+ Article Recommendations *
+sı Supporting Information
+ABSTRACT: Decades of catalysis knowledge remain locked in unstructured
+prose, hindering data-driven discovery. Existing text-mining tools struggle to
+establish the synthesis−structure−performance relationships critical for catalyst
+knowledge discovery as they rarely connect synthesis protocols in one section with
+the resulting material properties and performance outcomes reported elsewhere.
+Here, we present CATDA (Corpus-aware Automated Text-to-Graph Catalyst
+Discovery Agent), a long-context large language model-driven agentic framework
+that reads full documents and distills them into actionable, provenance-tracked
+knowledge graphs linking material properties, multistep synthesis, conditions, and testing outcomes. Applied at corpus scale,
+CATDA extracts data with near-human fidelity (F1 = 0.983) and a 12-fold speedup over manual curation. This structured knowledge
+is made accessible through two synergistic applications: a DatasetAgent for exporting machine-learning-ready tables and a CatAgent
+providing a conversational, citation-linked interface for interactive discovery. The high-quality data set enabled the training of a
+predictive model for ethylbenzene conversion while simultaneously exposing systemic challenges such as feature sparsity and
+protocol heterogeneity in the source literature. By transforming the literature into a queryable and computable resource, CATDA
+offers a scalable route to accelerate large-scale data analysis, quantitative modeling, and a rational catalyst design paradigm.
+KEYWORDS: large language models, automated literature mining, catalyst discovery, materials informatics, artificial intelligence
+■
+INTRODUCTION
+Catalysts are the cornerstone of the modern chemical industry,
+underpinning over 90% of industrial chemical manufacturing,
+energy production, and environmental technologies, aiding all
+stages, from advanced materials to novel pharmaceuticals.
+1−5
+However, the pace of discovery is fundamentally limited by our
+ability to harness the vast amount of knowledge buried in the
+unstructured scientific literature. The discovery of new, more
+efficient catalysts hinges on a deep understanding of the
+complex relationships between multistep synthesis protocols,
+the resulting material properties, and final performance.
+3,6,7
+While artificial intelligence holds immense promise for
+accelerating this discovery process
+8−10
+and large-scale
+computational databases such as Catalysis-Hub
+11
+have proved
+invaluable, experimental progress is severely hampered by a
+fundamental data bottleneck. The vast majority of exper-
+imentally derived knowledge is not in structured databases but
+remains buried in the unstructured prose, tables, and figures of
+countless research articles and patents. Manual data curation is
+prohibitively slow and expensive, creating a critical barrier to
+building the large-scale, high-quality data sets required for
+modern AI-driven science.
+12−14
+To bridge the gap between text and data, two generations of
+automated extraction pipelines have emerged. Early ap-
+proaches relied on natural-language processing with hand-
+crafted rules and heuristics, example tools include Chem-
+DataExtractor
+15,16
+and DigiMOF,
+17
+and the core methods have
+been applied in some works.
+18−24
+While effective for specific
+tasks, these methods are often brittle and struggle to generalize.
+More recently, large language models (LLMs) have shown
+superior semantic understanding, which improved these
+methods further, for example, ChatExtract,
+25
+L2M3 Data-
+base,
+26
+and other work that enable LLMs to output formatted
+data from unstructured scientific text. These approaches
+improve accuracy, reduce the reliance on hand-crafted
+heuristics, and open new possibilities for chemistry re-
+search.
+27−32
+However, these models could typically only
+process isolated paragraphs or tables due to the narrow-
+context windows of early LLMs, making it hard to capture the
+essential synthesis-structure−performance relationships in the
+catalysis literature, where synthesis details in the “Methods”
+section must be linked to performance data in the “Results”
+section and figures. Overcoming this requires a true long-
+context reasoning engine.
+Here, we leverage recent breakthroughs in long-context
+LLMs to develop CATDA, an integrated framework that
+transforms entire unstructured scientific documents into
+Received: September 9, 2025
+Revised: October 4, 2025
+Accepted: October 13, 2025
+Published: October 20, 2025
+Research Articlepubs.acs.org/acscatalysis
+© 2025 American Chemical Society
+18244
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+Downloaded via SUN YAT SEN (ZHONGSHAN) UNIV on July 7, 2026 at 07:25:31 (UTC).
+See https://pubs.acs.org/sharingguidelines for options on how to legitimately share published articles.
+
+
+===== PAGE 2 =====
+actionable knowledge. CATDA first reads a full document to
+construct an information-rich knowledge graph, the CatGraph,
+which explicitly maps the relationships among raw materials,
+synthesis operations, testing conditions, and final catalyst
+performance. This structured graph then enables two powerful
+downstream capabilities. First, the DatasetAgent projects the
+graph into high-fidelity, machine-learning-ready tabular data
+sets based on expert-defined features. Second, CatAgent
+provides a natural-language interface, allowing researchers to
+query the complex knowledge base through simple conversa-
+tional questions, removing the need for specialized query
+languages.
+To demonstrate the power and fidelity of this approach, we
+applied CATDA to a corpus of 145 patents on xylene
+isomerization, an industrially vital process that produces para-
+xylene (p-xylene), the essential feedstock for globally
+ubiquitous polymers like polyester and PET, with a market
+projected to exceed 85 billion USD by 2030.
+33,34
+For decades,
+extensive research has focused on optimizing the catalyst,
+navigating a complex trade-off between three key performance
+metrics: maximizing p-xylene selectivity to enrich the desired
+product from its isomers, ensuring high ethylbenzene
+conversion for processing a common impurity in the feed,
+and minimizing xylene loss from unwanted side reactions like
+disproportionation.
+35
+This vast, complex literature makes it an
+ideal testbed for automated knowledge discovery.
+Our application of CATDA to this corpus demonstrates its
+end-to-end capabilities. The framework automates knowledge
+extraction with near-human accuracy (F1 score of 0.983) and a
+12-fold speedup over manual curation. This process yields a
+high-fidelity data set for ethylbenzene conversion quantitative
+modeling, successfully training a predictive model with R
+2
+=
+0.89. CatAgent provides an interactive knowledge platform
+where researchers can explore this knowledge using simple
+conversational queries, enabling deeper scientific insights. By
+unifying machine-learning-ready data generation with inter-
+active discovery, CATDA provides a practical and scalable
+paradigm to systematize community knowledge and accelerate
+the data-driven design of next-generation catalysts.
+■
+RESULTS
+CATDA Framework. The CATDA framework comprises
+three synergistic modules (Figure 1): (a) CatGraph con-
+struction, (b) programmatic machine learning (ML) data set
+generation, and (c) CatAgent-assisted knowledge discovery.
+The workflow is initiated with a state-of-the-art language
+model such as ChatGPT-o3 or Gemini 2.5 Pro, equipped with
+a long-context window and reasoning ability that accommo-
+dates cross-sectional inference across entire manuscripts. Using
+a purpose-built extraction schema inspired by previous work
+for synthesis and property knowledge graph extraction,
+22,36
+the
+model identifies and extracts chemical entities, synthesis
+operations, experimental conditions, and performance metrics
+and serializes these into an information-rich knowledge graph,
+CatGraph (Figure 1a). CatGraph then underpins two down-
+stream capabilities. First, in the DatasetAgent module (Figure
+1b), an LLM is prompted to retrieve all relevant data with their
+source text and yield high-quality tabular data sets representing
+the reported catalyst properties and their performance under
+specific conditions, ready for downstream modeling. Second, in
+the CatAgent discovery module (Figure 1c), an LLM can
+reason natural-language questions, execute the Cypher queries,
+Figure 1. Overall workflow for CATDA. (a) CatGraph Extraction. The original text is passed to the CatGraph extraction agent for the construction
+of an information-rich CatGraph. (b) Automated data set generation. Each catalyst’s information is retrieved from CatGraph and forms tabular data
+under the instruction of expert-provided features. (c) CatAgent-driven knowledge discovery. With tool augmented LLMs, the domain researcher
+can utilize the information from CatGraph and discover knowledge stored in it with natural languages.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18245
+
+
+===== PAGE 3 =====
+and return evidence-grounded answers, thereby removing the
+barrier of manual query formulation for experimental scientists
+to interact with the knowledge graph.
+In essence, CATDA bridges the gap between unstructured
+scientific text and data-driven discovery by converting the
+literature into a structured knowledge base, ready for both
+computational modeling and interactive human exploration.
+Domain-Scale Knowledge Graph for Xylene Isomer-
+ization. We applied CATDA to a corpus of 145 publicly
+available xylene isomerization patents as the testbed, producing
+a domain-scale CatGraph that records every stage of catalyst
+preparation and evaluation. The graph comprises 1202
+Catalyst nodes, each corresponding to a material with explicitly
+reported performance, linked to 892 BasicMaterial nodes, each
+representing reagents or precursors within the synthetic
+workflows. 1986 SynthesisStep nodes, each encodes a discrete
+unit operation or a chain of operations�impregnation,
+calcination, or multistep combinations with 1234 Testing
+nodes, each captures the full reaction conditions and
+performance for each catalytic run.
+A typical synthesis path captured in CatGraph begins with
+zeolite preparation, followed by its combination with a binder
+to form a carrier, subsequent impregnation of an active metal,
+and a final calcination step. An illustration of a typical synthesis
+path for xylene isomerization catalysts as well as the schema for
+CatGraph is shown in Figure 2a. Each operation, intermediate
+material, and testing scenario is mapped to a dedicated node,
+with material flows explicitly preserved through directed
+relationships. This enables complete, step-by-step traceability
+from the initial raw materials to the final catalyst performance.
+Our analysis of the graph provides a statistical overview of the
+catalyst synthesis landscape. The most frequently used
+chemical precursors are fundamental building blocks like
+water, SiO
+2
+, and Al
+2
+O
+3
+, which serve as the solvent and primary
+silicon and aluminum sources, respectively (Figure 2b). The
+unit operations are dominated by thermal and physical steps,
+such as calcination, drying, and mixing, whereas chemically
+transformative steps like impregnation, ion exchange, and
+hydrothermal synthesis are also highly prevalent (Figure 2c).
+The complexity of these multistage protocols, customary in
+zeolite chemistry, is reflected in the synthesis path lengths,
+which feature a median of 7 and a mean of 7.2 elementary
+steps (Figure 2d). The Sankey diagram visualizing how raw
+materials are used to synthesize the catalyst reveals complex,
+branching pathways, underscoring the procedural diversity and
+complexity of xylene isomerization catalyst preparation (Figure
+S1). Ultimately, this transforms the CatGraph from a static
+database into a dynamic map of the field’s comprehensive
+landscape, capturing not just what materials were made and
+their reported properties, but the crucial procedural details of
+how synthesis pathways and operation conditions influence
+their final performance.
+Evaluation of Data Set Fidelity and Predictive Power.
+To utilize CatGraph for quantitative modeling, we supplied the
+DatasetAgent with a checklist of input features and
+optimization targets, a total of 24 features suggested by
+domain experts. This list included precursor properties,
+synthesis conditions, testing conditions, and performance
+outcomes, creating a comprehensive description of each
+catalyst’s properties and performance. Several of these
+attributes occur in multiple textual modalities: narrative
+sentences, tabular content or summaries, and footnotes.
+Figure 2. Structure and statistical overview of the CatGraph for xylene isomerization catalysts. (a) Schematic of a typical synthesis path for the
+xylene isomerization catalyst within the CatGraph. Callout boxes show the structured data schema for each node type. (b) Frequency of the most
+common basic chemicals. (c) Frequency ranking of the most prevalent unit operations. (d) Histogram showing the distribution of synthesis
+sequence lengths per catalyst.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18246
+
+
+===== PAGE 4 =====
+Their inclusion, therefore, demands cross-sectional reasoning
+rather than straightforward pattern matching, providing a
+challenging benchmark for CatGraph extraction and data set
+agent translation.
+DatasetAgent traversed CatGraph for each catalyst, detected
+and retrieved these features on our patent pool, and produced
+a combined tabular data set containing 1244 catalyst-
+condition-performance observations. External validation on
+the accuracy of the exported data set was performed on ten
+randomly selected Chinese/English patents for which our
+domain expert created a hand-curated reference set. The
+created reference set has 99 catalyst-condition-performance
+(scenario) data containing 1802 scenario-feature-value data
+points (534 properties, 172 synthesis conditions, 846 testing
+conditions, and 235 outcomes). Using Gemini-2.5-Pro as the
+engine of CATDA, the framework yielded near-perfect results,
+with an overall feature-level F1 score of 0.983 and a document-
+average F1 score of 0.981 ± 0.018, as shown in Figure 3a−c.
+Crucially, the model successfully identified all 99 scenarios in
+the validation set. The high fidelity was consistent across most
+categories with F1 scores near 0.99 for synthesis conditions,
+testing conditions, and outcomes. While the F1 score for
+material properties was slightly lower, it still reached an
+excellent 0.96. In contrast, models lacking comparable long-
+context reasoning capabilities struggled. For example, conven-
+tional reasoning models not specially trained for long-context
+tasks (e.g., DeepSeek-R1) achieved an overall F1 of only 0.78.
+Meanwhile, a powerful nonreasoning model (e.g., GPT-4.1)
+performed even worse with an F1 of 0.67 and failed to parse
+two of the ten patents because of invalid CatGraph JSON. This
+highlights that accurately extracting complex catalyst data
+requires not just a large-context window but also the advanced
+reasoning to synthesize information scattered across different
+sections and formats. Meanwhile, we performed a small out-of-
+domain extrapolation on the first three oxidative coupling of
+methane article entries from the CatMiner
+37
+handmade
+reference set. The full information evaluation, which is aligned
+with the CatMiner triplet extraction protocol, yielded precision
+1.00, recall 0.53, and F1 score of 0.69 over 55 cells. However,
+after manual inspection, we found that the low recall is the
+result that CATDA prompts focus on newly reported content
+with complete experimental scenarios, explicit conditions, and
+outcomes, whereas the CatMiner reference table is built by
+sentence-level scanning that records many introduction-only
+items; excluding these background-only mentions, we observed
+no disagreement with the handmade reference data set.
+Protocols and mapping of extrapolation test are summarized
+in Methods.
+The end-to-end workflow�extraction, graph construction,
+and data set export�is completed by CATDA in approx-
+imately 5 min at a cost of $0.60 per document in our scenario,
+whereas manual curation by a domain expert typically requires
+at least 1 h, representing a 12-fold improvement in speed at an
+affordable cost. This efficiency transforms the potential scale of
+the data-driven analysis. Leveraging parallel processing, the
+curation of hundreds of documents, a task that would
+traditionally constitute a month-long project for a research
+team, can be completed in a matter of hours. In summary,
+CATDA effectively removes the critical bottleneck of manual
+data extraction. It provides a robust, scalable tool to convert
+vast, unstructured archives into high-fidelity, analysis-ready
+data sets, empowering scientists to accelerate data-driven
+hypothesis generation and plan new experiments with
+unprecedented speed and scale.
+To validate the scientific utility of the extracted data, we
+used it to train machine learning models for predicting the
+Figure 3. Evaluation of data extraction fidelity and the predictive utility of the CATDA-generated data set. (a) Heatmap of data extraction F1
+scores across different data categories. (b) Overall feature-level F1 scores. (c) Distribution of document-level F1 scores. (d) Parity plots for models
+trained to predict the three key performance metrics. (e) SHAP analysis of the ethylbenzene conversion model.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18247
+
+
+===== PAGE 5 =====
+three primary performance targets in xylene isomerization:
+ethylbenzene (EB) conversion, p-xylene selectivity, and xylene
+loss. (Details of machine learning are described in the Methods
+section and Note S2, and missing rates for features are
+provided in Figure S8.). The results, summarized in Figure 3d,
+show a notable divergence in the predictive performance. The
+model for EB conversion achieved good accuracy, with a 5-fold
+cross-validation yielding an R
+2
+of 0.89 and a mean absolute
+error (MAE) of 3.5%. To ensure the model learned physically
+meaningful relationships, we performed SHAP analysis. The
+analysis confirmed that the model correctly identified feed
+composition, reaction temperature, metal loading and zeolite
+surface area/pore diameter as the most influential features,
+aligning with established catalysis principles (Figure 3e).
+However, the models for p-xylene selectivity (R
+2
+= 0.65,
+MAE = 0.25%) and xylene loss (R
+2
+= 0.55, MAE = 0.43%)
+exhibited significantly poorer performance. This performance
+gap does not reflect a failure in data extraction but rather
+reveals two fundamental limitations within the source literature
+itself. The first is the inherent sparsity of critical features; while
+the successful EB conversion model relies on consistently
+reported reaction conditions, predicting selectivity and xylene
+loss depends heavily on intrinsic descriptors (e.g., zeolite
+acidity and crystal morphology) that are often sparsely
+reported. The second limitation is measurement noise and
+heterogeneity; the data set aggregates patents from different
+applicants over several decades, and the lack of standardized
+experimental protocols inevitably introduces variability that
+can degrade model accuracy. CATDA faithfully extracted the
+available data, but these underlying issues of data sparsity and
+noise fundamentally limit the performance of any downstream
+model built upon it.
+Taken together, these results demonstrate that CATDA
+successfully generates high-fidelity, analysis-ready data sets
+directly from unstructured text. The quality of this data set is
+proven to be sufficient for building robust quantitative models
+once enough information is retrieved, as evidenced by the high
+accuracy of the EB conversion prediction. The framework thus
+establishes a practical and scalable bridge between text-mined
+knowledge and data-driven catalyst design. At the same time,
+the challenges in modeling selectivity and xylene loss
+underscore that automation does not eliminate the inherent
+complexities of literature-based data. This underscores that
+even with powerful automation and machine learning models,
+the domain expert remains central to the process, as their
+guidance is required to navigate the complexities of literature-
+derived data, ensuring the robustness and scientific relevance
+of the findings.
+Further Analysis of the Xylene-Isomerization Data
+Set. Beyond its use in predictive modeling, the structured data
+set generated by CATDA is also a powerful tool for human-
+driven scientific inquiry. We therefore leveraged this data set to
+explore the structure−performance relationships within the
+xylene isomerization catalyst landscape, aiming to derive
+interpretable insights that complement the findings from
+machine learning. The extracted corpus includes five major
+zeolite frameworks�ZSM-5 (MFI), EU-1 (EUO), SAPO-31
+(ATO), ZSM-12 (MTW), and Beta (BEA)�which together
+account for the vast majority of patented xylene isomerization
+catalysts (Figure 4a). MFI is the most common, reflecting its
+well-documented versatility in channel tailoring and acid-site
+modulation. The ATO entries, however, originate from three
+closely related patents issued by a single assignee in 2010 and
+involve heavily Mg-modified SAPO-31 materials; because these
+data are not representative of the broader ATO family, they
+were excluded from subsequent quantitative analyses.
+All retained frameworks belong to the medium-to-large pore
+class (10−12-membered rings) with aperture diameters of
+approximately 0.53−0.67 nm, large enough to admit aromatics
+while restricting bulkier species and thereby enabling shape-
+selective catalysis. Despite similar window sizes, the frame-
+works differ in channel dimensionality, curvature, and acid-site
+tunability, offering distinct trade-offs between p-xylene
+selectivity, EB conversion, and coking resistance. Platinum is
+Figure 4. Statistical analysis of catalyst compositions and performance in the xylene isomerization data set. (a) Histogram of the most frequently
+reported zeolite framework types. (b) Histogram of the most common dopant elements. (c) Chord diagram illustrating the co-occurrence of
+framework types and dopant elements. (d−f) Box plots of (d) p-xylene selectivity, (e) ethylbenzene conversion, and (f) xylene loss across different
+framework types.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18248
+
+
+===== PAGE 6 =====
+the most frequently deployed hydrogenation metal, whereas
+Mo, Sn, P, and Mg are commonly used to adjust framework
+acidity and diffusion characteristics (Figure 4b). The chord
+diagram in Figure 4c reveals the most common framework-
+dopant pairings, demonstrating that the MFI−Pt combination
+is the most prevalent in the data set (Figure 4c). Performance
+trends extracted by CATDA highlight the interplay between
+zeolite topology and performance. The MFI is well known for
+its shape selectivity for this process; however, contrary to
+theoretical expectations, despite its larger three-dimensional
+channels, BEA does not exhibit lower p-xylene selectivity than
+MFI at the median (Figure 4d). This observation suggests that
+non-shape-selective surface reactions on MFI crystals can
+erode the intrinsic selectivity advantage conferred by its
+intersecting 10-membered-ring channels; stringent control of
+crystal morphology and external-surface passivation, therefore,
+remains essential for maximizing p-xylene yields as reported in
+previous research.
+38
+In the case of EB conversion, the relatively large kinetic
+diameter of EB (0.67 nm) favors frameworks with wide or
+three-dimensional channels; accordingly, both MFI and BEA
+deliver higher conversions than EUO and MTW, whose one-
+dimensional pore systems meet stronger diffusion constraints
+(Figure 4e). BEA also achieves a favorable balance between p-
+xylene selectivity and EB conversion but does so at the cost of
+higher xylene loss (median ≈3% versus <2% for the other
+frameworks; Figure 4f), consistent with enhanced dispropor-
+tionation activity in its more open-pore network.
+39
+MTW
+exhibits the least attractive overall profile, with comparatively
+low selectivity and conversion, suggesting suboptimal matching
+of pore architecture to the elementary reactions involved and a
+heightened susceptibility to channel blockage by coke
+precursors. Additionally, we performed a condition-matched
+robustness check restricted to 370 to 400 °C and 0.7 to 1.5
+atm. The median ordering is unchanged, with MFI and BEA
+delivering higher ethylbenzene conversion than EUO and
+MTW, MTW exhibiting lower p-xylene selectivity, and BEA
+exhibiting higher xylene loss (Note S3).
+In summary, this analysis demonstrates that the CATDA-
+derived data set is not merely a precursor for machine learning
+but a rich scientific resource in its own right. It enables
+researchers to systematically survey the literature, validate
+established chemical hypotheses, and uncover nuanced
+performance trade-offs that can guide future experimental
+design.
+Agent-Aided Catalyst Knowledge Discovery. While
+the tabular data set enables powerful large-scale statistical
+analysis, it represents a flattened projection of the richer,
+relational knowledge contained within the CatGraph. The
+graph itself provides a superior substrate for mechanistic
+exploration and hypothesis generation. However, accessing this
+structured knowledge has historically presented domain
+scientists with a dilemma between two imperfect paradigms.
+Direct interaction with graph databases via query languages
+(e.g., Cypher, SPARQL) offers precision and verifiability but
+demands specialized technical expertise, creating a high barrier
+to entry, while querying a general-purpose LLM is accessible
+but often yields unverifiable summaries lacking essential detail
+critical for catalysis science (Note S4). CATDA resolves this
+dilemma with CatAgent, a tool-augmented agent that acts as an
+intelligent intermediary. It uses an LLM to translate a user’s
+natural-language questions into precise queries against the
+CatGraph and finally ensemble the results for grounded
+answers, thus combining an intuitive interface with verifiable,
+high-fidelity results.
+To achieve this purpose, CatAgent is equipped with seven
+specialized utilities that enable multihop queries over Cat-
+Graph and continue searching until sufficient, provenance-
+linked evidence has been assembled to answer a user’s
+question. CatAgent chains these tools via self-reflection,
+deciding at each step whether additional information is needed
+before formulating a final response. In each conversational
+round, a domain expert poses a natural-language question; the
+LLM decomposes the request, invokes the appropriate utilities,
+inspects intermediate outputs, and either proceeds with further
+queries or returns an answer with explicit citations. The system
+maintains conversational context across turns, enabling follow-
+up questions without restating with prior context and
+supporting reasoning over previously retrieved data to surface
+additional insights. Figure 5 illustrates a demonstrative session
+Figure 5. Example conversations with CatAgent, including catalyst query, synthesis route query, and insight investigation by comparing cases. The
+conversation is supported by a long-context window and strong reasoning ability, allowing users to make multiround conversations, make a
+reasoning chain of tool use, and summarize over conversation history.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18249
+
+
+===== PAGE 7 =====
+showing how an expert can filter CatGraph for catalysts
+exceeding a specified performance threshold, retrieve the
+complete synthesis information on those candidates, and
+compare multiple cases to inspire principles beneath the data.
+The full conversation record is provided in Note S5.
+By lowering the technical barriers to knowledge−graph
+interaction, CatAgent transforms the CatGraph from a static
+repository into an interactive partner for scientific inquiry. This
+provides a powerful new platform for catalyst design where
+researchers can hold a direct, evidence-grounded conversation
+with the collective knowledge of their field.
+■
+DISCUSSION
+This work introduces CATDA, an integrated agentic workflow
+that transforms unstructured scientific literature into actionable
+knowledge for catalyst discovery. By leveraging long-context
+models, the framework delivers high-fidelity, analysis-ready
+data sets and an interactive knowledge base at scale. Our
+application to the complex field of xylene isomerization not
+only produced a robust predictive model for ethylbenzene
+conversion but also, through the challenges in modeling
+selectivity and loss, underscored the inherent data sparsity and
+heterogeneity within the source literature itself. While patents
+are open access and span industrially relevant processes at
+scale, they can include hypothetical examples and omit
+procedural or calibration details, which makes some reported
+numbers less reliable and the mechanistic context sparser than
+in journal articles and limits the strength of causal conclusions
+that can be drawn from the corpus.
+Looking forward, several opportunities exist to enhance the
+framework’s robustness and capabilities. The current depend-
+ence on a single LLM could be evolved into a more resilient
+hybrid system, which would combine the LLM’s high-level
+reasoning with specialized, deterministic tools for specific,
+high-precision tasks. A second, more subtle challenge lies
+within CatAgent’s design. To ensure that it remains a general
+and flexible tool, we intentionally avoided a rigid, predefined
+ontology, which is a common practice that limits knowledge
+extraction to a fixed set of properties. This flexibility, however,
+creates an ambiguity challenge: semantically identical concepts
+may be described with different names (e.g., “ZSM-5” vs
+“MFI”). Our current solution relies on vector-similarity
+retrieval using a general-purpose embedding model to bridge
+this gap, but this can lead to failures in name resolution. A key
+avenue for future improvement is to develop or integrate a
+domain-specific embedding model, trained on the chemical
+literature, to significantly enhance this semantic mapping.
+Beyond refining the present framework, the next step is to
+move from text parsing only toward a multimodal under-
+standing of the literature. Recent studies show that vision
+language models and end-to-end pipelines may recover
+information that appears in figures, reaction schemes, and
+spectra and can join these signals with text to build structured
+records and a more information-rich knowledge graph for
+downstream applications. Examples of work include adsorption
+isotherms and structural metadata recognition in reticular
+chemistry,
+40
+cross-modal parsing of electrosynthesis dia-
+grams,
+41
+and universal PDF workflows that jointly parse text,
+figures, and tables for organic reaction information mining.
+42,43
+But it should be noted that large benchmarks derived from
+scientific graphics document indicate errors in number reading,
+axis interpretation, and symbol grounding that may limit
+reliability in chemistry and materials science.
+44
+In our
+roadmap, the present work establishes the progress between
+Stages 4 and 5, where long-context reasoning over full
+documents and tool use yields faithful text extraction at
+scale, with partial multimodal ability, and a representative
+failure case from figure parsing is provided in Note S6. The
+next stage will integrate robust figure parsing agents with
+CatAgent and DatasetAgent so that text, visuals, and spectra
+are parsed together with explicit provenance, unified names,
+and simple quality checks. Also, by identifying critical
+knowledge gaps, CatAgent could help prioritize and suggest
+new experiments, mirroring self-driving laboratory frameworks
+like ChemCrow
+45
+to systematically enrich our collective
+knowledge.
+This forward-looking vision is grounded in the historical
+evolution of catalyst information extraction summarized in
+Figure 6. The field advanced from rule-based systems that
+relied on hand-crafted patterns before 2015 (Stage 1).
+46
+It then
+moved to early statistical and neural methods during 2015 to
+2022 that scaled coverage and improved flexibility across
+materials and catalysis corpora, such as large text mined recipe
+resources and synthesis data sets
+15,16,24
+(Stage 2). The period
+Figure 6. A roadmap for catalyst information extraction, charting the progression from rule-based methods (Stage 1) to the current long-context
+LLM agents (Stage 4, this work) and envisioning future multimodal, autonomous systems (Stage 5).
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18250
+
+
+===== PAGE 8 =====
+from 2022 to 2024 introduced zero-shot language models with
+narrow-context windows that improved semantic understand-
+ing but could only operate on isolated passages or tables
+25,27
+(Stage 3). Building on this trajectory, the present work
+advances the transition between Stage 4 and Stage 5 by
+coupling long-context reasoning over full documents with tool
+use to deliver faithful text extraction at scale while beginning to
+expose and handle multimodal signals through figure parsing
+trials. This sets the stage for a full Stage 5 system in which
+robust figure parsing agents are integrated with CatAgent and
+DatasetAgent so that text, visuals, and spectra are parsed
+together with explicit provenance, unified naming, simple
+quality checks, and active experiment recommendation toward
+autonomous knowledge discovery.
+In summary, CATDA illustrates how long-context language
+models coupled with a tool-rich framework can deliver
+analysis-ready data sets and interactive knowledge bases at
+scale. The framework provides a practical path toward
+accelerated, data-driven discovery of next-generation inorganic
+catalysts while highlighting a clear roadmap for future
+refinement in extraction robustness, semantic precision,
+multimodal data capture, and ultimately autonomous exper-
+imental design.
+■
+CONCLUSION
+CATDA unites long-context LLM extraction, information-rich
+CatGraph construction, and agent-guided querying to translate
+unstructured catalyst literature into analysis-ready data and
+actionable insights within minutes. Demonstrated on 145
+xylene isomerization patents, the pipeline reproduced high-
+fidelity synthesis routes and performance metrics, enabled
+accurate ethylbenzene conversion prediction, and allowed
+natural-language exploration of synthesis-structure−perform-
+ance relationships. The remaining challenges include occa-
+sional stochastic inconsistencies in LLM output, synonym
+mapping, and the current pipeline’s limited ability to parse
+information embedded in complex figures, which future work
+should address to achieve fully comprehensive coverage.
+■
+METHODS
+Corpus Acquisition and Preprocessing. Patent records
+were retrieved in September 2024 from the Derwent
+Innovations Index via Web of Science using the query string
+TS = “xylene isomerization catalyst”. The search returned 1300
+documents between 1975 and 2024. To exclude process-
+control related texts that are lacking catalyst synthesis and
+performance information, each abstract was screened by GPT-
+4 Turbo using a classification prompt: “Please go over the
+abstract of a scientific corpus. Does this corpus likely describe
+the preparation and testing of a specific xylene isomerization
+catalyst from the abstract?”. The classifier retained 273 records.
+We further chose patents after 2000 and performed manual
+downloads from Google Patents and acquired 145 PDFs. Page
+images were converted to markdown text using the Azure
+OCR Service and then processed with a custom script to
+remove all figures, leaving position placeholders to preserve
+textual flow. Open-source solutions such as Nougat
+47
+could
+also accomplish this task; however, considering limited
+accuracy and lack of multilingual-literature support, we did
+not use them in the present study. Across 145 patents, we
+obtained 136 valid graphs after two passes and did not identify
+OCR or response window dropouts. The nine persistent
+failures were due to early termination that produced invalid
+JSON during the synthesis graph construction.
+LLM-Assisted Graph Construction. After preprocessing,
+each Markdown article is parsed by the CatGraph Extraction
+Agent into a JSON document that conforms to the schema,
+with detailed description in Note S7. The schema has seven
+node labels�Chemical, Catalyst, Synthesis, Testing, Paper,
+BasicMaterial, and Characterization (Optional). Chemical
+stores a stable identifier, canonical name, aliases, formula/
+composition, granular properties, and provenance. Catalyst
+follows the same schema as Chemical and additionally marks
+the material as explicitly used for performance testing.
+Synthesis nodes represent a sequence of laboratory operations,
+with a unique identifier, a human-readable name, the full
+procedure text, a method tag, and experimental conditions.
+Testing captures a single-performance experiment by linking a
+Catalyst to structured reaction conditions and quantitative
+outcomes. Paper nodes provide the bibliographic anchor for all
+extracted items, and BasicMaterial nodes abstract elemental or
+fundamental chemicals used as building blocks. Character-
+ization nodes record the characterization method name, a flag
+for indication whether detailed characterization data exist, and
+a brief characterization summary.
+All nodes are linked through six edge types: SYNTHESI-
+S_INPUT, SYNTHESIS_OUTPUT, TESTED_IN, AP-
+PEAR_IN, WITH_BASICMATERIAL, and CHARACTER-
+IZED_IN. All edges carry a uniform metadata for document
+traceability. SYNTHESIS_INPUT links a reagent to the
+Synthesis node in which it is consumed, while SYNTHESI-
+S_OUTPUT connects a Synthesis node to its product.
+TESTED_IN links a Catalyst to its Testing node’s experiment,
+aligning conditions and outcomes. APPEAR_IN supplies an
+explicit citation path by attaching every Catalyst entity to its
+Paper node. WITH_BASICMATERIAL decomposes complex
+species into their BasicMaterial nodes. CHARACTERIZE-
+D_IN links a catalyst with its characterization result with an
+optional method specific context. All edge-level properties are
+flattened and scalar values are stored directly, while lists are
+serialized as JSON to respect Neo4j′s single-value constraint.
+Graph construction was performed with the Gemini-2.5-pro-
+preview-03-25 model with default parameters (temperature,
+context window, etc.), using a two-stage extraction strategy. In
+the first stage, the agent generates the synthesis subgraph; a
+subsequent prompt reviews the output, corrects inconsisten-
+cies, and returns only the revised fragments. Texts whose
+graphs would exceed the model’s response window are
+omitted. The validated Catalyst nodes are then forwarded to
+a second extraction round that builds the testing subgraph
+under an identical extract-and-revise protocol. The synthesis
+and testing fragments are merged and loaded into Neo4j for
+downstream analysis. Detailed prompt templates and schema
+definitions are provided in the Note S8.
+ML Data Set Export and Machine Learning. Graph
+export proceeds by collapsing each catalyst-centered subgraph
+into a “catalyst tree” that contains the catalyst description and
+properties, its complete synthesis route, and every testing
+scenario in which it appears (Figure S11) The export schema is
+self-contained, defined by 24 target fields used to build the
+downstream machine learning table (Table 1, Note S2.2).
+Fields are grouped into (i) synthesis/physicochemical
+descriptors and (ii) testing/performance conditions. After
+extraction, an LLM-based mapper harmonizes heterogeneous
+source field names. A subsequent rule-based postprocessing
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18251
+
+
+===== PAGE 9 =====
+script then standardizes chemical name variants and units to
+ensure consistency throughout the machine learning pipeline;
+identical 24-feature condition vectors from different sources
+are merged by averaging targets before splitting, and models
+are evaluated with 5-fold stratified cross-validation on this
+deduplicated table.
+To avoid redundancy, we retain xylene loss (%) and omit
+xylene yield (%) (linearly dependent). “Product composition”
+is recorded as a structured mapping when it is explicitly
+reported. After the preparation, we performed machine
+learning modeling on three main tasks with various algorithms,
+where details are described in Note S2.
+ML Data Set Benchmark Evaluation. To quantify
+extraction fidelity, we implemented a structured evaluation
+protocol strictly following the grading procedure detailed in
+the review by Schilling-Wilhelmi et al.
+29
+Our method is based
+on a direct cell-by-cell comparison between a gold-standard
+data table and the table generated by our CATDA system. In
+these tables, each row corresponds to a unique catalyst-testing
+(scenario) instance (i.e., a particular catalyst evaluated under a
+particular set of conditions); each column is a feature scoped
+to that instance (e.g., temperature, WHSV, selectivity), and
+each cell is the canonicalized value.
+25
+A True Positive requires
+an exact match (value and unit) within the correct cell
+(catalyst-testing instance and feature), thus confirming the
+validity of the scenario−feature−value triplet. This method
+thus inherently evaluates extracted relationships, sharing the
+same core principles as other earlier key works in the field.
+25
+A
+False Positive is counted when the system outputs an incorrect
+value or produces an extra value not in the gold standard, while
+a False Negative is counted when the system failed to extract a
+value and left it blank that exists in the gold standard.
+Precision, recall, and the F1 score were calculated as
+=
+ +
+Precision
+TP
+ TP FP
+(1)
+=
+ +
+Recall
+TP
+ TP FN
+(2)
+=
+× ×
+ +
+F1
+2 Precisio
+n Recall
+ Precision Recall
+(3)
+We performed this evaluation on ten patents that were
+randomly selected with language stratification (six Chinese,
+four English). These patents span multiple years and diverse
+document structures, which allowed us to benchmark the
+robustness across heterogeneous reporting. Furthermore, we
+conducted a small-scale extrapolation test on the oxidative
+coupling of methane literature using the first three articles from
+the CatMiner handmade reference set. This test was performed
+without retuning the system (i.e., the prompt and CatGraph
+schema); the only modification was redefining the projection
+features: Catalyst Name, Reaction Type, Reaction Temper-
+ature, Reaction Conversion, Reaction Selectivity, and Reaction
+Yield. The field mapping, evaluation protocol, and tabular F1
+metric were consistent with the definitions described
+previously. The relevant evaluation files, including comparison
+tables and summaries, are provided in the “Extraction
+evaluation” folder within the Supporting Information
+CatAgent Framework. CatAgent embeds an LLM within
+a LangChain
+48
+Tool-calling framework, allowing the model to
+invoke external utilities whenever additional knowledge
+retrieval or postprocessing is required (Figure S12, middle
+panel). This retrieval-augmented generation approach provides
+grounded, factual details for knowledge-intensive tasks.
+49
+The
+resident tool belt comprises SynthesisPathRetriever (back-
+tracing precursor steps), GraphSchema (schema discovery),
+NameResolver and FieldNameResolver (use vector similarity
+to perform synonym mapping of entity and property names to
+their canonical ones, like mapping ZSM-5 zeolite, ZSM-5,
+MFI, Silica-1 to a standard name “ZSM-5”, with custom rules
+supported via a user-editable regex file), EvidenceFetcher
+(provenance retrieval), UnitConverter (quantity normaliza-
+tion), and a GraphQuery fallback tool (Figure S12, right
+panel). By chaining these services, the agent can translate
+open-ended requests, such as “compare ethylbenzene con-
+version for Catalyst A versus Catalyst B”, into Cypher queries,
+returning factual answers with inline citations. The database is
+driven by Neo4j,
+50
+a high-performance graph database for
+applications like knowledge graph storing and querying.
+At run time, the language model is instructed with a prompt
+that enumerates all tool signatures and basic guidance. After
+each generation step, LangChain executes any tool invoked by
+the model, appends the tool output to the conversational
+context, and invokes the model until a final answer tag is
+produced. CatAgent is distributed as an interactive web
+application built with Gradio,
+51
+delivering citation-rich,
+verifiable responses to users in the catalysis domain (Figure
+S12, left panel).
+■
+ASSOCIATED CONTENT
+Data Availability Statement
+The code for reproducing this work is available at https://
+github.com/q734738781/CATDA, which is publicly available
+upon acceptance. The patents, extracted CatGraph files,
+exported data set, and detailed evaluation file are available in
+the Supporting Information with figshare DOI 10.6084/
+m9.figshare.29002028.
+*
+sı
+Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acscatal.5c06431.
+CatGraph statistics and schema; feature definitions and
+preprocessing; model training protocol and hyper-
+parameters with cross-validation; robustness and missing
+rate summaries; SHAP plots; DatasetAgent and
+CatAgent workflows and prompts; exemplar conversa-
+Table 1. Features for Data Set Export Task
+synthesis & properties
+testing conditions & non-ML
+performance
+main zeolite type aromatics feed composition
+main zeolite SiO
+2
+/Al
+2
+O
+3
+ratio reaction temperature
+Secondary zeolite type reaction pressure
+secondary zeolite SiO
+2
+/Al
+2
+O
+3
+ratio hourly space velocity
+main/secondary zeolite content
+ratio
+H
+2
+/hydrocarbon molar ratio
+crystallinity p-xylene equilibrium attainment
+dopant substances product composition
+final-step calcination temperature
+final-step calcination time ML Targets
+zeolite particle diameter xylene loss (1−xylene yield)
+BET specific surface area p-xylene selectivity
+total pore volume ethylbenzene conversion
+B/L acid site ratio
+total acidity
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18252
+
+
+===== PAGE 10 =====
+tions and analysis; figure parsing failure case; and
+additional tables and figures (PDF)
+■
+AUTHOR INFORMATION
+Corresponding Author
+Xiaonan Wang − Department of Chemical Engineering,
+Tsinghua University, Beijing 100084, China;
+ orcid.org/
+0000-0001-9775-2417; Email: wangxiaonan@
+tsinghua.edu.cn
+Authors
+Honghao Chen − Department of Chemical Engineering,
+Tsinghua University, Beijing 100084, China
+Hongxuan Liu − Department of Chemical Engineering,
+Tsinghua University, Beijing 100084, China
+Yishen Tew − Department of Chemical Engineering, Tsinghua
+University, Beijing 100084, China
+Xiaotian Ren − SINOPEC Research Institute of Petroleum
+Processing Co., Ltd., Beijing 100083, China
+Xiaojin Tang − SINOPEC Research Institute of Petroleum
+Processing Co., Ltd., Beijing 100083, China
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acscatal.5c06431
+Author Contributions
+H.C. conceived the study, designed the research, curated all
+data, implemented and validated the code, performed the
+analyses, and wrote the manuscript. H.L. assisted with data
+collection and curation. Y.T. contributed to method develop-
+ment and methodological validation. X.R. and X.T. supplied
+industrial expertise and technical insights and contributed to
+manuscript revisions. X.W. supervised the project, provided
+critical revisions, and oversaw all stages of the work. All authors
+discussed the results and contributed to writing and reviewing
+the manuscript.
+Notes
+The authors declare no competing financial interest.
+■
+ACKNOWLEDGMENTS
+This work was supported by the National Key R&D Program
+of China (No. 2022ZD0117501), the Scientific Research
+Innovation Capability Support Project for Young Faculty
+(ZYGXQNJSKYCXNLZCXM-E7), the Tsinghua University
+Initiative Scientific Research Program, and the Carbon
+Neutrality and Energy System Transformation (CNEST)
+Program led by Tsinghua University. The authors appreciate
+the valuable discussions and suggestions from Dr. Manu
+Suvarna.
+■
+REFERENCES
+(1) Armor, J. N. A History of Industrial Catalysis. Catal. Today
+2011, 163 (1), 3−9.
+(2) Chandrashekhar, V. G.; Senthamarai, T.; Kadam, R. G.; Malina,
+O.; Kas ̌lík, J.; Zbor ̌il, R.; Gawande, M. B.; Jagadeesh, R. V.; Beller, M.
+Silica-Supported Fe/Fe-O Nanoparticles for the Catalytic Hydro-
+genation of Nitriles to Amines in the Presence of Aluminium
+Additives. Nat. Catal. 2022, 5 (1), 20−29.
+(3) Burgener, S.; Luo, S.; McLean, R.; Miller, T. E.; Erb, T. J. A
+Roadmap towards Integrated Catalytic Systems of the Future. Nat.
+Catal. 2020, 3 (3), 186−192.
+(4) Ellis, L. D.; Rorrer, N. A.; Sullivan, K. P.; Otto, M.; McGeehan, J.
+E.; Román-Leshkov, Y.; Wierckx, N.; Beckham, G. T. Chemical and
+Biological Catalysis for Plastics Recycling and Upcycling. Nat. Catal.
+2021, 4 (7), 539−556.
+(5) Bender, T. A.; Dabrowski, J. A.; Gagné, M. R. Homogeneous
+Catalysis for the Production of Low-Volume, High-Value Chemicals
+from Biomass. Nat. Rev. Chem. 2018, 2 (5), 35−46.
+(6) van Deelen, T. W.; Hernández Mejía, C.; de Jong, K. P. Control
+of Metal-Support Interactions in Heterogeneous Catalysts to Enhance
+Activity and Selectivity. Nat. Catal. 2019, 2 (11), 955−970.
+(7) Martín, A. J.; Mitchell, S.; Mondelli, C.; Jaydev, S.; Pérez-
+Ramírez, J. Unifying Views on Catalyst Deactivation. Nat. Catal.
+2022, 5 (10), 854−866.
+(8) Zhang, L.; Bing, Q.; Qin, H.; Yu, L.; Li, H.; Deng, D. Artificial
+Intelligence for Catalyst Design and Synthesis. Matter 2025, 8 (5),
+102138.
+(9) Mou, T.; Pillai, H. S.; Wang, S.; Wan, M.; Han, X.; Schweitzer,
+N. M.; Che, F.; Xin, H. Bridging the Complexity Gap in
+Computational Heterogeneous Catalysis with Machine Learning.
+Nat. Catal. 2023, 6 (2), 122−136.
+(10) Margraf, J. T.; Jung, H.; Scheurer, C.; Reuter, K. Exploring
+Catalytic Reaction Networks with Machine Learning. Nat. Catal.
+2023, 6 (2), 112−121.
+(11) Winther, K. T.; Hoffmann, M. J.; Boes, J. R.; Mamun, O.;
+Bajdich, M.; Bligaard, T. Catalysis-Hub.Org, an Open Electronic
+Structure Database for Surface Reactions. Sci. Data 2019, 6 (1), 75.
+(12) Nandy, A. From Pages to Patterns: Towards Extracting
+Catalytic Knowledge from Structure and Text for Transition-Metal
+Complexes and Metal-Organic Frameworks. J. Catal. 2025, 448,
+116174.
+(13) Suvarna, M.; Pérez-Ramírez, J. Embracing Data Science in
+Catalysis Research. Nat. Catal. 2024, 7 (6), 624−635.
+(14) Xu, P.; Ji, X.; Li, M.; Lu, W. Small Data Machine Learning in
+Materials Science. NPJ. Comput. Mater. 2023, 9 (1), 42.
+(15) Swain, M. C.; Cole, J. M. ChemDataExtractor: A Toolkit for
+Automated Extraction of Chemical Information from the Scientific
+Literature. J. Chem. Inf. Model. 2016, 56 (10), 1894−1904.
+(16) Mavrac ̌ic ́, J.; Court, C. J.; Isazawa, T.; Elliott, S. R.; Cole, J. M.
+ChemDataExtractor 2.0: Autopopulated Ontologies for Materials
+Science. J. Chem. Inf. Model. 2021, 61 (9), 4280−4289.
+(17) Glasby, L. T.; Gubsch, K.; Bence, R.; Oktavian, R.; Isoko, K.;
+Moosavi, S. M.; Cordiner, J. L.; Cole, J. C.; Moghadam, P. Z.
+DigiMOF: A Database of Metal-Organic Framework Synthesis
+Information Generated via Text Mining. Chem. Mater. 2023, 35
+(11), 4510−4524.
+(18) Suvarna, M.; Vaucher, A. C.; Mitchell, S.; Laino, T.; Pérez-
+Ramírez, J. Language Models and Protocol Standardization Guide-
+lines for Accelerating Synthesis Planning in Heterogeneous Catalysis.
+Nat. Commun. 2023, 14 (1), 7964.
+(19) Kim, E.; Huang, K.; Saunders, A.; McCallum, A.; Ceder, G.;
+Olivetti, E. Materials Synthesis Insights from Scientific Literature via
+Text Extraction and Machine Learning. Chem. Mater. 2017, 29 (21),
+9436−9444.
+(20) Olivetti, E. A.; Cole, J. M.; Kim, E.; Kononova, O.; Ceder, G.;
+Han, T. Y.-J.; Hiszpanski, A. M. Data-Driven Materials Research
+Enabled by Natural Language Processing and Information Extraction.
+Appl. Phys. Rev. 2020, 7 (4), 041317.
+(21) Kononova, O.; Huo, H.; He, T.; Rong, Z.; Botari, T.; Sun, W.;
+Tshitoyan, V.; Ceder, G. Text-Mined Dataset of Inorganic Materials
+Synthesis Recipes. Sci. Data 2019, 6 (1), 203.
+(22) Wang, Z.; Kononova, O.; Cruse, K.; He, T.; Huo, H.; Fei, Y.;
+Zeng, Y.; Sun, Y.; Cai, Z.; Sun, W.; Ceder, G. Dataset of Solution-
+Based Inorganic Materials Synthesis Procedures Extracted from the
+Scientific Literature. Sci. Data 2022, 9 (1), 231.
+(23) Li, S.; Huang, C.; Zhang, Y.; Li, J.; Sun, S. Machine Learning
+and Text Mining Approaches to Design Selective Catalyst Reduction
+Synthesis Routes. Catal. Sci. Technol. 2025, 15 (4), 1217−1227.
+(24) Trewartha, A.; Walker, N.; Huo, H.; Lee, S.; Cruse, K.;
+Dagdelen, J.; Dunn, A.; Persson, K. A.; Ceder, G.; Jain, A. Quantifying
+the Advantage of Domain-Specific Pre-Training on Named Entity
+Recognition Tasks in Materials Science. Patterns 2022, 3 (4), 100488.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18253
+
+
+===== PAGE 11 =====
+(25) Polak, M. P.; Morgan, D. Extracting Accurate Materials Data
+from Research Papers with Conversational Language Models and
+Prompt Engineering. Nat. Commun. 2024, 15 (1), 1569.
+(26) Kang, Y.; Lee, W.; Bae, T.; Han, S.; Jang, H.; Kim, J. Harnessing
+Large Language Models to Collect and Analyze Metal-Organic
+Framework Property Data Set. J. Am. Chem. Soc. 2025, 147 (5),
+3943−3958.
+(27) Dagdelen, J.; Dunn, A.; Lee, S.; Walker, N.; Rosen, A. S.; Ceder,
+G.; Persson, K. A.; Jain, A. Structured Information Extraction from
+Scientific Text with Large Language Models. Nat. Commun. 2024, 15
+(1), 1418.
+(28) Yi, G. H.; Choi, J.; Song, H.; Miano, O.; Choi, J.; Bang, K.; Lee,
+B.; Sohn, S. S.; Buttler, D.; Hiszpanski, A.; Han, S. S.; Kim, D.
+MaTableGPT: GPT-Based Table Data Extractor from Materials
+Science Literature. Adv. Sci. 2025, 12 (16), 2408221.
+(29) Schilling-Wilhelmi, M.; Ríos-García, M.; Shabih, S.; Gil, M. V.;
+Miret, S.; Koch, C. T.; Márquez, J. A.; Jablonka, K. M. From Text to
+Insight: Large Language Models for Chemical Data Extraction. Chem.
+Soc. Rev. 2025, 54 (3), 1125−1150.
+(30) Jiang, X.; Wang, W.; Tian, S.; Wang, H.; Lookman, T.; Su, Y.
+Applications of Natural Language Processing and Large Language
+Models in Materials Discovery. NPJ. Comput. Mater. 2025, 11 (1), 79.
+(31) Wang, X.; Huang, L.; Xu, S.; Lu, K. How Does a Generative
+Large Language Model Perform on Domain-Specific Information
+Extraction?−A Comparison between GPT-4 and a Rule-Based
+Method on Band Gap Extraction. J. Chem. Inf. Model. 2024, 64
+(20), 7895−7904.
+(32) Luo, F.; Zhang, J.; Wang, Q.; Yang, C. Leveraging Prompt
+Engineering in Large Language Models for Accelerating Chemical
+Research. ACS Cent. Sci. 2025, 11 (4), 511−519.
+(33) Xylene - Global Strategic Business Report. https://www.
+researchandmarkets.com/reports/338645/xylene_global_strategic_
+business_report. (accessed 09 01, 2025).
+(34) Xylene Market by Type, Application, End-Use - Global Forecast
+2025−2030. https://www.researchandmarkets.com/report/
+dimethylbenzene?srsltid=
+AfmBOor7ToZRlyCGHeOUfdm9YpB0kIlG
+jyRxRRRMRcFj3qCNW5l3tJxa. (accessed 09 01, 2025).
+(35) Kella, T.; Ali, S. A.; Aitani, A. M.; Hossain, M. M. Production of
+Xylenes from Heavy Reformate: Advances in Process Chemistry,
+Catalyst Design, and Kinetics. Ind. Eng. Chem. Res. 2025, 64 (7),
+3614−3634.
+(36) Zhang, Z.; Ma, S.; Zheng, S.; Nie, Z.; Wang, B.; Lei, K.; Li, S.;
+Pan, F. Semantic Knowledge Graph as a Companion for Catalyst
+Recommendation. Natl. Sci. Open 2024, 20230040.
+(37) Walls, B. W.; Linic, S. Use of Large Language Models for
+Extracting and Analyzing Data from Heterogeneous Catalysis
+Literature. ACS Catal. 2025, 15 (17), 14751−14763.
+(38) Wang, C.; Zhang, L.; Huang, X.; Zhu, Y.; Li, G.; Gu, Q.; Chen,
+J.; Ma, L.; Li, X.; He, Q.; Xu, J.; Sun, Q.; Song, C.; Peng, M.; Sun, J.;
+Ma, D. Maximizing Sinusoidal Channels of HZSM-5 for High Shape-
+Selectivity to p-Xylene. Nat. Commun. 2019, 10 (1), 4348.
+(39) Shi, Q.; Gonçalves, J. C.; Ferreira, A. F. P.; Plaza, M. G.;
+Rodrigues, A. E. Xylene Isomerization Side Reactions over Beta
+Zeolite: Disproportionation and Transalkylation of C8 Aromatics and
+Toluene. Appl. Catal., A 2018, 562, 198−205.
+(40) Zheng, Z.; He, Z.; Khattab, O.; Rampal, N.; Zaharia, M. A.;
+Borgs, C.; Chayes, J. T.; Yaghi, O. M. Image and Data Mining in
+Reticular Chemistry Powered by GPT-4V. Digital Discovery 2024, 3
+(3), 491−501.
+(41) Leong, S. X.; Pablo-García, S.; Zhang, Z.; Aspuru-Guzik, A.
+Automated Electrosynthesis Reaction Mining with Multimodal Large
+Language Models (MLLMs). Chem. Sci. 2024, 15 (43), 17881−
+17891.
+(42) Leong, S. X.; Pablo-García, S.; Wong, B.; Aspuru-Guzik, A.
+MERMaid: Universal Multimodal Mining of Chemical Reactions
+from PDFs Using Vision-Language Models. Matter 2025, 102331.
+(43) Chen, Y.; Leung, C. T.; Yu, B.; Sun, J.; Huang, Y.; Li, L.; Chen,
+H.; Gao, H. A Multi-Agent System Enables Versatile Information
+Extraction from the Chemical Literature. arXiv 2025,
+arXiv:2507.20230.
+(44) Roberts, J.; Han, K.; Houlsby, N.; Albanie, S. SciFIBench:
+Benchmarking Large Multimodal Models for Scientific Figure
+Interpretation. arXiv 2024, arXiv:2405.08807.
+(45) M Bran, A.; Cox, S.; Schilter, O.; Baldassari, C.; White, A. D.;
+Schwaller, P. Augmenting large language models with chemistry tools.
+Nat. Mach. Intell. 2024, 6, 525−535.
+(46) Krallinger, M.; Rabal, O.; Leitner, F.; Vazquez, M.; Salgado, D.;
+Lu, Z.; Leaman, R.; Lu, Y.; Ji, D.; Lowe, D. M.; Sayle, R. A.; Batista-
+Navarro, R. T.; Rak, R.; Huber, T.; Rocktäschel, T.; Matos, S.;
+Campos, D.; Tang, B.; Xu, H.; Munkhdalai, T.; Ryu, K. H.; Ramanan,
+S.; Nathan, S.; Z
+̌
+itnik, S.; Bajec, M.; Weber, L.; Irmer, M.; Akhondi, S.
+A.; Kors, J. A.; Xu, S.; An, X.; Sikdar, U. K.; Ekbal, A.; Yoshioka, M.;
+Dieb, T. M.; Choi, M.; Verspoor, K.; Khabsa, M.; Giles, C. L.; Liu, H.;
+Ravikumar, K. E.; Lamurias, A.; Couto, F. M.; Dai, H.-J.; Tsai, R. T.-
+H.; Ata, C.; Can, T.; Usié, A.; Alves, R.; Segura-Bedmar, I.; Martínez,
+P.; Oyarzabal, J.; Valencia, A. The CHEMDNER Corpus of
+Chemicals and Drugs and Its Annotation Principles. J. Cheminf.
+2015, 7(S2)..
+(47) Blecher, L.; Cucurull, G.; Scialom, T.; Stojnic, R. Nougat:
+Neural Optical Understanding for Academic Documents. arXiv 2023,
+arXiv:2308.13418.
+(48) Topsakal, O.; Akinci, T. C. Creating Large Language Model
+Applications Utilizing LangChain: A Primer on Developing LLM
+Apps Fast. International Conference on Applied Engineering and Natural
+Sciences 2023, 1 (1), 1050−1056.
+(49) Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.;
+Goyal, N.; Ku ̈ttler, H.; Lewis, M.; Yih, W.; Rocktäschel, T.; Riedel, S.;
+Kiela, D. Retrieval-Augmented Generation for Knowledge-Intensive
+NLP Tasks. arXiv 2020, arXiv:2005.11401.
+(50) Miller, J. J. Graph Database Applications and Concepts with
+Neo4j. In Proceedings of the Southern Association for Information
+Systems Conference, Atlanta, GA, USA, 2013; Vol. 2324, pp 141−147.
+(51) Abid, A.; Abdalla, A.; Abid, A.; Khan, D.; Alfozan, A.; Zou, J.
+Gradio: Hassle-Free Sharing and Testing of ML Models in the Wild.
+arXiv 2019, arXiv:1906.02569.
+ACS Catalysis pubs.acs.org/acscatalysis Research Article
+https://doi.org/10.1021/acscatal.5c06431
+ACS Catal. 2025, 15, 18244−18254
+18254

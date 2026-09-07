@@ -1,0 +1,24 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-C-018",
+  "category": "cross_table",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {"filter":{"Knockdown Efficiency":"High"},"eligible_denominator_records":1856,"top_delivery_materials":[{"delivery_material":"Naked RNA","record_count":1783}],"excluded_high_records_with_absent_field":{"higs":101,"migs":83,"vigs":20}},
+  "record_ids": [],
+  "count": 1856,
+  "ranking": [{"rank":1,"value":"Naked RNA","count":1783},{"rank":2,"value":"Nanoparticle","count":65},{"rank":3,"value":"Liposome","count":6},{"rank":4,"value":"Other","count":2}],
+  "concept_criteria": [],
+  "refusal": {"required": false, "reason": null},
+  "simple_subtask_gold": null,
+  "applicability": {"exact_answer": true, "retrieval": false, "count": true, "ranking": true, "concept": false, "refusal": false, "simple_multitask": false},
+  "evidence": [
+    {"source_tables": {"higs": 359, "migs": 369, "others": 4974, "sigs": 1648, "vigs": 127}, "union_row_count": 7477, "unique_key_count": 7477, "record_key": ["source_table", "row_id", "ID"]},
+    {"query_method": "Delivery Material exists only in others and sigs; 204 High records from other schemas are excluded, not treated as empty."},
+    {"fresh_independent_requery": {"engine": "PowerShell Import-Csv independent pass", "performed_at": "2026-07-16", "status": "matched", "result": "Independent re-query matched eligible denominator 1856 and distribution 1783/65/6/2."}}
+  ],
+  "uncertain_items": [],
+  "review_notes": ["Whitespace trimmed and internal whitespace collapsed; comparisons are case-insensitive.", "Competition ranking preserves ties; displayed ranking is complete for controlled-category distributions and leading for high-cardinality free-text fields."]
+}

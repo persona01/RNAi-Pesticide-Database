@@ -1,0 +1,19 @@
+{
+  "schema_version": "ai-reader-benchmark-existing-rescoring-v1",
+  "benchmark_version": "ai-reader-benchmark-v4-r2",
+  "reason": "Papers 1 and 7 were excluded from the requested real-LLM rerun. Their existing frozen V4 evaluations are retained under V4-r2. The exact-age rule removes a specificity requirement but does not remove a correctly matched, useful broad developmental-stage fact, so no matched stage TP is deleted.",
+  "papers": [
+    {
+      "paper_index": 1,
+      "base_evaluation_path": "../../benchmark_v4/EVALUATION.json",
+      "base_evaluation_sha256": "6ce854f3ffbe754e3389c16764f562d0b791a4e067c0a6c10b087812386dcc30",
+      "new_standard_excluded_gold_fact_ids": []
+    },
+    {
+      "paper_index": 7,
+      "base_evaluation_path": "../../post_integration_test_20260728_paper_07/EVALUATION.json",
+      "base_evaluation_sha256": "dfaa98ae8a57dd80adca6eb759456e2c368faa2be414eea28559d12bd0bc271d",
+      "new_standard_excluded_gold_fact_ids": []
+    }
+  ]
+}

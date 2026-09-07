@@ -1,0 +1,124 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-C-002",
+      "run_key": "V16-DG-C-002",
+      "group": "diagnostic concept",
+      "question": "Explain dsRNA uptake differences and stop after the concept explanation.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [],
+      "executed_tools": [],
+      "attempted_tools": [],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Explain dsRNA uptake differences and stop after the concept explanation.",
+          "terminal": "answer",
+          "tools": [],
+          "executed_tools": [],
+          "attempted_tools": [],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 6193.58
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "ae970c5b-3c48-4319-8f53-09645695996b",
+            "metadata": {
+              "pipeline": "v16_answer",
+              "terminal": "answer",
+              "source_policy": "model_knowledge",
+              "route": {
+                "route": "answer",
+                "answer_parts": [
+                  "Explain dsRNA uptake differences and stop after the concept explanation."
+                ],
+                "evidence_parts": [],
+                "reason": "high_confidence_concept_answer",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "In RNA interference (RNAi) applications for pesticides, dsRNA uptake differences refer to how efficiently various organisms (e.g., insects, nematodes, plants) internalize exogenous dsRNA from their environment. Key distinctions include:\n\n- **Cellular uptake mechanisms**: Some species have specific dsRNA transporters (e.g., SID-1 in *C. elegans*), while others rely on endocytosis or alternative pathways.\n- **Systemic spread**: Certain organisms can distribute dsRNA across tissues via specialized channels, whereas others limit uptake to localized cells.\n- **Species variation**: Susceptibility to RNAi pesticides depends on the presence and activity of these uptake systems, leading to differences in target pest efficacy.",
+            "markdown": "In RNA interference (RNAi) applications for pesticides, dsRNA uptake differences refer to how efficiently various organisms (e.g., insects, nematodes, plants) internalize exogenous dsRNA from their environment. Key distinctions include:\n\n- **Cellular uptake mechanisms**: Some species have specific dsRNA transporters (e.g., SID-1 in *C. elegans*), while others rely on endocytosis or alternative pathways.\n- **Systemic spread**: Certain organisms can distribute dsRNA across tissues via specialized channels, whereas others limit uptake to localized cells.\n- **Species variation**: Susceptibility to RNAi pesticides depends on the presence and activity of these uptake systems, leading to differences in target pest efficacy.",
+            "followup_questions": [
+              "Can you show the supporting database records for dsRNA uptake differences and stop after the concept explanation?",
+              "Can you narrow this to a more specific database filter for dsRNA uptake differences and stop after the concept explanation?"
+            ],
+            "sources": [],
+            "data_results": [],
+            "searchable_focus": []
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 6193.72
+      },
+      "event_count": 5,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "ae970c5b-3c48-4319-8f53-09645695996b",
+        "metadata": {
+          "pipeline": "v16_answer",
+          "terminal": "answer",
+          "source_policy": "model_knowledge",
+          "route": {
+            "route": "answer",
+            "answer_parts": [
+              "Explain dsRNA uptake differences and stop after the concept explanation."
+            ],
+            "evidence_parts": [],
+            "reason": "high_confidence_concept_answer",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "In RNA interference (RNAi) applications for pesticides, dsRNA uptake differences refer to how efficiently various organisms (e.g., insects, nematodes, plants) internalize exogenous dsRNA from their environment. Key distinctions include:\n\n- **Cellular uptake mechanisms**: Some species have specific dsRNA transporters (e.g., SID-1 in *C. elegans*), while others rely on endocytosis or alternative pathways.\n- **Systemic spread**: Certain organisms can distribute dsRNA across tissues via specialized channels, whereas others limit uptake to localized cells.\n- **Species variation**: Susceptibility to RNAi pesticides depends on the presence and activity of these uptake systems, leading to differences in target pest efficacy.",
+        "markdown": "In RNA interference (RNAi) applications for pesticides, dsRNA uptake differences refer to how efficiently various organisms (e.g., insects, nematodes, plants) internalize exogenous dsRNA from their environment. Key distinctions include:\n\n- **Cellular uptake mechanisms**: Some species have specific dsRNA transporters (e.g., SID-1 in *C. elegans*), while others rely on endocytosis or alternative pathways.\n- **Systemic spread**: Certain organisms can distribute dsRNA across tissues via specialized channels, whereas others limit uptake to localized cells.\n- **Species variation**: Susceptibility to RNAi pesticides depends on the presence and activity of these uptake systems, leading to differences in target pest efficacy.",
+        "followup_questions": [
+          "Can you show the supporting database records for dsRNA uptake differences and stop after the concept explanation?",
+          "Can you narrow this to a more specific database filter for dsRNA uptake differences and stop after the concept explanation?"
+        ],
+        "sources": [],
+        "data_results": [],
+        "searchable_focus": []
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-C-002",
+      "category": "concept",
+      "question": "Explain dsRNA uptake differences and stop after the concept explanation.",
+      "answer": "dsRNA (double-stranded RNA) uptake refers to the process by which exogenous dsRNA enters cells to trigger RNA interference (RNAi). Differences in uptake efficiency are observed across species, cell types, and even tissues. Key factors include:\n\n- **Environmental vs. systemic uptake**: In *C. elegans*, dsRNA can be absorbed from the gut and spread systemically via the transporter SID-1, allowing whole-organism RNAi. In insects like *Drosophila*, uptake is often limited to specific cells (e.g., hemocytes) and requires injection or feeding with special carriers. Mammals generally lack efficient systemic uptake mechanisms due to endosomal trapping and immune recognition.\n\n- **Receptor/transporter presence**: SID-1 (systemic RNAi defective-1) is a transmembrane channel that facilitates dsRNA import in nematodes and some arthropods. Its absence or low expression in many organisms (e.g., mammals, most cultured cells) leads to poor uptake without transfection reagents.\n\n- **Endocytic pathways**: In many cells, dsRNA enters via clathrin- or caveolin-mediated endocytosis, resulting in low escape efficiency from endosomes. This is a major bottleneck, especially in mammalian cells, where most dsRNA is degraded before reaching the cytoplasm.\n\n- **Extracellular stability**: dsRNA nucleases in serum or hemolymph can degrade dsRNA before uptake, influencing the route and duration of exposure. Some organisms (e.g., certain insects) have evolved nucleases that limit RNAi effectiveness.\n\nThese differences dictate experimental design: for example, soaking or feeding works in nematodes, while transfection or viral delivery is needed in mammalian systems.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 5778,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

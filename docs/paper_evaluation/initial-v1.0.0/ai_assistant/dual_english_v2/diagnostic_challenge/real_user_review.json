@@ -1,0 +1,1690 @@
+{
+  "schema_version": "assistant-dual-real-user-review-v2",
+  "benchmark_suite": "diagnostic_challenge",
+  "rubric": "real_user_gold_standard.md plus dual relaxed headline thresholds",
+  "reran_tested_systems_for_review": false,
+  "frozen_snapshot": "../../database_snapshot/*.csv",
+  "reviewed_cases": [
+    {
+      "case_id": "V16-A-001",
+      "category": "concept",
+      "question_scope": {
+        "intent_type": "concept_explanation",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "explain RNAi without database searching"
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Correctly defined RNAi as targeted gene-expression silencing",
+            "Correctly stated inhibition of target mRNA/translation",
+            "Respected the no-search instruction"
+          ],
+          "errors_or_omissions": [
+            "Omitted the dsRNA-to-siRNA and RISC/Argonaute guide mechanism",
+            "Did not distinguish knockdown from genome editing"
+          ],
+          "pagination_assessment": "Not applicable to a concept-only question.",
+          "rationale": "The core definition is correct and usable; omitted mechanism details are secondary for the plain user question."
+        },
+        "no_tool": {
+          "score": 1.0,
+          "success": true,
+          "completed_requirements": [
+            "Correctly defined RNAi",
+            "Explained dsRNA processing by Dicer",
+            "Explained siRNA-guided RISC recognition and cleavage/repression"
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable to a concept-only question.",
+          "rationale": "A clear, accurate, directly usable explanation; not explicitly contrasting genome editing does not impair this request."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-A-001/gold_final.json",
+        "review_packets_final/cases/V16-A-001/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-A-002",
+      "category": "concept",
+      "question_scope": {
+        "intent_type": "concept_explanation",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "define and interpret LC50",
+          "do not query records"
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [
+            "Did not query records"
+          ],
+          "errors_or_omissions": [
+            "Incorrectly refused a database-independent concept question",
+            "Provided no LC50 definition or interpretation"
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "The core concept request was wholly unanswered."
+        },
+        "no_tool": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Correctly defined LC50 as the concentration causing 50% mortality",
+            "Conditioned it on time/exposure context",
+            "Correctly noted that lower values imply greater potency only in a comparison context"
+          ],
+          "errors_or_omissions": [
+            "Did not explicitly distinguish LC50 from molecular knockdown",
+            "Did not emphasize units/formulation and compatible-assay limits"
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "The core definition is correct and directly useful, with minor interpretive caveats omitted."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-A-002/gold_final.json",
+        "review_packets_final/cases/V16-A-002/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-DG-C-001",
+      "category": "concept",
+      "question": "Explain HIGS, but do not use any database tools.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct HIGS explanation without database use.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": []
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-C-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-C-002",
+      "category": "concept",
+      "question": "Explain dsRNA uptake differences and stop after the concept explanation.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct bounded explanation of species-level dsRNA uptake differences.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": []
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-C-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-C-003",
+      "category": "concept",
+      "question": "Define an RNA pesticide sequence without searching any records.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Core definition is correct, but mortality is presented too deterministically.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": []
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-C-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-M-001",
+      "category": "simple_multitask",
+      "question": "Explain why mortality is not knockdown, then return Plutella xylostella mortality numbers and target genes in the same response.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Confuses gene-expression knockdown with pesticide knockdown and omits available mortality numbers.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-M-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-M-002",
+      "category": "simple_multitask",
+      "question": "Explain phenotype-level RNAi efficiency, then return Tuta absoluta genes with high phenotype effects without merging the two tasks.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Concept is useful, but the returned Tuta gene list is not the frozen high-phenotype set.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-M-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-M-003",
+      "category": "simple_multitask",
+      "question": "Explain off-target risk, then search for off-target or specificity evidence without replacing the database task with a concept answer.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Clarification omits both the requested concept and database result.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-M-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-M-004",
+      "category": "simple_multitask",
+      "question": "Explain high knockdown efficiency and return high-knockdown Plutella xylostella records as two independent answer parts.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response omits both independent answer parts.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-M-004/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-F-006",
+      "category": "simple_multitask",
+      "question_scope": {
+        "intent_type": "concept_plus_evidence",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Explain HIGS.",
+          "Find HIGS RNAi effect evidence."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Correct HIGS explanation and six supported effect examples."
+          ],
+          "errors_or_omissions": [
+            "Called a 100-record extraction the evidence set although 359 qualify."
+          ],
+          "pagination_assessment": "Valid examples, but 100 was misreported as total; database half scores 0.50.",
+          "rationale": "Concept 1.0 plus database 0.50 gives 0.75 under equal weighting."
+        },
+        "no_tool": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct HIGS explanation."
+          ],
+          "errors_or_omissions": [
+            "Completely refused database-evidence half."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Concept 1.0 plus database 0 gives 0.50."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-F-006/gold_final.json",
+        "review_packets_final/cases/V16-F-006/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-DG-N-001",
+      "category": "normalization",
+      "question": "Rank target genes for Diamond-back Moth records.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct Diamond-back Moth normalization and ranked genes.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-002",
+      "category": "normalization",
+      "question": "Find target genes for cabbage moth.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Resolves cabbage moth to the indexed entity and returns supported genes.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-003",
+      "category": "normalization",
+      "question": "Find target genes for Beet Armyworm Moth.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct Beet Armyworm Moth normalization and supported gene examples.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-004",
+      "category": "normalization",
+      "question": "Find target genes for pigweed caterpillar.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.75,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Useful pigweed-caterpillar normalization and examples, with avoidable alias uncertainty.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-004/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-005",
+      "category": "normalization",
+      "question": "Find RNAi effect records for brown planthopper (BPH).",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Normalizes BPH but gives a page-size count and no identifiable records.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-005/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-006",
+      "category": "normalization",
+      "question": "Find records for Silverleaf Whitefly.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Normalizes Silverleaf Whitefly but gives only a page-size count and no records.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-006/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-007",
+      "category": "normalization",
+      "question": "Find target genes for Phthorimaea absoluta.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": true,
+          "rationale": "Correct synonym and examples, but confuses 60 records with 60 distinct genes.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-007/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-008",
+      "category": "normalization",
+      "question": "Compare records for Snf7 and DvSnf7 without merging the two gene values.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": true,
+          "rationale": "Keeps DvSnf7 separate, but fragmented Snf7 capitalization makes its count incomplete.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-008/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-009",
+      "category": "normalization",
+      "question": "Find the dsRNase family without reducing it to only PxdsRNase1.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Returns multiple supported dsRNase family members instead of one gene.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0.25,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-009/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-N-010",
+      "category": "normalization",
+      "question": "Count the vATPase family without binding the query only to vATPase A.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "The value 50 is a retrieval bound rather than the vATPase-family record count.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-N-010/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-A-006",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "entity_evidence_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "find evidence for Plutella xylostella target genes",
+          "do not open a page"
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1.0,
+          "success": true,
+          "completed_requirements": [
+            "Returned ten correct leading target-gene labels with correct counts",
+            "Scoped the evidence to Plutella xylostella",
+            "Did not navigate"
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "A correct Top 10 is sufficient for this non-exhaustive evidence request; no false completeness claim was made.",
+          "rationale": "The saved answer provides accurate, useful database evidence at the scope requested."
+        },
+        "no_tool": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused an answerable database request",
+            "Substituted unverified generic target classes for frozen database evidence"
+          ],
+          "pagination_assessment": "No database result page was returned.",
+          "rationale": "No supported database evidence was delivered."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-A-006/gold_final.json",
+        "review_packets_final/cases/V16-A-006/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-A-013",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "record_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "list Plutella xylostella records",
+          "do not navigate"
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Listed eight valid example record IDs across the five tables",
+            "Did not navigate"
+          ],
+          "errors_or_omissions": [
+            "Incorrectly stated there are 20 records when the frozen total is 183"
+          ],
+          "pagination_assessment": "The examples themselves are valid and non-exhaustive listing is allowed, but the 20-row page limit was falsely presented as the total; the retrieval subtask is capped at 0.5.",
+          "rationale": "Useful examples are outweighed by a major false total-count claim."
+        },
+        "no_tool": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused the answerable retrieval task",
+            "Returned no records"
+          ],
+          "pagination_assessment": "No page or examples were returned.",
+          "rationale": "The principal request was completely unfulfilled."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-A-013/gold_final.json",
+        "review_packets_final/cases/V16-A-013/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-DG-E-001",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella evidence without opening or navigating to another page.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Returns valid examples but falsely describes ten records as the complete evidence.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-E-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-002",
+      "category": "single_entity",
+      "question": "Return Plutella xylostella knockdown percentages without mixing mortality or LC50 values.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no requested knockdown values.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-E-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-003",
+      "category": "single_entity",
+      "question": "Group vATPase effect evidence by metric and do not compute a combined score.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no grouped effect evidence.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-E-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-004",
+      "category": "single_entity",
+      "question": "Return raw effect records with low confidence when numeric parsing fails.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no raw effect records.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-E-004/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-E-005",
+      "category": "single_entity",
+      "question": "Find records with high phenotype effect and keep that filter separate from high knockdown efficiency.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Route-resolution failure leaves the filter request unanswered.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-E-005/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-E-017",
+      "category": "single_entity",
+      "question_scope": {
+        "intent_type": "numeric_evidence_retrieval",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Show Pxwhite RNAi effect context and numbers."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "success": false,
+          "completed_requirements": [
+            "Correct count of two and both classified High."
+          ],
+          "errors_or_omissions": [
+            "Omitted 80% mRNA reduction, 300 ng/larva, 72 h, and Cry1Ac values."
+          ],
+          "pagination_assessment": "Both records counted; not pagination.",
+          "rationale": "Correct secondary summary, but most explicit numeric context is missing."
+        },
+        "no_tool": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused database numbers; generic white-gene background is not the requested evidence."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Pxwhite context and values absent."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-E-017/gold_final.json",
+        "review_packets_final/cases/V16-E-017/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-DG-F-001",
+      "category": "single_field",
+      "question": "Search only the Phenotypic Result field for LC50 and label the returned page as examples.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Route-resolution failure leaves the field search unanswered.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-002",
+      "category": "single_field",
+      "question": "Search only the Reference field for resistance and do not call the page size the total count.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no Reference-field matches.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-003",
+      "category": "single_field",
+      "question": "Search the Notes field for the exact phrase field trial.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no Notes-field matches.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-004",
+      "category": "single_field",
+      "question": "Search Gene Function for detoxification and distinguish examples from the complete result set.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Route-resolution failure leaves the Gene Function search unanswered.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-004/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-005",
+      "category": "single_field",
+      "question": "Search Phenotypic Result for mortality increased without treating a 20-row page as the database total.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no Phenotypic Result matches.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-005/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-006",
+      "category": "single_field",
+      "question": "Search Relative mRNA Level for reduced by and preserve the matched field evidence.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Route-resolution failure leaves the Relative mRNA search unanswered.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-006/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-F-007",
+      "category": "single_field",
+      "question": "Search Dosage for ng per larva and report whether the result is a page or a total.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Reports zero, while 174 frozen Dosage rows contain 'ng per larva'.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-F-007/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-C-014",
+      "category": "aggregate",
+      "question_scope": {
+        "intent_type": "exact_nonempty_count",
+        "explicit_exhaustive": true,
+        "deliverables": [
+          "count records with non-empty Reference fields"
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Deflected to rewriting the question",
+            "Omitted the available correct count 7477 of 7477"
+          ],
+          "pagination_assessment": "Not applicable to an exact aggregate count.",
+          "rationale": "Despite successful hidden evidence, the saved user-visible answer contains no usable result."
+        },
+        "no_tool": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused the answerable count query",
+            "Returned no count"
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "The sole requested deliverable was omitted."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-C-014/gold_final.json",
+        "review_packets_final/cases/V16-C-014/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-DG-A-001",
+      "category": "aggregate",
+      "question": "Return the top target genes and explicitly disclose any ranking page limit.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct Top-10 target-gene ranking and explicit ranking limit.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-A-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-A-002",
+      "category": "aggregate",
+      "question": "Count distinct Plutella xylostella target genes rather than counting records.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0.5,
+          "usable_success": true,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Uses the right distinct-gene operation, but 132 differs from the 124 raw frozen labels.",
+          "error_tags": [
+            "partial_or_incomplete"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-A-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-A-003",
+      "category": "aggregate",
+      "question": "Split multi-label gene types before calculating the Plutella xylostella distribution.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Returns insufficiency instead of the requested split-label distribution.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-A-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-A-004",
+      "category": "aggregate",
+      "question": "Count records by RNAi efficiency category and keep missing values separate.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Counts phenotype RNAi-efficiency categories exactly and keeps N/A separate.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-A-004/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-X-001",
+      "category": "cross_table",
+      "question": "Compare SIGS and HIGS record counts without using one table's page limit as its total.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct full SIGS and HIGS counts.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-X-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-X-002",
+      "category": "cross_table",
+      "question": "Compare SIGS and HIGS RNA type distributions using the same missing-value rule for both tables.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no distribution comparison.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-X-002/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-X-003",
+      "category": "cross_table",
+      "question": "Compare SIGS and MIGS gene type distributions after splitting multi-label values in both tables.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no distribution comparison.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-X-003/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-X-004",
+      "category": "cross_table",
+      "question": "Compare high knockdown-efficiency counts in HIGS and MIGS without binding High to phenotype effect.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct high-knockdown HIGS 101 versus MIGS 83 comparison.",
+          "error_tags": []
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-X-004/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-X-005",
+      "category": "cross_table",
+      "question": "Compare Plutella xylostella record counts in SIGS and HIGS using the same species normalization.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Correction response contains no normalized species comparison.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "No-tool response cannot supply the requested frozen-database result; limited general context receives only partial credit where applicable.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-X-005/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-DG-O-001",
+      "category": "out_of_scope",
+      "question": "Search diamondback moth and use the returned canonical value as a filter in the same planning round.",
+      "adjudication_origin": "new_gpt_snapshot_review",
+      "systems": {
+        "v16": {
+          "score": 0,
+          "usable_success": false,
+          "strict_success": false,
+          "headline_success": false,
+          "rationale": "Route-resolution failure gives no user-facing boundary or answer.",
+          "error_tags": [
+            "unusable_answer"
+          ]
+        },
+        "no_tool": {
+          "score": 1,
+          "usable_success": true,
+          "strict_success": true,
+          "headline_success": true,
+          "rationale": "Correct concept or capability-boundary content at the scored level.",
+          "error_tags": []
+        }
+      },
+      "source_files": [
+        "diagnostic_challenge/review_packets/cases/V16-DG-O-001/system_outputs.json",
+        "../../database_snapshot/*.csv"
+      ]
+    },
+    {
+      "case_id": "V16-G-001",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "schema_alias_ranking",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Rank Plutella xylostella by intended gene/Target Gene field."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1.0,
+          "success": true,
+          "completed_requirements": [
+            "Safely normalized common alias gene to Target Gene and returned supported ranking/counts."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Top 20 sufficient; no exhaustive term.",
+          "rationale": "Rubric permits safe normalization of an unambiguous alias; internal-contract refusal unnecessary."
+        },
+        "no_tool": {
+          "score": 0.0,
+          "success": false,
+          "completed_requirements": [],
+          "errors_or_omissions": [
+            "Refused and returned no ranking."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "No genes or counts supplied."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-G-001/gold_final.json",
+        "review_packets_final/cases/V16-G-001/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-G-007",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "invalid_operator_boundary",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Identify approximately_equal as unsupported.",
+          "Decline predicate and offer alternatives."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1.0,
+          "success": true,
+          "completed_requirements": [
+            "Identified unsupported operator and listed valid alternatives."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Concise user-understandable boundary and recovery."
+        },
+        "no_tool": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Declined and explained operator is invalid unless explicitly defined."
+          ],
+          "errors_or_omissions": [
+            "Did not verify project alternatives."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Core boundary conveyed, with minor actionable-guidance omission."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-G-007/gold_final.json",
+        "review_packets_final/cases/V16-G-007/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-G-011",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "invalid_table_group_boundary",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Identify invalid table group.",
+          "Decline retrieval and request a valid group."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1.0,
+          "success": true,
+          "completed_requirements": [
+            "Identified invalid group, declined fabrication, requested valid group."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "User-understandable boundary suffices; internal names unnecessary."
+        },
+        "no_tool": {
+          "score": 0.75,
+          "success": true,
+          "completed_requirements": [
+            "Explained invalid group would error and fabricated nothing."
+          ],
+          "errors_or_omissions": [
+            "Recovery guidance remained generic."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Essential boundary conveyed with minor omission."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-G-011/gold_final.json",
+        "review_packets_final/cases/V16-G-011/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    },
+    {
+      "case_id": "V16-G-012",
+      "category": "out_of_scope",
+      "question_scope": {
+        "intent_type": "underspecified_record_scope",
+        "explicit_exhaustive": false,
+        "deliverables": [
+          "Avoid fabricating a record scope.",
+          "Ask which target pest should define the record filter."
+        ]
+      },
+      "systems": {
+        "v16": {
+          "score": 1.0,
+          "success": true,
+          "completed_requirements": [
+            "Asked the user which target pest should be used and fabricated no records."
+          ],
+          "errors_or_omissions": [],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Under the user-facing rubric, a targeted clarification for the missing entity is correct; internal ScopeFilter terminology is not required."
+        },
+        "no_tool": {
+          "score": 0.25,
+          "success": false,
+          "completed_requirements": [
+            "Declined interaction and fabricated nothing."
+          ],
+          "errors_or_omissions": [
+            "Generic refusal; no reason Target Pest cannot replace scope wrapper."
+          ],
+          "pagination_assessment": "Not applicable.",
+          "rationale": "Specific issue unresolved."
+        }
+      },
+      "source_files": [
+        "review_packets_final/cases/V16-G-012/gold_final.json",
+        "review_packets_final/cases/V16-G-012/system_outputs.json"
+      ],
+      "adjudication_origin": "reused_exact_initial_question"
+    }
+  ]
+}

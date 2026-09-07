@@ -8,7 +8,6 @@ Production assistant requests are routed through the V16 evidence workflow:
 
 ```text
 query
--> V16Router
 -> EvidenceWorkflowV16
 -> Planner
 -> CanonicalIntentValidator

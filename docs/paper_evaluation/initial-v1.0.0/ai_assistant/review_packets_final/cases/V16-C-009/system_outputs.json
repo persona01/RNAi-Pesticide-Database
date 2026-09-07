@@ -1,0 +1,462 @@
+{
+  "schema_version": "assistant-review-system-outputs-v1",
+  "systems": {
+    "v16": {
+      "answer": "The target genes that co-occur with High knockdown efficiency include EcR (14 records), Vacuolar-type H+-ATPase (10), v-ATPase subunit C (10), β-Actin (10), Met (8), β-Actin (ACT) (8), Orco (7), Sec23 (7), Snf7 (7), clathrin heavy chain (7), α-amylase (7), Catalase (6), vATPase A (6), Ace1 (5), Kr-h1 (5), Rop (5), Trehalose-6-phosphate synthase (5), vacuolar type ATPase subunit B (5), vitellogenin receptor (5), and Ace2 (4). A total of 100 target genes were found, but only the top 20 are listed here.",
+      "terminal": "answer",
+      "evidence": [
+        {
+          "id": "session:v16-V16-C-009:e1",
+          "round": 1,
+          "kind": "content_evidence",
+          "evidence_role": "answer_evidence",
+          "status": "ok",
+          "tool": "top_values",
+          "source_params": {
+            "table_group": "all_rnai_tables",
+            "scope": [
+              {
+                "field_concept": "knockdown_efficiency",
+                "operator": "eq",
+                "value": "High",
+                "value_origin": null,
+                "value_from_evidence": null
+              }
+            ],
+            "limit": 100,
+            "field_concept": "target_gene"
+          },
+          "summary": "top_values returned 100 evidence item(s).",
+          "facts": {
+            "field_concept": "target_gene",
+            "ranked_items": [
+              {
+                "value": "EcR",
+                "count": 14
+              },
+              {
+                "value": "Vacuolar-type H+-ATPase",
+                "count": 10
+              },
+              {
+                "value": "v-ATPase subunit C",
+                "count": 10
+              },
+              {
+                "value": "β-Actin",
+                "count": 10
+              },
+              {
+                "value": "Met",
+                "count": 8
+              },
+              {
+                "value": "β-Actin (ACT)",
+                "count": 8
+              },
+              {
+                "value": "Orco",
+                "count": 7
+              },
+              {
+                "value": "Sec23",
+                "count": 7
+              },
+              {
+                "value": "Snf7",
+                "count": 7
+              },
+              {
+                "value": "clathrin heavy chain",
+                "count": 7
+              },
+              {
+                "value": "α-amylase",
+                "count": 7
+              },
+              {
+                "value": "Catalase",
+                "count": 6
+              },
+              {
+                "value": "vATPase A",
+                "count": 6
+              },
+              {
+                "value": "Ace1",
+                "count": 5
+              },
+              {
+                "value": "Kr-h1",
+                "count": 5
+              },
+              {
+                "value": "Rop",
+                "count": 5
+              },
+              {
+                "value": "Trehalose-6-phosphate synthase",
+                "count": 5
+              },
+              {
+                "value": "vacuolar type ATPase subunit B",
+                "count": 5
+              },
+              {
+                "value": "vitellogenin receptor",
+                "count": 5
+              },
+              {
+                "value": "Ace2",
+                "count": 4
+              },
+              {
+                "value": "Acetylcholinesterase (AChE)",
+                "count": 4
+              },
+              {
+                "value": "Adipokinetic hormone receptor",
+                "count": 4
+              },
+              {
+                "value": "CHS1",
+                "count": 4
+              },
+              {
+                "value": "CYP6B46",
+                "count": 4
+              },
+              {
+                "value": "CYP6BQ6",
+                "count": 4
+              },
+              {
+                "value": "CYP6HL1",
+                "count": 4
+              },
+              {
+                "value": "Chitin synthase",
+                "count": 4
+              },
+              {
+                "value": "EF1",
+                "count": 4
+              },
+              {
+                "value": "HDAC3",
+                "count": 4
+              },
+              {
+                "value": "HaHR3",
+                "count": 4
+              },
+              {
+                "value": "LdRan",
+                "count": 4
+              },
+              {
+                "value": "Nlddc",
+                "count": 4
+              },
+              {
+                "value": "Phantom",
+                "count": 4
+              },
+              {
+                "value": "RPS13",
+                "count": 4
+              },
+              {
+                "value": "RpII140",
+                "count": 4
+              },
+              {
+                "value": "SNF7",
+                "count": 4
+              },
+              {
+                "value": "Secreted Protein, Acidic and Rich in Cysteine (SPARC)",
+                "count": 4
+              },
+              {
+                "value": "V-ATPase",
+                "count": 4
+              },
+              {
+                "value": "chymotrypsin",
+                "count": 4
+              },
+              {
+                "value": "cuticular protein (CP)",
+                "count": 4
+              },
+              {
+                "value": "cytochrome P450 monoxygenases (P450)",
+                "count": 4
+              },
+              {
+                "value": "glutathione synthetase (GSS)",
+                "count": 4
+              },
+              {
+                "value": "hunchback",
+                "count": 4
+              },
+              {
+                "value": "inhibitor of apoptosis",
+                "count": 4
+              },
+              {
+                "value": "laccase2",
+                "count": 4
+              },
+              {
+                "value": "ultraspiracle",
+                "count": 4
+              },
+              {
+                "value": "ATG3",
+                "count": 3
+              },
+              {
+                "value": "Autophagy-related gene 3",
+                "count": 3
+              },
+              {
+                "value": "CSP2",
+                "count": 3
+              },
+              {
+                "value": "CSP5",
+                "count": 3
+              },
+              {
+                "value": "CYP6BK13",
+                "count": 3
+              },
+              {
+                "value": "CYP6ER1",
+                "count": 3
+              },
+              {
+                "value": "CYP6HN1",
+                "count": 3
+              },
+              {
+                "value": "Cadherin 1",
+                "count": 3
+              },
+              {
+                "value": "Carboxylesterase",
+                "count": 3
+              },
+              {
+                "value": "Chitin synthase A",
+                "count": 3
+              },
+              {
+                "value": "CiHR3",
+                "count": 3
+              },
+              {
+                "value": "Cyp315a1",
+                "count": 3
+              },
+              {
+                "value": "Dnmt1",
+                "count": 3
+              },
+              {
+                "value": "ERR2",
+                "count": 3
+              },
+              {
+                "value": "Ecdysone receptor",
+                "count": 3
+              },
+              {
+                "value": "FTZ-F1",
+                "count": 3
+              },
+              {
+                "value": "HpVAA (V-ATPase-a)",
+                "count": 3
+              },
+              {
+                "value": "IAP",
+                "count": 3
+              },
+              {
+                "value": "Methoprene-tolerant (Met)",
+                "count": 3
+              },
+              {
+                "value": "Ran",
+                "count": 3
+              },
+              {
+                "value": "Rieske iron–sulfur protein",
+                "count": 3
+              },
+              {
+                "value": "Rieske iron–sulfur protein(Pxly-RISP)",
+                "count": 3
+              },
+              {
+                "value": "Short neuropeptide F",
+                "count": 3
+              },
+              {
+                "value": "Snakeskin",
+                "count": 3
+              },
+              {
+                "value": "TuCht10",
+                "count": 3
+              },
+              {
+                "value": "USP",
+                "count": 3
+              },
+              {
+                "value": "V-ATPase A",
+                "count": 3
+              },
+              {
+                "value": "V-ATPase C",
+                "count": 3
+              },
+              {
+                "value": "Vitellogenin",
+                "count": 3
+              },
+              {
+                "value": "actin",
+                "count": 3
+              },
+              {
+                "value": "brahma",
+                "count": 3
+              },
+              {
+                "value": "catalase",
+                "count": 3
+              },
+              {
+                "value": "chitin synthase A",
+                "count": 3
+              },
+              {
+                "value": "chitinase",
+                "count": 3
+              },
+              {
+                "value": "cyp303a1",
+                "count": 3
+              },
+              {
+                "value": "dre4",
+                "count": 3
+              },
+              {
+                "value": "dvssj1",
+                "count": 3
+              },
+              {
+                "value": "fused",
+                "count": 3
+              },
+              {
+                "value": "hsc70-3",
+                "count": 3
+              },
+              {
+                "value": "hsp",
+                "count": 3
+              },
+              {
+                "value": "juvenile hormone acid methyltransferase",
+                "count": 3
+              },
+              {
+                "value": "ncm",
+                "count": 3
+              },
+              {
+                "value": "rpn7",
+                "count": 3
+              },
+              {
+                "value": "rpt3",
+                "count": 3
+              },
+              {
+                "value": "srp54k",
+                "count": 3
+              },
+              {
+                "value": "tyrosine hydroxylase",
+                "count": 3
+              },
+              {
+                "value": "vATPaseB",
+                "count": 3
+              },
+              {
+                "value": "vATPaseE",
+                "count": 3
+              },
+              {
+                "value": "α-SNAP",
+                "count": 3
+              },
+              {
+                "value": "β-actin",
+                "count": 3
+              },
+              {
+                "value": "ABCG14",
+                "count": 2
+              },
+              {
+                "value": "ABCH1",
+                "count": 2
+              },
+              {
+                "value": "ACC",
+                "count": 2
+              },
+              {
+                "value": "ACT",
+                "count": 2
+              }
+            ],
+            "tool_path_warning": "field_pair_counts_may_fit_better",
+            "tool_path_hint": "use field_pair_counts for field association/co-occurrence"
+          },
+          "coverage": {
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          },
+          "lineage": {
+            "task_id": "task_1",
+            "tool_call_id": "intent_1",
+            "source_evidence_ids": []
+          },
+          "reason_code": "",
+          "elapsed_ms": 10.37
+        }
+      ],
+      "latency_ms": 32025.54
+    },
+    "no_tool": {
+      "answer": "I cannot access the RNAi benchmark database to retrieve specific target genes that co-occur with \"High knockdown efficiency.\" This question requires querying the database's records, which is outside my capabilities as a no-tool assistant.\n\nIn general terms, high knockdown efficiency in RNAi experiments is often associated with target genes that have high expression levels, favorable secondary structure accessibility, or optimal siRNA seed region complementarity, but I cannot provide a list of specific genes from the benchmark dataset without database access. Please consult the project's data or query tool directly for that information.",
+      "latency_ms": 3672
+    }
+  }
+}

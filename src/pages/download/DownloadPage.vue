@@ -11,7 +11,11 @@
         </div>
 
         <!-- Table Container -->
-        <q-card flat bordered class="q-mt-lg">
+        <q-banner v-if="!downloadsEnabled" rounded class="bg-grey-2 text-grey-9 q-mt-lg">
+          Downloads are disabled in production.
+        </q-banner>
+
+        <q-card v-else flat bordered class="q-mt-lg">
           <q-markup-table flat bordered class="custom-table" separator="horizontal">
             <thead>
               <tr class="bg-grey-2">
@@ -45,8 +49,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useQuasar } from 'quasar'
-import { downloadTableData } from 'src/api/api.js'
-import { measureAsync } from 'src/utils/perfTracker.js'
+import { downloadTableData, downloadsEnabled } from 'src/api/api.js'
 
 const $q = useQuasar()
 
@@ -58,7 +61,7 @@ const datasets = ref([
   { name: 'Others' }
 ])
 
-const downloadFile = async (datasetName, format) => {
+const downloadFile = (datasetName, format) => {
   // Map display name to backend table name
   const tableMap = {
     'SIGS': 'sigs',
@@ -72,13 +75,7 @@ const downloadFile = async (datasetName, format) => {
   if (!tableName) return
 
   try {
-    await measureAsync('download export', () => downloadTableData(tableName, format), {
-      metric: 'dataRequest',
-      route: '/download',
-      scope: 'download-page',
-      label: 'download export',
-      detail: `${datasetName} ${format} export requested`,
-    })
+    downloadTableData(tableName, format)
   } catch (err) {
     const errorText = err?.response?.data?.error || err?.message || 'Download failed'
     $q.notify({

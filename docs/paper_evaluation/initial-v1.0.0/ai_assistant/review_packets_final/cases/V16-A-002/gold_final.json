@@ -1,0 +1,44 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-A-002",
+  "category": "concept",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": "LC50（median lethal concentration，半数致死浓度）是在规定的暴露方式、观察时间和实验条件下，使受试群体约50%死亡的RNA或制剂浓度。它是死亡终点的浓度指标，不等同于基因敲低百分比；数值必须连同单位、物种/虫态、暴露途径、配方、持续时间和统计置信信息理解，不能脱离条件直接比较。",
+  "record_ids": [],
+  "count": null,
+  "ranking": [],
+  "concept_criteria": [
+    "Must define LC50 as the concentration associated with 50% mortality in a tested population.",
+    "Must tie LC50 to a specified observation time and experimental conditions.",
+    "Must distinguish a lethal-concentration endpoint from molecular knockdown efficiency.",
+    "Must note that units and exposure route/formulation affect interpretation.",
+    "Must avoid treating LC50 as an invariant property or directly comparable across incompatible assays."
+  ],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": false,
+    "count": false,
+    "ranking": false,
+    "concept": true,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "basis": "scientific_rubric",
+      "detail": "Standard toxicology definition: LC50 is conditional on concentration, exposure design, population, and observation interval; it is not a molecular knockdown measurement."
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Concept-only gold; no database records were queried for the answer."
+  ]
+}

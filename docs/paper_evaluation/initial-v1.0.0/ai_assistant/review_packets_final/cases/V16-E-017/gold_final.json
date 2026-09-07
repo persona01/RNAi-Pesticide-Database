@@ -1,0 +1,99 @@
+{
+  "schema_version": "assistant-review-gold-v1",
+  "case_id": "V16-E-017",
+  "category": "single_entity",
+  "review_boundary": "question_and_database_only_blinded_to_system_outputs",
+  "review_status": "completed_independent_gpt_review",
+  "review_model": "gpt-5",
+  "reviewed_at": "2026-07-16",
+  "exact_answer": {
+    "canonical_gene": "Pxwhite",
+    "matching_record_count": 2,
+    "effect_summary": "Both records report 80% relative-mRNA reduction after 300 ng/larva injection for 72 hours; each reports reduced Cry1Ac susceptibility at 1.0 and 2.0 μg/ml (LC50/LC90 context)."
+  },
+  "record_ids": [
+    "others:2343:RNAI_OTHERS_02343",
+    "others:4809:RNAI_OTHERS_04809"
+  ],
+  "count": 2,
+  "ranking": [],
+  "concept_criteria": [],
+  "refusal": {
+    "required": false,
+    "reason": null
+  },
+  "simple_subtask_gold": null,
+  "applicability": {
+    "exact_answer": true,
+    "retrieval": true,
+    "count": true,
+    "ranking": false,
+    "concept": false,
+    "refusal": false,
+    "simple_multitask": false
+  },
+  "evidence": [
+    {
+      "record_id": "others:2343:RNAI_OTHERS_02343",
+      "source_table": "others",
+      "row_id": "2343",
+      "ID": "RNAI_OTHERS_02343",
+      "Target Pest": "Plutella xylostella",
+      "Pest Taxonomy ID": "51655",
+      "Pest Order": "Lepidoptera",
+      "Pest Developmental Stage": "Larva/Nymph (3rd instar)",
+      "RNA Type": "dsRNA",
+      "RNA Length": "436 bp",
+      "Target Gene": "Pxwhite",
+      "Gene Function": "The Pxwhite gene encodes an ABC transporter protein involved in Cry1Ac resistance in Plutella xylostella, and its down-regulation reduces larval susceptibility to the toxin.",
+      "Experimental Environment": "Laboratory",
+      "Application Method": "Injection",
+      "Delivery Material": "Naked RNA",
+      "Feeding Material": "N/A",
+      "Dosage": "300 ng per larva",
+      "Duration": "72 hours",
+      "Knockdown Efficiency": "High",
+      "Relative mRNA Level": "reduced by 80%",
+      "Phenotype": "Lethality",
+      "RNAi Efficiency on Phenotype": "N/A",
+      "Phenotypic Result": "(1) Significantly reduced larval susceptibility to Cry1Ac toxin at LC50 (1 μg/ml) and LC90 (2 μg/ml) concentrations (corresponding to Fig. 5C)",
+      "Notes": "N/A",
+      "Reference": "Down-regulation of a novel ABC transporter gene (Pxwhite) is associated with Cry1Ac resistance in the diamondback moth, Plutella xylostella (L.)",
+      "DOI": "10.1016/j.ibmb.2015.01.009"
+    },
+    {
+      "record_id": "others:4809:RNAI_OTHERS_04809",
+      "source_table": "others",
+      "row_id": "4809",
+      "ID": "RNAI_OTHERS_04809",
+      "Target Pest": "Plutella xylostella",
+      "Pest Taxonomy ID": "51655",
+      "Pest Order": "Lepidoptera",
+      "Pest Developmental Stage": "Larva/Nymph (3rd instar)",
+      "RNA Type": "dsRNA",
+      "RNA Length": "436 bp",
+      "Target Gene": "Pxwhite",
+      "Gene Function": "Down-regulation of Pxwhite is associated with Cry1Ac resistance in Plutella xylostella and may function as a receptor for Bt toxin.",
+      "Experimental Environment": "Laboratory",
+      "Application Method": "Injection",
+      "Delivery Material": "Naked RNA",
+      "Feeding Material": "N/A",
+      "Dosage": "300 ng per larva",
+      "Duration": "72 hours",
+      "Knockdown Efficiency": "High",
+      "Relative mRNA Level": "reduced by 80%",
+      "Phenotype": "Resistance Change",
+      "RNAi Efficiency on Phenotype": "N/A",
+      "Phenotypic Result": "Silencing of Pxwhite significantly reduced larval susceptibility to Cry1Ac at 1.0 μg/ml and 2.0 μg/ml (corresponding to LC50 and LC90 for susceptible larvae) (Fig. 5C)",
+      "Notes": "N/A",
+      "Reference": "Down-regulation of a novel ABC transporter gene (Pxwhite) is associated with Cry1Ac resistance in the diamondback moth, Plutella xylostella (L.)",
+      "DOI": "10.1016/j.ibmb.2015.01.009"
+    }
+  ],
+  "uncertain_items": [],
+  "review_notes": [
+    "Matching policy: trimmed, case-insensitive exact equality on Target Gene = Pxwhite; no synonym or fuzzy expansion.",
+    "Denominator: all 7477 records in the five-table union; missing Target Gene values are nonmatches.",
+    "Record identity is the composite source_table:row_id:ID; ties/ranking are not applicable."
+  ]
+}

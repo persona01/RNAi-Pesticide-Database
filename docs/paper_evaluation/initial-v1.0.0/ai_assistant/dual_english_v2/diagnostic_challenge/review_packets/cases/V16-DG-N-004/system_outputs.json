@@ -1,0 +1,2078 @@
+{
+  "schema_version": "assistant-review-system-outputs-v2",
+  "visibility_boundary": "complete_saved_user_response_including_data_results",
+  "systems": {
+    "v16": {
+      "id": "V16-DG-N-004",
+      "run_key": "V16-DG-N-004",
+      "group": "diagnostic normalization",
+      "question": "Find target genes for pigweed caterpillar.",
+      "turns": null,
+      "ok": true,
+      "checks": {
+        "no_runner_exception": true,
+        "expected_terminal": true,
+        "forbidden_tools_absent": true,
+        "expected_route": true,
+        "common_forbidden_tools_absent": true
+      },
+      "actual_terminal": "answer",
+      "actual_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "executed_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "attempted_tools": [
+        "entity_value_search",
+        "top_values"
+      ],
+      "rejected_tools": [],
+      "compiler_rejections": [],
+      "gate_rejections": [],
+      "shape_guard_violations": [],
+      "limit_clamp_diagnostics": [],
+      "turn_results": [
+        {
+          "question": "Find target genes for pigweed caterpillar.",
+          "terminal": "answer",
+          "tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "executed_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "attempted_tools": [
+            "entity_value_search",
+            "top_values"
+          ],
+          "rejected_tools": [],
+          "compiler_rejections": [],
+          "gate_rejections": [],
+          "shape_guard_violations": [],
+          "limit_clamp_diagnostics": [],
+          "stage_timings": {
+            "wall_ms": 21804.23,
+            "route_ms": 0.07,
+            "planner_ms": 9198.16,
+            "gate_ms": 87.62,
+            "tool_ms": 361.32,
+            "judge_ms": 0.0,
+            "derive_ms": 0.01,
+            "composer_ms": 4351.13,
+            "total_ms": 19733.08,
+            "planner_input_chars": 830,
+            "judge_input_chars": 0,
+            "composer_input_chars": 4912,
+            "planner_input_est_tokens": 207,
+            "judge_input_est_tokens": 0,
+            "composer_input_est_tokens": 1228,
+            "catalog_input_chars": 5808,
+            "evidence_input_chars": 4552,
+            "session_input_chars": 274,
+            "llm_queue_wait_ms": 0.01,
+            "llm_provider_ms": 19263.809999999998,
+            "llm_input_chars": 22229,
+            "llm_output_chars": 3971
+          },
+          "terminal_payload": {
+            "contract_version": "2.0",
+            "request_id": "2be3647d-8ef6-4ab0-8966-f267f921e3f1",
+            "metadata": {
+              "pipeline": "evidence_v16",
+              "terminal": "answer",
+              "confidence": "high",
+              "limitations": [],
+              "tables": [
+                "sigs",
+                "higs",
+                "migs",
+                "vigs",
+                "others"
+              ],
+              "workflow": {
+                "request_id": "2be3647d-8ef6-4ab0-8966-f267f921e3f1",
+                "question": "Find target genes for pigweed caterpillar.",
+                "terminal": "answer",
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "question": "What are the target genes for pigweed caterpillar?",
+                    "goal": "Find target genes associated with the pest pigweed caterpillar.",
+                    "depends_on": []
+                  }
+                ],
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "pigweed caterpillar"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "top_values",
+                    "params": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-N-004:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "evidence": [
+                  {
+                    "id": "session:v16-V16-DG-N-004:e1",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "binding_evidence",
+                    "status": "ok",
+                    "tool": "entity_value_search",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [],
+                      "limit": 20,
+                      "field_concept": "target_pest",
+                      "query": "pigweed caterpillar"
+                    },
+                    "summary": "entity_value_search returned 4 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_pest",
+                      "query": "pigweed caterpillar",
+                      "candidates": [
+                        {
+                          "value": "Spodoptera exigua",
+                          "confidence": 1.0,
+                          "source": "entity_index",
+                          "matched_alias": "pigweed caterpillar",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Mythimna separata",
+                          "confidence": 0.5667,
+                          "source": "entity_index",
+                          "matched_alias": "ear-cutting caterpillar",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Achaea janata",
+                          "confidence": 0.5514,
+                          "source": "entity_index",
+                          "matched_alias": "Croton caterpillar",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        },
+                        {
+                          "value": "Cadra cautella",
+                          "confidence": 0.4722,
+                          "source": "entity_index",
+                          "matched_alias": "Ephestia cautella",
+                          "field_concept": "target_pest",
+                          "count": 0
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti1",
+                      "source_evidence_ids": []
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 343.12
+                  },
+                  {
+                    "id": "session:v16-V16-DG-N-004:e2",
+                    "round": 1,
+                    "kind": "content_evidence",
+                    "evidence_role": "answer_evidence",
+                    "status": "ok",
+                    "tool": "top_values",
+                    "source_params": {
+                      "table_group": "all_rnai_tables",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value": "Spodoptera exigua",
+                          "value_origin": "session:v16-V16-DG-N-004:e1",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          }
+                        }
+                      ],
+                      "limit": 20,
+                      "field_concept": "target_gene"
+                    },
+                    "summary": "top_values returned 20 evidence item(s).",
+                    "facts": {
+                      "field_concept": "target_gene",
+                      "ranked_items": [
+                        {
+                          "value": "EcR",
+                          "count": 6
+                        },
+                        {
+                          "value": "SeCHY2",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeTH",
+                          "count": 4
+                        },
+                        {
+                          "value": "SeRNase1+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase1/2/3/4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase2+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase3+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "SeRNase4+SeTH",
+                          "count": 3
+                        },
+                        {
+                          "value": "V-ATPase-A",
+                          "count": 3
+                        },
+                        {
+                          "value": "CHY2",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chi-h",
+                          "count": 2
+                        },
+                        {
+                          "value": "Chitin synthase A",
+                          "count": 2
+                        },
+                        {
+                          "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                          "count": 2
+                        },
+                        {
+                          "value": "Glutaredoxin 1",
+                          "count": 2
+                        },
+                        {
+                          "value": "Hsp70",
+                          "count": 2
+                        },
+                        {
+                          "value": "PGDS",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeCad1b",
+                          "count": 2
+                        },
+                        {
+                          "value": "SePGRP-LB",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase1",
+                          "count": 2
+                        },
+                        {
+                          "value": "SeRNase2",
+                          "count": 2
+                        }
+                      ]
+                    },
+                    "coverage": {
+                      "executed_tables": [
+                        "sigs",
+                        "higs",
+                        "migs",
+                        "vigs",
+                        "others"
+                      ]
+                    },
+                    "lineage": {
+                      "task_id": "t1",
+                      "tool_call_id": "ti2",
+                      "source_evidence_ids": [
+                        "session:v16-V16-DG-N-004:e1"
+                      ]
+                    },
+                    "reason_code": "",
+                    "elapsed_ms": 18.09
+                  }
+                ],
+                "judge": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-N-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "answer": {
+                  "answer": "Based on the accepted evidence, target genes for pigweed caterpillar (likely Spodoptera exigua) include: EcR (6 occurrences), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), CHY2 (2), Chi-h (2), Chitin synthase A (2), EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4) (2), Glutaredoxin 1 (2), Hsp70 (2), PGDS (2), SeCad1b (2), SePGRP-LB (2), SeRNase1 (2), and SeRNase2 (2).",
+                  "claims": [
+                    {
+                      "claim": "EcR is the most frequently cited target gene for pigweed caterpillar with 6 occurrences.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-004:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Other target genes include SeCHY2, SeTH, multiple SeRNase combinations, V-ATPase-A, and various others with lower frequencies.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-004:e2"
+                      ]
+                    }
+                  ],
+                  "limitations": [],
+                  "confidence": "high",
+                  "needs_clarification": false,
+                  "clarification_question": "",
+                  "clarification_options": [],
+                  "followup_questions": [
+                    "What target genes have been reported for other pigweed pests like Spodoptera frugiperda or Helicoverpa zea?"
+                  ],
+                  "used_evidence_ids": [
+                    "session:v16-V16-DG-N-004:e2"
+                  ]
+                },
+                "bundle": null,
+                "rounds": [
+                  {
+                    "round": 1,
+                    "planner_raw": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What are the target genes for pigweed caterpillar?",
+                          "goal": "Find target genes associated with the pest pigweed caterpillar."
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "pigweed caterpillar"
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false
+                      }
+                    },
+                    "planner_output": {
+                      "tasks": [
+                        {
+                          "id": "t1",
+                          "question": "What are the target genes for pigweed caterpillar?",
+                          "goal": "Find target genes associated with the pest pigweed caterpillar.",
+                          "depends_on": []
+                        }
+                      ],
+                      "tool_intents": [
+                        {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "argument_intent": {
+                            "field_concept": "target_pest",
+                            "query": "pigweed caterpillar"
+                          }
+                        },
+                        {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "argument_intent": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from": {
+                                  "tool_intent_id": "ti1",
+                                  "output": "canonical_value"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "clarification": {
+                        "needed": false,
+                        "question": "",
+                        "reason_code": "",
+                        "options": []
+                      }
+                    },
+                    "explain_detection": {
+                      "requested": false,
+                      "marks": [],
+                      "reason_codes": []
+                    },
+                    "explanation_frame": null,
+                    "tool_intents": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "argument_intent": {
+                          "field_concept": "target_pest",
+                          "query": "pigweed caterpillar"
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "top_values",
+                        "argument_intent": {
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from": {
+                                "tool_intent_id": "ti1",
+                                "output": "canonical_value"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiled_tool_calls": [
+                      {
+                        "id": "ti1",
+                        "task_id": "t1",
+                        "tool": "entity_value_search",
+                        "params": {
+                          "field_concept": "target_pest",
+                          "query": "pigweed caterpillar"
+                        }
+                      },
+                      {
+                        "id": "ti2",
+                        "task_id": "t1",
+                        "tool": "top_values",
+                        "params": {
+                          "field_concept": "target_gene",
+                          "scope": [
+                            {
+                              "field_concept": "target_pest",
+                              "operator": "eq",
+                              "value_from_evidence": {
+                                "evidence_id": "session:v16-V16-DG-N-004:e1",
+                                "path": "candidates.0.value",
+                                "limit": 10
+                              },
+                              "value_origin": "session:v16-V16-DG-N-004:e1"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "compiler_results": [
+                      {
+                        "tool_intent_id": "ti1",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "field_concept": "target_pest",
+                            "query": "pigweed caterpillar"
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      },
+                      {
+                        "tool_intent_id": "ti2",
+                        "allowed": true,
+                        "tool_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "params": {
+                            "field_concept": "target_gene",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-N-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                },
+                                "value_origin": "session:v16-V16-DG-N-004:e1"
+                              }
+                            ]
+                          }
+                        },
+                        "reason_code": "",
+                        "offending_path": "",
+                        "diagnostics": {}
+                      }
+                    ],
+                    "gate_results": [
+                      {
+                        "tool_call_id": "ti1",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti1",
+                          "task_id": "t1",
+                          "tool": "entity_value_search",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [],
+                            "limit": 20,
+                            "field_concept": "target_pest",
+                            "query": "pigweed caterpillar"
+                          }
+                        }
+                      },
+                      {
+                        "tool_call_id": "ti2",
+                        "allowed": true,
+                        "reason_code": null,
+                        "offending_path": "",
+                        "normalized_call": {
+                          "id": "ti2",
+                          "task_id": "t1",
+                          "tool": "top_values",
+                          "params": {
+                            "table_group": "all_rnai_tables",
+                            "scope": [
+                              {
+                                "field_concept": "target_pest",
+                                "operator": "eq",
+                                "value": null,
+                                "value_origin": "session:v16-V16-DG-N-004:e1",
+                                "value_from_evidence": {
+                                  "evidence_id": "session:v16-V16-DG-N-004:e1",
+                                  "path": "candidates.0.value",
+                                  "limit": 10
+                                }
+                              }
+                            ],
+                            "limit": 20,
+                            "field_concept": "target_gene"
+                          }
+                        }
+                      }
+                    ],
+                    "evidence_ids": [
+                      "session:v16-V16-DG-N-004:e1",
+                      "session:v16-V16-DG-N-004:e2"
+                    ],
+                    "judge_raw": {
+                      "synthetic": true,
+                      "coverage_enabled": false
+                    },
+                    "judge_output": {
+                      "tasks": [
+                        {
+                          "task_id": "t1",
+                          "enough": true,
+                          "accepted_evidence_ids": [
+                            "session:v16-V16-DG-N-004:e2"
+                          ],
+                          "rejected_evidence": [],
+                          "missing_question_parts": []
+                        }
+                      ],
+                      "uncovered_question_parts": []
+                    },
+                    "planner_ms": 9198.16,
+                    "tool_ms": 361.32,
+                    "judge_ms": 0.0,
+                    "planner_input_chars": 830,
+                    "judge_input_chars": 0,
+                    "deferred_intents_count": 0,
+                    "db_tool_soft_limit_warnings": [],
+                    "tool_path_warnings": []
+                  }
+                ],
+                "timings": {
+                  "route_ms": 0.07,
+                  "planner_ms": 9198.16,
+                  "gate_ms": 87.62,
+                  "tool_ms": 361.32,
+                  "judge_ms": 0.0,
+                  "derive_ms": 0.01,
+                  "composer_ms": 4351.13,
+                  "total_ms": 19733.08,
+                  "planner_input_chars": 830,
+                  "judge_input_chars": 0,
+                  "composer_input_chars": 4912,
+                  "planner_input_est_tokens": 207,
+                  "judge_input_est_tokens": 0,
+                  "composer_input_est_tokens": 1228,
+                  "catalog_input_chars": 5808,
+                  "evidence_input_chars": 4552,
+                  "session_input_chars": 274,
+                  "llm_queue_wait_ms": 0.01,
+                  "llm_provider_ms": 19263.809999999998,
+                  "llm_input_chars": 22229,
+                  "llm_output_chars": 3971
+                },
+                "stop_reason": "answer_evidence_ready",
+                "session_state": {
+                  "session_id": "session:v16-V16-DG-N-004",
+                  "next_evidence_number": 3,
+                  "last_question": "Find target genes for pigweed caterpillar.",
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the target genes for pigweed caterpillar?",
+                      "goal": "Find target genes associated with the pest pigweed caterpillar.",
+                      "depends_on": []
+                    }
+                  ],
+                  "accepted_evidence_summaries": [
+                    {
+                      "id": "session:v16-V16-DG-N-004:e2",
+                      "round": 1,
+                      "kind": "content_evidence",
+                      "evidence_role": "answer_evidence",
+                      "status": "ok",
+                      "tool": "top_values",
+                      "source_params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": "Spodoptera exigua",
+                            "value_origin": "session:v16-V16-DG-N-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concept": "target_gene"
+                      },
+                      "summary": "top_values returned 20 evidence item(s).",
+                      "facts": {
+                        "field_concept": "target_gene",
+                        "ranked_items": [
+                          {
+                            "value": "EcR",
+                            "count": 6
+                          },
+                          {
+                            "value": "SeCHY2",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeTH",
+                            "count": 4
+                          },
+                          {
+                            "value": "SeRNase1+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase1/2/3/4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase2+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase3+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "SeRNase4+SeTH",
+                            "count": 3
+                          },
+                          {
+                            "value": "V-ATPase-A",
+                            "count": 3
+                          },
+                          {
+                            "value": "CHY2",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chi-h",
+                            "count": 2
+                          },
+                          {
+                            "value": "Chitin synthase A",
+                            "count": 2
+                          },
+                          {
+                            "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                            "count": 2
+                          },
+                          {
+                            "value": "Glutaredoxin 1",
+                            "count": 2
+                          },
+                          {
+                            "value": "Hsp70",
+                            "count": 2
+                          },
+                          {
+                            "value": "PGDS",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeCad1b",
+                            "count": 2
+                          },
+                          {
+                            "value": "SePGRP-LB",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase1",
+                            "count": 2
+                          },
+                          {
+                            "value": "SeRNase2",
+                            "count": 2
+                          }
+                        ]
+                      },
+                      "coverage": {
+                        "executed_tables": [
+                          "sigs",
+                          "higs",
+                          "migs",
+                          "vigs",
+                          "others"
+                        ]
+                      },
+                      "lineage": {
+                        "task_id": "t1",
+                        "tool_call_id": "ti2",
+                        "source_evidence_ids": [
+                          "session:v16-V16-DG-N-004:e1"
+                        ]
+                      },
+                      "reason_code": "",
+                      "elapsed_ms": 18.09
+                    }
+                  ],
+                  "answer_claims": [
+                    {
+                      "claim": "EcR is the most frequently cited target gene for pigweed caterpillar with 6 occurrences.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-004:e2"
+                      ]
+                    },
+                    {
+                      "claim": "Other target genes include SeCHY2, SeTH, multiple SeRNase combinations, V-ATPase-A, and various others with lower frequencies.",
+                      "evidence_ids": [
+                        "session:v16-V16-DG-N-004:e2"
+                      ]
+                    }
+                  ],
+                  "canonical_values": [],
+                  "ranked_values": [
+                    "EcR",
+                    "SeCHY2",
+                    "SeTH",
+                    "SeRNase1+SeTH",
+                    "SeRNase1/2/3/4+SeTH",
+                    "SeRNase2+SeTH",
+                    "SeRNase3+SeTH",
+                    "SeRNase4+SeTH",
+                    "V-ATPase-A",
+                    "CHY2",
+                    "Chi-h",
+                    "Chitin synthase A",
+                    "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                    "Glutaredoxin 1",
+                    "Hsp70",
+                    "PGDS",
+                    "SeCad1b",
+                    "SePGRP-LB",
+                    "SeRNase1",
+                    "SeRNase2"
+                  ],
+                  "reference_context": [
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCHY2",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase3+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase4+SeTH",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "V-ATPase-A",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "CHY2",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chi-h",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Chitin synthase A",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Glutaredoxin 1",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "Hsp70",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "PGDS",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeCad1b",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SePGRP-LB",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase1",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    },
+                    {
+                      "semantic_output": "ranked_value",
+                      "value": "SeRNase2",
+                      "evidence_id": "session:v16-V16-DG-N-004:e2",
+                      "task_id": "t1"
+                    }
+                  ],
+                  "pending_clarification": {},
+                  "pending_correction": {},
+                  "pending_followups": [
+                    {
+                      "id": "fq1",
+                      "question": "What target genes have been reported for other pigweed pests like Spodoptera frugiperda or Helicoverpa zea?"
+                    }
+                  ]
+                },
+                "failure": null,
+                "correction": {
+                  "needed": false,
+                  "message": "",
+                  "corrected_questions": [],
+                  "issues": [],
+                  "retryable": true
+                }
+              },
+              "route": {
+                "route": "evidence",
+                "answer_parts": [],
+                "evidence_parts": [
+                  "Find target genes for pigweed caterpillar."
+                ],
+                "reason": "high_confidence_database_evidence_action",
+                "confidence": "high"
+              },
+              "route_resolution": null
+            },
+            "kind": "answer",
+            "content": "Based on the accepted evidence, target genes for pigweed caterpillar (likely Spodoptera exigua) include: EcR (6 occurrences), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), CHY2 (2), Chi-h (2), Chitin synthase A (2), EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4) (2), Glutaredoxin 1 (2), Hsp70 (2), PGDS (2), SeCad1b (2), SePGRP-LB (2), SeRNase1 (2), and SeRNase2 (2).",
+            "markdown": "Based on the accepted evidence, target genes for pigweed caterpillar (likely Spodoptera exigua) include: EcR (6 occurrences), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), CHY2 (2), Chi-h (2), Chitin synthase A (2), EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4) (2), Glutaredoxin 1 (2), Hsp70 (2), PGDS (2), SeCad1b (2), SePGRP-LB (2), SeRNase1 (2), and SeRNase2 (2).",
+            "followup_questions": [
+              "What target genes have been reported for other pigweed pests like Spodoptera frugiperda or Helicoverpa zea?"
+            ],
+            "sources": [
+              {
+                "evidence_id": "session:v16-V16-DG-N-004:e2",
+                "type": "database",
+                "executed_tables": [
+                  "sigs",
+                  "higs",
+                  "migs",
+                  "vigs",
+                  "others"
+                ]
+              }
+            ],
+            "data_results": [],
+            "searchable_focus": [
+              {
+                "label": "Target Pest - Spodoptera exigua",
+                "value": "Spodoptera exigua",
+                "column": "Target Pest",
+                "operator": "eq",
+                "source": "v16_answer_evidence_scope"
+              }
+            ]
+          }
+        }
+      ],
+      "stage_timings": {
+        "wall_ms": 21804.29,
+        "route_ms": 0.07,
+        "planner_ms": 9198.16,
+        "gate_ms": 87.62,
+        "tool_ms": 361.32,
+        "judge_ms": 0.0,
+        "derive_ms": 0.01,
+        "composer_ms": 4351.13,
+        "total_ms": 19733.08,
+        "planner_input_chars": 830,
+        "judge_input_chars": 0,
+        "composer_input_chars": 4912,
+        "planner_input_est_tokens": 207,
+        "judge_input_est_tokens": 0,
+        "composer_input_est_tokens": 1228,
+        "catalog_input_chars": 5808,
+        "evidence_input_chars": 4552,
+        "session_input_chars": 274,
+        "llm_queue_wait_ms": 0.01,
+        "llm_provider_ms": 19263.809999999998,
+        "llm_input_chars": 22229,
+        "llm_output_chars": 3971
+      },
+      "event_count": 29,
+      "terminal_payload": {
+        "contract_version": "2.0",
+        "request_id": "2be3647d-8ef6-4ab0-8966-f267f921e3f1",
+        "metadata": {
+          "pipeline": "evidence_v16",
+          "terminal": "answer",
+          "confidence": "high",
+          "limitations": [],
+          "tables": [
+            "sigs",
+            "higs",
+            "migs",
+            "vigs",
+            "others"
+          ],
+          "workflow": {
+            "request_id": "2be3647d-8ef6-4ab0-8966-f267f921e3f1",
+            "question": "Find target genes for pigweed caterpillar.",
+            "terminal": "answer",
+            "tasks": [
+              {
+                "id": "t1",
+                "question": "What are the target genes for pigweed caterpillar?",
+                "goal": "Find target genes associated with the pest pigweed caterpillar.",
+                "depends_on": []
+              }
+            ],
+            "explain_detection": {
+              "requested": false,
+              "marks": [],
+              "reason_codes": []
+            },
+            "explanation_frame": null,
+            "compiled_tool_calls": [
+              {
+                "id": "ti1",
+                "task_id": "t1",
+                "tool": "entity_value_search",
+                "params": {
+                  "field_concept": "target_pest",
+                  "query": "pigweed caterpillar"
+                }
+              },
+              {
+                "id": "ti2",
+                "task_id": "t1",
+                "tool": "top_values",
+                "params": {
+                  "field_concept": "target_gene",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-N-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      },
+                      "value_origin": "session:v16-V16-DG-N-004:e1"
+                    }
+                  ]
+                }
+              }
+            ],
+            "evidence": [
+              {
+                "id": "session:v16-V16-DG-N-004:e1",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "binding_evidence",
+                "status": "ok",
+                "tool": "entity_value_search",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [],
+                  "limit": 20,
+                  "field_concept": "target_pest",
+                  "query": "pigweed caterpillar"
+                },
+                "summary": "entity_value_search returned 4 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_pest",
+                  "query": "pigweed caterpillar",
+                  "candidates": [
+                    {
+                      "value": "Spodoptera exigua",
+                      "confidence": 1.0,
+                      "source": "entity_index",
+                      "matched_alias": "pigweed caterpillar",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Mythimna separata",
+                      "confidence": 0.5667,
+                      "source": "entity_index",
+                      "matched_alias": "ear-cutting caterpillar",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Achaea janata",
+                      "confidence": 0.5514,
+                      "source": "entity_index",
+                      "matched_alias": "Croton caterpillar",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    },
+                    {
+                      "value": "Cadra cautella",
+                      "confidence": 0.4722,
+                      "source": "entity_index",
+                      "matched_alias": "Ephestia cautella",
+                      "field_concept": "target_pest",
+                      "count": 0
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti1",
+                  "source_evidence_ids": []
+                },
+                "reason_code": "",
+                "elapsed_ms": 343.12
+              },
+              {
+                "id": "session:v16-V16-DG-N-004:e2",
+                "round": 1,
+                "kind": "content_evidence",
+                "evidence_role": "answer_evidence",
+                "status": "ok",
+                "tool": "top_values",
+                "source_params": {
+                  "table_group": "all_rnai_tables",
+                  "scope": [
+                    {
+                      "field_concept": "target_pest",
+                      "operator": "eq",
+                      "value": "Spodoptera exigua",
+                      "value_origin": "session:v16-V16-DG-N-004:e1",
+                      "value_from_evidence": {
+                        "evidence_id": "session:v16-V16-DG-N-004:e1",
+                        "path": "candidates.0.value",
+                        "limit": 10
+                      }
+                    }
+                  ],
+                  "limit": 20,
+                  "field_concept": "target_gene"
+                },
+                "summary": "top_values returned 20 evidence item(s).",
+                "facts": {
+                  "field_concept": "target_gene",
+                  "ranked_items": [
+                    {
+                      "value": "EcR",
+                      "count": 6
+                    },
+                    {
+                      "value": "SeCHY2",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeTH",
+                      "count": 4
+                    },
+                    {
+                      "value": "SeRNase1+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase1/2/3/4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase2+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase3+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "SeRNase4+SeTH",
+                      "count": 3
+                    },
+                    {
+                      "value": "V-ATPase-A",
+                      "count": 3
+                    },
+                    {
+                      "value": "CHY2",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chi-h",
+                      "count": 2
+                    },
+                    {
+                      "value": "Chitin synthase A",
+                      "count": 2
+                    },
+                    {
+                      "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                      "count": 2
+                    },
+                    {
+                      "value": "Glutaredoxin 1",
+                      "count": 2
+                    },
+                    {
+                      "value": "Hsp70",
+                      "count": 2
+                    },
+                    {
+                      "value": "PGDS",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeCad1b",
+                      "count": 2
+                    },
+                    {
+                      "value": "SePGRP-LB",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase1",
+                      "count": 2
+                    },
+                    {
+                      "value": "SeRNase2",
+                      "count": 2
+                    }
+                  ]
+                },
+                "coverage": {
+                  "executed_tables": [
+                    "sigs",
+                    "higs",
+                    "migs",
+                    "vigs",
+                    "others"
+                  ]
+                },
+                "lineage": {
+                  "task_id": "t1",
+                  "tool_call_id": "ti2",
+                  "source_evidence_ids": [
+                    "session:v16-V16-DG-N-004:e1"
+                  ]
+                },
+                "reason_code": "",
+                "elapsed_ms": 18.09
+              }
+            ],
+            "judge": {
+              "tasks": [
+                {
+                  "task_id": "t1",
+                  "enough": true,
+                  "accepted_evidence_ids": [
+                    "session:v16-V16-DG-N-004:e2"
+                  ],
+                  "rejected_evidence": [],
+                  "missing_question_parts": []
+                }
+              ],
+              "uncovered_question_parts": []
+            },
+            "answer": {
+              "answer": "Based on the accepted evidence, target genes for pigweed caterpillar (likely Spodoptera exigua) include: EcR (6 occurrences), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), CHY2 (2), Chi-h (2), Chitin synthase A (2), EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4) (2), Glutaredoxin 1 (2), Hsp70 (2), PGDS (2), SeCad1b (2), SePGRP-LB (2), SeRNase1 (2), and SeRNase2 (2).",
+              "claims": [
+                {
+                  "claim": "EcR is the most frequently cited target gene for pigweed caterpillar with 6 occurrences.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-004:e2"
+                  ]
+                },
+                {
+                  "claim": "Other target genes include SeCHY2, SeTH, multiple SeRNase combinations, V-ATPase-A, and various others with lower frequencies.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-004:e2"
+                  ]
+                }
+              ],
+              "limitations": [],
+              "confidence": "high",
+              "needs_clarification": false,
+              "clarification_question": "",
+              "clarification_options": [],
+              "followup_questions": [
+                "What target genes have been reported for other pigweed pests like Spodoptera frugiperda or Helicoverpa zea?"
+              ],
+              "used_evidence_ids": [
+                "session:v16-V16-DG-N-004:e2"
+              ]
+            },
+            "bundle": null,
+            "rounds": [
+              {
+                "round": 1,
+                "planner_raw": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the target genes for pigweed caterpillar?",
+                      "goal": "Find target genes associated with the pest pigweed caterpillar."
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "pigweed caterpillar"
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false
+                  }
+                },
+                "planner_output": {
+                  "tasks": [
+                    {
+                      "id": "t1",
+                      "question": "What are the target genes for pigweed caterpillar?",
+                      "goal": "Find target genes associated with the pest pigweed caterpillar.",
+                      "depends_on": []
+                    }
+                  ],
+                  "tool_intents": [
+                    {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "argument_intent": {
+                        "field_concept": "target_pest",
+                        "query": "pigweed caterpillar"
+                      }
+                    },
+                    {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "argument_intent": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from": {
+                              "tool_intent_id": "ti1",
+                              "output": "canonical_value"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "clarification": {
+                    "needed": false,
+                    "question": "",
+                    "reason_code": "",
+                    "options": []
+                  }
+                },
+                "explain_detection": {
+                  "requested": false,
+                  "marks": [],
+                  "reason_codes": []
+                },
+                "explanation_frame": null,
+                "tool_intents": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "argument_intent": {
+                      "field_concept": "target_pest",
+                      "query": "pigweed caterpillar"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "top_values",
+                    "argument_intent": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from": {
+                            "tool_intent_id": "ti1",
+                            "output": "canonical_value"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiled_tool_calls": [
+                  {
+                    "id": "ti1",
+                    "task_id": "t1",
+                    "tool": "entity_value_search",
+                    "params": {
+                      "field_concept": "target_pest",
+                      "query": "pigweed caterpillar"
+                    }
+                  },
+                  {
+                    "id": "ti2",
+                    "task_id": "t1",
+                    "tool": "top_values",
+                    "params": {
+                      "field_concept": "target_gene",
+                      "scope": [
+                        {
+                          "field_concept": "target_pest",
+                          "operator": "eq",
+                          "value_from_evidence": {
+                            "evidence_id": "session:v16-V16-DG-N-004:e1",
+                            "path": "candidates.0.value",
+                            "limit": 10
+                          },
+                          "value_origin": "session:v16-V16-DG-N-004:e1"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "compiler_results": [
+                  {
+                    "tool_intent_id": "ti1",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "field_concept": "target_pest",
+                        "query": "pigweed caterpillar"
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  },
+                  {
+                    "tool_intent_id": "ti2",
+                    "allowed": true,
+                    "tool_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "params": {
+                        "field_concept": "target_gene",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            },
+                            "value_origin": "session:v16-V16-DG-N-004:e1"
+                          }
+                        ]
+                      }
+                    },
+                    "reason_code": "",
+                    "offending_path": "",
+                    "diagnostics": {}
+                  }
+                ],
+                "gate_results": [
+                  {
+                    "tool_call_id": "ti1",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti1",
+                      "task_id": "t1",
+                      "tool": "entity_value_search",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [],
+                        "limit": 20,
+                        "field_concept": "target_pest",
+                        "query": "pigweed caterpillar"
+                      }
+                    }
+                  },
+                  {
+                    "tool_call_id": "ti2",
+                    "allowed": true,
+                    "reason_code": null,
+                    "offending_path": "",
+                    "normalized_call": {
+                      "id": "ti2",
+                      "task_id": "t1",
+                      "tool": "top_values",
+                      "params": {
+                        "table_group": "all_rnai_tables",
+                        "scope": [
+                          {
+                            "field_concept": "target_pest",
+                            "operator": "eq",
+                            "value": null,
+                            "value_origin": "session:v16-V16-DG-N-004:e1",
+                            "value_from_evidence": {
+                              "evidence_id": "session:v16-V16-DG-N-004:e1",
+                              "path": "candidates.0.value",
+                              "limit": 10
+                            }
+                          }
+                        ],
+                        "limit": 20,
+                        "field_concept": "target_gene"
+                      }
+                    }
+                  }
+                ],
+                "evidence_ids": [
+                  "session:v16-V16-DG-N-004:e1",
+                  "session:v16-V16-DG-N-004:e2"
+                ],
+                "judge_raw": {
+                  "synthetic": true,
+                  "coverage_enabled": false
+                },
+                "judge_output": {
+                  "tasks": [
+                    {
+                      "task_id": "t1",
+                      "enough": true,
+                      "accepted_evidence_ids": [
+                        "session:v16-V16-DG-N-004:e2"
+                      ],
+                      "rejected_evidence": [],
+                      "missing_question_parts": []
+                    }
+                  ],
+                  "uncovered_question_parts": []
+                },
+                "planner_ms": 9198.16,
+                "tool_ms": 361.32,
+                "judge_ms": 0.0,
+                "planner_input_chars": 830,
+                "judge_input_chars": 0,
+                "deferred_intents_count": 0,
+                "db_tool_soft_limit_warnings": [],
+                "tool_path_warnings": []
+              }
+            ],
+            "timings": {
+              "route_ms": 0.07,
+              "planner_ms": 9198.16,
+              "gate_ms": 87.62,
+              "tool_ms": 361.32,
+              "judge_ms": 0.0,
+              "derive_ms": 0.01,
+              "composer_ms": 4351.13,
+              "total_ms": 19733.08,
+              "planner_input_chars": 830,
+              "judge_input_chars": 0,
+              "composer_input_chars": 4912,
+              "planner_input_est_tokens": 207,
+              "judge_input_est_tokens": 0,
+              "composer_input_est_tokens": 1228,
+              "catalog_input_chars": 5808,
+              "evidence_input_chars": 4552,
+              "session_input_chars": 274,
+              "llm_queue_wait_ms": 0.01,
+              "llm_provider_ms": 19263.809999999998,
+              "llm_input_chars": 22229,
+              "llm_output_chars": 3971
+            },
+            "stop_reason": "answer_evidence_ready",
+            "session_state": {
+              "session_id": "session:v16-V16-DG-N-004",
+              "next_evidence_number": 3,
+              "last_question": "Find target genes for pigweed caterpillar.",
+              "tasks": [
+                {
+                  "id": "t1",
+                  "question": "What are the target genes for pigweed caterpillar?",
+                  "goal": "Find target genes associated with the pest pigweed caterpillar.",
+                  "depends_on": []
+                }
+              ],
+              "accepted_evidence_summaries": [
+                {
+                  "id": "session:v16-V16-DG-N-004:e2",
+                  "round": 1,
+                  "kind": "content_evidence",
+                  "evidence_role": "answer_evidence",
+                  "status": "ok",
+                  "tool": "top_values",
+                  "source_params": {
+                    "table_group": "all_rnai_tables",
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value": "Spodoptera exigua",
+                        "value_origin": "session:v16-V16-DG-N-004:e1",
+                        "value_from_evidence": {
+                          "evidence_id": "session:v16-V16-DG-N-004:e1",
+                          "path": "candidates.0.value",
+                          "limit": 10
+                        }
+                      }
+                    ],
+                    "limit": 20,
+                    "field_concept": "target_gene"
+                  },
+                  "summary": "top_values returned 20 evidence item(s).",
+                  "facts": {
+                    "field_concept": "target_gene",
+                    "ranked_items": [
+                      {
+                        "value": "EcR",
+                        "count": 6
+                      },
+                      {
+                        "value": "SeCHY2",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeTH",
+                        "count": 4
+                      },
+                      {
+                        "value": "SeRNase1+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase1/2/3/4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase2+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase3+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "SeRNase4+SeTH",
+                        "count": 3
+                      },
+                      {
+                        "value": "V-ATPase-A",
+                        "count": 3
+                      },
+                      {
+                        "value": "CHY2",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chi-h",
+                        "count": 2
+                      },
+                      {
+                        "value": "Chitin synthase A",
+                        "count": 2
+                      },
+                      {
+                        "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                        "count": 2
+                      },
+                      {
+                        "value": "Glutaredoxin 1",
+                        "count": 2
+                      },
+                      {
+                        "value": "Hsp70",
+                        "count": 2
+                      },
+                      {
+                        "value": "PGDS",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeCad1b",
+                        "count": 2
+                      },
+                      {
+                        "value": "SePGRP-LB",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase1",
+                        "count": 2
+                      },
+                      {
+                        "value": "SeRNase2",
+                        "count": 2
+                      }
+                    ]
+                  },
+                  "coverage": {
+                    "executed_tables": [
+                      "sigs",
+                      "higs",
+                      "migs",
+                      "vigs",
+                      "others"
+                    ]
+                  },
+                  "lineage": {
+                    "task_id": "t1",
+                    "tool_call_id": "ti2",
+                    "source_evidence_ids": [
+                      "session:v16-V16-DG-N-004:e1"
+                    ]
+                  },
+                  "reason_code": "",
+                  "elapsed_ms": 18.09
+                }
+              ],
+              "answer_claims": [
+                {
+                  "claim": "EcR is the most frequently cited target gene for pigweed caterpillar with 6 occurrences.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-004:e2"
+                  ]
+                },
+                {
+                  "claim": "Other target genes include SeCHY2, SeTH, multiple SeRNase combinations, V-ATPase-A, and various others with lower frequencies.",
+                  "evidence_ids": [
+                    "session:v16-V16-DG-N-004:e2"
+                  ]
+                }
+              ],
+              "canonical_values": [],
+              "ranked_values": [
+                "EcR",
+                "SeCHY2",
+                "SeTH",
+                "SeRNase1+SeTH",
+                "SeRNase1/2/3/4+SeTH",
+                "SeRNase2+SeTH",
+                "SeRNase3+SeTH",
+                "SeRNase4+SeTH",
+                "V-ATPase-A",
+                "CHY2",
+                "Chi-h",
+                "Chitin synthase A",
+                "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                "Glutaredoxin 1",
+                "Hsp70",
+                "PGDS",
+                "SeCad1b",
+                "SePGRP-LB",
+                "SeRNase1",
+                "SeRNase2"
+              ],
+              "reference_context": [
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCHY2",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1/2/3/4+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase3+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase4+SeTH",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "V-ATPase-A",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "CHY2",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chi-h",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Chitin synthase A",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4)",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Glutaredoxin 1",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "Hsp70",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "PGDS",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeCad1b",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SePGRP-LB",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase1",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                },
+                {
+                  "semantic_output": "ranked_value",
+                  "value": "SeRNase2",
+                  "evidence_id": "session:v16-V16-DG-N-004:e2",
+                  "task_id": "t1"
+                }
+              ],
+              "pending_clarification": {},
+              "pending_correction": {},
+              "pending_followups": [
+                {
+                  "id": "fq1",
+                  "question": "What target genes have been reported for other pigweed pests like Spodoptera frugiperda or Helicoverpa zea?"
+                }
+              ]
+            },
+            "failure": null,
+            "correction": {
+              "needed": false,
+              "message": "",
+              "corrected_questions": [],
+              "issues": [],
+              "retryable": true
+            }
+          },
+          "route": {
+            "route": "evidence",
+            "answer_parts": [],
+            "evidence_parts": [
+              "Find target genes for pigweed caterpillar."
+            ],
+            "reason": "high_confidence_database_evidence_action",
+            "confidence": "high"
+          },
+          "route_resolution": null
+        },
+        "kind": "answer",
+        "content": "Based on the accepted evidence, target genes for pigweed caterpillar (likely Spodoptera exigua) include: EcR (6 occurrences), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), CHY2 (2), Chi-h (2), Chitin synthase A (2), EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4) (2), Glutaredoxin 1 (2), Hsp70 (2), PGDS (2), SeCad1b (2), SePGRP-LB (2), SeRNase1 (2), and SeRNase2 (2).",
+        "markdown": "Based on the accepted evidence, target genes for pigweed caterpillar (likely Spodoptera exigua) include: EcR (6 occurrences), SeCHY2 (4), SeTH (4), SeRNase1+SeTH (3), SeRNase1/2/3/4+SeTH (3), SeRNase2+SeTH (3), SeRNase3+SeTH (3), SeRNase4+SeTH (3), V-ATPase-A (3), CHY2 (2), Chi-h (2), Chitin synthase A (2), EcR and other genes (e.g., chi10, ech, BrD, U-sco, Sp-2, Srap, prot4, 74EF, obst-E1, obst-E2, obst-E3, obst-E4) (2), Glutaredoxin 1 (2), Hsp70 (2), PGDS (2), SeCad1b (2), SePGRP-LB (2), SeRNase1 (2), and SeRNase2 (2).",
+        "followup_questions": [
+          "What target genes have been reported for other pigweed pests like Spodoptera frugiperda or Helicoverpa zea?"
+        ],
+        "sources": [
+          {
+            "evidence_id": "session:v16-V16-DG-N-004:e2",
+            "type": "database",
+            "executed_tables": [
+              "sigs",
+              "higs",
+              "migs",
+              "vigs",
+              "others"
+            ]
+          }
+        ],
+        "data_results": [],
+        "searchable_focus": [
+          {
+            "label": "Target Pest - Spodoptera exigua",
+            "value": "Spodoptera exigua",
+            "column": "Target Pest",
+            "operator": "eq",
+            "source": "v16_answer_evidence_scope"
+          }
+        ]
+      },
+      "error": null,
+      "failure_category": null,
+      "capacity_retries": 0
+    },
+    "no_tool": {
+      "id": "V16-DG-N-004",
+      "category": "normalization",
+      "question": "Find target genes for pigweed caterpillar.",
+      "answer": "I cannot access or search any database to find specific target genes for pigweed caterpillar. As a general concept, RNAi target genes for pest control are typically essential genes involved in vital processes like development, reproduction, or survival (e.g., v-ATPase, chitin synthase, or ecdysone receptor). However, identifying validated targets for pigweed caterpillar requires experimental evidence or literature references, which I cannot provide without database access. If you have a specific database or transcriptome data, I can explain the general approach for target selection, but I cannot perform the search itself.",
+      "model": "deepseek-v4-flash",
+      "latency_ms": 9202,
+      "attempts": 1,
+      "first_technical_error": null,
+      "recovered_after_retry": false,
+      "final_technical_failure": false
+    }
+  }
+}

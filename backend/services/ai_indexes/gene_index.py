@@ -29,16 +29,48 @@ class GeneRecord:
 class GeneIndex:
     def __init__(self):
         self.records: list[GeneRecord] = []
+        self._records_by_canonical: dict[str, GeneRecord] = {}
+        self._exact_lookup: dict[str, list[GeneRecord]] = {}
         self._cache_timestamp: str | None = None
         self._build()
+        self._rebuild_exact_lookup()
+
+    def _rebuild_exact_lookup(self):
+        lookup: dict[str, list[GeneRecord]] = {}
+        for record in self.records:
+            for term in record.all_terms():
+                normalized = normalize_text(term)
+                if normalized:
+                    lookup.setdefault(normalized, []).append(record)
+        self._exact_lookup = lookup
+
+    def exact_search(self, query: str, top_k: int = 8) -> list[dict]:
+        """Return only complete canonical-name/alias matches in constant time."""
+        query_norm = normalize_text(query)
+        records = self._exact_lookup.get(query_norm, []) if query_norm else []
+        return [
+            {
+                "entity_type": "gene",
+                "canonical_name": record.canonical_name,
+                "aliases": list(record.aliases),
+                "table_scope": list(record.table_scope),
+                "score": 1.0,
+                "matched_alias": next(
+                    (term for term in record.all_terms() if normalize_text(term) == query_norm),
+                    record.canonical_name,
+                ),
+            }
+            for record in sorted(records, key=lambda item: item.canonical_name)[:top_k]
+        ]
 
     def _add_record(self, record: GeneRecord):
-        existing = next((item for item in self.records if item.canonical_name == record.canonical_name), None)
+        existing = self._records_by_canonical.get(record.canonical_name)
         if existing:
             existing.aliases = unique_sorted([*existing.aliases, *record.aliases])
             existing.table_scope = unique_sorted([*existing.table_scope, *record.table_scope])
             return
         self.records.append(record)
+        self._records_by_canonical[record.canonical_name] = record
 
     def _build(self):
         self._load_from_cache()
