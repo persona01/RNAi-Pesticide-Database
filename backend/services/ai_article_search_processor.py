@@ -1,6 +1,9 @@
 import hashlib
 import json
 import threading
+import time
+import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -10,7 +13,7 @@ from services.ai_reader_pipeline.windowing import (
     build_budgeted_windows,
     prepare_extraction_pages,
 )
-from services.ai_article_search_llm import DeepSeekV4FlashLLM
+from services.ai_article_search_llm import DeepSeekV4FlashLLM, ReaderRequestCancelled
 from services.ai_article_search_pdf import AIArticleSearchPdfParser
 from services.ai_article_search_prompt import (
     PROMPT_VERSION,
@@ -25,6 +28,7 @@ from services.ai_reader_pipeline.contract import (
     build_contract,
 )
 from services.ai_reader_pipeline.eligibility_judge import judge_candidates
+from services.ai_reader_pipeline.cpr import migrate_to_cpr_v2, merge_extracted_context
 from services.ai_reader_pipeline.presentation import build_public_result
 
 
@@ -102,122 +106,103 @@ class AIArticleSearchProcessor:
             except Exception:
                 pass
 
-    def _run_llm_json(self, messages, request_label, slow_request_callback=None, clear_warning_callback=None, model=None):
+    def _run_llm_json(self, messages, request_label, slow_request_callback=None,
+                      clear_warning_callback=None, model=None, cancel_callback=None, metric_callback=None):
         request_done = threading.Event()
-
         def watchdog():
-            if request_done.wait(timeout=90):
-                return
-            self._watchdog_call(slow_request_callback, request_label)
-
-        watchdog_thread = None
+            if not request_done.wait(timeout=90):
+                self._watchdog_call(slow_request_callback, request_label)
         if slow_request_callback:
-            watchdog_thread = threading.Thread(target=watchdog, daemon=True)
-            watchdog_thread.start()
-
+            threading.Thread(target=watchdog, daemon=True).start()
         try:
-            return self.llm.chat_json(messages, model=model)
+            return self.llm.chat_json(messages, model=model, cancel_callback=cancel_callback,
+                                      metric_callback=metric_callback)
+        except ReaderRequestCancelled as exc:
+            raise TaskCancelledError(str(exc)) from exc
         finally:
             request_done.set()
             self._clear_warning(clear_warning_callback)
-            if watchdog_thread:
-                watchdog_thread.join(timeout=0.1)
 
-    def extract_records(
-        self,
-        categories,
-        chunk_text: str,
-        request_label: str = "extraction",
-        slow_request_callback=None,
-        clear_warning_callback=None,
-        recovery_mode: bool = False,
-    ) -> List[Dict[str, Any]]:
-        if isinstance(categories, str):
-            normalized_categories = normalize_categories([categories])
-        else:
-            normalized_categories = normalize_categories(categories)
-        normalized_categories = normalized_categories or ["others"]
-        extraction_prompt = build_extraction_prompt(REGISTRY, normalized_categories)
-        del recovery_mode
-        messages = [
-            {"role": "system", "content": extraction_prompt},
-            {"role": "user", "content": chunk_text},
-        ]
-        result = self._run_llm_json(
-            messages,
-            request_label=request_label,
-            slow_request_callback=slow_request_callback,
-            clear_warning_callback=clear_warning_callback,
-        )
-        initial_response_shape = self._extraction_response_shape(result)
-        repair_attempted = False
-        try:
-            status, raw_records, reason = self._validate_extraction_envelope(result)
-        except ValueError as initial_error:
-            repair_attempted = True
-            repair_messages = [
-                {
-                    "role": "system",
-                    "content": (
-                        extraction_prompt
-                        + "\nThe previous response failed schema validation. Repair it to the exact JSON envelope "
-                        "{status, records, reason}. Preserve supported candidate content; do not "
-                        "add scientific facts or restore excluded experiments or fields. "
-                        "status is success or no_evidence. Return JSON only."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": (
-                        f"Validation error: {initial_error}\n"
-                        f"Invalid response: {json.dumps(result, ensure_ascii=False)}"
-                    ),
-                },
-            ]
-            result = self._run_llm_json(
-                repair_messages,
-                request_label=f"{request_label}:schema-repair",
-                slow_request_callback=slow_request_callback,
-                clear_warning_callback=clear_warning_callback,
-            )
+    def extract_window(self, categories, chunk_text, request_label="extraction",
+                       slow_request_callback=None, clear_warning_callback=None,
+                       cancel_callback=None, include_publication=True, diagnostic=None):
+        categories = normalize_categories([categories] if isinstance(categories, str) else categories) or ["others"]
+        prompt = build_extraction_prompt(REGISTRY, categories)
+        prompt += ("\nExtract publication metadata from the supplied opening text." if include_publication
+                   else "\nDo not output publication; opening-window metadata is handled separately.")
+        metrics = diagnostic if diagnostic is not None else {}
+        result = self._run_llm_json([
+            {"role": "system", "content": prompt}, {"role": "user", "content": chunk_text}],
+            request_label, slow_request_callback, clear_warning_callback,
+            cancel_callback=cancel_callback, metric_callback=metrics.update)
+        # Metadata requested for removal is never published if the model still emits it.
+        omitted = sorted(set(result) - {"status", "records", "reason", "publication", "experiments", "arms", "measurements", "report_data"}) if isinstance(result, dict) else []
+        if isinstance(result, dict):
+            result = {k: v for k, v in result.items() if k not in omitted}
+            result.setdefault("reason", None)
+        invalid_context = []
+        if isinstance(result, dict):
+            for key in ("publication", "experiments", "arms", "measurements"):
+                if key not in result:
+                    continue
+                value = result[key]
+                if key == "publication":
+                    if not isinstance(value, dict):
+                        invalid_context.append(key)
+                        result.pop(key)
+                        continue
+                    objects = [value]
+                else:
+                    if not isinstance(value, list):
+                        invalid_context.append(key)
+                        result.pop(key)
+                        continue
+                    objects = []
+                    for index, item in enumerate(value):
+                        if isinstance(item, dict):
+                            objects.append(item)
+                        else:
+                            invalid_context.append(f"{key}[{index}]")
+                    result[key] = objects
+                for item in objects:
+                    for name in ("source_ids", "page", "quote", "unit", "timepoint", "conditions"):
+                        item.pop(name, None)
+                    for name in ("source_id", "experiment_id", "arm_id", "control_arm_id", "logical_field", "description", "text", "kind", "role"):
+                        if name in item and item[name] is not None and not isinstance(item[name], str):
+                            invalid_context.append(f"{key}.{name}")
+                            item.pop(name)
+        report_data_value = result.pop('report_data', None) if isinstance(result, dict) else None
+        status, records, reason = self._validate_extraction_envelope(result)
+        from services.workbench.paper_analysis import PaperReportData
+        report_data = None
+        if isinstance(report_data_value, dict):
             try:
-                status, raw_records, reason = self._validate_extraction_envelope(result)
-            except ValueError as repair_error:
-                diagnostic = {
-                    "response_shape": self._extraction_response_shape(result),
-                    "initial_response_shape": initial_response_shape,
-                    "repair_attempted": True,
-                    "status": "schema_invalid",
-                    "candidate_count": 0,
-                    "schema_error": str(repair_error),
-                }
-                self._last_extraction_diagnostic = diagnostic
-                raise ExtractionSchemaError(str(repair_error), diagnostic) from repair_error
-
-        response_shape = self._extraction_response_shape(result)
-        diagnostic: Dict[str, Any] = {
-            "response_shape": response_shape,
-            "initial_response_shape": initial_response_shape,
-            "repair_attempted": repair_attempted,
-            "status": status,
-            "candidate_count": 0,
-            "schema_error": None,
-        }
-
-        records: List[Dict[str, Any]] = []
-        for record in raw_records:
+                report_data = PaperReportData.model_validate(report_data_value).model_dump(mode="json")
+            except ValueError:
+                invalid_context.append("report_data")
+        context = {key: result[key] for key in ("publication", "experiments", "arms", "measurements") if key in result}
+        for record in records:
             category = str(record.get("category") or "").lower()
-            if category not in normalized_categories:
-                category = normalized_categories[0] if len(normalized_categories) == 1 else "uncertain"
-            copied = dict(record)
-            copied["category"] = category
-            records.append(copied)
-        diagnostic.update({
-            "candidate_count": len(records),
-            "reason": str(reason or ""),
-        })
-        self._last_extraction_diagnostic = diagnostic
-        return records
+            record["category"] = category if category in categories else "uncertain"
+            if isinstance(record.get("owner_binding"), dict):
+                record["owner_binding"].pop("source_quote", None)
+        for key in ("publication", "experiments", "arms", "measurements"):
+            objects = [context[key]] if key == "publication" and key in context else context.get(key, [])
+            for item in objects:
+                for name in ("source_ids", "page", "quote", "unit", "timepoint", "conditions"):
+                    item.pop(name, None)
+        context["_document_only"] = True
+        return {"status": "done", "records": records, "cpr": context, "report_data": report_data,
+                "diagnostic": {**{k:v for k,v in metrics.items() if k != "raw_response"},
+                    "response_shape": self._extraction_response_shape(result), "status": status,
+                    "candidate_count": len(records), "reason": reason, "repair_attempted": False,
+                    "omitted_output_keys": omitted, "invalid_context_fields": invalid_context},
+                "raw_response": metrics.get("raw_response", "")}
+
+    def extract_records(self, categories, chunk_text, request_label="extraction",
+                        slow_request_callback=None, clear_warning_callback=None, recovery_mode=False):
+        return self.extract_window(categories, chunk_text, request_label,
+                                   slow_request_callback, clear_warning_callback)["records"]
 
     @staticmethod
     def _validate_extraction_envelope(result: Any) -> tuple[str, List[Dict[str, Any]], Any]:
@@ -230,9 +215,28 @@ class AIArticleSearchProcessor:
         missing_keys = sorted(required_keys.difference(result))
         if missing_keys:
             fail("Extraction response is missing required keys: " + ", ".join(missing_keys))
-        unexpected_keys = sorted(set(result).difference(required_keys))
+        context_keys = {"publication", "experiments", "arms", "measurements", "author_claims", "source_locators", "unresolved_items"}
+        unexpected_keys = sorted(set(result).difference(required_keys | context_keys))
         if unexpected_keys:
             fail("Extraction response has unexpected top-level keys: " + ", ".join(unexpected_keys))
+        for key in context_keys.intersection(result):
+            value = result[key]
+            if key == "publication":
+                if not isinstance(value, dict):
+                    fail("publication must be an object")
+            elif not isinstance(value, list) or any(not isinstance(item, dict) for item in value):
+                fail(f"{key} must be an array of objects")
+            objects = [value] if key == "publication" else value
+            for item in objects:
+                if "source_ids" in item and (not isinstance(item["source_ids"], list)
+                        or any(not isinstance(label, str) for label in item["source_ids"])):
+                    fail(f"{key}.source_ids must be an array of strings")
+                for name in ("source_id", "experiment_id", "arm_id", "control_arm_id", "logical_field", "quote", "unit", "section", "figure_or_table", "description", "text", "kind", "role"):
+                    if name in item and item[name] is not None and not isinstance(item[name], str):
+                        fail(f"{key}.{name} must be a string or null")
+                if "timepoint" in item and item["timepoint"] is not None and (
+                        isinstance(item["timepoint"], bool) or not isinstance(item["timepoint"], (str, int, float))):
+                    fail(f"{key}.timepoint must be text or a number")
         status = result.get("status")
         if status not in {"success", "no_evidence"}:
             fail("Extraction status must be 'success' or 'no_evidence'.")
@@ -268,27 +272,6 @@ class AIArticleSearchProcessor:
             return "null"
         return type(result).__name__
 
-    def _consume_extraction_diagnostic(
-        self,
-        records: List[Dict[str, Any]],
-        *,
-        request_label: str,
-        source_pages: List[Any],
-    ) -> Dict[str, Any]:
-        diagnostic = getattr(self, "_last_extraction_diagnostic", None)
-        if not isinstance(diagnostic, dict):
-            diagnostic = {
-                "response_shape": "unavailable",
-                "status": "success" if records else "no_evidence",
-                "candidate_count": len(records),
-                "schema_error": None,
-                "reason": "diagnostic unavailable for overridden extractor",
-            }
-        result = dict(diagnostic)
-        result["request_label"] = request_label
-        result["source_pages"] = list(source_pages)
-        return result
-
     def run_pdf(
         self,
         file_path: str,
@@ -298,11 +281,15 @@ class AIArticleSearchProcessor:
         slow_request_callback=None,
         clear_warning_callback=None,
         document_sha256: Optional[str] = None,
+        load_window_callback=None,
+        save_window_callback=None,
+        completed_windows_only=False,
     ) -> AIReaderProcessOutput:
         def check_cancel():
             if cancel_callback and cancel_callback():
                 raise TaskCancelledError("Task cancelled by user.")
 
+        run_started = time.perf_counter()
         check_cancel()
         document_sha256 = str(document_sha256 or _file_sha256(file_path)).strip().lower()
         document_id = f"sha256:{document_sha256}" if document_sha256 else f"source:{Path(file_path).name}"
@@ -312,6 +299,7 @@ class AIArticleSearchProcessor:
             file_path,
             progress_callback=progress_callback,
             max_pages=AI_ARTICLE_SEARCH_MAX_PAGES,
+            cancel_callback=check_cancel,
         )
         if not pages:
             raise ValueError("No pages were extracted from the PDF.")
@@ -319,8 +307,11 @@ class AIArticleSearchProcessor:
         text_pages = [page for page in pages if (page.get("content") or "").strip()]
         if not text_pages:
             raise ValueError("No readable text could be extracted from the PDF.")
+        parsing_ms = round((time.perf_counter() - run_started) * 1000, 2)
+        splitting_started = time.perf_counter()
         extraction_pages, exclusions = prepare_extraction_pages(text_pages)
         windows = build_budgeted_windows(extraction_pages)
+        splitting_ms = round((time.perf_counter() - splitting_started) * 1000, 2)
         categories = list(VALID_CATEGORIES)
 
         if stage_callback:
@@ -330,54 +321,81 @@ class AIArticleSearchProcessor:
         candidate_batches: List[Dict[str, Any]] = []
         extraction_window_diagnostics: List[Dict[str, Any]] = []
         total_windows = len(windows)
-        for index, window in enumerate(windows, start=1):
-            check_cancel()
-            if stage_callback:
-                progress = 35 + int((index - 1) / max(total_windows, 1) * 50)
-                stage_callback(f"extracting window {index}/{total_windows}", min(progress, 85))
+        extraction_started = time.perf_counter()
+        abort = threading.Event()
+        def cancelled():
+            return abort.is_set() or bool(cancel_callback and cancel_callback())
+        def extract_one(index, window):
+            text = str(window.get("text") or "")
+            signature = hashlib.sha256(json.dumps({
+                "document": document_sha256, "text": text, "index": index,
+                "prompt": PROMPT_VERSION, "pipeline": PIPELINE_VERSION,
+                "policy": CURATION_POLICY_VERSION, "model": self.llm.model,
+                "thinking_mode": getattr(self.llm, "thinking_mode", "provider_default"),
+                "eligibility": self._get_eligibility_mode(), "format": "compact-window-v1",
+            }, sort_keys=True).encode()).hexdigest()
+            cached = load_window_callback(index, signature) if load_window_callback else None
+            if cached:
+                cached = dict(cached)
+                cached["diagnostic"] = {**cached["diagnostic"], "reused": True}
+                return index, window, cached
+            if completed_windows_only:
+                raise ValueError(f"Window {index} has no saved successful result")
+            metric = {}
+            try:
+                if cancelled():
+                    raise TaskCancelledError("Task cancelled by user.")
+                payload = self.extract_window(categories, text,
+                    request_label=f"AI_article_search:extract:{index}/{total_windows}",
+                    slow_request_callback=slow_request_callback,
+                    clear_warning_callback=clear_warning_callback,
+                    cancel_callback=cancelled, include_publication=index == 1, diagnostic=metric)
+                if save_window_callback:
+                    save_window_callback(index, signature, payload)
+                return index, window, payload
+            except Exception as exc:
+                if save_window_callback:
+                    save_window_callback(index, signature, {"status": "failed", "metric": metric,
+                        "error_type": type(exc).__name__, "error": str(exc)})
+                raise
 
-            request_label = f"AI_article_search:extract:{index}/{total_windows}"
-            self._last_extraction_diagnostic = None
-            window_records = self.extract_records(
-                categories,
-                str(window.get("text") or ""),
-                request_label=request_label,
-                slow_request_callback=slow_request_callback,
-                clear_warning_callback=clear_warning_callback,
-            )
-            diagnostic = self._consume_extraction_diagnostic(
-                window_records,
-                request_label=request_label,
-                source_pages=list(window.get("page_numbers") or []),
-            )
-            diagnostic.update({
-                "estimated_tokens": int(window.get("estimated_tokens") or 0),
-                "source_spans": list(window.get("source_spans") or []),
-                "overlap_source_spans": list(window.get("overlap_source_spans") or []),
-            })
-            extraction_window_diagnostics.append(diagnostic)
-            window_candidates: List[Dict[str, Any]] = []
-            for record_index, record in enumerate(window_records, start=1):
-                if not isinstance(record, dict):
-                    continue
-                copied_record = dict(record)
-                raw_extracted_records.append(copied_record)
-                window_candidates.append(
-                    {
-                        "candidate_id": f"w{index:03d}-r{record_index:03d}",
-                        "window_index": index,
-                        "source_pages": list(window.get("page_numbers") or []),
-                        "record": copied_record,
-                    }
-                )
-            candidate_batches.append(
-                {
-                    "window_index": index,
-                    "window_text": str(window.get("text") or ""),
-                    "source_pages": list(window.get("page_numbers") or []),
-                    "candidates": window_candidates,
-                }
-            )
+        results, errors = [], []
+        concurrency = max(1, min(2, int(os.getenv("AI_READER_WINDOW_CONCURRENCY", "2"))))
+        if stage_callback:
+            stage_callback(f"extracting 0/{total_windows} ({concurrency} parallel)", 35)
+        with ThreadPoolExecutor(max_workers=concurrency) as pool:
+            pending = {pool.submit(extract_one, index, window): index
+                       for index, window in enumerate(windows, 1)}
+            for future in as_completed(pending):
+                try:
+                    results.append(future.result())
+                    if stage_callback:
+                        stage_callback(f"extracted {len(results)}/{total_windows}",
+                                       35 + int(len(results) / max(total_windows, 1) * 50))
+                except Exception as exc:
+                    errors.append((pending[future], exc))
+                    # Preserve other successful in-flight windows. Cancel all only on user cancellation.
+                    if isinstance(exc, TaskCancelledError):
+                        abort.set()
+        # User cancellation still wins. An ordinary window failure does not
+        # discard valid, independently extracted records from other windows.
+        for _, error in errors:
+            if isinstance(error, TaskCancelledError):
+                raise error
+        if errors and not results:
+            raise errors[0][1]
+        check_cancel()
+        for index, window, payload in sorted(results, key=lambda item: item[0]):
+            window_records = payload["records"]
+            extraction_window_diagnostics.append({**payload["diagnostic"], "window_index": index,
+                "estimated_tokens": int(window.get("estimated_tokens") or 0)})
+            candidates = [{"candidate_id": f"w{index:03d}-r{n:03d}", "window_index": index,
+                           "source_pages": [], "record": dict(record)}
+                          for n, record in enumerate(window_records, 1)]
+            raw_extracted_records.extend(dict(record) for record in window_records)
+            candidate_batches.append({"window_index": index, "window_text": str(window.get("text") or ""),
+                "source_pages": [], "candidates": candidates, "cpr": payload["cpr"]})
+        extraction_ms = round((time.perf_counter() - extraction_started) * 1000, 2)
 
         judge_accepted: List[Dict[str, Any]] = []
         judge_rejected: List[Dict[str, Any]] = []
@@ -529,6 +547,8 @@ class AIArticleSearchProcessor:
             "extraction": {
                 "extraction_strategy": "full-coverage-token-windows-v1",
                 "windows": extraction_window_diagnostics,
+                "failed_windows": [{"window_index": index, "error_type": type(error).__name__,
+                                    "error": str(error)} for index, error in errors],
                 "excluded_sections": exclusions,
                 "recovery": None,
                 "recovery_attempted": False,
@@ -590,6 +610,13 @@ class AIArticleSearchProcessor:
                 for item in record_rejections
                 if str(item.get("category") or "")
             ))
+        internal_result["diagnostics"]["timings"] = {"parsing_ms": parsing_ms, "splitting_ms": splitting_ms,
+                                                   "extraction_ms": extraction_ms, "parallelism": concurrency}
+        internal_result = migrate_to_cpr_v2(internal_result)
+        internal_result = merge_extracted_context(internal_result, candidate_batches)
+        context_failures = [item for item in extraction_window_diagnostics if item.get("invalid_context_fields")]
+        if context_failures:
+            internal_result["diagnostics"]["extraction"]["context_incomplete"] = True
         public_result = build_public_result(
             internal_result,
             classification={
@@ -608,6 +635,7 @@ class AIArticleSearchProcessor:
             },
             document={"source_file": Path(file_path).name, "sha256": document_sha256},
         )
+        internal_result["diagnostics"]["timings"]["processor_ms"] = round((time.perf_counter() - run_started) * 1000, 2)
         return AIReaderProcessOutput(public_result=public_result, internal_result=internal_result)
 
     def process_pdf(

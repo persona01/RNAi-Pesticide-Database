@@ -4,7 +4,7 @@ import os
 import uuid
 from io import BytesIO
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, send_file
 from werkzeug.utils import secure_filename
 from pypdf import PdfReader
 
@@ -215,3 +215,43 @@ def cancel_task(task_id):
         return jsonify({"error": "Task not found"}), 404
     return jsonify(_row_to_task_payload(row))
 
+
+@ai_article_search_bp.route('/tasks/<int:task_id>/source', methods=['GET'])
+def get_task_source(task_id):
+    session_id = str(request.headers.get(SESSION_HEADER) or "").strip()
+    if not session_id:
+        return jsonify({"error": "Missing AI_article_search session id"}), 400
+    row = get_submission_for_requester(task_id, session_id, None)
+    if row is None:
+        return jsonify({"error": "Task not found"}), 404
+    path = row.get("file_path")
+    if not path or not os.path.isfile(path):
+        return jsonify({"error": "Original PDF is no longer available", "code": "SOURCE_UNAVAILABLE"}), 404
+    response = send_file(os.path.abspath(path), mimetype="application/pdf",
+                         download_name=os.path.basename(row.get("source_file") or "source.pdf"),
+                         conditional=False, max_age=0)
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+
+@ai_article_search_bp.route('/tasks/<int:task_id>/retry', methods=['POST'])
+def retry_extraction(task_id):
+    from backend_operator.ai_reader_checkpoints import retry_submission
+    session_id, error = _require_session_id()
+    if error:
+        return error
+    row = get_submission_for_requester(task_id, session_id, None)
+    if row is None:
+        return jsonify({"error": "Task not found"}), 404
+    if row["status"] not in {"failed", "cancelled"}:
+        return jsonify({"error": "Only failed or cancelled tasks can be resumed"}), 409
+    if not os.path.isfile(row.get("file_path") or ""):
+        return jsonify({"error": "Original PDF is no longer available"}), 409
+    if count_active_submissions(session_id=session_id, user_id=None) >= AI_ARTICLE_SEARCH_MAX_CONCURRENT_TASKS:
+        return jsonify({"error": "Too many active extraction tasks"}), 429
+    updated = retry_submission(task_id, session_id)
+    if updated is None:
+        return jsonify({"error": "Task state changed"}), 409
+    return jsonify(_row_to_task_payload(updated)), 202

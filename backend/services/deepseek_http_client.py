@@ -38,7 +38,7 @@ def post_chat_completions(
     base_url: str,
     api_key: str,
     payload: dict[str, Any],
-    timeout: int | float,
+    timeout: int | float | None,
 ) -> requests.Response:
     """Post to the DeepSeek-compatible chat completions endpoint."""
     return _get_session().post(

@@ -112,14 +112,14 @@ const tableColumns = computed(() => {
     return []
   }
 
-  return displayColumns.value.map((key) => ({
+  return [{ name: 'display_label', label: 'Record label', field: 'display_label', align: 'left', sortable: true }, ...displayColumns.value.map((key) => ({
     name: key,
     required: true,
     label: key,
     align: 'left',
     field: (row) => (row[key] !== null && row[key] !== undefined && row[key] !== '' ? row[key] : 'N/A'),
     sortable: true,
-  }))
+  }))]
 })
 
 const displayColumns = computed(() => {

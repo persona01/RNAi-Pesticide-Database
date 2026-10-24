@@ -53,9 +53,29 @@ V16_MAX_REQUESTS_INFLIGHT = int(os.getenv('V16_MAX_REQUESTS_INFLIGHT', '4'))
 V16_LLM_MAX_INFLIGHT = int(os.getenv('V16_LLM_MAX_INFLIGHT', '3'))
 V16_DB_MAX_INFLIGHT = int(os.getenv('V16_DB_MAX_INFLIGHT', '4'))
 V16_TOOL_MAX_INFLIGHT = int(os.getenv('V16_TOOL_MAX_INFLIGHT', '4'))
-V16_MAX_ROUNDS = int(os.getenv('V16_MAX_ROUNDS', '4'))
+ASSISTANT_MAX_ROUNDS = int(os.getenv('V16_MAX_ROUNDS', '4'))
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name, '').strip().lower()
+    if not raw:
+        return default
+    return raw in {'1', 'true', 'yes', 'on'}
+
+
+# Delivery behaviour toggles. Defaults keep the "deliver what was found"
+# behaviour; set to false to restore the previous fail-closed pipeline.
+ASSISTANT_GATES_SOFT = _env_bool('V16_GATES_SOFT', True)
+ASSISTANT_DELIVERY_SOFT = _env_bool('V16_DELIVERY_SOFT', True)
+ASSISTANT_CLAIM_SOFT = _env_bool('V16_CLAIM_SOFT', True)
+ASSISTANT_LANGUAGE_STRICT = _env_bool('V16_ASSISTANT_LANGUAGE_STRICT', False)
 AI_ARTICLE_SEARCH_MAX_REQUESTS_PER_DAY = int(os.getenv('AI_ARTICLE_SEARCH_MAX_REQUESTS_PER_DAY', '20'))
 AI_ARTICLE_SEARCH_MAX_CONCURRENT_TASKS = int(os.getenv('AI_ARTICLE_SEARCH_MAX_CONCURRENT_TASKS', '2'))
+
+# Facet responses are dropdown options, not data exports: cap both the number of
+# requested columns and the distinct values returned per column.
+FACET_MAX_COLUMNS = int(os.getenv('FACET_MAX_COLUMNS', '24'))
+FACET_VALUE_LIMIT = int(os.getenv('FACET_VALUE_LIMIT', '1000'))
 DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY', os.getenv('OPENAI_API_KEY', ''))
 DEEPSEEK_API_BASE = _normalize_deepseek_base(os.getenv('DEEPSEEK_API_BASE', 'https://api.deepseek.com/v1'))
 DEEPSEEK_MODEL = os.getenv('DEEPSEEK_MODEL', 'deepseek-v4-flash')

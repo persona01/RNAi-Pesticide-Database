@@ -4,11 +4,11 @@ Updated: 2026-06-13
 
 ## Current Runtime
 
-Production assistant requests are routed through the V16 evidence workflow:
+Production assistant requests are routed through the AI Assistant evidence workflow (`backend/services/ai_assistant/`):
 
 ```text
 query
--> EvidenceWorkflowV16
+-> AssistantWorkflow
 -> Planner
 -> CanonicalIntentValidator
 -> Compiler
@@ -17,7 +17,7 @@ query
 -> Composer/SSE response
 ```
 
-`backend/services/ai_service.py` is the public SSE orchestrator. It delegates database-answer requests to `backend/services/v16/` and keeps product-help answer handling in `backend/services/assistant_help.py`.
+`backend/services/ai_service.py` is the public SSE orchestrator. It delegates database-answer requests to `backend/services/ai_assistant/` and keeps product-help answer handling in `backend/services/assistant_help.py`.
 
 ## Runtime Boundaries
 

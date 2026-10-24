@@ -41,11 +41,12 @@ backend/.env
 # backend runtime and cache artifacts
 backend/**/__pycache__/
 backend/**/*.py[cod]
-test/**/__pycache__/
-test/**/*.py[cod]
+data/**/__pycache__/
+data/**/*.py[cod]
 tests/**/__pycache__/
 tests/**/*.py[cod]
 backend/.pytest_cache/
+/test-results/
 backend/logs/
 backend/error_reports/
 backend/uploads/
@@ -75,3 +76,8 @@ backend/_audit*.py
 backend/_check*.py
 backend/_smoke_test.py
 backend/_test_split.py
+
+# local run artifacts and tool caches (regenerable)
+/output/
+/.pytest_cache/
+backend/output/

@@ -1,142 +1,150 @@
+"""Bounded Reader requests with one transport retry and no model repair calls."""
+from __future__ import annotations
+
+import asyncio
 import base64
 import json
-import logging
 import os
 import time
-from typing import Any, Dict, List, Optional
 
 import httpx
-from openai import OpenAI
+from openai import AsyncOpenAI, APIConnectionError, APIStatusError
 
 from config import DEEPSEEK_API_BASE, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
 
-logger = logging.getLogger(__name__)
 
-_MAX_APP_RETRIES = 3
-_RETRY_BACKOFF_BASE = 1.0  # seconds, doubles each retry
+class ReaderRequestCancelled(Exception):
+    pass
+
+
+class _ResponseMeter(httpx.AsyncByteStream):
+    """Count received bytes without retaining response content or credentials."""
+    def __init__(self, stream, metric, started):
+        self.stream, self.metric, self.started = stream, metric, started
+
+    async def __aiter__(self):
+        async for chunk in self.stream:
+            now = round((time.perf_counter() - self.started) * 1000, 2)
+            self.metric.setdefault('first_body_ms', now)
+            self.metric['last_body_ms'] = now
+            self.metric['received_bytes'] = self.metric.get('received_bytes', 0) + len(chunk)
+            self.metric['non_whitespace_bytes'] = self.metric.get('non_whitespace_bytes', 0) + len(chunk.strip())
+            yield chunk
+
+    async def aclose(self):
+        await self.stream.aclose()
 
 
 class DeepSeekV4FlashLLM:
-    """DeepSeek-compatible client for the downstream extraction path."""
-
-    def __init__(
-        self,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
-        model: Optional[str] = None,
-        timeout: Optional[int] = None,
-    ):
-        self.api_key = api_key or DEEPSEEK_API_KEY or os.getenv("DEEPSEEK_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
-        self.base_url = (base_url or DEEPSEEK_API_BASE).rstrip("/")
+    def __init__(self, api_key=None, base_url=None, model=None, timeout=180.0):
+        self.api_key = api_key or DEEPSEEK_API_KEY
+        self.base_url = (base_url or DEEPSEEK_API_BASE).rstrip('/')
         self.model = model or DEEPSEEK_MODEL
-        self.timeout = int(timeout or os.getenv("DEEPSEEK_EXTRACT_TIMEOUT", "300"))
-
+        self.thinking_mode = os.getenv('AI_READER_THINKING', 'disabled').strip().lower()
+        if self.thinking_mode not in {'enabled', 'disabled'}:
+            raise ValueError('AI_READER_THINKING must be enabled or disabled')
+        self.timeout = float(timeout if timeout is not None else 180.0)
         if not self.api_key:
-            raise ValueError("DEEPSEEK_API_KEY environment variable is not set")
+            raise ValueError('DEEPSEEK_API_KEY environment variable is not set')
 
-        self.http_client = httpx.Client(trust_env=False, timeout=self.timeout)
-        self.client = OpenAI(
-            api_key=self.api_key,
-            base_url=self.base_url,
-            timeout=self.timeout,
-            http_client=self.http_client,
-            max_retries=3,
-        )
-
-    def _request(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.0, response_format: Optional[Dict[str, Any]] = None):
-        kwargs: Dict[str, Any] = {
-            "model": model or self.model,
-            "messages": messages,
-            "temperature": temperature,
-        }
-        if response_format:
-            kwargs["response_format"] = response_format
-        return self.client.chat.completions.create(**kwargs)
-
-    def _request_with_retry(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.0, response_format: Optional[Dict[str, Any]] = None):
-        """Application-level retry wrapper over the SDK call."""
-        last_exc = None
-        for attempt in range(1, _MAX_APP_RETRIES + 1):
-            try:
-                return self._request(messages, model=model, temperature=temperature, response_format=response_format)
-            except Exception as exc:
-                last_exc = exc
-                if attempt < _MAX_APP_RETRIES:
-                    wait = _RETRY_BACKOFF_BASE * (2 ** (attempt - 1))
-                    logger.warning("LLM request failed (attempt %d/%d), retrying in %.1fs: %s", attempt, _MAX_APP_RETRIES, wait, exc)
-                    time.sleep(wait)
-                else:
-                    logger.error("LLM request failed after %d attempts: %s", _MAX_APP_RETRIES, exc)
-        raise last_exc
-
-    def chat(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.0) -> str:
+    async def _chat(self, messages, model, temperature, cancel_callback, metric_callback):
+        started = time.perf_counter()
+        active_model = model or self.model
+        extra_body = ({'thinking': {'type': self.thinking_mode}}
+                      if active_model.startswith(('deepseek-v4', 'deepseek-flash')) else {})
+        metric = {'model': model or self.model, 'attempts': 0,
+                  'thinking_mode': self.thinking_mode if extra_body else 'provider_default',
+                  'input_chars': len(json.dumps(messages, ensure_ascii=False)), 'status': 'error'}
+        timeout = httpx.Timeout(self.timeout, connect=10.0, write=30.0, pool=10.0)
+        async def record_headers(response):
+            metric['http_status'] = response.status_code
+            metric['http_version'] = response.http_version
+            metric['response_headers'] = {key: response.headers[key] for key in (
+                'x-request-id', 'x-ds-trace-id', 'server', 'date', 'content-type',
+                'transfer-encoding', 'content-length', 'cf-ray') if key in response.headers}
+            response.stream = _ResponseMeter(response.stream, metric, started)
         try:
-            response = self._request_with_retry(messages, model=model, temperature=temperature, response_format={"type": "json_object"})
+            async with AsyncOpenAI(api_key=self.api_key, base_url=self.base_url,
+                                   timeout=timeout, max_retries=0,
+                                   http_client=httpx.AsyncClient(trust_env=False, timeout=timeout,
+                                       event_hooks={'response': [record_headers]})) as client:
+                for attempt in range(2):
+                    if cancel_callback and cancel_callback():
+                        raise ReaderRequestCancelled('Task cancelled by user.')
+                    metric['attempts'] = attempt + 1
+                    for key in ('received_bytes', 'non_whitespace_bytes', 'first_body_ms',
+                                'last_body_ms', 'response_headers', 'http_status', 'http_version'):
+                        metric.pop(key, None)
+                    try:
+                        request = asyncio.create_task(client.chat.completions.create(
+                            model=model or self.model, messages=messages, temperature=temperature,
+                            response_format={'type': 'json_object'},
+                            **({'extra_body': extra_body} if extra_body else {})))
+                        deadline = time.monotonic() + self.timeout
+                        try:
+                            while not request.done():
+                                await asyncio.wait({request}, timeout=0.5)
+                                if cancel_callback and cancel_callback():
+                                    raise ReaderRequestCancelled('Task cancelled by user.')
+                                if time.monotonic() >= deadline:
+                                    raise TimeoutError('Reader model request exceeded its deadline')
+                            response = await request
+                        finally:
+                            if not request.done():
+                                request.cancel()
+                            await asyncio.gather(request, return_exceptions=True)
+                        if not response.choices:
+                            raise ValueError('Model returned no choices')
+                        choice = response.choices[0]
+                        content = choice.message.content or ''
+                        metric.update(raw_response=content, output_chars=len(content),
+                                      finish_reason=choice.finish_reason,
+                                      usage=response.usage.model_dump() if response.usage else {})
+                        if choice.finish_reason == 'length':
+                            raise ValueError('Model output was truncated; incomplete records were not published')
+                        if not content.strip():
+                            raise ValueError('Model returned empty content')
+                        metric['status'] = 'done'
+                        return content
+                    except (APIConnectionError, APIStatusError) as exc:
+                        status = getattr(exc, 'status_code', None)
+                        retryable = (isinstance(exc, APIConnectionError) and
+                                     isinstance(exc.__cause__, (httpx.ConnectError, httpx.ConnectTimeout))) or status in {429, 500, 502, 503, 504}
+                        if attempt or not retryable:
+                            raise
+                        for _ in range(4):
+                            if cancel_callback and cancel_callback():
+                                raise ReaderRequestCancelled('Task cancelled by user.')
+                            await asyncio.sleep(0.25)
         except Exception as exc:
-            if "response_format" in str(exc):
-                response = self._request_with_retry(messages, model=model, temperature=temperature)
-            else:
-                raise
+            metric['error_type'] = type(exc).__name__
+            chain, current = [], exc
+            seen = set()
+            while current is not None and id(current) not in seen:
+                seen.add(id(current))
+                chain.append({'type': type(current).__name__, 'message': str(current)[:500]})
+                current = current.__cause__
+            metric['error_chain'] = chain
+            raise
+        finally:
+            metric['elapsed_ms'] = round((time.perf_counter() - started) * 1000, 2)
+            if metric_callback:
+                metric_callback(metric)
 
-        choices = getattr(response, "choices", None) or []
-        if not choices:
-            raise ValueError("DeepSeek returned no choices")
+    def chat(self, messages, model=None, temperature=0.0, *, cancel_callback=None, metric_callback=None):
+        return asyncio.run(self._chat(messages, model, temperature, cancel_callback, metric_callback))
 
-        message = choices[0].message
-        content = getattr(message, "content", None)
-        if content is None:
-            raise ValueError("DeepSeek response missing message content")
-        return str(content)
+    def chat_json(self, messages, model=None, temperature=0.0, *, cancel_callback=None, metric_callback=None):
+        content = self.chat(messages, model, temperature, cancel_callback=cancel_callback,
+                            metric_callback=metric_callback).strip()
+        if content.startswith('```') and content.endswith('```'):
+            content = content.split('\n', 1)[1].rsplit('```', 1)[0].strip()
+        # Never salvage a nested object out of a truncated or malformed response.
+        return json.loads(content)
 
-    def chat_json(self, messages: List[Dict[str, Any]], model: Optional[str] = None, temperature: float = 0.0) -> Dict[str, Any]:
-        retry_messages = list(messages)
-        last_exc: Exception | None = None
-        for attempt in range(2):
-            content = self.chat(retry_messages, model=model, temperature=temperature).strip()
-            content = content.replace("```json", "").replace("```", "").strip()
-            candidates = [content]
-            object_start, object_end = content.find("{"), content.rfind("}")
-            array_start, array_end = content.find("["), content.rfind("]")
-            if 0 <= object_start < object_end:
-                candidates.append(content[object_start : object_end + 1])
-            if 0 <= array_start < array_end:
-                candidates.append(content[array_start : array_end + 1])
-            for candidate in candidates:
-                try:
-                    return json.loads(candidate)
-                except json.JSONDecodeError as exc:
-                    last_exc = exc
-            retry_messages = [
-                *messages,
-                {"role": "user", "content": "The previous response was not valid JSON. Return valid JSON only, with no prose."},
-            ]
-            logger.warning("LLM returned invalid JSON on attempt %d; retrying JSON-only repair.", attempt + 1)
-        if last_exc:
-            raise last_exc
-        raise ValueError("DeepSeek returned invalid JSON")
-
-    def vision_chat(
-        self,
-        text_prompt: str,
-        image_bytes: bytes,
-        mime_type: str = "image/png",
-        model: Optional[str] = None,
-        temperature: float = 0.0,
-    ) -> str:
-        image_data = base64.b64encode(image_bytes).decode("ascii")
-        messages = [
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": text_prompt},
-                    {
-                        "type": "image_url",
-                        "image_url": {
-                            "url": f"data:{mime_type};base64,{image_data}",
-                        },
-                    },
-                ],
-            }
-        ]
-        return self.chat(messages, model=model or self.model, temperature=temperature)
-
+    def vision_chat(self, text_prompt, image_bytes, mime_type='image/png', model=None, temperature=0.0):
+        data = base64.b64encode(image_bytes).decode('ascii')
+        return self.chat([{'role': 'user', 'content': [
+            {'type': 'text', 'text': text_prompt},
+            {'type': 'image_url', 'image_url': {'url': f'data:{mime_type};base64,{data}'}}]}],
+            model=model, temperature=temperature)

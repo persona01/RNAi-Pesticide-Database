@@ -7,6 +7,51 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 
+def get_entities_for_requester(conn, *, submission_id: int, session_id: str,
+                               limit: int = 200, offset: int = 0) -> dict | None:
+    """Read bounded persisted entities, checking owner on every statement."""
+    if not session_id or not 1 <= limit <= 200 or offset < 0:
+        raise ValueError("Invalid requester or pagination")
+    owner = (submission_id, session_id)
+    submission = conn.execute(
+        """SELECT id, status, sha256, finished_at, updated_at, result_json
+           FROM downstream_reference_submissions
+           WHERE id = %s AND session_id = %s AND user_id IS NULL""", owner,
+    ).fetchone()
+    if submission is None:
+        return None
+    from services.ai_reader_pipeline.record_labels import label_public_records
+    public = submission.get("result_json") or {}
+    if isinstance(public, str):
+        public = json.loads(public)
+    public = label_public_records(public)
+    labels = {r.get("evidence_variant_id"): r for r in public.get("display_records", [])}
+    rows = conn.execute(
+        """SELECT v.*, e.rna_sequence, e.sequence_status, e.target_genes_json
+           FROM downstream_reference_evidence_variants v
+           JOIN downstream_reference_entries e
+             ON e.submission_id = v.submission_id AND e.entry_id = v.entry_id
+           JOIN downstream_reference_submissions s ON s.id = v.submission_id
+           WHERE s.id = %s AND s.session_id = %s AND s.user_id IS NULL
+           ORDER BY v.evidence_variant_id LIMIT %s OFFSET %s""", (*owner, limit + 1, offset),
+    ).fetchall()
+    values = []
+    for row in rows[:limit]:
+        value = dict(row)
+        for key in tuple(value):
+            if key.endswith("_json"):
+                item = value.pop(key)
+                value[key[:-5]] = json.loads(item) if isinstance(item, str) else item
+        values.append(value)
+        label = labels.get(value["evidence_variant_id"], {})
+        value.update({key: label[key] for key in ("display_label", "record_number") if key in label})
+    values.sort(key=lambda value: (value.get("record_number", 10**9), value["evidence_variant_id"]))
+    return {"submission_id": submission_id, "status": submission["status"],
+            "sha256": submission["sha256"],
+            "result_version": str(submission["finished_at"] or submission["updated_at"] or ""),
+            "rows": values, "offset": offset, "limit": limit, "has_more": len(rows) > limit}
+
+
 def _json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
 

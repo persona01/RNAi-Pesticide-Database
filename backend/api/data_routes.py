@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 
 from flask import Blueprint, jsonify, request
@@ -8,20 +9,28 @@ from flask import Blueprint, jsonify, request
 from config import VALID_TABLES
 from database import get_db, get_table_columns, normalize_api_record, rows_to_dicts
 from analytics import build_gc_len_heatmap_summary, build_gene_pest_heatmap_summary
-from search_index import build_search_index_clause, ensure_search_index_ready
+from search_index import build_search_index_clause, search_index_ready
 from schema_service import build_detail_sections, build_search_page_schema
+from services.bounded_cache import BoundedLRUDict
 from services.data_exposure_policy import append_visible_row_filter, clamp_page_size, cache_scope_suffix, safe_error_message
+from services.facet_query import fetch_facets, select_facet_columns
 from table_metadata import get_table_data_version
 from sql_utils import build_filter_clause, build_order_clause, build_select_clause, quote_identifier
 
 data_bp = Blueprint("data", __name__)
+LOGGER = logging.getLogger(__name__)
 
 _SCHEMA_REGISTRY_PATH = Path(__file__).resolve().parents[1] / "config" / "schema_registry.json"
 with _SCHEMA_REGISTRY_PATH.open("r", encoding="utf-8") as schema_file:
     _SCHEMA_REGISTRY = json.load(schema_file)
 
 _VIRTUAL_DETAIL_FIELDS = {"Secondary Structure", "Structure Image"}
-_FACET_CACHE: dict[tuple[str, int, tuple[str, ...]], dict] = {}
+# Per-worker facet cache. Bounded: the key includes a client-chosen column list.
+_FACET_CACHE = BoundedLRUDict(max_entries=128)
+
+
+def _index_not_ready():
+    return jsonify({"error": "Search index is not ready", "code": "INDEX_NOT_READY"}), 503
 
 
 def _build_heatmap_light_select(all_columns):
@@ -78,8 +87,9 @@ def get_table_data(table):
 
     conn = get_db()
     try:
-        ensure_search_index_ready(conn)
         all_columns = get_table_columns(conn, table)
+        if q and not search_index_ready(conn):
+            return _index_not_ready()
 
         where_parts = []
         params = []
@@ -131,42 +141,27 @@ def get_table_facets(table):
 
     conn = get_db()
     try:
-        ensure_search_index_ready(conn)
         all_columns = get_table_columns(conn, table)
+        kept_columns, ignored_columns, truncated_columns = select_facet_columns(
+            table, all_columns, requested_columns
+        )
+        if ignored_columns or truncated_columns:
+            LOGGER.info(
+                "facets_columns_filtered table=%s ignored=%s truncated=%s",
+                table,
+                ignored_columns,
+                truncated_columns,
+            )
+        if not kept_columns:
+            return jsonify({"data": {}})
+
         data_version = get_table_data_version(conn, table)
-        cache_key = (table, data_version, cache_scope_suffix(), tuple(sorted(requested_columns)))
+        cache_key = (table, data_version, cache_scope_suffix(), tuple(kept_columns))
         cached = _FACET_CACHE.get(cache_key)
         if cached is not None:
             return jsonify({"data": cached})
 
-        facets = {}
-
-        for column in requested_columns:
-            if column not in all_columns or column == "row_id":
-                continue
-            visible_clause, visible_params = [], []
-            append_visible_row_filter(visible_clause, visible_params, table)
-            extra_where = f" AND {visible_clause[0]}" if visible_clause else ""
-
-            facet_rows = conn.execute(
-                f"""
-                SELECT {quote_identifier(column)} AS value, COUNT(*) AS count
-                FROM {quote_identifier(table)}
-                WHERE {quote_identifier(column)} IS NOT NULL
-                  AND TRIM(CAST({quote_identifier(column)} AS TEXT)) != ''
-                  {extra_where}
-                GROUP BY {quote_identifier(column)}
-                ORDER BY count DESC, value ASC
-                """,
-                visible_params,
-            ).fetchall()
-
-            facets[column] = [
-                {"value": row["value"], "count": row["count"]}
-                for row in facet_rows
-                if row["value"] is not None
-            ]
-
+        facets = fetch_facets(conn, table, kept_columns)
         _FACET_CACHE[cache_key] = facets
         return jsonify({"data": facets})
     finally:
@@ -212,6 +207,8 @@ def get_heatmap_light(table):
     conn = get_db()
     try:
         all_columns = get_table_columns(conn, table)
+        if q and not search_index_ready(conn):
+            return _index_not_ready()
         select_cols = [col for col in _build_heatmap_light_select(all_columns) if col in all_columns]
         if not select_cols:
             select_cols = [col for col in all_columns if col != "row_id"]

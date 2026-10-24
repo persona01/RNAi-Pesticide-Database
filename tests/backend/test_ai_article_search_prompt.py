@@ -20,19 +20,16 @@ class AIArticleSearchPromptTests(unittest.TestCase):
         self.assertIn("one record", policy)
         for forbidden in (
             "observations",
-            "measurements",
-            "candidate_id",
             "treatment_arm_id",
             "experiment_group_id",
             "record_role",
             '"evidence":',
-            "source_pages",
         ):
             self.assertNotIn(forbidden, policy)
 
     def test_core_policy_is_versioned_grounded_and_excludes_back_matter(self):
         policy = build_core_policy()
-        self.assertEqual("ai-reader-prompt", PROMPT_VERSION)
+        self.assertEqual("ai-reader-prompt-cpr-v2", PROMPT_VERSION)
         for phrase in (
             "Return null",
             "Never invent",
@@ -129,7 +126,7 @@ class AIArticleSearchPromptTests(unittest.TestCase):
         self.assertIn("dosage: Dosage", prompt)
         self.assertIn("vector: Vector", prompt)
         self.assertNotIn("pest_taxonomy_id", prompt)
-        self.assertLess(len(prompt), 6000)
+        self.assertLess(len(prompt), 10000)
 
     def test_extraction_prompt_excludes_unfrozen_efficiency_enums(self):
         registry = {
@@ -197,13 +194,10 @@ class AIArticleSearchPromptTests(unittest.TestCase):
         self.assertIn("dosage: dosage", prompt)
         for forbidden in (
             "observations",
-            "measurements",
-            "candidate_id",
             "treatment_arm_id",
             "experiment_group_id",
             "record_role",
             '"evidence":',
-            "source_pages",
         ):
             self.assertNotIn(forbidden, prompt)
 

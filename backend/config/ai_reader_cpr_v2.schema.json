@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai_reader_cpr_v2.schema.json",
+  "title": "AI Reader CPR v2 compatible envelope",
+  "type": "object",
+  "required": ["schema_version", "entries", "evidence_variants", "db_projections"],
+  "properties": {
+    "schema_version": {"const": "ai-reader-entry-evidence"},
+    "contract_version": {"enum": ["1", "2"]},
+    "document_id": {"type": "string"},
+    "pipeline_version": {"type": "string"},
+    "policy_version": {"type": "string"},
+    "prompt_version": {"type": "string"},
+    "entries": {"type": "array", "items": {"type": "object", "required": ["entry_id", "target_genes"]}},
+    "evidence_variants": {"type": "array", "items": {"type": "object", "required": ["entry_id", "evidence_variant_id", "category", "record"]}},
+    "db_projections": {"type": "array", "items": {"type": "object", "required": ["projection_id", "entry_id", "evidence_variant_id", "category", "record"]}},
+    "publication": {"type": "object", "properties": {
+      "parsing_status": {"enum": ["parsed", "partial", "unavailable"]},
+      "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+    }},
+    "author_claims": {"type": "array", "items": {"type": "object", "properties": {
+      "kind": {"enum": ["interpretation", "limitation", "comparison", "direction"]},
+      "text": {"type": "string"},
+      "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+    }}},
+    "experiments": {"type": "array", "items": {"type": "object", "required": ["experiment_id"]}},
+    "arms": {"type": "array", "items": {"type": "object", "required": ["arm_id", "experiment_id"], "properties": {
+      "role": {"enum": ["treatment", "control"]},
+      "control_arm_id": {"type": "string"},
+      "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+    }}},
+    "measurements": {"type": "array", "items": {
+      "type": "object", "required": ["measurement_id", "evidence_variant_id", "logical_field", "value"],
+      "properties": {
+        "arm_id": {"type": "string"},
+        "experiment_id": {"type": "string"},
+        "unit": {"type": "string"},
+        "timepoint": {"type": ["string", "number"]},
+        "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "usable": {"type": "boolean"},
+        "validation_status": {"enum": ["validated", "needs_review"]},
+        "review_flags": {"type": "array", "items": {"type": "string"}}
+      }
+    }},
+    "source_locators": {"type": "array", "items": {"$ref": "source_locator.schema.json"}},
+    "unresolved_items": {"type": "array", "items": {"type": "object"}},
+    "diagnostics": {"type": "object"}
+  },
+  "additionalProperties": true
+}

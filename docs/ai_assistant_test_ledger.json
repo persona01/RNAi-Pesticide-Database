@@ -1,0 +1,325 @@
+{
+  "schema_version": "ai-assistant-test-ledger/1",
+  "generated_at": "2026-10-24",
+  "purpose": "Single merged index of AI Assistant evaluation assets, runs and credibility grades. Companion to docs/ai_assistant_test_ledger.md.",
+  "metric_definitions": {
+    "score_scale": [0, 0.25, 0.5, 0.75, 1],
+    "mean": "arithmetic mean of per-case scores",
+    "usable": "share of cases with score >= 0.50",
+    "strict": "share of cases with score >= 0.75",
+    "exact": "share of cases with score == 1.00"
+  },
+  "credibility_grades": {
+    "A": "code+database+suite pinned (freeze manifest / sha256) AND human scoring AND dual-system comparison",
+    "B": "human scoring with explicit rubric, but snapshot not pinned, or sample is a subset / non-random",
+    "C": "execution-contract only (terminal/tool/route), no human accuracy score",
+    "D": "single case, filename/content mismatch, or technical trial; lead only"
+  },
+  "suites": [
+    {
+      "id": "benchmark_50",
+      "path": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/benchmark_50.json",
+      "case_count": 50,
+      "language": "en",
+      "purpose": "first-generation user-facing benchmark",
+      "quotas": {"concept": 5, "simple_multitask": 5, "normalization": 10, "single_entity": 8, "single_field": 7, "aggregate": 5, "cross_table": 5, "out_of_scope": 5},
+      "status": "frozen"
+    },
+    {
+      "id": "nl_50_v2",
+      "path": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/natural_language_50.json",
+      "case_count": 50,
+      "language": "en",
+      "purpose": "second-generation user-facing benchmark (researcher usability)",
+      "pins_index_sha256": true,
+      "status": "active_primary"
+    },
+    {
+      "id": "dc_50_v2",
+      "path": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/diagnostic_challenge_50.json",
+      "case_count": 50,
+      "language": "en",
+      "purpose": "pipeline diagnostic challenge; never a user-accuracy metric",
+      "status": "active_diagnostic"
+    },
+    {
+      "id": "sealed_100",
+      "path": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/readonly_control_v1/formal_questions_100.json",
+      "case_count": 100,
+      "language": "en",
+      "purpose": "sealed formal control set with sealed mapping",
+      "status": "never_run"
+    },
+    {
+      "id": "sealed_15",
+      "path": "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/readonly_control_v1/holdout_questions_15.json",
+      "case_count": 15,
+      "language": "en",
+      "purpose": "sealed holdout",
+      "status": "never_run"
+    },
+    {
+      "id": "evidence_v1",
+      "path": "docs/query_test/ai_assistant_v16_evidence_cases_v1.json",
+      "purpose": "runner default contract-regression suite",
+      "status": "active_engineering"
+    },
+    {
+      "id": "human_v16_5",
+      "path": "docs/query_test/ai_assistant_v16_5_human_cases_v1.json",
+      "purpose": "human-style cases incl. tool-scheduling group F",
+      "status": "active_engineering"
+    },
+    {
+      "id": "smoke_v16",
+      "path": "docs/query_test/ai_assistant_evidence_smoke_cases_v16.json",
+      "purpose": "smoke subset",
+      "status": "active_engineering"
+    },
+    {
+      "id": "mixed_multitask",
+      "path": "docs/query_test/ai_assistant_mixed_multitask_cases_v1.json",
+      "purpose": "mixed multi-task diagnostics",
+      "status": "diagnostic"
+    },
+    {
+      "id": "router_v16_6",
+      "path": "docs/query_test/ai_assistant_v16_6_router_cases_v1.json",
+      "purpose": "legacy router diagnostics",
+      "status": "archived"
+    }
+  ],
+  "runs": [
+    {
+      "id": "initial-v1.0.0-v16-user-review",
+      "date": "2026-07-16",
+      "suite": "benchmark_50",
+      "n": 50,
+      "system": "v16",
+      "mean": 0.53,
+      "usable": {"count": 34, "n": 50, "rate": 0.68, "recomputed": true, "note": "recomputed at >=0.5 from score_distribution; the source file's own threshold is 0.75"},
+      "strict": {"count": 23, "n": 50, "rate": 0.46},
+      "exact": {"count": 13, "n": 50, "rate": 0.26},
+      "contract_pass": {"count": 27, "n": 50, "rate": 0.54},
+      "grade": "A-",
+      "caveats": ["freeze manifest exists but working_tree_dirty=true with 283 uncommitted files"],
+      "sources": [
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/assistant_user_accuracy_metrics.json",
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/real_user_review_final.json",
+        "docs/paper_evaluation/initial-v1.0.0/freeze_manifest.json"
+      ]
+    },
+    {
+      "id": "initial-v1.0.0-no-tool-user-review",
+      "date": "2026-07-16",
+      "suite": "benchmark_50",
+      "n": 50,
+      "system": "no_tool",
+      "mean": 0.215,
+      "usable": {"count": 13, "n": 50, "rate": 0.26, "recomputed": true},
+      "strict": {"count": 6, "n": 50, "rate": 0.12},
+      "exact": {"count": 3, "n": 50, "rate": 0.06},
+      "grade": "A-",
+      "caveats": ["same freeze caveat as v16 run"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/assistant_user_accuracy_metrics.json"]
+    },
+    {
+      "id": "dual-nl-v16",
+      "date": "2026-07",
+      "suite": "nl_50_v2",
+      "n": 50,
+      "system": "v16",
+      "mean": 0.71,
+      "usable": {"count": 41, "n": 50, "rate": 0.82},
+      "strict": {"count": 34, "n": 50, "rate": 0.68},
+      "exact": {"count": 25, "n": 50, "rate": 0.5},
+      "grade": "B+",
+      "caveats": ["31 of the 100 cases across both v2 suites reuse early results; 69 newly run (per-suite split not recorded)", "code/database not pinned for this run"],
+      "sources": [
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/natural_language/metrics.json",
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/natural_language/real_user_review.json",
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/incremental_run_manifest.json"
+      ]
+    },
+    {
+      "id": "dual-nl-no-tool",
+      "date": "2026-07",
+      "suite": "nl_50_v2",
+      "n": 50,
+      "system": "no_tool",
+      "mean": 0.245,
+      "usable": {"count": 14, "n": 50, "rate": 0.28},
+      "strict": {"count": 8, "n": 50, "rate": 0.16},
+      "exact": {"count": 7, "n": 50, "rate": 0.14},
+      "grade": "B+",
+      "caveats": ["same reuse caveat as dual-nl-v16"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/natural_language/metrics.json"]
+    },
+    {
+      "id": "dual-dc-v16",
+      "date": "2026-07",
+      "suite": "dc_50_v2",
+      "n": 50,
+      "system": "v16",
+      "mean": 0.445,
+      "usable": {"count": 26, "n": 50, "rate": 0.52},
+      "strict": {"count": 19, "n": 50, "rate": 0.38},
+      "exact": {"count": 15, "n": 50, "rate": 0.3},
+      "grade": "B",
+      "caveats": ["diagnostic suite: must not be reported as user accuracy"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/diagnostic_challenge/metrics.json"]
+    },
+    {
+      "id": "dual-dc-no-tool",
+      "date": "2026-07",
+      "suite": "dc_50_v2",
+      "n": 50,
+      "system": "no_tool",
+      "mean": 0.225,
+      "usable": {"count": 13, "n": 50, "rate": 0.26},
+      "strict": {"count": 8, "n": 50, "rate": 0.16},
+      "exact": {"count": 5, "n": 50, "rate": 0.1},
+      "grade": "B",
+      "caveats": ["diagnostic suite"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/diagnostic_challenge/metrics.json"]
+    },
+    {
+      "id": "retest-39-failures",
+      "date": "2026-07-28",
+      "suite": "nl_50_v2 + dc_50_v2 (previous failures only)",
+      "n": 39,
+      "system": "v16",
+      "mean": 0.429,
+      "usable": {"count": 18, "n": 39, "rate": 0.462},
+      "strict": {"count": 15, "n": 39, "rate": 0.385},
+      "exact": {"count": 12, "n": 39, "rate": 0.308},
+      "terminals": {"answer": 23, "clarification": 5, "correction": 3, "insufficient": 8},
+      "latency_mean_s": 43.27,
+      "grade": "B",
+      "caveats": ["failure subset by selection rule; guardrail only, contains mean reversion", "correction is not a legal terminal"],
+      "sources": [
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/scheme_b_previous_failures_retest_report_2026-07-28.md",
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/scheme_b_previous_failures_retest_manifest.json"
+      ]
+    },
+    {
+      "id": "retest-21-targeted",
+      "date": "2026-07-29",
+      "suite": "10 nl + 11 dc (non-random)",
+      "n": 21,
+      "system": "v16",
+      "mean": 0.4881,
+      "mean_previous": 0.0476,
+      "usable": {"count": 12, "n": 21, "rate": 0.571},
+      "strict": {"count": 8, "n": 21, "rate": 0.381},
+      "exact": {"count": 6, "n": 21, "rate": 0.286},
+      "contract_pass": {"count": 19, "n": 21, "rate": 0.905},
+      "latency_mean_s": 59.21,
+      "latency_median_s": 53.71,
+      "by_suite": {
+        "natural_language_10": {"mean": 0.6, "usable": 7, "strict": 4, "exact": 4, "n": 10, "latency_mean_s": 53.09},
+        "diagnostic_challenge_11": {"mean": 0.3864, "usable": 5, "strict": 4, "exact": 2, "n": 11, "latency_mean_s": 64.78}
+      },
+      "grade": "B",
+      "caveats": ["non-random targeted sample", "declares runner_contract_is_not_answer_score=true"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/contract_v3_21_retest_real_user_review_20260729.json"]
+    },
+    {
+      "id": "random3-contract-v5",
+      "date": "2026-07-29",
+      "suite": "3 diagnostic cases",
+      "n": 3,
+      "system": "v16",
+      "contract_pass": {"count": 0, "n": 3, "rate": 0.0},
+      "failure_categories": {"contract_failure": 2, "composer_policy_failure": 1},
+      "grade": "D",
+      "caveats": ["tiny sample", "latest contract signal; shows instability"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/random3_contract_v5_real_llm_run_20260729.json"]
+    },
+    {
+      "id": "contract-21-reverify",
+      "date": "2026-07-29",
+      "suite": "2 cases",
+      "n": 2,
+      "system": "v16",
+      "contract_pass": {"count": 2, "n": 2, "rate": 1.0},
+      "grade": "D",
+      "caveats": ["filename says 21 but content total=2"],
+      "sources": ["docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/natural_language/contract_v4_21_reverify_run_20260729.json"]
+    },
+    {
+      "id": "scheme-b-single-fail",
+      "date": "2026-07-28",
+      "suite": "V16-SB-001",
+      "n": 1,
+      "system": "v16",
+      "terminal": "correction",
+      "latency_s": 126.23,
+      "grade": "D",
+      "caveats": ["single case", "correct 178-record evidence retrieved but not delivered"],
+      "sources": ["docs/query_test/v16_scheme_b_fix_and_single_llm_report_2026-07-28.md"]
+    },
+    {
+      "id": "scheme-b-single-pass",
+      "date": "2026-07-28",
+      "suite": "V16-E-017",
+      "n": 1,
+      "system": "v16",
+      "terminal": "answer",
+      "latency_s": 30.31,
+      "grade": "D",
+      "caveats": ["single case"],
+      "sources": ["docs/query_test/v16_scheme_b_full_fix_report_2026-07-28.md"]
+    },
+    {
+      "id": "deterministic-suite",
+      "date": "2026-07-29",
+      "suite": "tests/test_groups.json",
+      "n": 489,
+      "system": "pytest",
+      "result": "489 passed; 43 subtests passed",
+      "grade": "C",
+      "caveats": ["contract/regression only; says nothing about answer accuracy"],
+      "sources": [
+        "tests/test_groups.json",
+        "docs/paper_evaluation/initial-v1.0.0/ai_assistant/dual_english_v2/contract_v3_21_retest_real_user_review_20260729.json"
+      ]
+    }
+  ],
+  "quotable_baselines": [
+    {
+      "label": "english user benchmark, frozen 2026-07-16",
+      "suite": "benchmark_50",
+      "n": 50,
+      "v16": {"mean": 0.53, "usable": 0.68, "strict": 0.46, "exact": 0.26},
+      "no_tool": {"mean": 0.215, "usable": 0.26, "strict": 0.12, "exact": 0.06},
+      "note": "usable recomputed at >=0.5; source file's 0.46 rate is strict"
+    },
+    {
+      "label": "english user benchmark, generation 2",
+      "suite": "nl_50_v2",
+      "n": 50,
+      "v16": {"mean": 0.71, "usable": 0.82, "strict": 0.68, "exact": 0.50},
+      "no_tool": {"mean": 0.245, "usable": 0.28, "strict": 0.16, "exact": 0.14},
+      "note": "31 of the 100 v2 cases reuse early runs; not subtractable from generation 1"
+    }
+  ],
+  "retired": [
+    {"object": "any contract pass_rate", "reason": "execution contract only", "action": "engineering log only"},
+    {"object": "correction terminal", "reason": "not a legal terminal state", "action": "archive label"},
+    {"object": "39-case improvement percentages", "reason": "failure subset + mean reversion", "action": "guardrail only"},
+    {"object": "diagnostic_challenge accuracy wording", "reason": "diagnostic suite", "action": "label as diagnostic"},
+    {"object": "router_v16_6 suite", "reason": "router removed from runtime", "action": "archived"},
+    {"object": "smoke/mixed runs from 2026-06 to 07-17", "reason": "superseded fixes", "action": "archived"},
+    {"object": "benchmark_50 46% user_success_rate", "reason": "it is strict(>=0.75), not usable", "action": "re-label when quoting"}
+  ],
+  "gaps": [
+    "no production query log; real question distribution unknown",
+    "no Chinese-language suite; all benchmarks are English",
+    "no name-layer suite (genus / Chinese name / abbreviation / CJK adjacency / dirty gene cells)",
+    "sealed_100 and sealed_15 have never been run and are not referenced by any runner",
+    "no drift assertions (index built_at vs data changes); entity/gene index caches are committed build artifacts dated 2026-09-07 and are not rebuilt at deploy",
+    "no latency SLO artifact; 43.27s appears only in report prose",
+    "no_tool comparison exists only for the two NL-50 generations; 39-case and 21-case runs have no control"
+  ]
+}

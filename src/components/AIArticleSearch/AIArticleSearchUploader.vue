@@ -15,7 +15,7 @@
       label="Upload Scientific Paper (PDF)"
       accept=".pdf"
       field-name="file"
-      auto-upload
+      :auto-upload="!selectOnly"
       @added="onFilesAdded"
       @uploaded="onUploaded"
       @failed="onFailed"
@@ -23,8 +23,8 @@
       class="full-width no-shadow custom-uploader"
     >
       <template v-slot:header="scope">
-        <div class="upload-action-grid">
-          <div class="upload-action-box example-action-box">
+        <div class="upload-action-grid" :class="{ 'upload-action-grid-single': !showExample }">
+          <div v-if="showExample" class="upload-action-box example-action-box">
             <q-btn
               unelevated
               outline
@@ -58,7 +58,7 @@
               class="full-width q-py-lg upload-button"
               @click="triggerFilePick()"
               :loading="scope.isUploading"
-              :disable="scope.isUploading"
+              :disable="scope.isUploading || disabled"
             >
               <div class="column items-center no-wrap">
                 <q-icon v-if="!scope.isUploading" name="add" size="32px" class="q-mb-sm" />
@@ -99,6 +99,9 @@
   grid-template-columns: minmax(220px, 0.38fr) minmax(320px, 0.62fr);
   gap: 20px;
   align-items: stretch;
+}
+.upload-action-grid-single {
+  grid-template-columns: 1fr;
 }
 
 .upload-action-box {
@@ -146,6 +149,11 @@ import {
 } from 'src/utils/aiArticleSearchSession'
 
 const $q = useQuasar()
+const { showExample, selectOnly, disabled } = defineProps({
+  showExample: { type: Boolean, default: true },
+  selectOnly: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+})
 const uploader = ref(null)
 
 const nativeFileInput = ref(null)
@@ -162,6 +170,7 @@ const uploadHeaders = computed(() => [
 const emit = defineEmits(['extraction-start', 'task-queued', 'extraction-error', 'pdf-selected'])
 
 const triggerFilePick = () => {
+  if (disabled) return
   if (nativeFileInput.value) {
     nativeFileInput.value.click()
   } else {
@@ -242,14 +251,16 @@ const onFilesAdded = (files) => {
 }
 
 const onNativeFileChange = (event) => {
-  const files = event.target.files
-  if (files && files.length > 0) {
-    emit('pdf-selected', files[0])
-    if (uploader.value) {
-      uploader.value.addFiles(files)
-    }
-  }
+  const file = event.target.files?.[0]
   event.target.value = ''
+  if (!file || disabled) return
+  if (!/\.pdf$/i.test(file.name)) {
+    emit('extraction-error', 'Choose a PDF file.')
+    return
+  }
+  // Workbench drafts stay entirely local until its shared Submit is clicked.
+  if (selectOnly) emit('pdf-selected', file)
+  else uploader.value?.addFiles([file])
 }
 
 const onUploading = () => {
@@ -285,6 +296,6 @@ const onFailed = (info) => {
 }
 
 onMounted(() => {
-  void preloadExampleArticle()
+  if (showExample) void preloadExampleArticle()
 })
 </script>

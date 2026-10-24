@@ -22,6 +22,7 @@ from api.sequence_routes import sequence_bp
 from api.export_routes import export_bp
 from api.ai_routes import ai_bp
 from api.ai_article_search_routes import ai_article_search_bp
+from api.ai_workbench_routes import ai_workbench_bp
 from workers.ai_article_search_worker import start_background_workers as start_ai_article_search_workers
 from services.anti_scraping import normalize_cors_origins, register_anti_scraping, validate_production_cors
 from services.data_exposure_policy import safe_error_message
@@ -48,6 +49,7 @@ app.register_blueprint(sequence_bp, url_prefix='/api')
 app.register_blueprint(export_bp, url_prefix='/api')
 app.register_blueprint(ai_bp, url_prefix='/api')
 app.register_blueprint(ai_article_search_bp, url_prefix='/api/AI_article_search')
+app.register_blueprint(ai_workbench_bp, url_prefix='/api/ai')
 
 
 if __name__ == '__main__':

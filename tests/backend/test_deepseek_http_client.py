@@ -25,6 +25,20 @@ class FakeResponse:
 
 
 class DeepSeekHttpClientTests(unittest.TestCase):
+    def test_forwards_unlimited_and_explicit_timeouts(self):
+        for timeout in (None, 0, 0.25, 17):
+            with self.subTest(timeout=timeout), patch.object(deepseek_http_client, "_get_session") as get_session:
+                response = deepseek_http_client.post_chat_completions(
+                    "https://api.deepseek.test/v1/", "key", {"messages": []}, timeout=timeout,
+                )
+                get_session.return_value.post.assert_called_once_with(
+                    "https://api.deepseek.test/v1/chat/completions",
+                    headers={"Authorization": "Bearer key", "Content-Type": "application/json"},
+                    json={"messages": []},
+                    timeout=timeout,
+                )
+                self.assertIs(response, get_session.return_value.post.return_value)
+
     def tearDown(self):
         if hasattr(deepseek_http_client._thread_local, "session"):
             delattr(deepseek_http_client._thread_local, "session")

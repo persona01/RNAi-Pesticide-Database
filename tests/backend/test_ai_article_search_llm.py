@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -13,6 +14,21 @@ from services.ai_article_search_llm import DeepSeekV4FlashLLM  # noqa: E402
 
 
 class DeepSeekV4FlashLLMTests(unittest.TestCase):
+    def test_default_and_explicit_timeouts_reach_both_clients(self) -> None:
+        for kwargs, expected in [({}, None), ({"timeout": None}, None), ({"timeout": 0}, 0), ({"timeout": 0.25}, 0.25)]:
+            with (
+                self.subTest(kwargs=kwargs),
+                patch.dict(os.environ, {"DEEPSEEK_EXTRACT_TIMEOUT": "300"}),
+                patch("services.ai_article_search_llm.httpx.Client") as http_client,
+                patch("services.ai_article_search_llm.OpenAI") as openai,
+            ):
+                llm = DeepSeekV4FlashLLM(api_key="test-key", **kwargs)
+
+                self.assertEqual(expected, llm.timeout)
+                http_client.assert_called_once_with(trust_env=False, timeout=expected)
+                self.assertEqual(expected, openai.call_args.kwargs["timeout"])
+                self.assertEqual(3, openai.call_args.kwargs["max_retries"])
+
     def test_disables_environment_proxy_loading_for_httpx_client(self) -> None:
         fake_http_client = object()
         fake_openai = MagicMock()

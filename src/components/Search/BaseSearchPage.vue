@@ -323,7 +323,6 @@ import VueEasyLightbox from 'vue-easy-lightbox'
 import { useRouter, useRoute } from 'vue-router'
 import { clearCache } from '../../utils/cacheManager.js'
 import { downloadsEnabled, fetchTableSchema, fetchTableFacets } from '../../api/api.js'
-import { loadStaticFacetLists } from './staticFacetOptions'
 import { normalizeSearchText } from './searchText'
 import SearchTableAdapter from './SearchTableAdapter.vue'
 
@@ -429,19 +428,15 @@ export default defineComponent({
     }
 
     const syncFacetListsFromBackend = async () => {
-      const staticFacetMap = await loadStaticFacetLists(props.tableName)
-      const staticFacetColumns = new Set(Object.keys(staticFacetMap))
-
       const facetColumns = effectiveColumns.value
         .filter((col) => col?.filter && ['single', 'multiple'].includes(col.filter.type || 'multiple'))
         .map(col => col.key)
 
-      const dynamicFacetColumns = facetColumns.filter((key) => !staticFacetColumns.has(key))
       let facetMap = {}
 
-      if (dynamicFacetColumns.length) {
+      if (facetColumns.length) {
         try {
-          const response = await measureAsync('facet sync', () => fetchTableFacets(props.tableName, dynamicFacetColumns), {
+          const response = await measureAsync('facet sync', () => fetchTableFacets(props.tableName, facetColumns), {
             metric: 'dataRequest',
             route: props.tableName,
             scope: 'search-init',
@@ -450,7 +445,7 @@ export default defineComponent({
           })
           facetMap = response?.data || {}
         } catch (error) {
-          console.warn(`[BaseSearchPage] Failed to load dynamic facets for ${props.tableName}:`, error)
+          console.warn(`[BaseSearchPage] Failed to load facets for ${props.tableName}:`, error)
         }
       }
 
@@ -459,7 +454,6 @@ export default defineComponent({
           return cloneColumn(col)
         }
 
-        const staticList = staticFacetMap[col.key] || []
         const dynamicList = (facetMap[col.key] || [])
           .map((item) => ({
             text: String(item.value),
@@ -470,7 +464,7 @@ export default defineComponent({
           ...cloneColumn(col),
           filter: {
             ...col.filter,
-            list: staticList.length ? staticList : dynamicList,
+            list: dynamicList,
           },
         }
       })

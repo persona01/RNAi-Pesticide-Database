@@ -7,9 +7,9 @@ from config import VALID_TABLES
 from database import get_db
 from search_index import (
     build_search_index_clause,
-    ensure_search_index_ready,
     get_fuzzy_search_cache,
     search_index_counts,
+    search_index_ready,
     search_index_suggestions,
 )
 from search_text import normalize_search_text
@@ -19,6 +19,10 @@ from services.data_exposure_policy import safe_error_message
 from sql_utils import build_select_clause, quote_identifier
 
 search_bp = Blueprint('search', __name__)
+
+
+def _index_not_ready():
+    return jsonify({"error": "Search index is not ready", "code": "INDEX_NOT_READY"}), 503
 
 
 def _search_fields(all_columns, column, default_fields):
@@ -79,7 +83,8 @@ def global_search():
     default_fields = ['Target Pest', 'Pest Order', 'Target Gene', 'Gene Type', 'PMID', 'Reference']
     conn = get_db()
     try:
-        ensure_search_index_ready(conn)
+        if not search_index_ready(conn):
+            return _index_not_ready()
         counts = {}
         suggestions = set()
 
@@ -149,7 +154,8 @@ def fuzzy_search():
 
     conn = get_db()
     try:
-        ensure_search_index_ready(conn)
+        if not search_index_ready(conn):
+            return _index_not_ready()
         counts = {}
         suggestions = set()
         matched_ids = {}

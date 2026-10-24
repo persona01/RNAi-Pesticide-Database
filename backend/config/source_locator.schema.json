@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_locator.schema.json",
+  "title": "SourceLocator v1",
+  "type": "object",
+  "required": ["source_id", "source_type", "document_id", "submission_id", "table_name", "row_id", "page", "section", "figure_or_table", "quote", "char_start", "char_end", "precision", "locator_status"],
+  "properties": {
+    "source_id": {"type": "string", "pattern": "^source:(paper|database_row|external):"},
+    "source_type": {"enum": ["paper", "database_row", "external"]},
+    "document_id": {"type": ["string", "null"]},
+    "submission_id": {"type": ["integer", "null"], "minimum": 1},
+    "table_name": {"type": ["string", "null"]},
+    "row_id": {"type": ["string", "null"]},
+    "evidence_variant_id": {"type": "string"},
+    "logical_field": {"type": "string"},
+    "page": {"type": ["integer", "null"], "minimum": 1},
+    "section": {"type": ["string", "null"]},
+    "figure_or_table": {"type": ["string", "null"]},
+    "quote": {"type": "string"},
+    "char_start": {"type": ["integer", "null"], "minimum": 0},
+    "char_end": {"type": ["integer", "null"], "minimum": 0},
+    "precision": {"enum": ["row", "page", "section", "figure", "quote", "char_span", "unresolved"]},
+    "locator_status": {"enum": ["verified", "unverified", "missing"]}
+  },
+  "additionalProperties": true
+}

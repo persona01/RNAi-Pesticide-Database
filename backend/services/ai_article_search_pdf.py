@@ -70,6 +70,7 @@ class AIArticleSearchPdfParser:
         file_path: str,
         progress_callback: Optional[Callable[[int, int], None]] = None,
         max_pages: Optional[int] = None,
+        cancel_callback=None,
     ) -> List[Dict[str, Any]]:
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"PDF file not found: {file_path}")
@@ -81,6 +82,8 @@ class AIArticleSearchPdfParser:
 
         try:
             for page_index in range(total_pages):
+                if cancel_callback:
+                    cancel_callback()
                 page = doc[page_index]
                 analysis = self._analyze_page(page)
 

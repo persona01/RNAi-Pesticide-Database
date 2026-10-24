@@ -16,7 +16,10 @@ from backend_operator.ai_article_search_db import (
     set_submission_warning,
     update_submission_progress,
 )
+from backend_operator.ai_reader_checkpoints import (ensure_checkpoint_schema, load_window, save_window, recover_interrupted)
 from backend_operator.ai_reader_repository import persist_ai_reader_entities
+from backend_operator.fact_graph_repository import persist_fact_graph
+from services.fact_graph.compiler import compile_reader_graph
 from backend_operator.error_report import write_error_report
 from services.ai_article_search_processor import (
     AIArticleSearchProcessor,
@@ -24,11 +27,9 @@ from services.ai_article_search_processor import (
     TaskCancelledError,
 )
 
-MAX_ATTEMPTS = 3
-RETRY_DELAY_SECONDS = 20
 IDLE_SLEEP_SECONDS = 3
 DEFAULT_WORKER_COUNT = 1
-CONGESTION_MESSAGE = "AI_article_search extraction is congested. Please try again later."
+SLOW_REQUEST_MESSAGE = "A paper extraction request has exceeded 90 seconds. The task is still running."
 _worker_threads = []
 _worker_lock = threading.Lock()
 
@@ -93,10 +94,17 @@ def _diagnostic_summary(internal_result):
 def _persist_result(conn, submission_id, output, source_file, file_path, mime_type, sha256):
     if not isinstance(output, AIReaderProcessOutput):
         raise TypeError("AI Reader worker requires AIReaderProcessOutput")
+    # Compile and validate before any result is marked ready for publication.
+    internal_result = dict(output.internal_result)
+    for version in ("pipeline_version", "policy_version", "prompt_version"):
+        internal_result.setdefault(version, output.public_result.get(version) or "")
+    graph = compile_reader_graph(internal_result, submission_id=submission_id, document_sha256=sha256)
     public_result = json.loads(json.dumps(output.public_result, ensure_ascii=False))
     public_result.setdefault("document", {})
     public_result["document"]["source_file"] = source_file
     public_result["document"]["sha256"] = sha256
+    from services.ai_reader_pipeline.record_labels import label_public_records
+    public_result = label_public_records(public_result, refresh=True)
     classification = public_result.get("classification") or {}
     category = str(classification.get("primary_category") or "").lower()
     conn.execute(
@@ -147,7 +155,7 @@ def _persist_result(conn, submission_id, output, source_file, file_path, mime_ty
     persist_ai_reader_entities(
         conn,
         submission_id=submission_id,
-        result=output.internal_result,
+        result=graph["internal_result"],
         policy_version=str(public_result.get("policy_version") or ""),
     )
     log_submission(
@@ -161,6 +169,7 @@ def _persist_result(conn, submission_id, output, source_file, file_path, mime_ty
             sort_keys=True,
         ),
     )
+    persist_fact_graph(conn, graph)
 
 
 def _update_progress(submission_id, stage, progress, conn=None):
@@ -229,42 +238,11 @@ def _mark_cancelled(conn, submission_id, message):
 
 def _handle_failure(conn, submission_row, exc):
     submission_id = submission_row["id"]
-    attempt_count = int(submission_row["attempt_count"] or 0)
-    error_message = str(exc)
-    retryable = attempt_count < MAX_ATTEMPTS
-
-    if retryable:
-        conn.execute(
-            """
-            UPDATE downstream_reference_submissions
-            SET status = 'retrying',
-                stage = 'retry_wait',
-                progress = 0,
-                next_retry_at = NOW() + (%s * INTERVAL '1 second'),
-                error_code = 'retryable_error',
-                error_message = %s,
-                updated_at = NOW()
-            WHERE id = %s
-            """,
-            (RETRY_DELAY_SECONDS, error_message, submission_id),
-        )
-        log_submission(conn, submission_id, 'retry', 'worker', f'Retry scheduled after error: {error_message}')
-    else:
-        conn.execute(
-            """
-            UPDATE downstream_reference_submissions
-            SET status = 'failed',
-                stage = 'failed',
-                progress = 100,
-                finished_at = NOW(),
-                error_code = 'terminal_error',
-                error_message = %s,
-                updated_at = NOW()
-            WHERE id = %s
-            """,
-            (error_message, submission_id),
-        )
-        log_submission(conn, submission_id, 'fail', 'worker', f'Final failure: {error_message}')
+    conn.execute("""UPDATE downstream_reference_submissions SET
+        status='failed', stage='failed', finished_at=NOW(), error_code='reader_failed',
+        error_message=%s, next_retry_at=NULL, warning_message=NULL, updated_at=NOW() WHERE id=%s""",
+        (str(exc), submission_id))
+    log_submission(conn, submission_id, 'fail', 'worker', f'Failed; completed windows retained: {exc}')
 
 
 def process_submission(processor, submission_row):
@@ -285,8 +263,8 @@ def process_submission(processor, submission_row):
         def report_stage(stage, progress):
             _update_progress(submission_id, stage, progress)
 
-        def report_congestion(_label):
-            _set_warning_message(submission_id, CONGESTION_MESSAGE)
+        def report_slow_request(_label):
+            _set_warning_message(submission_id, SLOW_REQUEST_MESSAGE)
 
         def clear_congestion():
             _clear_warning_message(submission_id)
@@ -315,11 +293,23 @@ def process_submission(processor, submission_row):
             progress_callback=report_progress,
             cancel_callback=lambda: _is_cancel_requested(submission_id),
             stage_callback=report_stage,
-            slow_request_callback=report_congestion,
+            slow_request_callback=report_slow_request,
             clear_warning_callback=clear_congestion,
             document_sha256=sha256,
+            load_window_callback=lambda index, signature: load_window(submission_id, index, signature),
+            save_window_callback=lambda index, signature, payload: save_window(submission_id, index, signature, payload),
         )
+        # Serialize completion with cancel; cancellation cannot later publish success.
+        row = conn.execute("SELECT status,stage FROM downstream_reference_submissions WHERE id=%s FOR UPDATE", (submission_id,)).fetchone()
+        if row is None or row["stage"] == "cancelling" or row["status"] == "cancelled":
+            raise TaskCancelledError("Task cancelled before publication.")
+        persistence_started = time.perf_counter()
         _persist_result(conn, submission_id, output, source_file, file_path, mime_type, sha256)
+        log_submission(conn, submission_id, 'timings', 'worker', json.dumps({
+            **output.internal_result.get('diagnostics', {}).get('timings', {}),
+            'persistence_ms': round((time.perf_counter()-persistence_started)*1000,2),
+            'windows': output.internal_result.get('diagnostics', {}).get('extraction', {}).get('windows', []),
+        }, ensure_ascii=False))
         _clear_warning_message(submission_id, conn)
         log_submission(conn, submission_id, 'done', 'worker', 'AI_article_search extraction completed successfully.')
         conn.commit()
@@ -368,21 +358,32 @@ def process_submission(processor, submission_row):
 
 
 def run_forever(worker_name="AI-article-search-worker"):
-    processor = AIArticleSearchProcessor()
-    print(f"[{worker_name}] Started")
-
-    while True:
-        submission_row = claim_next_submission()
-        if submission_row is None:
-            time.sleep(IDLE_SLEEP_SECONDS)
-            continue
-
-        try:
-            print(f"[{worker_name}] Processing task {submission_row['id']}")
-            process_submission(processor, submission_row)
-        except Exception as exc:
-            print(f"[{worker_name}] Task {submission_row['id']} failed: {exc}")
-            time.sleep(1)
+    lock_conn = get_ai_article_search_db()
+    try:
+        locked = lock_conn.execute("SELECT pg_try_advisory_lock(71940327) AS locked").fetchone()["locked"]
+        lock_conn.commit()
+        if not locked:
+            print(f"[{worker_name}] Another Reader worker owns the queue", flush=True)
+            return
+        ensure_checkpoint_schema()
+        recover_interrupted()
+        processor = AIArticleSearchProcessor()
+        print(f"[{worker_name}] Started", flush=True)
+        while True:
+            submission_row = claim_next_submission()
+            if submission_row is None:
+                time.sleep(IDLE_SLEEP_SECONDS)
+                continue
+            try:
+                print(f"[{worker_name}] Processing task {submission_row['id']}", flush=True)
+                process_submission(processor, submission_row)
+            except Exception as exc:
+                print(f"[{worker_name}] Task {submission_row['id']} failed: {exc}", flush=True)
+    finally:
+        lock_conn.rollback()
+        lock_conn.execute("SELECT pg_advisory_unlock(71940327)")
+        lock_conn.commit()
+        lock_conn.close()
 
 
 def start_background_workers(worker_count=DEFAULT_WORKER_COUNT):

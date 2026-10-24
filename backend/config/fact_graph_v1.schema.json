@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fact_graph_v1.schema.json",
+  "title": "Fact Graph exchange contract (canonical node vocabulary v2)",
+  "type": "object",
+  "required": ["graph_schema_version", "build_id", "scope_key", "submission_id", "origin", "pipeline_version", "policy_version", "nodes", "edges", "sources", "entity_links"],
+  "properties": {
+    "graph_schema_version": {"enum": ["fact-graph-1", "fact-graph-2"]},
+    "build_id": {"type": "string", "pattern": "^build:[a-f0-9]{64}$"},
+    "scope_key": {"type": "string", "pattern": "^(submission|record):"},
+    "submission_id": {"type": ["integer", "null"]},
+    "origin": {"enum": ["reader", "database_row"]},
+    "pipeline_version": {"type": "string"},
+    "policy_version": {"type": "string"},
+    "nodes": {"type": "array", "items": {"anyOf": [{"$ref": "#/$defs/node"}, {"$ref": "#/$defs/legacy_node"}]}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "sources": {"type": "array", "items": {"$ref": "source_locator.schema.json"}},
+    "entity_links": {"type": "array", "items": {
+      "type": "object", "required": ["local_id", "canonical_id", "entity_type", "payload"],
+      "properties": {"entity_type": {"enum": ["gene", "taxon", "rna"]}}
+    }},
+    "internal_result": {"type": "object"},
+    "projection_refs": {"type": "array"}
+  },
+  "allOf": [{
+    "if": {"properties": {"graph_schema_version": {"const": "fact-graph-2"}}},
+    "then": {"properties": {"nodes": {"items": {"$ref": "#/$defs/node"}}}}
+  }],
+  "$defs": {
+    "legacy_node": {
+      "type": "object", "required": ["node_id", "node_type", "payload"],
+      "properties": {
+        "node_id": {"type": "string", "minLength": 1},
+        "node_type": {"enum": ["entry", "variant", "record", "rna"]},
+        "payload": {"type": "object"}
+      }
+    },
+    "node": {
+      "type": "object", "required": ["node_id", "node_type", "payload"],
+      "properties": {
+        "node_id": {"type": "string", "minLength": 1},
+        "node_type": {"enum": ["document", "paper_entry", "evidence_variant", "database_record", "taxon", "gene", "rna_sequence", "unresolved_taxon", "unresolved_gene", "condition", "outcome", "source"]},
+        "payload": {"type": "object"}
+      }
+    },
+    "edge": {
+      "type": "object", "required": ["edge_id", "subject_id", "predicate", "object_id", "context_key", "payload", "source_ids"],
+      "properties": {
+        "edge_id": {"type": "string", "pattern": "^edge:[a-f0-9]{64}$"},
+        "subject_id": {"type": "string"},
+        "object_id": {"type": "string"},
+        "context_key": {"type": "string"},
+        "predicate": {"enum": ["DOCUMENT_HAS_ENTRY", "ENTRY_HAS_VARIANT", "VARIANT_TARGETS_GENE", "VARIANT_TARGETS_PEST", "VARIANT_USES_SEQUENCE", "VARIANT_HAS_CONDITION", "VARIANT_REPORTS_OUTCOME", "VARIANT_SUPPORTED_BY", "DB_RECORD_PROJECTS_VARIANT", "RECORD_HAS_GENE", "RECORD_HAS_TAXON"]},
+        "payload": {"type": "object"},
+        "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "object_ref": {
+      "type": "object", "required": ["kind", "id", "build_id", "scope_key"],
+      "properties": {
+        "kind": {"const": "fact_graph_node"},
+        "id": {"type": "string"},
+        "build_id": {"type": "string"},
+        "scope_key": {"type": "string"}
+      }
+    }
+  }
+}

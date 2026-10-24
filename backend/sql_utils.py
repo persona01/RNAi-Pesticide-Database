@@ -13,6 +13,13 @@ def quote_identifier(identifier: str) -> str:
     return '"' + str(identifier).replace('"', '""') + '"'
 
 
+def quote_literal(value: str) -> str:
+    """Return a safe single-quoted SQL literal."""
+    if value is None:
+        raise ValueError("Literal cannot be None")
+    return "'" + str(value).replace("'", "''") + "'"
+
+
 def _text_expr(column: str) -> str:
     return f'CAST({quote_identifier(column)} AS TEXT)'
 

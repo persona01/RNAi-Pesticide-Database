@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import threading
 import time
+import weakref
 from dataclasses import dataclass
 from typing import Callable, Iterator
 
@@ -78,7 +79,9 @@ _LLM_GATES = {
 _DB_GATE = _SemaphoreGate(ASSISTANT_DB_MAX_INFLIGHT)
 _TOOL_GATE = _SemaphoreGate(ASSISTANT_TOOL_MAX_INFLIGHT)
 
-_SESSION_LOCKS: dict[str, threading.Semaphore] = {}
+# Session keys come from clients, so this registry must not retain them. The
+# weak mapping drops a gate as soon as no running request holds it.
+_SESSION_LOCKS: "weakref.WeakValueDictionary[str, threading.Semaphore]" = weakref.WeakValueDictionary()
 _SESSION_LOCKS_LOCK = threading.Lock()
 
 

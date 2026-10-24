@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Offline script to build species_alias_cache.json.
 
 Queries PostgreSQL for unique species, then enriches each with:
@@ -45,8 +45,8 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-_CACHE_PATH = _BACKEND_DIR.parent / "test" / "backend_operator" / "species_alias_cache.json"
-_NCBi_CACHE_PATH = _BACKEND_DIR.parent / "test" / "backend_operator" / "ncbi_cache.json"
+_CACHE_PATH = _BACKEND_DIR.parent / "data" / "reference_caches" / "species_alias_cache.json"
+_NCBi_CACHE_PATH = _BACKEND_DIR.parent / "data" / "reference_caches" / "ncbi_cache.json"
 _EXPIRE_DAYS = 30
 
 

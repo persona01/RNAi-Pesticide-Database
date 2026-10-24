@@ -31,7 +31,7 @@ from openai import OpenAI
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.getLogger(__name__)
 
-_CACHE_PATH = _BACKEND_DIR.parent / "test" / "backend_operator" / "species_alias_cache.json"
+_CACHE_PATH = _BACKEND_DIR.parent / "data" / "reference_caches" / "species_alias_cache.json"
 _BATCH_SIZE = 10
 _ZH_RE = re.compile(r"^[\u4e00-\u9fff\uff08\uff09\u3001\u00b7\u2014]{1,20}$")
 

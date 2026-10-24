@@ -2,132 +2,24 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
 from ._common import normalize_text, tokenize, unique_sorted, _word_boundary_in
+from .entity_record_lookup import EntityRecordLookup, index_fingerprint
 
 log = logging.getLogger(__name__)
 
 _ROOT = Path(__file__).resolve().parents[2]
 _CACHE_PATH = _ROOT / "ai_indexes_cache" / "entity_index_cache.json"
+_RECORD_LOOKUP_PATH = _ROOT / "ai_indexes_cache" / "entity_record_lookup_cache.json"
 _STALE_DAYS = 30
 
-# Order aliases: canonical -> [Chinese, English variant]
-# Used by extract_hints() to match pest-order queries like "鳞翅目" or "Lepidopteran".
-_ORDER_ALIASES = {
-    "Lepidoptera": ["鳞翅目", "lepidoptera"],
-    "Hemiptera": ["半翅目", "hemiptera"],
-    "Coleoptera": ["鞘翅目", "coleoptera"],
-    "Diptera": ["双翅目", "diptera"],
-    "Thysanoptera": ["缨翅目", "thysanoptera"],
-    "Orthoptera": ["直翅目", "orthoptera"],
-    "Hymenoptera": ["膜翅目", "hymenoptera"],
-    "Blattodea": ["蜚蠊目", "blattodea"],
-    "Lepidopteran": ["鳞翅目"],
-}
-
-_LITERAL_SPECIES_RE = re.compile(r"\b([A-Z][a-z]{2,}\s+[a-z][a-z-]{2,})\b")
-_NON_SPECIES_LITERAL_STARTS = {
-    # existing
-    "can",
-    "show",
-    "how",
-    "what",
-    "which",
-    "open",
-    "pull",
-    "high",
-    "rnai",
-    "why",
-    "explain",
-    "tell",
-    "describe",
-    "discuss",
-    "compare",
-    # operation verbs (prevent false species matches)
-    "list",
-    "find",
-    "count",
-    "get",
-    "give",
-    "fetch",
-    "search",
-    "retrieve",
-    "display",
-    "browse",
-    "select",
-    "return",
-    "check",
-    "look",
-    "bring",
-    "take",
-    "make",
-    "help",
-    "need",
-    "want",
-    "accession",
-    "application",
-    "category",
-    "delivery",
-    "gene",
-    "material",
-    "method",
-    "microbe",
-    "pest",
-    "plant",
-    "rank",
-    "record",
-    "records",
-    "sequence",
-    "table",
-    "tables",
-    "target",
-    "transgenic",
-    "values",
-    "vector",
-}
-_NON_SPECIES_LITERAL_SECONDS = {
-    "across",
-    "and",
-    "by",
-    "count",
-    "different",
-    "for",
-    "from",
-    "in",
-    "is",
-    "list",
-    "lookup",
-    "method",
-    "not",
-    "of",
-    "or",
-    "order",
-    "present",
-    "rank",
-    "reported",
-    "show",
-    "present",
-    "record",
-    "records",
-    "result",
-    "results",
-    "sequence",
-    "site",
-    "target",
-    "table",
-    "tables",
-    "to",
-    "value",
-    "values",
-    "versus",
-    "vs",
-    "with",
-}
+# Order aliases moved to backend/config/pest_order_aliases.json when
+# extract_hints() (their only consumer) was removed. Literal-species extraction
+# was removed in the same change; its stop-word sets are gone with it.
 
 
 @dataclass
@@ -143,23 +35,15 @@ class EntityRecord:
         return unique_sorted([self.canonical_name, *self.aliases])
 
 
-def _is_valid_literal_species(value: str) -> bool:
-    text = str(value or "").strip()
-    if not _LITERAL_SPECIES_RE.fullmatch(text):
-        return False
-    parts = text.split()
-    if len(parts) != 2:
-        return False
-    first, second = parts[0].lower(), parts[1].lower()
-    return first not in _NON_SPECIES_LITERAL_STARTS and second not in _NON_SPECIES_LITERAL_SECONDS
-
-
 class EntityIndex:
     def __init__(self):
         self.records: list[EntityRecord] = []
+        self.record_lookup: EntityRecordLookup | None = None
         self._cache_timestamp: str | None = None
+        self._cache_fingerprint: str | None = None
         self._normalization_available: bool = False
         self._build()
+        self._load_record_lookup()
 
     def _add_record(self, record: EntityRecord):
         existing = next(
@@ -198,6 +82,7 @@ class EntityIndex:
             return
 
         self._cache_timestamp = data.get("built_at")
+        self._cache_fingerprint = index_fingerprint(data)
         self._normalization_available = bool(data.get("normalization_available"))
 
         if self._cache_timestamp:
@@ -232,6 +117,25 @@ class EntityIndex:
 
         log.info("[EntityIndex] loaded %d records from cache (built_at=%s, normalization=%s)",
                  loaded, self._cache_timestamp, self._normalization_available)
+
+    def _load_record_lookup(self):
+        if not _RECORD_LOOKUP_PATH.exists():
+            return
+        try:
+            payload = json.loads(_RECORD_LOOKUP_PATH.read_text(encoding="utf-8"))
+            if (payload.get("entity_index_built_at") != self._cache_timestamp
+                    or payload.get("entity_index_fingerprint") != self._cache_fingerprint):
+                log.warning("[EntityIndex] record lookup was built from a different entity index")
+                return
+            self.record_lookup = EntityRecordLookup(payload, [record.__dict__ for record in self.records])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            log.warning("[EntityIndex] record lookup unavailable: %s", exc)
+
+    def lookup_database_records(self, value: str, *, entity_type: str = "species") -> list[dict]:
+        """Return exact-alias database rows; ambiguous aliases match raw text only."""
+        if self.record_lookup is None:
+            return []
+        return self.record_lookup.records_for(value, entity_type=entity_type)
 
     # ------------------------------------------------------------------
     # Matching
@@ -292,55 +196,6 @@ class EntityIndex:
 
         scored.sort(key=lambda item: (-item["score"], item["canonical_name"]))
         return scored[:top_k]
-
-    def extract_hints(self, query: str) -> dict:
-        lowered = normalize_text(query)
-        entity_candidates = self.search(query, top_k=8)
-        species_candidates = [item for item in entity_candidates if item["entity_type"] == "species"]
-        seen_species = {normalize_text(item["canonical_name"]) for item in species_candidates}
-        for match in _LITERAL_SPECIES_RE.findall(query or ""):
-            canonical = str(match).strip()
-            canonical_norm = normalize_text(canonical)
-            if not canonical or canonical_norm in seen_species or not _is_valid_literal_species(canonical):
-                continue
-            species_candidates.append(
-                {
-                    "entity_type": "species",
-                    "canonical_name": canonical,
-                    "aliases": [canonical],
-                    "taxonomy_id": None,
-                    "source": "literal_query",
-                    "table_scope": [],
-                    "score": 0.97,
-                    "matched_alias": canonical,
-                }
-            )
-            seen_species.add(canonical_norm)
-        species_candidates.sort(key=lambda item: (-float(item.get("score", 0.0)), item.get("canonical_name", "")))
-        order_candidates = []
-        for canonical, aliases in _ORDER_ALIASES.items():
-            terms = unique_sorted([canonical, *aliases])
-            for term in terms:
-                term_norm = normalize_text(term)
-                if term_norm and (term_norm == lowered or term_norm in lowered):
-                    order_candidates.append(
-                        {
-                            "entity_type": "pest_order",
-                            "canonical_name": canonical,
-                            "aliases": terms,
-                            "score": 0.98 if term_norm == lowered else 0.88,
-                            "matched_alias": term,
-                            "source": "order_alias",
-                        }
-                    )
-                    break
-
-        return {
-            "entity_candidates": entity_candidates,
-            "species_candidates": species_candidates,
-            "order_candidates": order_candidates,
-            "resolved_entities": [item for item in entity_candidates if item["score"] >= 0.85],
-        }
 
     def resolve(self, query: str, entity_type: str | None = None) -> dict | None:
         candidates = self.search(query, top_k=1, entity_type=entity_type)

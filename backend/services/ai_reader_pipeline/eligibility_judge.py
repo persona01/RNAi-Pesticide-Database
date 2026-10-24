@@ -207,7 +207,7 @@ def judge_candidates(
     candidates: Sequence[Mapping[str, Any]],
     llm_call: Callable[[list[dict[str, str]]], Any],
 ) -> EligibilityJudgeResult:
-    """Judge a window batch, allowing one policy-preserving schema repair."""
+    """Judge a window batch once; malformed decisions remain explicitly uncertain."""
     prepared = [dict(candidate) for candidate in candidates]
     candidate_ids = _candidate_ids(prepared)
     messages = build_judge_messages(
@@ -221,42 +221,9 @@ def judge_candidates(
         decisions = _validate_response(
             response, candidate_ids=candidate_ids, window_text=window_text
         )
-    except EligibilityJudgeError as initial_error:
-        repair_attempted = True
-        repair_messages = [
-            {
-                "role": "system",
-                "content": (
-                    JUDGE_POLICY
-                    + "\nRepair the invalid prior response to this exact contract. "
-                    "Apply the complete eligibility policy again; do not merely "
-                    "preserve prior decisions."
-                ),
-            },
-            {
-                "role": "user",
-                "content": json.dumps(
-                    {
-                        "validation_error": str(initial_error),
-                        "invalid_response": response,
-                        "source_pages": list(source_pages),
-                        "source_window": window_text,
-                        "candidates": prepared,
-                    },
-                    ensure_ascii=False,
-                ),
-            },
-        ]
-        repaired = llm_call(repair_messages)
-        try:
-            decisions = _validate_response(
-                repaired, candidate_ids=candidate_ids, window_text=window_text
-            )
-        except EligibilityJudgeError as repair_error:
-            decisions = _uncertain_decisions(
-                candidate_ids,
-                reason_code=f"judge_contract_invalid:{repair_error}",
-            )
+    except EligibilityJudgeError as error:
+        # Retain uncertain records for review rather than repeating semantic extraction.
+        decisions = _uncertain_decisions(candidate_ids, reason_code=f"judge_contract_invalid:{error}")
 
     grounded_decisions: list[dict[str, str]] = []
     for decision in decisions:

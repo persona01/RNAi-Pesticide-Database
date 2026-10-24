@@ -4,12 +4,15 @@ from itertools import product
 import re
 from config import VALID_TABLES
 from database import get_db
+from services.bounded_cache import BoundedLRUDict
 from services.data_exposure_policy import append_visible_row_filter, cache_scope_suffix, safe_error_message
 
 stats_bp = Blueprint('stats', __name__)
 
-# Global in-memory cache to avoid recomputing homepage aggregates on every request.
-STATS_CACHE = {}
+# Per-worker cache for homepage aggregates. Bounded because the sankey variant
+# keys are derived from request parameters.
+STATS_CACHE = BoundedLRUDict(max_entries=64)
+MAX_SANKEY_FIELDS = 4
 
 
 def _visible_sql(table, *, prefix='WHERE'):
@@ -478,10 +481,13 @@ def sankey_stats():
         return jsonify({'nodes': [], 'links': []})
 
     fields_list = [f.strip() for f in fields_str.split(',') if f.strip()]
+    fields_list = list(dict.fromkeys(fields_list))
     if len(fields_list) < 2:
         return jsonify({'nodes': [], 'links': []})
+    if len(fields_list) > MAX_SANKEY_FIELDS:
+        return jsonify({'error': f'At most {MAX_SANKEY_FIELDS} sankey fields are supported'}), 400
 
-    cache_key = f"sankey_v2_{cache_scope_suffix()}_{fields_str}"
+    cache_key = f"sankey_v2_{cache_scope_suffix()}_{','.join(fields_list)}"
     if cache_key in STATS_CACHE:
         return jsonify(STATS_CACHE[cache_key])
 

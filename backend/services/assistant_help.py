@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from .ai_indexes._common import normalize_text
 from .assistant_runtime_guards import llm_gate
 from .deepseek_http_client import post_chat_completions
+from .output_language import ENGLISH_OUTPUT_INSTRUCTION, require_english
 from runtime_env import get_llm_runtime_settings
 
 
-HELP_DOC_PATH = Path(__file__).resolve().parents[2] / "public" / "RAGdictionary" / "text-to-structure.md"
 LLM_REQUEST_TIMEOUT_SECONDS = 30
 
 PRODUCT_HELP_TERMS = (
@@ -48,8 +47,6 @@ PRODUCT_HELP_TERMS = (
     "\u54ea\u4e9b\u95ee\u9898\u9700\u8981\u6211\u8fdb\u4e00\u6b65\u8bf4\u660e",
 )
 
-_help_reference_cache: str | None = None
-
 
 def compact_text(text: str | None) -> str:
     return normalize_text(text).replace(" ", "")
@@ -61,20 +58,6 @@ def _has_navigation_language(query: str) -> bool:
     return any(token in lowered for token in ("open", "go to", "jump to", "navigate", "take me to")) or any(
         token in q for token in ("\u6253\u5f00", "\u8df3\u8f6c", "\u9875\u9762")
     )
-
-
-def load_help_reference() -> str:
-    global _help_reference_cache
-    if _help_reference_cache is not None:
-        return _help_reference_cache
-    if not HELP_DOC_PATH.exists():
-        _help_reference_cache = ""
-        return ""
-    try:
-        _help_reference_cache = HELP_DOC_PATH.read_text(encoding="utf-8", errors="ignore")
-    except Exception:
-        _help_reference_cache = ""
-    return _help_reference_cache
 
 
 def is_product_help_query(query: str) -> bool:
@@ -111,7 +94,8 @@ def call_answer_llm(query: str, context: dict) -> str:
                         "content": (
                             "You answer conceptual questions about the RNAi pesticide database. "
                             "Use the provided context and general domain knowledge. "
-                            "Return a concise Markdown answer. Do not mention internal planning or SQL."
+                            "Return a concise Markdown answer. Do not mention internal planning or SQL. "
+                            + ENGLISH_OUTPUT_INSTRUCTION
                         ),
                     },
                     {
@@ -120,8 +104,10 @@ def call_answer_llm(query: str, context: dict) -> str:
                     },
                 ],
                 "temperature": 0.2,
+                **({"thinking": {"type": "disabled"}}
+                   if model.startswith(("deepseek-v4", "deepseek-flash")) else {}),
             },
             timeout=LLM_REQUEST_TIMEOUT_SECONDS,
         )
     response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"].strip()
+    return require_english(response.json()["choices"][0]["message"]["content"].strip())

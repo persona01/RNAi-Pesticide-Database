@@ -1,11 +1,12 @@
-﻿# 生产环境运维指南 (Tmux + GPU 监控)
+# 生产环境运维指南 (Tmux + GPU 监控)
 
 基于你的 256 核 + RTX 5090 硬件，建议使用以下方式进行日常运维和负载监控。
 ## 1. 启动服务
 在服务器 `backend` 目录下运行：
 ```bash
-# 首次部署/依赖或镜像变更时
-docker compose up -d --build
+# 首次部署/依赖或镜像变更时。生产只使用 docker-compose.yml；
+# 开发热载的 docker-compose.dev.yml 不会被自动加载，必须显式 -f 叠加。
+docker compose -f docker-compose.yml up -d --build
 ```
 生产环境建议保留这个流程，不要把开发态的源码挂载配置混进正式部署。
 
@@ -49,11 +50,11 @@ docker exec -it rnai-backend supervisorctl status
 ```
 
 ## 5. 开发模式热加载（避免每次 --build）
-在 `backend/` 目录下默认会加载 `docker-compose.override.yml`，将后端切换为 Flask 开发服务器并挂载本机源码：
+开发态是**显式叠加**的覆盖文件 `docker-compose.dev.yml`（不再叫 `override`，不会被自动加载），它会把后端切换成 Flask 开发服务器并挂载本机源码：
 ```bash
-docker compose up -d
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
 ```
-修改后端 Python 代码后会自动重载，无需反复执行 `docker compose up -d --build`。
+修改后端 Python 代码后会自动重载，无需反复执行 `--build`。
 
 仅在以下情况再使用 `--build`：
 - 修改了 `Dockerfile` 或 `requirements.txt`

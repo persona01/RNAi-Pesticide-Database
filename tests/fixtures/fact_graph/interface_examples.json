@@ -1,0 +1,1146 @@
+{
+  "graph_schema_version": "fact-graph-1",
+  "object_ref": {
+    "kind": "fact_graph_node",
+    "id": "variant:900001:variant_33f82cd317df2d826af0",
+    "build_id": "build:8568cdd910b181e1f6a2571693d15833d6ca3f7e70709703a8e59377b3af3046",
+    "scope_key": "submission:900001"
+  },
+  "canonical_gene_resolution_example": {
+    "namespace": "example_gene_namespace",
+    "canonical_id": "example-id",
+    "taxon_scope": "taxon:ncbi_taxonomy:7029",
+    "label": "ExampleGene",
+    "aliases": [
+      "ExampleAlias"
+    ],
+    "status": "verified"
+  },
+  "database_row_graphs": [
+    {
+      "graph_schema_version": "fact-graph-1",
+      "scope_key": "record:sigs:1",
+      "submission_id": null,
+      "pipeline_version": "db-graph-mapper-1",
+      "policy_version": "ai-reader-policy",
+      "origin": "database_row",
+      "build_id": "build:702a255e7c54774afe7df3b7fe97f6711c97b30026c83b7690bcdff407a75284",
+      "nodes": [
+        {
+          "node_id": "record:sigs:1",
+          "node_type": "record",
+          "payload": {
+            "category": "sigs",
+            "row_id": "1",
+            "logical_record": {
+              "pest_taxonomy_id": "7029",
+              "target_gene": "ExampleGene",
+              "rna_sequence": "AUGC"
+            }
+          }
+        },
+        {
+          "node_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "node_type": "rna",
+          "payload": {
+            "normalized_sequence": "ATGC",
+            "normalization": "uppercase; remove spaces/hyphens; U-to-T"
+          }
+        },
+        {
+          "node_id": "source:database_row:84eb8ac565a925a4ed3e18500b20bac692aa3ae98b45803e445a73936a7472f4",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:84eb8ac565a925a4ed3e18500b20bac692aa3ae98b45803e445a73936a7472f4",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "sigs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "pest_taxonomy_id"
+          }
+        },
+        {
+          "node_id": "source:database_row:89bd37d1cdbdf3d3293f3325a81a16d0a3a9cb199ceabce244be0f25f399a549",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:89bd37d1cdbdf3d3293f3325a81a16d0a3a9cb199ceabce244be0f25f399a549",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "sigs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "rna_sequence"
+          }
+        },
+        {
+          "node_id": "source:database_row:e4dd1a408df788937a001856ad9c2e5d6ce354425c30e2465bd27742fc1ee291",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:e4dd1a408df788937a001856ad9c2e5d6ce354425c30e2465bd27742fc1ee291",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "sigs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "target_gene"
+          }
+        },
+        {
+          "node_id": "taxon:ncbi_taxonomy:7029",
+          "node_type": "taxon",
+          "payload": {
+            "namespace": "ncbi_taxonomy",
+            "canonical_id": "7029"
+          }
+        },
+        {
+          "node_id": "unresolved_gene:b8a0278a57cb64b3ecd0e45018f40bb08b65dbfebd46360d44e9659ff18daaf7",
+          "node_type": "unresolved_gene",
+          "payload": {
+            "label": "ExampleGene",
+            "taxon_scope": "taxon:ncbi_taxonomy:7029",
+            "local_scope": "record:sigs:1",
+            "resolution_status": "unresolved"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge:5b7a6fa85eb32b1f9ebbcc3eff9f59ba40655529ba23db8d147b87066664ad58",
+          "subject_id": "record:sigs:1",
+          "predicate": "RECORD_HAS_GENE",
+          "object_id": "unresolved_gene:b8a0278a57cb64b3ecd0e45018f40bb08b65dbfebd46360d44e9659ff18daaf7",
+          "context_key": "record:sigs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:84eb8ac565a925a4ed3e18500b20bac692aa3ae98b45803e445a73936a7472f4",
+            "source:database_row:e4dd1a408df788937a001856ad9c2e5d6ce354425c30e2465bd27742fc1ee291"
+          ]
+        },
+        {
+          "edge_id": "edge:ad3feda59323bb557e45aa04c223d97ae4d67bd94956251a74848ce78d9e48d8",
+          "subject_id": "record:sigs:1",
+          "predicate": "RECORD_HAS_TAXON",
+          "object_id": "taxon:ncbi_taxonomy:7029",
+          "context_key": "record:sigs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:84eb8ac565a925a4ed3e18500b20bac692aa3ae98b45803e445a73936a7472f4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source:database_row:84eb8ac565a925a4ed3e18500b20bac692aa3ae98b45803e445a73936a7472f4",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "sigs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "pest_taxonomy_id"
+        },
+        {
+          "source_id": "source:database_row:89bd37d1cdbdf3d3293f3325a81a16d0a3a9cb199ceabce244be0f25f399a549",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "sigs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "rna_sequence"
+        },
+        {
+          "source_id": "source:database_row:e4dd1a408df788937a001856ad9c2e5d6ce354425c30e2465bd27742fc1ee291",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "sigs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "target_gene"
+        }
+      ],
+      "entity_links": [
+        {
+          "local_id": "record:sigs:1",
+          "canonical_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "entity_type": "rna",
+          "payload": {
+            "source_ids": [
+              "source:database_row:89bd37d1cdbdf3d3293f3325a81a16d0a3a9cb199ceabce244be0f25f399a549"
+            ],
+            "resolution_status": "resolved"
+          }
+        },
+        {
+          "local_id": "record:sigs:1",
+          "canonical_id": "taxon:ncbi_taxonomy:7029",
+          "entity_type": "taxon",
+          "payload": {
+            "source_ids": [
+              "source:database_row:84eb8ac565a925a4ed3e18500b20bac692aa3ae98b45803e445a73936a7472f4"
+            ],
+            "resolution_status": "resolved"
+          }
+        }
+      ],
+      "projection_refs": [],
+      "internal_result": {}
+    },
+    {
+      "graph_schema_version": "fact-graph-1",
+      "scope_key": "record:higs:1",
+      "submission_id": null,
+      "pipeline_version": "db-graph-mapper-1",
+      "policy_version": "ai-reader-policy",
+      "origin": "database_row",
+      "build_id": "build:4321b20c49c0b613fa177b236cc33d4f28cc6be0cca384e4da57338787c21a52",
+      "nodes": [
+        {
+          "node_id": "record:higs:1",
+          "node_type": "record",
+          "payload": {
+            "category": "higs",
+            "row_id": "1",
+            "logical_record": {
+              "pest_taxonomy_id": "7029",
+              "target_gene": "ExampleGene",
+              "rna_sequence": "AUGC",
+              "transgenic_site": "leaf"
+            }
+          }
+        },
+        {
+          "node_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "node_type": "rna",
+          "payload": {
+            "normalized_sequence": "ATGC",
+            "normalization": "uppercase; remove spaces/hyphens; U-to-T"
+          }
+        },
+        {
+          "node_id": "source:database_row:0986bb1b0e742fa31973a7b2aca93b3eaed826295e43ba8ff955770ae72988fd",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:0986bb1b0e742fa31973a7b2aca93b3eaed826295e43ba8ff955770ae72988fd",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "higs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "pest_taxonomy_id"
+          }
+        },
+        {
+          "node_id": "source:database_row:677e458176c5e04a6bee8ac272900886bdf0b0abc366858ed6fc398c94305061",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:677e458176c5e04a6bee8ac272900886bdf0b0abc366858ed6fc398c94305061",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "higs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "transgenic_site"
+          }
+        },
+        {
+          "node_id": "source:database_row:c86991004ad611554b89a83f533f9bf0ebd71d8f029fba30ea37312856e4aad6",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:c86991004ad611554b89a83f533f9bf0ebd71d8f029fba30ea37312856e4aad6",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "higs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "target_gene"
+          }
+        },
+        {
+          "node_id": "source:database_row:e1a22d25e37cae9f51f6955967eff6dc9f0929e892a1e587b1c47b0cead4f590",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:e1a22d25e37cae9f51f6955967eff6dc9f0929e892a1e587b1c47b0cead4f590",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "higs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "rna_sequence"
+          }
+        },
+        {
+          "node_id": "taxon:ncbi_taxonomy:7029",
+          "node_type": "taxon",
+          "payload": {
+            "namespace": "ncbi_taxonomy",
+            "canonical_id": "7029"
+          }
+        },
+        {
+          "node_id": "unresolved_gene:81e0fdb3ea021cfe545223614f0a2bc91925dc02ed69e43c014b66e6b8d26bc9",
+          "node_type": "unresolved_gene",
+          "payload": {
+            "label": "ExampleGene",
+            "taxon_scope": "taxon:ncbi_taxonomy:7029",
+            "local_scope": "record:higs:1",
+            "resolution_status": "unresolved"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge:00afaf7bcbe4f1cc4c48431843735a99dffa77871b42e4540e490ee99efbcdb5",
+          "subject_id": "record:higs:1",
+          "predicate": "RECORD_HAS_TAXON",
+          "object_id": "taxon:ncbi_taxonomy:7029",
+          "context_key": "record:higs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:0986bb1b0e742fa31973a7b2aca93b3eaed826295e43ba8ff955770ae72988fd"
+          ]
+        },
+        {
+          "edge_id": "edge:5f4129eb9de96513923a45a48e4602d2f49366ac454a563b7448e66be78916da",
+          "subject_id": "record:higs:1",
+          "predicate": "RECORD_HAS_GENE",
+          "object_id": "unresolved_gene:81e0fdb3ea021cfe545223614f0a2bc91925dc02ed69e43c014b66e6b8d26bc9",
+          "context_key": "record:higs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:0986bb1b0e742fa31973a7b2aca93b3eaed826295e43ba8ff955770ae72988fd",
+            "source:database_row:c86991004ad611554b89a83f533f9bf0ebd71d8f029fba30ea37312856e4aad6"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source:database_row:0986bb1b0e742fa31973a7b2aca93b3eaed826295e43ba8ff955770ae72988fd",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "higs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "pest_taxonomy_id"
+        },
+        {
+          "source_id": "source:database_row:677e458176c5e04a6bee8ac272900886bdf0b0abc366858ed6fc398c94305061",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "higs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "transgenic_site"
+        },
+        {
+          "source_id": "source:database_row:c86991004ad611554b89a83f533f9bf0ebd71d8f029fba30ea37312856e4aad6",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "higs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "target_gene"
+        },
+        {
+          "source_id": "source:database_row:e1a22d25e37cae9f51f6955967eff6dc9f0929e892a1e587b1c47b0cead4f590",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "higs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "rna_sequence"
+        }
+      ],
+      "entity_links": [
+        {
+          "local_id": "record:higs:1",
+          "canonical_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "entity_type": "rna",
+          "payload": {
+            "source_ids": [
+              "source:database_row:e1a22d25e37cae9f51f6955967eff6dc9f0929e892a1e587b1c47b0cead4f590"
+            ],
+            "resolution_status": "resolved"
+          }
+        },
+        {
+          "local_id": "record:higs:1",
+          "canonical_id": "taxon:ncbi_taxonomy:7029",
+          "entity_type": "taxon",
+          "payload": {
+            "source_ids": [
+              "source:database_row:0986bb1b0e742fa31973a7b2aca93b3eaed826295e43ba8ff955770ae72988fd"
+            ],
+            "resolution_status": "resolved"
+          }
+        }
+      ],
+      "projection_refs": [],
+      "internal_result": {}
+    },
+    {
+      "graph_schema_version": "fact-graph-1",
+      "scope_key": "record:migs:1",
+      "submission_id": null,
+      "pipeline_version": "db-graph-mapper-1",
+      "policy_version": "ai-reader-policy",
+      "origin": "database_row",
+      "build_id": "build:4f957f0a9922a8ff3b5a969182e81f8980dce9f26c63087d3854a511ca4a0058",
+      "nodes": [
+        {
+          "node_id": "record:migs:1",
+          "node_type": "record",
+          "payload": {
+            "category": "migs",
+            "row_id": "1",
+            "logical_record": {
+              "pest_taxonomy_id": "7029",
+              "target_gene": "ExampleGene",
+              "rna_sequence": "AUGC"
+            }
+          }
+        },
+        {
+          "node_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "node_type": "rna",
+          "payload": {
+            "normalized_sequence": "ATGC",
+            "normalization": "uppercase; remove spaces/hyphens; U-to-T"
+          }
+        },
+        {
+          "node_id": "source:database_row:0036b2ced0ec1a7a2ca9445fed01af11e40561a37d056601c08ea3abcc387641",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:0036b2ced0ec1a7a2ca9445fed01af11e40561a37d056601c08ea3abcc387641",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "migs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "pest_taxonomy_id"
+          }
+        },
+        {
+          "node_id": "source:database_row:05fd90d21d9e60f5883fc8fc76e089ec20e508beea5e16734d4a1c495ca94d23",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:05fd90d21d9e60f5883fc8fc76e089ec20e508beea5e16734d4a1c495ca94d23",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "migs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "rna_sequence"
+          }
+        },
+        {
+          "node_id": "source:database_row:d857f1167bb323be0cf5384e33bf11e317575898eb16f596d032fd35b04d3b32",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:d857f1167bb323be0cf5384e33bf11e317575898eb16f596d032fd35b04d3b32",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "migs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "target_gene"
+          }
+        },
+        {
+          "node_id": "taxon:ncbi_taxonomy:7029",
+          "node_type": "taxon",
+          "payload": {
+            "namespace": "ncbi_taxonomy",
+            "canonical_id": "7029"
+          }
+        },
+        {
+          "node_id": "unresolved_gene:5eefc2e9097d8aaca63fed89984df6ae21b72230269eb5472d869b2b0b4a6137",
+          "node_type": "unresolved_gene",
+          "payload": {
+            "label": "ExampleGene",
+            "taxon_scope": "taxon:ncbi_taxonomy:7029",
+            "local_scope": "record:migs:1",
+            "resolution_status": "unresolved"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge:107a46a4af3e82f2849599378d9794c393f531771daaa86a67ad4a87a28cb4b4",
+          "subject_id": "record:migs:1",
+          "predicate": "RECORD_HAS_GENE",
+          "object_id": "unresolved_gene:5eefc2e9097d8aaca63fed89984df6ae21b72230269eb5472d869b2b0b4a6137",
+          "context_key": "record:migs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:0036b2ced0ec1a7a2ca9445fed01af11e40561a37d056601c08ea3abcc387641",
+            "source:database_row:d857f1167bb323be0cf5384e33bf11e317575898eb16f596d032fd35b04d3b32"
+          ]
+        },
+        {
+          "edge_id": "edge:4a28dd729294424fe7ad92c9a56c8e73554ab0ebc05ace5d6c66e47d65e88586",
+          "subject_id": "record:migs:1",
+          "predicate": "RECORD_HAS_TAXON",
+          "object_id": "taxon:ncbi_taxonomy:7029",
+          "context_key": "record:migs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:0036b2ced0ec1a7a2ca9445fed01af11e40561a37d056601c08ea3abcc387641"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source:database_row:0036b2ced0ec1a7a2ca9445fed01af11e40561a37d056601c08ea3abcc387641",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "migs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "pest_taxonomy_id"
+        },
+        {
+          "source_id": "source:database_row:05fd90d21d9e60f5883fc8fc76e089ec20e508beea5e16734d4a1c495ca94d23",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "migs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "rna_sequence"
+        },
+        {
+          "source_id": "source:database_row:d857f1167bb323be0cf5384e33bf11e317575898eb16f596d032fd35b04d3b32",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "migs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "target_gene"
+        }
+      ],
+      "entity_links": [
+        {
+          "local_id": "record:migs:1",
+          "canonical_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "entity_type": "rna",
+          "payload": {
+            "source_ids": [
+              "source:database_row:05fd90d21d9e60f5883fc8fc76e089ec20e508beea5e16734d4a1c495ca94d23"
+            ],
+            "resolution_status": "resolved"
+          }
+        },
+        {
+          "local_id": "record:migs:1",
+          "canonical_id": "taxon:ncbi_taxonomy:7029",
+          "entity_type": "taxon",
+          "payload": {
+            "source_ids": [
+              "source:database_row:0036b2ced0ec1a7a2ca9445fed01af11e40561a37d056601c08ea3abcc387641"
+            ],
+            "resolution_status": "resolved"
+          }
+        }
+      ],
+      "projection_refs": [],
+      "internal_result": {}
+    },
+    {
+      "graph_schema_version": "fact-graph-1",
+      "scope_key": "record:vigs:1",
+      "submission_id": null,
+      "pipeline_version": "db-graph-mapper-1",
+      "policy_version": "ai-reader-policy",
+      "origin": "database_row",
+      "build_id": "build:1c954ecb71031961c70d6a061e3255e04113037ef5866224edd1822dd6164722",
+      "nodes": [
+        {
+          "node_id": "record:vigs:1",
+          "node_type": "record",
+          "payload": {
+            "category": "vigs",
+            "row_id": "1",
+            "logical_record": {
+              "pest_taxonomy_id": "7029",
+              "target_gene": "ExampleGene",
+              "rna_sequence": "AUGC"
+            }
+          }
+        },
+        {
+          "node_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "node_type": "rna",
+          "payload": {
+            "normalized_sequence": "ATGC",
+            "normalization": "uppercase; remove spaces/hyphens; U-to-T"
+          }
+        },
+        {
+          "node_id": "source:database_row:3736219c4a84eb99f734a20ce0f6f0c0e9421485f0058aa9f64051d28b7b7586",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:3736219c4a84eb99f734a20ce0f6f0c0e9421485f0058aa9f64051d28b7b7586",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "vigs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "target_gene"
+          }
+        },
+        {
+          "node_id": "source:database_row:6b5d4f5277cd5d280a39ccf3f42a586be88acaca6301c04bf3d58985f370c2e8",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:6b5d4f5277cd5d280a39ccf3f42a586be88acaca6301c04bf3d58985f370c2e8",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "vigs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "rna_sequence"
+          }
+        },
+        {
+          "node_id": "source:database_row:f1c8e8fa1550c8e020b857704edd4201618f6be8a298b07602d531304d6d4627",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:f1c8e8fa1550c8e020b857704edd4201618f6be8a298b07602d531304d6d4627",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "vigs",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "pest_taxonomy_id"
+          }
+        },
+        {
+          "node_id": "taxon:ncbi_taxonomy:7029",
+          "node_type": "taxon",
+          "payload": {
+            "namespace": "ncbi_taxonomy",
+            "canonical_id": "7029"
+          }
+        },
+        {
+          "node_id": "unresolved_gene:907f3070f33c25f7071268575cbacab62defeefff8bf9ea90fc0a360a797d878",
+          "node_type": "unresolved_gene",
+          "payload": {
+            "label": "ExampleGene",
+            "taxon_scope": "taxon:ncbi_taxonomy:7029",
+            "local_scope": "record:vigs:1",
+            "resolution_status": "unresolved"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge:dd97fa4611d565f54413b9ce2203e91b1bce4e1776a86d9f44ee8193280e8e1d",
+          "subject_id": "record:vigs:1",
+          "predicate": "RECORD_HAS_TAXON",
+          "object_id": "taxon:ncbi_taxonomy:7029",
+          "context_key": "record:vigs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:f1c8e8fa1550c8e020b857704edd4201618f6be8a298b07602d531304d6d4627"
+          ]
+        },
+        {
+          "edge_id": "edge:e4fe6bcbd88b9a554d21cd2845c81fa6732f91c24f1d272b9ece912f56b2d983",
+          "subject_id": "record:vigs:1",
+          "predicate": "RECORD_HAS_GENE",
+          "object_id": "unresolved_gene:907f3070f33c25f7071268575cbacab62defeefff8bf9ea90fc0a360a797d878",
+          "context_key": "record:vigs:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:3736219c4a84eb99f734a20ce0f6f0c0e9421485f0058aa9f64051d28b7b7586",
+            "source:database_row:f1c8e8fa1550c8e020b857704edd4201618f6be8a298b07602d531304d6d4627"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source:database_row:3736219c4a84eb99f734a20ce0f6f0c0e9421485f0058aa9f64051d28b7b7586",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "vigs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "target_gene"
+        },
+        {
+          "source_id": "source:database_row:6b5d4f5277cd5d280a39ccf3f42a586be88acaca6301c04bf3d58985f370c2e8",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "vigs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "rna_sequence"
+        },
+        {
+          "source_id": "source:database_row:f1c8e8fa1550c8e020b857704edd4201618f6be8a298b07602d531304d6d4627",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "vigs",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "pest_taxonomy_id"
+        }
+      ],
+      "entity_links": [
+        {
+          "local_id": "record:vigs:1",
+          "canonical_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "entity_type": "rna",
+          "payload": {
+            "source_ids": [
+              "source:database_row:6b5d4f5277cd5d280a39ccf3f42a586be88acaca6301c04bf3d58985f370c2e8"
+            ],
+            "resolution_status": "resolved"
+          }
+        },
+        {
+          "local_id": "record:vigs:1",
+          "canonical_id": "taxon:ncbi_taxonomy:7029",
+          "entity_type": "taxon",
+          "payload": {
+            "source_ids": [
+              "source:database_row:f1c8e8fa1550c8e020b857704edd4201618f6be8a298b07602d531304d6d4627"
+            ],
+            "resolution_status": "resolved"
+          }
+        }
+      ],
+      "projection_refs": [],
+      "internal_result": {}
+    },
+    {
+      "graph_schema_version": "fact-graph-1",
+      "scope_key": "record:others:1",
+      "submission_id": null,
+      "pipeline_version": "db-graph-mapper-1",
+      "policy_version": "ai-reader-policy",
+      "origin": "database_row",
+      "build_id": "build:09cfa1b548acb0f1f14ad97cda7ab8e9c0bcae2e7d11ab416f9c23e8839fb328",
+      "nodes": [
+        {
+          "node_id": "record:others:1",
+          "node_type": "record",
+          "payload": {
+            "category": "others",
+            "row_id": "1",
+            "logical_record": {
+              "pest_taxonomy_id": "7029",
+              "target_gene": "ExampleGene",
+              "rna_sequence": "AUGC"
+            }
+          }
+        },
+        {
+          "node_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "node_type": "rna",
+          "payload": {
+            "normalized_sequence": "ATGC",
+            "normalization": "uppercase; remove spaces/hyphens; U-to-T"
+          }
+        },
+        {
+          "node_id": "source:database_row:103cbf476af8a6cac1ba6e2c4db1f8b3337d12db704723ea9e686012e8682ec0",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:103cbf476af8a6cac1ba6e2c4db1f8b3337d12db704723ea9e686012e8682ec0",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "others",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "rna_sequence"
+          }
+        },
+        {
+          "node_id": "source:database_row:817cf419126254e129fbab2b7d7907c7c0692829ecd3e16d94ad8b843b01f99f",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:817cf419126254e129fbab2b7d7907c7c0692829ecd3e16d94ad8b843b01f99f",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "others",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "pest_taxonomy_id"
+          }
+        },
+        {
+          "node_id": "source:database_row:f9eb272b0f4370b48d509dd9ac93799254dbe27bd925397ab0c49a28df180d4e",
+          "node_type": "source",
+          "payload": {
+            "source_id": "source:database_row:f9eb272b0f4370b48d509dd9ac93799254dbe27bd925397ab0c49a28df180d4e",
+            "source_type": "database_row",
+            "document_id": null,
+            "submission_id": null,
+            "table_name": "others",
+            "row_id": "1",
+            "page": null,
+            "section": null,
+            "figure_or_table": null,
+            "quote": "",
+            "char_start": null,
+            "char_end": null,
+            "precision": "row",
+            "locator_status": "verified",
+            "logical_field": "target_gene"
+          }
+        },
+        {
+          "node_id": "taxon:ncbi_taxonomy:7029",
+          "node_type": "taxon",
+          "payload": {
+            "namespace": "ncbi_taxonomy",
+            "canonical_id": "7029"
+          }
+        },
+        {
+          "node_id": "unresolved_gene:42b59a35eb7adfedabb338930d8376c64413e1db4657b9bfe99dc1054900a30c",
+          "node_type": "unresolved_gene",
+          "payload": {
+            "label": "ExampleGene",
+            "taxon_scope": "taxon:ncbi_taxonomy:7029",
+            "local_scope": "record:others:1",
+            "resolution_status": "unresolved"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge:79a9de14c181ca1b98ce6eca72650869dc6c685c29913f94c9beed2c2bed9084",
+          "subject_id": "record:others:1",
+          "predicate": "RECORD_HAS_TAXON",
+          "object_id": "taxon:ncbi_taxonomy:7029",
+          "context_key": "record:others:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:817cf419126254e129fbab2b7d7907c7c0692829ecd3e16d94ad8b843b01f99f"
+          ]
+        },
+        {
+          "edge_id": "edge:bf60fdb75608080b067d2b49da7573a3f70be0793c991e93b4c5e0e2c8d0219b",
+          "subject_id": "record:others:1",
+          "predicate": "RECORD_HAS_GENE",
+          "object_id": "unresolved_gene:42b59a35eb7adfedabb338930d8376c64413e1db4657b9bfe99dc1054900a30c",
+          "context_key": "record:others:1",
+          "payload": {},
+          "source_ids": [
+            "source:database_row:817cf419126254e129fbab2b7d7907c7c0692829ecd3e16d94ad8b843b01f99f",
+            "source:database_row:f9eb272b0f4370b48d509dd9ac93799254dbe27bd925397ab0c49a28df180d4e"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source:database_row:103cbf476af8a6cac1ba6e2c4db1f8b3337d12db704723ea9e686012e8682ec0",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "others",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "rna_sequence"
+        },
+        {
+          "source_id": "source:database_row:817cf419126254e129fbab2b7d7907c7c0692829ecd3e16d94ad8b843b01f99f",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "others",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "pest_taxonomy_id"
+        },
+        {
+          "source_id": "source:database_row:f9eb272b0f4370b48d509dd9ac93799254dbe27bd925397ab0c49a28df180d4e",
+          "source_type": "database_row",
+          "document_id": null,
+          "submission_id": null,
+          "table_name": "others",
+          "row_id": "1",
+          "page": null,
+          "section": null,
+          "figure_or_table": null,
+          "quote": "",
+          "char_start": null,
+          "char_end": null,
+          "precision": "row",
+          "locator_status": "verified",
+          "logical_field": "target_gene"
+        }
+      ],
+      "entity_links": [
+        {
+          "local_id": "record:others:1",
+          "canonical_id": "rna:9820f5a84cc404330e6d97bde13b580fe9bf68b9ca0974624593f6324553088c",
+          "entity_type": "rna",
+          "payload": {
+            "source_ids": [
+              "source:database_row:103cbf476af8a6cac1ba6e2c4db1f8b3337d12db704723ea9e686012e8682ec0"
+            ],
+            "resolution_status": "resolved"
+          }
+        },
+        {
+          "local_id": "record:others:1",
+          "canonical_id": "taxon:ncbi_taxonomy:7029",
+          "entity_type": "taxon",
+          "payload": {
+            "source_ids": [
+              "source:database_row:817cf419126254e129fbab2b7d7907c7c0692829ecd3e16d94ad8b843b01f99f"
+            ],
+            "resolution_status": "resolved"
+          }
+        }
+      ],
+      "projection_refs": [],
+      "internal_result": {}
+    }
+  ]
+}
+

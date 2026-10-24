@@ -19,6 +19,13 @@ tmp/
 postgres_data/
 postgres_data (2)/
 postgres_data.zip
+# Database snapshots and build artefacts must never enter the image: the
+# 187 MB postgres_data_2.zip alone would ship the whole dataset in a layer.
+*.zip
+*.log
+output/
+ai_reader_cache/
+docker-compose*.yml
 dist/
 node_modules/
 quasar.config.js

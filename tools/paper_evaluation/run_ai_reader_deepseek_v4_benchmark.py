@@ -136,7 +136,7 @@ def run_one(
             print(f"SKIP paper_{paper_index:02d} {variant}: completed")
             return existing
 
-    pdf_path = REPO_ROOT / "test" / "AI_reader_test" / f"{paper_index}.pdf"
+    pdf_path = REPO_ROOT / "data" / "fixtures" / "ai_reader" / f"{paper_index}.pdf"
     if not pdf_path.exists():
         raise FileNotFoundError(pdf_path)
 
@@ -248,7 +248,7 @@ def write_manifest(
         "source_manifest": (
             str(freeze_manifest.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
             if freeze_manifest is not None
-            else "test/AI_reader_test/frozen_ai_reader_v8_manifest.json"
+            else "data/fixtures/ai_reader/frozen_ai_reader_v8_manifest.json"
         ),
         "git_commit": git_commit(),
     }

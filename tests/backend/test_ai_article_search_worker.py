@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -69,8 +70,8 @@ class AIArticleSearchWorkerTests(unittest.TestCase):
                 "entries": [{
                     "entry_id": "entry-1",
                     "target_genes": ["GeneA"],
-                    "rna_sequence": "ATGC",
-                    "sequence_status": "reported_exact",
+                    "rna_sequence": "",
+                    "sequence_status": "not_reported",
                     "categories": ["sigs"],
                     "validation_status": "validated",
                     "review_flags": [],
@@ -122,7 +123,7 @@ class AIArticleSearchWorkerTests(unittest.TestCase):
         conn = _Connection()
 
         _persist_result(
-            conn, 17, output, "paper.pdf", "D:/private/paper.pdf", "application/pdf", "abc123"
+            conn, 17, output, "paper.pdf", "D:/private/paper.pdf", "application/pdf", "a" * 64
         )
 
         sql = " ".join(statement for statement, _ in conn.calls)
@@ -137,7 +138,7 @@ class AIArticleSearchWorkerTests(unittest.TestCase):
             for value in submission_update[1]
             if isinstance(value, str) and value.startswith("{") and "schema_version" in value
         )
-        self.assertEqual("abc123", public["document"]["sha256"])
+        self.assertEqual("a" * 64, public["document"]["sha256"])
         self.assertNotIn("file_path", repr(public))
         diagnostics_insert = next(
             call
@@ -156,6 +157,32 @@ class AIArticleSearchWorkerTests(unittest.TestCase):
             diagnostic_summary["fields"]["reason_counts"],
         )
         self.assertNotIn("must-not-persist", diagnostics_insert[1][3])
+        self.assertNotIn("must-not-persist", json.dumps(public))
+        self.assertIn("INSERT INTO fact_graph_publications", sql)
+
+    def test_compile_failure_writes_nothing(self):
+        conn = _Connection()
+        output = AIReaderProcessOutput(public_result={}, internal_result={"schema_version": "wrong"})
+        with self.assertRaises(ValueError):
+            _persist_result(conn, 17, output, "paper.pdf", "paper.pdf", "application/pdf", "a" * 64)
+        self.assertEqual([], conn.calls)
+
+    def test_publication_failure_rolls_back_worker_result_transaction(self):
+        from workers import ai_article_search_worker as worker
+        from unittest.mock import MagicMock
+        conn, failure_conn = MagicMock(), MagicMock()
+        failure_conn.execute.return_value.fetchone.return_value = None
+        row = dict(id=17, source_file="paper.pdf", file_path="paper.pdf", mime_type="application/pdf", sha256="a" * 64)
+        processor = MagicMock()
+        with patch.object(worker, "get_ai_article_search_db", side_effect=[conn, failure_conn]), \
+             patch.object(worker, "_is_cancel_requested", return_value=False), \
+             patch.object(worker, "_persist_result", side_effect=RuntimeError("graph publication failed")), \
+             patch.object(worker, "write_error_report"):
+            with self.assertRaisesRegex(RuntimeError, "graph publication failed"):
+                worker.process_submission(processor, row)
+        conn.rollback.assert_called_once()
+        # Only the pre-extraction status/log updates were committed.
+        self.assertEqual(2, conn.commit.call_count)
 
 
 if __name__ == "__main__":

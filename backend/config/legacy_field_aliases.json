@@ -1,0 +1,30 @@
+{
+  "_comment": "从已删除的 ai_indexes/schema_index.py::_alias_variants 迁移出的字段取值别名（中文/英文变体）。仅保留原代码中的显式特例；通用变体（原名、去空格、小写）由 schema_registry.json 负责。",
+  "_source": "backend/services/ai_indexes/schema_index.py (deleted)",
+  "column_aliases": {
+    "transgenicsite": ["transgenic site", "transgenic  site"],
+    "genbankaccession": ["genbank accession", "genbank", "accession"],
+    "accession": ["genbank accession", "genbank", "accession"],
+    "rnapestcidesequence": ["rna pesticide sequence", "rna sequence"],
+    "rnapsequence": ["rna pesticide sequence", "rna sequence"],
+    "rnapesticidesequence": ["rna pesticide sequence", "rna sequence"],
+    "targetmrnasequence": ["target mrna sequence", "mrna sequence"],
+    "mrnasequence": ["target mrna sequence", "mrna sequence"],
+    "applicationmethod": ["application method"],
+    "deliverymaterial": ["delivery material"],
+    "feedingmaterial": ["feeding material"],
+    "transformationmethod": ["transformation method", "transformation"],
+    "knockdownefficiency": [
+      "knockdown efficiency",
+      "silencing efficiency",
+      "knockdown effect",
+      "high efficiency",
+      "efficiency"
+    ],
+    "rnaiefficiencyonphenotype": [
+      "rnai efficiency on phenotype",
+      "phenotype efficiency",
+      "phenotypic efficiency"
+    ]
+  }
+}

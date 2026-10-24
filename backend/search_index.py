@@ -16,6 +16,8 @@ SEARCH_INDEX_TABLE = "search_index"
 _TOKEN_SPLIT_RE = re.compile(r"[;,]")
 _SEARCH_INDEX_READY_LOCK = Lock()
 _SEARCH_INDEX_SCHEMA_READY = False
+# Set once per process after the request path confirms the index is usable.
+_SEARCH_INDEX_READY = False
 
 
 def _value_hash(value: str) -> str:
@@ -141,7 +143,8 @@ def ensure_search_index_schema(conn) -> None:
 
 
 def ensure_search_index_ready(conn) -> None:
-    global _SEARCH_INDEX_SCHEMA_READY
+    """Build the index if it is missing. Deployment-time only, never per request."""
+    global _SEARCH_INDEX_SCHEMA_READY, _SEARCH_INDEX_READY
     with _SEARCH_INDEX_READY_LOCK:
         if not _SEARCH_INDEX_SCHEMA_READY:
             ensure_search_index_schema(conn)
@@ -150,8 +153,43 @@ def ensure_search_index_ready(conn) -> None:
             f"SELECT 1 FROM {quote_identifier(SEARCH_INDEX_TABLE)} LIMIT 1"
         ).fetchone()
         if row_exists:
+            _SEARCH_INDEX_READY = True
             return
         rebuild_search_index(conn)
+        _SEARCH_INDEX_READY = True
+
+
+def reset_search_index_ready_cache() -> None:
+    """Forget the per-process readiness flag (used after a rebuild or drop)."""
+    global _SEARCH_INDEX_READY
+    with _SEARCH_INDEX_READY_LOCK:
+        _SEARCH_INDEX_READY = False
+
+
+def search_index_ready(conn) -> bool:
+    """Read-only readiness probe for request handlers.
+
+    Requests must never build the index: a rebuild takes far longer than the
+    configured statement timeout, so it can only fail under load. When the index
+    is absent or empty the caller returns a retryable error instead.
+    """
+    global _SEARCH_INDEX_READY
+    if _SEARCH_INDEX_READY:
+        return True
+    with _SEARCH_INDEX_READY_LOCK:
+        if _SEARCH_INDEX_READY:
+            return True
+        exists = conn.execute(
+            "SELECT to_regclass(%s) AS name",
+            (f"public.{SEARCH_INDEX_TABLE}",),
+        ).fetchone()["name"]
+        if not exists:
+            return False
+        populated = conn.execute(
+            f"SELECT 1 FROM {quote_identifier(SEARCH_INDEX_TABLE)} LIMIT 1"
+        ).fetchone()
+        _SEARCH_INDEX_READY = populated is not None
+        return _SEARCH_INDEX_READY
 
 
 def _tokenize_value(value) -> list[str]:

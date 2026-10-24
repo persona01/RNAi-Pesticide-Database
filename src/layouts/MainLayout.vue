@@ -56,28 +56,9 @@
           </q-btn>
           <q-btn
             flat
-            label="AI"
-            @mouseenter="handleToolMouseEnter"
-            @mouseleave="handleToolMouseLeave"
-          >
-            <q-icon name="arrow_drop_down" size="sm" class="q-ml-xs" />
-            <q-menu
-              v-model="toolMenuOpen"
-              auto-close
-              transition-show="jump-down"
-              @mouseenter="handleToolMenuMouseEnter"
-              @mouseleave="handleToolMenuMouseLeave"
-            >
-              <q-list style="min-width: 100px">
-                <q-item clickable to="/AI_article_search" class="blast-menu-item">
-                  <q-item-section>AI Reader</q-item-section>
-                </q-item>
-                <q-item clickable to="/assistant" class="blast-menu-item">
-                  <q-item-section>AI assistant</q-item-section>
-                </q-item>
-              </q-list>
-            </q-menu>
-          </q-btn>
+            label="Workbench"
+            to="/ai-workbench"
+          />
           <q-btn
             flat
             label="BLAST"
@@ -123,7 +104,7 @@
     
     <!-- Chat Widget AI Assistant -->
     <button
-      v-if="!chatWidgetRequested"
+      v-if="!route.meta.hideChatWidget && !chatWidgetRequested"
       class="chat-launcher"
       type="button"
       @click="openChatWidget"
@@ -132,7 +113,7 @@
       <q-icon name="smart_toy" size="24px" />
     </button>
     <ChatWidget
-      v-else
+      v-else-if="!route.meta.hideChatWidget && chatWidgetRequested"
       :initial-open="true"
     />
   </q-layout>
@@ -140,6 +121,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
 import RoutePerfFrame from 'src/components/perf/RoutePerfFrame.vue'
 import { timedAsyncComponent } from 'src/utils/perfTracker.js'
 import { downloadsEnabled } from 'src/api/api.js'
@@ -150,20 +132,16 @@ const ChatWidget = timedAsyncComponent('ChatWidget', () => import('src/component
 })
 
 const toolbarVisible = ref(true)
+const route = useRoute()
 const chatWidgetRequested = ref(false)
 
 const lastScrollPosition = ref(0)
 
 const searchMenuOpen = ref(false)
 
-const toolMenuOpen = ref(false)
-
 const isMouseOverMenu = ref(false)
 const isMouseOverButton = ref(false)
-const isMouseOverToolMenu = ref(false)
-const isMouseOverToolButton = ref(false)
 const menuCloseTimer = ref(null)
-const toolMenuCloseTimer = ref(null)
 
 const handleScroll = () => {
   const currentScrollPosition = window.scrollY || document.documentElement.scrollTop
@@ -218,37 +196,6 @@ const handleMenuMouseLeave = () => {
   }, 300)
 }
 
-const handleToolMouseEnter = () => {
-  isMouseOverToolButton.value = true
-  toolMenuOpen.value = true
-  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
-}
-
-const handleToolMouseLeave = () => {
-  isMouseOverToolButton.value = false
-  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
-  toolMenuCloseTimer.value = setTimeout(() => {
-    if (!isMouseOverToolMenu.value && !isMouseOverToolButton.value) {
-      toolMenuOpen.value = false
-    }
-  }, 300)
-}
-
-const handleToolMenuMouseEnter = () => {
-  isMouseOverToolMenu.value = true
-  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
-}
-
-const handleToolMenuMouseLeave = () => {
-  isMouseOverToolMenu.value = false
-  if (toolMenuCloseTimer.value) clearTimeout(toolMenuCloseTimer.value)
-  toolMenuCloseTimer.value = setTimeout(() => {
-    if (!isMouseOverToolMenu.value && !isMouseOverToolButton.value) {
-      toolMenuOpen.value = false
-    }
-  }, 300)
-}
-
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
 })
@@ -257,9 +204,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
   if (menuCloseTimer.value) {
     clearTimeout(menuCloseTimer.value)
-  }
-  if (toolMenuCloseTimer.value) {
-    clearTimeout(toolMenuCloseTimer.value)
   }
 })
 </script>

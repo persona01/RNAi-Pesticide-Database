@@ -25,7 +25,7 @@ from .policy import database_field_map_for_category
 
 
 SCHEMA_VERSION = "ai-reader-entry-evidence"
-PIPELINE_VERSION = "ai-reader-pipeline"
+PIPELINE_VERSION = "ai-reader-pipeline-cpr-v2"
 CURATION_POLICY_VERSION = "ai-reader-policy"
 SUPPORTED_CATEGORIES = frozenset({"sigs", "higs", "migs", "vigs", "others", "uncertain"})
 TARGET_GENE_FIELD = "target_gene"
@@ -602,8 +602,24 @@ def build_contract(
             "review_flags": review_flags,
             "unprojected_fields": unprojected_fields,
             "gate_decisions": variant_gate_decisions,
+            "source_contexts": [{
+                "candidate_id": str(context.get("candidate_id") or ""),
+                "source_pages": list(context.get("source_pages") or []),
+                "owner_binding": normalized_owner_binding,
+            }],
         }
-        variants_by_id.setdefault(evidence_variant_id, variant)
+        existing_variant = variants_by_id.get(evidence_variant_id)
+        if existing_variant is None:
+            variants_by_id[evidence_variant_id] = variant
+        else:
+            # Variant identity deliberately excludes extraction-window identity.
+            # Repeated findings must accumulate their independent provenance.
+            for key in ("source_pages", "source_contexts", "review_flags", "gate_decisions", "unprojected_fields"):
+                for item in variant[key]:
+                    if item not in existing_variant[key]:
+                        existing_variant[key].append(item)
+            if existing_variant["review_flags"]:
+                existing_variant["validation_status"] = "needs_review"
         projection_id = _stable_id(
             "projection",
             {"entry_id": entry_id, "evidence_variant_id": evidence_variant_id},
@@ -620,6 +636,13 @@ def build_contract(
                 "record": cleaned,
             },
         )
+
+    # A later duplicate may add review flags to the retained variant. Keep its
+    # public table projection's quality status synchronized with that variant.
+    for projection in projections_by_id.values():
+        retained = variants_by_id[projection["evidence_variant_id"]]
+        projection["validation_status"] = retained["validation_status"]
+        projection["review_flags"] = list(retained["review_flags"])
 
     return ContractResult(
         entries=list(entries_by_id.values()),

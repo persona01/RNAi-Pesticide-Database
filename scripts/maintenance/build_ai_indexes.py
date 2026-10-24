@@ -12,6 +12,7 @@ Output:
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import logging
@@ -25,15 +26,20 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 _BACKEND_DIR = Path(__file__).resolve().parents[2] / "backend"
 sys.path.insert(0, str(_BACKEND_DIR))
 
+from runtime_env import load_backend_env  # noqa: E402
+
+load_backend_env()
+
 from config import VALID_TABLES  # noqa: E402
-from database import get_db  # noqa: E402
+from database import get_db, get_table_columns  # noqa: E402
 from services.ai_indexes.gene_filters import should_exclude_gene_record  # noqa: E402
+from services.ai_indexes.entity_record_lookup import build_entity_record_lookup  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.getLogger(__name__)
 
 _CACHE_DIR = _BACKEND_DIR / "ai_indexes_cache"
-_ALIAS_CACHE_PATH = _BACKEND_DIR.parent / "test" / "backend_operator" / "species_alias_cache.json"
+_ALIAS_CACHE_PATH = _BACKEND_DIR.parent / "data" / "reference_caches" / "species_alias_cache.json"
 _CSV_SPECIES_PATH = _BACKEND_DIR / "outer_reference" / "data" / "species_chinese_names.csv"
 
 
@@ -321,7 +327,28 @@ def build_entity_cache(conn) -> dict:
 
 # ── main ─────────────────────────────────────────────────────────────────────
 
-def main():
+def _entity_database_rows(conn):
+    for table in sorted(VALID_TABLES):
+        columns = set(get_table_columns(conn, table))
+        if "row_id" not in columns:
+            continue
+        for entity_type, column in (("species", "Target Pest"), ("pest_order", "Pest Order")):
+            if column not in columns:
+                continue
+            rows = conn.execute(
+                f'SELECT row_id, "{column}" AS raw_value FROM "{table}" '
+                f'WHERE "{column}" IS NOT NULL ORDER BY row_id'
+            ).fetchall()
+            for row in rows:
+                yield {"entity_type": entity_type, "table": table,
+                       "row_id": row["row_id"], "raw_value": row["raw_value"]}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build AI indexes and their database record lookup")
+    parser.add_argument("--entity-lookup-only", action="store_true",
+                        help="Build only the entity record lookup from the existing entity index cache")
+    args = parser.parse_args(argv)
     _CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     log.info("Connecting to database...")
@@ -333,20 +360,31 @@ def main():
         sys.exit(1)
 
     try:
-        log.info("Building gene index cache...")
-        gene_data = build_gene_cache(conn)
-        gene_path = _CACHE_DIR / "gene_index_cache.json"
-        gene_path.write_text(json.dumps(gene_data, ensure_ascii=False, indent=2), encoding="utf-8")
-        log.info("  \u2192 %d gene records written to %s", len(gene_data["records"]), gene_path)
-
-        log.info("Building entity index cache...")
-        entity_data = build_entity_cache(conn)
         entity_path = _CACHE_DIR / "entity_index_cache.json"
-        entity_path.write_text(json.dumps(entity_data, ensure_ascii=False, indent=2), encoding="utf-8")
-        species_count = sum(1 for r in entity_data["records"] if r["entity_type"] == "species")
-        order_count = sum(1 for r in entity_data["records"] if r["entity_type"] == "pest_order")
-        log.info("  \u2192 %d records written (%d species, %d pest_order) to %s",
-                 len(entity_data["records"]), species_count, order_count, entity_path)
+        if args.entity_lookup_only:
+            entity_data = json.loads(entity_path.read_text(encoding="utf-8"))
+        else:
+            log.info("Building gene index cache...")
+            gene_data = build_gene_cache(conn)
+            gene_path = _CACHE_DIR / "gene_index_cache.json"
+            gene_path.write_text(json.dumps(gene_data, ensure_ascii=False, indent=2), encoding="utf-8")
+            log.info("  \u2192 %d gene records written to %s", len(gene_data["records"]), gene_path)
+
+            log.info("Building entity index cache...")
+            entity_data = build_entity_cache(conn)
+            entity_path.write_text(json.dumps(entity_data, ensure_ascii=False, indent=2), encoding="utf-8")
+            species_count = sum(1 for r in entity_data["records"] if r["entity_type"] == "species")
+            order_count = sum(1 for r in entity_data["records"] if r["entity_type"] == "pest_order")
+            log.info("  \u2192 %d records written (%d species, %d pest_order) to %s",
+                     len(entity_data["records"]), species_count, order_count, entity_path)
+
+        lookup = build_entity_record_lookup(entity_data, _entity_database_rows(conn))
+        lookup["built_at"] = _now_iso()
+        lookup_path = _CACHE_DIR / "entity_record_lookup_cache.json"
+        lookup_path.write_text(json.dumps(lookup, ensure_ascii=False, indent=2), encoding="utf-8")
+        log.info("  \u2192 %d species names and %d database rows written to %s",
+                 len(lookup["raw_to_canonical"]["species"]),
+                 sum(len(rows) for rows in lookup["raw_to_records"]["species"].values()), lookup_path)
     finally:
         try:
             conn.close()

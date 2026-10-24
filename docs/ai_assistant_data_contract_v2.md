@@ -2,13 +2,13 @@
 
 ## Decision
 
-The active assistant runtime is V16. Public SSE response models remain in `backend/services/contracts/response.py`; V16 internal contracts live under `backend/services/v16/`.
+The active assistant runtime is the AI Assistant evidence pipeline in `backend/services/ai_assistant/`. Public SSE response models remain in `backend/services/contracts/response.py`; V16 internal contracts live under `backend/services/ai_assistant/`.
 
 ## Runtime Rules
 
 - The public endpoint is `/api/ai/chat/stream`.
 - `backend/services/ai_service.py` is the only backend assistant orchestrator used by the route.
-- Database-answer requests run through `EvidenceWorkflowV16`.
+- Database-answer requests run through `AssistantWorkflow`.
 - Planner states each user-visible task once; Compiler is the sole execution preflight validator.
 - Deterministic requirement evaluation decides structural coverage; the LLM Judge checks semantic task, field, scope, and contradiction alignment.
 - The LLM Judge is enabled by default.
@@ -34,7 +34,7 @@ The active assistant runtime is V16. Public SSE response models remain in `backe
 python scripts/contracts/generate_ai_contract_schemas.py
 python scripts/contracts/generate_ai_contract_schemas.py --check
 python -m unittest discover -s tests/backend -p "test_*.py"
-python tools/evaluation/assistant/run_ai_assistant_evidence_v16.py --help
+python tools/evaluation/assistant/run_ai_assistant_evidence.py --help
 pnpm test
 pnpm lint
 pnpm build

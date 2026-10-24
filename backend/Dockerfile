@@ -21,8 +21,11 @@ RUN pip install --no-cache-dir -i https://mirrors.aliyun.com/pypi/simple/ --trus
 
 COPY . /app
 
-RUN mkdir -p /app/config /app/uploads /var/log/supervisor
+RUN sed -i 's/\r$//' /app/docker-entrypoint.sh \
+    && chmod +x /app/docker-entrypoint.sh \
+    && mkdir -p /app/config /app/uploads /app/error_reports /var/log/supervisor
 
 EXPOSE 5000
 
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 CMD ["/usr/bin/supervisord", "-c", "/app/config/supervisord.conf"]

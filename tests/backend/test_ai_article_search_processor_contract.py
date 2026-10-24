@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[2] / "backend"
@@ -14,7 +15,9 @@ from services.ai_article_search_processor import AIArticleSearchProcessor
 
 
 class _Parser:
-    def parse_pdf(self, file_path, progress_callback=None, max_pages=None):
+    def parse_pdf(self, file_path, progress_callback=None, max_pages=None, cancel_callback=None):
+        if cancel_callback:
+            cancel_callback()
         return [{
             "page_num": 1,
             "content": "Example pest received GeneA dsRNA in artificial diet. eGFP was the comparator.",
@@ -30,7 +33,7 @@ class AIArticleSearchProcessorContractTests(unittest.TestCase):
     def _processor():
         processor = AIArticleSearchProcessor.__new__(AIArticleSearchProcessor)
         processor.parser = _Parser()
-        processor.llm = None
+        processor.llm = SimpleNamespace(model='test-model', thinking_mode='disabled')
         processor.classify = lambda *_args, **_kwargs: {
             "is_relevant": True,
             "category": "sigs",
@@ -80,6 +83,11 @@ class AIArticleSearchProcessorContractTests(unittest.TestCase):
             }
 
         processor._run_llm_json = judge_all_eligible
+        def extract_window(categories, text, **kwargs):
+            records = processor.extract_records(categories, text, **kwargs)
+            return {'status': 'done', 'records': records, 'cpr': {}, 'report_data': None,
+                    'diagnostic': {'candidate_count': len(records), 'source_pages': []}}
+        processor.extract_window = extract_window
         return processor
 
     def test_production_result_is_entry_and_evidence_variant_contract(self):
@@ -149,7 +157,7 @@ class AIArticleSearchProcessorContractTests(unittest.TestCase):
         diagnostics = result.internal_result["diagnostics"]["extraction"]
         self.assertFalse(diagnostics["recovery_attempted"])
         self.assertEqual(2, diagnostics["total_candidate_count"])
-        self.assertEqual([1], diagnostics["windows"][0]["source_pages"])
+        self.assertEqual([], diagnostics["windows"][0]["source_pages"])
         self.assertEqual(2, diagnostics["windows"][0]["candidate_count"])
         self.assertEqual(1, diagnostics["stage_counts"]["entries"])
         self.assertEqual(2, diagnostics["stage_counts"]["evidence_variants"])

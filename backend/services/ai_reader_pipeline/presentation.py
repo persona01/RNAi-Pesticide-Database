@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .policy import database_field_map_for_category
+from .record_labels import label_public_records
 
 
 PUBLIC_SCHEMA_VERSION = "ai-reader-result"
@@ -100,12 +101,14 @@ def build_public_result(
     ) or quarantined_count > 0 or eligibility_uncertain_count > 0
     categories = list(classification.get("categories") or [])
     primary_category = str(classification.get("primary_category") or (categories[0] if categories else ""))
-    return {
+    return label_public_records({
         "schema_version": PUBLIC_SCHEMA_VERSION,
         "pipeline_version": str(internal_run.get("pipeline_version") or internal_run.get("schema_version") or ""),
         "prompt_version": str(internal_run.get("prompt_version") or ""),
         "policy_version": str(internal_run.get("policy_version") or ""),
         "document": {
+            "title": str((internal_run.get("publication") or {}).get("title") or ""),
+            "doi": str((internal_run.get("publication") or {}).get("doi") or ""),
             "sha256": str(document.get("sha256") or ""),
             "source_file": str(document.get("source_file") or ""),
         },
@@ -127,9 +130,10 @@ def build_public_result(
                 projection["validation_status"] != "validated"
                 for projection in projections
             ),
-            "review_required": bool(review_required),
+            "review_required": bool(review_required or extraction_diagnostics.get("context_incomplete")),
+            "context_incomplete": bool(extraction_diagnostics.get("context_incomplete")),
         },
-    }
+    })
 
 
 def require_public_result(result: Mapping[str, Any]) -> dict[str, Any]:
@@ -145,4 +149,4 @@ def require_public_result(result: Mapping[str, Any]) -> dict[str, Any]:
         raise ValueError("Unsupported stored AI Reader schema.")
     normalized = dict(result)
     normalized["schema_version"] = PUBLIC_SCHEMA_VERSION
-    return normalized
+    return label_public_records(normalized)

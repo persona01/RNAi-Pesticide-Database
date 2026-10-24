@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from database import get_db
+from backend_operator.fact_graph_repository import ensure_fact_graph_schema
 
 _SCHEMA_READY = False
 
@@ -159,6 +160,7 @@ def ensure_ai_article_search_db() -> None:
             )
             """
         )
+        ensure_fact_graph_schema(conn)
         _ensure_indexes(conn)
         conn.commit()
         _SCHEMA_READY = True

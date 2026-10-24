@@ -18,6 +18,7 @@ const SigsDetail = () => import('src/pages/Search/SigsDetail.vue')
 const OthersDetail = () => import('src/pages/Search/OthersDetail.vue')
 const DocumentExtractionPage = () => import('src/pages/Tools/DocumentExtractionPage.vue')
 const AssistantPage = () => import('src/pages/Tools/AssistantPage.vue')
+const AnalysisWorkbenchPage = () => import('src/pages/Tools/AnalysisWorkbenchPage.vue')
 const DownloadPage = () => import('src/pages/download/DownloadPage.vue')
 
 const routes = [
@@ -159,6 +160,12 @@ const routes = [
           title: 'Blast',
           showMenu: true,
         },
+      },
+      {
+        path: 'ai-workbench',
+        name: 'ai-workbench',
+        component: AnalysisWorkbenchPage,
+        meta: { title: 'AI Workbench', showMenu: true, hideChatWidget: true },
       },
       // AI Reader page
       {

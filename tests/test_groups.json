@@ -1,0 +1,206 @@
+{
+  "schema_version": "test-group-routing-v1",
+  "groups": {
+    "api_guards": {
+      "description": "API 入口的客户端身份、限流容器上限和 facet 列白名单合同。",
+      "paths": ["tests/backend/test_client_identity.py", "tests/backend/test_api_limits.py", "tests/backend/test_facets_contract.py"]
+    },
+    "reader_record_labels": {
+      "description": "论文记录编号、结果呈现、保存与下游读取的定向回归。",
+      "paths": ["tests/backend/test_reader_record_labels.py", "tests/backend/test_ai_reader_contract.py", "tests/backend/test_ai_reader_repository.py", "tests/backend/test_ai_article_search_worker.py", "tests/backend/test_ai_article_search_processor_contract.py"]
+    },
+    "concise_paper_report": {
+      "description": "两部分论文报告、同次提取的绘图数据、可比条件分组与无溯源正文。",
+      "paths": ["tests/backend/test_concise_paper_report.py", "tests/backend/test_reader_window_results.py", "tests/backend/test_workbench_report_reference.py"]
+    },
+    "workbench_answer_policy": {
+      "description": "报告追问使用已授权摘录、显式数据库查询保留证据审查、问答关闭思考模式。",
+      "paths": ["tests/backend/test_workbench_answer_policy.py", "tests/backend/test_workbench_report_reference.py"]
+    },
+    "workbench_live_flow": {
+      "description": "显式启用的真实读取、HTTP 报告、关联分析及三次报告追问。",
+      "paths": ["tests/requests/test_workbench_live_flow.py"]
+    },
+    "reader_thinking_mode": {
+      "description": "Reader 思考模式请求参数、计时标记及成功片段发布，使用本地模拟。",
+      "paths": ["tests/backend/test_reader_thinking_mode.py", "tests/backend/test_reader_window_results.py"]
+    },
+    "ai_assistant_stage_latency": {
+      "description": "规划和语义审查的思考模式设置，以及无损去除重复证据输入。",
+      "paths": ["tests/backend/test_ai_assistant_stage_latency.py", "tests/backend/test_ai_assistant_projection_contract.py"]
+    },
+    "reader_window_results": {
+      "description": "本地检查成功片段发布、全部失败和用户取消；无模型或数据库调用。",
+      "paths": ["tests/backend/test_reader_window_results.py"]
+    },
+    "reader_speed": {
+      "description": "显式启用的一篇论文真实读取测速；不运行分析或准确性评价。",
+      "paths": ["tests/requests/test_reader_reading_speed.py"]
+    },
+    "ai_assistant_llm_gateway": {
+      "description": "AI Assistant 网关正文、截断错误、状态、超时与取消的最小定向测试。",
+      "paths": ["tests/backend/test_ai_assistant_llm_gateway_status.py"]
+    },
+    "workbench_core": {
+      "description": "工作台材料、授权快照、仓储与 HTTP 定向测试。",
+      "paths": ["tests/backend/test_workbench_repository.py", "tests/backend/test_workbench_report.py", "tests/backend/test_workbench_report_assembler.py", "tests/backend/test_workbench_report_reference.py"]
+    },
+    "workbench_stream": {
+      "description": "工作台报告 SSE 状态和旧聊天兼容。",
+      "paths": ["tests/backend/test_workbench_stream.py", "tests/backend/test_ai_routes_sse_queue.py"]
+    },
+    "workbench_ai_assistant": {
+      "description": "工作台 AI Assistant 编译、工具和报告上下文。",
+      "paths": ["tests/backend/test_workbench_ai_assistant.py", "tests/backend/test_ai_assistant_graph_evidence.py"]
+    },
+    "workbench_sequence": {
+      "description": "有界序列比较与旧 API 兼容。",
+      "paths": ["tests/backend/test_workbench_sequence.py"]
+    },
+    "workbench_chat_sequence": {
+      "description": "聊天所选序列的归类、版本与记录授权。",
+      "paths": ["tests/backend/test_workbench_chat_sequence.py"]
+    },
+    "workbench_postgres": {
+      "description": "工作台隔离 PostgreSQL 状态与并发语义。",
+      "paths": ["tests/backend/test_workbench_postgres.py"],
+      "env": {"RUN_WORKBENCH_POSTGRES_TESTS": "1"}
+    },
+    "workbench_report": {
+      "description": "工作台 C：接受证据、五段报告装配、来源索引及网络图契约，无数据库或模型调用。",
+      "paths": [
+        "tests/backend/test_workbench_report*.py"
+      ]
+    },
+    "workbench_match_network": {
+      "description": "论文记录与公共数据库四类字段匹配及网络传输契约。",
+      "paths": ["tests/backend/test_workbench_match_network.py", "tests/backend/test_network_efficacy_analysis.py"]
+    },
+    "entity_lookup": {
+      "description": "实体索引的原始名称、标准名称与数据库记录查找字典。",
+      "paths": ["tests/backend/test_entity_record_lookup.py"]
+    },
+    "ai_assistant_report_compat": {
+      "description": "报告模式增量涉及的 AI Assistant 既有 Composer、投影与证据契约回归。",
+      "paths": [
+        "tests/backend/test_ai_assistant_composer_fact_contract.py",
+        "tests/backend/test_ai_assistant_projection_contract.py",
+        "tests/backend/test_ai_assistant_unified_evidence_contract.py"
+      ]
+    },
+    "smoke": {
+      "description": "环境、字段校验和运行门控的快速冒烟检查。",
+      "paths": [
+        "tests/backend/test_runtime_env.py",
+        "tests/backend/test_ai_reader_field_validation.py",
+        "tests/backend/test_ai_assistant_runtime_gate.py"
+      ]
+    },
+    "reader_core": {
+      "description": "Reader 提取、PDF、契约、路由、后台任务和结果呈现。",
+      "paths": [
+        "tests/backend/test_ai_article_search_*.py",
+        "tests/backend/test_ai_reader_*.py",
+        "tests/backend/test_ai_routes_sse_queue.py"
+      ],
+      "exclude": [
+        "tests/backend/test_ai_reader_benchmark.py"
+      ]
+    },
+    "ai_assistant_core": {
+      "description": "AI Assistant 助手规划、编译、运行门控和证据契约（含图证据）。",
+      "paths": [
+        "tests/backend/test_ai_assistant_*.py"
+      ]
+    },
+    "ai_assistant_graph": {
+      "description": "AI Assistant 公共图证据授权与 Compiler、Judge、Composer 完整链路。",
+      "paths": [
+        "tests/backend/test_ai_assistant_graph_evidence.py"
+      ]
+    },
+    "fact_graph_core": {
+      "description": "事实图 schema、编译器、仓储及 CPR 单元测试。",
+      "paths": [
+        "tests/backend/test_fact_graph_compiler.py",
+        "tests/backend/test_fact_graph_repository.py",
+        "tests/backend/test_fact_graph_schema_fixtures.py",
+        "tests/backend/test_ai_reader_cpr.py"
+      ]
+    },
+    "fact_graph_postgres": {
+      "description": "事实图 PostgreSQL 发布与回滚集成测试，显式启用数据库测试。",
+      "paths": [
+        "tests/backend/test_fact_graph_postgres.py"
+      ],
+      "env": {
+        "RUN_FACT_GRAPH_POSTGRES_TESTS": "1"
+      }
+    },
+    "data_association_core": {
+      "description": "数据关联分析的固定图路径、provider 和证据查询。",
+      "paths": [
+        "tests/backend/test_data_association_graph.py"
+      ]
+    },
+    "data_association_postgres": {
+      "description": "数据关联分析 PostgreSQL 发布图集成测试，显式启用数据库测试。",
+      "paths": [
+        "tests/backend/test_data_association_postgres.py"
+      ],
+      "env": {
+        "RUN_FACT_GRAPH_POSTGRES_TESTS": "1"
+      }
+    },
+    "runtime_common": {
+      "description": "共享环境配置与 DeepSeek HTTP 客户端行为（模拟传输）。",
+      "paths": [
+        "tests/backend/test_runtime_env.py",
+        "tests/backend/test_deepseek_http_client.py"
+      ]
+    },
+    "benchmark": {
+      "description": "评估、指标、基线和冻结数据处理逻辑的测试，不启动完整模型评测。",
+      "paths": [
+        "tests/backend/test_aggregate_ai_reader_benchmark.py",
+        "tests/backend/test_ai_reader_benchmark.py",
+        "tests/backend/test_assemble_dual_assistant_results.py",
+        "tests/backend/test_build_dual_assistant_benchmarks.py",
+        "tests/backend/test_build_dual_assistant_reviews.py",
+        "tests/backend/test_dual_assistant_metrics.py",
+        "tests/backend/test_paper_evaluation_freeze.py",
+        "tests/backend/test_prepare_reader_review.py",
+        "tests/backend/test_reader_gpt_metrics.py",
+        "tests/backend/test_real_user_accuracy_metrics.py",
+        "tests/backend/test_run_ai_reader_deepseek_benchmark.py",
+        "tests/backend/test_run_no_tool_baseline.py",
+        "tests/backend/test_sample_assistant_benchmark.py"
+      ]
+    },
+    "maintenance": {
+      "description": "索引、导出和直接 SQL 基线维护脚本测试。",
+      "paths": [
+        "tests/backend/test_direct_sql_baseline.py",
+        "tests/backend/test_export_tables_to_csv.py",
+        "tests/backend/test_index_false_positives.py"
+      ]
+    },
+    "test_router": {
+      "description": "测试路由工具的注册表校验、分组选取与执行行为。",
+      "paths": [
+        "tests/tooling/test_test_router.py"
+      ]
+    },
+    "backend_all": {
+      "description": "全部后端测试文件，排除两个 PostgreSQL 集成包；数据库测试须另选 ID。",
+      "paths": [
+        "tests/backend/test_*.py"
+      ],
+      "exclude": [
+        "tests/backend/test_fact_graph_postgres.py",
+        "tests/backend/test_data_association_postgres.py",
+        "tests/backend/test_workbench_postgres.py"
+      ]
+    }
+  }
+}

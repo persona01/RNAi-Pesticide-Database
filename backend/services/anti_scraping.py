@@ -2,16 +2,19 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import re
 import secrets
 import time
 from urllib.parse import urlparse
-from collections import defaultdict, deque
+from collections import deque
 from dataclasses import dataclass, field
 
 from flask import jsonify, request
 
 from runtime_env import is_production_runtime
+from services.bounded_cache import BoundedTTLCache
+from services.client_identity import client_ip
 from services.data_exposure_policy import data_exposure_lock_enabled
 from services.request_limiter import RATE_LIMITER
 
@@ -57,7 +60,21 @@ class ActorSignals:
     strikes: int = 0
 
 
-_SIGNALS: dict[str, ActorSignals] = defaultdict(ActorSignals)
+def _configured_signal_limit() -> int:
+    raw = os.getenv("ANTI_SCRAPING_MAX_ACTORS", "").strip()
+    if not raw:
+        return 20_000
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return 20_000
+
+
+_SIGNALS = BoundedTTLCache(max_entries=_configured_signal_limit(), ttl_seconds=1_800)
+
+
+def _signals_for(actor: str) -> ActorSignals:
+    return _SIGNALS.get_or_create(actor, ActorSignals)
 
 
 def register_anti_scraping(app) -> None:
@@ -70,7 +87,7 @@ def register_anti_scraping(app) -> None:
             return None
 
         actor = _actor_key()
-        signals = _SIGNALS[actor]
+        signals = _signals_for(actor)
         now = time.time()
         if signals.blocked_until > now:
             return _reject(429, "TEMPORARILY_RATE_LIMITED", retry_after=int(signals.blocked_until - now))
@@ -139,10 +156,7 @@ def _is_sensitive_path(path: str) -> bool:
 
 
 def _client_ip() -> str:
-    forwarded_for = request.headers.get("X-Forwarded-For", "")
-    if forwarded_for:
-        return forwarded_for.split(",", 1)[0].strip()
-    return request.remote_addr or "unknown"
+    return client_ip(request)
 
 
 def _actor_key() -> str:
@@ -238,7 +252,7 @@ def _looks_like_export_intent() -> bool:
 
 
 def _strike(actor: str, reason: str, category: str) -> None:
-    signals = _SIGNALS[actor]
+    signals = _signals_for(actor)
     signals.strikes += 1
     LOGGER.warning("anti_scraping_strike actor=%s category=%s reason=%s strikes=%s", actor, category, reason, signals.strikes)
 

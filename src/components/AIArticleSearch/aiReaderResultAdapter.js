@@ -12,6 +12,7 @@ export function getAIReaderDisplayModel(result) {
       projection_id: projection?.projection_id || '',
       entry_id: projection?.entry_id || '',
       evidence_variant_id: projection?.evidence_variant_id || '',
+      ...(projection?.display_label ? { display_label: projection.display_label } : {}),
       validation_status: projection?.validation_status || '',
       review_flags: Array.isArray(projection?.review_flags) ? [...projection.review_flags] : [],
     })),

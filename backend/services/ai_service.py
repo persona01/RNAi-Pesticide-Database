@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import re
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from runtime_env import load_backend_env
@@ -12,7 +14,14 @@ from .assistant_help import call_answer_llm, is_product_help_query
 from .assistant_runtime_guards import AssistantCapacityError
 from .contracts import AnswerDataResult, AnswerResponse, ErrorResponse
 from .data_exposure_policy import assistant_anti_exfil_enabled, safe_error_message
-from .v16 import EvidenceWorkflowV16, SESSION_STORE, V16WorkflowError
+from .ai_assistant import (
+    CLAIM_DROP_LIMITATION,
+    LANGUAGE_FALLBACK_LIMITATION,
+    AssistantWorkflow,
+    SESSION_STORE,
+    AssistantWorkflowError,
+)
+from .ai_assistant.contracts import SessionState
 
 load_backend_env()
 
@@ -29,6 +38,53 @@ _CONCEPT_FRAME_RE = re.compile(
     r"什么是|解释|为什么|如何理解)\b",
     re.IGNORECASE,
 )
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _question_language(text: str) -> str:
+    return "zh" if _CJK_RE.search(str(text or "")) else "en"
+
+
+def _log_delivery(result, request_id: str) -> None:
+    """One line per request: what was found and what was delivered."""
+
+    try:
+        evidence = tuple(result.evidence)
+        packet = getattr(result, "answer_packet", None)
+        uses = tuple(getattr(packet, "uses", ())) if packet is not None else ()
+        limitations = tuple(result.answer.limitations)
+        payload = {
+            "request_id": request_id,
+            "terminal": result.terminal,
+            "stop_reason": result.stop_reason,
+            "rounds": len(result.rounds),
+            "judge_accepted": len(result.judge.accepted_evidence_ids),
+            "evidence_total": len(evidence),
+            "gate_rejected": sum(1 for item in evidence if item.kind == "gate_rejected_evidence"),
+            "tool_errors": sum(1 for item in evidence if item.kind == "tool_error_evidence"),
+            "structural_fallback": sum(
+                1 for use in uses if "structural_fallback" in (use.reason_codes or ())
+            ),
+            "composer_dropped": sum(1 for item in limitations if item == CLAIM_DROP_LIMITATION),
+            "language_fallback": sum(1 for item in limitations if item == LANGUAGE_FALLBACK_LIMITATION),
+            "elapsed_ms": result.timings.total_ms,
+            "question_lang": _question_language(result.question),
+        }
+        log.info("assistant_delivery %s", json.dumps(payload, ensure_ascii=False, default=str))
+    except Exception:  # logging must never break a request
+        log.exception("[ai_service] delivery log failed")
+
+
+def _log_failure(request_id: str, code: str, question: str) -> None:
+    try:
+        log.warning("assistant_delivery %s", json.dumps({
+            "request_id": request_id,
+            "terminal": "error",
+            "error_code": code,
+            "question_lang": _question_language(question),
+        }, ensure_ascii=False))
+    except Exception:
+        log.exception("[ai_service] failure log failed")
 
 
 def _requires_database_evidence(query: str) -> bool:
@@ -41,8 +97,15 @@ def _requires_database_evidence(query: str) -> bool:
     return not bool(_CONCEPT_FRAME_RE.search(query))
 
 
-def _new_v16_workflow() -> EvidenceWorkflowV16:
-    return EvidenceWorkflowV16()
+def _new_assistant_workflow() -> AssistantWorkflow:
+    return AssistantWorkflow()
+
+
+def get_workbench_service():
+    # Keep the optional workbench dependency off the ordinary chat import path.
+    from .workbench.service import get_workbench_service as get_service
+
+    return get_service()
 
 
 def get_ai_response_stream(
@@ -52,6 +115,9 @@ def get_ai_response_stream(
     request_id=None,
     emit_status=None,
     cancel_event=None,
+    analysis_context=None,
+    sequence_context=None,
+    capability_query=None,
 ):
     """SSE streaming version. Delegates to the V16 pipeline."""
     yield from run_ai_pipeline(
@@ -61,6 +127,9 @@ def get_ai_response_stream(
         request_id=request_id,
         emit_status=emit_status,
         cancel_event=cancel_event,
+        **({"analysis_context": analysis_context} if analysis_context is not None else {}),
+        **({"sequence_context": sequence_context} if sequence_context is not None else {}),
+        **({"capability_query": capability_query} if capability_query is not None else {}),
     )
 
 
@@ -69,12 +138,22 @@ def run_ai_pipeline(
     session_key="default",
     plan_only=False,
     request_id=None,
-    _v16_locked_state=None,
+    _assistant_locked_state=None,
     emit_status=None,
     cancel_event=None,
+    analysis_context=None,
+    sequence_context=None,
+    capability_query=None,
 ):
     """Unified assistant pipeline, now backed only by the V16 workflow."""
     request_id = str(request_id or uuid4())
+
+    if analysis_context is not None:
+        yield from _run_workbench_pipeline(
+            analysis_context, request_id=request_id, plan_only=plan_only,
+            emit_status=emit_status, cancel_event=cancel_event,
+        )
+        return
 
     def is_cancelled() -> bool:
         return bool(cancel_event and cancel_event.is_set())
@@ -103,39 +182,50 @@ def run_ai_pipeline(
                 code="PLAN_ONLY_UNSUPPORTED",
                 message="Plan-only mode is not supported by the V16 assistant.",
                 retryable=False,
-                metadata={"pipeline": "evidence_v16"},
+                metadata={"pipeline": "evidence_assistant"},
             ),
         }
         return
 
-    if _v16_locked_state is None:
+    if _assistant_locked_state is None:
         with SESSION_STORE.request(session_key) as locked_state:
             yield from run_ai_pipeline(
                 messages,
                 session_key,
                 plan_only,
                 request_id=request_id,
-                _v16_locked_state=locked_state,
+                _assistant_locked_state=locked_state,
                 emit_status=emit_status,
                 cancel_event=cancel_event,
+                **({"capability_query": capability_query} if capability_query is not None else {}),
+                **({"sequence_context": sequence_context} if sequence_context is not None else {}),
             )
         return
 
     if is_cancelled():
         return
 
-    if not _requires_database_evidence(query):
+    requires_database = _requires_database_evidence(capability_query if capability_query is not None else query)
+    if capability_query is not None:
+        # Report/paper interpretation uses its owner-checked excerpt. Retrieve
+        # fresh database evidence only when the actual question asks for it.
+        requires_database = bool(
+            re.search(r"数据库|公共图谱|\bdatabase\b|\bpublic graph\b", capability_query, re.I)
+            and re.search(r"检索|查找|搜索|查询|统计|比较|筛选|哪些|多少|search|find|query|count|compare|how many|which", capability_query, re.I)
+        )
+    if sequence_context is None and not requires_database:
         yield {
             "type": "status",
             "status": "generating_answer",
-            "detail": "Using model knowledge without database tools.",
+            "detail": "Using the selected report without database tools." if capability_query is not None
+                      else "Using model knowledge without database tools.",
         }
         try:
             if is_cancelled():
                 return
             text = call_answer_llm(query, {
-                "pipeline": "v16_answer",
-                "source_policy": "model_knowledge",
+                "pipeline": "assistant_answer",
+                "source_policy": "report_context" if capability_query is not None else "model_knowledge",
                 "database_used": False,
             })
         except AssistantCapacityError as exc:
@@ -147,7 +237,7 @@ def run_ai_pipeline(
                     code=exc.code,
                     message=exc.message,
                     retryable=exc.retryable,
-                    metadata={"pipeline": "v16_answer", **dict(exc.metadata)},
+                    metadata={"pipeline": "assistant_answer", **dict(exc.metadata)},
                 ),
             }
             return
@@ -157,9 +247,9 @@ def run_ai_pipeline(
             content=text,
             markdown=text,
             metadata={
-                "pipeline": "v16_answer",
+                "pipeline": "assistant_answer",
                 "terminal": "answer",
-                "source_policy": "model_knowledge",
+                "source_policy": "report_context" if capability_query is not None else "model_knowledge",
             },
         )
         yield {"type": "content", "content": text}
@@ -174,19 +264,22 @@ def run_ai_pipeline(
     try:
         if is_cancelled():
             return
-        result = _new_v16_workflow().run(
+        result = _new_assistant_workflow().run(
             query,
             request_id=request_id,
-            session_state=_v16_locked_state,
+            session_state=SessionState(session_id=session_key) if sequence_context is not None else _assistant_locked_state,
             emit_status=emit_status,
             cancel_event=cancel_event,
+            **({"sequence_context": sequence_context} if sequence_context is not None else {}),
         )
-        yield {
-            "type": "status",
-            "status": "saving_session",
-            "detail": "Persisting assistant session state.",
-        }
-        SESSION_STORE.save(session_key, result.session_state)
+        _log_delivery(result, request_id)
+        if sequence_context is None:
+            yield {
+                "type": "status",
+                "status": "saving_session",
+                "detail": "Persisting assistant session state.",
+            }
+            SESSION_STORE.save(session_key, result.session_state)
         yield {
             "type": "status",
             "status": "assembling_response",
@@ -225,7 +318,7 @@ def run_ai_pipeline(
             data_results=_answer_data_results(result),
             searchable_focus=_searchable_focus(result),
             metadata={
-                "pipeline": "evidence_v16",
+                "pipeline": "evidence_assistant",
                 "terminal": result.terminal,
                 "confidence": result.answer.confidence,
                 "limitations": list(result.answer.limitations),
@@ -234,9 +327,10 @@ def run_ai_pipeline(
         )
         yield {"type": "content", "content": combined_answer}
         yield {"type": "result", "data": response}
-    except V16WorkflowError as exc:
+    except AssistantWorkflowError as exc:
         log.exception("[ai_service] v16 evidence workflow failed")
-        if exc.checkpoint_state is not None:
+        _log_failure(request_id, exc.failure.code, query)
+        if exc.checkpoint_state is not None and sequence_context is None:
             SESSION_STORE.save(session_key, exc.checkpoint_state)
         yield {
             "type": "result",
@@ -246,10 +340,11 @@ def run_ai_pipeline(
                 code=exc.failure.code,
                 message=exc.failure.message,
                 retryable=exc.failure.stage in {"capacity", "tool"},
-                metadata={"pipeline": "evidence_v16", "failure": exc.failure.model_dump(mode="json")},
+                metadata={"pipeline": "evidence_assistant", "failure": exc.failure.model_dump(mode="json")},
             ),
         }
     except AssistantCapacityError as exc:
+        _log_failure(request_id, exc.code, query)
         yield {
             "type": "result",
             "data": ErrorResponse(
@@ -258,11 +353,12 @@ def run_ai_pipeline(
                 code=exc.code,
                 message=exc.message,
                 retryable=exc.retryable,
-                metadata={"pipeline": "evidence_v16", **dict(exc.metadata)},
+                metadata={"pipeline": "evidence_assistant", **dict(exc.metadata)},
             ),
         }
     except Exception as exc:
         log.exception("[ai_service] v16 evidence workflow failed")
+        _log_failure(request_id, "V16_EVIDENCE_WORKFLOW_FAILED", query)
         yield {
             "type": "result",
             "data": ErrorResponse(
@@ -271,9 +367,102 @@ def run_ai_pipeline(
                 code="V16_EVIDENCE_WORKFLOW_FAILED",
                 message="The v16 evidence workflow could not complete this request.",
                 retryable=True,
-                metadata={"pipeline": "evidence_v16", "reason": safe_error_message(exc, "Evidence workflow failed.")},
+                metadata={"pipeline": "evidence_assistant", "reason": safe_error_message(exc, "Evidence workflow failed.")},
             ),
         }
+
+
+def _run_workbench_pipeline(context, *, request_id, plan_only, emit_status, cancel_event):
+    """Run one frozen report snapshot without touching the chat session store."""
+    service = get_workbench_service()
+    completed = False
+    error = None
+
+    def check_running():
+        if datetime.now(timezone.utc) >= context.deadline_at:
+            if cancel_event is not None:
+                cancel_event.set()
+            raise AssistantCapacityError("REPORT_DEADLINE_EXCEEDED", "Report deadline exceeded.")
+        if cancel_event is not None and cancel_event.is_set():
+            raise AssistantCapacityError("V16_CANCELLED", "Report generation was cancelled.")
+
+    try:
+        check_running()
+        if plan_only:
+            raise ValueError("Plan-only mode is not supported for reports.")
+        question = context.snapshot.question
+        if not question.strip():
+            raise ValueError("The report snapshot has no question.")
+        result = _new_assistant_workflow().run(
+            question,
+            request_id=context.report_id,
+            session_state=SessionState(),
+            emit_status=emit_status,
+            cancel_event=cancel_event,
+            analysis_context=context,
+        )
+        check_running()
+        if result.terminal == "error":
+            raise ValueError("The report workflow returned an error.")
+        # Includes terminal=insufficient: the assembler owns its valid empty report.
+        persisted = service.finish_workflow(context, result, cancel_event=cancel_event)
+        response = _persisted_report_response(persisted, context, request_id, result.terminal)
+        completed = True
+        yield {"type": "result", "data": response}
+    except Exception as exc:
+        log.exception("[ai_service] workbench report failed")
+        failure = getattr(exc, "failure", None)
+        code = getattr(failure, "code", None) or getattr(exc, "code", None)
+        error = {
+            "code": str(code or "WORKBENCH_REPORT_FAILED"),
+            "message": safe_error_message(exc, "Report generation or persistence failed."),
+        }
+        yield {
+            "type": "result",
+            "data": ErrorResponse(
+                contract_version="2.0", request_id=request_id,
+                code=error["code"], message=error["message"], retryable=False,
+                metadata={"pipeline": "evidence_assistant", "report_id": context.report_id},
+            ),
+        }
+    finally:
+        if not completed:
+            status = "failed"
+            if datetime.now(timezone.utc) >= context.deadline_at:
+                status = "interrupted"
+            elif cancel_event is not None and cancel_event.is_set():
+                status = "cancelled"
+            try:
+                service.end_run(context, status, error=error)
+            except Exception:
+                log.exception("[ai_service] could not persist report termination")
+
+
+def _persisted_report_response(persisted, context, request_id, terminal):
+    """Build the stream acknowledgement exclusively from the saved artifact."""
+    if not isinstance(persisted, dict):
+        raise ValueError("Report persistence did not return a report.")
+    artifact = persisted
+    report_id = persisted.get("report_id")
+    workspace_id = persisted.get("workspace_id")
+    schema_version = artifact.get("schema_version")
+    if (
+        report_id != context.report_id or workspace_id != context.workspace_id
+        or schema_version != "rna-analysis-report/1"
+        or persisted.get("status") not in {"supported", "partial", "insufficient_evidence"}
+    ):
+        raise ValueError("Report persistence did not return the completed requested artifact.")
+    markdown = str(artifact.get("markdown") or "")
+    return AnswerResponse(
+        contract_version="2.0", request_id=request_id,
+        content=markdown, markdown=markdown,
+        metadata={
+            "pipeline": "evidence_assistant", "terminal": terminal,
+            "artifact_kind": "analysis_report", "workspace_id": workspace_id,
+            "report_id": report_id, "report_schema_version": schema_version,
+            "report_status": persisted["status"],
+        },
+    )
 
 
 ROW_EVIDENCE_TOOLS = {"rows_by_entity", "rows_by_filters", "text_field_search"}
@@ -368,7 +557,7 @@ def _searchable_focus(result) -> tuple[dict, ...]:
                 "value": str(value),
                 "column": column,
                 "operator": scope.get("operator") or "=",
-                "source": "v16_answer_evidence_scope",
+                "source": "assistant_answer_evidence_scope",
             })
     return tuple(focus)
 

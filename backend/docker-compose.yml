@@ -3,12 +3,12 @@ services:
     image: docker.m.daocloud.io/library/postgres:16
     container_name: rnai-postgres
     restart: unless-stopped
-    env_file:
-      - .env
+    # Only the database parameters are passed here: the API key must not reach
+    # the database container.
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in backend/.env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in backend/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
@@ -28,15 +28,50 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    # Loopback only. nginx terminates TLS and proxies /api; publishing 5000 on
+    # all interfaces would let clients bypass TLS and the proxy rate limits.
     ports:
-      - "5000:5000"
-    env_file:
-      - .env
+      - "127.0.0.1:5000:5000"
+    # No env_file: the container environment is exactly what is written here, so
+    # `docker inspect` is the single source of truth and a local .env edit cannot
+    # silently change production behaviour. backend/.env still supplies the
+    # secrets through ${...} interpolation and stays out of the image.
+    # Optional knobs from backend/.env.example (upload limits, V16 budgets, ...)
+    # must be added here explicitly when a deployment needs different values.
     environment:
       FLASK_ENV: production
       APP_ENV: production
       REQUIRE_RUNTIME_SECRETS: "true"
       POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in backend/.env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in backend/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env}
+      POSTGRES_DSN: ${POSTGRES_DSN:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?set DEEPSEEK_API_KEY in backend/.env}
+      DEEPSEEK_API_BASE: ${DEEPSEEK_API_BASE:-https://api.deepseek.com/v1}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-flash}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?set CORS_ALLOWED_ORIGINS in backend/.env}
+      # Data exposure is deliberately open on this deployment; keep it explicit
+      # so it cannot be flipped by an unnoticed .env edit.
+      DATA_EXPOSURE_LOCK_ENABLED: "false"
+      DATA_EXPOSURE_ROW_CAP: "50"
+      ASSISTANT_ANTI_EXFIL_ENABLED: "false"
+      AI_CHAT_MAX_REQUESTS_PER_DAY: "10000"
+      # One nginx hop appends to X-Forwarded-For. Raise it when a tunnel or CDN
+      # is placed in front of nginx.
+      TRUSTED_PROXY_HOPS: "1"
+      # 4 gunicorn workers x 4 gthread threads; one search request can hold two
+      # pooled connections, so the pool must stay above the thread count.
+      POSTGRES_POOL_MIN_SIZE: "2"
+      POSTGRES_POOL_MAX_SIZE: "12"
+      POSTGRES_CONNECT_TIMEOUT: "5"
+      POSTGRES_STATEMENT_TIMEOUT_MS: "15000"
+      POSTGRES_LOCK_TIMEOUT_MS: "5000"
+      V16_MAX_REQUESTS_INFLIGHT: "4"
+      V16_LLM_MAX_INFLIGHT: "3"
+      V16_DB_MAX_INFLIGHT: "4"
+      V16_TOOL_MAX_INFLIGHT: "4"
     volumes:
       - ./uploads:/app/uploads
       - ./error_reports:/app/error_reports

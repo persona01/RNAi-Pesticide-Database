@@ -15,8 +15,8 @@ Updated: 2026-06-13
   - `backend/services/request_limiter.py`
   - `backend/services/ai_indexes/`
   - `backend/services/contracts/`
-  - `backend/services/v16/`
-  - `tools/evaluation/assistant/run_ai_assistant_evidence_v16.py`
+  - `backend/services/ai_assistant/`
+  - `tools/evaluation/assistant/run_ai_assistant_evidence.py`
 - AI article search files: `backend/services/ai_article_search_*`, worker scripts, and queue/database helpers.
 - Maintenance and diagnostic scripts that do not import removed V14/V15 assistant modules.
 
@@ -31,4 +31,4 @@ The V14/V15 assistant runtime and tests were deleted after the active endpoint w
 
 ## Current Test Focus
 
-Use V16 workflow tests and the V16 SSE runner for assistant validation. Historical V14/V15 reports are intentionally absent and should not be regenerated.
+Use the AI Assistant workflow tests (`ai_assistant_core`) and the AI Assistant SSE runner for assistant validation. Historical V14/V15 reports are intentionally absent and should not be regenerated.

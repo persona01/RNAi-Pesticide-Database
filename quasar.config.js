@@ -4,6 +4,9 @@ import { defineConfig } from '#q-app/wrappers'
 import { fileURLToPath } from 'node:url'
 import { existsSync, readdirSync, rmSync } from 'node:fs'
 
+// Safety net for the built bundle: the database must never be shipped as static
+// files. Facet options are served by /api/<table>/facets, and the only static
+// data file the app reads is the timeline JSON.
 const removePublicDataPlugin = {
   name: 'rnai-remove-public-data',
   apply: 'build',

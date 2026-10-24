@@ -1,6 +1,7 @@
 import { ref } from 'vue'
-import { buildAssistantMessage } from 'src/components/AIassistant/assistantResponseAdapter.js'
-import { AssistantSseParser } from 'src/contracts/sseParser.js'
+import { buildAssistantMessage } from '../components/AIassistant/assistantResponseAdapter.js'
+import { AssistantSseParser } from '../contracts/sseParser.js'
+import { workbenchHeaders } from '../api/workbench.js'
 
 const BACKEND_CHAT_TIMEOUT_MS = 300_000
 
@@ -61,12 +62,13 @@ export function useAiChatStream() {
     activeController?.abort(new DOMException('Assistant request cancelled', 'AbortError'))
   }
 
-  async function sendMessage(messages, { sessionId, onMessage, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+  async function sendMessage(messages, { sessionId, onMessage, workbenchContext, reportFollowup, paperFollowup, sequenceContext, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
     const streamSessionId = String(sessionId || '')
     activeController?.abort()
-    activeController = new AbortController()
+    const controller = new AbortController()
+    activeController = controller
     const timeoutId = setTimeout(
-      () => activeController?.abort(new DOMException('Assistant stream timed out', 'TimeoutError')),
+      () => controller.abort(new DOMException('Assistant stream timed out', 'TimeoutError')),
       timeoutMs,
     )
 
@@ -88,9 +90,13 @@ export function useAiChatStream() {
     try {
       const response = await fetch('/api/ai/chat/stream', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages, session_id: sessionId }),
-        signal: activeController.signal,
+        headers: { 'Content-Type': 'application/json', ...((workbenchContext || reportFollowup || paperFollowup || sequenceContext) ? workbenchHeaders() : {}) },
+        body: JSON.stringify({ messages, session_id: sessionId, ...(workbenchContext ? {
+          workbench_context: { workspace_id: workbenchContext.workspace_id, report_id: workbenchContext.report_id },
+        } : {}), ...(reportFollowup ? { report_followup: reportFollowup } : {}),
+        ...(paperFollowup ? { paper_followup: paperFollowup } : {}),
+        ...(sequenceContext ? { sequence_context: sequenceContext } : {}) }),
+        signal: controller.signal,
       })
       if (!response.ok) throw new Error(`Stream request failed with HTTP ${response.status}`)
       if (!response.body) throw new Error('Stream response body is unavailable')
@@ -129,6 +135,7 @@ export function useAiChatStream() {
             break
           case 'complete':
             finalMessage = buildAssistantMessage(payload)
+            if (workbenchContext) finalMessage.metadata = payload.metadata || {}
             if (lastUsefulSummary) finalMessage.streamSummary = lastUsefulSummary
             updateStreamStatus({ completed: true })
             break
@@ -169,8 +176,10 @@ export function useAiChatStream() {
       return { role: 'assistant', content, error: true }
     } finally {
       clearTimeout(timeoutId)
-      activeController = null
-      isStreaming.value = false
+      if (activeController === controller) {
+        activeController = null
+        isStreaming.value = false
+      }
     }
   }
 

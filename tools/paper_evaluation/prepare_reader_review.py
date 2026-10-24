@@ -12,7 +12,7 @@ import fitz
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PDF_DIR = ROOT / "test" / "AI_reader_test"
+DEFAULT_PDF_DIR = ROOT / "data" / "fixtures" / "ai_reader"
 
 
 def sha256_bytes(value: bytes) -> str:
