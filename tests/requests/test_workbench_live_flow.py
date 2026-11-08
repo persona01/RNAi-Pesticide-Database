@@ -114,12 +114,21 @@ def test_workbench_live_flow():
             rid = created['report_id']
             summary['report_id'] = rid
             progress('report')
-            result = stream('report', {'messages': [{'role': 'user', 'content': question}],
-                'session_id': 'full-flow-report-' + rid, 'workbench_context': {'workspace_id': wid, 'report_id': rid}})
-            summary['steps']['report'] = {'seconds': result['seconds'], 'event': result['terminal']['event']}
-            artifact = api('GET', f'/ai/workspaces/{wid}/reports/{rid}')
+            started = time.perf_counter()
+            queued = api('POST', f'/ai/workspaces/{wid}/reports/{rid}/run')
+            assert queued['status'] in {'pending', 'running'}, queued
+            deadline = time.monotonic() + 660
+            while time.monotonic() < deadline:
+                artifact = api('GET', f'/ai/workspaces/{wid}/reports/{rid}')
+                if artifact['status'] in {'completed', 'failed', 'cancelled', 'interrupted'}:
+                    break
+                time.sleep(2)
+            else:
+                api('POST', f'/ai/workspaces/{wid}/reports/{rid}/cancel')
+                raise AssertionError('Report timed out')
+            summary['steps']['report'] = {'seconds': round(time.perf_counter() - started, 3),
+                                          'status': artifact['status']}
             save('artifact.json', artifact)
-            assert result['terminal']['event'] == 'complete', result['terminal']
             assert artifact['status'] == 'completed', artifact.get('error')
             report = artifact['report']
             (folder / 'report.md').write_text(artifact.get('markdown', ''), encoding='utf-8')

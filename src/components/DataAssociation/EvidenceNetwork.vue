@@ -40,8 +40,8 @@
       The network graph cannot be displayed; use the node and relation list below.
     </p>
     <div v-if="graph.edges.length" class="network-stage">
-      <div class="network-lanes" aria-hidden="true">
-        <span>Input materials</span><span>Research objects</span><span>Database cases</span>
+      <div v-if="lanes.length" class="network-lanes" :style="{ gridTemplateColumns: `repeat(${lanes.length}, 1fr)` }" aria-hidden="true">
+        <span v-for="lane in lanes" :key="lane.id">{{ lane.title }}</span>
       </div>
       <VChart
         :key="chartKey"
@@ -64,9 +64,7 @@
       <span>{{ graph.nodes.length }} nodes remain available below; select one to inspect its evidence.</span>
     </div>
     <div class="network-legend" aria-label="Network legend">
-      <span><i class="node-key input-key"></i> Input material</span>
-      <span><i class="node-key object-key"></i> Research object</span>
-      <span><i class="node-key case-key"></i> Database case</span>
+      <span v-for="lane in lanes" :key="lane.id"><i class="node-key" :style="{ borderColor: lane.color }"></i> {{ lane.title }}</span>
       <span><i class="line-key solid-key"></i> Reported result</span>
       <span><i class="line-key dashed-key"></i> Computed relation</span>
       <span><i class="line-key dotted-key"></i> Testable hypothesis</span>
@@ -74,7 +72,7 @@
     <p class="network-note">Node positions and line width do not indicate biological similarity, efficacy, or evidence confidence. Dragged positions are saved for this report.</p>
     <div v-if="graph.nodes.length" class="network-mobile-list" aria-label="Network relations">
       <button v-for="edge in graph.edges" :key="edge.id" type="button" @click="selectEdge(edge)">
-        <strong>{{ nodeLabel(edge.source) }}</strong><span>{{ edge.relation }}</span><strong>{{ nodeLabel(edge.target) }}</strong>
+        <strong>{{ nodeLabel(edge.source) }}</strong><span>{{ relationLabel(edge.relation) }}</span><strong>{{ nodeLabel(edge.target) }}</strong>
       </button>
       <button v-for="node in graph.nodes.filter((item) => !graph.edges.some((edge) => edge.source === item.id || edge.target === item.id))" :key="node.id" type="button" @click="selectNode(node)">
         <strong>{{ node.label }}</strong><span>No visible relations</span>
@@ -90,7 +88,7 @@
         </li>
         <li v-for="edge in graph.edges" :key="edge.id">
           <button type="button" :aria-pressed="highlighted(edge)" @click="selectEdge(edge)">
-            {{ nodeLabel(edge.source) }} → {{ nodeLabel(edge.target) }}: {{ edge.relation }}
+            {{ nodeLabel(edge.source) }} → {{ nodeLabel(edge.target) }}: {{ relationLabel(edge.relation) }}
           </button>
         </li>
       </ul>
@@ -112,10 +110,12 @@ import {
   captureNetworkLayout,
   draggedNetworkNode,
   emptyLayout,
+  graphLanes,
   hasSelectedEvidence,
   loadNetworkLayout,
   networkCanvasHeight,
   pinDraggedNetworkNode,
+  relationLabel,
   removeNetworkLayout,
   saveNetworkLayout,
 } from './evidenceNetworkAdapter.js'
@@ -145,6 +145,7 @@ const graph = computed(() =>
   }),
 )
 const canvasHeight = computed(() => networkCanvasHeight(graph.value))
+const lanes = computed(() => graphLanes(graph.value))
 const option = computed(() => buildNetworkOption(graph.value, props.selectedIds, layout.value, focusedNodeId.value))
 function storage() {
   try {
@@ -265,7 +266,6 @@ function selectGraphItem(event) {
 .network-empty span { color: #617882; font-size: 12px; }
 .network-lanes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   padding: 14px 26px;
   border-bottom: 1px solid #e0ebeb;
@@ -278,8 +278,8 @@ function selectGraphItem(event) {
   text-transform: uppercase;
 }
 .network-topbar, .network-options { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.network-eyebrow { margin: 0; color: #17756f; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.network-count { margin: 3px 0 0; color: #244653; font-size: 15px; font-weight: 650; }
+.network-eyebrow { margin: 0; color: var(--ui-primary); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.network-count { margin: 3px 0 0; color: #244653; font-size: 15px; font-weight: 600; }
 .network-controls {
   display: flex;
   flex-wrap: wrap;
@@ -290,10 +290,7 @@ function selectGraphItem(event) {
 .network-toggle { display: inline-flex; align-items: center; gap: 6px; color: #304c57; white-space: nowrap; }
 .network-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 16px 2px 4px; color: #435e68; font-size: 11px; }
 .network-legend span { display: inline-flex; align-items: center; gap: 7px; }
-.node-key { width: 13px; height: 13px; border: 2px solid; border-radius: 4px; }
-.input-key { border-color: #146f68; background: #f3faf8; }
-.object-key { border-color: #426b91; background: #f4f8fc; }
-.case-key { border-color: #a66224; background: #fff8f0; }
+.node-key { width: 13px; height: 13px; border: 2px solid; border-radius: 4px; background: #fff; }
 .line-key { width: 20px; border-top: 2px solid #839aa5; }
 .dashed-key { border-top-style: dashed; }
 .dotted-key { border-top: 2px dotted #9472aa; }
@@ -322,7 +319,7 @@ button {
   overflow-wrap: anywhere;
   font-size: 12px;
 }
-button:hover { border-color: #17756f; background: #f2faf7; }
+button:hover { border-color: var(--ui-primary); background: #f2faf7; }
 button:disabled { cursor: default; opacity: .5; background: #f7f9f9; }
 button[aria-pressed='true'] {
   background: #e2f4ef;

@@ -607,6 +607,28 @@ _DETAIL_SECTION_TEMPLATES = {
 }
 
 
+def _all_table_columns(conn) -> dict[str, list[str]]:
+    """Column names for every data table in one round trip.
+
+    The per-table PRAGMA shim costs one catalog query each; the search path
+    needs all five at once, so it is cheaper to ask for them together.
+    """
+    names = sorted(VALID_TABLES)
+    rows = conn.execute(
+        """
+        SELECT table_name, column_name
+        FROM information_schema.columns
+        WHERE table_schema = current_schema() AND table_name = ANY(%s)
+        ORDER BY table_name, ordinal_position
+        """,
+        (names,),
+    ).fetchall()
+    schema = {name: [] for name in names}
+    for row in rows:
+        schema.setdefault(row["table_name"], []).append(row["column_name"])
+    return schema
+
+
 def get_table_columns(conn=None, table: str | None = None):
     owns_conn = False
     if conn is None:
@@ -618,11 +640,7 @@ def get_table_columns(conn=None, table: str | None = None):
             rows = conn.execute(f"PRAGMA table_info({quote_identifier(table)})").fetchall()
             return [row["name"] for row in rows]
 
-        schema = {}
-        for table_name in sorted(VALID_TABLES):
-            rows = conn.execute(f"PRAGMA table_info({quote_identifier(table_name)})").fetchall()
-            schema[table_name] = [row["name"] for row in rows]
-        return schema
+        return _all_table_columns(conn)
     finally:
         if owns_conn:
             conn.close()

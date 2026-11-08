@@ -23,8 +23,7 @@ from .contracts import (
 from .tool_specs import TOOL_SPEC_REGISTRY
 from .workbench_tool_contracts import (
     WORKBENCH_TOOLS, WORKBENCH_PARAM_MODELS, MaterialEvidenceParams,
-    SequenceSimilarityParams, TableSummaryParams, validate_workbench_access,
-    workbench_source_sets,
+    TableSummaryParams, validate_workbench_access,
 )
 
 
@@ -310,8 +309,6 @@ class ToolCallCompiler:
             params["scope"] = self._canonical_scope_with_execution_refs(
                 params["scope"], self._requirement_scope(intent, task),
             )
-            if getattr(analysis_context, "sequence_chat", False):
-                params["scope"] = self._sequence_class_scope(params["scope"], analysis_context)
             return GraphEvidenceParams.model_validate(params).model_dump(mode="json")
         semantic_fields = self._semantic_fields(
             intent,
@@ -417,25 +414,7 @@ class ToolCallCompiler:
             params["group_limit"] = self._bounded_limit(raw["group_limit"], diagnostics, "group_limit_policy")
         if raw.get("rank_limit") is not None:
             params["rank_limit"] = self._bounded_limit(raw["rank_limit"], diagnostics, "rank_limit_policy")
-        if getattr(analysis_context, "sequence_chat", False):
-            if "scopes" in params:
-                params["scopes"] = [self._sequence_class_scope(group, analysis_context)
-                                    for group in params["scopes"]]
-            elif "scope" in TOOL_PARAM_MODELS[intent.tool].model_fields:
-                params["scope"] = self._sequence_class_scope(params.get("scope", []), analysis_context)
         return params
-
-    @staticmethod
-    def _sequence_class_scope(scope, context):
-        chosen = context.selected_rna_class
-        if chosen == "unclassified":
-            return scope
-        existing = [item for item in scope if item.get("field_concept") == "rna_type"]
-        if existing:
-            if any(item.get("operator") != "eq" or item.get("value") != chosen for item in existing):
-                raise ValueError("sequence_class_conflicts_with_question_scope")
-            return scope
-        return [*scope, {"field_concept": "rna_type", "operator": "eq", "value": chosen}]
 
     @staticmethod
     def _requirement_scope(
@@ -516,31 +495,16 @@ class ToolCallCompiler:
         sources = {s for r in requirements for s in r.source_sets}
         model = WORKBENCH_PARAM_MODELS[intent.tool]
         parsed = model.model_validate(raw)
-        public = isinstance(parsed, SequenceSimilarityParams) and bool(parsed.table_group)
-        if not isinstance(parsed, SequenceSimilarityParams) and "selected_materials" not in sources:
+        if "selected_materials" not in sources:
             if report_mode:
                 diagnostics["workbench_source_note"] = "selected_material_query_differs_from_task_sources"
             else:
                 raise ValueError("compiler_source_not_in_requirement")
-        if public and "database_public" not in sources:
-            if report_mode:
-                diagnostics["workbench_source_note"] = "public_database_query_differs_from_task_sources"
-            else:
-                raise ValueError("compiler_source_not_in_requirement")
-        if sources - {"database_public", "selected_materials"} and not public:
+        if sources - {"selected_materials"}:
             if report_mode:
                 diagnostics["workbench_source_note"] = "workbench_source_set_differs_from_task_sources"
             else:
                 raise ValueError("compiler_source_set_conflict")
-        if public:
-            if report_mode:
-                try:
-                    raw["table_group"] = self._table_group_from_requirement(intent.tool, parsed.table_group, task)
-                except ValueError as exc:
-                    diagnostics["workbench_source_note"] = str(exc)
-                    raw["table_group"] = self.table_group(parsed.table_group)
-            else:
-                raw["table_group"] = self._table_group_from_requirement(intent.tool, parsed.table_group, task)
         fields = tuple(dict.fromkeys(self.field(f) for r in requirements for f in r.field_concepts))
         declared_fields = tuple(dict.fromkeys(self.field(f) for f in parsed.field_concepts)) \
             if isinstance(parsed, MaterialEvidenceParams) else tuple(
@@ -566,13 +530,8 @@ class ToolCallCompiler:
         if kinds - allowed and not report_mode:
             raise ValueError("compiler_operation_requirement_mismatch")
         parsed = model.model_validate(raw)
-        resolved = validate_workbench_access(parsed, analysis_context, {e.id: e for e in evidence})
-        if not workbench_source_sets(parsed, resolved).issubset(sources):
-            if report_mode:
-                diagnostics["workbench_source_note"] = "resolved_tool_source_differs_from_task_sources"
-            else:
-                raise ValueError("compiler_source_not_in_requirement")
-        diagnostics["workbench_source_sets"] = sorted(workbench_source_sets(parsed, resolved))
+        validate_workbench_access(parsed, analysis_context)
+        diagnostics["workbench_source_sets"] = ["selected_materials"]
         diagnostics["semantic_contract"] = {"resolved_fields": fields}
         return parsed.model_dump(mode="json")
 
@@ -760,6 +719,14 @@ class ToolCallCompiler:
                 fields = domain_fields
         else:
             fields = contract_fields or declared_fields
+        if TOOL_SPEC_REGISTRY.semantic_field_slot(intent.tool) is None:
+            # Tools without a semantic field slot count rows, they do not read a
+            # field: count_records takes a scope and nothing else. A count
+            # requirement is still allowed to name the dimension it counts, so its
+            # field_concepts must not be projected onto such a tool. The scope in
+            # the tool call carries the filter; the requirement's own scope is empty
+            # whenever the planner wrote the dimension as an answer field.
+            fields = ()
         diagnostics["semantic_contract"] = {
             "mode": (
                 "semantic_domain" if task_domains and not grounding else

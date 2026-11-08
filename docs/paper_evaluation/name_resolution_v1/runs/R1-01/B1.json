@@ -1,0 +1,46 @@
+{
+  "answer": "数据库中以 **Plutella xylostella**（小菜蛾）为靶标害虫的记录共 **183 条**，分布如下：\n\n| 表 | 记录数 |\n|---|---|\n| sigs | 38 |\n| higs | 9 |\n| migs | 14 |\n| vigs | 1 |\n| others | 121 |\n| **合计** | **183** |\n\n补充说明：我用 `ILIKE '%Plutella%'` 做了模糊匹配核查，五张表中该字段只有 “Plutella xylostella” 这一个确切写法，没有其他拼写变体，所以上述数值即为该物种的完整记录数。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, count(*) AS records FROM sigs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Plutella xylostella'",
+    "SELECT 'sigs' AS tbl, \"Target Pest\" AS pest, count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2"
+  ],
+  "final_sql": "SELECT 'sigs' AS tbl, \"Target Pest\" AS pest, count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS tbl, \"Target Pest\" AS pest, count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Plutella%' GROUP BY 2",
+    "columns": [
+      "tbl",
+      "pest",
+      "count"
+    ],
+    "rows": [
+      [
+        "sigs",
+        "Plutella xylostella",
+        38
+      ],
+      [
+        "higs",
+        "Plutella xylostella",
+        9
+      ],
+      [
+        "migs",
+        "Plutella xylostella",
+        14
+      ],
+      [
+        "vigs",
+        "Plutella xylostella",
+        1
+      ],
+      [
+        "others",
+        "Plutella xylostella",
+        121
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 183,
+  "wall_s": 7.6
+}

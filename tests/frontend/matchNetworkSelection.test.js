@@ -26,14 +26,12 @@ describe('network display selection', () => {
     expect(network.analysis.positions[0].value).toBe(60)
   })
 
-  it('prioritizes comparable experiments and same-species gene matches over match counts or reported efficacy', () => {
-    const network = { nodes: [paper('p'), ...['comparable', 'gene', 'species', 'other'].map(database)],
-      edges: [edge('p', 'other', ['sequence', 'gene', 'delivery']), edge('p', 'species', ['pest']),
-        edge('p', 'gene', ['pest', 'gene']), edge('p', 'comparable', ['pest'])],
-      analysis: { comparisons: [{ source_id: 'p', database_id: 'comparable', comparable: true, reference: 'Study 1',
-        database_value: 1, database_conditions: {} }, { source_id: 'p', database_id: 'other', comparable: false,
-        database_value: 100, database_conditions: {} }] } }
-    expect(rankNetworkMatches(network).get('p').map((item) => item.target)).toEqual(['comparable', 'gene', 'species', 'other'])
+  it('orders candidates by the relevance score, not by match counts or tiers', () => {
+    const scores = { strong: 0.79, middle: 0.66, weak: 0.47 }
+    const network = { nodes: [paper('p'), ...['strong', 'middle', 'weak'].map(database)],
+      edges: [edge('p', 'weak', ['pest']), edge('p', 'strong', ['pest', 'gene']), edge('p', 'middle', ['pest', 'delivery'])]
+        .map((item) => ({ ...item, score: scores[item.target] })) }
+    expect(rankNetworkMatches(network).get('p').map((item) => item.target)).toEqual(['strong', 'middle', 'weak'])
   })
 
   it('shows different publications before repeated treatments at the same relevance level', () => {
@@ -104,17 +102,35 @@ describe('network display selection', () => {
   })
 
   it('draws all four relationships as separate colored arcs and preserves their colors when highlighted', () => {
-    const graph = { nodes: [paper('p'), database('d')], edges: [edge('p', 'd', ['sequence', 'gene', 'pest', 'delivery'])] }
+    const graph = { nodes: [paper('p'), database('d')],
+      edges: [{ ...edge('p', 'd', ['sequence', 'gene', 'pest', 'delivery']), score: 0.9 }] }
     const links = buildMatchOption(graph, 'p').series[0].links
     expect(links).toHaveLength(4)
     expect(new Set(links.map((item) => item.lineStyle.curveness)).size).toBe(4)
     expect(new Set(links.map((item) => item.id)).size).toBe(4)
     for (const link of links) {
       expect(link.lineStyle.color).toBe(relationshipColors[link.category])
-      expect(link.lineStyle.width).toBeGreaterThan(1.25)
+      expect(link.lineStyle.width).toBe(4.6)
+      expect(link.lineStyle.opacity).toBeGreaterThanOrEqual(0.9)
+      expect(link.lineStyle.type).toBe('solid')
       expect(link.recordEdgeId).toBe(graph.edges[0].id)
     }
     const option = buildMatchOption(graph)
     expect(option.tooltip.formatter({ dataType: 'edge', data: links[0] })).toContain('RNA sequence')
+  })
+
+  it('widens lines by score and dashes pairs without a shared target gene', () => {
+    const graph = { nodes: [paper('p'), database('high'), database('low')],
+      edges: [{ ...edge('p', 'high', ['gene', 'pest']), score: 0.89 },
+        { ...edge('p', 'low', ['pest']), score: 0.47 }] }
+    const links = buildMatchOption(graph).series[0].links
+    const high = links.find((item) => item.recordEdgeId === 'p:high')
+    const low = links.find((item) => item.recordEdgeId === 'p:low')
+    expect(high.lineStyle.width).toBe(4.6)
+    expect(low.lineStyle.width).toBe(2)
+    expect(high.lineStyle.type).toBe('solid')
+    expect(low.lineStyle.type).toBe('dashed')
+    expect(buildMatchOption(graph).tooltip.formatter({ dataType: 'edge', data: high })).toContain('Relevance 0.89')
+    expect(buildMatchOption(graph).tooltip.formatter({ dataType: 'edge', data: low })).toContain('Relevance 0.47')
   })
 })

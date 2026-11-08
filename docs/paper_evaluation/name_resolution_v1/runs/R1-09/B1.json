@@ -1,0 +1,120 @@
+{
+  "answer": "“Asian cotton leafworm”对应数据库中的存储值 **Spodoptera litura**（斜纹夜蛾）。各表记录数如下：\n\n| 表 | 记录数 |\n|---|---|\n| sigs | 14 |\n| higs | 5 |\n| migs | 12 |\n| vigs | 1 |\n| others | 110 |\n| **合计** | **142** |\n\n数据库中共有 **142 条** *Spodoptera litura* 的记录。\n\n说明：我按名称匹配到的是 *Spodoptera litura*（亚洲棉夜蛾/斜纹夜蛾），而不是 *Spodoptera littoralis*（非洲棉夜蛾，在库中另有 16 条记录），后者未计入上述总数。",
+  "sql_trace": [
+    "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\""
+  ],
+  "final_sql": "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%litura%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"",
+    "columns": [
+      "tbl",
+      "Target Pest",
+      "count"
+    ],
+    "rows": [
+      [
+        "sigs",
+        "Spodoptera littoralis",
+        2
+      ],
+      [
+        "sigs",
+        "Spodoptera frugiperda",
+        35
+      ],
+      [
+        "sigs",
+        "Spodoptera exigua",
+        15
+      ],
+      [
+        "sigs",
+        "Spodoptera litura",
+        14
+      ],
+      [
+        "higs",
+        "Spodoptera exigua",
+        2
+      ],
+      [
+        "higs",
+        "Spodoptera frugiperda",
+        1
+      ],
+      [
+        "higs",
+        "Spodoptera littoralis",
+        3
+      ],
+      [
+        "higs",
+        "Spodoptera litura",
+        5
+      ],
+      [
+        "migs",
+        "Spodoptera frugiperda",
+        20
+      ],
+      [
+        "migs",
+        "Spodoptera exigua",
+        18
+      ],
+      [
+        "migs",
+        "Spodoptera littoralis",
+        3
+      ],
+      [
+        "migs",
+        "Spodoptera litura",
+        12
+      ],
+      [
+        "vigs",
+        "Spodoptera exigua",
+        1
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda",
+        12
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda, Rhopalosiphum maidis",
+        1
+      ],
+      [
+        "vigs",
+        "Spodoptera litura",
+        1
+      ],
+      [
+        "vigs",
+        "Spodoptera littoralis",
+        1
+      ],
+      [
+        "others",
+        "Spodoptera littoralis",
+        8
+      ],
+      [
+        "others",
+        "Spodoptera litura",
+        110
+      ],
+      [
+        "others",
+        "Spodoptera frugiperda",
+        139
+      ]
+    ],
+    "row_count": 21
+  },
+  "number": 16,
+  "wall_s": 5.1
+}

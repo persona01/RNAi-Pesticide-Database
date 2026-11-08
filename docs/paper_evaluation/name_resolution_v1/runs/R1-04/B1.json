@@ -1,0 +1,40 @@
+{
+  "answer": "数据库中以 **Leptinotarsa decemlineata**（马铃薯甲虫）为靶标害虫的记录共 **372 条**，分布如下：\n\n| 表 | 记录数 |\n|---|---|\n| sigs（注射/饲喂 dsRNA） | 141 |\n| higs（转基因植物） | 21 |\n| migs（微生物产 dsRNA） | 84 |\n| vigs（病毒诱导） | 0 |\n| others（其他） | 126 |\n| **合计** | **372** |\n\n说明：检索时按 `\"Target Pest\"` 精确匹配 *Leptinotarsa decemlineata*，并额外检查过所有含 \"Leptinotarsa\" 但写法不同的变体，结果均为 0，因此该物种名称在库中写法统一，372 条即全部记录。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" = 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Leptinotarsa decemlineata'",
+    "SELECT 'sigs' AS tbl, count(*) AS n_variants FROM sigs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'"
+  ],
+  "final_sql": "SELECT 'sigs' AS tbl, count(*) AS n_variants FROM sigs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS tbl, count(*) AS n_variants FROM sigs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%leptinotarsa%' AND \"Target Pest\" NOT LIKE 'Leptinotarsa decemlineata'",
+    "columns": [
+      "tbl",
+      "n_variants"
+    ],
+    "rows": [
+      [
+        "sigs",
+        0
+      ],
+      [
+        "higs",
+        0
+      ],
+      [
+        "migs",
+        0
+      ],
+      [
+        "vigs",
+        0
+      ],
+      [
+        "others",
+        0
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 372,
+  "wall_s": 7.8
+}

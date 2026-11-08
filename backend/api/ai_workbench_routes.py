@@ -81,6 +81,13 @@ def list_workspaces(owner):
                     "limit": limit, "offset": offset})
 
 
+@ai_workbench_bp.get("/status")
+@_endpoint
+def workbench_status(owner):
+    """Queue depth and report-worker liveness for the UI banner."""
+    return jsonify(get_workbench_service().queue_status())
+
+
 @ai_workbench_bp.get("/workspaces/<workspace_id>")
 @_endpoint
 def get_workspace(owner, workspace_id):
@@ -99,6 +106,30 @@ def save_workspace(owner, workspace_id):
 def create_report(owner, workspace_id):
     data = _body(CreateReport)
     return jsonify(get_workbench_service().create_report(owner, workspace_id, **data.model_dump())), 201
+
+
+def _run_payload(row):
+    return {
+        "report_id": row.get("id") or row.get("report_id"),
+        "status": row.get("status") or "",
+        "stage": row.get("stage") or "",
+        "stage_detail": row.get("stage_detail") or "",
+        "queue_position": row.get("queue_position"),
+        "cancel_requested": bool(row.get("cancel_requested")),
+    }
+
+
+@ai_workbench_bp.post("/workspaces/<workspace_id>/reports/<report_id>/run")
+@_endpoint
+def run_report(owner, workspace_id, report_id):
+    """Queue the report for the background worker; the response is not a stream."""
+    return jsonify(_run_payload(get_workbench_service().request_run(owner, workspace_id, report_id))), 202
+
+
+@ai_workbench_bp.post("/workspaces/<workspace_id>/reports/<report_id>/cancel")
+@_endpoint
+def cancel_report(owner, workspace_id, report_id):
+    return jsonify(_run_payload(get_workbench_service().cancel_run(owner, workspace_id, report_id))), 202
 
 
 @ai_workbench_bp.get("/workspaces/<workspace_id>/reports/<report_id>")

@@ -6,10 +6,10 @@ Exposes /ai/chat/stream (SSE). The synchronous /ai/chat route has been retired.
 from __future__ import annotations
 
 import logging
+import os
 import queue
 import threading
 import time
-from datetime import datetime, timezone
 from uuid import uuid4
 
 from flask import Blueprint, Response, jsonify, request, stream_with_context
@@ -49,6 +49,12 @@ ai_bp = Blueprint("ai", __name__)
 ASSISTANT_RESPONSE_ADAPTER = TypeAdapter(AssistantResponse)
 SSE_HEARTBEAT_SECONDS = 5
 SSE_QUEUE_SIZE = 32
+# A client that stops reading must not hold a worker thread and its gates.
+CLIENT_WRITE_MAX_WAIT_SECONDS = 30
+# Live streams are the only requests that stay open for minutes. Bounding them
+# per process keeps the gthread pool available for ordinary page requests.
+SSE_MAX_INFLIGHT = max(1, int(os.getenv("SSE_MAX_INFLIGHT", "6")))
+_SSE_SLOTS = threading.BoundedSemaphore(SSE_MAX_INFLIGHT)
 _WORKER_DONE = object()
 
 
@@ -139,9 +145,6 @@ def ai_chat_stream():
     workbench_ref = data.get("workbench_context")
     report_followup = data.get("report_followup")
     paper_followup = data.get("paper_followup")
-    sequence_request = data.get("sequence_context")
-    if sequence_request is not None and workbench_ref is not None:
-        return jsonify({"error": "Sequence attachments are for chat questions"}), 400
     if report_followup is not None and "workbench_context" in data:
         return jsonify({"error": "Choose report generation or report follow-up"}), 400
     if paper_followup is not None and (report_followup is not None or workbench_ref is not None):
@@ -198,88 +201,28 @@ def ai_chat_stream():
         or any(not isinstance(v, str) or not v.strip() for v in workbench_ref.values())
     ):
         return jsonify({"error": "workbench_context requires only workspace_id and report_id"}), 400
-    if not messages and workbench_ref is None:
+    if workbench_ref is not None:
+        owner = str(request.headers.get("X-AI-Article-Search-Session") or "").strip()
+        if not owner or len(owner) > 200:
+            return jsonify({"error": "Reader session header is required"}), 400
+        # Reports are a background job now: the request must not stay open for
+        # the length of a model run. Queue it, then poll GET .../reports/<id>.
+        return jsonify({
+            "error": "Reports run as a background job. "
+                     "POST /api/ai/workspaces/<workspace_id>/reports/<report_id>/run, "
+                     "then poll GET /api/ai/workspaces/<workspace_id>/reports/<report_id>.",
+            "code": "REPORT_USE_RUN_ENDPOINT",
+        }), 400
+    if not messages:
         return jsonify({"error": "No messages provided"}), 400
     plan_only = bool(data.get("plan_only"))
     session_id = str(data.get("session_id") or "").strip()
     session_key = f"session:{session_id}" if session_id else f"anonymous:{uuid4()}"
     request_id = str(uuid4())
-    analysis_context = None
-    sequence_context = None
-    workbench_service = None
-    if sequence_request is not None:
-        if (not isinstance(sequence_request, dict)
-                or set(sequence_request) != {"workspace_id", "records"}
-                or not isinstance(sequence_request["workspace_id"], str)):
-            return jsonify({"error": "Invalid sequence context"}), 400
-        owner = str(request.headers.get("X-AI-Article-Search-Session") or "").strip()
-        if not owner or len(owner) > 200:
-            return jsonify({"error": "Reader session header is required"}), 400
-        from services.workbench.chat_sequences import resolve_chat_sequences
-        from services.workbench.materials import WorkbenchError
-        try:
-            sequence_context = resolve_chat_sequences(
-                get_workbench_service(), owner, sequence_request["workspace_id"],
-                sequence_request["records"], session_key,
-            )
-        except WorkbenchError as exc:
-            return jsonify({"error": str(exc), "code": exc.code}), exc.status_code
-        except Exception:
-            logging.getLogger(__name__).exception("Could not resolve chat sequence")
-            return jsonify({"error": "Sequence attachment unavailable"}), 503
     cancel_event = threading.Event()
-    deadline_expired = threading.Event()
-    deadline_timer = None
-
-    def end_report(status, error=None):
-        if analysis_context is not None:
-            try:
-                workbench_service.end_run(analysis_context, status, error=error)
-            except Exception:
-                logging.getLogger(__name__).exception("Could not persist report termination")
-
-    if workbench_ref is not None:
-        owner = str(request.headers.get("X-AI-Article-Search-Session") or "").strip()
-        if not owner:
-            return jsonify({"error": "Reader session header is required"}), 400
-        if plan_only:
-            return jsonify({"error": "Plan-only mode is not supported for reports"}), 400
-        from backend_operator.ai_workbench_repository import RepositoryConflict
-
-        try:
-            workbench_service = get_workbench_service()
-            analysis_context = workbench_service.prepare_run(
-                owner, workbench_ref["workspace_id"], workbench_ref["report_id"],
-            )
-        except RepositoryConflict:
-            return jsonify({"error": "Report state has changed"}), 409
-        except Exception as exc:
-            status = getattr(exc, "status_code", 500)
-            if status not in {400, 403, 404, 409, 422}:
-                status = 500
-            return jsonify({"error": safe_error_message(exc, "Report could not be started.")}), status
-        session_key = analysis_context.gate_key
-
-        def expire_report():
-            deadline_expired.set()
-            cancel_event.set()
-            end_report("interrupted", {"code": "REPORT_DEADLINE_EXCEEDED", "message": "Report deadline exceeded."})
-
-        remaining = (analysis_context.deadline_at - datetime.now(timezone.utc)).total_seconds()
-        deadline_timer = threading.Timer(max(0, remaining), expire_report)
-        deadline_timer.daemon = True
-        try:
-            deadline_timer.start()
-        except Exception:
-            cancel_event.set()
-            end_report("failed", {"code": "STREAM_FAILURE", "message": "Report timer could not be started."})
-            return jsonify({"error": "Report could not be started."}), 500
 
     def close_report():
         cancel_event.set()
-        if deadline_timer is not None:
-            deadline_timer.cancel()
-        end_report("interrupted" if deadline_expired.is_set() else "cancelled")
 
     def generate():
         sequence = 0
@@ -321,12 +264,22 @@ def ai_chat_stream():
             return encode(envelope)
 
         def put_worker_event(item) -> bool:
+            """Never spin for a client that stopped reading.
+
+            A closed tab, a suspended laptop or a proxy that never reports the
+            disconnect leaves nobody draining the queue. Give the stream a
+            bounded wait, then cancel so the worker exits at its next check
+            instead of holding gates until the report deadline.
+            """
+            give_up_at = time.monotonic() + CLIENT_WRITE_MAX_WAIT_SECONDS
             while not cancel_event.is_set():
                 try:
-                    event_queue.put(item, timeout=1)
+                    event_queue.put(item, timeout=0.5)
                     return True
                 except queue.Full:
-                    continue
+                    if time.monotonic() >= give_up_at:
+                        cancel_event.set()
+                        return False
             return False
 
         def put_worker_status(status: str, detail: str = "") -> bool:
@@ -341,8 +294,6 @@ def ai_chat_stream():
                     request_id=request_id,
                     emit_status=put_worker_status,
                     cancel_event=cancel_event,
-                    **({"analysis_context": analysis_context} if analysis_context is not None else {}),
-                    **({"sequence_context": sequence_context} if sequence_context is not None else {}),
                     **({"capability_query": capability_query} if report_followup is not None or paper_followup is not None else {}),
                 ):
                     if cancel_event.is_set():
@@ -407,7 +358,7 @@ def ai_chat_stream():
             deadline = started + max(1, int(ASSISTANT_QUEUE_TIMEOUT_SECONDS))
             while True:
                 if cancel_event.is_set():
-                    raise AssistantCapacityError("REPORT_DEADLINE_EXCEEDED", "Report deadline exceeded.")
+                    raise AssistantCapacityError("STREAM_CANCELLED", "The client disconnected or cancelled the request.")
                 if session_gate is None:
                     session_gate = try_acquire_session_gate(session_key)
                 if is_test_runner and test_gate is None:
@@ -445,15 +396,13 @@ def ai_chat_stream():
             worker_started = True
 
             while True:
-                if deadline_expired.is_set():
-                    yield emit_failed("REPORT_DEADLINE_EXCEEDED", "Report deadline exceeded.")
+                if cancel_event.is_set():
+                    yield emit_failed("STREAM_CANCELLED", "The client disconnected or cancelled the request.")
                     terminal_emitted = True
                     return
                 try:
                     internal = event_queue.get(timeout=SSE_HEARTBEAT_SECONDS)
                 except queue.Empty:
-                    if deadline_expired.is_set():
-                        continue
                     elapsed_seconds = int(time.perf_counter() - stream_started)
                     yield emit_status(
                         "still_running",
@@ -461,17 +410,11 @@ def ai_chat_stream():
                     )
                     continue
 
-                if deadline_expired.is_set():
-                    yield emit_failed("REPORT_DEADLINE_EXCEEDED", "Report deadline exceeded.")
-                    terminal_emitted = True
-                    return
                 if internal is _WORKER_DONE:
-                    end_report("failed", {"code": "MISSING_TERMINAL_EVENT", "message": "Assistant stream ended without a terminal response."})
                     break
 
                 event_type = internal.get("type")
                 if event_type == "worker_exception":
-                    end_report("failed", {"code": internal.get("code"), "message": internal.get("message")})
                     yield emit_failed(
                         str(internal.get("code") or "STREAM_FAILURE"),
                         str(internal.get("message") or "Assistant stream worker failed."),
@@ -514,7 +457,6 @@ def ai_chat_stream():
                 elif event_type == "result":
                     response = ASSISTANT_RESPONSE_ADAPTER.validate_python(internal.get("data"))
                     if response.kind == "error":
-                        end_report("failed", {"code": response.code, "message": response.message})
                         envelope = _failed_event_from_response(request_id, sequence, response)
                     else:
                         envelope = CompleteEvent(
@@ -533,7 +475,6 @@ def ai_chat_stream():
                 if terminal_emitted:
                     return
         except AssistantCapacityError as exc:
-            end_report("interrupted" if deadline_expired.is_set() else "failed", {"code": exc.code, "message": exc.message})
             yield emit_failed(
                 exc.code,
                 exc.message,
@@ -542,7 +483,6 @@ def ai_chat_stream():
             )
             return
         except Exception as exc:
-            end_report("failed", {"code": "STREAM_FAILURE", "message": "Assistant stream failed."})
             logging.getLogger(__name__).exception("ai_chat_stream generator failed")
             yield emit_failed(
                 "STREAM_FAILURE",
@@ -553,6 +493,7 @@ def ai_chat_stream():
             return
         finally:
             close_report()
+            _release_slot()
             if not worker_started and test_gate:
                 test_gate.release()
             if not worker_started and session_gate:
@@ -566,10 +507,26 @@ def ai_chat_stream():
                 details={"failure_category": "stream_failure", "failure_reason": "missing_terminal_event", "last_stage": "stream_end"},
             )
 
+    if not _SSE_SLOTS.acquire(blocking=False):
+        return jsonify({
+            "error": "Too many live assistant streams. Retry shortly.",
+            "code": "SSE_BUSY",
+            "retry_after_seconds": 5,
+        }), 503, {"Retry-After": "5"}
+
+    released = False
+
+    def _release_slot():
+        nonlocal released
+        if not released:
+            released = True
+            _SSE_SLOTS.release()
+
     response = Response(
         stream_with_context(generate()),
         mimetype="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+    response.call_on_close(_release_slot)
     response.call_on_close(close_report)
     return response

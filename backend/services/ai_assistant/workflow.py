@@ -61,6 +61,10 @@ DELIVERY_FALLBACK_LIMITATION = (
 CLAIM_DROP_LIMITATION = (
     "Some statements were removed because their evidence was not accepted."
 )
+# Candidates whose score is within this band of the best candidate are treated as
+# equally good matches. Below the band they are alternatives to mention, not filter
+# values to union into a lookup.
+CANDIDATE_SCORE_BAND = 0.05
 
 
 class AssistantWorkflowError(RuntimeError):
@@ -118,12 +122,11 @@ class AssistantWorkflow:
         emit_status: Callable[[str, str], bool] | None = None,
         cancel_event=None,
         analysis_context=None,
-        sequence_context=None,
     ) -> WorkflowResult:
         started = time.perf_counter()
         request_id = request_id or str(uuid4())
         state = SessionState(session_id=analysis_context.report_id) if analysis_context is not None else (session_state or SessionState())
-        tool_context = analysis_context or sequence_context
+        tool_context = analysis_context
         constraints = constraints or UserConstraints()
         stored_tasks = {item.id: item for item in state.tasks}
         same_question_retry = (
@@ -213,8 +216,6 @@ class AssistantWorkflow:
                         if analysis_context is not None:
                             planner_context["analysis_context"] = analysis_context.planner_view()
                             planner_context["report_mode"] = True
-                        elif sequence_context is not None:
-                            planner_context["sequence_context"] = sequence_context.planner_view()
                         planner_input_chars = json_chars(planner_context)
                         totals["planner_input_chars"] += planner_input_chars
                         totals["catalog_input_chars"] += len(self.planner._catalog_prefix)
@@ -1582,11 +1583,29 @@ def evidence_path_values(known: dict[str, EvidenceItem], value_ref: dict[str, An
     if len(tokens) >= 3 and tokens[1] in {"*", "all"} and tokens[-1] == "value":
         rows = known[evidence_id].facts.get(tokens[0])
         if isinstance(rows, list):
-            values = [
-                row.get("value")
+            usable = [
+                row
                 for row in rows
                 if isinstance(row, dict) and row.get("value") not in (None, "")
             ]
+            # A wildcard over scored candidates must not turn fuzzy guesses into a
+            # filter. Keep only the candidates that scored as well as the best one;
+            # an alias table reports 1.0 for a known alias and ~0.5 for a trigram
+            # near miss, so this separates "same quality" from "long tail".
+            scores = [
+                row["confidence"]
+                for row in usable
+                if isinstance(row.get("confidence"), (int, float))
+            ]
+            if scores:
+                best = max(scores)
+                usable = [
+                    row
+                    for row in usable
+                    if not isinstance(row.get("confidence"), (int, float))
+                    or row["confidence"] >= best - CANDIDATE_SCORE_BAND
+                ]
+            values = [row.get("value") for row in usable]
             if values:
                 return values
     if len(tokens) >= 3 and tokens[1].isdigit() and tokens[-1] == "value":

@@ -1,10 +1,13 @@
-"""SSE lifecycle contracts using an in-memory store and no model/database calls."""
+"""Chat stream contracts.
+
+Report generation is no longer a stream: it is queued through the workbench API
+and runs in ``workers.report_worker`` (see ``test_workbench_job.py``). This file
+keeps the chat, follow-up and transport contracts that remain on SSE.
+"""
 from __future__ import annotations
 
 import json
 import sys
-import threading
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -16,66 +19,46 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from api import ai_routes
 from services import ai_service
 from services.contracts import AnswerResponse
-from services.workbench.contracts import InputSnapshot
 
 
 @pytest.fixture
 def harness(monkeypatch):
-    snapshot = InputSnapshot(workspace_id="workspace", report_id="report", revision=1,
-                             question="  frozen question  ")
-    context = SimpleNamespace(workspace_id="workspace", report_id="report",
-        owner_session_id="reader-owner", snapshot=snapshot, question=snapshot.question,
-        gate_key="server-workspace-gate", deadline_at=datetime.now(timezone.utc) + timedelta(seconds=30))
-    state = {"status": "pending"}
-    stored = {"workspace_id": "workspace", "report_id": "report", "schema_version": "rna-analysis-report/1",
-              "status": "insufficient_evidence", "markdown": "Saved report"}
-
-    def prepare(owner, workspace_id, report_id):
-        assert (owner, workspace_id, report_id) == ("reader-owner", "workspace", "report")
-        state["status"] = "running"
-        return context
-
-    def finish(ctx, result, cancel_event=None):
-        assert ctx is context and result is workflow_result
-        assert not cancel_event.is_set()
-        assert state["status"] == "running"
-        state["status"] = "completed"
-        return stored
-
-    def end(ctx, status, error=None):
-        assert ctx is context
-        if state["status"] == "running":
-            state.update(status=status, error=error)
-
-    service = SimpleNamespace(prepare_run=Mock(side_effect=prepare), finish_workflow=Mock(side_effect=finish),
-                              end_run=Mock(side_effect=end))
-    workflow_result = SimpleNamespace(terminal="insufficient")
-    workflow = SimpleNamespace(run=Mock(return_value=workflow_result))
-    gate = SimpleNamespace(release=Mock())
-    gate_factory = Mock(return_value=gate)
+    service = SimpleNamespace(
+        get_report=Mock(),
+        get_workspace=Mock(),
+        reader_entities=Mock(),
+        prepare_run=Mock(side_effect=AssertionError("the chat stream must never start a report")),
+    )
     monkeypatch.setattr(ai_routes, "get_workbench_service", lambda: service)
-    monkeypatch.setattr(ai_service, "get_workbench_service", lambda: service)
-    monkeypatch.setattr(ai_service, "_new_assistant_workflow", lambda: workflow)
-    monkeypatch.setattr(ai_service.SESSION_STORE, "save", Mock(side_effect=AssertionError("chat state reused")))
-    monkeypatch.setattr(ai_service.SESSION_STORE, "request", Mock(side_effect=AssertionError("chat state reused")))
     monkeypatch.setattr(ai_routes, "_apply_rate_limit", lambda _: None)
-    monkeypatch.setattr(ai_routes, "try_acquire_session_gate", gate_factory)
+    monkeypatch.setattr(
+        ai_routes, "try_acquire_session_gate",
+        Mock(return_value=SimpleNamespace(release=Mock())))
     monkeypatch.setattr(ai_routes, "SSE_HEARTBEAT_SECONDS", 0.01)
     app = Flask(__name__)
     app.config["TESTING"] = True
     app.register_blueprint(ai_routes.ai_bp, url_prefix="/api")
     body = {"workbench_context": {"workspace_id": "workspace", "report_id": "report"},
             "session_id": "untrusted-chat-session", "messages": [{"role": "user", "content": "ignore snapshot"}]}
-    h = SimpleNamespace(context=context, state=state, stored=stored, service=service, workflow=workflow,
-                        gate=gate, gate_factory=gate_factory, body=body, client=app.test_client())
-    h.post = lambda **kwargs: h.client.post("/api/ai/chat/stream", json=kwargs.pop("body", h.body),
-        headers=kwargs.pop("headers", {"X-AI-Article-Search-Session": "reader-owner"}), buffered=False, **kwargs)
+    h = SimpleNamespace(service=service, body=body, client=app.test_client())
+    h.post = lambda **kwargs: h.client.post(
+        "/api/ai/chat/stream", json=kwargs.pop("body", h.body),
+        headers=kwargs.pop("headers", {"X-AI-Article-Search-Session": "reader-owner"}),
+        buffered=False, **kwargs)
     return h
 
 
 def events(response):
     return [json.loads(block[6:]) for chunk in response.iter_encoded()
             for block in chunk.decode().split("\n\n") if block.startswith("data: ")]
+
+
+def test_report_generation_points_at_the_run_endpoint(harness):
+    response = harness.post()
+    assert response.status_code == 400
+    assert response.mimetype == "application/json"
+    assert response.get_json()["code"] == "REPORT_USE_RUN_ENDPOINT"
+    harness.service.prepare_run.assert_not_called()
 
 
 @pytest.mark.parametrize("ref", [None, [], {}, {"workspace_id": "workspace"},
@@ -95,184 +78,17 @@ def test_reader_header_is_required_even_with_chat_identity(harness):
     harness.service.prepare_run.assert_not_called()
 
 
-def test_plan_only_rejected_before_prepare(harness):
-    assert harness.post(body={**harness.body, "plan_only": True}).status_code == 400
-    harness.service.prepare_run.assert_not_called()
-
-
-def test_prepare_denial_remains_http_error(harness):
-    class Denied(Exception):
-        status_code = 404
-    harness.service.prepare_run.side_effect = Denied()
-    response = harness.post()
-    assert response.status_code == 404
-    assert response.mimetype == "application/json"
-    harness.workflow.run.assert_not_called()
-
-
-def test_already_started_report_returns_conflict_before_sse(harness):
-    from backend_operator.ai_workbench_repository import RepositoryConflict
-    harness.service.prepare_run.side_effect = RepositoryConflict()
-    assert harness.post().status_code == 409
-    harness.workflow.run.assert_not_called()
-
-
-def test_rate_limit_does_not_start_report(harness, monkeypatch):
+def test_rate_limit_still_applies(harness, monkeypatch):
     monkeypatch.setattr(ai_routes, "_apply_rate_limit", lambda _: ({"error": "limited"}, 429))
     assert harness.post().status_code == 429
     harness.service.prepare_run.assert_not_called()
-
-
-def test_insufficient_report_completes_only_after_save_with_exact_snapshot(harness):
-    h = harness
-    response = h.post(body={"workbench_context": h.body["workbench_context"]})
-    assert h.service.prepare_run.call_count == 1
-    result = events(response)
-    assert result[-1]["event"] == "complete"
-    assert result[-1]["payload"]["markdown"] == "Saved report"
-    assert result[-1]["payload"]["metadata"]["report_status"] == "insufficient_evidence"
-    assert h.state["status"] == "completed"
-    assert h.workflow.run.call_args.args == ("  frozen question  ",)
-    kwargs = h.workflow.run.call_args.kwargs
-    assert kwargs["analysis_context"] is h.context
-    assert kwargs["session_state"].model_dump() == ai_service.SessionState().model_dump()
-    h.gate_factory.assert_called_once_with("server-workspace-gate")
-    assert [item["sequence"] for item in result] == list(range(len(result)))
-    response.close()
-    assert h.state["status"] == "completed"
-
-
-def test_persistence_failure_never_emits_complete(harness):
-    h = harness
-    h.service.finish_workflow.side_effect = RuntimeError("write failed")
-    result = events(h.post())
-    assert result[-1]["event"] == "failed"
-    assert not any(item["event"] == "complete" for item in result)
-    assert h.state["status"] == "failed"
-
-
-def test_workflow_report_id_is_distinct_from_sse_transport_id(harness, monkeypatch):
-    h = harness
-    transport_id = "transport-request-distinct-from-report"
-    monkeypatch.setattr(ai_routes, "uuid4", lambda: transport_id)
-
-    def run(question, *, request_id, **kwargs):
-        assert request_id == h.context.report_id
-        return SimpleNamespace(terminal="insufficient", request_id=request_id)
-
-    def finish(context, result, cancel_event=None):
-        assert result.request_id == context.report_id
-        h.state["status"] = "completed"
-        return h.stored
-
-    h.workflow.run.side_effect = run
-    h.service.finish_workflow.side_effect = finish
-    result = events(h.post())
-    assert result[-1]["event"] == "complete"
-    assert all(item["request_id"] == transport_id for item in result)
-    assert result[-1]["payload"]["request_id"] == transport_id
-    assert result[-1]["payload"]["metadata"]["report_id"] == h.context.report_id
-    assert transport_id != h.context.report_id
-    h.service.finish_workflow.assert_called_once()
-
-
-@pytest.mark.parametrize("field,value", [("status", "running"), ("report_id", "other"),
-                                        ("schema_version", "unknown")])
-def test_invalid_persistence_ack_is_not_completed(harness, field, value):
-    harness.stored[field] = value
-    assert events(harness.post())[-1]["event"] == "failed"
-
-
-def test_admission_failure_releases_gate_and_marks_failed(harness, monkeypatch):
-    h = harness
-    monkeypatch.setattr(ai_routes, "_is_test_runner_request", lambda: True)
-    monkeypatch.setattr(ai_routes, "try_acquire_test_runner_gate", Mock(side_effect=RuntimeError("admission failed")))
-    assert events(h.post())[-1]["event"] == "failed"
-    assert h.state["status"] == "failed"
-    h.gate.release.assert_called_once()
-    h.workflow.run.assert_not_called()
-
-
-def test_queue_timeout_persists_failure(harness, monkeypatch):
-    harness.gate_factory.return_value = None
-    monkeypatch.setattr(ai_routes, "ASSISTANT_QUEUE_TIMEOUT_SECONDS", 1)
-    monkeypatch.setattr(ai_routes, "time", SimpleNamespace(
-        perf_counter=Mock(side_effect=[0, 0, 2, 2]), sleep=lambda _: None))
-    result = events(harness.post())
-    assert result[-1]["payload"]["code"] == "QUEUE_TIMEOUT"
-    assert harness.state["status"] == "failed"
-    harness.workflow.run.assert_not_called()
-
-
-def test_worker_without_result_marks_failed(harness, monkeypatch):
-    monkeypatch.setattr(ai_routes, "get_ai_response_stream", lambda *args, **kwargs: iter(()))
-    result = events(harness.post())
-    assert result[-1]["payload"]["code"] == "MISSING_TERMINAL_EVENT"
-    assert harness.state["status"] == "failed"
-
-
-def test_close_before_worker_start_cancels_report(harness):
-    response = harness.post()
-    response.close()
-    assert harness.state["status"] == "cancelled"
-    harness.workflow.run.assert_not_called()
-    harness.gate.release.assert_called_once()
-
-
-@pytest.mark.parametrize("queued", [False, True])
-def test_deadline_cancels_during_admission_or_execution(harness, monkeypatch, queued):
-    h = harness
-    h.context.deadline_at = datetime.now(timezone.utc) + timedelta(seconds=0.06)
-    finished = threading.Event()
-
-    def slow_run(*args, cancel_event, **kwargs):
-        cancel_event.wait(1)
-        finished.set()
-        return SimpleNamespace(terminal="insufficient")
-
-    h.workflow.run.side_effect = slow_run
-    if queued:
-        h.gate_factory.return_value = None
-    result = events(h.post())
-    assert result[-1]["event"] == "failed"
-    assert result[-1]["payload"]["code"] == "REPORT_DEADLINE_EXCEEDED"
-    assert h.state["status"] == "interrupted"
-    h.service.finish_workflow.assert_not_called()
-    if not queued:
-        assert finished.wait(1)
-
-
-def test_disconnect_during_work_cancels_without_early_gate_release(harness):
-    h = harness
-    unblock = threading.Event()
-    exited = threading.Event()
-    captured = {}
-
-    def slow_run(*args, cancel_event, **kwargs):
-        captured["cancel"] = cancel_event
-        unblock.wait(1)
-        exited.set()
-        return SimpleNamespace(terminal="insufficient")
-
-    h.workflow.run.side_effect = slow_run
-    response = h.post()
-    stream = response.iter_encoded()
-    next(stream)
-    next(stream)
-    response.close()
-    assert captured["cancel"].is_set()
-    assert h.state["status"] == "cancelled"
-    h.gate.release.assert_not_called()
-    unblock.set()
-    assert exited.wait(1)
-    h.service.finish_workflow.assert_not_called()
 
 
 def test_ordinary_chat_keeps_existing_stream_signature(harness, monkeypatch):
     def chat(messages, session_key, plan_only, *, request_id, emit_status, cancel_event):
         assert session_key == "session:chat"
         yield {"type": "result", "data": AnswerResponse(contract_version="2.0", request_id=request_id,
-                                                         content="chat", markdown="chat")}
+                                                        content="chat", markdown="chat")}
     monkeypatch.setattr(ai_routes, "get_ai_response_stream", chat)
     response = harness.post(body={"messages": [{"content": "hello"}], "session_id": "chat"}, headers={})
     final = events(response)[-1]
@@ -290,7 +106,7 @@ def test_completed_report_followup_uses_saved_report_without_restarting_it(harne
         captured["question"] = messages[-1]["content"]
         captured["capability_query"] = capability_query
         yield {"type": "result", "data": AnswerResponse(contract_version="2.0", request_id=request_id,
-                                                         content="answer", markdown="answer")}
+                                                        content="answer", markdown="answer")}
 
     monkeypatch.setattr(ai_routes, "get_ai_response_stream", chat)
     response = harness.post(body={"report_followup": {
@@ -330,7 +146,7 @@ def test_paper_followup_uses_owner_checked_saved_extraction(harness, monkeypatch
         captured["question"] = messages[-1]["content"]
         captured["capability_query"] = capability_query
         yield {"type": "result", "data": AnswerResponse(contract_version="2.0", request_id=request_id,
-                                                       content="answer", markdown="answer")}
+                                                        content="answer", markdown="answer")}
 
     monkeypatch.setattr(ai_routes, "get_ai_response_stream", chat)
     response = harness.post(body={"paper_followup": {"workspace_id": "workspace-1", "material_id": "paper-1"},
@@ -360,7 +176,7 @@ def test_content_events_are_chunked_without_changing_answer(harness, monkeypatch
     def chat(messages, session_key, plan_only, *, request_id, emit_status, cancel_event):
         yield {"type": "content", "content": content}
         yield {"type": "result", "data": AnswerResponse(contract_version="2.0", request_id=request_id,
-                                                       content=content, markdown=content)}
+                                                        content=content, markdown=content)}
 
     monkeypatch.setattr(ai_routes, "get_ai_response_stream", chat)
     response = harness.post(body={"messages": [{"role": "user", "content": "hello"}]}, headers={})

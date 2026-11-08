@@ -5,6 +5,7 @@ A modern, high-performance database for plant RNA interference pesticides.
 ## Documentation
 All maintenance and deployment guides have been moved to the [`docs/`](docs/) directory:
 - [Production Deployment Guide](docs/deployment_guide_20261020.md): Build output, Nginx, HTTPS/frp, schema migration and known failures.
+- [Capacity and Concurrency Runbook](docs/scaling_runbook.md): Measured baseline, static caching, request merging, thread and connection sizing.
 - [Deployment Guide](docs/deploy_ops.md): Tmux, Docker, and GPU monitoring.
 - [Data Maintenance](docs/data_maintenance.md): Standard workflow for updating DB records.
 - [Debugging Guide](docs/archive/reports/bug_investigation.md): How to troubleshoot backend 500 errors.

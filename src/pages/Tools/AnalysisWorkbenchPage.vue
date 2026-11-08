@@ -2,7 +2,27 @@
   <q-page class="workbench-page">
     <header class="workbench-header">
       <div class="workbench-heading">
-        <q-input v-model="store.title" borderless dense class="workspace-title" aria-label="Workbench name" :disable="store.busy || !store.id" maxlength="160" />
+        <h1
+          v-if="!titleEditing"
+          class="workspace-title"
+          :class="{ 'is-placeholder': !store.title }"
+          tabindex="0"
+          @click="startTitleEdit"
+          @keydown.enter.prevent="startTitleEdit"
+        >
+          {{ store.title || 'Untitled workbench' }}
+        </h1>
+        <q-input
+          v-else
+          v-model="store.title"
+          borderless
+          dense
+          class="workspace-title-input"
+          aria-label="Workbench name"
+          maxlength="160"
+          @blur="titleEditing = false"
+          @keydown.enter.prevent="titleEditing = false"
+        />
       </div>
       <div class="row items-center q-gutter-sm">
         <q-btn flat icon="folder_open" label="Open" :disable="locked" @click="showWorkspaces" />
@@ -27,6 +47,9 @@
       {{ store.connectionNotice }}
       <template #action><q-btn flat label="Refresh report status" :disable="!currentReportId" @click="attempt(() => store.readReport(currentReportId))" /></template>
     </q-banner>
+    <q-banner v-if="reportStream.isStreaming.value && workerStatus && workerStatus.workers_alive === 0" rounded class="bg-amber-1 q-mb-md" role="alert">
+      No analysis worker is running, so this report cannot start. It will be marked failed if no worker appears within a few minutes.
+    </q-banner>
 
     <div v-if="!store.id" class="empty-workspace">
       <q-icon name="science" size="48px" color="primary" />
@@ -34,7 +57,7 @@
       <p>Create a workbench to save papers, sequences, tables, and text, or load the interactive example to inspect reports and evidence.</p>
     </div>
 
-    <div v-else class="workbench-grid" :class="{ 'association-expanded': resultTab === 'association' }">
+    <div v-else class="workbench-grid">
       <aside class="material-column" :class="{ 'mobile-open': materialsOpen }">
         <q-btn class="workbench-mobile-toggle" flat icon="close" label="Hide materials" @click="materialsOpen = false" />
         <MaterialPanel
@@ -43,21 +66,17 @@
           @select-material="store.selectMaterial" @select-request="store.selectRequest" @view="viewMaterial"
           @update-material="store.updateMaterial" @remove-material="removeMaterial"
           @add-request="store.addRequest" @update-request="store.updateRequest" @remove-request="store.removeRequest"
-          :submit-import="submitMaterials" @cancel-task="cancelReader" @retry-task="refreshReader"
+          :submit-import="submitMaterials" :submit-experiment="submitExperiment" @cancel-task="cancelReader" @retry-task="refreshReader"
           @error="localError = String($event)"
         />
-        <SequenceShelf v-if="store.materials.some(item => item.kind === 'sequence')"
-          :materials="store.materials" :disabled="store.busy || store.fixtureMode"
-          @change-class="changeSequenceClass" @attach="attachSequenceToChat" />
       </aside>
 
-      <main class="result-column">
+      <main ref="resultHost" class="result-column">
         <div class="result-toolbar">
           <q-btn class="workbench-mobile-toggle" flat icon="inventory_2" label="Materials" @click="materialsOpen = true" />
           <q-tabs v-model="resultTab" dense active-color="primary" align="left">
             <q-tab name="extraction" label="Data extraction" />
             <q-tab name="report" label="Analysis report" />
-            <q-tab name="association" label="Association analysis" />
           </q-tabs>
           <q-select :model-value="currentReportId" :options="reportOptions" dense outlined emit-value map-options
             label="Report history" class="history-select" :disable="store.busy" @update:model-value="openReport" />
@@ -79,7 +98,8 @@
               <p v-else role="status" class="text-grey-7">Reading task status</p>
               <q-banner v-if="currentTask?.error || currentTask?.warning" class="bg-amber-1 q-mb-md">{{ currentTask.error || currentTask.warning }}</q-banner>
               <q-banner v-if="readerResultError" class="bg-amber-1 q-mb-md">{{ readerResultError }}</q-banner>
-              <AIArticleSearchResultTable v-if="validReaderResult" :result-data="validReaderResult" />
+              <AIArticleSearchResultTable v-if="validReaderResult" :result-data="validReaderResult"
+                :focused-record-id="sourceFocus?.material_id === store.viewingId ? sourceFocus.locator?.record_id || '' : ''" />
               <p v-else class="text-grey-7">No extraction result is available. Reopen the saved paper reference after the task finishes.</p>
               <p v-if="currentTask?.completedSubmissionId" class="text-caption">Paper reference #{{ currentTask.completedSubmissionId }} is retained; extraction completion does not constitute manual verification.</p>
             </template>
@@ -93,25 +113,44 @@
               </div>
               <p class="text-caption">The server stores cell contents; retain the original upload. Units and comparison ranges are checked during later analysis.</p>
             </template>
-            <template v-else-if="store.viewedMaterial.kind === 'sequence'">
-              <p class="text-grey-7">The original sequence is retained below. Species and gene labels come from user input; normalization follows the server result.</p>
-              <p v-if="sequencePreview.error" class="text-negative">{{ sequencePreview.error }}</p>
-              <template v-else>
-                <p class="text-caption">{{ sequencePreview.normalization?.note }}</p>
-                <div v-for="record in sequencePreview.records" :key="record.record" class="sequence-record q-mb-sm">
-                  <strong>Record {{ record.record }} · {{ record.header || 'Label not provided' }}</strong>
-                  <p>Length {{ record.length }} (excluding whitespace, including ambiguous and invalid characters); GC: {{ record.gc_fraction === null ? 'not calculable (zero denominator)' : `${(record.gc_fraction * 100).toFixed(2)}%` }} = {{ record.gc_count }} / {{ record.canonical_count }} (only A/C/G/T/U enter the denominator).</p>
-                  <p>Ambiguous characters: {{ record.ambiguity_chars.length }}; invalid characters: {{ record.invalid_chars.length }}.</p>
-                  <p v-if="!record.length" class="text-negative">This record is empty.</p>
-                  <p v-if="record.invalid_chars.length" class="text-negative">First 20 invalid-character positions: {{ record.invalid_chars.slice(0, 20).map((item) => `${item.char} @ ${item.position}`).join(', ') }} (1-based within the record).</p>
-                </div>
-              </template>
-              <pre class="raw-content">{{ store.viewedMaterial.source.raw_text }}</pre>
-              <pre v-if="store.viewedMaterial.normalized" class="raw-content">{{ JSON.stringify(store.viewedMaterial.normalized, null, 2) }}</pre>
-            </template>
             <template v-else-if="store.viewedMaterial.kind === 'text'">
               <p class="text-caption">Text range: 0–{{ store.viewedMaterial.source.raw_text?.length || 0 }} (characters, end exclusive)</p>
               <pre class="raw-content">{{ store.viewedMaterial.source.raw_text }}</pre>
+              <div class="row q-gutter-sm q-mt-sm items-center">
+                <q-btn outline color="primary" icon="content_paste" label="Add selection to question"
+                  data-test="add-selection-text" @mousedown.prevent="captureSelection" @click="addSelectionToQuestion" />
+                <span v-if="selectionHint" class="selection-hint" role="status">{{ selectionHint }}</span>
+              </div>
+            </template>
+            <template v-else-if="store.viewedMaterial.kind === 'experiment'">
+              <div class="row q-gutter-sm q-mb-md items-center">
+                <q-btn outline color="primary" icon="content_paste" label="Add selection to question"
+                  @mousedown.prevent="captureSelection" @click="addSelectionToQuestion" />
+                <span v-if="selectionHint" class="selection-hint" role="status">{{ selectionHint }}</span>
+              </div>
+              <p class="text-caption">
+                Entered by you. Select any text in this panel, then add it to the question field; the selected
+                characters are inserted unchanged.
+              </p>
+              <dl class="experiment-fields">
+                <dt>Target gene</dt><dd>{{ store.viewedMaterial.source.target_gene || 'Not provided' }}</dd>
+                <dt>Target pest</dt><dd>{{ store.viewedMaterial.source.target_pest || 'Not provided' }}</dd>
+                <dt>RNA type</dt><dd>{{ store.viewedMaterial.source.rna_type || 'Not provided' }}</dd>
+                <dt>Delivery method</dt><dd>{{ store.viewedMaterial.source.delivery || 'Not provided' }}</dd>
+                <dt>Efficacy</dt>
+                <dd>{{ experimentEfficacyLabel(store.viewedMaterial.source.efficacy) }}</dd>
+              </dl>
+              <template v-if="store.viewedMaterial.source.sequence">
+                <h2>RNA sequence</h2>
+                <p class="text-caption">{{ experimentSequenceLength }} nucleotides (whitespace excluded).</p>
+                <pre class="raw-content experiment-sequence">{{ store.viewedMaterial.source.sequence }}</pre>
+                <div class="row q-gutter-sm q-mt-sm items-center">
+                  <q-btn outline color="primary" icon="content_paste" label="Add selection to question"
+                    data-test="add-selection-sequence" @mousedown.prevent="captureSelection" @click="addSelectionToQuestion" />
+                  <span v-if="selectionHint" class="selection-hint" role="status">{{ selectionHint }}</span>
+                </div>
+              </template>
+              <p v-else class="text-grey-7">No sequence was entered for this experiment.</p>
             </template>
             <template v-else>
               <p>Saved database reference; access and analysis are verified by the server.</p>
@@ -129,24 +168,24 @@
             <p class="text-caption">This run continues if you switch pages; reopen this workbench to read the saved result.</p>
             <q-btn flat color="negative" label="Stop report" @click="stopReport" />
           </div>
-          <AnalysisReport v-if="store.artifact?.report" :artifact="store.artifact" :model="reportModel" />
+          <AnalysisReport v-if="store.artifact?.report" :artifact="store.artifact" :model="reportModel">
+            <template #knowledge-graph>
+              <AssociationAnalysis :model="reportModel" :network="matchNetwork" :selected-paper-id="selectedPaperId"
+                :record-links="networkRecordLinks" :network-error="networkError"
+                :analysis-busy="networkAnalysisBusy" :analysis-error="networkAnalysisError"
+                @retry-network="loadMatchNetwork" @retry-analysis="analyzeMatchNetwork"
+                @open-paper="openNetworkPaperRecord" @select-paper="selectMatchPaper"
+                @use-in-next-analysis="(id) => attempt(() => store.addSourceFinding(id))" />
+            </template>
+          </AnalysisReport>
           <div v-else class="report-empty">
             <q-icon name="description" size="40px" color="grey-5" />
             <p>{{ store.artifact ? `Report status: ${reportStatusLabel(store.artifact.status)}` : 'Select materials and requests to generate a traceable analysis report.' }}</p>
-            <p class="text-caption">This request runs over a live connection. Refreshing, leaving the workbench, or disconnecting may interrupt it; reopen the workbench to read the saved state.</p>
+            <p class="text-caption">The report runs on the server. Refreshing, leaving this page or losing the network does not stop it; reopen the workbench to read the result.</p>
             <q-btn v-if="currentReportId" flat label="Refresh report status" @click="attempt(() => store.readReport(currentReportId))" />
           </div>
         </section>
 
-        <section v-show="resultTab === 'association'" class="result-body">
-          <AssociationAnalysis v-if="store.artifact?.report" :model="reportModel" :network="matchNetwork" :selected-paper-id="selectedPaperId"
-            :network-error="networkError" :analysis-busy="networkAnalysisBusy" :analysis-error="networkAnalysisError"
-            @retry-network="loadMatchNetwork" @retry-analysis="analyzeMatchNetwork"
-            @open-database="openNetworkDatabaseRecord"
-            @select-paper="selectMatchPaper"
-            @use-in-next-analysis="(id) => attempt(() => store.addSourceFinding(id))" />
-          <div v-else class="report-empty"><p>The database match overview will appear here after a report is generated.</p></div>
-        </section>
 
       </main>
 
@@ -170,14 +209,20 @@
         <q-chip v-for="material in store.selectedMaterials" :key="material.id" removable color="green-1" @remove="store.selectMaterial(material.id, false)">{{ material.title }}</q-chip>
         <q-chip v-for="request in store.selectedRequests" :key="request.id" removable color="blue-1" @remove="store.selectRequest(request.id, false)">{{ request.text }}</q-chip>
         <q-chip v-if="store.sourceReportSelection.report_id" removable color="amber-2" @remove="store.clearSourceReportSelection()">Previous report: {{ store.sourceReportSelection.finding_ids.length }} findings, {{ store.sourceReportSelection.evidence_unit_ids.length }} evidence entries</q-chip>
-        <span v-if="!store.selectedMaterials.length" class="text-caption">No materials selected · the overall request can query the database alone</span>
+        <q-chip v-for="snippet in selectionSnippets" :key="snippet.text" removable color="grey-3" class="snippet-chip"
+          :title="snippet.text" @remove="removeSnippet(snippet.text)">{{ snippetPreview(snippet.text) }}</q-chip>
+        <span v-if="!store.selectedMaterials.length && !selectionSnippets.length" class="text-caption">No materials selected · the overall request can query the database alone</span>
       </div>
-      <div class="request-actions" :class="{ 'drop-active': dropActive }" @dragover.prevent="dropActive = true" @dragleave="dropActive = false" @drop.prevent="dropSequence">
-        <q-input v-model="chatDraft" outlined autogrow type="textarea" rows="2" maxlength="8000" label="Enter a question or report request" :disable="locked" @keydown.enter.exact.prevent="askAssistant" />
+      <div class="request-actions">
+        <q-input ref="requestInput" v-model="chatDraft" outlined autogrow type="textarea" rows="2" maxlength="8000" label="Enter a question or report request" :disable="locked" @keydown.enter.exact.prevent="askAssistant" />
         <div class="request-controls">
-          <q-chip v-if="attachedSequence" removable color="green-1" @remove="attachedSequence = null">Sequence: {{ attachedSequenceLabel }}</q-chip>
-          <q-btn unelevated color="primary" icon="send" label="Ask" :loading="assistantBusy" :disable="locked || !chatDraft.trim()" @click="askAssistant" />
-          <q-btn unelevated color="primary" icon="auto_awesome" label="Generate report" :disable="locked || store.conflict" @click="prepareReport" />
+          <div class="selection-entry">
+            <q-btn flat color="primary" icon="content_paste" label="Add selection" data-test="add-selection"
+              :disable="locked || !selectionAvailable" @mousedown.prevent="captureSelection" @click="addSelectionToQuestion" />
+            <span v-if="selectionHint" class="selection-hint" role="status">{{ selectionHint }}</span>
+          </div>
+          <q-btn unelevated color="primary" icon="send" label="Ask" :loading="assistantBusy" :disable="locked || (!chatDraft.trim() && !selectionSnippets.length)" @click="askAssistant" />
+          <q-btn unelevated color="primary" icon="auto_awesome" label="Generate report" :disable="locked || store.conflict || reportStream.isStreaming.value" @click="prepareReport" />
         </div>
       </div>
       <p v-if="assistantError" class="text-negative q-mt-sm" role="alert">{{ assistantError }}</p>
@@ -245,7 +290,6 @@ import AnalysisReport from 'src/components/AIWorkbench/AnalysisReport.vue'
 import ReadingProgress from 'src/components/AIWorkbench/ReadingProgress.vue'
 import EvidenceDrawer from 'src/components/AIWorkbench/EvidenceDrawer.vue'
 import AssociationAnalysis from 'src/components/AIWorkbench/AssociationAnalysis.vue'
-import SequenceShelf from 'src/components/AIWorkbench/SequenceShelf.vue'
 import WorkbenchAssistant from 'src/components/AIWorkbench/WorkbenchAssistant.vue'
 import AIArticleSearchResultTable from 'src/components/AIArticleSearch/AIArticleSearchResultTable.vue'
 import { getAIReaderDisplayModel } from 'src/components/AIArticleSearch/aiReaderResultAdapter.js'
@@ -260,8 +304,11 @@ import {
   startWorkbenchReport,
 } from 'src/composables/workbenchReportRunner.js'
 import { readerApi, workbenchApi, workbenchError } from 'src/api/workbench.js'
-import { previewSequence } from 'src/components/AIWorkbench/materialImport.js'
+import { networkRecordLocation, normalizeWorkbenchTab } from 'src/components/AIWorkbench/recordNavigation.js'
 import { buildReportView, evidenceSummary, formatReportValue, getDatabaseCaseSource } from 'src/components/AIWorkbench/reportView.js'
+import {
+  attachSelection, pickSelection, questionWithSelection, selectionMessage, snippetPreview, usableSelection,
+} from 'src/components/AIWorkbench/selectionToQuestion.js'
 
 const AsyncPdfViewer = defineAsyncComponent(() => import('src/components/PdfViewer/PdfViewer.vue'))
 const store = useAnalysisWorkbench()
@@ -270,8 +317,7 @@ const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
 const localError = ref('')
-const resultTabs = ['extraction', 'report', 'association']
-const resultTab = ref(resultTabs.includes(route.query.tab) ? route.query.tab : 'extraction')
+const resultTab = ref(normalizeWorkbenchTab(route.query.tab) || 'extraction')
 const materialsOpen = ref(false)
 const evidenceOpen = ref(false)
 const sourcesOpen = ref(false)
@@ -284,9 +330,17 @@ const pendingSubmittedAnalysis = ref(null)
 const assistantBusy = ref(false)
 const assistantRef = ref(null)
 const chatDraft = ref('')
-const attachedSequence = ref(null)
+const titleEditing = ref(false)
 const assistantError = ref('')
-const dropActive = ref(false)
+const requestInput = ref(null)
+
+const startTitleEdit = () => {
+  if (!store.id) return
+  titleEditing.value = true
+  nextTick(() => {
+    document.querySelector('.workspace-title-input input')?.focus()
+  })
+}
 const pdfOpen = ref(false)
 const pdfBlob = ref(null)
 const pdfTitle = ref('')
@@ -300,12 +354,22 @@ const networkAnalysisError = ref('')
 const networkAnalysisBusy = ref(false)
 let networkGeneration = 0
 const selectedPaperId = ref('')
+const workerStatus = ref(null)
 let sourceGeneration = 0
 let disposed = false
-const locked = computed(() => store.busy || uploading.value || reportStream.isStreaming.value || assistantBusy.value)
+const locked = computed(() => store.busy || uploading.value || assistantBusy.value)
 const currentReportId = computed(() => store.artifact?.id || store.artifact?.report_id || '')
 const currentTask = computed(() => reader.tasks[store.viewingId])
 const reportStatusLabel = (status) => ({ pending: 'Pending', running: 'Running; no saved result yet', completed: 'Completed', failed: 'Failed; can retry', cancelled: 'Cancelled', interrupted: 'Interrupted; can retry' }[status] || status)
+// Terminal reasons the server writes into error_json; shown instead of the
+// generic "Failed; can retry" so an empty queue is never mistaken for a bug.
+const REPORT_FAILURE_TEXT = {
+  no_worker: 'No analysis worker was running, so this report never started. Generate it again once the worker is back.',
+  worker_lost: 'The analysis worker stopped while this report was running. Generate it again.',
+  queue_timeout: 'This report waited too long without an available worker and was stopped.',
+  deadline_exceeded: 'This report exceeded its execution deadline and was stopped.',
+}
+const reportFailureText = (error) => REPORT_FAILURE_TEXT[error?.code] || error?.message || 'The report did not complete.'
 const reportOptions = computed(() => store.reports.map((r, index) => ({ value: r.id || r.report_id, label: `${r.created_at ? new Date(r.created_at).toLocaleString() : `Report ${store.reports.length - index}`} · ${reportStatusLabel(r.status)}` })))
 const materialSourceLabel = computed(() => store.viewedMaterial?.kind === 'paper' ? `Paper #${store.viewedMaterial.source.submission_id}` : store.viewedMaterial?.source?.sheet || store.viewedMaterial?.source?.format || store.viewedMaterial?.kind)
 const resultCheck = computed(() => {
@@ -316,43 +380,63 @@ const resultCheck = computed(() => {
 })
 const validReaderResult = computed(() => resultCheck.value.result)
 const readerResultError = computed(() => resultCheck.value.error)
-const sequencePreview = computed(() => {
-  if (store.viewedMaterial?.kind !== 'sequence') return {}
-  try { return previewSequence(store.viewedMaterial.source) }
-  catch (error) { return { error: error.message } }
-})
-function changeSequenceClass(reference, value) {
-  if (!['auto', 'siRNA', 'dsRNA', 'unclassified'].includes(value)) return
-  const material = store.materials.find(item => item.id === reference.material_id && item.kind === 'sequence')
-  if (!material) return
-  const recordTypes = { ...(material.source.record_types || {}) }
-  if (value === 'auto') delete recordTypes[reference.record_id]
-  else recordTypes[reference.record_id] = value
-  store.updateMaterial(material.id, { source: { ...material.source, record_types: recordTypes } })
+const experimentSequenceLength = computed(() =>
+  (store.viewedMaterial?.source?.sequence || '').replace(/\s+/g, '').length)
+function experimentEfficacyLabel(efficacy) {
+  if (!efficacy || typeof efficacy !== 'object') return 'Not provided'
+  const value = efficacy.value === '' || efficacy.value == null ? '' : `${efficacy.value} ${efficacy.unit || ''}`.trim()
+  return [efficacy.endpoint, value].filter(Boolean).join(' · ') || 'Not provided'
 }
-const attachedSequenceLabel = computed(() => {
-  const material = store.materials.find(item => item.id === attachedSequence.value?.material_id)
-  return `${material?.title || attachedSequence.value?.material_id} · ${attachedSequence.value?.record_id}`
-})
-function attachSequenceToChat(reference) {
-  if (!reference || typeof reference.material_id !== 'string' || typeof reference.record_id !== 'string') return
-  attachedSequence.value = { material_id: reference.material_id, record_id: reference.record_id }
-  assistantError.value = ''
+// Attach exactly what the user selected, without normalizing case or whitespace.
+const resultHost = ref(null)
+const pendingSelection = ref('')
+const bufferedSelection = ref('')
+const selectionSnippets = ref([])
+const selectionHint = ref('')
+const selectionAvailable = computed(() => Boolean(usableSelection(bufferedSelection.value)))
+// Read the selection before the button steals focus: a click collapses it.
+function captureSelection() {
+  const text = window.getSelection?.()?.toString() || ''
+  if (!text.trim()) return
+  pendingSelection.value = text
+  bufferedSelection.value = text
+  selectionHint.value = ''
 }
-function dropSequence(event) {
-  dropActive.value = false
-  try { attachSequenceToChat(JSON.parse(event.dataTransfer.getData('application/x-workbench-sequence'))) }
-  catch { assistantError.value = 'Could not read the dropped sequence record.' }
+// Keep the last selection made inside the result column as a fallback.
+function rememberSelection() {
+  const selection = document.getSelection?.()
+  const text = selection?.toString() || ''
+  const anchor = selection?.anchorNode
+  if (!text.trim() || !anchor || !resultHost.value?.contains(anchor)) return
+  bufferedSelection.value = text
+}
+function handleSelectionShortcut(event) {
+  if (event.key !== 'Enter' || !event.ctrlKey || !event.shiftKey) return
+  event.preventDefault()
+  addSelectionToQuestion()
+}
+function removeSnippet(text) {
+  selectionSnippets.value = selectionSnippets.value.filter((item) => item.text !== text)
+}
+function addSelectionToQuestion() {
+  selectionHint.value = ''
+  const selection = pickSelection(window.getSelection?.()?.toString() || '',
+    pendingSelection.value || bufferedSelection.value)
+  const result = attachSelection(selection, selectionSnippets.value)
+  pendingSelection.value = ''
+  if (!result.ok) { selectionHint.value = selectionMessage(result.reason); return }
+  selectionSnippets.value = result.chunks
+  bufferedSelection.value = ''
 }
 async function askAssistant() {
-  const question = chatDraft.value.trim()
+  const question = questionWithSelection(chatDraft.value, selectionSnippets.value)
   if (!question || locked.value) return
   assistantError.value = ''
   const paper = resultTab.value === 'extraction' && store.viewedMaterial?.kind === 'paper' && !store.fixtureMode
     ? { material_id: store.viewedMaterial.id } : undefined
-  const result = await assistantRef.value?.askQuestion(question, { sequence: attachedSequence.value, paper })
+  const result = await assistantRef.value?.askQuestion(question, { paper })
   if (result?.error) assistantError.value = result.content || 'The question could not be answered. Please try again.'
-  else if (result) { chatDraft.value = ''; attachedSequence.value = null }
+  else if (result) { chatDraft.value = ''; selectionSnippets.value = [] }
 }
 const blockedPapers = computed(() => store.fixtureMode ? [] : store.selectedMaterials.filter((m) => m.kind === 'paper' && (!['done', 'completed', 'reviewed'].includes(reader.tasks[m.id]?.status) || !reader.tasks[m.id]?.result)))
 const reportModel = computed(() => buildReportView(store.artifact, { showHypotheses: true }))
@@ -374,11 +458,44 @@ watch(() => [store.id, store.artifact?.id || store.artifact?.report_id, store.ar
 })
 
 watch(() => route.query.tab, (tab) => {
-  if (resultTabs.includes(tab)) resultTab.value = tab
+  const normalized = normalizeWorkbenchTab(tab)
+  if (normalized) resultTab.value = normalized
 })
+// Retain old shared Association Analysis URLs, now pointing to report part 3.
+watch(() => [resultTab.value, !!store.artifact?.report, route.query.tab], async () => {
+  if (route.query.tab !== 'association' || resultTab.value !== 'report' || !store.artifact?.report) return
+  await nextTick()
+  document.getElementById('association-knowledge-graph')?.scrollIntoView({ block: 'start' })
+}, { flush: 'post' })
+
+const networkRecordLinks = computed(() => Object.fromEntries((matchNetwork.value?.nodes || []).map((node) => {
+  const location = networkRecordLocation(node, { workspaceId: store.id, reportId: currentReportId.value, materials: store.materials })
+  return [node.id, location ? router.resolve(location).href : '']
+})))
+
+function openNetworkPaperRecord(node) {
+  const location = networkRecordLocation(node, { workspaceId: store.id, reportId: currentReportId.value, materials: store.materials })
+  if (!location || node.kind !== 'paper') { localError.value = 'The source extraction for this record is unavailable.'; return }
+  // Also apply locally when the URL already points to this extraction record.
+  viewMaterial(location.query.material)
+  sourceFocus.value = { material_id: location.query.material, locator: { record_id: location.query.record } }
+  void router.push(location)
+}
+
+watch(() => [store.id, route.query.workspace, route.query.material, route.query.record, route.query.tab, store.materials], () => {
+  if (route.query.tab !== 'extraction' || route.query.workspace !== store.id) return
+  const material = store.materials.find((item) => item.id === route.query.material && item.kind === 'paper')
+  if (!route.query.material && !route.query.record) return
+  if (!material || typeof route.query.record !== 'string') {
+    localError.value = 'The source extraction for this record is unavailable.'
+    return
+  }
+  viewMaterial(material.id)
+  sourceFocus.value = { material_id: material.id, locator: { record_id: route.query.record } }
+}, { flush: 'post', immediate: true })
 
 watch(() => route.query.report, async (reportId) => {
-  if (typeof reportId !== 'string' || !store.id || store.fixtureMode || store.id !== route.query.workspace) return
+  if (typeof reportId !== 'string' || reportId === currentReportId.value || !store.id || store.fixtureMode || store.id !== route.query.workspace) return
   const report = await attempt(() => store.readReport(reportId))
   if (report?.input_snapshot?.question) store.question = report.input_snapshot.question
 })
@@ -400,6 +517,13 @@ async function attempt(action) {
   localError.value = ''
   try { return await action() } catch (error) { localError.value = workbenchError(error); return null }
 }
+async function refreshWorkerStatus() {
+  try { workerStatus.value = await workbenchApi.status() } catch { workerStatus.value = null }
+}
+watch(() => reportStream.progress.value.status, (status) => {
+  // A queued report only stays queued when nobody is consuming it; check then.
+  if (status === 'pending') void refreshWorkerStatus()
+})
 function selectMatchPaper(evidenceUnitId) {
   const legacy = reportModel.value.report.evidence_index?.[evidenceUnitId]
   selectedPaperId.value = matchNetwork.value?.nodes.find((node) => node.id === evidenceUnitId ||
@@ -507,6 +631,17 @@ watch(() => [pendingSubmittedAnalysis.value, store.id, locked.value, submittingT
   pendingSubmittedAnalysis.value = null
   await generateReport()
 }, { flush: 'post' })
+const EXPERIMENT_QUESTION = 'Assess the experiment entered in this workbench: what its reported efficacy shows and what to test next.'
+// Saving the form is also the input step: keep the record selected and start the report.
+async function submitExperiment(payload) {
+  if (locked.value) throw new Error('Wait for the current operation to finish.')
+  const materialId = store.addMaterial(payload)
+  if (!materialId) throw new Error('The experiment could not be added.')
+  await store.saveWhenReady()
+  if (store.dirty) throw new Error('The experiment was not saved.')
+  store.question = chatDraft.value.trim() || EXPERIMENT_QUESTION
+  await generateReport()
+}
 async function refreshReader(id) {
   const material = store.materials.find((m) => m.id === id)
   if (material?.kind === 'paper' && !store.fixtureMode) await attempt(async () => {
@@ -544,29 +679,29 @@ async function generateReport() {
   }
   store.activeReportId = reportId
   store.connectionNotice = ''
-  // The runner owns the stream, so leaving this page cannot abort the run.
-  const result = await startWorkbenchReport({
-    workspaceId,
-    reportId,
-    messages: [{ role: 'user', content: store.question || 'Analyze the selected materials and local requests.' }],
-  })
+  // The run belongs to the server: this call only queues it and polls the saved
+  // status, so switching pages, refreshing or losing the network is harmless.
+  const run = await startWorkbenchReport({ workspaceId, reportId })
   if (store.id !== workspaceId) return
   store.activeReportId = ''
-  const metadata = result?.metadata
-  if (metadata && (metadata.artifact_kind !== 'analysis_report' || metadata.report_id !== reportId || metadata.workspace_id !== workspaceId)) {
-    store.connectionNotice = 'The final report reference did not match. Checking the saved result using the preassigned report ID.'
+  if (run?.status === 'error') {
+    store.connectionNotice = workbenchError(run.error)
+    return
   }
   const savedReport = await attempt(() => store.readReport(reportId, { activate: currentReportId.value === reportId }))
   if (!savedReport || ['pending', 'running'].includes(savedReport.status)) {
-    store.connectionNotice = 'The run did not confirm a saved result. Reopen this workbench to resume or retry the report.'
+    store.connectionNotice = 'The report is still running in the background. Reopen this workbench to read the result.'
     return
   }
   if (savedReport.status === 'completed') clearReportIntent(workspaceId)
-  else if (result?.error) store.connectionNotice = result.content || 'The report was not completed and can be regenerated.'
+  else if (savedReport.status === 'failed') store.connectionNotice = reportFailureText(savedReport.error)
+  else if (savedReport.status !== 'cancelled' && run?.error) {
+    store.connectionNotice = run.error.message || 'The report was not completed and can be regenerated.'
+  }
 }
 function stopReport() {
   const workspaceId = store.id
-  const reportId = readReportIntent(workspaceId)?.reportId
+  const reportId = readReportIntent(workspaceId)?.reportId || currentReportId.value
   if (cancelWorkbenchReport(workspaceId)) clearReportIntent(workspaceId)
   store.connectionNotice = 'Stop requested; checking the server report status.'
   if (reportId) void attempt(() => store.readReport(reportId, { activate: true }))
@@ -578,10 +713,7 @@ function openEvidenceRecord(entry) {
   sourcesOpen.value = false
   router.push({ name: `${String(source.table).toLowerCase()}-detail`, params: { key: String(source.record_id) } })
 }
-function openNetworkDatabaseRecord(source) {
-  if (!['sigs', 'higs', 'migs', 'vigs', 'others'].includes(source?.table) || !/^\d+$/.test(String(source.row_id))) return
-  router.push({ name: `${source.table}-detail`, params: { key: String(source.row_id) } })
-}
+
 async function addCase(source) {
   await attempt(async () => { store.addCase(source); await store.save() })
 }
@@ -619,7 +751,7 @@ async function openEvidenceSource(entry) {
   localError.value = 'This evidence has no openable source file or link; its saved location and conditions remain available in the detail panel.'
 }
 function beforeUnload(event) {
-  if ((store.id && store.dirty) || store.busy || uploading.value || reportStream.isStreaming.value || assistantBusy.value) { event.preventDefault(); event.returnValue = '' }
+  if ((store.id && store.dirty) || store.busy || uploading.value || assistantBusy.value) { event.preventDefault(); event.returnValue = '' }
 }
 onBeforeRouteLeave(async () => {
   if (store.busy || assistantBusy.value) { localError.value = 'A workbench or assistant request is still running. Wait for it to finish before leaving.'; return false }
@@ -630,57 +762,42 @@ onBeforeRouteLeave(async () => {
   // runner and the persisted intent, not to this page.
   return true
 })
-async function waitForReportRun(reportId, timeoutMs = 120000) {
-  const deadline = Date.now() + timeoutMs
-  const terminalStatuses = ['completed', 'failed', 'cancelled', 'interrupted']
-  while (Date.now() < deadline) {
-    let report = null
-    try { report = await workbenchApi.getReport(store.id, reportId) } catch { /* A transient read failure does not end the run. */ }
-    if (report && terminalStatuses.includes(report.status)) return report
-    await new Promise((resolve) => setTimeout(resolve, 2500))
-  }
-  return null
-}
-// Re-arms the report for an upload that happened in an earlier visit: wait for the
-// extraction to finish (the watcher below starts the run), or adopt a run that is
-// already in flight instead of creating a duplicate report.
+// Re-arms the report for an upload that happened in an earlier visit: adopt a
+// run that is already queued or in flight instead of creating a duplicate.
 async function resumeReportIntent() {
   const workspaceId = store.id
   if (!workspaceId || store.fixtureMode) return
   const intent = readReportIntent(workspaceId)
   if (!intent) return
-  if (Number(intent.attempts || 0) >= 2) {
+  if (!intent.reportId) { clearReportIntent(workspaceId); return }
+  const current = await attempt(() => workbenchApi.getReport(workspaceId, intent.reportId))
+  if (current?.status === 'completed') {
+    await attempt(() => store.readReport(intent.reportId))
+    resultTab.value = 'report'
     clearReportIntent(workspaceId)
-    store.connectionNotice = 'The analysis report stopped twice. Press GENERATE REPORT to try again.'
     return
   }
-  if (intent.reportId) {
-    const current = await attempt(() => workbenchApi.getReport(workspaceId, intent.reportId))
-    if (current?.status === 'completed') {
-      await attempt(() => store.readReport(intent.reportId))
-      resultTab.value = 'report'
-      clearReportIntent(workspaceId)
-      return
-    }
-    if (current || isWorkbenchReportRunning(workspaceId)) {
-      store.connectionNotice = 'The analysis report is still running; it continues independently of this page.'
-      const settled = await waitForReportRun(intent.reportId)
-      if (store.id !== workspaceId) return
-      if (settled?.status === 'completed') {
-        await attempt(() => store.readReport(intent.reportId))
-        resultTab.value = 'report'
-        clearReportIntent(workspaceId)
-        return
-      }
-    }
-    if (isWorkbenchReportRunning(workspaceId)) return
-    writeReportIntent(workspaceId, { reportId: '' })
+  if (!current || !['pending', 'running'].includes(current.status)) {
+    if (current?.status === 'failed') store.connectionNotice = reportFailureText(current.error)
+    clearReportIntent(workspaceId)
+    return
   }
-  pendingSubmittedAnalysis.value = { workspaceId }
-  store.connectionNotice = 'Finishing the analysis report for the uploaded paper…'
+  store.connectionNotice = 'The analysis report is running in the background; it continues independently of this page.'
+  resultTab.value = 'report'
+  store.activeReportId = intent.reportId
+  const run = await startWorkbenchReport({ workspaceId, reportId: intent.reportId })
+  if (store.id !== workspaceId) return
+  store.activeReportId = ''
+  if (run?.status === 'completed') {
+    await attempt(() => store.readReport(intent.reportId))
+    clearReportIntent(workspaceId)
+  }
 }
 onMounted(async () => {
   window.addEventListener('beforeunload', beforeUnload)
+  document.addEventListener('selectionchange', rememberSelection)
+  window.addEventListener('keydown', handleSelectionShortcut)
+  void refreshWorkerStatus()
   if (['1', 'contract'].includes(route.query.fixture)) { store.loadFixture(route.query.fixture); resultTab.value = 'report'; return }
   let lastId = ''
   try { lastId = window.localStorage.getItem(LAST_WORKSPACE_KEY) || '' } catch { /* Server list is still available. */ }
@@ -694,7 +811,7 @@ onMounted(async () => {
     if (reportId) await attempt(async () => {
       const report = await store.readReport(reportId)
       if (report?.input_snapshot?.question) store.question = report.input_snapshot.question
-      if (report?.status === 'completed' && !resultTabs.includes(route.query.tab)) resultTab.value = 'report'
+      if (report?.status === 'completed' && !normalizeWorkbenchTab(route.query.tab)) resultTab.value = 'report'
     })
     // Resume without blocking the rest of the page: a pending extraction may take
     // minutes and the user should keep their materials and tabs available.
@@ -706,6 +823,8 @@ onBeforeUnmount(() => {
   networkGeneration += 1
   sourceGeneration += 1
   window.removeEventListener('beforeunload', beforeUnload)
+  document.removeEventListener('selectionchange', rememberSelection)
+  window.removeEventListener('keydown', handleSelectionShortcut)
   // Never cancel the report stream here: it keeps running while the user is away.
   assistantRef.value?.cancel()
   pdfBlob.value = null
@@ -713,39 +832,45 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.workbench-page { padding: 24px; background: #f3f6f5; color: #213b35; }
+.workbench-page { padding: 24px; background: transparent; color: var(--ui-text); }
 .workbench-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
 .workbench-heading { flex: 1 1 360px; min-width: 0; }
-.workspace-title { width: 100%; min-width: 0; font-size: clamp(20px, 2vw, 24px); font-weight: 650; }
-.workspace-title :deep(.q-field__control), .workspace-title :deep(.q-field__native) { min-width: 0; }
+.workspace-title { margin: 0; min-width: 0; font-size: clamp(20px, 2vw, 24px); font-weight: 600; line-height: 1.25; color: var(--ui-text); cursor: text; }
+.workspace-title.is-placeholder { color: var(--ui-text-soft); }
+.workspace-title-input { width: 100%; min-width: 0; font-size: clamp(20px, 2vw, 24px); font-weight: 600; }
+.workspace-title-input :deep(.q-field__control), .workspace-title-input :deep(.q-field__native) { min-width: 0; }
 .workbench-grid { display: flex; align-items: stretch; gap: 16px; height: calc(100vh - 380px); min-height: 420px; }
-.workbench-grid.association-expanded { height: calc(100vh - 170px); min-height: 820px; }
 .material-column { display: flex; flex-direction: column; flex: 0 0 300px; min-width: 0; overflow: hidden; }
 .material-column :deep(.material-panel) { flex: 1; min-height: 120px; overflow: auto; }
-.material-column :deep(.sequence-shelf) { flex: 0 0 auto; max-height: 54%; overflow: auto; }
-.result-column { display: flex; flex-direction: column; flex: 1; min-width: 0; background: white; border: 1px solid #dfe8e3; border-radius: 16px; overflow: hidden; }
-.assistant-column { display: flex; flex: 0 0 clamp(320px, 27vw, 380px); min-width: 0; height: 100%; padding: 16px; background: white; border: 1px solid #dfe8e3; border-radius: 16px; overflow: hidden; }
+.result-column { display: flex; flex-direction: column; flex: 1; min-width: 0; background: white; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); overflow: hidden; }
+.assistant-column { display: flex; flex: 0 0 clamp(320px, 27vw, 380px); min-width: 0; height: 100%; padding: 16px; background: white; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); overflow: hidden; }
 .assistant-column :deep(.workbench-assistant) { min-height: 0; }
-.evidence-column { flex: 0 0 330px; min-width: 0; background: white; border: 1px solid #dfe8e3; border-radius: 16px; padding: 16px; max-height: 80vh; overflow: auto; }
-.result-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-bottom: 1px solid #e7ece9; flex-wrap: wrap; }
+.evidence-column { flex: 0 0 330px; min-width: 0; background: white; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 16px; max-height: 80vh; overflow: auto; }
+.result-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-bottom: 1px solid var(--ui-border); flex-wrap: wrap; }
 .history-select { width: 230px; }
 .result-body { padding: 22px; flex: 1; overflow: auto; }
 h1 { font-size: 26px; line-height: 1.5; }
 h2 { font-size: 20px; line-height: 1.4; margin: 0 0 12px; }
 .empty-workspace, .report-empty { padding: 50px 20px; text-align: center; }
-.raw-content { white-space: pre-wrap; overflow-wrap: anywhere; background: #f6f8f7; padding: 16px; border-radius: 10px; max-height: 520px; overflow: auto; }
+.raw-content { white-space: pre-wrap; overflow-wrap: anywhere; background: #f8faf8; padding: 16px; border-radius: var(--ui-radius); max-height: 520px; overflow: auto; }
 .raw-table-scroll { max-height: 520px; overflow: auto; }
 .raw-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-.raw-table th, .raw-table td { border: 1px solid #dfe8e3; padding: 8px; text-align: left; min-width: 80px; white-space: pre-wrap; }
-.source-highlight { background: #e0f2f1; outline: 2px solid #268575; outline-offset: -2px; }
-.request-bar { background: white; border: 1px solid #dfe8e3; border-radius: 16px; margin-top: 16px; padding: 16px; }
+.raw-table th, .raw-table td { border: 1px solid var(--ui-border); padding: 8px; text-align: left; min-width: 80px; white-space: pre-wrap; }
+.source-highlight { background: #e0f2f1; outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.request-bar { background: white; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); margin-top: 16px; padding: 16px; }
 .selection-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
 .selection-tags :deep(.q-chip__content) { max-width: 330px; overflow: hidden; text-overflow: ellipsis; }
 .request-actions { display: flex; flex-direction: column; gap: 10px; }
 .request-actions > .q-field { width: 100%; }
 .request-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.selection-entry { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.snippet-chip { max-width: 320px; overflow: hidden; }
 .request-controls .q-chip { margin-right: auto; }
-.drop-active { background: #e4f4ed; outline: 2px dashed #268575; }
+.experiment-fields { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; }
+.experiment-fields dt { font-weight: 600; color: var(--ui-text-muted); }
+.experiment-fields dd { margin: 0; overflow-wrap: anywhere; }
+.experiment-sequence { user-select: text; max-height: 260px; }
+.selection-hint { font-size: 13px; line-height: 1.6; color: #a54838; }
 .snapshot-card { width: 620px; max-width: 94vw; }
 .sources-dialog { width: 820px; max-width: 94vw; }
 .sources-dialog :deep(.q-item__label--caption) { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -757,14 +882,15 @@ h2 { font-size: 20px; line-height: 1.4; margin: 0 0 12px; }
   .workbench-page { padding: 12px; }
   .workbench-mobile-toggle { display: inline-flex; }
   .material-column { display: none; }
-  .material-column.mobile-open { display: flex; position: fixed; z-index: 2300; left: 12px; top: 75px; bottom: 12px; width: min(350px, calc(100vw - 24px)); background: white; border-radius: 14px; padding: 12px; box-shadow: 0 10px 45px #203c3430; }
+  .material-column.mobile-open { display: flex; position: fixed; z-index: 2300; left: 12px; top: 75px; bottom: 12px; width: min(350px, calc(100vw - 24px)); background: white; border-radius: var(--ui-radius-lg); padding: 12px; box-shadow: 0 10px 45px #203c3430; }
 }
 @media (max-width: 800px) {
   .request-bar { padding: 12px; }
   .request-controls { justify-content: flex-start; }
+  .selection-entry { margin-right: 0; flex-basis: 100%; }
   .request-controls .q-chip { flex-basis: 100%; margin-right: 0; }
   .result-body { padding: 14px; }
-  .workbench-grid, .workbench-grid.association-expanded { height: auto; min-height: 0; }
+  .workbench-grid { height: auto; min-height: 0; }
   .workbench-grid { flex-wrap: wrap; }
   .result-column { flex: 1 1 100%; min-height: 560px; }
   .assistant-column { flex: 1 1 100%; height: 560px; }

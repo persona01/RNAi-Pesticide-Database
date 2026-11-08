@@ -2,8 +2,8 @@
   <q-page class="about-page">
     <section class="about-hero">
       <div class="hero-copy">
-        <div class="eyebrow">RNAi-based Pesticide Database</div>
-        <h1>Structured RNA pesticide evidence for agricultural pest research</h1>
+        <div class="ui-eyebrow">RNAi-based Pesticide Database</div>
+        <h1 class="ui-display">Structured RNA pesticide evidence for agricultural pest research</h1>
         <p>
           The database brings together curated RNA interference records, target genes,
           pest species, delivery methods, sequence evidence, experimental outcomes, and
@@ -24,7 +24,7 @@
         <div class="section-heading">
           <q-icon name="hub" size="28px" />
           <div>
-            <div class="eyebrow">Overview</div>
+            <div class="ui-eyebrow">Overview</div>
             <h2>What the platform contains</h2>
           </div>
         </div>
@@ -54,7 +54,7 @@
         <div class="section-heading">
           <q-icon name="view_module" size="28px" />
           <div>
-            <div class="eyebrow">Data Modules</div>
+            <div class="ui-eyebrow">Data Modules</div>
             <h2>Database structure</h2>
           </div>
         </div>
@@ -76,7 +76,7 @@
         <div class="section-heading">
           <q-icon name="schema" size="28px" />
           <div>
-            <div class="eyebrow">Data Model</div>
+            <div class="ui-eyebrow">Data Model</div>
             <h2>How records are normalized</h2>
           </div>
         </div>
@@ -96,7 +96,7 @@
         <div class="section-heading">
           <q-icon name="flag" size="28px" />
           <div>
-            <div class="eyebrow">Mission</div>
+            <div class="ui-eyebrow">Mission</div>
             <h2>Why this database exists</h2>
           </div>
         </div>
@@ -115,7 +115,7 @@
         <div class="section-heading">
           <q-icon name="groups" size="28px" />
           <div>
-            <div class="eyebrow">Team</div>
+            <div class="ui-eyebrow">Team</div>
             <h2>Research team and contact</h2>
           </div>
         </div>
@@ -277,29 +277,20 @@ const teamMembers = [
 <style scoped>
 .about-page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #f8faf7 0%, #f3f6f2 100%);
-  color: #111827;
+  color: var(--ui-text);
 }
 
 .about-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
   gap: 32px;
-  padding: 56px 32px 34px;
-  max-width: 1240px;
+  padding: 52px var(--ui-gutter) 28px;
+  max-width: var(--ui-max);
   margin: 0 auto;
 }
 
 .hero-copy {
   align-self: center;
-}
-
-.eyebrow {
-  color: #2e7d32;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 h1,
@@ -309,18 +300,10 @@ p {
   margin: 0;
 }
 
-h1 {
-  max-width: 820px;
-  margin-top: 10px;
-  color: #111827;
-  font-size: clamp(2.2rem, 4vw, 4.1rem);
-  line-height: 1.06;
-}
-
 .hero-copy p {
   max-width: 760px;
   margin-top: 20px;
-  color: #4b5563;
+  color: var(--ui-text-muted);
   font-size: 1.08rem;
   line-height: 1.75;
 }
@@ -345,10 +328,10 @@ h1 {
 .field-group,
 .mission-item,
 .image-request-block {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 14px 34px rgba(17, 24, 39, 0.06);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .metric-tile {
@@ -356,29 +339,29 @@ h1 {
 }
 
 .metric-value {
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 
 .metric-label {
   margin-top: 10px;
-  color: #111827;
+  color: var(--ui-text);
   font-weight: 700;
 }
 
 .metric-note {
   margin-top: 6px;
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
 .page-shell {
-  max-width: 1240px;
+  max-width: var(--ui-max);
   margin: 0 auto;
-  padding: 18px 32px 56px;
+  padding: 18px var(--ui-gutter) 56px;
 }
 
 .section-block {
@@ -390,12 +373,12 @@ h1 {
   align-items: center;
   gap: 14px;
   margin-bottom: 18px;
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
 }
 
 .section-heading h2 {
   margin-top: 4px;
-  color: #111827;
+  color: var(--ui-text);
   font-size: clamp(1.45rem, 2vw, 2rem);
 }
 
@@ -417,7 +400,7 @@ h1 {
 .module-card h3,
 .field-group h3,
 .mission-item h3 {
-  color: #111827;
+  color: var(--ui-text);
   font-size: 1.06rem;
   line-height: 1.35;
 }
@@ -426,7 +409,7 @@ h1 {
 .module-card p,
 .mission-item p {
   margin-top: 10px;
-  color: #4b5563;
+  color: var(--ui-text-muted);
   font-size: 0.98rem;
   line-height: 1.7;
 }
@@ -448,13 +431,13 @@ h1 {
   width: 44px;
   height: 44px;
   flex: 0 0 44px;
-  border-radius: 8px;
-  background: #e8f5e9;
-  color: #1b5e20;
+  border-radius: var(--ui-radius);
+  background: var(--ui-primary-tint);
+  color: var(--ui-primary-dark);
 }
 
 .module-subtitle {
-  color: #2e7d32 !important;
+  color: var(--ui-primary) !important;
   font-weight: 700;
 }
 
@@ -478,7 +461,7 @@ h1 {
   align-items: center;
   min-height: 32px;
   padding: 6px 10px;
-  border: 1px solid #d9e7da;
+  border: 1px solid var(--ui-primary-line);
   border-radius: 999px;
   background: #f8fbf8;
   color: #38523b;
@@ -495,7 +478,7 @@ h1 {
 }
 
 .mission-item .q-icon {
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
   margin-bottom: 12px;
 }
 
@@ -511,14 +494,14 @@ h1 {
   width: 44px;
   height: 44px;
   margin-bottom: 16px;
-  border-radius: 8px;
-  background: #e8f5e9;
-  color: #1b5e20;
+  border-radius: var(--ui-radius);
+  background: var(--ui-primary-tint);
+  color: var(--ui-primary-dark);
 }
 
 .researcher-role {
-  color: #2e7d32 !important;
-  font-weight: 800;
+  color: var(--ui-primary) !important;
+  font-weight: 700;
 }
 
 .researcher-meta {
@@ -532,7 +515,7 @@ h1 {
   align-items: center;
   gap: 8px;
   width: fit-content;
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
@@ -554,7 +537,7 @@ h1 {
   display: block;
   width: fit-content;
   margin-top: 8px;
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
   font-weight: 700;
   text-decoration: none;
 }
@@ -571,7 +554,7 @@ h1 {
 .request-list {
   margin: 0;
   padding-left: 20px;
-  color: #4b5563;
+  color: var(--ui-text-muted);
   line-height: 1.8;
 }
 

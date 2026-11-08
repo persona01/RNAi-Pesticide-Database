@@ -4,6 +4,11 @@ const idString = (v) => typeof v === 'string' && v.trim().length > 0
 const ids = (v) => [...new Set(list(v).filter(idString))]
 export const isHypothesis = (item) =>
   ['hypothesis', 'conditional_hypothesis', 'design_hypothesis'].includes(item?.claim_type)
+
+// A published predicate is stored as an identifier; show it as ordinary words.
+export const relationLabel = (relation) =>
+  typeof relation === 'string' ? relation.toLowerCase().replace(/_/g, ' ') : ''
+
 export const hasSelectedEvidence = (item, selectedIds = []) =>
   list(item?.evidence_unit_ids).some((id) => selectedIds.includes(id))
 
@@ -131,10 +136,47 @@ export function databaseComparisonSource(entry) {
   return unique.size === 1 ? [...unique.values()][0] : null
 }
 
-const nodeKinds = {
-  input: { title: 'INPUT MATERIAL', color: '#146f68', fill: '#f3faf8' },
-  object: { title: 'RESEARCH OBJECT', color: '#426b91', fill: '#f4f8fc' },
-  positive_case: { title: 'DATABASE CASE', color: '#a66224', fill: '#fff8f0' },
+export const LANES = [
+  { id: 'input', title: 'Input materials', color: '#146f68' },
+  { id: 'paper', title: 'Paper records', color: '#7a5ca8' },
+  { id: 'database', title: 'Database records', color: '#a66224' },
+  { id: 'entity', title: 'Entities', color: '#426b91' },
+  { id: 'context', title: 'Conditions and outcomes', color: '#3f7d6a' },
+]
+
+// A node's report role (kind) is not its entity type. The graph node carries
+// object_ref.object_type; the offline fixtures only carry kind.
+const nodeTypes = {
+  material: { lane: 'input', title: 'Material', color: '#146f68', fill: '#f3faf8' },
+  input: { lane: 'input', title: 'Material', color: '#146f68', fill: '#f3faf8' },
+  paper_entry: { lane: 'paper', title: 'Entry', color: '#7a5ca8', fill: '#f7f4fb' },
+  document: { lane: 'paper', title: 'Paper', color: '#7a5ca8', fill: '#f7f4fb' },
+  evidence_variant: { lane: 'paper', title: 'Variant', color: '#7a5ca8', fill: '#f7f4fb' },
+  database_record: { lane: 'database', title: 'Database record', color: '#a66224', fill: '#fff8f0' },
+  positive_case: { lane: 'database', title: 'Database case', color: '#a66224', fill: '#fff8f0' },
+  gene: { lane: 'entity', title: 'Gene', color: '#426b91', fill: '#f4f8fc' },
+  taxon: { lane: 'entity', title: 'Taxon', color: '#426b91', fill: '#f4f8fc' },
+  rna_sequence: { lane: 'entity', title: 'RNA sequence', color: '#426b91', fill: '#f4f8fc' },
+  unresolved_gene: { lane: 'entity', title: 'Unresolved gene', color: '#8a94a6', fill: '#f6f8fb' },
+  unresolved_taxon: { lane: 'entity', title: 'Unresolved taxon', color: '#8a94a6', fill: '#f6f8fb' },
+  condition: { lane: 'context', title: 'Condition', color: '#3f7d6a', fill: '#f2f9f5' },
+  outcome: { lane: 'context', title: 'Outcome', color: '#3f7d6a', fill: '#f2f9f5' },
+  object: { lane: 'entity', title: 'Object', color: '#426b91', fill: '#f4f8fc' },
+}
+
+export const nodeTypeOf = (node) => {
+  const type = node?.object_ref?.object_type
+  return typeof type === 'string' && type ? type : (typeof node?.kind === 'string' ? node.kind : 'object')
+}
+
+const styleFor = (node) => nodeTypes[nodeTypeOf(node)] || nodeTypes.object
+
+export const nodeLane = (node) => styleFor(node).lane
+
+/** Lanes that actually hold a node, in display order. */
+export function graphLanes(graph) {
+  const present = new Set((graph?.nodes || []).map(nodeLane))
+  return LANES.filter((lane) => present.has(lane.id))
 }
 
 function shortLabel(label, limit = 42) {
@@ -150,21 +192,30 @@ function escapeHtml(value) {
 }
 
 export function networkCanvasHeight(graph) {
-  const largestGroup = Math.max(1, ...Object.keys(nodeKinds).map((kind) =>
-    graph.nodes.filter((node) => node.kind === kind).length))
+  const counts = new Map()
+  for (const node of graph.nodes) {
+    const lane = nodeLane(node)
+    counts.set(lane, (counts.get(lane) || 0) + 1)
+  }
+  const largestGroup = Math.max(1, ...counts.values())
   return Math.max(620, largestGroup * 150 + 170)
 }
 
 export function buildNetworkOption(graph, selectedIds = [], layout = {}, focusedNodeId = '') {
-  const columns = { input: 90, object: 350, positive_case: 610 }
+  const lanes = graphLanes(graph)
+  const laneX = (laneId) => {
+    if (lanes.length <= 1) return 350
+    const index = Math.max(0, lanes.findIndex((lane) => lane.id === laneId))
+    return 90 + index * (520 / (lanes.length - 1))
+  }
   const positions = new Map()
   const height = networkCanvasHeight(graph)
-  for (const kind of Object.keys(columns)) {
-    const group = graph.nodes.filter((node) => node.kind === kind).sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'))
+  for (const lane of lanes) {
+    const group = graph.nodes.filter((node) => nodeLane(node) === lane.id).sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'))
     group.forEach((node, index) => {
       const saved = layout.positions?.[node.id]
       const y = height / 2 + (index - (group.length - 1) / 2) * 150
-      positions.set(node.id, validPosition(saved) ? saved : [columns[kind], y])
+      positions.set(node.id, validPosition(saved) ? saved : [laneX(lane.id), y])
     })
   }
   const usedIds = new Set(graph.nodes.map((node) => node.id))
@@ -192,7 +243,7 @@ export function buildNetworkOption(graph, selectedIds = [], layout = {}, focused
     animationDurationUpdate: 220,
     tooltip: {
       formatter: (params) => params.dataType === 'edge'
-        ? `${escapeHtml(params.data.relation)}<br/>${params.data.claim_type === 'reported_result' ? 'Reported result' : params.data.claim_type === 'computed_relation' ? 'Computed relation' : isHypothesis(params.data) ? 'Testable hypothesis' : 'Unclassified relation'}`
+        ? `${escapeHtml(relationLabel(params.data.relation))}<br/>${params.data.claim_type === 'reported_result' ? 'Reported result' : params.data.claim_type === 'computed_relation' ? 'Computed relation' : isHypothesis(params.data) ? 'Testable hypothesis' : 'Unclassified relation'}`
         : escapeHtml(params.data.name),
       backgroundColor: '#17343c',
       borderWidth: 0,
@@ -218,12 +269,15 @@ export function buildNetworkOption(graph, selectedIds = [], layout = {}, focused
         emphasis: { focus: 'adjacency', lineStyle: { opacity: 1 }, edgeLabel: { show: true, fontSize: 10 } },
         data: [...graph.nodes.map((node) => {
           const position = positions.get(node.id)
-          const kind = nodeKinds[node.kind] ?? nodeKinds.object
+          const style = styleFor(node)
+          const unresolved = nodeTypeOf(node).startsWith('unresolved_')
           const selected = hasSelectedEvidence(node, selectedIds)
           const faded = !!focusedNodeId && !relatedNodes.has(node.id)
           return {
             id: node.id,
             name: node.label,
+            kind: node.kind,
+            entityType: nodeTypeOf(node),
             evidence_unit_ids: [...node.evidence_unit_ids],
             ...(validPosition(position) ? { x: position[0], y: position[1] } : {}),
             fixed: !!layout.fixed || list(layout.pinnedIds).includes(node.id),
@@ -231,16 +285,17 @@ export function buildNetworkOption(graph, selectedIds = [], layout = {}, focused
             symbol: 'roundRect',
             symbolSize: [224, 82],
             label: {
-              formatter: `{kind|${kind.title}}\n{title|${shortLabel(node.label)}}`,
+              formatter: `{kind|${style.title}}\n{title|${shortLabel(node.label)}}`,
               rich: {
-                kind: { color: kind.color, fontSize: 10, fontWeight: 700, lineHeight: 19, width: 158, align: 'left' },
+                kind: { color: style.color, fontSize: 10, fontWeight: 700, lineHeight: 19, width: 158, align: 'left' },
                 title: { color: '#193444', fontSize: 13, fontWeight: 600, lineHeight: 18, width: 158, align: 'left', overflow: 'break' },
               },
             },
             itemStyle: {
-              color: selected ? '#e7f7f2' : kind.fill,
-              borderColor: selected ? '#087f72' : node.is_anchor ? '#cf862e' : kind.color,
+              color: selected ? '#e7f7f2' : style.fill,
+              borderColor: selected ? '#087f72' : node.is_anchor ? '#cf862e' : style.color,
               borderWidth: selected || node.is_anchor ? 3 : 1.5,
+              borderType: unresolved ? 'dashed' : 'solid',
               opacity: faded ? 0.27 : 1,
               shadowBlur: faded ? 0 : selected ? 20 : 9,
               shadowOffsetY: selected ? 5 : 3,

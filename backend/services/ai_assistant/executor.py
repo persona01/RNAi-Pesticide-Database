@@ -23,7 +23,7 @@ from .resource_budget import RESOURCE_BUDGET
 from .value_tools import ValueTools
 from .db_tools import DatabaseTools
 from .workbench_tool_contracts import (
-    WORKBENCH_TOOLS, SequenceSimilarityParams, context_value,
+    WORKBENCH_TOOLS, context_value,
     validate_workbench_access, validate_workbench_result,
     workbench_source_sets,
 )
@@ -145,6 +145,28 @@ class ToolExecutor:
                 elapsed_ms=round((time.perf_counter() - started) * 1000, 2),
             ),)
 
+    def _workbench_graph_snapshot(self, analysis_context):
+        """Published facts for this report's own papers; absence is not an error."""
+        snapshot = getattr(analysis_context, "snapshot", None)
+        submissions = tuple(getattr(analysis_context, "authorized_submission_ids", ()) or ())
+        if snapshot is None or not submissions:
+            return None
+        if not any(getattr(material, "kind", "") == "paper" for material in snapshot.materials):
+            return None
+        from services.data_association.providers import PublishedGraphProvider
+        try:
+            with RESOURCE_BUDGET.acquire("db"):
+                conn, _ = self.connection_factory()
+                try:
+                    return PublishedGraphProvider(
+                        conn, authorized_submission_ids=submissions,
+                        include_public_records=False).load()
+                finally:
+                    conn.close()
+        except Exception:
+            # The frozen material stays citable; only its graph relations are missing.
+            return None
+
     def _execute_workbench(self, call, params, *, round_number, evidence_id,
                            semantic_provenance, started, analysis_context, evidence_by_id):
         try:
@@ -153,8 +175,11 @@ class ToolExecutor:
             if not evidence_id.startswith(f"{report_id}:"):
                 raise ValueError("workbench_report_scope_mismatch")
             from .workbench_tools import execute_workbench_tool
+            graph_snapshot = (self._workbench_graph_snapshot(analysis_context)
+                              if call.tool == "material_evidence_query" else None)
             with RESOURCE_BUDGET.acquire("tool"):
-                facts = execute_workbench_tool(call, params, analysis_context, resolved)
+                facts = execute_workbench_tool(call, params, analysis_context, resolved,
+                                               graph_snapshot=graph_snapshot)
                 if hasattr(facts, "model_dump"):
                     facts = facts.model_dump(mode="json")
                 facts = validate_tool_facts(call.tool, facts)
@@ -162,9 +187,7 @@ class ToolExecutor:
                 facts["parameters"]["source_sets"] = sorted(workbench_source_sets(params, resolved))
                 facts = validate_tool_facts(call.tool, facts)
             kind, status = self._evidence_state(facts)
-            # Only an explicit public candidate search executes database tables.
-            tables = (self.catalog.table_groups[params.table_group]
-                      if isinstance(params, SequenceSimilarityParams) and params.table_group else ())
+            tables = ()
             return (EvidenceItem(
                 id=evidence_id, round=round_number, kind=kind, status=status,
                 tool=call.tool, source_params=params.model_dump(mode="json"),

@@ -10,7 +10,7 @@ describe('workbench report display contract', () => {
     const view = buildReportView(artifact)
     const graph = adaptEvidenceNetwork(view.view)
     expect(graph.warnings).toEqual([])
-    expect(graph.edges.map((edge) => edge.claim_type)).toEqual(['reported_result', 'computed_relation'])
+    expect(graph.edges.map((edge) => edge.claim_type).sort()).toEqual(['computed_relation', 'reported_result'])
     expect(graph.entries.length).toBe(Object.keys(artifact.report.evidence_index).length)
     expect(view.report.positive_references[0].positive_evidence[0].positive_basis.status).toBe('literature_reported')
     const caseEntry = graph.entries.find((entry) => entry.source_kind === 'database')
@@ -102,7 +102,7 @@ describe('workbench report display contract', () => {
   it('links supported findings by evidence unit rather than execution evidence ID', () => {
     const { artifact } = createWorkbenchFixture()
     expect(getSupportedFindings(artifact.report.evidence_index['demo-u-table'], artifact.report.findings)).toHaveLength(1)
-    expect(getSupportedFindings(artifact.report.evidence_index['demo-u-sequence'], artifact.report.findings)).toEqual([])
+    expect(getSupportedFindings(artifact.report.evidence_index['demo-u-experiment'], artifact.report.findings)).toEqual([])
     expect(formatReportValue({ row: 2, value: 0, missing: null })).toContain('Value: 0')
     expect(formatReportValue('<script>alert(1)</script>')).toBe('<script>alert(1)</script>')
   })
@@ -119,15 +119,15 @@ describe('workbench report display contract', () => {
     expect(fields.map(([key]) => key)).not.toContain('schema_version')
     expect(fields.map(([key]) => key)).toContain('evidence_unit_ids')
     expect(hasSelectedEvidence(finding, ['demo-u-case'])).toBe(true)
-    expect(hasSelectedEvidence(finding, ['demo-u-sequence'])).toBe(false)
+    expect(hasSelectedEvidence(finding, ['demo-u-experiment'])).toBe(false)
   })
 
   it('summarizes only selected snapshot titles, requests and question without sources', () => {
     const { artifact } = createWorkbenchFixture()
-    artifact.input_snapshot.material_ids = ['demo-sequence']
+    artifact.input_snapshot.material_ids = ['demo-experiment']
     const summary = summarizeInputSnapshot(artifact.input_snapshot)
-    const title = artifact.input_snapshot.materials.find(item => item.id === 'demo-sequence').title
-    expect(summary.materials).toEqual([{ id: 'demo-sequence', title }])
+    const title = artifact.input_snapshot.materials.find(item => item.id === 'demo-experiment').title
+    expect(summary.materials).toEqual([{ id: 'demo-experiment', title }])
     expect(summary.requests[0]).toMatchObject({ materialTitle: title, text: artifact.input_snapshot.requests[0].text })
     expect(summary.question).toBe(artifact.input_snapshot.question)
     expect(JSON.stringify(summary)).not.toContain('ACGTACGTACGT')
@@ -156,9 +156,8 @@ describe('workbench report display contract', () => {
         expect(row.cells.map((cell) => cell.column_number)).toEqual(locator.column_numbers)
       } else if (material.kind === 'text') {
         expect(material.source.raw_text.slice(locator.text_start, locator.text_end)).toBe(entry.source_excerpt)
-      } else if (material.kind === 'sequence') {
-        expect(material.source.raw_text).toContain('>' + locator.fasta_record)
-        expect(entry.source_excerpt.length).toBe(locator.end - locator.start + 1)
+      } else if (material.kind === 'experiment') {
+        expect(material.source.sequence).toBe(entry.source_excerpt)
       }
     }
   })

@@ -1,7 +1,11 @@
 from flask import Blueprint, current_app, request, jsonify
 from collections import defaultdict
 from itertools import product
+import hashlib
+import json
+import logging
 import re
+import threading
 from config import VALID_TABLES
 from database import get_db
 from services.bounded_cache import BoundedLRUDict
@@ -13,6 +17,12 @@ stats_bp = Blueprint('stats', __name__)
 # keys are derived from request parameters.
 STATS_CACHE = BoundedLRUDict(max_entries=64)
 MAX_SANKEY_FIELDS = 4
+
+# The home page asks for three aggregates. They are computed together, served
+# from one response, and revalidated with an ETag so a repeat visitor gets 304.
+CACHE_MAX_AGE_SECONDS = 60
+_WARM_LOCK = threading.Lock()
+_WARM_STARTED = False
 
 
 def _visible_sql(table, *, prefix='WHERE'):
@@ -163,7 +173,7 @@ def _sankey_value_sort_key(field, value):
     return (3, value.lower())
 
 
-def _collect_home_stats():
+def _collect_home_stats(conn=None):
     cache_key = f"home:{cache_scope_suffix()}"
     if cache_key in STATS_CACHE:
         return STATS_CACHE[cache_key]
@@ -188,7 +198,9 @@ def _collect_home_stats():
     left_value_sets = {item['label']: set() for item in left_labels}
     right_counts = []
 
-    conn = get_db()
+    own_connection = conn is None
+    if own_connection:
+        conn = get_db()
     try:
         total_entries = 0
 
@@ -278,17 +290,18 @@ def _collect_home_stats():
         STATS_CACHE[cache_key] = home_stats
         return home_stats
     finally:
-        conn.close()
+        if own_connection:
+            conn.close()
 
 
-@stats_bp.route('/stats/pests', methods=['GET'])
-def pest_stats():
-    """获取 Pest Order 统计数据"""
+def _collect_pest_stats(conn=None):
     cache_key = f"pests:{cache_scope_suffix()}"
     if cache_key in STATS_CACHE:
-        return jsonify({'data': STATS_CACHE[cache_key]})
+        return STATS_CACHE[cache_key]
 
-    conn = get_db()
+    own_connection = conn is None
+    if own_connection:
+        conn = get_db()
     try:
         order_to_species = {}
 
@@ -329,20 +342,26 @@ def pest_stats():
         result.sort(key=lambda x: x['value'], reverse=True)
         final_result = result[:20]
         STATS_CACHE[cache_key] = final_result
-
-        return jsonify({'data': final_result})
+        return final_result
     finally:
-        conn.close()
+        if own_connection:
+            conn.close()
 
 
-@stats_bp.route('/stats/genes', methods=['GET'])
-def gene_stats():
-    """Aggregate unique Target Gene counts by Gene Type."""
+@stats_bp.route('/stats/pests', methods=['GET'])
+def pest_stats():
+    """获取 Pest Order 统计数据"""
+    return _cached_json({'data': _collect_pest_stats()})
+
+
+def _collect_gene_stats(conn=None):
     cache_key = f"genes:{cache_scope_suffix()}"
     if cache_key in STATS_CACHE:
-        return jsonify({'data': STATS_CACHE[cache_key]})
+        return STATS_CACHE[cache_key]
 
-    conn = get_db()
+    own_connection = conn is None
+    if own_connection:
+        conn = get_db()
     try:
         gene_type_to_genes = {}
 
@@ -383,17 +402,86 @@ def gene_stats():
         result.sort(key=lambda x: x['value'], reverse=True)
         final_result = result[:20]
         STATS_CACHE[cache_key] = final_result
-
-        return jsonify({'data': final_result})
+        return final_result
     finally:
-        conn.close()
+        if own_connection:
+            conn.close()
+
+
+@stats_bp.route('/stats/genes', methods=['GET'])
+def gene_stats():
+    """Aggregate unique Target Gene counts by Gene Type."""
+    return _cached_json({'data': _collect_gene_stats()})
+
+
+def _collect_homepage_payload(conn=None):
+    """The three aggregates the home page needs, computed over one connection."""
+    cache_key = f"homepage:{cache_scope_suffix()}"
+    if cache_key in STATS_CACHE:
+        return STATS_CACHE[cache_key]
+
+    own_connection = conn is None
+    if own_connection:
+        conn = get_db()
+    try:
+        payload = {
+            'home': _collect_home_stats(conn),
+            'pests': _collect_pest_stats(conn),
+            'genes': _collect_gene_stats(conn),
+        }
+    finally:
+        if own_connection:
+            conn.close()
+    STATS_CACHE[cache_key] = payload
+    return payload
+
+
+def _cached_json(payload, max_age=CACHE_MAX_AGE_SECONDS):
+    """Return JSON with a validator so repeat visits cost one 304, not one query."""
+    response = jsonify(payload)
+    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, default=str).encode('utf-8')
+    # Weak: the body on the wire is compressed, and the same payload can be sent
+    # with or without gzip depending on the client.
+    response.set_etag(hashlib.sha256(raw).hexdigest()[:32], weak=True)
+    response.cache_control.public = True
+    response.cache_control.max_age = max_age
+    return response.make_conditional(request)
+
+
+@stats_bp.route('/stats/homepage', methods=['GET'])
+def homepage_stats():
+    """Everything the landing page draws, in one request."""
+    try:
+        return _cached_json(_collect_homepage_payload())
+    except Exception as exc:
+        current_app.logger.exception('Failed to collect homepage stats: %s', exc)
+        return jsonify({**_empty_home_stats(), 'error': safe_error_message(exc)}), 503
+
+
+def warm_homepage_cache():
+    """Compute the landing page aggregates once per process.
+
+    Facet warm-up in ``scripts.init_runtime`` runs in its own short-lived
+    process, so it cannot fill a worker's in-memory cache. Each worker calls
+    this from a background thread on its first request instead.
+    """
+    global _WARM_STARTED
+    with _WARM_LOCK:
+        if _WARM_STARTED:
+            return False
+        _WARM_STARTED = True
+    try:
+        _collect_homepage_payload()
+    except Exception:
+        logging.getLogger(__name__).exception('homepage stats warm-up failed')
+    return True
 
 
 @stats_bp.route('/stats/home', methods=['GET'])
 def home_stats():
     """Home page aggregated statistics in a single response."""
     try:
-        return jsonify(_collect_home_stats())
+        return _cached_json(_collect_home_stats())
     except Exception as exc:
         current_app.logger.exception('Failed to collect homepage stats: %s', exc)
         return jsonify({**_empty_home_stats(), 'error': safe_error_message(exc)}), 503

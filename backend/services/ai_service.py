@@ -116,7 +116,6 @@ def get_ai_response_stream(
     emit_status=None,
     cancel_event=None,
     analysis_context=None,
-    sequence_context=None,
     capability_query=None,
 ):
     """SSE streaming version. Delegates to the V16 pipeline."""
@@ -128,7 +127,6 @@ def get_ai_response_stream(
         emit_status=emit_status,
         cancel_event=cancel_event,
         **({"analysis_context": analysis_context} if analysis_context is not None else {}),
-        **({"sequence_context": sequence_context} if sequence_context is not None else {}),
         **({"capability_query": capability_query} if capability_query is not None else {}),
     )
 
@@ -142,7 +140,6 @@ def run_ai_pipeline(
     emit_status=None,
     cancel_event=None,
     analysis_context=None,
-    sequence_context=None,
     capability_query=None,
 ):
     """Unified assistant pipeline, now backed only by the V16 workflow."""
@@ -198,8 +195,7 @@ def run_ai_pipeline(
                 emit_status=emit_status,
                 cancel_event=cancel_event,
                 **({"capability_query": capability_query} if capability_query is not None else {}),
-                **({"sequence_context": sequence_context} if sequence_context is not None else {}),
-            )
+                    )
         return
 
     if is_cancelled():
@@ -213,7 +209,7 @@ def run_ai_pipeline(
             re.search(r"数据库|公共图谱|\bdatabase\b|\bpublic graph\b", capability_query, re.I)
             and re.search(r"检索|查找|搜索|查询|统计|比较|筛选|哪些|多少|search|find|query|count|compare|how many|which", capability_query, re.I)
         )
-    if sequence_context is None and not requires_database:
+    if not requires_database:
         yield {
             "type": "status",
             "status": "generating_answer",
@@ -267,19 +263,17 @@ def run_ai_pipeline(
         result = _new_assistant_workflow().run(
             query,
             request_id=request_id,
-            session_state=SessionState(session_id=session_key) if sequence_context is not None else _assistant_locked_state,
+            session_state=_assistant_locked_state,
             emit_status=emit_status,
             cancel_event=cancel_event,
-            **({"sequence_context": sequence_context} if sequence_context is not None else {}),
         )
         _log_delivery(result, request_id)
-        if sequence_context is None:
-            yield {
-                "type": "status",
-                "status": "saving_session",
-                "detail": "Persisting assistant session state.",
-            }
-            SESSION_STORE.save(session_key, result.session_state)
+        yield {
+            "type": "status",
+            "status": "saving_session",
+            "detail": "Persisting assistant session state.",
+        }
+        SESSION_STORE.save(session_key, result.session_state)
         yield {
             "type": "status",
             "status": "assembling_response",
@@ -330,7 +324,7 @@ def run_ai_pipeline(
     except AssistantWorkflowError as exc:
         log.exception("[ai_service] v16 evidence workflow failed")
         _log_failure(request_id, exc.failure.code, query)
-        if exc.checkpoint_state is not None and sequence_context is None:
+        if exc.checkpoint_state is not None:
             SESSION_STORE.save(session_key, exc.checkpoint_state)
         yield {
             "type": "result",

@@ -1,0 +1,8 @@
+{
+  "answer": "```sql\n-- 先在 5 张表中查找与甘蓝夜蛾 (Mamestra brassicae) 匹配的已存害虫名称\nSELECT 'sigs' AS src, \"Target Pest\" AS pest, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%brassicae%' GROUP BY 1,2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%brassicae%' GROUP BY 1,2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%brassicae%' GROUP BY 1,2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%brassicae%' GROUP BY 1,2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%brassicae%' GROUP BY 1,2;\n```",
+  "sql_trace": [],
+  "final_sql": null,
+  "final_rows": null,
+  "number": 2,
+  "wall_s": 3.3
+}

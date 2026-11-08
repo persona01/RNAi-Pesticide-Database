@@ -7,7 +7,7 @@ from services.ai_reader_pipeline.cpr import migrate_to_cpr_v2
 from services.ai_reader_pipeline.contract import SUPPORTED_CATEGORIES, _gene_parts, _sequence_identity
 from .entities import CanonicalResolver, canonical_sequence
 from .fields import logical_record, metadata
-from .schema import GraphBuilder, stable_id
+from .schema import GraphBuilder, stable_id, variant_node_id
 
 
 def _index(items, field):
@@ -105,7 +105,7 @@ def compile_reader_graph(result, *, submission_id, document_sha256=None, resolve
         category = variant.get("category", "uncertain")
         if category not in SUPPORTED_CATEGORIES:
             raise ValueError("Unsupported Reader category")
-        local = f"variant:{submission_id}:{variant_id}"
+        local = variant_node_id(submission_id, variant_id)
         values = logical_record(category, variant.get("record") or {})
         entry = entries[entry_id]
         if _gene_parts(entry.get("target_genes"))[0] != _gene_parts(values.get("target_gene"))[0]:
@@ -177,7 +177,7 @@ def compile_reader_graph(result, *, submission_id, document_sha256=None, resolve
         record_value = logical_record(variants[variant_id]["category"], variants[variant_id].get("record") or {}).get(field)
         if record_value != measurement.get("value"):
             raise ValueError("Measurement and curated record value disagree")
-        local = f"variant:{submission_id}:{variant_id}"
+        local = variant_node_id(submission_id, variant_id)
         source_ids = sorted(set(measurement.get("source_ids") or source_by_field.get((variant_id, field), [])))
         for source_id in source_ids:
             source = builder.sources.get(source_id)

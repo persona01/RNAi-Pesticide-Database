@@ -15,11 +15,12 @@
       </template>
     </tbody></table></div>
     <h4>Improvements to prioritize for testing</h4>
+    <p class="record-scope" v-if="selectedLabel">Shown for <strong>{{ selectedLabel }}</strong>. Switch records in the graph or the selector below it.</p>
     <p v-if="busy" role="status">Selecting suggestions based on database records. Calculated comparisons remain available.</p>
     <p v-if="error" class="error" role="alert">{{ error }} <button type="button" @click="emit('retry')">Retry suggestion analysis</button></p>
-    <p v-if="!analysis.suggestions.length && !busy">There is insufficient evidence for specific improvement suggestions.</p>
-    <div v-else class="table-scroll"><table><thead><tr><th>Suggestion</th><th>Database evidence</th><th>How to test</th></tr></thead><tbody>
-      <tr v-for="item in analysis.suggestions" :key="item.id"><td>{{ item.suggestion }}</td><td><button type="button" @click="showEvidence(item.comparison_id)">{{ item.basis }}</button></td><td>{{ item.validation }}<p v-if="item.limitations.length" class="note">{{ item.limitations.join('；') }}</p></td></tr>
+    <p v-if="!visibleSuggestions.length && !busy && !error" class="note">{{ emptyReason }}</p>
+    <div v-else-if="visibleSuggestions.length" class="table-scroll"><table><thead><tr><th>Suggestion</th><th>Database evidence</th><th>How to test</th></tr></thead><tbody>
+      <tr v-for="item in visibleSuggestions" :key="item.id"><td>{{ item.suggestion }}<p class="note">{{ matchNote(item) }}</p></td><td><button type="button" @click="showEvidence(item.comparison_id)">{{ item.basis }}</button></td><td>{{ item.validation }}<p v-if="item.limitations.length" class="note">{{ item.limitations.join('；') }}</p></td></tr>
     </tbody></table></div>
     <details><summary>Comparison details and scope ({{ analysis.comparisons.length }} comparisons)</summary>
       <ul><li v-for="limit in analysis.limits" :key="limit">{{ limit }}</li></ul>
@@ -32,11 +33,37 @@
 </template>
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
-const props = defineProps({ analysis: { type: Object, required: true }, busy: Boolean, error: { type: String, default: '' } })
+const props = defineProps({ analysis: { type: Object, required: true }, selectedSourceId: { type: String, default: '' },
+  busy: Boolean, error: { type: String, default: '' } })
 const emit = defineEmits(['select-node', 'retry'])
 const evidenceId = ref('')
 const showAllPositions = ref(false)
 const visiblePositions = computed(() => showAllPositions.value ? props.analysis.positions : props.analysis.positions.slice(0, 3))
+const scopedSourceId = computed(() => props.selectedSourceId || (props.analysis.per_source?.[0]?.source_id ?? ''))
+const scopedSource = computed(() => (props.analysis.per_source || []).find((item) => item.source_id === scopedSourceId.value) || null)
+const selectedLabel = computed(() => scopedSource.value?.source_label || '')
+const visibleSuggestions = computed(() => (props.analysis.suggestions || [])
+  .filter((item) => !scopedSourceId.value || item.source_id === scopedSourceId.value))
+const emptyReason = computed(() => {
+  const source = scopedSource.value
+  if (!source) return 'No extracted record is selected.'
+  const matches = source.matches || {}
+  if (!matches.strong && !matches.medium) {
+    return matches.weak
+      ? 'Only weak matches are available for this record (delivery method or sequence only), so no improvement is suggested.'
+      : 'No public record matches this record yet.'
+  }
+  if (!source.endpoints.length) {
+    return 'No single-endpoint percentage was extracted from this record, so its effect cannot be compared with public records.'
+  }
+  return `Matching public records exist (${source.endpoints.join(', ')}), but none reports the same endpoint with comparable conditions yet.`
+})
+function matchNote(item) {
+  if (item.match_strength !== 'strong') {
+    return `Matched on ${(item.matched_categories || []).join(', ') || 'a shared field'} only; treat this as a lead, not a comparison.`
+  }
+  return `Matched on ${(item.matched_categories || []).join(', ')}.`
+}
 const page = ref(0)
 const pageCount = computed(() => Math.max(1, Math.ceil(props.analysis.comparisons.length / 20)))
 const visibleComparisons = computed(() => props.analysis.comparisons.slice(page.value * 20, page.value * 20 + 20))
@@ -54,11 +81,11 @@ async function showEvidence(id) {
 }
 </script>
 <style scoped>
-.efficacy-analysis { min-width: 0; padding: 24px; border: 1px solid #dde7df; border-radius: 16px; background: #fff; color: #30483c; font-size: 13px; line-height: 1.75; }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; } h3 { margin: 0; font-size: 19px; } header span, .intro, .note { color: #6c7f72; font-size: 12px; } h4 { font-size: 14px; margin: 24px 0 10px; }
-.table-scroll { overflow: auto; } table { width: 100%; border-collapse: collapse; min-width: 520px; } th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #e8eee8; padding: 12px; overflow-wrap: anywhere; } th { background: #f6f9f4; font-weight: 600; } td { min-width: 110px; } button { text-align: left; font: inherit; cursor: pointer; border: 0; padding: 0; background: transparent; color: #39765c; text-decoration: underline; text-underline-offset: 3px; } button:focus-visible, summary:focus-visible { outline: 3px solid #829fc5; }
+.efficacy-analysis { min-width: 0; color: var(--ui-text); font-size: 15px; line-height: 1.95; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; } h3 { margin: 0; font-size: 16px; line-height: 1.5; } header span, .intro, .note, .record-scope { color: #6c7f72; font-size: 13px; } h4 { font-size: 16px; line-height: 1.5; margin: 24px 0 10px; }
+.table-scroll { overflow: auto; } table { font-size: 14px; line-height: 1.8; width: 100%; border-collapse: collapse; min-width: 520px; } th, td { text-align: left; vertical-align: top; border: 1px solid var(--ui-border); padding: 12px; overflow-wrap: anywhere; } th { background: #f3f7f3; font-weight: 600; } td { min-width: 110px; } button { text-align: left; font: inherit; cursor: pointer; border: 0; padding: 0; background: transparent; color: var(--ui-primary-dark); text-decoration: underline; text-underline-offset: 3px; } button:focus-visible, summary:focus-visible { outline: 3px solid #829fc5; }
 details { margin-top: 16px; } summary { cursor: pointer; } .active { background: #eff7ee; } .error { color: #a54838; } dl { min-width: 200px; } dt { font-weight: 600; } dd { margin: 0 0 6px; }
 .pagination { display: flex; gap: 16px; align-items: center; margin: 14px 0; } button:disabled { color: #9ba69e; cursor: default; }
-@media (max-width: 720px) { .efficacy-analysis { padding: 16px; } }
+
 </style>
 

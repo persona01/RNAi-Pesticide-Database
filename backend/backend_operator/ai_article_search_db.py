@@ -81,6 +81,15 @@ def ensure_ai_article_search_db() -> None:
             ADD COLUMN IF NOT EXISTS prompt_version TEXT
             """
         )
+        # The claim/worker lease. Several Reader workers may run at once, so
+        # "is this row still being worked on" cannot be inferred from status
+        # alone: a live worker refreshes this column while it extracts.
+        conn.execute(
+            """
+            ALTER TABLE downstream_reference_submissions
+            ADD COLUMN IF NOT EXISTS heartbeat_at TIMESTAMPTZ
+            """
+        )
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS downstream_reference_entries (
@@ -455,6 +464,7 @@ def claim_next_submission() -> dict[str, Any] | None:
                 attempt_count = %s,
                 started_at = COALESCE(started_at, NOW()),
                 next_retry_at = NULL,
+                heartbeat_at = NOW(),
                 updated_at = NOW()
             WHERE id = %s
             RETURNING *
@@ -466,6 +476,51 @@ def claim_next_submission() -> dict[str, Any] | None:
     except Exception:
         conn.rollback()
         raise
+    finally:
+        conn.close()
+
+
+def touch_submission_heartbeat(submission_id: int) -> None:
+    """Lease renewal for one running extraction; called by the worker."""
+    conn = get_ai_article_search_db()
+    try:
+        conn.execute(
+            "UPDATE downstream_reference_submissions SET heartbeat_at = NOW() WHERE id = %s",
+            (submission_id,),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def recover_stale_submissions(stale_seconds: int = 90) -> int:
+    """Fail rows whose worker stopped renewing the lease.
+
+    Safe to call from any number of workers: a live extraction refreshes
+    ``heartbeat_at`` every few seconds, so only an abandoned row is touched.
+    """
+    conn = get_ai_article_search_db()
+    try:
+        rows = conn.execute(
+            """
+            UPDATE downstream_reference_submissions SET
+                status = CASE WHEN stage = 'cancelling' THEN 'cancelled' ELSE 'failed' END,
+                stage = CASE WHEN stage = 'cancelling' THEN 'cancelled' ELSE 'interrupted' END,
+                error_code = CASE WHEN stage = 'cancelling' THEN 'cancelled' ELSE 'worker_interrupted' END,
+                error_message = 'Reading was interrupted. Completed sections were retained; resume manually.',
+                warning_message = NULL,
+                finished_at = NOW(),
+                updated_at = NOW(),
+                next_retry_at = NULL
+            WHERE status IN ('processing', 'retrying')
+              AND COALESCE(heartbeat_at, updated_at, started_at, created_at)
+                  < NOW() - (%s * INTERVAL '1 second')
+            RETURNING id
+            """,
+            (max(1, int(stale_seconds)),),
+        ).fetchall()
+        conn.commit()
+        return len(rows or [])
     finally:
         conn.close()
 

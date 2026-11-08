@@ -24,6 +24,11 @@ def stable_id(prefix, payload):
     return prefix + ":" + hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
+def variant_node_id(submission_id, evidence_variant_id):
+    """The one graph identity of a Reader evidence variant."""
+    return f"variant:{submission_id}:{evidence_variant_id}"
+
+
 def build_identity(scope_key, pipeline_version, policy_version):
     return stable_id("build", dict(scope_key=scope_key, pipeline_version=pipeline_version,
                                    policy_version=policy_version, graph_schema_version=GRAPH_SCHEMA_VERSION))

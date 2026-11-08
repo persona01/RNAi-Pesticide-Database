@@ -1,11 +1,14 @@
 <template>
-  <q-page class="q-pa-lg bg-grey-1">
-    <div class="max-width-1200 q-mx-auto">
-      <div class="row items-start justify-between q-mb-lg q-col-gutter-md">
-        <div class="col">
-          <h1 class="text-h4 q-my-none text-weight-bold text-primary">AI Reader</h1>
-        </div>
-      </div>
+  <q-page class="ai-reader-page">
+    <div class="ui-page">
+      <header class="ui-page-header">
+        <div class="ui-eyebrow">Tools</div>
+        <h1 class="ui-title">AI Reader</h1>
+        <p class="ui-lead">
+          Upload a research paper and let AI Reader turn it into structured RNA pesticide
+          records you can review before saving.
+        </p>
+      </header>
 
       <div class="row q-col-gutter-lg">
         <div class="col-12">
@@ -33,17 +36,13 @@
                 </q-banner>
               </div>
 
-              <div v-if="isExtracting && !extractionResult" class="flex flex-center flex-col q-pa-xl">
-                <q-spinner-dots color="primary" size="3em" />
-                <div class="q-mt-md text-grey">
-                  {{ statusMessage || activeLoadingMessage }}
-                </div>
-              </div>
+              <StatePanel
+                v-if="isExtracting && !extractionResult"
+                variant="loading"
+                :message="statusMessage || activeLoadingMessage"
+              />
 
-              <div v-if="errorMsg" class="q-pa-md q-mb-md bg-red-1 text-red-8 rounded-borders">
-                <q-icon name="error" size="sm" class="q-mr-sm" />
-                {{ errorMsg }}
-              </div>
+              <StatePanel v-if="errorMsg" variant="error" :message="errorMsg" />
 
               <AIArticleSearchResultTable
                 v-if="extractionResult"
@@ -55,18 +54,17 @@
                   unelevated
                   color="primary"
                   :icon="showPreview ? 'visibility_off' : 'visibility'"
-                  :label="showPreview ? 'Hide PDF Preview' : 'Open PDF Preview'"
+                  :label="showPreview ? 'Hide PDF preview' : 'Open PDF preview'"
                   @click="togglePreview"
                 />
               </div>
 
-              <div
+              <StatePanel
                 v-if="!isExtracting && !extractionResult && !errorMsg"
-                class="flex flex-center q-pa-xl text-grey text-center"
-              >
-                <q-icon name="article" size="4em" color="grey-4" class="q-mb-sm block" />
-                {{ emptyStateMessage }}
-              </div>
+                variant="empty"
+                title="No paper analysed yet"
+                :message="emptyStateMessage"
+              />
             </q-card-section>
           </q-card>
         </div>
@@ -95,6 +93,7 @@ import {
 } from 'src/utils/aiArticleSearchSession'
 import AIArticleSearchUploader from 'src/components/AIArticleSearch/AIArticleSearchUploader.vue'
 import AIArticleSearchResultTable from 'src/components/AIArticleSearch/AIArticleSearchResultTable.vue'
+import StatePanel from 'src/components/ui/StatePanel.vue'
 
 const AsyncPdfViewer = timedAsyncComponent('PdfViewer', () => import('src/components/PdfViewer/PdfViewer.vue'), {
   route: '/AI_article_search',
@@ -322,14 +321,14 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.max-width-1200 {
-  max-width: 1200px;
+.ai-reader-page {
+  min-height: calc(100vh - 50px);
 }
 
 .upload-card,
 .result-card,
 .preview-card {
-  border-radius: 12px;
-  background-color: white;
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
 }
 </style>

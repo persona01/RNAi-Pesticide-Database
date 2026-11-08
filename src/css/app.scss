@@ -1,5 +1,181 @@
 // app global css in SCSS form
+// --------------------------------------------------
+// 全站视觉变量。页面不再各自写颜色、圆角、阴影和字号，
+// 一律引用这里的值；改一处即可全站生效。
+
+:root {
+  // 页面与表面
+  --ui-bg: #f7faf6;
+  --ui-surface: #ffffff;
+  --ui-border: #e5e7eb;
+  --ui-border-strong: #d9e7da;
+
+  // 图表坐标轴与网格线
+  --ui-chart-axis: #9aa5a0;
+  --ui-chart-grid: #e8eeeb;
+
+  // 文字
+  --ui-text: #111827;
+  --ui-text-muted: #4b5563;
+  --ui-text-soft: #6b7280;
+
+  // 品牌绿：主色、深色、浅底、描边
+  --ui-primary: #2e7d32;
+  --ui-primary-dark: #1b5e20;
+  --ui-primary-tint: #e8f5e9;
+  --ui-primary-line: #cfe3d0;
+
+  // 形状
+  --ui-radius-sm: 6px;
+  --ui-radius: 8px;
+  --ui-radius-lg: 12px;
+  --ui-shadow: 0 14px 34px rgba(17, 24, 39, 0.06);
+  --ui-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+
+  // 节奏
+  --ui-gutter: 32px;
+  --ui-max: 1240px;
+
+  // 字体：正文一套，序列/ID 一套
+  --ui-font: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --ui-font-mono: 'Cascadia Mono', Consolas, 'Courier New', monospace;
+}
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+  background: var(--ui-bg);
+}
+
+// Quasar 默认把按钮文字转成大写，这是“像后台系统”的主要来源之一
+.q-btn,
+.q-tab {
+  text-transform: none;
+}
+
+// --------------------------------------------------
+// 页面骨架：所有页面共用同一套标题写法
+
+.ui-page {
+  max-width: var(--ui-max);
+  margin: 0 auto;
+  padding: 40px var(--ui-gutter) 56px;
+}
+
+.ui-page-header {
+  margin-bottom: 28px;
+}
+
+.ui-eyebrow {
+  color: var(--ui-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ui-title {
+  margin: 8px 0 0;
+  color: var(--ui-text);
+  font-size: clamp(1.7rem, 2.4vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+.ui-lead {
+  max-width: 760px;
+  margin: 12px 0 0;
+  color: var(--ui-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+// 内容页（关于、帮助）首屏用的展示级标题
+.ui-display {
+  margin: 10px 0 0;
+  color: var(--ui-text);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+// --------------------------------------------------
+// 卡片与分节
+
+.ui-card {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.ui-card-pad {
+  padding: 24px;
+}
+
+.ui-section {
+  margin-top: 28px;
+}
+
+.ui-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  color: var(--ui-primary-dark);
+}
+
+.ui-section-heading h2 {
+  margin: 4px 0 0;
+  color: var(--ui-text);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+// --------------------------------------------------
+// 表格：文本左对齐，数值右对齐并等宽
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  color: var(--ui-text);
+}
+
+.ui-table th,
+.ui-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.ui-table thead th {
+  background: #f3f7f3;
+  color: var(--ui-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ui-table tbody tr:hover {
+  background: #f8fbf8;
+}
+
+.ui-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-table .is-action {
+  text-align: right;
+}
+
+.ui-mono {
+  font-family: var(--ui-font-mono);
+  font-variant-numeric: tabular-nums;
 }

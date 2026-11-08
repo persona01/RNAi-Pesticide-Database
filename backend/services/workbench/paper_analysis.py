@@ -61,7 +61,8 @@ class MethodReview(PaperModel):
 class PaperAnalysisDraft(PaperModel):
     summary: str = Field(min_length=1, max_length=1400)
     methods: tuple[MethodReview, ...] = Field(min_length=4, max_length=4)
-    assessment: str = Field(min_length=1, max_length=400)
+    conclusion: str = Field(min_length=1, max_length=400)
+    gaps: str = Field(min_length=1, max_length=500)
 
     @model_validator(mode='after')
     def ordered_methods(self):

@@ -96,6 +96,41 @@ export async function fetchHomeStats() {
     return res.data
 }
 
+// The landing page draws three aggregates. One request fills all of them, the
+// result is reused for a minute, and concurrent callers share the in-flight
+// request so a remount cannot fire the same query twice.
+const HOMEPAGE_STATS_TTL_MS = 60 * 1000
+let homepageStatsCache = { at: 0, promise: null }
+
+export function fetchHomepageStats({ force = false } = {}) {
+    const now = Date.now()
+    if (!force && homepageStatsCache.promise && now - homepageStatsCache.at < HOMEPAGE_STATS_TTL_MS) {
+        return homepageStatsCache.promise
+    }
+    const promise = api.get('/stats/homepage')
+        .then((res) => res.data)
+        .catch(async (error) => {
+            // A rolling deploy can serve a new shell against an older backend.
+            // Fall back to the three endpoints that version does have.
+            if (error?.response?.status !== 404) throw error
+            const [home, pests, genes] = await Promise.all([
+                api.get('/stats/home'),
+                api.get('/stats/pests'),
+                api.get('/stats/genes'),
+            ])
+            return {
+                home: home.data,
+                pests: pests.data?.data || [],
+                genes: genes.data?.data || [],
+            }
+        })
+    homepageStatsCache = { at: now, promise }
+    promise.catch(() => {
+        if (homepageStatsCache.promise === promise) homepageStatsCache = { at: 0, promise: null }
+    })
+    return promise
+}
+
 
 export async function fetchRadialTreeStats() {
     const res = await api.get('/stats/radial-tree')

@@ -1,0 +1,51 @@
+{
+  "answer": "数据库中没有名为 “pink bollworm” 的存储值；对应物种为 **Pectinophora gossypiella**。\n\n共有 **2 条记录**，全部位于 `sigs` 表；`higs`、`migs`、`vigs`、`others` 中均为 0 条。\n\n（补充说明：模糊检索中出现的 *Aphis gossypii* 是棉蚜，不是棉红铃虫。）",
+  "sql_trace": [
+    "WITH c AS (\n  SELECT 'sigs' AS table_name, COUNT(*) AS n\n  FROM sigs\n  WHERE \"Target Pest\" ILIKE '%Pectinophora gossypiella%'\n  UNION ALL\n  SELECT 'higs', COUNT(*)\n  FROM higs\n  WHERE \"Target Pest\" ILIKE '%Pectinophora gossypiella%'\n  UNION ALL\n  SELECT 'migs', COUNT(*)\n  FROM migs\n  WHERE \"Target Pest\" ILIKE '%Pectinophora gossypiella%'\n  UNION ALL\n  SELECT 'vigs', COUNT(*)\n  FROM vigs\n  WHERE \"Target Pest\" ILIKE '%Pectinophora gossypiella%'\n  UNION ALL\n  SELECT 'others', COUNT(*)\n  FROM others\n  WHERE \"Target Pest\" ILIKE '%Pectinophora gossypiella%'\n)\nSELECT table_name, n, SUM(n) OVER () AS total\nFROM c\nORDER BY table_name",
+    "WITH t AS (\n  SELECT 'sigs' AS tbl, \"Target Pest\" AS pest FROM sigs\n  UNION ALL SELECT 'higs', \"Target Pest\" FROM higs\n  UNION ALL SELECT 'migs', \"Target Pest\" FROM migs\n  UNION ALL SELECT 'vigs', \"Target Pest\" FROM vigs\n  UNION ALL SELECT 'others', \"Target Pest\" FROM others\n)\nSELECT tbl, pest, COUNT(*) AS n\nFROM t\nWHERE pest ILIKE '%gossypi%' OR pest ILIKE '%pink bollworm%' OR pest ILIKE '%pectinophora%'\nGROUP BY tbl, pest\nORDER BY tbl, pest"
+  ],
+  "final_sql": "WITH t AS (\n  SELECT 'sigs' AS tbl, \"Target Pest\" AS pest FROM sigs\n  UNION ALL SELECT 'higs', \"Target Pest\" FROM higs\n  UNION ALL SELECT 'migs', \"Target Pest\" FROM migs\n  UNION ALL SELECT 'vigs', \"Target Pest\" FROM vigs\n  UNION ALL SELECT 'others', \"Target Pest\" FROM others\n)\nSELECT tbl, pest, COUNT(*) AS n\nFROM t\nWHERE pest ILIKE '%gossypi%' OR pest ILIKE '%pink bollworm%' OR pest ILIKE '%pectinophora%'\nGROUP BY tbl, pest\nORDER BY tbl, pest",
+  "final_rows": {
+    "sql": "WITH t AS (\n  SELECT 'sigs' AS tbl, \"Target Pest\" AS pest FROM sigs\n  UNION ALL SELECT 'higs', \"Target Pest\" FROM higs\n  UNION ALL SELECT 'migs', \"Target Pest\" FROM migs\n  UNION ALL SELECT 'vigs', \"Target Pest\" FROM vigs\n  UNION ALL SELECT 'others', \"Target Pest\" FROM others\n)\nSELECT tbl, pest, COUNT(*) AS n\nFROM t\nWHERE pest ILIKE '%gossypi%' OR pest ILIKE '%pink bollworm%' OR pest ILIKE '%pectinophora%'\nGROUP BY tbl, pest\nORDER BY tbl, pest",
+    "columns": [
+      "tbl",
+      "pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "higs",
+        "Aphis gossypii",
+        5
+      ],
+      [
+        "migs",
+        "Aphis gossypii",
+        1
+      ],
+      [
+        "others",
+        "Aphis gossypii",
+        100
+      ],
+      [
+        "others",
+        "Aphis gossypii Glover",
+        1
+      ],
+      [
+        "sigs",
+        "Aphis gossypii",
+        23
+      ],
+      [
+        "sigs",
+        "Pectinophora gossypiella",
+        2
+      ]
+    ],
+    "row_count": 6
+  },
+  "number": 0,
+  "wall_s": 13.9
+}

@@ -32,7 +32,7 @@ const removePublicDataPlugin = {
 
 export default defineConfig((ctx) => {
   return {
-    boot: ['i18n', 'axios'],
+    boot: ['i18n'],
 
     css: ['app.scss'],
 
@@ -115,6 +115,18 @@ export default defineConfig((ctx) => {
       open: false,
       port: 8100,
       allowedHosts: ['vscode.lumoxuan.cn'],
+      // 这些目录不参与前端构建，但会被 chokidar 监听。编辑器在里面写临时文件时
+      // watch 会抛 EPERM 让 dev server 整个退出，所以排除掉。
+      watch: {
+        ignored: [
+          '**/docs/**',
+          '**/backend/**',
+          '**/tests/**',
+          '**/output/**',
+          '**/*.tmpdir',
+          '**/.*.tmp*',
+        ],
+      },
       proxy: {
         '/api': {
           target: 'http://127.0.0.1:5000',

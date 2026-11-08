@@ -1,0 +1,144 @@
+{
+  "answer_kind": null,
+  "answer": "",
+  "failed": {
+    "code": "V16_PLANNER_CONTRACT",
+    "message": "1 validation error for PlannerOutput\ntasks.0.requirements.answer_requirements.0.scope.0.value_from\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'evidence_id': 'anonymou...put': 'canonical_value'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+    "retryable": false,
+    "details": {
+      "pipeline": "evidence_assistant",
+      "failure": {
+        "stage": "planner",
+        "code": "V16_PLANNER_CONTRACT",
+        "message": "1 validation error for PlannerOutput\ntasks.0.requirements.answer_requirements.0.scope.0.value_from\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'evidence_id': 'anonymou...put': 'canonical_value'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+        "pipeline": "evidence_assistant",
+        "round": 0,
+        "compiled_tool_calls": [],
+        "gate_results": [],
+        "evidence_ids": [],
+        "known_evidence_ids": [],
+        "judge_accepted_ids": [],
+        "task_ids": [],
+        "round_trace": [],
+        "raw_output_sanitized": {
+          "tasks": [
+            {
+              "id": "T1",
+              "question": "Lesser Army Worm 在数据库里一共有多少条记录？",
+              "goal": "统计目标害虫为 Lesser Army Worm 的记录数",
+              "depends_on": [],
+              "requirements": {
+                "version": "4",
+                "answer_requirements": [
+                  {
+                    "kind": "count",
+                    "field_concepts": [
+                      "target_pest"
+                    ],
+                    "field_domains": [],
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "evidence_id": "anonymous:f0798ee0-6787-4677-a68a-d3e209e07b91:e1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ],
+                    "scope_groups": [],
+                    "source_sets": [
+                      "database_public"
+                    ],
+                    "source_clause": "Lesser Army Worm 在数据库里一共有多少条记录？"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_intents": [
+            {
+              "id": "T2",
+              "task_id": "T1",
+              "tool": "count_records",
+              "argument_intent": {
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value_from": {
+                      "evidence_id": "anonymous:f0798ee0-6787-4677-a68a-d3e209e07b91:e1",
+                      "output": "canonical_value"
+                    }
+                  }
+                ],
+                "table_group": "all_rnai_tables"
+              }
+            }
+          ]
+        },
+        "raw_output": {
+          "tasks": [
+            {
+              "id": "T1",
+              "question": "Lesser Army Worm 在数据库里一共有多少条记录？",
+              "goal": "统计目标害虫为 Lesser Army Worm 的记录数",
+              "depends_on": [],
+              "requirements": {
+                "version": "4",
+                "answer_requirements": [
+                  {
+                    "kind": "count",
+                    "field_concepts": [
+                      "target_pest"
+                    ],
+                    "field_domains": [],
+                    "scope": [
+                      {
+                        "field_concept": "target_pest",
+                        "operator": "eq",
+                        "value_from": {
+                          "evidence_id": "anonymous:f0798ee0-6787-4677-a68a-d3e209e07b91:e1",
+                          "output": "canonical_value"
+                        }
+                      }
+                    ],
+                    "scope_groups": [],
+                    "source_sets": [
+                      "database_public"
+                    ],
+                    "source_clause": "Lesser Army Worm 在数据库里一共有多少条记录？"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_intents": [
+            {
+              "id": "T2",
+              "task_id": "T1",
+              "tool": "count_records",
+              "argument_intent": {
+                "scope": [
+                  {
+                    "field_concept": "target_pest",
+                    "operator": "eq",
+                    "value_from": {
+                      "evidence_id": "anonymous:f0798ee0-6787-4677-a68a-d3e209e07b91:e1",
+                      "output": "canonical_value"
+                    }
+                  }
+                ],
+                "table_group": "all_rnai_tables"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "data_row_counts": [],
+  "number": null,
+  "wall_s": 4.9,
+  "raw": {}
+}

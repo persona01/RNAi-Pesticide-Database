@@ -1,0 +1,40 @@
+{
+  "answer": "小菜蛾（*Plutella xylostella*）在数据库中共有 **183 条记录**，分布如下：\n\n| 表 | 记录数 |\n|---|---|\n| sigs（喷洒型 dsRNA 等） | 38 |\n| higs（转基因植物表达） | 9 |\n| migs（微生物表达） | 14 |\n| vigs（病毒载体表达） | 1 |\n| others（其他） | 121 |\n| **合计** | **183** |\n\n说明：除精确匹配 `Target Pest = 'Plutella xylostella'` 外，我还用 `ILIKE '%plutella%'` 做了模糊核查，两次结果完全一致，说明库中该物种没有带命名人等拼写变体，183 条即为全部记录。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Plutella xylostella'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Plutella xylostella'",
+    "SELECT 'sigs' AS t, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%plutella%'"
+  ],
+  "final_sql": "SELECT 'sigs' AS t, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%plutella%'",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS t, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%plutella%'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%plutella%'",
+    "columns": [
+      "t",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        38
+      ],
+      [
+        "higs",
+        9
+      ],
+      [
+        "migs",
+        14
+      ],
+      [
+        "vigs",
+        1
+      ],
+      [
+        "others",
+        121
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 183,
+  "wall_s": 6.7
+}

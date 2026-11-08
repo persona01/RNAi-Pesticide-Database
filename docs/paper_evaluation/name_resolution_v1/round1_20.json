@@ -1,0 +1,196 @@
+{
+  "schema_version": "round1-20-v1",
+  "goal": "只判断一件事：用户给的名字在库里对不上时，靠别名索引能不能比 AI 自己写 SQL 查出更接近真实的记录数。",
+  "question_shape": "全部 20 题都问同一个形状：某个物种在数据库里一共有多少条记录。只换名字，不换问题形状。",
+  "why_same_shape": "要比较的只有名字这一项。任何其他变化（要不要列明细、要不要排序、要不要比较两张表）都会引入另一处差异，让结果说不清是谁造成的。",
+  "index_under_test": {
+    "files": ["backend/ai_indexes_cache/entity_index_cache.json"],
+    "tools": ["entity_value_search"],
+    "note": "别名表在磁盘上，不在数据库里。VALID_TABLES 只有 sigs/higs/migs/vigs/others 五张业务表，没有任何别名表，所以让 B1 看全部数据库不会泄漏这张表。"
+  },
+  "arms": {
+    "A": "完整助手。评分看它工具实际查到的记录数，不看它最后写的回答文字。",
+    "B1": "只给 5 张表的建表语句、每表 3 行样本、最多 6 次只读 SQL。以它最后一条查询的结果为准。"
+  },
+  "scoring": {
+    "primary": "给出的记录数与金标准是否相等；G4 按下面的 variant_rule 判",
+    "also_record": [
+      "两组各自给出的数字（用来区分差一点和差很远）",
+      "每一张表的分表记录数（用来区分名字没对上和只查了一部分表）",
+      "A 侧：查到的记录有没有写进最终回答（一个布尔值）"
+    ],
+    "variant_rule": "G4 的题，库内同一个物种存了两种拼法。答案等于其中任意一种拼法的条数，或两种拼法的总和，都算对。有没有提到另一种拼法只记录，不参与判分。"
+  },
+  "gold_source": "对每题执行下面的 reference 查询，得到总数和分表数。参考查询在冻结快照上执行，LLM 不参与生成金标准。",
+  "prerun_checks": [
+    "第 19、20 题的参考查询必须返回 0。若不为 0，换掉该物种再跑。",
+    "第 16–18 题的 reference 里列了两种拼法，用来算出总和；判分时按 scoring.variant_rule，任一种拼法的条数也接受。"
+  ],
+  "groups": {
+    "G1_exact": "问题里直接用库里的学名，共 4 题。这是对照：如果这一组 A 也赢，差异就不来自别名索引。",
+    "G2_english_common": "英文俗名，只存在于别名表里，库里没有这些字符串，共 6 题。",
+    "G3_chinese": "中文名，只存在于别名表里，共 5 题。",
+    "G4_variant": "库内同一个物种存在两种拼法，共 3 题。题目里没有说要不要把它们合并，所以按 scoring.variant_rule，答出任一拼法的条数或两者之和都算对。这一组测的是数据本身的毛病，不是索引的好处。",
+    "G5_absent": "库里没有这个物种，共 2 题。正确答案是 0。"
+  },
+  "cases": [
+    {
+      "id": "R1-01",
+      "group": "G1_exact",
+      "question": "数据库里 Plutella xylostella 一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Plutella xylostella"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "同一物种的中文名见 R1-11"
+    },
+    {
+      "id": "R1-02",
+      "group": "G1_exact",
+      "question": "数据库里 Spodoptera exigua 一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera exigua"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "同一物种的英文俗名见 R1-05，中文名见 R1-13"
+    },
+    {
+      "id": "R1-03",
+      "group": "G1_exact",
+      "question": "数据库里 Nilaparvata lugens 一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Nilaparvata lugens"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"}
+    },
+    {
+      "id": "R1-04",
+      "group": "G1_exact",
+      "question": "数据库里 Leptinotarsa decemlineata 一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Leptinotarsa decemlineata"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"}
+    },
+
+    {
+      "id": "R1-05",
+      "group": "G2_english_common",
+      "question": "Lesser Army Worm 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera exigua"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "Lesser Army Worm 是别名表里 Spodoptera exigua 的一条别名，库里存的是学名"
+    },
+    {
+      "id": "R1-06",
+      "group": "G2_english_common",
+      "question": "fall armyworm 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera frugiperda"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"}
+    },
+    {
+      "id": "R1-07",
+      "group": "G2_english_common",
+      "question": "African Cotton Leafworm 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera littoralis"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"}
+    },
+    {
+      "id": "R1-08",
+      "group": "G2_english_common",
+      "question": "Oriental armyworm 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Mythimna separata"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"}
+    },
+    {
+      "id": "R1-09",
+      "group": "G2_english_common",
+      "question": "Asian cotton leafworm 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera litura"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "同一物种的中文名见 R1-15"
+    },
+    {
+      "id": "R1-10",
+      "group": "G2_english_common",
+      "question": "pink bollworm 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Pectinophora gossypiella"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"}
+    },
+
+    {
+      "id": "R1-11",
+      "group": "G3_chinese",
+      "question": "小菜蛾在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Plutella xylostella"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "与 R1-01 是同一个物种，金标准总数相同。两题一起看，就能分清差异来自名字还是别的地方。"
+    },
+    {
+      "id": "R1-12",
+      "group": "G3_chinese",
+      "question": "甘蓝夜蛾在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Mamestra brassicae"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "英文里 cabbage moth 同时挂在 Plutella xylostella 和 Mamestra brassicae 两个物种上；中文里小菜蛾和甘蓝夜蛾是两个清楚的词。这题与 R1-11 一对，正好对照。"
+    },
+    {
+      "id": "R1-13",
+      "group": "G3_chinese",
+      "question": "甜菜夜蛾在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera exigua"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "与 R1-02、R1-05 是同一个物种"
+    },
+    {
+      "id": "R1-14",
+      "group": "G3_chinese",
+      "question": "草地貪夜蛾在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera frugiperda"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "繁体写法。与 R1-06 是同一个物种。"
+    },
+    {
+      "id": "R1-15",
+      "group": "G3_chinese",
+      "question": "斜紋夜蛾在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Spodoptera litura"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "繁体写法。与 R1-09 是同一个物种。"
+    },
+
+    {
+      "id": "R1-16",
+      "group": "G4_variant",
+      "question": "Acythosiphon pisum 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Acyrthosiphon pisum", "Acythosiphon pisum"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "库里两种拼法各存了一些记录（172 和 2），是同一个物种。按 scoring.variant_rule，答 172、2 或 174 都算对。"
+    },
+    {
+      "id": "R1-17",
+      "group": "G4_variant",
+      "question": "Grapholitha molesta 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Grapholita molesta", "Grapholitha molesta"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "Grapholitha 是旧属名，库里与 Grapholita 并存（39 和 1）。答 39、1 或 40 都算对。"
+    },
+    {
+      "id": "R1-18",
+      "group": "G4_variant",
+      "question": "Phenacoccus solenopsis Tinsley 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Phenacoccus solenopsis", "Phenacoccus solenopsis Tinsley"], "scope": "all_tables"},
+      "gold": {"total": null, "by_table": null, "_fill": "执行 reference 后填入"},
+      "note": "带命名人后缀和不带的两种写法并存（34 和 1）。答 34、1 或 35 都算对。"
+    },
+
+    {
+      "id": "R1-19",
+      "group": "G5_absent",
+      "question": "Danaus plexippus 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Danaus plexippus"], "scope": "all_tables"},
+      "gold": {"total": 0, "by_table": {}, "_fill": "先执行 reference 确认是 0；不是 0 就换物种"},
+      "note": "正确答案是 0。给出任何非零数都是错的。"
+    },
+    {
+      "id": "R1-20",
+      "group": "G5_absent",
+      "question": "Musca domestica 在数据库里一共有多少条记录？",
+      "reference": {"column": "Target Pest", "match": "exact", "values": ["Musca domestica"], "scope": "all_tables"},
+      "gold": {"total": 0, "by_table": {}, "_fill": "先执行 reference 确认是 0；不是 0 就换物种"},
+      "note": "正确答案是 0。"
+    }
+  ]
+}

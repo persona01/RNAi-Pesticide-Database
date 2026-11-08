@@ -1,0 +1,41 @@
+{
+  "answer": "甜菜夜蛾在数据库中的学名为 **Spodoptera exigua**，共 **178 条**记录。\n\n按表分布（精确匹配 `\"Target Pest\" = 'Spodoptera exigua'`）：\n\n| 表 | 记录数 |\n|---|---|\n| sigs（人工合成 dsRNA 喷洒/饲喂） | 15 |\n| higs（转基因植物表达） | 2 |\n| migs（微生物表达） | 18 |\n| vigs（病毒载体表达） | 1 |\n| others（其他方式） | 142 |\n| **合计** | **178** |\n\n说明两点：\n1. 统计用的是精确学名 `Spodoptera exigua`；它和用 `ILIKE '%Spodoptera exigua%'` 模糊匹配得到的合计（178）一致，但两个结果中的表间分布不同。精确匹配的结果已用两次独立查询交叉核对（15+2+18+1+142 = 178）。\n2. 数据库中没有以“甜菜夜蛾”中文名存储的值，因此需按学名才能查到；且库中另有同属的草地贪夜蛾（S. frugiperda）、斜纹夜蛾（S. litura）、海灰翅夜蛾（S. littoralis），它们**未**计入上述 178 条。",
+  "sql_trace": [
+    "SELECT 'sigs' AS t, \"Target Pest\" AS pest, count(*) FROM sigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY 1,2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY 1,2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY 1,2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY 1,2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY 1,2",
+    "SELECT sum(c) FROM (\n  SELECT count(*) c FROM sigs WHERE \"Target Pest\" ILIKE '%Spodoptera exigua%'\n  UNION ALL SELECT count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Spodoptera exigua%'\n  UNION ALL SELECT count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Spodoptera exigua%'\n  UNION ALL SELECT count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Spodoptera exigua%'\n  UNION ALL SELECT count(*) FROM others WHERE \"Target Pest\" ILIKE '%Spodoptera exigua%'\n) x",
+    "SELECT 'sigs' AS t, count(*) FROM sigs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Spodoptera exigua'"
+  ],
+  "final_sql": "SELECT 'sigs' AS t, count(*) FROM sigs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Spodoptera exigua'",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS t, count(*) FROM sigs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Spodoptera exigua'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Spodoptera exigua'",
+    "columns": [
+      "t",
+      "count"
+    ],
+    "rows": [
+      [
+        "sigs",
+        15
+      ],
+      [
+        "higs",
+        2
+      ],
+      [
+        "migs",
+        18
+      ],
+      [
+        "vigs",
+        1
+      ],
+      [
+        "others",
+        142
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 178,
+  "wall_s": 13.6
+}

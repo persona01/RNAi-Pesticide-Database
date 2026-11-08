@@ -1,0 +1,39 @@
+{
+  "answer": "数据库中各表里 \"Target Pest\" = 'Nilaparvata lugens' 的记录数如下：\n\n| 表 | 记录数 |\n|---|---|\n| sigs | 80 |\n| higs | 10 |\n| migs | 2 |\n| vigs | 0 |\n| others | 623 |\n\n**合计：715 条记录**（80 + 10 + 2 + 0 + 623）。\n\n其中绝大部分（623 条）来自 others 表，其次为 sigs 表（80 条）。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, COUNT(*) AS n FROM sigs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'higs', COUNT(*) FROM higs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'migs', COUNT(*) FROM migs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'vigs', COUNT(*) FROM vigs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'others', COUNT(*) FROM others WHERE \"Target Pest\" = 'Nilaparvata lugens'"
+  ],
+  "final_sql": "SELECT 'sigs' AS table_name, COUNT(*) AS n FROM sigs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'higs', COUNT(*) FROM higs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'migs', COUNT(*) FROM migs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'vigs', COUNT(*) FROM vigs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'others', COUNT(*) FROM others WHERE \"Target Pest\" = 'Nilaparvata lugens'",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS table_name, COUNT(*) AS n FROM sigs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'higs', COUNT(*) FROM higs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'migs', COUNT(*) FROM migs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'vigs', COUNT(*) FROM vigs WHERE \"Target Pest\" = 'Nilaparvata lugens'\nUNION ALL\nSELECT 'others', COUNT(*) FROM others WHERE \"Target Pest\" = 'Nilaparvata lugens'",
+    "columns": [
+      "table_name",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        80
+      ],
+      [
+        "higs",
+        10
+      ],
+      [
+        "migs",
+        2
+      ],
+      [
+        "vigs",
+        0
+      ],
+      [
+        "others",
+        623
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 80,
+  "wall_s": 4.7
+}

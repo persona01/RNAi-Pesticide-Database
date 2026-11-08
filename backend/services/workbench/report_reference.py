@@ -98,7 +98,8 @@ def resolve_report_reference(service, owner, workspace_id, report_id, *, finding
         reference['paper_analysis'] = {
             'summary': report.paper_analysis.summary,
             'methods': [item.model_dump(mode='json') for item in report.paper_analysis.methods],
-            'assessment': report.paper_analysis.assessment,
+            'conclusion': report.paper_analysis.conclusion,
+            'gaps': report.paper_analysis.gaps,
             'charts': [dict(title=chart.title, x_label=chart.x_label, y_label=chart.y_label,
                            treatment=chart.treatment, conditions=chart.conditions, caption=chart.caption,
                            points=[point.model_dump() for point in chart.points[:12]])

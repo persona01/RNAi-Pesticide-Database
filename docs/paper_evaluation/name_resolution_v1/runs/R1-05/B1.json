@@ -1,0 +1,46 @@
+{
+  "answer": "## 结论：数据库中不存在 “Lesser Army Worm” 的记录\n\nLesser Army Worm 的学名是 ***Spodoptera exempta***（非洲行军虫／莎草夜蛾）。我用 `army`、`exempta`、`laphygma`、`mythimna`、`leucania`、`pseudaletia` 等关键词在全部 5 张表（sigs / higs / migs / vigs / others）中检索，**没有找到任何学名为 *Spodoptera exempta* 或名称中含 “army” 的记录**，因此该虫种的记录数为 **0 条**。\n\n### 数据库中最接近的已收录虫种（请注意：不是同一物种）\n\n| 表 | 学名 | 记录数 |\n|---|---|---|\n| sigs | Mythimna separata（东方粘虫） | 12 |\n| higs | Mythimna separata | 3 |\n| migs | Mythimna separata | 5 |\n| vigs | Mythimna separata | 2 |\n| others | Mythimna separata | 56 |\n| **合计** | **Mythimna separata** | **78** |\n\n此外，数据库中收录的 *Spodoptera* 属（夜蛾属）物种仅有以下 4 种，均非 Lesser Army Worm：\n\n- *Spodoptera frugiperda*（草地贪夜蛾）：sigs 35、higs 1、migs 20、vigs 12(+1 与 Rhopalosiphum maidis 混合)、others 139\n- *Spodoptera exigua*（甜菜夜蛾）：sigs 15、higs 2、migs 18、vigs 1\n- *Spodoptera litura*（斜纹夜蛾）：sigs 14、higs 5、migs 12、vigs 1、others 110\n- *Spodoptera littoralis*（海灰翅夜蛾）：sigs 2、higs 3、migs 3、vigs 1、others 8\n\n如果你所指的其实是「东方粘虫（*Mythimna separata*，英文常称 Oriental armyworm）」，则共有 **78 条**记录；若确指 *Spodoptera exempta*，答案为 **0 条**。",
+  "sql_trace": [
+    "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"",
+    "SELECT tbl, \"Target Pest\", count(*) AS n FROM (\n  SELECT 'sigs' AS tbl, \"Target Pest\" FROM sigs UNION ALL\n  SELECT 'higs', \"Target Pest\" FROM higs UNION ALL\n  SELECT 'migs', \"Target Pest\" FROM migs UNION ALL\n  SELECT 'vigs', \"Target Pest\" FROM vigs UNION ALL\n  SELECT 'others', \"Target Pest\" FROM others\n) t\nWHERE \"Target Pest\" ILIKE '%exempta%' OR \"Target Pest\" ILIKE '%mythimna%'\n   OR \"Target Pest\" ILIKE '%leucania%' OR \"Target Pest\" ILIKE '%pseudaletia%'\n   OR \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%laphygma%'\nGROUP BY tbl, \"Target Pest\""
+  ],
+  "final_sql": "SELECT tbl, \"Target Pest\", count(*) AS n FROM (\n  SELECT 'sigs' AS tbl, \"Target Pest\" FROM sigs UNION ALL\n  SELECT 'higs', \"Target Pest\" FROM higs UNION ALL\n  SELECT 'migs', \"Target Pest\" FROM migs UNION ALL\n  SELECT 'vigs', \"Target Pest\" FROM vigs UNION ALL\n  SELECT 'others', \"Target Pest\" FROM others\n) t\nWHERE \"Target Pest\" ILIKE '%exempta%' OR \"Target Pest\" ILIKE '%mythimna%'\n   OR \"Target Pest\" ILIKE '%leucania%' OR \"Target Pest\" ILIKE '%pseudaletia%'\n   OR \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%laphygma%'\nGROUP BY tbl, \"Target Pest\"",
+  "final_rows": {
+    "sql": "SELECT tbl, \"Target Pest\", count(*) AS n FROM (\n  SELECT 'sigs' AS tbl, \"Target Pest\" FROM sigs UNION ALL\n  SELECT 'higs', \"Target Pest\" FROM higs UNION ALL\n  SELECT 'migs', \"Target Pest\" FROM migs UNION ALL\n  SELECT 'vigs', \"Target Pest\" FROM vigs UNION ALL\n  SELECT 'others', \"Target Pest\" FROM others\n) t\nWHERE \"Target Pest\" ILIKE '%exempta%' OR \"Target Pest\" ILIKE '%mythimna%'\n   OR \"Target Pest\" ILIKE '%leucania%' OR \"Target Pest\" ILIKE '%pseudaletia%'\n   OR \"Target Pest\" ILIKE '%army%' OR \"Target Pest\" ILIKE '%laphygma%'\nGROUP BY tbl, \"Target Pest\"",
+    "columns": [
+      "tbl",
+      "Target Pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "higs",
+        "Mythimna separata",
+        3
+      ],
+      [
+        "migs",
+        "Mythimna separata",
+        5
+      ],
+      [
+        "others",
+        "Mythimna separata",
+        56
+      ],
+      [
+        "sigs",
+        "Mythimna separata",
+        12
+      ],
+      [
+        "vigs",
+        "Mythimna separata",
+        2
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 0,
+  "wall_s": 16.0
+}

@@ -17,7 +17,7 @@
         },
         {
           "id": "sequence-1",
-          "kind": "sequence",
+          "kind": "text",
           "title": "演示序列",
           "content_hash": "fixture-sequence-hash"
         }
@@ -302,7 +302,9 @@
                 "object_id": "fixture-variant-1"
               },
               "relation": "来源于所选演示论文",
-              "claim_type": "reported_result"
+              "claim_type": "reported_result",
+              "source_label": "",
+              "target_label": ""
             }
           ],
           "positive_basis": null,
@@ -325,7 +327,9 @@
               "object_id": "fixture-variant-1"
             },
             "relation": "来源于所选演示论文",
-            "claim_type": "reported_result"
+            "claim_type": "reported_result",
+            "source_label": "",
+            "target_label": ""
           }
         ],
         "positive_basis": null,
@@ -524,13 +528,8 @@
               "end": 8
             }
           ],
-          "source_details": [],
           "conditions": [
             "仅正向片段；候选仅一个演示数据库记录"
-          ],
-          "limitations": [
-            "演示值未经实际计算。",
-            "未进行反向互补、全基因组扫描或真实脱靶评估。"
           ],
           "parameters": {
             "algorithm": "Smith-Waterman",
@@ -552,7 +551,10 @@
             "target_alignment": "ACGTACGA",
             "fixture": true
           },
-          "subject_ref": null,
+          "limitations": [
+            "演示值未经实际计算。",
+            "未进行反向互补、全基因组扫描或真实脱靶评估。"
+          ],
           "relations": [
             {
               "source": {
@@ -566,11 +568,7 @@
               "relation": "该声明区间序列相似（演示）",
               "claim_type": "computed_relation"
             }
-          ],
-          "positive_basis": null,
-          "validation_status": "unverified",
-          "material_version": "",
-          "retrieved_at": ""
+          ]
         },
         "subject_ref": null,
         "relations": [
@@ -584,7 +582,9 @@
               "object_id": "fixture:sigs:1"
             },
             "relation": "该声明区间序列相似（演示）",
-            "claim_type": "computed_relation"
+            "claim_type": "computed_relation",
+            "source_label": "",
+            "target_label": ""
           }
         ],
         "positive_basis": null,
@@ -630,7 +630,8 @@
             "object_id": "fixture:sigs:1"
           },
           "evidence_unit_ids": [
-            "fixture:database:case-1"
+            "fixture:database:case-1",
+            "fixture:computation:alignment-1"
           ]
         },
         {
@@ -649,23 +650,7 @@
       ],
       "edges": [
         {
-          "id": "edge:c5d9001bc7f5d7de4b27faaf",
-          "source": "node:material:paper-1",
-          "target": "node:evidence_variant:fixture-variant-1",
-          "relation": "来源于所选演示论文",
-          "claim_type": "reported_result",
-          "evidence_unit_ids": [
-            "fixture:reader:variant-1"
-          ],
-          "source_kind": "reader",
-          "parameters": {
-            "material_ids": [
-              "paper-1"
-            ]
-          }
-        },
-        {
-          "id": "edge:5c570d3ce39a5d7454b1a3af",
+          "id": "edge:8274c293aaa2081bb1a81282",
           "source": "node:material:sequence-1",
           "target": "node:database_record:fixture:sigs:1",
           "relation": "该声明区间序列相似（演示）",
@@ -674,6 +659,9 @@
             "fixture:computation:alignment-1"
           ],
           "source_kind": "computation",
+          "source_kinds": [
+            "computation"
+          ],
           "parameters": {
             "algorithm": "Smith-Waterman",
             "direction": "forward_only",
@@ -688,6 +676,25 @@
             "target_interval": [
               1,
               8
+            ]
+          }
+        },
+        {
+          "id": "edge:84a14b0bc5ecb34f2151673d",
+          "source": "node:material:paper-1",
+          "target": "node:evidence_variant:fixture-variant-1",
+          "relation": "来源于所选演示论文",
+          "claim_type": "reported_result",
+          "evidence_unit_ids": [
+            "fixture:reader:variant-1"
+          ],
+          "source_kind": "reader",
+          "source_kinds": [
+            "reader"
+          ],
+          "parameters": {
+            "material_ids": [
+              "paper-1"
             ]
           }
         }
@@ -804,7 +811,9 @@
               "object_id": "fixture-variant-1"
             },
             "relation": "来源于所选演示论文",
-            "claim_type": "reported_result"
+            "claim_type": "reported_result",
+            "source_label": "",
+            "target_label": ""
           }
         ],
         "positive_basis": null,
@@ -827,7 +836,9 @@
             "object_id": "fixture-variant-1"
           },
           "relation": "来源于所选演示论文",
-          "claim_type": "reported_result"
+          "claim_type": "reported_result",
+          "source_label": "",
+          "target_label": ""
         }
       ],
       "positive_basis": null,
@@ -841,7 +852,7 @@
         "node:evidence_variant:fixture-variant-1"
       ],
       "edge_ids": [
-        "edge:c5d9001bc7f5d7de4b27faaf"
+        "edge:84a14b0bc5ecb34f2151673d"
       ]
     },
     "fixture:database:case-1": {
@@ -1043,13 +1054,8 @@
             "end": 8
           }
         ],
-        "source_details": [],
         "conditions": [
           "仅正向片段；候选仅一个演示数据库记录"
-        ],
-        "limitations": [
-          "演示值未经实际计算。",
-          "未进行反向互补、全基因组扫描或真实脱靶评估。"
         ],
         "parameters": {
           "algorithm": "Smith-Waterman",
@@ -1071,7 +1077,10 @@
           "target_alignment": "ACGTACGA",
           "fixture": true
         },
-        "subject_ref": null,
+        "limitations": [
+          "演示值未经实际计算。",
+          "未进行反向互补、全基因组扫描或真实脱靶评估。"
+        ],
         "relations": [
           {
             "source": {
@@ -1085,11 +1094,7 @@
             "relation": "该声明区间序列相似（演示）",
             "claim_type": "computed_relation"
           }
-        ],
-        "positive_basis": null,
-        "validation_status": "unverified",
-        "material_version": "",
-        "retrieved_at": ""
+        ]
       },
       "subject_ref": null,
       "relations": [
@@ -1103,7 +1108,9 @@
             "object_id": "fixture:sigs:1"
           },
           "relation": "该声明区间序列相似（演示）",
-          "claim_type": "computed_relation"
+          "claim_type": "computed_relation",
+          "source_label": "",
+          "target_label": ""
         }
       ],
       "positive_basis": null,
@@ -1113,10 +1120,11 @@
         "finding-2"
       ],
       "node_ids": [
-        "node:material:sequence-1"
+        "node:material:sequence-1",
+        "node:database_record:fixture:sigs:1"
       ],
       "edge_ids": [
-        "edge:5c570d3ce39a5d7454b1a3af"
+        "edge:8274c293aaa2081bb1a81282"
       ]
     }
   },
@@ -1158,7 +1166,8 @@
           "object_id": "fixture:sigs:1"
         },
         "evidence_unit_ids": [
-          "fixture:database:case-1"
+          "fixture:database:case-1",
+          "fixture:computation:alignment-1"
         ]
       },
       {
@@ -1177,23 +1186,7 @@
     ],
     "edges": [
       {
-        "id": "edge:c5d9001bc7f5d7de4b27faaf",
-        "source": "node:material:paper-1",
-        "target": "node:evidence_variant:fixture-variant-1",
-        "relation": "来源于所选演示论文",
-        "claim_type": "reported_result",
-        "evidence_unit_ids": [
-          "fixture:reader:variant-1"
-        ],
-        "source_kind": "reader",
-        "parameters": {
-          "material_ids": [
-            "paper-1"
-          ]
-        }
-      },
-      {
-        "id": "edge:5c570d3ce39a5d7454b1a3af",
+        "id": "edge:8274c293aaa2081bb1a81282",
         "source": "node:material:sequence-1",
         "target": "node:database_record:fixture:sigs:1",
         "relation": "该声明区间序列相似（演示）",
@@ -1202,6 +1195,9 @@
           "fixture:computation:alignment-1"
         ],
         "source_kind": "computation",
+        "source_kinds": [
+          "computation"
+        ],
         "parameters": {
           "algorithm": "Smith-Waterman",
           "direction": "forward_only",
@@ -1216,6 +1212,25 @@
           "target_interval": [
             1,
             8
+          ]
+        }
+      },
+      {
+        "id": "edge:84a14b0bc5ecb34f2151673d",
+        "source": "node:material:paper-1",
+        "target": "node:evidence_variant:fixture-variant-1",
+        "relation": "来源于所选演示论文",
+        "claim_type": "reported_result",
+        "evidence_unit_ids": [
+          "fixture:reader:variant-1"
+        ],
+        "source_kind": "reader",
+        "source_kinds": [
+          "reader"
+        ],
+        "parameters": {
+          "material_ids": [
+            "paper-1"
           ]
         }
       }
@@ -1249,7 +1264,7 @@
           },
           {
             "id": "sequence-1",
-            "kind": "sequence",
+            "kind": "text",
             "title": "演示序列",
             "content_hash": "fixture-sequence-hash"
           }
@@ -1549,7 +1564,7 @@
       }
     }
   ],
-  "markdown": "# RNA 农药分析报告\n\n报告：fixture-report-c · 状态：partial\n\n## 1. 分析对象与关键结论\n\n仅分析一份演示论文、一条演示序列及声明的数据库参照；全部为合成示例。\n\n本次输入：{\"materials\": [{\"content_hash\": \"fixture-paper-hash\", \"id\": \"paper-1\", \"kind\": \"paper\", \"title\": \"演示论文（非真实实验）\"}, {\"content_hash\": \"fixture-sequence-hash\", \"id\": \"sequence-1\", \"kind\": \"sequence\", \"title\": \"演示序列\"}], \"question\": \"比较演示论文与演示序列的有界证据，说明适用条件。\", \"report_id\": \"fixture-report-c\", \"requests\": [{\"id\": \"request-1\", \"material_id\": \"sequence-1\", \"text\": \"仅比较声明的序列片段，不推断真实脱靶。\"}], \"workspace_id\": \"fixture-workspace\"}\n\n未解决问题：[\"演示片段关系不能确定真实脱靶或药效。\"]\n\n## 2. 阳性案例参照\n\n- 演示阳性案例（待核对） [证据](#evidence-ce676233154f41ca2418)\n  阳性依据：{\"basis\": \"演示的相对转录本下降记录，待核对\", \"confirmation_source\": \"\", \"endpoint\": \"relative transcript level\", \"result\": \"0.4 relative to mock\", \"status\": \"literature_reported\"}\n  条件：[{\"control\": \"mock\", \"dose\": \"5 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"24 h\"}]\n  来源：[{\"reference\": \"Synthetic fixture; no publication\", \"row_id\": \"fixture-1\", \"source_table\": \"sigs\"}]\n  可比之处：[\"均有相对转录本终点\"]\n  关键差异：[\"剂量和时间不同\"]\n\n## 3. 联合分析发现\n\n\n- [reported_result] 演示论文与参照的剂量及时间不同，结果不能直接排序。 [证据](#evidence-0bbea184ee199f7a95cb) [证据](#evidence-ce676233154f41ca2418)\n  条件：[\"演示的相对转录本终点\"]\n  限制：[\"合成示例；不表示真实药效。\"]\n\n- [computed_relation] 演示比对仅支持声明区间的序列关系。 [证据](#evidence-e42e49363dd3118d93a7)\n  条件：[\"正向、单候选、声明区间\"]\n  限制：[\"不证明真实脱靶或跨物种有效。\"]\n\n## 4. 设计与研究启示\n\n- 若获得真实序列与完整对照信息，可评估片段关系是否仍成立。\n  条件：[\"必须具备真实序列与可追溯数据库范围\"]\n  待解决问题：完整范围是否有其他命中？\n  建议方法（未执行）：明确参照库后的双向序列比较\n  可区分的结果：区分当前局部片段命中与扩展范围中新出现的命中。\n\n## 5. 方法、证据与限制\n\n- 实际执行：{\"elapsed_ms\": 0.0, \"evidence_id\": \"fixture-report-c:e1\", \"executed_tables\": [], \"lineage\": {\"task_id\": \"task-1\", \"tool_call_id\": \"call-1\"}, \"origin\": \"executed\", \"parameters\": {\"material_ids\": [\"paper-1\"]}, \"reason_code\": \"\", \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"status\": \"ok\", \"tool\": \"material_evidence_query\", \"warnings\": []}\n- 实际执行：{\"elapsed_ms\": 0.0, \"evidence_id\": \"fixture-report-c:e2\", \"executed_tables\": [], \"lineage\": {\"task_id\": \"task-1\", \"tool_call_id\": \"call-2\"}, \"origin\": \"executed\", \"parameters\": {\"path_template_id\": \"variant_to_records_v1\", \"scope\": []}, \"reason_code\": \"\", \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"status\": \"ok\", \"tool\": \"graph_evidence_query\", \"warnings\": []}\n- 实际执行：{\"elapsed_ms\": 0.0, \"evidence_id\": \"fixture-report-c:e3\", \"executed_tables\": [], \"lineage\": {\"task_id\": \"task-1\", \"tool_call_id\": \"call-3\"}, \"origin\": \"executed\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"gap\": -2, \"match\": 2, \"mismatch\": -1}, \"reason_code\": \"\", \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"status\": \"ok\", \"tool\": \"sequence_similarity_search\", \"warnings\": []}\n- 这是契约与交互示例，不是科研结论或真实工具运行。\n- 纯演示数据；不可解释为真实实验。\n- 演示参照；不同剂量和时间不可直接排名。\n- 演示值未经实际计算。\n- 未进行反向互补、全基因组扫描或真实脱靶评估。\n- 网络布局距离、弹力与节点大小仅用于展示，不表示生物学相似度、药效或可信度。\n- 检索缺失不代表生物学不存在；序列相似性不能单独证明真实脱靶或药效。\n\n### evidence-0bbea184ee199f7a95cb\n\n{\"conditions\": [{\"control\": \"mock\", \"dose\": \"10 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"48 h\"}], \"content\": {\"conditions\": [{\"control\": \"mock\", \"dose\": \"10 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"48 h\"}], \"data\": {\"fixture\": true, \"relative_transcript_level\": 0.5}, \"evidence_unit_id\": \"fixture:reader:variant-1\", \"limitations\": [\"纯演示数据；不可解释为真实实验。\"], \"material_hashes\": {\"paper-1\": \"fixture-paper-hash\"}, \"material_ids\": [\"paper-1\"], \"material_version\": \"fixture-v1\", \"parameters\": {}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"reported_result\", \"relation\": \"来源于所选演示论文\", \"source\": {\"object_id\": \"paper-1\", \"object_type\": \"material\"}, \"target\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"reader\", \"source_locators\": [{\"entry_id\": \"fixture-entry\", \"page\": 2, \"paragraph\": 1, \"submission_id\": 1}], \"subject_ref\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}, \"validation_status\": \"unverified\"}, \"evidence_id\": \"fixture-report-c:e1\", \"evidence_ids\": [\"fixture-report-c:e1\"], \"evidence_unit_id\": \"fixture:reader:variant-1\", \"executions\": [{\"evidence_id\": \"fixture-report-c:e1\", \"parameters\": {\"material_ids\": [\"paper-1\"]}, \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"task_id\": \"task-1\"}], \"fact_atom_ids\": [\"fixture-report-c:e1:row:1\"], \"limitations\": [\"纯演示数据；不可解释为真实实验。\"], \"material_hashes\": {\"paper-1\": \"fixture-paper-hash\"}, \"material_ids\": [\"paper-1\"], \"material_version\": \"fixture-v1\", \"parameters\": {\"material_ids\": [\"paper-1\"]}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"reported_result\", \"relation\": \"来源于所选演示论文\", \"source\": {\"object_id\": \"paper-1\", \"object_type\": \"material\"}, \"target\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"reader\", \"source_locators\": [{\"entry_id\": \"fixture-entry\", \"page\": 2, \"paragraph\": 1, \"submission_id\": 1}], \"subject_ref\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}, \"task_id\": \"task-1\", \"tool\": \"material_evidence_query\", \"validation_status\": \"unverified\"}\n\n### evidence-ce676233154f41ca2418\n\n{\"conditions\": [{\"control\": \"mock\", \"dose\": \"5 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"24 h\"}], \"content\": {\"conditions\": [{\"control\": \"mock\", \"dose\": \"5 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"24 h\"}], \"data\": {\"fixture\": true, \"relative_transcript_level\": 0.4}, \"evidence_unit_id\": \"fixture:database:case-1\", \"limitations\": [\"演示参照；不同剂量和时间不可直接排名。\"], \"positive_basis\": {\"basis\": \"演示的相对转录本下降记录，待核对\", \"endpoint\": \"relative transcript level\", \"result\": \"0.4 relative to mock\", \"status\": \"literature_reported\"}, \"source_kind\": \"database\", \"source_locators\": [{\"reference\": \"Synthetic fixture; no publication\", \"row_id\": \"fixture-1\", \"source_table\": \"sigs\"}], \"subject_ref\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}, \"validation_status\": \"validated\"}, \"evidence_id\": \"fixture-report-c:e2\", \"evidence_ids\": [\"fixture-report-c:e2\"], \"evidence_unit_id\": \"fixture:database:case-1\", \"executions\": [{\"evidence_id\": \"fixture-report-c:e2\", \"parameters\": {\"path_template_id\": \"variant_to_records_v1\", \"scope\": []}, \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"task_id\": \"task-1\"}], \"fact_atom_ids\": [\"fixture-report-c:e2:row:1\"], \"limitations\": [\"演示参照；不同剂量和时间不可直接排名。\"], \"material_hashes\": {}, \"material_ids\": [], \"material_version\": \"\", \"parameters\": {\"path_template_id\": \"variant_to_records_v1\", \"scope\": []}, \"positive_basis\": {\"basis\": \"演示的相对转录本下降记录，待核对\", \"confirmation_source\": \"\", \"endpoint\": \"relative transcript level\", \"result\": \"0.4 relative to mock\", \"status\": \"literature_reported\"}, \"relations\": [], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"database\", \"source_locators\": [{\"reference\": \"Synthetic fixture; no publication\", \"row_id\": \"fixture-1\", \"source_table\": \"sigs\"}], \"subject_ref\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}, \"task_id\": \"task-1\", \"tool\": \"graph_evidence_query\", \"validation_status\": \"validated\"}\n\n### evidence-e42e49363dd3118d93a7\n\n{\"conditions\": [\"仅正向片段；候选仅一个演示数据库记录\"], \"content\": {\"conditions\": [\"仅正向片段；候选仅一个演示数据库记录\"], \"data\": {\"fixture\": true, \"identity\": 0.875, \"query_alignment\": \"ACGTACGT\", \"query_coverage\": 1.0, \"target_alignment\": \"ACGTACGA\"}, \"evidence_unit_id\": \"fixture:computation:alignment-1\", \"limitations\": [\"演示值未经实际计算。\", \"未进行反向互补、全基因组扫描或真实脱靶评估。\"], \"material_hashes\": {\"sequence-1\": \"fixture-sequence-hash\"}, \"material_ids\": [\"sequence-1\"], \"material_version\": \"\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"query_interval\": [1, 8], \"target_interval\": [1, 8], \"version\": \"fixture-only\"}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"computed_relation\", \"relation\": \"该声明区间序列相似（演示）\", \"source\": {\"object_id\": \"sequence-1\", \"object_type\": \"material\"}, \"target\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"computation\", \"source_locators\": [{\"end\": 8, \"material_id\": \"sequence-1\", \"record_id\": \"1\", \"start\": 1}], \"subject_ref\": null, \"validation_status\": \"unverified\"}, \"evidence_id\": \"fixture-report-c:e3\", \"evidence_ids\": [\"fixture-report-c:e3\"], \"evidence_unit_id\": \"fixture:computation:alignment-1\", \"executions\": [{\"evidence_id\": \"fixture-report-c:e3\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"gap\": -2, \"match\": 2, \"mismatch\": -1, \"query_interval\": [1, 8], \"target_interval\": [1, 8], \"version\": \"fixture-only\"}, \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"task_id\": \"task-1\"}], \"fact_atom_ids\": [\"fixture-report-c:e3:row:1\"], \"limitations\": [\"演示值未经实际计算。\", \"未进行反向互补、全基因组扫描或真实脱靶评估。\"], \"material_hashes\": {\"sequence-1\": \"fixture-sequence-hash\"}, \"material_ids\": [\"sequence-1\"], \"material_version\": \"\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"gap\": -2, \"match\": 2, \"mismatch\": -1, \"query_interval\": [1, 8], \"target_interval\": [1, 8], \"version\": \"fixture-only\"}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"computed_relation\", \"relation\": \"该声明区间序列相似（演示）\", \"source\": {\"object_id\": \"sequence-1\", \"object_type\": \"material\"}, \"target\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"computation\", \"source_locators\": [{\"end\": 8, \"material_id\": \"sequence-1\", \"record_id\": \"1\", \"start\": 1}], \"subject_ref\": null, \"task_id\": \"task-1\", \"tool\": \"sequence_similarity_search\", \"validation_status\": \"unverified\"}\n",
+  "markdown": "# RNA 农药分析报告\n\n报告：fixture-report-c · 状态：partial\n\n## 1. 分析对象与关键结论\n\n仅分析一份演示论文、一条演示序列及声明的数据库参照；全部为合成示例。\n\n本次输入：{\"materials\": [{\"content_hash\": \"fixture-paper-hash\", \"id\": \"paper-1\", \"kind\": \"paper\", \"title\": \"演示论文（非真实实验）\"}, {\"content_hash\": \"fixture-sequence-hash\", \"id\": \"sequence-1\", \"kind\": \"text\", \"title\": \"演示序列\"}], \"question\": \"比较演示论文与演示序列的有界证据，说明适用条件。\", \"report_id\": \"fixture-report-c\", \"requests\": [{\"id\": \"request-1\", \"material_id\": \"sequence-1\", \"text\": \"仅比较声明的序列片段，不推断真实脱靶。\"}], \"workspace_id\": \"fixture-workspace\"}\n\n未解决问题：[\"演示片段关系不能确定真实脱靶或药效。\"]\n\n## 2. 阳性案例参照\n\n- 演示阳性案例（待核对） [证据](#evidence-ce676233154f41ca2418)\n  阳性依据：{\"basis\": \"演示的相对转录本下降记录，待核对\", \"confirmation_source\": \"\", \"endpoint\": \"relative transcript level\", \"result\": \"0.4 relative to mock\", \"status\": \"literature_reported\"}\n  条件：[{\"control\": \"mock\", \"dose\": \"5 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"24 h\"}]\n  来源：[{\"reference\": \"Synthetic fixture; no publication\", \"row_id\": \"fixture-1\", \"source_table\": \"sigs\"}]\n  可比之处：[\"均有相对转录本终点\"]\n  关键差异：[\"剂量和时间不同\"]\n\n## 3. 联合分析发现\n\n\n- [reported_result] 演示论文与参照的剂量及时间不同，结果不能直接排序。 [证据](#evidence-0bbea184ee199f7a95cb) [证据](#evidence-ce676233154f41ca2418)\n  条件：[\"演示的相对转录本终点\"]\n  限制：[\"合成示例；不表示真实药效。\"]\n\n- [computed_relation] 演示比对仅支持声明区间的序列关系。 [证据](#evidence-e42e49363dd3118d93a7)\n  条件：[\"正向、单候选、声明区间\"]\n  限制：[\"不证明真实脱靶或跨物种有效。\"]\n\n## 4. 设计与研究启示\n\n- 若获得真实序列与完整对照信息，可评估片段关系是否仍成立。\n  条件：[\"必须具备真实序列与可追溯数据库范围\"]\n  待解决问题：完整范围是否有其他命中？\n  建议方法（未执行）：明确参照库后的双向序列比较\n  可区分的结果：区分当前局部片段命中与扩展范围中新出现的命中。\n\n## 5. 方法、证据与限制\n\n- 实际执行：{\"elapsed_ms\": 0.0, \"evidence_id\": \"fixture-report-c:e1\", \"executed_tables\": [], \"lineage\": {\"task_id\": \"task-1\", \"tool_call_id\": \"call-1\"}, \"origin\": \"executed\", \"parameters\": {\"material_ids\": [\"paper-1\"]}, \"reason_code\": \"\", \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"status\": \"ok\", \"tool\": \"material_evidence_query\", \"warnings\": []}\n- 实际执行：{\"elapsed_ms\": 0.0, \"evidence_id\": \"fixture-report-c:e2\", \"executed_tables\": [], \"lineage\": {\"task_id\": \"task-1\", \"tool_call_id\": \"call-2\"}, \"origin\": \"executed\", \"parameters\": {\"path_template_id\": \"variant_to_records_v1\", \"scope\": []}, \"reason_code\": \"\", \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"status\": \"ok\", \"tool\": \"graph_evidence_query\", \"warnings\": []}\n- 实际执行：{\"elapsed_ms\": 0.0, \"evidence_id\": \"fixture-report-c:e3\", \"executed_tables\": [], \"lineage\": {\"task_id\": \"task-1\", \"tool_call_id\": \"call-3\"}, \"origin\": \"executed\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"gap\": -2, \"match\": 2, \"mismatch\": -1}, \"reason_code\": \"\", \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"status\": \"ok\", \"tool\": \"sequence_similarity_search\", \"warnings\": []}\n- 这是契约与交互示例，不是科研结论或真实工具运行。\n- 纯演示数据；不可解释为真实实验。\n- 演示参照；不同剂量和时间不可直接排名。\n- 演示值未经实际计算。\n- 未进行反向互补、全基因组扫描或真实脱靶评估。\n- 网络布局距离、弹力与节点大小仅用于展示，不表示生物学相似度、药效或可信度。\n- 检索缺失不代表生物学不存在；序列相似性不能单独证明真实脱靶或药效。\n\n### evidence-0bbea184ee199f7a95cb\n\n{\"conditions\": [{\"control\": \"mock\", \"dose\": \"10 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"48 h\"}], \"content\": {\"conditions\": [{\"control\": \"mock\", \"dose\": \"10 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"48 h\"}], \"data\": {\"fixture\": true, \"relative_transcript_level\": 0.5}, \"evidence_unit_id\": \"fixture:reader:variant-1\", \"limitations\": [\"纯演示数据；不可解释为真实实验。\"], \"material_hashes\": {\"paper-1\": \"fixture-paper-hash\"}, \"material_ids\": [\"paper-1\"], \"material_version\": \"fixture-v1\", \"parameters\": {}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"reported_result\", \"relation\": \"来源于所选演示论文\", \"source\": {\"object_id\": \"paper-1\", \"object_type\": \"material\"}, \"source_label\": \"\", \"target\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}, \"target_label\": \"\"}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"reader\", \"source_locators\": [{\"entry_id\": \"fixture-entry\", \"page\": 2, \"paragraph\": 1, \"submission_id\": 1}], \"subject_ref\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}, \"validation_status\": \"unverified\"}, \"evidence_id\": \"fixture-report-c:e1\", \"evidence_ids\": [\"fixture-report-c:e1\"], \"evidence_unit_id\": \"fixture:reader:variant-1\", \"executions\": [{\"evidence_id\": \"fixture-report-c:e1\", \"parameters\": {\"material_ids\": [\"paper-1\"]}, \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"task_id\": \"task-1\"}], \"fact_atom_ids\": [\"fixture-report-c:e1:row:1\"], \"limitations\": [\"纯演示数据；不可解释为真实实验。\"], \"material_hashes\": {\"paper-1\": \"fixture-paper-hash\"}, \"material_ids\": [\"paper-1\"], \"material_version\": \"fixture-v1\", \"parameters\": {\"material_ids\": [\"paper-1\"]}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"reported_result\", \"relation\": \"来源于所选演示论文\", \"source\": {\"object_id\": \"paper-1\", \"object_type\": \"material\"}, \"source_label\": \"\", \"target\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}, \"target_label\": \"\"}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"reader\", \"source_locators\": [{\"entry_id\": \"fixture-entry\", \"page\": 2, \"paragraph\": 1, \"submission_id\": 1}], \"subject_ref\": {\"object_id\": \"fixture-variant-1\", \"object_type\": \"evidence_variant\"}, \"task_id\": \"task-1\", \"tool\": \"material_evidence_query\", \"validation_status\": \"unverified\"}\n\n### evidence-ce676233154f41ca2418\n\n{\"conditions\": [{\"control\": \"mock\", \"dose\": \"5 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"24 h\"}], \"content\": {\"conditions\": [{\"control\": \"mock\", \"dose\": \"5 ng\", \"endpoint\": \"relative transcript level\", \"time\": \"24 h\"}], \"data\": {\"fixture\": true, \"relative_transcript_level\": 0.4}, \"evidence_unit_id\": \"fixture:database:case-1\", \"limitations\": [\"演示参照；不同剂量和时间不可直接排名。\"], \"positive_basis\": {\"basis\": \"演示的相对转录本下降记录，待核对\", \"endpoint\": \"relative transcript level\", \"result\": \"0.4 relative to mock\", \"status\": \"literature_reported\"}, \"source_kind\": \"database\", \"source_locators\": [{\"reference\": \"Synthetic fixture; no publication\", \"row_id\": \"fixture-1\", \"source_table\": \"sigs\"}], \"subject_ref\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}, \"validation_status\": \"validated\"}, \"evidence_id\": \"fixture-report-c:e2\", \"evidence_ids\": [\"fixture-report-c:e2\"], \"evidence_unit_id\": \"fixture:database:case-1\", \"executions\": [{\"evidence_id\": \"fixture-report-c:e2\", \"parameters\": {\"path_template_id\": \"variant_to_records_v1\", \"scope\": []}, \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"task_id\": \"task-1\"}], \"fact_atom_ids\": [\"fixture-report-c:e2:row:1\"], \"limitations\": [\"演示参照；不同剂量和时间不可直接排名。\"], \"material_hashes\": {}, \"material_ids\": [], \"material_version\": \"\", \"parameters\": {\"path_template_id\": \"variant_to_records_v1\", \"scope\": []}, \"positive_basis\": {\"basis\": \"演示的相对转录本下降记录，待核对\", \"confirmation_source\": \"\", \"endpoint\": \"relative transcript level\", \"result\": \"0.4 relative to mock\", \"status\": \"literature_reported\"}, \"relations\": [], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"database\", \"source_locators\": [{\"reference\": \"Synthetic fixture; no publication\", \"row_id\": \"fixture-1\", \"source_table\": \"sigs\"}], \"subject_ref\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}, \"task_id\": \"task-1\", \"tool\": \"graph_evidence_query\", \"validation_status\": \"validated\"}\n\n### evidence-e42e49363dd3118d93a7\n\n{\"conditions\": [\"仅正向片段；候选仅一个演示数据库记录\"], \"content\": {\"conditions\": [\"仅正向片段；候选仅一个演示数据库记录\"], \"data\": {\"fixture\": true, \"identity\": 0.875, \"query_alignment\": \"ACGTACGT\", \"query_coverage\": 1.0, \"target_alignment\": \"ACGTACGA\"}, \"evidence_unit_id\": \"fixture:computation:alignment-1\", \"limitations\": [\"演示值未经实际计算。\", \"未进行反向互补、全基因组扫描或真实脱靶评估。\"], \"material_hashes\": {\"sequence-1\": \"fixture-sequence-hash\"}, \"material_ids\": [\"sequence-1\"], \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"query_interval\": [1, 8], \"target_interval\": [1, 8], \"version\": \"fixture-only\"}, \"relations\": [{\"claim_type\": \"computed_relation\", \"relation\": \"该声明区间序列相似（演示）\", \"source\": {\"object_id\": \"sequence-1\", \"object_type\": \"material\"}, \"target\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}}], \"source_kind\": \"computation\", \"source_locators\": [{\"end\": 8, \"material_id\": \"sequence-1\", \"record_id\": \"1\", \"start\": 1}]}, \"evidence_id\": \"fixture-report-c:e3\", \"evidence_ids\": [\"fixture-report-c:e3\"], \"evidence_unit_id\": \"fixture:computation:alignment-1\", \"executions\": [{\"evidence_id\": \"fixture-report-c:e3\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"gap\": -2, \"match\": 2, \"mismatch\": -1, \"query_interval\": [1, 8], \"target_interval\": [1, 8], \"version\": \"fixture-only\"}, \"retrieved_at\": \"2026-09-14T00:00:00Z\", \"task_id\": \"task-1\"}], \"fact_atom_ids\": [\"fixture-report-c:e3:row:1\"], \"limitations\": [\"演示值未经实际计算。\", \"未进行反向互补、全基因组扫描或真实脱靶评估。\"], \"material_hashes\": {\"sequence-1\": \"fixture-sequence-hash\"}, \"material_ids\": [\"sequence-1\"], \"material_version\": \"\", \"parameters\": {\"algorithm\": \"Smith-Waterman\", \"direction\": \"forward_only\", \"gap\": -2, \"match\": 2, \"mismatch\": -1, \"query_interval\": [1, 8], \"target_interval\": [1, 8], \"version\": \"fixture-only\"}, \"positive_basis\": null, \"relations\": [{\"claim_type\": \"computed_relation\", \"relation\": \"该声明区间序列相似（演示）\", \"source\": {\"object_id\": \"sequence-1\", \"object_type\": \"material\"}, \"source_label\": \"\", \"target\": {\"object_id\": \"fixture:sigs:1\", \"object_type\": \"database_record\"}, \"target_label\": \"\"}], \"retrieved_at\": \"\", \"source_details\": [], \"source_kind\": \"computation\", \"source_locators\": [{\"end\": 8, \"material_id\": \"sequence-1\", \"record_id\": \"1\", \"start\": 1}], \"subject_ref\": null, \"task_id\": \"task-1\", \"tool\": \"sequence_similarity_search\", \"validation_status\": \"unverified\"}\n",
   "workspace": {
     "current_anchor_refs": [
       {

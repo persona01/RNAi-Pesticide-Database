@@ -18,7 +18,8 @@ def draft():
     return {'summary': 'The paper tests biological effects of target-specific dsRNA under the reported experimental conditions.',
             'methods': [{'aspect': aspect, 'description': 'The extracted information does not include the complete method.',
                          'evaluation': 'The extracted information is insufficient for an assessment.'} for aspect in METHOD_ASPECTS],
-            'assessment': 'Results support treatment effects under the tested conditions. Statistical details are insufficient to assess broader applicability.'}
+            'conclusion': 'Results support treatment effects under the tested conditions.',
+            'gaps': 'Only one dose and one insect stage were tested. Broader applicability is not established.'}
 
 
 def observation(**kwargs):
@@ -118,6 +119,31 @@ def test_saved_report_has_two_sections_and_no_provenance_in_markdown():
     assert len(artifact['report']['paper_analysis']['methods']) == 4
     for forbidden in ('#evidence-', 'evidence_id', 'source_locators', '报告：', '阳性案例参照', '研究启示'):
         assert forbidden not in artifact['markdown']
+
+
+def test_gaps_stay_inside_the_methods_section_and_never_become_advice():
+    snapshot, result = fixture()
+    value = draft()
+    report = ReportDraft(overview={'scope_summary': draft()['summary']}, paper_analysis=value)
+    result = result.model_copy(update={'answer': result.answer.model_copy(update={'report': report})})
+    artifact = build_report_artifact(snapshot, result)
+    assert [s['id'] for s in artifact['sections']] == ['paper_overview', 'paper_methods']
+    methods_section = artifact['sections'][1]
+    assert methods_section['conclusion'] == value['conclusion']
+    assert methods_section['gaps'] == value['gaps']
+    assert '### Supported conclusion' in artifact['markdown']
+    assert '### Not established' in artifact['markdown']
+    assert 'Next research directions' not in artifact['markdown']
+    # The contract has no field for proposing experiments any more.
+    assert set(PaperAnalysisDraft.model_fields) == {'summary', 'methods', 'conclusion', 'gaps'}
+
+
+def test_a_paper_gaps_paragraph_is_required():
+    for missing in ('conclusion', 'gaps'):
+        value = draft()
+        value.pop(missing)
+        with pytest.raises(ValueError):
+            PaperAnalysisDraft.model_validate(value)
 
 
 def test_same_pass_reader_keeps_report_data_out_of_database_records():

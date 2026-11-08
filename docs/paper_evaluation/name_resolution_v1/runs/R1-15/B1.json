@@ -1,0 +1,120 @@
+{
+  "answer": "**斜紋夜蛾（*Spodoptera litura*）在数据库中一共有 141 条记录**，分布如下：\n\n| 表 | 记录数 |\n|---|---|\n| others | 110 |\n| sigs | 14 |\n| migs | 12 |\n| higs | 5 |\n| vigs | 0 |\n| **合计** | **141** |\n\n说明：我以学名 *Spodoptera litura* 精确匹配检索（同属其他物种如 *S. exigua*、*S. frugiperda*、*S. littoralis* 未计入）。另外，vigs 表中没有 *S. litura* 的记录；若需包含与其它害虫混列的条目，本物种未出现在此类混合值中。",
+  "sql_trace": [
+    "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nORDER BY 2, 1"
+  ],
+  "final_sql": "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nORDER BY 2, 1",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Spodoptera%' GROUP BY \"Target Pest\"\nORDER BY 2, 1",
+    "columns": [
+      "tbl",
+      "Target Pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "higs",
+        "Spodoptera exigua",
+        2
+      ],
+      [
+        "migs",
+        "Spodoptera exigua",
+        18
+      ],
+      [
+        "others",
+        "Spodoptera exigua",
+        142
+      ],
+      [
+        "sigs",
+        "Spodoptera exigua",
+        15
+      ],
+      [
+        "vigs",
+        "Spodoptera exigua",
+        1
+      ],
+      [
+        "higs",
+        "Spodoptera frugiperda",
+        1
+      ],
+      [
+        "migs",
+        "Spodoptera frugiperda",
+        20
+      ],
+      [
+        "others",
+        "Spodoptera frugiperda",
+        139
+      ],
+      [
+        "sigs",
+        "Spodoptera frugiperda",
+        35
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda",
+        12
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda, Rhopalosiphum maidis",
+        1
+      ],
+      [
+        "higs",
+        "Spodoptera littoralis",
+        3
+      ],
+      [
+        "migs",
+        "Spodoptera littoralis",
+        3
+      ],
+      [
+        "others",
+        "Spodoptera littoralis",
+        8
+      ],
+      [
+        "sigs",
+        "Spodoptera littoralis",
+        2
+      ],
+      [
+        "vigs",
+        "Spodoptera littoralis",
+        1
+      ],
+      [
+        "higs",
+        "Spodoptera litura",
+        5
+      ],
+      [
+        "migs",
+        "Spodoptera litura",
+        12
+      ],
+      [
+        "others",
+        "Spodoptera litura",
+        110
+      ],
+      [
+        "sigs",
+        "Spodoptera litura",
+        14
+      ]
+    ],
+    "row_count": 21
+  },
+  "number": 141,
+  "wall_s": 6.9
+}

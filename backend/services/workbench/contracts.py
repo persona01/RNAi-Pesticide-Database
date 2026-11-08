@@ -21,7 +21,7 @@ class Contract(BaseModel):
 
 class Material(Contract):
     id: str = Field(min_length=1)
-    kind: Literal["paper", "sequence", "table", "text", "database_case"]
+    kind: Literal["paper", "table", "text", "database_case", "experiment"]
     title: str = Field(default="")
     source: dict[str, JsonValue]
     content_hash: str = Field(min_length=1)
@@ -91,6 +91,10 @@ class EvidenceRelation(Contract):
     target: ObjectRef
     relation: str = Field(min_length=1)
     claim_type: ClaimType
+    # Endpoint names the producing tool already knows. They label the two nodes
+    # in the display graph; an edge exists only because the relation exists.
+    source_label: str = ""
+    target_label: str = ""
 
 
 class PositiveBasis(Contract):
@@ -211,6 +215,7 @@ class Implication(Contract):
 
 
 from .paper_analysis import PaperAnalysisDraft, PaperAnalysis
+from .experiment_analysis import ExperimentAnalysisDraft, ExperimentAnalysis
 
 
 class ReportDraft(Contract):
@@ -221,6 +226,7 @@ class ReportDraft(Contract):
     implications: tuple[Implication, ...] = Field(default=())
     limitations: tuple[str, ...] = ()
     paper_analysis: PaperAnalysisDraft | None = Field(default=None, exclude_if=lambda value: value is None)
+    experiment_analysis: ExperimentAnalysisDraft | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class EvidenceIndexEntry(Contract):
@@ -265,6 +271,9 @@ class NetworkEdge(Contract):
     claim_type: ClaimType
     evidence_unit_ids: tuple[str, ...] = Field(min_length=1)
     source_kind: SourceKind
+    # Every provenance kind that asserts this relation. ``source_kind`` is the
+    # primary one for display; the relation itself is identified without it.
+    source_kinds: tuple[SourceKind, ...] = ()
     parameters: dict[str, JsonValue] = Field(default_factory=dict)
 
 
@@ -307,6 +316,7 @@ class AnalysisReport(Contract):
     evidence_index: dict[str, EvidenceIndexEntry]
     network: ReportNetwork
     paper_analysis: PaperAnalysis | None = Field(default=None, exclude_if=lambda value: value is None)
+    experiment_analysis: ExperimentAnalysis | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def valid_references(self):

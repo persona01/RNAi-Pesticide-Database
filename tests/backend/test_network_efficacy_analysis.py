@@ -62,7 +62,7 @@ def test_service_uses_every_frozen_paper_record_even_when_report_only_cites_one(
     assert [n['label'] for n in graph['nodes'] if n['kind'] == 'paper'] == ['原文标题 · 001', '原文标题 · 002', '原文标题 · 003']
     assert len(graph['edges']) == 3
     result = service.analyze_network('owner', 'w', 'r', graph['content_hash'])
-    assert result['model_status'] == 'not_needed'
+    assert result['model_status'] == 'completed' and result['suggestions'] == []
     assert service.get_match_network('owner', 'w', 'r')['analysis'] == result
     from services.workbench.materials import WorkbenchError
     with pytest.raises(WorkbenchError) as error:
@@ -109,12 +109,54 @@ def test_own_study_and_repeated_treatments_are_not_independent_references():
     assert result['positions'][0]['excluded_self'] == 1
 
 
-def test_doi_variants_exclude_own_paper_and_missing_source_reference_cannot_support_advice():
+def test_doi_variants_exclude_own_paper_and_a_missing_source_reference_is_flagged_not_blocked():
     result = analyze([source(Reference='https://doi.org/10.1234/EXAMPLE')], [candidate(Reference='doi:10.1234/example')])
     assert result['positions'][0]['excluded_self'] == 1
     assert not result['comparisons']
     result = analyze([source(Reference='')], [candidate(**{'Phenotypic Result': 'corrected mortality 80%', 'Delivery Material': 'carrier'})])
-    assert not result['suggestion_options']
+    options = result['suggestion_options']
+    assert len(options) == 1
+    assert any('database copies of this study cannot be excluded' in reason for reason in options[0]['limitations'])
+    assert options[0]['reference'] == 'paper-1'
+
+
+def test_match_grading_lets_gene_and_pest_matches_advise_but_keeps_weak_matches_silent():
+    # Same gene, different pest: medium, still advises.
+    gene_only = analyze([source()], [candidate(**{'Target Pest': 'Species B',
+                                                  'Phenotypic Result': 'corrected mortality 80%'})])
+    assert gene_only['suggestion_options']
+    assert gene_only['suggestion_options'][0]['match_strength'] == 'medium'
+    assert gene_only['per_source'][0]['matches']['medium'] == 1
+    # Delivery method only: visible in the comparison, never advice.
+    weak = analyze([source()], [candidate(**{'Target Pest': 'Species B', 'Target Gene': 'Gene B',
+                                             'Phenotypic Result': 'corrected mortality 80%'})])
+    assert weak['comparisons']
+    assert not weak['suggestion_options']
+    assert weak['per_source'][0]['matches']['weak'] == 1
+    assert weak['per_source'][0]['strongest'] is None
+
+
+def test_survival_and_knockdown_are_formal_endpoints_with_their_own_direction():
+    found = metrics({'Phenotypic Result': 'survival rate of treated larvae 35% versus 80% in the dsGFP control'})
+    assert found[0]['endpoint'] == 'Survival rate' and found[0]['value'] == 35 and found[0]['direction'] == 'lower'
+    found = metrics({'Relative mRNA Level': 'knockdown efficiency of the target gene 72.5%'})
+    assert found[0]['endpoint'] == 'Knockdown efficiency' and found[0]['direction'] == 'higher'
+    assert metrics({'Knockdown Efficiency': 'High'}) == []
+
+
+def test_each_record_gets_at_most_two_suggestions():
+    sources = [source('s1'), source('s2')]
+    peers = [candidate(n, **{'Phenotypic Result': f'corrected mortality {60 + n}%', 'Target Pest': 'Species A'})
+             for n in range(1, 5)]
+    result = analyze(sources, peers)
+    counts = {}
+    for item in result['suggestions']:
+        counts[item['source_id']] = counts.get(item['source_id'], 0) + 1
+    assert counts and all(count <= 2 for count in counts.values())
+    three_for_one = [item['id'] for item in result['suggestion_options'] if item['source_id'] == 's1'][:3]
+    assert len(three_for_one) == 3
+    with pytest.raises(ValueError):
+        prioritize_suggestions(result, lambda *_: {'selected_ids': three_for_one})
 
 
 def test_model_can_only_select_source_linked_suggestions_and_does_not_change_numbers():

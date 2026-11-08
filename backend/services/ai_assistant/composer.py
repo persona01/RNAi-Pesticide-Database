@@ -20,26 +20,34 @@ class Composer:
 
     def run(self, context: dict) -> tuple[ComposerOutput, dict]:
         report_mode = context.get("report_mode") is True
+        snapshot = None
+        # The merged report adapts to its input: a workspace with only submitted
+        # experiment records is reported as an experiment, anything else as a paper.
+        shape = "paper"
+        if report_mode:
+            from services.workbench.contracts import InputSnapshot
+            snapshot = InputSnapshot.model_validate(context.get("input_snapshot"))
+            kinds = {material.kind for material in snapshot.materials}
+            if "experiment" in kinds and "paper" not in kinds:
+                shape = "experiment"
+        analysis_key = "paper_analysis" if shape == "paper" else "experiment_analysis"
         schema = ComposerOutput.model_json_schema()
         if report_mode:
             # Only the report is generated. Legacy answer/citation wrappers are derived below.
             schema["properties"] = {key: value for key, value in schema["properties"].items() if key == "report"}
             schema["required"] = ["report"]
             report_schema = schema['$defs']['ReportDraft']
-            report_schema['properties'] = {'paper_analysis': report_schema['properties']['paper_analysis']}
-            report_schema['required'] = ['paper_analysis']
+            report_schema['properties'] = {analysis_key: report_schema['properties'][analysis_key]}
+            report_schema['required'] = [analysis_key]
         else:
             schema["properties"].pop("report", None)
         schema = _compact_schema(_prune_definitions(schema))
         answer_packet = _answer_packet(context)
         payload = {"answer_packet": answer_packet}
         report_instruction = ""
-        snapshot = None
         if report_mode:
-            from services.workbench.contracts import InputSnapshot
-            snapshot = InputSnapshot.model_validate(context.get("input_snapshot"))
             from services.workbench.paper_analysis import extracted_report_data
-            paper_records = []
+            records = []
             for fact in AnswerPacket.model_validate(context['answer_packet']).facts:
                 if fact.metadata.get('scope_only') or fact.metadata.get('projection_only'):
                     continue
@@ -50,36 +58,70 @@ class Composer:
                     value = value.get('data', value)
                     value = {key: item for key, item in value.items() if key not in {
                         'entry_id', 'evidence_variant_id', 'validation_status', 'review_flags', 'sequence'}}
-                    if value and value not in paper_records:
-                        paper_records.append(value)
-            payload = {'paper_records': paper_records,
-                       'paper_report_data': [item.model_dump(mode='json') for item in extracted_report_data(snapshot)]}
+                    if value and value not in records:
+                        records.append(value)
+            if shape == "paper":
+                payload = {'paper_records': records,
+                           'paper_report_data': [item.model_dump(mode='json') for item in extracted_report_data(snapshot)]}
+            else:
+                payload = {'experiment_records': records}
             payload["input_scope"] = snapshot.planner_view()
             report_instruction = (
-                "This is a concise two-part English paper report. Use only paper_records and paper_report_data. "
-                "Return report.paper_analysis only, containing summary, methods and assessment. "
+                "This is a concise English paper report. Use only paper_records and paper_report_data. "
+                "Return report.paper_analysis only, containing summary, methods, conclusion and gaps. "
                 "summary: one readable paragraph of approximately 80-120 English words describing study organism, RNA type, "
                 "target genes, delivery/application, key biological effects with dose/time/control when reported, "
                 "and whether results are laboratory, greenhouse or field results. Do not list database counts. "
                 "methods: exactly four rows in this order: biological_effect, dose_and_time, statistics, use_conditions. "
                 "Each row has aspect, description (a short factual account of the paper method) and evaluation "
                 "(one short reasoned sentence about what it supports or limits). "
-                "Assess biological endpoints and controls, dose/observation coverage, statistics and repeats, "
-                "and applicability of the tested exposure/environment. Do not score the paper or review other aspects. "
-                "assessment: 2-3 short sentences, preferably within 45 English words, stating supported conclusion "
-                "and the main limitation. Missing extracted information means insufficient information to judge, "
-                "not that the paper failed to report or perform the experiment. "
+                "conclusion: 1-2 short sentences stating what the reported results support, with the controls and "
+                "conditions that limit it. Do not score the paper. "
+                "gaps: 2-3 short sentences stating what the paper does not establish, derived from the extracted data "
+                "such as a single dose, one insect stage or population, laboratory-only conditions, one delivery route, "
+                "or an endpoint measured but not tested statistically. This is a description of the current limits, not "
+                "advice: do not propose experiments, do not suggest doses, controls, methods or next steps, and do not "
+                "say what should be done. Do not repeat the method rows word for word. "
+                "Missing extracted information means insufficient information to judge, not that the paper failed to "
+                "report or perform the experiment. "
                 "Do not invent controls, measurements, sample sizes, statistical tests, significance or missing methods. "
+                "Do not write numeric values that are not in the supplied data. "
                 "Do not include evidence/source IDs, provenance, quotations, pages, citations, extra summaries, "
-                "key-point lists, innovation sections, database comparisons or proposed experiments. "
+                "key-point lists or database comparisons. "
                 "Charts are built by the server; never output chart data or inferred numeric points. "
             )
+            if shape == "experiment":
+                report_instruction = (
+                    "This is a concise English report about the user's own submitted experiment. "
+                    "Use only experiment_records and input_scope. "
+                    "Return report.experiment_analysis only, containing summary, conclusion and gaps. "
+                    "summary: one short paragraph of 60-100 English words restating exactly what the user submitted: "
+                    "target gene, target pest, RNA type, sequence length when a sequence was given, delivery method, "
+                    "and the efficacy endpoint with its value and unit. Do not describe the record as a published "
+                    "paper, do not add results, controls, replicates or statistics it does not contain, and do not "
+                    "list database counts. "
+                    "conclusion: 1-2 short sentences on what these submitted values support, and state that the record "
+                    "is self-reported and not verified against a publication. "
+                    "gaps: 2-3 short sentences stating what this record does not establish, such as a control group, "
+                    "replicates, a dose series or an observation time, when those are absent from the record. This is a "
+                    "description of the current limits, not advice: do not propose experiments, do not suggest doses, "
+                    "controls, methods or next steps, and do not say what should be done. "
+                    "Do not invent measurements, significance or missing methods. "
+                    "Do not write numeric values that are not in the supplied data. "
+                    "Do not include evidence/source IDs, provenance, quotations, extra summaries, key-point lists "
+                    "or database comparisons."
+                )
+        report_lead = (
+            ("You write a concise paper report using the supplied extracted paper data. " if shape == "paper"
+             else "You write a concise experiment report using the supplied submitted record. ")
+            if report_mode else
+            "You are the AI Assistant Composer. Consume only answer_packet and use its supported evidence. "
+        )
         messages = [
             {
                 "role": "system",
                 "content": (
-                    ("You write a concise paper report using the supplied extracted paper data. " if report_mode else
-                     "You are the AI Assistant Composer. Consume only answer_packet and use its supported evidence. ") +
+                    report_lead +
                     "Return JSON matching schema. "
                     "Evidence marked accepted supports confirmed answer facts. "
                     "Report confirmed partial results and state unresolved requirements as limitations. "
@@ -121,10 +163,18 @@ class Composer:
                 report_value = raw.get('report')
                 if report_value is None:
                     raise ValueError('report mode requires structured report')
-                if isinstance(report_value, dict) and isinstance(report_value.get('paper_analysis'), dict):
-                    require_english(report_value['paper_analysis'])
-                    report_value = {**report_value, 'overview': {
-                        'scope_summary': report_value['paper_analysis'].get('summary', '')}}
+                if isinstance(report_value, dict):
+                    other_key = 'experiment_analysis' if analysis_key == 'paper_analysis' else 'paper_analysis'
+                    # Only the requested shape is valid for this workspace: a model
+                    # that answers the other shape is rejected, not silently kept.
+                    if isinstance(report_value.get(other_key), dict) and not isinstance(report_value.get(analysis_key), dict):
+                        raise ValueError(f'report mode expected {analysis_key} for this workspace')
+                    report_value = {key: value for key, value in report_value.items() if key != other_key}
+                    analysis = report_value.get(analysis_key)
+                    if isinstance(analysis, dict):
+                        require_english(analysis)
+                        report_value = {**report_value, 'overview': {
+                            'scope_summary': analysis.get('summary', '')}}
                     raw['report'] = report_value
                 draft = ReportDraft.model_validate(report_value)
                 raw.update(report_compat_fields(draft, AnswerPacket.model_validate(context["answer_packet"])))

@@ -34,13 +34,13 @@ const emit = defineEmits(['close', 'open-source', 'add-case', 'use-in-next-analy
 </script>
 
 <style scoped>
-.evidence-drawer { padding: 16px; color: #243b53; overflow-wrap: anywhere; }
+.evidence-drawer { padding: 16px; color: var(--ui-text); overflow-wrap: anywhere; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h2, h3 { font-size: 1.15rem; line-height: 1.5; }
 article { padding: 12px 0; border-top: 1px solid #d9e2ec; }
 dt { margin-top: 12px; font-weight: 600; }
 dd { margin: 4px 0; white-space: pre-wrap; }
-button { cursor: pointer; padding: 6px 10px; margin: 4px; color: #243b53; background: white; border: 1px solid #829ab1; border-radius: 5px; }
+button { cursor: pointer; padding: 6px 10px; margin: 4px; color: var(--ui-text); background: white; border: 1px solid #829ab1; border-radius: 5px; }
 button:focus-visible { outline: 3px solid #1765ad; outline-offset: 2px; }
 .notice { background: #fff4d6; padding: 10px; }
 </style>

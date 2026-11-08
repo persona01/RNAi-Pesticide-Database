@@ -82,7 +82,7 @@ onBeforeUnmount(stopTimer)
 
 <style scoped>
 .reading-progress {
-  border: 1px solid #dfe8e3;
+  border: 1px solid var(--ui-border);
   border-radius: 10px;
   background: #f7fbf9;
   padding: 10px 12px;
@@ -100,15 +100,15 @@ onBeforeUnmount(stopTimer)
   gap: 12px;
   margin-bottom: 4px;
 }
-.reading-title { font-size: 13px; font-weight: 600; color: #243b53; overflow-wrap: anywhere; }
+.reading-title { font-size: 13px; font-weight: 600; color: var(--ui-text); overflow-wrap: anywhere; }
 .reading-elapsed { font-size: 12px; color: #607487; white-space: nowrap; }
-.reading-state { display: flex; align-items: baseline; gap: 6px; font-size: 13px; line-height: 1.6; color: #243b53; }
+.reading-state { display: flex; align-items: baseline; gap: 6px; font-size: 13px; line-height: 1.6; color: var(--ui-text); }
 .reading-percent { margin-left: auto; color: #2f6f4f; font-variant-numeric: tabular-nums; }
-.reading-detail { color: #526779; font-size: 12px; }
+.reading-detail { color: var(--ui-text-muted); font-size: 12px; }
 .reading-bar { margin-top: 6px; }
 .reading-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
 .reading-meta { font-size: 11px; color: #71817c; }
-.reading-hint { margin: 6px 0 0; font-size: 12px; color: #526779; }
+.reading-hint { margin: 6px 0 0; font-size: 12px; color: var(--ui-text-muted); }
 .compact .reading-state { font-size: 12px; }
 .compact .reading-detail { font-size: 11px; }
 .tone-negative .reading-label { color: #a54838; }

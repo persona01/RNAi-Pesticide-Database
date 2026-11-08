@@ -27,7 +27,12 @@
         </q-card-section>
       </q-card>
 
+      <p v-if="focusedRecordId && focusedRecordIndex < 0" class="text-warning" role="status">
+        This record is not available in the current extraction result. The report may refer to an earlier extraction.
+      </p>
       <q-table
+        ref="resultTable"
+        v-model:pagination="pagination"
         v-if="displayRecords.length > 0"
         :rows="displayRows"
         :columns="tableColumns"
@@ -35,7 +40,6 @@
         flat
         bordered
         wrap-cells
-        :pagination="{ rowsPerPage: 10 }"
       >
         <template v-slot:header="props">
           <q-tr :props="props">
@@ -46,7 +50,8 @@
         </template>
 
         <template v-slot:body="props">
-          <q-tr :props="props">
+          <q-tr :props="props" :class="{ 'extraction-record-highlight': isFocused(props.row) }"
+            :data-focused-record="isFocused(props.row) ? 'true' : undefined">
             <q-td v-for="col in props.cols" :key="col.name" :props="props">
               <template v-if="typeof col.value === 'string' && col.value.length > 120">
                 <div class="ellipsis" style="max-width: 220px" :title="col.value">
@@ -69,15 +74,22 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import { extractionRecordMatches } from '../AIWorkbench/recordNavigation.js'
 import { getAIReaderDisplayModel } from './aiReaderResultAdapter.js'
 
 const props = defineProps({
+  focusedRecordId: { type: String, default: '' },
   resultData: {
     type: Object,
     default: null,
   },
 })
+
+const resultTable = ref(null)
+const pagination = ref({ page: 1, rowsPerPage: 10, sortBy: null, descending: false })
+const isFocused = (row) => extractionRecordMatches(row, props.focusedRecordId)
+const focusedRecordIndex = computed(() => displayRows.value.findIndex(isFocused))
 
 const displayRows = computed(() => {
   if (!props.resultData) {
@@ -129,5 +141,17 @@ const displayColumns = computed(() => {
 
   return displayModel.value.columns
 })
+watch([() => props.focusedRecordId, displayRows], async () => {
+  if (!props.focusedRecordId || focusedRecordIndex.value < 0) return
+  const size = pagination.value.rowsPerPage
+  pagination.value = { ...pagination.value, page: size ? Math.floor(focusedRecordIndex.value / size) + 1 : 1,
+    sortBy: null, descending: false }
+  await nextTick()
+  resultTable.value?.$el?.querySelector('[data-focused-record="true"]')?.scrollIntoView({ block: 'nearest' })
+}, { immediate: true, flush: 'post' })
 </script>
+
+<style scoped>
+:deep(.extraction-record-highlight > td) { background: #e0f2ed; border-top: 2px solid #268575; border-bottom: 2px solid #268575; }
+</style>
 

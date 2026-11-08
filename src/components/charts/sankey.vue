@@ -210,13 +210,13 @@ onUnmounted(() => {
 
 .select-btn {
   font-weight: 500;
-  color: #616161; /* grey-7 equivalent */
+  color: var(--ui-text-muted); /* grey-7 equivalent */
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .select-btn.is-selected {
-  color: #1b5e20 !important;
-  border-color: #1b5e20 !important;
+  color: var(--ui-primary-dark) !important;
+  border-color: var(--ui-primary-dark) !important;
 }
 
 .chart-content {

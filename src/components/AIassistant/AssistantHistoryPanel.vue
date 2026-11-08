@@ -81,7 +81,7 @@ const messageCountLabel = (session) => {
 }
 
 .history-eyebrow {
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -90,14 +90,14 @@ const messageCountLabel = (session) => {
 
 .history-title {
   margin: 2px 0 0;
-  color: #111827;
+  color: var(--ui-text);
   font-size: 1.08rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .history-new-btn {
-  color: #1b5e20;
-  background: #ffffff;
+  color: var(--ui-primary-dark);
+  background: var(--ui-bg);
   box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
 }
 
@@ -119,7 +119,7 @@ const messageCountLabel = (session) => {
   border: 1px solid transparent;
   border-radius: 14px;
   background: transparent;
-  color: #1f2937;
+  color: var(--ui-text);
   text-align: left;
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
@@ -131,7 +131,7 @@ const messageCountLabel = (session) => {
 
 .history-item.active {
   border-color: #dce5dc;
-  background: #ffffff;
+  background: var(--ui-bg);
   box-shadow: 0 8px 22px rgba(17, 24, 39, 0.06);
 }
 
@@ -143,7 +143,7 @@ const messageCountLabel = (session) => {
 }
 
 .history-item.active .history-dot {
-  background: #1b5e20;
+  background: var(--ui-primary-dark);
 }
 
 .history-copy {
@@ -154,9 +154,9 @@ const messageCountLabel = (session) => {
 
 .history-summary {
   overflow: hidden;
-  color: #111827;
+  color: var(--ui-text);
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

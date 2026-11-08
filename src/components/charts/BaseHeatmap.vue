@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, watch, PropType } from 'vue';
+import { chartColors, chartText } from './chartTheme.js'
 import * as echarts from 'echarts';
 
 const props = defineProps({
@@ -91,7 +92,7 @@ const renderChart = () => {
     },
     textStyle: {
       fontSize: 10,
-      color: '#666'
+      color: chartColors.label
     }
   };
 
@@ -107,7 +108,7 @@ const renderChart = () => {
       name: props.xAxisName,
       nameLocation: 'middle',
       nameGap: 50,
-      axisLabel: { rotate: 45, interval: 0, fontSize: 11 }
+      axisLabel: { rotate: 45, interval: 0, fontSize: chartText.axis, color: chartColors.label }
     },
     yAxis: {
       type: 'category',
@@ -115,7 +116,7 @@ const renderChart = () => {
       name: props.yAxisName,
       nameLocation: 'middle',
       nameGap: 70,
-      axisLabel: { interval: 0, fontSize: 11 }
+      axisLabel: { interval: 0, fontSize: chartText.axis, color: chartColors.label }
     },
     visualMap: Array.isArray(props.visualMapConfig)
       ? props.visualMapConfig

@@ -240,15 +240,33 @@ def test_deadline_crossing_during_completion_recovers_and_commits_interruption()
     assert_closed(conn)
 
 
-def test_get_report_decodes_result_and_expiration_is_owner_and_report_scoped():
-    repo, conn, _ = repository(workspace_row(), None, report_row(
+def test_get_report_reads_without_locking_or_writing():
+    repo, conn, _ = repository(workspace_row(), report_row(
         "completed", result_json='{"status":"insufficient_evidence"}',
         error_json=None, finished_at=STAMP))
     result = repo.get_report(OWNER, WID, RID)
     assert result["report"] == {"status": "insufficient_evidence"}
     assert result["error"] is None and result["finished_at"] == STAMP.isoformat()
     assert result["workspace_id"] == WID
-    query, params = conn.calls[1]
+    # Status polling must not take the workspace row lock or write on the read path.
+    assert "FOR UPDATE" not in conn.calls[0][0]
+    assert all("UPDATE ai_analysis_reports" not in sql for sql, _ in conn.calls)
+    assert_closed(conn)
+
+
+def test_get_report_expires_an_overdue_run_before_returning_it():
+    past = datetime(2026, 9, 1, tzinfo=timezone.utc)
+    repo, conn, _ = repository(
+        workspace_row(),
+        report_row("running", started_at=past, deadline_at=past),
+        None,
+        report_row("interrupted", started_at=past, deadline_at=past, finished_at=STAMP,
+                   error_json={"code": "deadline_exceeded"}),
+    )
+    result = repo.get_report(OWNER, WID, RID)
+    assert result["status"] == "interrupted"
+    assert result["error"]["code"] == "deadline_exceeded"
+    query, params = conn.calls[2]
     assert "r.status = 'running' AND r.deadline_at <= clock_timestamp()" in query
     assert params == (OWNER, WID, RID)
     assert_closed(conn)
@@ -273,14 +291,14 @@ def test_deadline_is_bounded(seconds):
 
 
 def test_schema_is_explicit_idempotent_ddl_and_does_not_commit():
-    conn = ScriptedConnection(*([None] * 14))
+    conn = ScriptedConnection(*([None] * 32))
     ensure_ai_workbench_schema(conn)
     ensure_ai_workbench_schema(conn)
     half = len(conn.calls) // 2
     assert conn.calls[:half] == conn.calls[half:]
     assert all("IF NOT EXISTS" in query for query, _ in conn.calls)
     first_run = [query for query, _ in conn.calls[:half]]
-    assert sum("CREATE TABLE" in query for query in first_run) == 3
+    assert sum("CREATE TABLE" in query for query in first_run) == 4
     assert any("WHERE status = 'running'" in query for query in first_run)
     conn.commit.assert_not_called()
     conn.close.assert_not_called()
@@ -288,7 +306,7 @@ def test_schema_is_explicit_idempotent_ddl_and_does_not_commit():
 
 def test_schema_adds_revision_to_a_workspace_table_created_before_it_existed():
     """A hand-written legacy table must converge without a manual ALTER."""
-    conn = ScriptedConnection(*([None] * 7))
+    conn = ScriptedConnection(*([None] * 16))
     ensure_ai_workbench_schema(conn)
     statements = [query for query, _ in conn.calls]
     repair = [query for query in statements

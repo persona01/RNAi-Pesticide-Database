@@ -1,46 +1,44 @@
 <template>
-  <q-page class="q-pa-md download-page">
-    <div class="row justify-center">
-      <div class="col-12 col-md-10 col-lg-8 q-mt-md">
-        <!-- Title bar -->
-        <div class="custom-title-container q-mb-lg">
-          <div class="custom-title-pill">
-            RNA Pesticide Data
-          </div>
-          <div class="custom-title-line"></div>
-        </div>
+  <q-page class="download-page">
+    <div class="ui-page">
+      <header class="ui-page-header">
+        <div class="ui-eyebrow">Data</div>
+        <h1 class="ui-title">Download datasets</h1>
+        <p class="ui-lead">
+          Export any of the five RNAi delivery sections. Each row offers the same data in
+          CSV, XLSX and ZIP form.
+        </p>
+      </header>
 
-        <!-- Table Container -->
-        <q-banner v-if="!downloadsEnabled" rounded class="bg-grey-2 text-grey-9 q-mt-lg">
-          Downloads are disabled in production.
-        </q-banner>
+      <q-banner v-if="!downloadsEnabled" rounded class="bg-grey-2 text-grey-9">
+        Downloads are disabled in production.
+      </q-banner>
 
-        <q-card v-else flat bordered class="q-mt-lg">
-          <q-markup-table flat bordered class="custom-table" separator="horizontal">
-            <thead>
-              <tr class="bg-grey-2">
-                <th class="text-center text-bold text-black" style="font-size: 14px; padding: 16px 0;">Data Set</th>
-                <th class="text-center text-bold text-black" style="font-size: 14px; padding: 16px 0;">CSV</th>
-                <th class="text-center text-bold text-black" style="font-size: 14px; padding: 16px 0;">XLSX</th>
-                <th class="text-center text-bold text-black" style="font-size: 14px; padding: 16px 0;">ZIP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="item in datasets" :key="item.name">
-                <td class="text-center text-bold text-grey-9" style="font-size: 14px; padding: 16px 0;">{{ item.name }}</td>
-                <td class="text-center">
-                  <q-btn unelevated color="green-10" dense class="download-btn q-px-sm" label="CSV" @click="downloadFile(item.name, 'csv')" />
-                </td>
-                <td class="text-center">
-                  <q-btn unelevated color="green-10" dense class="download-btn q-px-sm" label="XLSX" @click="downloadFile(item.name, 'xlsx')" />
-                </td>
-                <td class="text-center">
-                  <q-btn unelevated color="green-10" dense class="download-btn q-px-sm" label="ZIP" @click="downloadFile(item.name, 'zip')" />
-                </td>
-              </tr>
-            </tbody>
-          </q-markup-table>
-        </q-card>
+      <div v-else class="ui-card table-card">
+        <table class="ui-table">
+          <thead>
+            <tr>
+              <th scope="col">Data set</th>
+              <th scope="col" class="is-action">CSV</th>
+              <th scope="col" class="is-action">XLSX</th>
+              <th scope="col" class="is-action">ZIP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in datasets" :key="item.name">
+              <td class="dataset-name">{{ item.name }}</td>
+              <td class="is-action">
+                <q-btn unelevated dense color="primary" class="format-btn" label="CSV" @click="downloadFile(item.name, 'csv')" />
+              </td>
+              <td class="is-action">
+                <q-btn unelevated dense color="primary" class="format-btn" label="XLSX" @click="downloadFile(item.name, 'xlsx')" />
+              </td>
+              <td class="is-action">
+                <q-btn unelevated dense color="primary" class="format-btn" label="ZIP" @click="downloadFile(item.name, 'zip')" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </q-page>
@@ -70,7 +68,7 @@ const downloadFile = (datasetName, format) => {
     'VIGS': 'vigs',
     'Others': 'others'
   }
-  
+
   const tableName = tableMap[datasetName]
   if (!tableName) return
 
@@ -89,53 +87,21 @@ const downloadFile = (datasetName, format) => {
 
 <style scoped>
 .download-page {
-  background-color: #fafafa;
   min-height: calc(100vh - 50px);
 }
 
-/* Custom Pill Title Styles */
-.custom-title-container {
-  display: flex;
-  align-items: center;
-  margin: 10px 0 20px 0;
-  width: 100%;
+.table-card {
+  overflow: hidden;
 }
 
-.custom-title-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  min-width: 200px;
-  padding: 8px 50px; /* Text width + 100px (50px each side) */  border-radius: 50px;
-  border: 2px solid #e8f5e9; /* Light Green border */
-  color: #4caf50;          /* Green text */
-  background-color: #ffffff;
-  font-weight: bold;
-  font-size: 1.5rem;
-  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.1); /* Green shadow */
-  z-index: 2;
-  white-space: nowrap;
+.dataset-name {
+  font-weight: 600;
 }
 
-.custom-title-line {
-  flex-grow: 1;
-  height: 2px;
-  background-color: #e8f5e9; /* Light Green line */
-  z-index: 1;
-  margin-left: -2px; 
-}
-.custom-table {
-  border-radius: 4px;
-}
-.custom-table th, .custom-table td {
-  border-bottom: 1px solid #f0f0f0;
-}
-.download-btn {
-  border-radius: 4px;
-  min-width: 60px;
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: none;
+.format-btn {
+  min-width: 76px;
+  border-radius: var(--ui-radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 </style>

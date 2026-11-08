@@ -1,0 +1,46 @@
+{
+  "answer": "查询结果中出现了两种拼写，需要分别说明：\n\n**1. 正确拼写 `Acyrthosiphon pisum`（豌豆蚜，Taxonomy ID 7029）— 共 172 条**\n\n| 表 | 记录数 |\n|---|---|\n| sigs | 58 |\n| migs | 3 |\n| others | 111 |\n| higs | 0 |\n| vigs | 0 |\n| **合计** | **172** |\n\n**2. 另一种拼写 `Acythosiphon pisum`（缺一个 r，Taxonomy ID 3853）— 共 2 条**\n\n这 2 条都在 `others` 表中。注意其 Taxonomy ID 为 3853，与豌豆蚜的 7029 不同，因此它并非豌豆蚜，而是一个拼写相近、分类 ID 也不同的条目。\n\n**结论：** 若按豌豆蚜（`Acyrthosiphon pisum`，ID 7029）计，数据库中一共有 **172 条记录**（sigs 58、migs 3、others 111）；若把拼写相近的 `Acythosiphon pisum`（ID 3853，2 条）也算进来，则为 174 条，但这两者不应混为一谈。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%pisum%'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%pisum%'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%pisum%'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%pisum%'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%pisum%'",
+    "SELECT \"Target Pest\", \"Pest Taxonomy ID\" AS tax_id, count(*) AS n, 'sigs' AS src FROM sigs WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nUNION ALL\nSELECT \"Target Pest\", \"Pest Taxonomy ID\", count(*), 'migs' FROM migs WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nUNION ALL\nSELECT \"Target Pest\", \"Pest Taxonomy ID\", count(*), 'others' FROM others WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nORDER BY n DESC"
+  ],
+  "final_sql": "SELECT \"Target Pest\", \"Pest Taxonomy ID\" AS tax_id, count(*) AS n, 'sigs' AS src FROM sigs WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nUNION ALL\nSELECT \"Target Pest\", \"Pest Taxonomy ID\", count(*), 'migs' FROM migs WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nUNION ALL\nSELECT \"Target Pest\", \"Pest Taxonomy ID\", count(*), 'others' FROM others WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nORDER BY n DESC",
+  "final_rows": {
+    "sql": "SELECT \"Target Pest\", \"Pest Taxonomy ID\" AS tax_id, count(*) AS n, 'sigs' AS src FROM sigs WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nUNION ALL\nSELECT \"Target Pest\", \"Pest Taxonomy ID\", count(*), 'migs' FROM migs WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nUNION ALL\nSELECT \"Target Pest\", \"Pest Taxonomy ID\", count(*), 'others' FROM others WHERE \"Target Pest\" ILIKE '%pisum%' GROUP BY 1,2\nORDER BY n DESC",
+    "columns": [
+      "Target Pest",
+      "tax_id",
+      "n",
+      "src"
+    ],
+    "rows": [
+      [
+        "Acyrthosiphon pisum",
+        "7029",
+        111,
+        "others"
+      ],
+      [
+        "Acyrthosiphon pisum",
+        "7029",
+        58,
+        "sigs"
+      ],
+      [
+        "Acyrthosiphon pisum",
+        "7029.0",
+        3,
+        "migs"
+      ],
+      [
+        "Acythosiphon pisum",
+        "3853",
+        2,
+        "others"
+      ]
+    ],
+    "row_count": 4
+  },
+  "number": 174,
+  "wall_s": 8.5
+}

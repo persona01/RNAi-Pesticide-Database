@@ -166,6 +166,18 @@ def test_real_executor_reads_only_published_public_rows_and_freezes_nested_facts
         restored.facts["rows"].clear()
 
 
+def test_graph_expansion_keeps_the_typed_relations_it_walked(executor):
+    item = execute(executor)
+    relations = [relation for row in item.facts["rows"] for relation in row["relations"]]
+    assert len(relations) == 5
+    assert {relation["relation"] for relation in relations} == {"RECORD_HAS_GENE"}
+    assert {relation["claim_type"] for relation in relations} == {"reported_result"}
+    assert {relation["source"]["object_id"] for relation in relations} == {
+        f"record:{name}:1" for name in item.executed_tables}
+    assert {relation["target"]["object_id"] for relation in relations} == {"gene:1"}
+    assert all(relation["source_label"] and relation["target_label"] for relation in relations)
+
+
 def test_private_reader_anchor_cannot_be_queried(executor):
     item = execute(executor, arguments(anchor_refs=[{"object_type": "paper_entry", "object_id": "entry:1"}],
                                       target_type="evidence_variant", path_template_id="entry_to_variants_v1"))

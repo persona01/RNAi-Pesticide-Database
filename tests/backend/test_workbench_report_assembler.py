@@ -260,7 +260,7 @@ def test_clinical_or_biological_relation_is_not_inferred_from_report_prose(sampl
     draft["findings"][1]["claim_type"] = "hypothesis"
     output = result.answer.model_copy(update={"report": ReportDraft.model_validate(draft)})
     report = assemble_report(snapshot, result.model_copy(update={"answer": output}))
-    assert [e.claim_type for e in report.network.edges] == ["reported_result", "computed_relation"]
+    assert sorted(e.claim_type for e in report.network.edges) == ["computed_relation", "reported_result"]
     assert report.findings[1].claim_type == "hypothesis"
 
 

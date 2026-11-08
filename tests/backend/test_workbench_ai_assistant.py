@@ -25,7 +25,7 @@ def catalog():
     }, strict_registry=False)
 
 
-def runtime(kind="sequence"):
+def runtime(kind="text"):
     material = Material(id="m1", kind=kind, source={}, content_hash="v1",
                         normalized={"column_mapping": {"dosage": "Dose"}})
     return AnalysisRuntime(snapshot=InputSnapshot(workspace_id="w1", report_id="r1",
@@ -61,6 +61,84 @@ def test_persisted_reader_fields_and_snapshot_provenance_reach_report():
         uses=[EvidenceUse(evidence_id=item.id, task_id="t1", role="answer", disposition="accepted")],report_mode=True)
     index = build_evidence_index(packet,snapshot)
     assert index[row["evidence_unit_id"]].source_locators[0]["page"] == 2
+
+
+def graph_snapshot():
+    from services.data_association.providers import GraphSnapshot
+    nodes = {
+        "variant:6:variant-1": {"node_id": "variant:6:variant-1", "node_type": "evidence_variant",
+            "payload": {"entry_id": "entry-1", "evidence_variant_id": "variant-1"}},
+        "gene:1": {"node_id": "gene:1", "node_type": "gene",
+            "payload": {"namespace": "ncbi", "canonical_id": "1234"}},
+        "taxon:1": {"node_id": "taxon:1", "node_type": "taxon",
+            "payload": {"namespace": "ncbi_taxonomy", "canonical_id": "10090"}},
+        "outcome:1": {"node_id": "outcome:1", "node_type": "outcome",
+            "payload": {"logical_field": "mortality", "value": 85.0, "unit": "%"}},
+        "source:1": {"node_id": "source:1", "node_type": "source", "payload": {}},
+    }
+    edges = (
+        {"edge_id": "e1", "subject_id": "variant:6:variant-1",
+         "predicate": "VARIANT_TARGETS_GENE", "object_id": "gene:1"},
+        {"edge_id": "e2", "subject_id": "variant:6:variant-1",
+         "predicate": "VARIANT_TARGETS_PEST", "object_id": "taxon:1"},
+        {"edge_id": "e3", "subject_id": "variant:6:variant-1",
+         "predicate": "VARIANT_REPORTS_OUTCOME", "object_id": "outcome:1"},
+        {"edge_id": "e4", "subject_id": "variant:6:variant-1",
+         "predicate": "VARIANT_SUPPORTED_BY", "object_id": "source:1"},
+    )
+    return GraphSnapshot(nodes=nodes, edges=edges, sources={})
+
+
+def reader_context():
+    material = Material(id="paper", kind="paper", source={"submission_id": 6},
+        content_hash="h", normalized={"reader_entities": {"submission_id": 6, "rows": [{
+            "entry_id": "entry-1", "evidence_variant_id": "variant-1",
+            "record": {"Target Gene": "NlthrS"}, "source_pages": [2]}]}})
+    snapshot = InputSnapshot(workspace_id="w", report_id="r", revision=1, materials=[material])
+    return AnalysisRuntime(snapshot=snapshot, owner_session_id="owner",
+                           authorized_submission_ids=(6,), material_reader=lambda c, mid: material)
+
+
+def test_reader_record_carries_only_its_published_relations():
+    from services.ai_assistant.workbench_tools import _materials
+    from services.ai_assistant.workbench_tool_contracts import MaterialEvidenceParams
+
+    facts = _materials(MaterialEvidenceParams(material_ids=["paper"]), reader_context(), graph_snapshot())
+    row = facts["rows"][0]
+    assert row["subject_ref"] == {"object_type": "evidence_variant", "object_id": "variant:6:variant-1"}
+    assert {relation["relation"] for relation in row["relations"]} == {
+        "VARIANT_TARGETS_GENE", "VARIANT_TARGETS_PEST", "VARIANT_REPORTS_OUTCOME"}
+    assert all(relation["claim_type"] == "reported_result" for relation in row["relations"])
+    assert all(relation["source_label"] and relation["target_label"] for relation in row["relations"])
+
+
+def test_reader_record_without_a_published_graph_stays_citable():
+    from services.ai_assistant.workbench_tools import _materials
+    from services.ai_assistant.workbench_tool_contracts import MaterialEvidenceParams
+
+    facts = _materials(MaterialEvidenceParams(material_ids=["paper"]), reader_context())
+    row = facts["rows"][0]
+    assert row["relations"] == []
+    assert any("published fact graph" in line for line in row["limitations"])
+
+
+def test_executor_loads_the_published_graph_only_for_authorized_papers(monkeypatch, catalog):
+    captured = {}
+    class FakeProvider:
+        def __init__(self, conn, *, authorized_submission_ids, include_public_records=True):
+            captured.update(ids=tuple(authorized_submission_ids), public=include_public_records)
+        def load(self):
+            return graph_snapshot()
+    monkeypatch.setattr("services.data_association.providers.PublishedGraphProvider", FakeProvider)
+    class Connection:
+        def close(self):
+            captured["closed"] = True
+
+    context = reader_context()
+    executor = ToolExecutor(catalog, connection_factory=lambda: (Connection(), 0), analysis_context=context)
+    assert executor._workbench_graph_snapshot(context) is not None
+    assert captured == {"ids": (6,), "public": False, "closed": True}
+    assert ToolExecutor(catalog, analysis_context=runtime())._workbench_graph_snapshot(runtime()) is None
 
 
 def test_report_packet_preserves_reader_numeric_text_without_bare_number_projection():
@@ -105,16 +183,9 @@ def facts(source="user_material", data=None):
         total_count=1, returned_count=1)
 
 
-def sequence_evidence(source="user_material", evidence_id="r1:e1"):
-    return EvidenceItem(id=evidence_id, round=1, tool="material_evidence_query",
-        kind="content_evidence", status="ok",
-        facts=facts(source).model_dump(mode="json"), source_params={"material_ids": ["m1"]},
-        summary="sequence", lineage=EvidenceLineage(task_id="t1", tool_call_id="old"))
-
-
 def test_registration_keeps_c_facts(catalog):
     assert_tool_spec_coverage()
-    for name in ("material_evidence_query", "table_summary", "sequence_similarity_search"):
+    for name in ("material_evidence_query", "table_summary"):
         assert TOOL_FACT_MODELS[name] is WorkbenchToolFacts
     catalog.assert_planner_view_is_opaque()
 
@@ -128,50 +199,20 @@ def test_material_preflight_rejects_scope_and_shape(catalog, params):
 def test_source_scope_is_explicit(catalog):
     result = compile_call(catalog, requirement=task(sources=("database_public",)))
     assert result.allowed
-    assert result.diagnostics["workbench_source_note"] == "resolved_tool_source_differs_from_task_sources"
+    assert result.diagnostics["workbench_source_note"] == "workbench_source_set_differs_from_task_sources"
     assert compile_call(catalog).semantic_provenance.table_group == "selected_materials"
 
 
 def test_workbench_tool_collections_have_no_arbitrary_count_ceiling():
-    from services.ai_assistant.workbench_tool_contracts import (
-        CandidateEvidenceRef, MaterialEvidenceParams, SequenceSimilarityParams,
-    )
+    from services.ai_assistant.workbench_tool_contracts import MaterialEvidenceParams
 
     materials = MaterialEvidenceParams.model_validate({
         "material_ids": [f"m{i}" for i in range(55)],
         "field_concepts": [f"field{i}" for i in range(55)],
         "limit": "450", "offset": "12001",
     })
-    candidates = SequenceSimilarityParams.model_validate({
-        "query_evidence_id": "e1", "query_unit_id": "u1",
-        "candidate_refs": [
-            CandidateEvidenceRef(evidence_id=f"e{i}", evidence_unit_id=f"u{i}")
-            for i in range(105)
-        ], "limit": "450",
-    })
     assert len(materials.material_ids) == len(materials.field_concepts) == 55
     assert materials.limit == 450 and materials.offset == 12001
-    assert len(candidates.candidate_refs) == 105 and candidates.limit == 450
-
-
-@pytest.mark.parametrize("source,kind", [("user_material", "sequence"), ("reader", "paper")])
-def test_nested_sequence_refs_include_reader(catalog, source, kind):
-    item = sequence_evidence(source)
-    result = compile_call(catalog, "sequence_similarity_search",
-        {"query_evidence_id": item.id, "query_unit_id": "u1",
-         "candidate_refs": [{"evidence_id": item.id, "evidence_unit_id": "u1"}]},
-        context=runtime(kind), evidence=[item])
-    assert result.allowed, result.reason_code
-
-
-def test_cross_report_sequence_rejected(catalog):
-    item = sequence_evidence(evidence_id="other:e1")
-    result = compile_call(catalog, "sequence_similarity_search",
-        {"query_evidence_id": item.id, "query_unit_id": "u1", "table_group": "all_rnai_tables"},
-        evidence=[item], requirement=task(sources=("database_public",)))
-    assert not result.allowed
-    assert result.reason_code == "workbench_invalid_evidence_reference"
-
 
 def test_table_requires_confirmed_mapping(catalog):
     assert compile_call(catalog, "table_summary", {"material_id": "m1", "operation": "range", "field": "dosage"},
@@ -182,7 +223,7 @@ def test_table_requires_confirmed_mapping(catalog):
 
 def adapter(monkeypatch, result, calls):
     module = types.ModuleType("services.ai_assistant.workbench_tools")
-    def execute(call, params, context, evidence_by_id):
+    def execute(call, params, context, evidence_by_id, graph_snapshot=None):
         calls.append((params, context, evidence_by_id))
         return result
     module.execute_workbench_tool = execute

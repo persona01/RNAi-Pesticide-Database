@@ -87,28 +87,45 @@ def global_search():
             return _index_not_ready()
         counts = {}
         suggestions = set()
+        schema = get_table_columns(conn)
+        fields_by_table = {
+            table: _search_fields(schema.get(table, []), column, default_fields)
+            for table in VALID_TABLES
+        }
 
-        for table in VALID_TABLES:
-            all_columns = get_table_columns(conn, table)
-            search_fields = _search_fields(all_columns, column, default_fields)
-            if not search_fields:
-                counts[table] = 0
-                continue
-
-            if data_exposure_lock_enabled():
+        if data_exposure_lock_enabled():
+            for table in VALID_TABLES:
+                search_fields = fields_by_table[table]
+                if not search_fields:
+                    counts[table] = 0
+                    continue
                 counts[table], locked_suggestions = _locked_search_counts_and_suggestions(
-                    conn, table, all_columns, search_fields, normalized_q, column
+                    conn, table, schema.get(table, []), search_fields, normalized_q, column
                 )
                 suggestions.update(locked_suggestions)
-            else:
-                counts[table] = search_index_counts(conn, [table], search_fields, normalized_q).get(table, 0)
+        else:
+            # One count query per distinct field list instead of one per table.
+            by_fields = {}
+            for table in VALID_TABLES:
+                search_fields = fields_by_table[table]
+                if not search_fields:
+                    counts[table] = 0
+                    continue
+                by_fields.setdefault(tuple(search_fields), []).append(table)
+            for search_fields, tables in by_fields.items():
+                for table, count in search_index_counts(conn, tables, list(search_fields), normalized_q).items():
+                    counts[table] = count
+            # Suggestions stay per table: a combined LIMIT would change which ones appear.
+            for table in VALID_TABLES:
+                search_fields = fields_by_table[table]
+                if not search_fields:
+                    continue
                 for suggestion in search_index_suggestions(conn, [table], search_fields, normalized_q, limit=5):
                     suggestions.add(suggestion)
 
         fuzzy_threshold = 60
         for table in VALID_TABLES:
-            all_columns = get_table_columns(conn, table)
-            search_fields = _search_fields(all_columns, column, default_fields)
+            search_fields = fields_by_table[table]
             if not search_fields:
                 continue
             visible_ids = _visible_row_ids(conn, table)

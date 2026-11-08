@@ -32,6 +32,8 @@ from search_index import (  # noqa: E402
     reset_search_index_ready_cache,
 )
 from backend_operator.ai_workbench_repository import ensure_ai_workbench_schema  # noqa: E402
+from backend_operator.ai_article_search_db import ensure_ai_article_search_db  # noqa: E402
+from backend_operator.ai_reader_checkpoints import ensure_checkpoint_schema  # noqa: E402
 from services.facet_query import facet_columns, fetch_facets  # noqa: E402
 
 ADVISORY_LOCK_ID = 71940329
@@ -91,6 +93,12 @@ def prepare(*, rebuild: bool = False, warm: bool = True, lock_timeout_seconds: f
         ensure_search_index_schema(conn)
         conn.commit()
         print("[init_runtime] AI workbench schema ready")
+
+        # Reader tables must exist before several Reader workers start at once:
+        # CREATE TABLE IF NOT EXISTS is not race-free across processes.
+        ensure_ai_article_search_db()
+        ensure_checkpoint_schema()
+        print("[init_runtime] Reader tables ready")
 
         row_count = _index_row_count(conn)
         if rebuild or row_count == 0:

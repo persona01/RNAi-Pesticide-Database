@@ -425,7 +425,7 @@ defineExpose({ scrollToBottom })
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
   background: #e7efe7;
 }
 
@@ -440,14 +440,14 @@ defineExpose({ scrollToBottom })
   margin: 0;
   color: #101815;
   font-size: clamp(1.7rem, 3vw, 2.55rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
 .assistant-empty p {
   max-width: 560px;
   margin: 12px 0 24px;
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -464,7 +464,7 @@ defineExpose({ scrollToBottom })
   padding: 12px 14px;
   border: 1px solid #dde5dd;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--ui-bg);
   color: #26332a;
   cursor: pointer;
   font-size: 0.92rem;
@@ -493,7 +493,7 @@ defineExpose({ scrollToBottom })
   max-width: min(720px, 78%);
   padding: 12px 16px;
   border-radius: 18px 18px 4px 18px;
-  background: #1f6f3f;
+  background: var(--ui-primary-dark);
   color: #ffffff;
   line-height: 1.65;
   white-space: pre-wrap;
@@ -519,9 +519,9 @@ defineExpose({ scrollToBottom })
 }
 
 .assistant-label {
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -530,7 +530,7 @@ defineExpose({ scrollToBottom })
 .assistant-card {
   border: 1px solid #e4e9e3;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--ui-bg);
   padding: 14px;
 }
 
@@ -545,7 +545,7 @@ defineExpose({ scrollToBottom })
 
 .assistant-error-text {
   color: #7f1d1d;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.6;
 }
 
@@ -554,9 +554,9 @@ defineExpose({ scrollToBottom })
 }
 
 .card-title-row {
-  color: #111827;
+  color: var(--ui-text);
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
@@ -583,7 +583,7 @@ defineExpose({ scrollToBottom })
   word-break: break-word;
   border-radius: 12px;
   background: #f2f4f2;
-  color: #111827;
+  color: var(--ui-text);
   font-size: 0.84rem;
 }
 
@@ -616,7 +616,7 @@ defineExpose({ scrollToBottom })
   overflow: hidden;
   max-height: 320px;
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--ui-bg);
 }
 
 .intent-list {
@@ -629,13 +629,13 @@ defineExpose({ scrollToBottom })
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #1f2937;
+  color: var(--ui-text);
   font-size: 0.92rem;
 }
 
 .intent-route {
-  color: #1b5e20;
-  font-weight: 800;
+  color: var(--ui-primary-dark);
+  font-weight: 700;
 }
 
 .intent-search {
@@ -668,7 +668,7 @@ defineExpose({ scrollToBottom })
   padding: 9px 11px;
   border: 1px solid #d9e4d9;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--ui-bg);
   color: #25412d;
   cursor: pointer;
   font-size: 0.86rem;
@@ -729,7 +729,7 @@ defineExpose({ scrollToBottom })
 .suggestion-group-label {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #2e7d32;
+  color: var(--ui-primary);
   letter-spacing: 0.02em;
 }
 
@@ -743,7 +743,7 @@ defineExpose({ scrollToBottom })
 .customize-chip {
   border-style: dashed;
   border-color: #c4d8c5;
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-weight: 400;
 }
 
@@ -767,20 +767,20 @@ defineExpose({ scrollToBottom })
   outline: none;
   min-width: 140px;
   background: #fff;
-  color: #111827;
+  color: var(--ui-text);
   transition: border-color 0.18s ease;
 }
 
 .customize-input:focus {
-  border-color: #2e7d32;
+  border-color: var(--ui-primary);
 }
 
 .customize-submit-btn {
   min-height: 36px;
   padding: 8px 13px;
-  border: 1px solid #2e7d32;
+  border: 1px solid var(--ui-primary);
   border-radius: 999px;
-  background: #2e7d32;
+  background: var(--ui-primary);
   color: #fff;
   cursor: pointer;
   font-size: 0.86rem;
@@ -789,7 +789,7 @@ defineExpose({ scrollToBottom })
 }
 
 .customize-submit-btn:hover:not(:disabled) {
-  background: #1b5e20;
+  background: var(--ui-primary-dark);
 }
 
 .customize-submit-btn:disabled {
@@ -807,7 +807,7 @@ defineExpose({ scrollToBottom })
   width: min(760px, 100%);
   border: 1px solid #d9e1e3;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--ui-bg);
 }
 
 .stream-status-bar {
@@ -818,9 +818,9 @@ defineExpose({ scrollToBottom })
   padding: 9px 13px;
   border-radius: 12px;
   background: #eef7f3;
-  color: #245f63;
+  color: var(--ui-primary);
   font-size: 0.86rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -852,7 +852,7 @@ defineExpose({ scrollToBottom })
   height: 8px;
   flex: 0 0 8px;
   border-radius: 999px;
-  background: #147c82;
+  background: var(--ui-primary);
   box-shadow: 0 0 0 5px rgba(20, 124, 130, 0.1);
   animation: stream-pulse 1.2s infinite ease-in-out;
 }
@@ -865,7 +865,7 @@ defineExpose({ scrollToBottom })
   max-height: 156px;
   overflow-y: auto;
   padding: 12px 14px 14px;
-  color: #111827;
+  color: var(--ui-text);
   font-size: 0.94rem;
   line-height: 1.7;
   white-space: pre-wrap;
@@ -889,7 +889,7 @@ defineExpose({ scrollToBottom })
   padding: 10px 14px;
   border: 1px solid #e4e9e3;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--ui-bg);
   color: #4b5563;
 }
 

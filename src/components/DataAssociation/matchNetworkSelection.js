@@ -44,21 +44,23 @@ export function rankNetworkMatches(network) {
     const tier = sameSpecies && facts?.comparable ? 0
       : sameSpecies && categories.some((value) => value === 'sequence' || value === 'gene') ? 1
         : sameSpecies ? 2 : 3
-    bySource.get(edge.source).push({ ...edge, display_priority: tier, display_reason: priorityLabels[tier],
+    bySource.get(edge.source).push({ ...edge, score: Number.isFinite(edge.score) ? edge.score : 0,
+      display_priority: tier, display_reason: priorityLabels[tier],
       completeness: facts?.completeness || 0, publication: publicationKey(facts?.reference, edge.target) })
   }
   for (const edges of bySource.values()) {
-    const compare = (a, b) => a.display_priority - b.display_priority || b.completeness - a.completeness
+    // The relevance score decides the order; the remaining keys only settle ties.
+    const compare = (a, b) => b.score - a.score || b.completeness - a.completeness
       || b.matched_categories.length - a.matched_categories.length || stableCompare(a.target, b.target)
     edges.sort(compare)
     const occurrences = new Map()
     for (const edge of edges) {
-      const id = key(edge.display_priority, edge.publication)
+      const id = key(edge.score, edge.publication)
       edge.publication_round = occurrences.get(id) || 0
       occurrences.set(id, edge.publication_round + 1)
     }
-    // Within a relevance tier, show one record per known paper before repeats.
-    edges.sort((a, b) => a.display_priority - b.display_priority || a.publication_round - b.publication_round || compare(a, b))
+    // At the same relevance, show one record per known paper before repeats.
+    edges.sort((a, b) => b.score - a.score || a.publication_round - b.publication_round || compare(a, b))
   }
   return bySource
 }
@@ -107,9 +109,12 @@ export function initialMatchPositions(graph, saved = {}) {
       : [radius * Math.cos(angle), radius * Math.sin(angle)])
   })
   const parents = new Map()
+  const bestScore = new Map()
   for (const edge of graph.edges) {
     if (!parents.has(edge.target)) parents.set(edge.target, new Set())
     parents.get(edge.target).add(edge.source)
+    const score = Number.isFinite(edge.score) ? edge.score : 0
+    if (!bestScore.has(edge.target) || score > bestScore.get(edge.target)) bestScore.set(edge.target, score)
   }
   const groups = new Map()
   for (const node of graph.nodes.filter((item) => item.kind !== 'paper')) {
@@ -122,7 +127,7 @@ export function initialMatchPositions(graph, saved = {}) {
   for (const group of groups.values()) {
     const center = group.sources.length ? [0, 1].map((axis) => group.sources.reduce((sum, id) => sum + positions.get(id)[axis], 0) / group.sources.length) : [0, 0]
     const radius = group.sources.length === 1 ? 110 : Math.max(45, Math.sqrt(group.nodes.length) * 24)
-    group.nodes.sort((a, b) => stableCompare(a.id, b.id)).forEach((node, index) => {
+    group.nodes.sort((a, b) => (bestScore.get(b.id) || 0) - (bestScore.get(a.id) || 0) || stableCompare(a.id, b.id)).forEach((node, index) => {
       const angle = -Math.PI / 2 + index * 2 * Math.PI / group.nodes.length
       positions.set(node.id, [center[0] + Math.cos(angle) * radius, center[1] + Math.sin(angle) * radius])
     })

@@ -1,0 +1,45 @@
+{
+  "answer": "**African Cotton Leafworm（*Spodoptera littoralis*）在数据库中共有 17 条记录**，分布在 5 张表中：\n\n| 表 | 记录数 |\n|---|---|\n| sigs | 2 |\n| higs | 3 |\n| migs | 3 |\n| vigs | 1 |\n| others | 8 |\n| **合计** | **17** |\n\n说明：我以学名 `Spodoptera littoralis` 匹配（该名称即非洲棉叶虫/African cotton leafworm），检索结果中仅出现这一个匹配的害虫名称。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, \"Target Pest\" AS pest, count(*) AS n\nFROM sigs WHERE \"Target Pest\" ILIKE '%littoralis%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\""
+  ],
+  "final_sql": "SELECT 'sigs' AS table_name, \"Target Pest\" AS pest, count(*) AS n\nFROM sigs WHERE \"Target Pest\" ILIKE '%littoralis%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS table_name, \"Target Pest\" AS pest, count(*) AS n\nFROM sigs WHERE \"Target Pest\" ILIKE '%littoralis%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%littoralis%' GROUP BY \"Target Pest\"",
+    "columns": [
+      "table_name",
+      "pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        "Spodoptera littoralis",
+        2
+      ],
+      [
+        "higs",
+        "Spodoptera littoralis",
+        3
+      ],
+      [
+        "migs",
+        "Spodoptera littoralis",
+        3
+      ],
+      [
+        "vigs",
+        "Spodoptera littoralis",
+        1
+      ],
+      [
+        "others",
+        "Spodoptera littoralis",
+        8
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 17,
+  "wall_s": 5.2
+}

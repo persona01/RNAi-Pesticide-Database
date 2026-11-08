@@ -44,7 +44,7 @@ from services.workbench.network import project_network
 
 
 WORKBENCH_TOOLS = (
-    "material_evidence_query", "sequence_similarity_search", "table_summary",
+    "material_evidence_query", "table_summary",
 )
 STAMP = "2026-09-14T00:00:00Z"
 QUESTION = "Compare the selected material with the reported experiment."
@@ -525,7 +525,7 @@ def test_same_unit_id_with_conflicting_scientific_content_is_rejected(changed_fi
 def test_computed_relation_requires_computation_source_at_facts_boundary(source_kind):
     row = make_row(source_kind=source_kind, relations=[make_relation(claim_type="computed_relation")])
     with pytest.raises(ValidationError, match="computation provenance"):
-        validate_tool_facts("sequence_similarity_search", make_facts([row]))
+        validate_tool_facts("table_summary", make_facts([row]))
 
 
 @pytest.mark.parametrize("source_kind", ["user_material", "computation"])
@@ -617,6 +617,130 @@ def test_graph_independently_checks_material_and_relation_provenance(report_inpu
         assert graph.edges == ()
 
 
+def test_a_named_relation_endpoint_becomes_a_labeled_node():
+    snapshot = make_snapshot()
+    labeled = {
+        "source": {"object_type": "database_record", "object_id": "record:sigs:7"},
+        "target": {"object_type": "gene", "object_id": "gene:ncbi:GeneA:taxon:ncbi_taxonomy:10090"},
+        "relation": "RECORD_HAS_GENE", "claim_type": "reported_result",
+        "source_label": "sigs · 7", "target_label": "gene · ncbi:GeneA",
+    }
+    unnamed = {
+        "source": {"object_type": "database_record", "object_id": "record:sigs:7"},
+        "target": {"object_type": "taxon", "object_id": "taxon:ncbi_taxonomy:10090"},
+        "relation": "RECORD_HAS_TAXON", "claim_type": "reported_result",
+    }
+    row = make_row(source_kind="database",
+                   subject_ref={"object_type": "database_record", "object_id": "record:sigs:7"},
+                   relations=[labeled, unnamed])
+    index = build_evidence_index(packet_for(make_evidence([row])), snapshot)
+    graph = project_network(snapshot, index)
+    labels = {node.id: node.label for node in graph.nodes}
+    assert labels["node:gene:gene:ncbi:GeneA:taxon:ncbi_taxonomy:10090"] == "gene · ncbi:GeneA"
+    assert "node:taxon:taxon:ncbi_taxonomy:10090" not in labels
+    assert [edge.relation for edge in graph.edges] == ["RECORD_HAS_GENE"]
+    gene = next(node for node in graph.nodes if node.object_ref.object_type == "gene")
+    assert gene.kind == "object" and gene.evidence_unit_ids == ("unit:case-1",)
+
+
+def test_edge_identity_ignores_endpoint_labels():
+    snapshot = make_snapshot()
+
+    def graph_for(relation):
+        row = make_row(source_kind="database", relations=[relation])
+        return project_network(snapshot, build_evidence_index(packet_for(make_evidence([row])), snapshot))
+
+    first = graph_for(make_relation(source_label="a name", target_label="another name"))
+    second = graph_for(make_relation(source_label="", target_label=""))
+    assert first.edges[0].id == second.edges[0].id
+
+
+def test_one_relation_asserted_twice_becomes_one_edge():
+    snapshot = make_snapshot()
+    index = build_evidence_index(packet_for(
+        make_evidence([make_row(evidence_unit_id="unit:a", relations=[make_relation()])]),
+        make_evidence([make_row(evidence_unit_id="unit:b", relations=[make_relation()])],
+                      evidence_id="report-1:e2"),
+    ), snapshot)
+    graph = project_network(snapshot, index)
+    assert len(graph.edges) == 1
+    edge = graph.edges[0]
+    assert set(edge.evidence_unit_ids) == {"unit:a", "unit:b"}
+    assert edge.source_kinds == ("reader",) and edge.source_kind == "reader"
+    # One unit's execution parameters cannot describe a merged edge.
+    assert edge.parameters == {}
+
+
+def test_edge_identity_ignores_which_units_support_it():
+    snapshot = make_snapshot()
+    single = build_evidence_index(packet_for(
+        make_evidence([make_row(relations=[make_relation()])])), snapshot)
+    merged = build_evidence_index(packet_for(
+        make_evidence([make_row(relations=[make_relation()])]),
+        make_evidence([make_row(evidence_unit_id="unit:b", relations=[make_relation()])],
+                      evidence_id="report-1:e2"),
+    ), snapshot)
+    assert project_network(snapshot, single).edges[0].id == project_network(snapshot, merged).edges[0].id
+
+
+def test_single_unit_edge_keeps_its_parameters():
+    snapshot = make_snapshot()
+    index = build_evidence_index(packet_for(
+        make_evidence([make_row(relations=[make_relation()])])), snapshot)
+    edge = project_network(snapshot, index).edges[0]
+    assert edge.parameters["extraction"]["version"] == "reader-v2"
+
+
+def test_same_predicate_with_different_objects_stays_two_edges():
+    snapshot = make_snapshot()
+    row = make_row(relations=[
+        make_relation(target={"object_type": "gene", "object_id": "GeneA"},
+                      source_label="m1", target_label="GeneA"),
+        make_relation(target={"object_type": "gene", "object_id": "GeneB"},
+                      source_label="m1", target_label="GeneB"),
+    ])
+    index = build_evidence_index(packet_for(make_evidence([row])), snapshot)
+    graph = project_network(snapshot, index)
+    assert len(graph.edges) == 2
+    assert {edge.target for edge in graph.edges} == {"node:gene:GeneA", "node:gene:GeneB"}
+
+
+def test_reader_relation_endpoint_is_the_same_node_as_its_subject():
+    snapshot = make_snapshot()
+    row = make_row(
+        source_kind="reader",
+        subject_ref={"object_type": "evidence_variant", "object_id": "variant:6:variant-1"},
+        relations=[{
+            "source": {"object_type": "evidence_variant", "object_id": "variant:6:variant-1"},
+            "target": {"object_type": "gene", "object_id": "gene:ncbi:1234:taxon:ncbi_taxonomy:10090"},
+            "relation": "VARIANT_TARGETS_GENE", "claim_type": "reported_result",
+            "source_label": "variant · entry-1", "target_label": "gene · ncbi:1234",
+        }],
+    )
+    index = build_evidence_index(packet_for(make_evidence([row])), snapshot)
+    graph = project_network(snapshot, index)
+    variants = [node for node in graph.nodes if node.object_ref.object_type == "evidence_variant"]
+    assert len(variants) == 1
+    # The tool's name replaces the placeholder; the node stays one object.
+    assert variants[0].label == "variant · entry-1"
+    assert graph.edges[0].source == variants[0].id
+    assert graph.edges[0].target == "node:gene:gene:ncbi:1234:taxon:ncbi_taxonomy:10090"
+
+
+def test_bounded_graph_keeps_the_node_with_more_supporting_units():
+    snapshot = make_snapshot()
+    def row(unit, subject):
+        return make_row(evidence_unit_id=unit,
+                        subject_ref={"object_type": "evidence_variant", "object_id": subject})
+    index = build_evidence_index(packet_for(
+        make_evidence([row("unit:a", "variant-a")]),
+        make_evidence([row("unit:b", "variant-a")], evidence_id="report-1:e2"),
+        make_evidence([row("unit:c", "variant-b")], evidence_id="report-1:e3"),
+    ), snapshot)
+    graph = project_network(snapshot, index, max_nodes=2)
+    assert [node.object_ref.object_id for node in graph.nodes] == ["m1", "variant-a"]
+
+
 @pytest.mark.parametrize("label", ["related", "associated", "相关", "关联"])
 def test_graph_preserves_unspecified_relation_labels_without_blocking_report(label):
     snapshot = make_snapshot()
@@ -636,7 +760,7 @@ def test_computed_graph_preserves_algorithm_and_does_not_become_experimental():
                     "alignment": {"query_interval": [1, 20], "target_interval": [5, 24]}},
         data={"identity": 0.9, "identity_denominator": 20},
     )
-    index = build_evidence_index(packet_for(make_evidence([row], tool="sequence_similarity_search")), snapshot)
+    index = build_evidence_index(packet_for(make_evidence([row], tool="table_summary")), snapshot)
     graph = project_network(snapshot, index)
     assert len(graph.edges) == 1
     edge = graph.edges[0]

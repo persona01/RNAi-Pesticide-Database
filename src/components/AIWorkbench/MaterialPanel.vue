@@ -1,12 +1,56 @@
 <template>
   <section class="material-panel" aria-label="Materials and local requests">
-    <div class="row items-center justify-between q-mb-sm">
+    <div class="row items-center justify-between q-mb-xs">
       <h2 class="text-h6 q-my-none">Materials</h2>
-      <q-btn label="Add material" icon="add" color="primary" :disable="disabled" @click="openAdd" />
+    </div>
+    <div class="row q-col-gutter-xs q-mb-sm material-entries">
+      <div class="col">
+        <q-btn class="full-width" dense outline icon="description" label="Paper" :disable="disabled" :aria-expanded="panel === 'paper'" @click="openAdd" />
+      </div>
+      <div class="col">
+        <q-btn class="full-width" dense outline icon="science" label="Experiment" :disable="disabled" :aria-expanded="panel === 'experiment'" @click="openExperiment" />
+      </div>
     </div>
     <p class="text-caption text-grey-7">
       Select the materials and requests for the next analysis. Viewing a material does not change the current selection.
     </p>
+
+    <div v-if="panel" class="material-entry q-mb-sm" :aria-label="panel === 'paper' ? 'Add a paper' : 'Add your experiment'">
+      <div class="row items-center justify-between q-mb-xs">
+        <span class="text-subtitle2">{{ panel === 'paper' ? 'Add a paper' : 'Add your experiment' }}</span>
+        <q-btn flat dense icon="close" aria-label="Close" :disable="uploading" @click="closeEntry" />
+      </div>
+      <template v-if="panel === 'paper'">
+        <p class="text-caption text-grey-7">Upload a PDF to extract its experimental records.</p>
+        <AIArticleSearchUploader
+          v-if="!fixtureMode"
+          :show-example="false"
+          select-only
+          :disabled="busy || uploading"
+          :aria-busy="uploading"
+          @pdf-selected="rememberPdf"
+          @extraction-error="uploadError"
+        />
+        <p v-else>PDF upload is unavailable in example mode.</p>
+        <div v-if="latestPdfFile" class="row items-center q-gutter-sm q-mt-xs">
+          <span class="text-caption ellipsis">{{ latestPdfFile.name }}</span>
+          <q-btn flat dense label="Remove" :disable="busy || uploading" @click="rememberPdf(null)" />
+        </div>
+        <p v-if="pdfError" role="alert" class="text-negative text-caption q-mb-none">{{ pdfError }}</p>
+        <div v-if="dialogError" role="alert" class="text-negative text-caption q-mb-none">{{ dialogError }}</div>
+        <q-btn class="full-width q-mt-sm" color="primary" label="Submit" :loading="uploading" :disable="busy || uploading || !latestPdfFile" @click="submitMaterials" />
+      </template>
+      <ExperimentForm
+        v-else
+        :saving="uploading"
+        :disabled="busy"
+        @submit="handleExperimentSubmit"
+        @cancel="closeEntry"
+      />
+    </div>
+    <p v-if="panel" class="text-grey-7 list-collapsed">{{ listSummary }}</p>
+
+    <template v-if="!panel">
     <p v-if="!materials.length" class="text-grey-7">Add a paper to begin.</p>
     <q-card
       v-for="material in materials"
@@ -69,7 +113,7 @@
             @click="openEdit('title', material)"
           />
           <q-btn
-            v-if="['text', 'sequence'].includes(material.kind)"
+            v-if="material.kind === 'text'"
             flat
             dense
             label="Edit source text"
@@ -131,32 +175,7 @@
         </div>
       </q-card-section>
     </q-card>
-
-    <q-dialog v-model="addDialog" :persistent="uploading">
-      <q-card class="material-dialog" aria-label="Add material">
-        <q-card-section class="material-import-section">
-          <h4>Article</h4>
-          <AIArticleSearchUploader
-            v-if="addDialog && !fixtureMode"
-            :show-example="false"
-            select-only
-            :disabled="busy || uploading"
-            :aria-busy="uploading"
-            @pdf-selected="rememberPdf"
-            @extraction-error="uploadError"
-          />
-          <p v-else>PDF upload is unavailable in example mode.</p>
-          <div v-if="latestPdfFile" class="row items-center q-gutter-sm">
-            <span>{{ latestPdfFile.name }}</span>
-            <q-btn flat dense label="Remove" :disable="busy || uploading" @click="rememberPdf(null)" />
-          </div>
-          <p v-if="pdfError" role="alert" class="text-negative">{{ pdfError }}</p>
-          <div v-if="dialogError" role="alert" class="text-negative">{{ dialogError }}</div>
-          <q-btn color="primary" label="SUBMIT" :loading="uploading" :disable="busy || uploading || !latestPdfFile" @click="submitMaterials" />
-        </q-card-section>
-        <q-card-actions align="right"><q-btn flat label="Close" v-close-popup :disable="uploading" /></q-card-actions>
-      </q-card>
-    </q-dialog>
+    </template>
 
     <q-dialog v-model="editDialog">
       <q-card class="material-dialog">
@@ -207,15 +226,6 @@
             />
           </template>
           <template v-else-if="editMode === 'source'">
-            <q-select
-              v-if="editingMaterial?.kind === 'sequence'"
-              v-model="editFormat"
-              :options="formatOptions"
-              emit-value
-              map-options
-              label="Sequence format"
-              :disable="disabled"
-            />
             <q-input
               v-model="editText"
               type="textarea"
@@ -224,7 +234,7 @@
               :disable="disabled"
             />
             <p class="text-caption">
-              Applying this updates the material; original whitespace and case are preserved, and U/T is not converted. Existing reports are not regenerated automatically.
+              Applying this updates the material; original whitespace and case are preserved. Existing reports are not regenerated automatically.
             </p>
           </template>
           <q-input
@@ -252,6 +262,7 @@
 <script setup>
 import { computed, ref, shallowRef } from 'vue'
 import AIArticleSearchUploader from '../AIArticleSearch/AIArticleSearchUploader.vue'
+import ExperimentForm from './ExperimentForm.vue'
 import ReadingProgress from './ReadingProgress.vue'
 import {
   IMPORT_LIMITS,
@@ -268,6 +279,7 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   fixtureMode: { type: Boolean, default: false },
   submitImport: { type: Function, required: true },
+  submitExperiment: { type: Function, default: null },
 })
 const emit = defineEmits([
   'select-material',
@@ -282,7 +294,7 @@ const emit = defineEmits([
   'retry-task',
   'error',
 ])
-const addDialog = ref(false)
+const panel = ref('')
 const editDialog = ref(false)
 const uploading = ref(false)
 const busy = computed(() => props.disabled)
@@ -293,11 +305,6 @@ const dialogError = ref('')
 const editMode = ref('title')
 const editId = ref('')
 const editText = ref('')
-const editFormat = ref('text')
-const formatOptions = [
-  { label: 'Plain text', value: 'text' },
-  { label: 'FASTA', value: 'fasta' },
-]
 const editError = ref('')
 const mappingEntries = ref([])
 const editingMaterial = computed(() => props.materials.find((item) => item.id === editId.value))
@@ -310,9 +317,13 @@ const mappingOptions = computed(() =>
 
 function kindLabel(kind) {
   return (
-    { paper: 'Paper', text: 'Text', sequence: 'Sequence', table: 'Table', database_case: 'Database reference' }[
-      kind
-    ] || kind
+    {
+      paper: 'Paper',
+      text: 'Text',
+      table: 'Table',
+      database_case: 'Database reference',
+      experiment: 'Experiment',
+    }[kind] || kind
   )
 }
 function sourceLabel(material) {
@@ -320,7 +331,15 @@ function sourceLabel(material) {
   if (material.kind === 'paper')
     return source.submission_id ? `Submission ID ${source.submission_id}` : 'Waiting for extraction'
   if (material.kind === 'table') return `${source.sheet || 'Table'} · ${source.rows?.length || 0} rows`
-  return source.format === 'fasta' ? 'FASTA' : source.format === 'text' ? 'Plain text' : 'Source reference'
+  if (material.kind === 'experiment') {
+    const parts = [
+      source.rna_type,
+      source.sequence ? `${source.sequence.replace(/\s+/g, '').length} nt` : '',
+      source.efficacy?.endpoint,
+    ].filter(Boolean)
+    return parts.length ? `Entered by you · ${parts.join(' · ')}` : 'Entered by you'
+  }
+  return source.format === 'text' ? 'Plain text' : 'Source reference'
 }
 function isActiveTask(id) {
   return ['queued', 'pending', 'running', 'processing', 'extracting', 'retrying'].includes(
@@ -336,8 +355,37 @@ function openAdd() {
   if (props.disabled) return
   pdfError.value = ''
   resetImport()
-  addDialog.value = true
+  panel.value = 'paper'
 }
+function openExperiment() {
+  if (props.disabled) return
+  pdfError.value = ''
+  resetImport()
+  panel.value = 'experiment'
+}
+function closeEntry() {
+  if (uploading.value) return
+  panel.value = ''
+  resetImport()
+}
+async function handleExperimentSubmit(payload) {
+  if (busy.value || uploading.value || !props.submitExperiment) return
+  dialogError.value = ''
+  uploading.value = true
+  try {
+    await props.submitExperiment(payload)
+    panel.value = ''
+    resetImport()
+  } catch (error) {
+    reportError(error)
+  } finally {
+    uploading.value = false
+  }
+}
+const listSummary = computed(() => {
+  const count = props.materials.length
+  return `${count} material${count === 1 ? '' : 's'} · ${props.selection.material_ids.length} selected · list hidden while adding`
+})
 function reportError(error, target = dialogError) {
   target.value = error instanceof Error ? error.message : String(error)
   emit('error', target.value)
@@ -353,7 +401,7 @@ async function submitMaterials() {
     }
     uploading.value = true
     await props.submitImport(importDraft.value)
-    addDialog.value = false
+    panel.value = ''
     resetImport()
   } catch (error) {
     reportError(error)
@@ -381,7 +429,6 @@ function openEdit(mode, item) {
         : mode === 'source'
           ? item.source?.raw_text || ''
           : ''
-  editFormat.value = mode === 'source' ? item.source?.format || 'text' : 'text'
   editError.value = ''
   editDialog.value = true
 }
@@ -396,13 +443,10 @@ function applyEdit() {
   try {
     if (editMode.value === 'source') {
       const material = editingMaterial.value
-      if (!material || !['text', 'sequence'].includes(material.kind)) {
-        throw new Error('This text or sequence material is no longer available.')
+      if (!material || material.kind !== 'text') {
+        throw new Error('This text material is no longer available.')
       }
-      const changed = createTextSource(
-        editText.value,
-        material.kind === 'text' ? 'text' : editFormat.value,
-      )
+      const changed = createTextSource(editText.value, 'text')
       emit('update-material', editId.value, { source: { ...material.source, ...changed } })
     } else if (editMode.value === 'mappings') {
       const source = editingMaterial.value?.source
@@ -463,6 +507,16 @@ function applyEdit() {
 .material-import-section h4 {
   font-size: 24px;
   font-weight: 600;
+}
+.material-entry {
+  padding: 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: #f7faf9;
+}
+.list-collapsed {
+  margin: 4px 0 0;
+  font-size: 12px;
 }
 .table-preview {
   max-height: 240px;

@@ -49,13 +49,18 @@ describe('evidence network contract and layout', () => {
     const selected = artifact.network.edges[0].evidence_unit_ids
     const series = adapter.buildNetworkOption(graph, selected).series[0]
     expect(series).toMatchObject({ type: 'graph', layout: 'none', draggable: true, roam: true })
-    expect(series.links.map((edge) => edge.lineStyle.type)).toEqual(['solid', 'dashed', 'dotted'])
-    expect(series.links[0].lineStyle).toMatchObject({ width: 3, color: '#087f72' })
-    expect(series.data[0].itemStyle).toMatchObject({ color: '#e7f7f2', borderColor: '#087f72' })
+    expect(series.links.map((edge) => edge.lineStyle.type).sort()).toEqual(['dashed', 'dotted', 'solid'])
+    const selectedEdge = series.links.find((edge) => edge.evidence_unit_ids.includes(selected[0]))
+    expect(selectedEdge.lineStyle).toMatchObject({ width: 3, color: '#087f72' })
+    const selectedNode = series.data.slice(0, graph.nodes.length).find((node) => node.evidence_unit_ids.includes(selected[0]))
+    expect(selectedNode.itemStyle).toMatchObject({ color: '#e7f7f2', borderColor: '#087f72' })
     expect(series.data.slice(0, graph.nodes.length).map((node) => node.symbol)).toEqual(['roundRect', 'roundRect', 'roundRect', 'roundRect'])
     expect(series.data.slice(-2).every((node) => node.isLayoutAnchor && node.symbolSize === 0)).toBe(true)
     expect(adapter.buildNetworkOption(graph).series[0].links[0].lineStyle.width).toBe(1.5)
-    expect(adapter.buildNetworkOption(graph, [], {}, graph.nodes[0].id).series[0].links[1].lineStyle.opacity).toBe(0.1)
+    const focused = adapter.buildNetworkOption(graph, [], {}, graph.nodes[0].id).series[0]
+    const unrelated = focused.links.filter((edge) => edge.source !== graph.nodes[0].id && edge.target !== graph.nodes[0].id)
+    expect(unrelated.length).toBeGreaterThan(0)
+    expect(unrelated.every((edge) => edge.lineStyle.opacity === 0.1)).toBe(true)
     expect(adapter.networkCanvasHeight(graph)).toBeGreaterThanOrEqual(620)
     const tooltip = adapter.buildNetworkOption(graph).tooltip.formatter
     expect(tooltip({ dataType: 'node', data: { name: '<paper>' } })).toBe('&lt;paper&gt;')
@@ -85,6 +90,46 @@ describe('evidence network contract and layout', () => {
     expect(adapter.saveNetworkLayout(denied, 'r1', saved)).toBe(false)
     expect(adapter.removeNetworkLayout(denied, 'r1')).toBe(false)
     expect(adapter.saveNetworkLayout(storage, '', saved)).toBe(false)
+  })
+
+  it('groups nodes by entity type instead of one research-object lane', () => {
+    const node = (id, kind, label, type) => ({
+      id, kind, label, evidence_unit_ids: ['u'],
+      object_ref: { object_type: type, object_id: id },
+    })
+    const graph = {
+      nodes: [
+        node('m', 'input', 'Input', 'material'),
+        node('v', 'object', 'Variant 1', 'evidence_variant'),
+        node('g', 'object', 'GeneA', 'gene'),
+        node('t', 'object', 'ncbi_taxonomy:10090', 'taxon'),
+      ],
+      edges: [],
+    }
+    expect(adapter.graphLanes(graph).map((lane) => lane.id)).toEqual(['input', 'paper', 'entity'])
+    const series = adapter.buildNetworkOption(graph).series[0]
+    const data = series.data.slice(0, graph.nodes.length)
+    expect(data.map((item) => item.entityType)).toEqual(['material', 'evidence_variant', 'gene', 'taxon'])
+    expect(data[0].label.formatter).toBe('{kind|Material}\n{title|Input}')
+    expect(data[2].label.formatter).toBe('{kind|Gene}\n{title|GeneA}')
+    // Lanes spread left to right: input, paper, entity.
+    expect(data[1].x).toBeGreaterThan(data[0].x)
+    expect(data[2].x).toBeGreaterThan(data[1].x)
+    expect(adapter.networkCanvasHeight(graph)).toBeGreaterThanOrEqual(620)
+  })
+
+  it('marks an unresolved entity with a dashed border and keeps kind fallback', () => {
+    const resolved = { id: 'g', kind: 'object', label: 'GeneA', evidence_unit_ids: ['u'],
+      object_ref: { object_type: 'gene', object_id: 'g' } }
+    const unresolved = { id: 'u', kind: 'object', label: 'unknown gene', evidence_unit_ids: ['u'],
+      object_ref: { object_type: 'unresolved_gene', object_id: 'u' } }
+    const series = adapter.buildNetworkOption({ nodes: [resolved, unresolved], edges: [] }).series[0]
+    expect(series.data[0].itemStyle.borderType).toBe('solid')
+    expect(series.data[1].itemStyle.borderType).toBe('dashed')
+    expect(series.data[1].label.formatter).toBe('{kind|Unresolved gene}\n{title|unknown gene}')
+    // A node without object_ref still renders through its report role.
+    const legacy = adapter.buildNetworkOption({ nodes: [{ id: 'x', kind: 'input', label: 'x', evidence_unit_ids: ['u'] }], edges: [] }).series[0]
+    expect(legacy.data[0].entityType).toBe('input')
   })
 
   it('renders the ECharts evidence graph, captures positions and restores fixed coordinates', () => {

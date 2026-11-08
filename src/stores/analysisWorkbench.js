@@ -211,7 +211,6 @@ export const useAnalysisWorkbench = defineStore('analysisWorkbench', () => {
     if (patch.title !== undefined) item.title = patch.title
     if (patch.source) {
       const source = clone(patch.source)
-      if (item.kind === 'sequence' && source.raw_text !== item.source.raw_text) delete source.record_types
       item.source = source
     }
   }

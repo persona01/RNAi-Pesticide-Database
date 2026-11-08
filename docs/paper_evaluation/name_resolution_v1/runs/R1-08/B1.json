@@ -1,0 +1,40 @@
+{
+  "answer": "“Oriental armyworm”（东方粘虫）在数据库中的物种名为 **Mythimna separata**，共 **78** 条记录，分布在 5 张表中：\n\n| 表 | 记录数 |\n|---|---|\n| sigs（注射/饲喂 dsRNA） | 12 |\n| higs（转基因植物） | 3 |\n| migs（微生物递送） | 5 |\n| vigs（病毒递送） | 2 |\n| others（其他） | 56 |\n| **合计** | **78** |",
+  "sql_trace": [
+    "SELECT \"Target Pest\", 'sigs' AS table_name FROM sigs WHERE \"Target Pest\" ILIKE '%Mythimna%' OR \"Target Pest\" ILIKE '%armyworm%'\nUNION\nSELECT \"Target Pest\", 'higs' FROM higs WHERE \"Target Pest\" ILIKE '%Mythimna%' OR \"Target Pest\" ILIKE '%armyworm%'\nUNION\nSELECT \"Target Pest\", 'migs' FROM migs WHERE \"Target Pest\" ILIKE '%Mythimna%' OR \"Target Pest\" ILIKE '%armyworm%'\nUNION\nSELECT \"Target Pest\", 'vigs' FROM vigs WHERE \"Target Pest\" ILIKE '%Mythimna%' OR \"Target Pest\" ILIKE '%armyworm%'\nUNION\nSELECT \"Target Pest\", 'others' FROM others WHERE \"Target Pest\" ILIKE '%Mythimna%' OR \"Target Pest\" ILIKE '%armyworm%'",
+    "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Mythimna separata'"
+  ],
+  "final_sql": "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Mythimna separata'",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Mythimna separata'\nUNION ALL SELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Mythimna separata'",
+    "columns": [
+      "table_name",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        12
+      ],
+      [
+        "higs",
+        3
+      ],
+      [
+        "migs",
+        5
+      ],
+      [
+        "vigs",
+        2
+      ],
+      [
+        "others",
+        56
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 78,
+  "wall_s": 6.4
+}

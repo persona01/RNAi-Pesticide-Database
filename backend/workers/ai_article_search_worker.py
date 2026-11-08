@@ -14,6 +14,7 @@ from backend_operator.ai_article_search_db import (
     get_submission,
     log_submission,
     set_submission_warning,
+    touch_submission_heartbeat,
     update_submission_progress,
 )
 from backend_operator.ai_reader_checkpoints import (ensure_checkpoint_schema, load_window, save_window, recover_interrupted)
@@ -29,9 +30,18 @@ from services.ai_article_search_processor import (
 
 IDLE_SLEEP_SECONDS = 3
 DEFAULT_WORKER_COUNT = 1
+HEARTBEAT_SECONDS = 15
+STALE_SECONDS = 90
+RECOVERY_SWEEP_SECONDS = 60
 SLOW_REQUEST_MESSAGE = "A paper extraction request has exceeded 90 seconds. The task is still running."
 _worker_threads = []
 _worker_lock = threading.Lock()
+
+
+def _use_paper_extraction() -> bool:
+    """The data-extraction engine is selected per deployment, not per submission."""
+    return os.getenv("PAPER_EXTRACTION_ENGINE", "legacy").strip().lower() in {
+        "new", "paper_extraction", "paper-extraction"}
 
 
 def _diagnostic_summary(internal_result):
@@ -245,10 +255,27 @@ def _handle_failure(conn, submission_row, exc):
     log_submission(conn, submission_id, 'fail', 'worker', f'Failed; completed windows retained: {exc}')
 
 
+def _heartbeat_loop(submission_id, stop_event):
+    """Renew the lease so another worker's recovery sweep leaves this task alone."""
+    while not stop_event.wait(HEARTBEAT_SECONDS):
+        try:
+            touch_submission_heartbeat(submission_id)
+        except Exception as exc:  # a missed beat is recovered by the next one
+            print(f"[reader-heartbeat] task {submission_id}: {exc}", flush=True)
+
+
 def process_submission(processor, submission_row):
     conn = get_ai_article_search_db()
+    submission_id = submission_row["id"]
+    stop_heartbeat = threading.Event()
+    heartbeat = threading.Thread(
+        target=_heartbeat_loop,
+        args=(submission_id, stop_heartbeat),
+        name=f"reader-heartbeat-{submission_id}",
+        daemon=True,
+    )
+    heartbeat.start()
     try:
-        submission_id = submission_row["id"]
         source_file = submission_row["source_file"]
         file_path = submission_row["file_path"]
         mime_type = submission_row["mime_type"]
@@ -288,6 +315,41 @@ def process_submission(processor, submission_row):
         if _is_cancel_requested(submission_id):
             raise TaskCancelledError("Task cancelled by user.")
 
+        output = None
+        if _use_paper_extraction():
+            from services.paper_extraction import bridge
+
+            result = bridge.extract_pdf(file_path, stage_callback=report_stage)
+            stop_heartbeat.set()
+            row = conn.execute(
+                "SELECT status,stage FROM downstream_reference_submissions WHERE id=%s FOR UPDATE",
+                (submission_id,),
+            ).fetchone()
+            if row is None or row["stage"] == "cancelling" or row["status"] == "cancelled":
+                raise TaskCancelledError("Task cancelled before publication.")
+            persistence_started = time.perf_counter()
+            summary = bridge.persist(
+                conn,
+                submission_id=submission_id,
+                result=result,
+                source_file=source_file,
+                file_path=file_path,
+                mime_type=mime_type,
+                sha256=sha256,
+            )
+            log_submission(conn, submission_id, 'timings', 'worker', json.dumps({
+                **summary.get('diagnostics', {}),
+                'persistence_ms': round((time.perf_counter() - persistence_started) * 1000, 2),
+                'rows': summary.get('rows'),
+                'entries': summary.get('entries'),
+                'evidence_variants': summary.get('evidence_variants'),
+            }, ensure_ascii=False))
+            _clear_warning_message(submission_id, conn)
+            log_submission(conn, submission_id, 'done', 'worker',
+                           'Paper extraction completed successfully.')
+            conn.commit()
+            return
+
         output = processor.run_pdf(
             file_path,
             progress_callback=report_progress,
@@ -299,6 +361,9 @@ def process_submission(processor, submission_row):
             load_window_callback=lambda index, signature: load_window(submission_id, index, signature),
             save_window_callback=lambda index, signature, payload: save_window(submission_id, index, signature, payload),
         )
+        # The lease is no longer needed once extraction finishes, and stopping it
+        # here keeps the heartbeat from waiting on this row's completion lock.
+        stop_heartbeat.set()
         # Serialize completion with cancel; cancellation cannot later publish success.
         row = conn.execute("SELECT status,stage FROM downstream_reference_submissions WHERE id=%s FOR UPDATE", (submission_id,)).fetchone()
         if row is None or row["stage"] == "cancelling" or row["status"] == "cancelled":
@@ -354,36 +419,42 @@ def process_submission(processor, submission_row):
             pass
         raise
     finally:
+        stop_heartbeat.set()
+        heartbeat.join(timeout=1)
         conn.close()
 
 
 def run_forever(worker_name="AI-article-search-worker"):
-    lock_conn = get_ai_article_search_db()
-    try:
-        locked = lock_conn.execute("SELECT pg_try_advisory_lock(71940327) AS locked").fetchone()["locked"]
-        lock_conn.commit()
-        if not locked:
-            print(f"[{worker_name}] Another Reader worker owns the queue", flush=True)
-            return
-        ensure_checkpoint_schema()
-        recover_interrupted()
-        processor = AIArticleSearchProcessor()
-        print(f"[{worker_name}] Started", flush=True)
-        while True:
-            submission_row = claim_next_submission()
-            if submission_row is None:
-                time.sleep(IDLE_SLEEP_SECONDS)
-                continue
+    ensure_checkpoint_schema()
+    # Only tasks whose lease went stale are touched, so starting another worker
+    # can never interrupt one that is actively extracting.
+    recover_interrupted(STALE_SECONDS)
+    processor = AIArticleSearchProcessor()
+    print(f"[{worker_name}] Started", flush=True)
+    last_sweep = time.monotonic()
+    while True:
+        if time.monotonic() - last_sweep >= RECOVERY_SWEEP_SECONDS:
+            last_sweep = time.monotonic()
             try:
-                print(f"[{worker_name}] Processing task {submission_row['id']}", flush=True)
-                process_submission(processor, submission_row)
+                recovered = recover_interrupted(STALE_SECONDS)
+                if recovered:
+                    print(f"[{worker_name}] Recovered {recovered} abandoned task(s)", flush=True)
             except Exception as exc:
-                print(f"[{worker_name}] Task {submission_row['id']} failed: {exc}", flush=True)
-    finally:
-        lock_conn.rollback()
-        lock_conn.execute("SELECT pg_advisory_unlock(71940327)")
-        lock_conn.commit()
-        lock_conn.close()
+                print(f"[{worker_name}] Recovery sweep failed: {exc}", flush=True)
+        try:
+            submission_row = claim_next_submission()
+        except Exception as exc:
+            print(f"[{worker_name}] Claim failed: {exc}", flush=True)
+            time.sleep(IDLE_SLEEP_SECONDS)
+            continue
+        if submission_row is None:
+            time.sleep(IDLE_SLEEP_SECONDS)
+            continue
+        try:
+            print(f"[{worker_name}] Processing task {submission_row['id']}", flush=True)
+            process_submission(processor, submission_row)
+        except Exception as exc:
+            print(f"[{worker_name}] Task {submission_row['id']} failed: {exc}", flush=True)
 
 
 def start_background_workers(worker_count=DEFAULT_WORKER_COUNT):

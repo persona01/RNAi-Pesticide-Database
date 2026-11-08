@@ -30,7 +30,7 @@ const renderedHtml = computed(() => renderMarkdown(props.content || ''))
 .markdown-answer :deep(h2),
 .markdown-answer :deep(h3) {
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
   color: #0f172a;
 }
 
@@ -39,7 +39,7 @@ const renderedHtml = computed(() => renderMarkdown(props.content || ''))
 .markdown-answer :deep(h5),
 .markdown-answer :deep(h6) {
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
   color: #0f172a;
 }
 
@@ -137,7 +137,7 @@ const renderedHtml = computed(() => renderMarkdown(props.content || ''))
 }
 
 .markdown-answer :deep(strong) {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .markdown-answer :deep(code) {

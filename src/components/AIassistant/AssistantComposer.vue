@@ -54,12 +54,12 @@ defineEmits(['update:modelValue', 'send'])
   overflow: hidden;
   border: 1px solid #d9e1e3;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--ui-bg);
   box-shadow: 0 18px 46px rgba(17, 24, 39, 0.08);
 }
 
 .composer-hero {
-  border: 2px solid #245f63;
+  border: 2px solid var(--ui-primary);
   border-radius: 16px;
   box-shadow: 0 18px 36px rgba(36, 95, 99, 0.14);
 }
@@ -68,7 +68,7 @@ defineEmits(['update:modelValue', 'send'])
   max-height: 190px;
   min-height: 58px;
   padding: 2px 14px;
-  color: #111827;
+  color: var(--ui-text);
   font-size: 0.98rem;
   line-height: 1.6;
 }
@@ -95,7 +95,7 @@ defineEmits(['update:modelValue', 'send'])
 }
 
 .composer-tip {
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-size: 0.78rem;
 }
 

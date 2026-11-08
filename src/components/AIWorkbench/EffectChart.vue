@@ -38,7 +38,7 @@ const number = value => Number(value.toPrecision(4)).toString()
 
 <style scoped>
 .chart-scroll { overflow-x: auto; } svg { width: 100%; min-width: 420px; display: block; }
-text { fill: #526779; font-size: 12px; } .axis-title { fill: #243b53; font-size: 13px; }
-.axis { stroke: #9aaea6; fill: none; } .grid { stroke: #e8eeeb; }
-.effect-line { fill: none; stroke: #168271; stroke-width: 2; } .point { fill: #168271; stroke: white; stroke-width: 1; }
+text { fill: var(--ui-text-muted); font-size: 12px; } .axis-title { fill: var(--ui-text); font-size: 13px; }
+.axis { stroke: var(--ui-chart-axis); fill: none; } .grid { stroke: var(--ui-chart-grid); }
+.effect-line { fill: none; stroke: var(--ui-primary); stroke-width: 2; } .point { fill: var(--ui-primary); stroke: white; stroke-width: 1; }
 </style>

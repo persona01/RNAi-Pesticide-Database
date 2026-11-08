@@ -68,6 +68,24 @@ def test_followup_includes_report_and_recent_answer_without_treating_answer_as_s
     assert "not original experimental records" in question
 
 
+def test_paper_analysis_excerpt_reads_model_fields_not_removed_names():
+    stored = completed_report()
+    stored['report']['paper_analysis'] = {
+        'summary': 'Injected dsRNA reduced nymph survival.',
+        'methods': [{'aspect': aspect, 'description': 'Reported method.', 'evaluation': 'Adequate.'}
+                    for aspect in ('biological_effect', 'dose_and_time', 'statistics', 'use_conditions')],
+        'conclusion': 'Knockdown reduced survival.',
+        'gaps': 'No field trial was reported.',
+    }
+    service = SimpleNamespace(get_report=lambda *_: stored)
+    ref = resolve_report_reference(service, 'owner', 'workspace-1', 'report-1')
+    paper = ref['paper_analysis']
+    assert paper['conclusion'] == 'Knockdown reduced survival.'
+    assert paper['gaps'] == 'No field trial was reported.'
+    assert len(paper['methods']) == 4
+    assert 'assessment' not in paper
+
+
 def test_large_default_report_excerpt_fits_budget_without_mutating_saved_report():
     stored = completed_report()
     report = stored['report']

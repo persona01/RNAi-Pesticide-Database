@@ -3,68 +3,120 @@
   "groups": {
     "api_guards": {
       "description": "API 入口的客户端身份、限流容器上限和 facet 列白名单合同。",
-      "paths": ["tests/backend/test_client_identity.py", "tests/backend/test_api_limits.py", "tests/backend/test_facets_contract.py"]
+      "paths": [
+        "tests/backend/test_client_identity.py",
+        "tests/backend/test_api_limits.py",
+        "tests/backend/test_facets_contract.py"
+      ]
+    },
+    "stats_api": {
+      "description": "首页聚合接口的合并返回、ETag 协商缓存与进程内预热。",
+      "paths": [
+        "tests/backend/test_stats_homepage.py"
+      ]
     },
     "reader_record_labels": {
       "description": "论文记录编号、结果呈现、保存与下游读取的定向回归。",
-      "paths": ["tests/backend/test_reader_record_labels.py", "tests/backend/test_ai_reader_contract.py", "tests/backend/test_ai_reader_repository.py", "tests/backend/test_ai_article_search_worker.py", "tests/backend/test_ai_article_search_processor_contract.py"]
+      "paths": [
+        "tests/backend/test_reader_record_labels.py",
+        "tests/backend/test_ai_reader_contract.py",
+        "tests/backend/test_ai_reader_repository.py",
+        "tests/backend/test_ai_article_search_worker.py",
+        "tests/backend/test_ai_article_search_processor_contract.py"
+      ]
     },
     "concise_paper_report": {
       "description": "两部分论文报告、同次提取的绘图数据、可比条件分组与无溯源正文。",
-      "paths": ["tests/backend/test_concise_paper_report.py", "tests/backend/test_reader_window_results.py", "tests/backend/test_workbench_report_reference.py"]
+      "paths": [
+        "tests/backend/test_concise_paper_report.py",
+        "tests/backend/test_workbench_experiment_report.py",
+        "tests/backend/test_reader_window_results.py",
+        "tests/backend/test_workbench_report_reference.py"
+      ]
     },
     "workbench_answer_policy": {
       "description": "报告追问使用已授权摘录、显式数据库查询保留证据审查、问答关闭思考模式。",
-      "paths": ["tests/backend/test_workbench_answer_policy.py", "tests/backend/test_workbench_report_reference.py"]
+      "paths": [
+        "tests/backend/test_workbench_answer_policy.py",
+        "tests/backend/test_workbench_report_reference.py"
+      ]
     },
     "workbench_live_flow": {
       "description": "显式启用的真实读取、HTTP 报告、关联分析及三次报告追问。",
-      "paths": ["tests/requests/test_workbench_live_flow.py"]
+      "paths": [
+        "tests/requests/test_workbench_live_flow.py"
+      ]
     },
     "reader_thinking_mode": {
       "description": "Reader 思考模式请求参数、计时标记及成功片段发布，使用本地模拟。",
-      "paths": ["tests/backend/test_reader_thinking_mode.py", "tests/backend/test_reader_window_results.py"]
+      "paths": [
+        "tests/backend/test_reader_thinking_mode.py",
+        "tests/backend/test_reader_window_results.py"
+      ]
     },
     "ai_assistant_stage_latency": {
       "description": "规划和语义审查的思考模式设置，以及无损去除重复证据输入。",
-      "paths": ["tests/backend/test_ai_assistant_stage_latency.py", "tests/backend/test_ai_assistant_projection_contract.py"]
+      "paths": [
+        "tests/backend/test_ai_assistant_stage_latency.py",
+        "tests/backend/test_ai_assistant_projection_contract.py"
+      ]
     },
     "reader_window_results": {
       "description": "本地检查成功片段发布、全部失败和用户取消；无模型或数据库调用。",
-      "paths": ["tests/backend/test_reader_window_results.py"]
+      "paths": [
+        "tests/backend/test_reader_window_results.py"
+      ]
     },
     "reader_speed": {
       "description": "显式启用的一篇论文真实读取测速；不运行分析或准确性评价。",
-      "paths": ["tests/requests/test_reader_reading_speed.py"]
+      "paths": [
+        "tests/requests/test_reader_reading_speed.py"
+      ]
     },
     "ai_assistant_llm_gateway": {
       "description": "AI Assistant 网关正文、截断错误、状态、超时与取消的最小定向测试。",
-      "paths": ["tests/backend/test_ai_assistant_llm_gateway_status.py"]
+      "paths": [
+        "tests/backend/test_ai_assistant_llm_gateway_status.py"
+      ]
     },
     "workbench_core": {
       "description": "工作台材料、授权快照、仓储与 HTTP 定向测试。",
-      "paths": ["tests/backend/test_workbench_repository.py", "tests/backend/test_workbench_report.py", "tests/backend/test_workbench_report_assembler.py", "tests/backend/test_workbench_report_reference.py"]
+      "paths": [
+        "tests/backend/test_workbench_repository.py",
+        "tests/backend/test_workbench_experiment_material.py",
+        "tests/backend/test_workbench_report.py",
+        "tests/backend/test_workbench_report_assembler.py",
+        "tests/backend/test_workbench_report_reference.py"
+      ]
     },
     "workbench_stream": {
-      "description": "工作台报告 SSE 状态和旧聊天兼容。",
-      "paths": ["tests/backend/test_workbench_stream.py", "tests/backend/test_ai_routes_sse_queue.py"]
+      "description": "工作台报告改为后台作业后的聊天 SSE 兼容与限流。",
+      "paths": [
+        "tests/backend/test_workbench_stream.py",
+        "tests/backend/test_ai_routes_sse_queue.py"
+      ]
+    },
+    "workbench_job": {
+      "description": "工作台报告作业：排队、领取、进度、取消与 worker 循环。",
+      "paths": [
+        "tests/backend/test_workbench_job.py"
+      ]
     },
     "workbench_ai_assistant": {
       "description": "工作台 AI Assistant 编译、工具和报告上下文。",
-      "paths": ["tests/backend/test_workbench_ai_assistant.py", "tests/backend/test_ai_assistant_graph_evidence.py"]
-    },
-    "workbench_sequence": {
-      "description": "有界序列比较与旧 API 兼容。",
-      "paths": ["tests/backend/test_workbench_sequence.py"]
-    },
-    "workbench_chat_sequence": {
-      "description": "聊天所选序列的归类、版本与记录授权。",
-      "paths": ["tests/backend/test_workbench_chat_sequence.py"]
+      "paths": [
+        "tests/backend/test_workbench_ai_assistant.py",
+        "tests/backend/test_ai_assistant_graph_evidence.py"
+      ]
     },
     "workbench_postgres": {
       "description": "工作台隔离 PostgreSQL 状态与并发语义。",
-      "paths": ["tests/backend/test_workbench_postgres.py"],
-      "env": {"RUN_WORKBENCH_POSTGRES_TESTS": "1"}
+      "paths": [
+        "tests/backend/test_workbench_postgres.py"
+      ],
+      "env": {
+        "RUN_WORKBENCH_POSTGRES_TESTS": "1"
+      }
     },
     "workbench_report": {
       "description": "工作台 C：接受证据、五段报告装配、来源索引及网络图契约，无数据库或模型调用。",
@@ -74,11 +126,16 @@
     },
     "workbench_match_network": {
       "description": "论文记录与公共数据库四类字段匹配及网络传输契约。",
-      "paths": ["tests/backend/test_workbench_match_network.py", "tests/backend/test_network_efficacy_analysis.py"]
+      "paths": [
+        "tests/backend/test_workbench_match_network.py",
+        "tests/backend/test_network_efficacy_analysis.py"
+      ]
     },
     "entity_lookup": {
       "description": "实体索引的原始名称、标准名称与数据库记录查找字典。",
-      "paths": ["tests/backend/test_entity_record_lookup.py"]
+      "paths": [
+        "tests/backend/test_entity_record_lookup.py"
+      ]
     },
     "ai_assistant_report_compat": {
       "description": "报告模式增量涉及的 AI Assistant 既有 Composer、投影与证据契约回归。",
@@ -143,6 +200,12 @@
         "tests/backend/test_data_association_graph.py"
       ]
     },
+    "paper_extraction_core": {
+      "description": "新论文提取链路：参考文献切点、位置校验、记录合并与端到端装配。",
+      "paths": [
+        "tests/backend/test_paper_extraction_core.py"
+      ]
+    },
     "data_association_postgres": {
       "description": "数据关联分析 PostgreSQL 发布图集成测试，显式启用数据库测试。",
       "paths": [
@@ -182,7 +245,8 @@
       "paths": [
         "tests/backend/test_direct_sql_baseline.py",
         "tests/backend/test_export_tables_to_csv.py",
-        "tests/backend/test_index_false_positives.py"
+        "tests/backend/test_index_false_positives.py",
+        "tests/backend/test_workbench_sequence_purge.py"
       ]
     },
     "test_router": {

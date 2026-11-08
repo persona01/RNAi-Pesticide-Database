@@ -211,7 +211,7 @@
         <div class="chart-container" style="width: 100%;">
           <template v-if="distributionChartReady">
             <PestDistributionChart
-              :data-loader="fetchPestStats"
+              :data-loader="loadPestStats"
               perf-label="PestDistributionChart"
             />
           </template>
@@ -224,7 +224,7 @@
         <div class="chart-container" style="width: 100%;">
           <template v-if="distributionChartReady">
             <GeneDistributionChart
-              :data-loader="fetchGeneStats"
+              :data-loader="loadGeneStats"
               :clockwise="true"
               perf-label="GeneDistributionChart"
             />
@@ -323,7 +323,7 @@ import { ref, onMounted, onBeforeUnmount, computed, nextTick } from 'vue';
 import CardSwitch from '../../components/CardSwitch.vue';
 import LazyImage from 'src/components/LazyImage.vue'
 import { useHomeSearch } from './useHomeSearch';
-import { fetchHomeStats, fetchPestStats, fetchGeneStats } from '../../api/api.js';
+import { fetchHomepageStats } from '../../api/api.js';
 import { measureAsync, timedAsyncComponent } from 'src/utils/perfTracker.js'
 import {
   stats,
@@ -457,20 +457,25 @@ export default {
     const loadHomeStats = async () => {
       const start = now();
       try {
-        const data = await measureAsync('homepage stats request', () => fetchHomeStats(), {
+        const payload = await measureAsync('homepage stats request', () => fetchHomepageStats(), {
           metric: 'dataRequest',
           route: '/',
           scope: 'home-init',
           label: 'homepage stats request',
           detail: 'homepage stats loaded',
         });
-        applyHomeStats(data);
+        applyHomeStats(payload?.home || payload);
         logPerf('homepage stats request finished', start);
       } catch (err) {
         console.error('Failed to load homepage stats:', err);
         logPerf('homepage stats request failed', start);
       }
     };
+
+    // Both charts read from the same prefetched payload, so the landing page
+    // makes one request instead of three.
+    const loadPestStats = async () => ({ data: (await fetchHomepageStats())?.pests || [] });
+    const loadGeneStats = async () => ({ data: (await fetchHomepageStats())?.genes || [] });
 
     const observeOnce = (targetRef, readyRef) => {
       if (!targetRef.value) return;
@@ -538,8 +543,8 @@ export default {
       methods,
       leftTopChartData,
       rightBottomChartData,
-      fetchPestStats,
-      fetchGeneStats,
+      loadPestStats,
+      loadGeneStats,
       
       // 响应式状态
 

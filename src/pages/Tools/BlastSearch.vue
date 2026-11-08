@@ -1,5 +1,5 @@
 <template>
-  <q-page padding>
+  <q-page class="blast-page">
     <BlastSearch />
   </q-page>
 </template>
@@ -9,5 +9,7 @@ import BlastSearch from 'src/components/BlastSearch.vue';
 </script>
 
 <style scoped>
-
+.blast-page {
+  min-height: calc(100vh - 50px);
+}
 </style>

@@ -44,20 +44,16 @@ def save_window(submission_id, index, signature, payload):
         conn.close()
 
 
-def recover_interrupted():
-    """Caller holds the exclusive Reader worker advisory lock."""
-    conn = get_ai_article_search_db()
-    try:
-        conn.execute('''UPDATE downstream_reference_submissions SET
-            status=CASE WHEN stage='cancelling' THEN 'cancelled' ELSE 'failed' END,
-            stage=CASE WHEN stage='cancelling' THEN 'cancelled' ELSE 'interrupted' END,
-            error_code=CASE WHEN stage='cancelling' THEN 'cancelled' ELSE 'worker_interrupted' END,
-            error_message='Reading was interrupted. Completed sections were retained; resume manually.',
-            warning_message=NULL,finished_at=NOW(),updated_at=NOW(),next_retry_at=NULL
-            WHERE status IN ('processing','retrying')''')
-        conn.commit()
-    finally:
-        conn.close()
+def recover_interrupted(stale_seconds: int = 90):
+    """Fail Reader tasks whose worker stopped refreshing its lease.
+
+    Several Reader workers may run at once, so a task counts as abandoned only
+    when its heartbeat is stale; a live extraction renews it every few seconds
+    and is never touched. Safe to call at startup and periodically.
+    """
+    from backend_operator.ai_article_search_db import recover_stale_submissions
+
+    return recover_stale_submissions(stale_seconds)
 
 
 def retry_submission(submission_id, session_id):

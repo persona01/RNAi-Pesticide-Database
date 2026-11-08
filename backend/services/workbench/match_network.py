@@ -6,6 +6,7 @@ public database rows and returns display-neutral match data.
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Iterable, Mapping
 from functools import lru_cache
 
@@ -60,8 +61,106 @@ def _same_value(source: str, candidate: str, *, category: str) -> tuple[bool, st
     return bool(left and left == right), "normalized" if left and left == right else "unmatched"
 
 
+# Relevance weights come from how much each factor moves the reported
+# mortality in the public tables (target gene 0.42, species 0.33 within a shared
+# gene, application route 0.06, developmental stage 0.03, RNA type ~0).  The
+# first four are scaled to sum to one; RNA type is left out because the tables
+# are almost entirely dsRNA.
+_RELEVANCE_WEIGHTS = {"gene": 0.50, "pest": 0.39, "delivery": 0.07, "stage": 0.04}
+_STAGE_FIELDS = ("pest_developmental_stage", "Pest Developmental Stage")
+_PEST_ORDER_FIELDS = ("pest_order", "Pest Order")
+
+
+def _plain_value(values: Mapping, keys: Iterable[str]) -> str:
+    for key in keys:
+        value = _text(values.get(key))
+        if value:
+            return value
+    return ""
+
+
+def _without_instar(value: str) -> str:
+    return normalize_text(re.sub(r"\s*\([^)]*\)", "", value))
+
+
+def _status_of(matches: Iterable[Mapping], category: str) -> tuple[str, str]:
+    for item in matches:
+        if item.get("category") == category:
+            return str(item.get("status") or ""), str(item.get("method") or "")
+    return "unmatched", ""
+
+
+def _family_level(source_values: Mapping, database_values: Mapping) -> float:
+    """Same genus 0.7, same order 0.4, otherwise 0."""
+    source = normalize_text(_field_value(source_values, "pest"))
+    database = normalize_text(_field_value(database_values, "pest"))
+    if source and database:
+        source_parts, database_parts = source.split(), database.split()
+        if source_parts and database_parts and source_parts[0] == database_parts[0]:
+            return 0.7
+    source_order = _plain_value(source_values, _PEST_ORDER_FIELDS)
+    database_order = _plain_value(database_values, _PEST_ORDER_FIELDS)
+    if source_order and database_order and normalize_text(source_order) == normalize_text(database_order):
+        return 0.4
+    return 0.0
+
+
+def _relevance_score(source_values: Mapping, database_values: Mapping,
+                     matches: Iterable[Mapping]) -> float:
+    """0-1 relevance of one public row as a reference for this paper record.
+
+    A matched field carries its weight in full (0.85 when the gene matched only
+    through the canonical name index).  A missing field is neutral (half the
+    weight); a contradicting gene or a different species keeps the species
+    contribution only when the two records share a genus or an order.
+    """
+    gene_status, gene_method = _status_of(matches, "gene")
+    if gene_status == "matched":
+        gene = 1.0 if gene_method == "direct" else 0.85
+    else:
+        gene = 0.5 if gene_status == "unavailable" else 0.0
+
+    pest_status, _ = _status_of(matches, "pest")
+    if pest_status == "matched":
+        pest = 1.0
+    elif pest_status == "unavailable":
+        pest = 0.5
+    else:
+        pest = _family_level(source_values, database_values)
+
+    route_status, _ = _status_of(matches, "delivery")
+    if route_status == "matched":
+        route = 1.0
+    else:
+        route = 0.5 if route_status == "unavailable" else 0.3
+
+    source_stage = _plain_value(source_values, _STAGE_FIELDS)
+    database_stage = _plain_value(database_values, _STAGE_FIELDS)
+    if not source_stage or not database_stage:
+        stage = 0.5
+    else:
+        stage = 1.0 if _without_instar(source_stage) == _without_instar(database_stage) else 0.6
+
+    score = (gene * _RELEVANCE_WEIGHTS["gene"] + pest * _RELEVANCE_WEIGHTS["pest"]
+             + route * _RELEVANCE_WEIGHTS["delivery"] + stage * _RELEVANCE_WEIGHTS["stage"])
+    return round(score, 3)
+
+
+_SEQUENCE_IDENTITY = 90.0
+_SEQUENCE_COVERAGE = 80.0
+_SEQUENCE_MIN_LENGTH = 21
+_SEQUENCE_MAX_QUERY = 1200
+_SEQUENCE_MAX_CANDIDATES = 4000
+_KMER = 12
+_KMER_SHARE = 0.3
+
+
 def _sequence_matches(source: str, candidates: list[dict]) -> dict[str, dict]:
-    """Exact full-query matching, without alignment budgets hiding later rows."""
+    """Exact containment first, then a local alignment kept inside fixed budgets.
+
+    Identity and coverage are reported as measured; a candidate that only carries
+    a short shared motif is never promoted to a match.
+    """
     def normalized(value):
         return "".join(value.split()).upper().replace("U", "T")
     query = normalized(source)
@@ -69,7 +168,12 @@ def _sequence_matches(source: str, candidates: list[dict]) -> dict[str, dict]:
     if not query or set(query) - allowed:
         return {}
     output = {}
-    for item in candidates:
+    query_kmers = {query[i:i + _KMER] for i in range(0, len(query) - _KMER + 1)}
+    alignable = []
+    # Containment is cheap and exact, so it is checked for every candidate at any
+    # query length; only the alignment fallback is budgeted.
+    align = len(query) <= _SEQUENCE_MAX_QUERY and len(query) >= _SEQUENCE_MIN_LENGTH
+    for item in candidates[:_SEQUENCE_MAX_CANDIDATES]:
         subject = normalized(_field_value(item["values"], "sequence"))
         if not subject or set(subject) - allowed:
             continue
@@ -77,7 +181,38 @@ def _sequence_matches(source: str, candidates: list[dict]) -> dict[str, dict]:
             output[item["id"]] = {"matched": True, "method": "exact_query_containment",
                 "details": {"identity": 100, "coverage": 100, "query_length": len(query),
                             "subject_length": len(subject), "strand": "forward"}}
+            continue
+        if not align:
+            continue
+        if not len(query) * 0.5 <= len(subject) <= len(query) * 2:
+            continue
+        # Cheap k-mer prefilter: only candidates sharing enough 12-mers are aligned.
+        subject_kmers = {subject[i:i + _KMER] for i in range(0, len(subject) - _KMER + 1)}
+        if not query_kmers or len(query_kmers & subject_kmers) / len(query_kmers) < _KMER_SHARE:
+            continue
+        alignable.append((item, subject))
+    if not alignable:
+        return output
+    for item, subject in alignable:
+        alignment = _local_alignment(query, subject)
+        if alignment is None:
+            continue
+        output[item["id"]] = alignment
     return output
+
+
+@lru_cache(maxsize=4096)
+def _local_alignment(query: str, subject: str) -> dict | None:
+    from services.sequence_service import smith_waterman
+    score, aln_q, _aln_s, midline, *_ = smith_waterman(query, subject)
+    if score <= 0 or not aln_q:
+        return None
+    identity = midline.count("|") / len(aln_q) * 100
+    coverage = len(aln_q.replace("-", "")) / len(query) * 100
+    matched = identity >= _SEQUENCE_IDENTITY and coverage >= _SEQUENCE_COVERAGE
+    return {"matched": matched, "method": "smith_waterman_local",
+            "details": {"identity": round(identity, 2), "coverage": round(coverage, 2),
+                        "query_length": len(query), "subject_length": len(subject), "strand": "forward"}}
 
 
 def build_match_network(source_entry: Mapping, candidates: Iterable[Mapping],
@@ -135,8 +270,9 @@ def build_match_network(source_entry: Mapping, candidates: Iterable[Mapping],
         categories = [item["category"] for item in matches if item["status"] == "matched"]
         if categories:
             output.append({"id": candidate["id"], "label": candidate["label"], "database_ref": candidate["database_ref"],
-                           "matched_categories": categories, "match_count": len(categories), "matches": matches})
-    output.sort(key=lambda item: (-item["match_count"], item["label"], item["id"]))
+                           "matched_categories": categories, "match_count": len(categories), "matches": matches,
+                           "score": _relevance_score(source_values, candidate["values"], matches)})
+    output.sort(key=lambda item: (-item["score"], -item["match_count"], item["label"], item["id"]))
     return {"source_evidence_unit_id": source_entry["evidence_unit_id"],
             "source_ref": source_ref, "source_label": str(source_values.get("display_label") or source_ref["object_id"]),
             "categories": list(MATCH_CATEGORIES), "candidates": output,
@@ -202,7 +338,7 @@ def build_combined_network(sources, candidates):
             target_id = "database:" + match["id"]
             nodes.setdefault(target_id, {"id": target_id, "kind": "database", "label": match["label"],
                                          "database_ref": match["database_ref"]})
-            compact = {key: match[key] for key in ("id", "label", "database_ref", "matched_categories", "match_count")}
+            compact = {key: match[key] for key in ("id", "label", "database_ref", "matched_categories", "match_count", "score")}
             edge = {**compact, "id": f"{source_id}->{target_id}", "source": source_id, "target": target_id}
             edges.append(edge)
         matches.append({"source_evidence_unit_id": source_id, "candidates": [

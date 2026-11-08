@@ -20,83 +20,66 @@ export function validateImportFile(file) {
   return extension
 }
 
-export function createTextSource(rawText, format = 'text') {
-  if (typeof rawText !== 'string' || !rawText.trim()) throw new Error('Enter text or a sequence.')
+export function createTextSource(rawText) {
+  if (typeof rawText !== 'string' || !rawText.trim()) throw new Error('Enter text.')
   if (rawText.length > IMPORT_LIMITS.textChars)
-    throw new Error('Text and sequence imports are limited to 200,000 characters.')
-  if (!['text', 'fasta'].includes(format)) throw new Error('Choose text or FASTA format.')
-  return { format, raw_text: rawText }
+    throw new Error('Text imports are limited to 200,000 characters.')
+  return { format: 'text', raw_text: rawText }
 }
+export const EXPERIMENT_ENDPOINTS = Object.freeze([
+  { label: 'Mortality', value: 'Mortality' },
+  { label: 'Survival rate', value: 'Survival rate' },
+  { label: 'Knockdown efficiency', value: 'Knockdown efficiency' },
+])
+export const EXPERIMENT_SEQUENCE_LIMIT = 200000
 
-/** Display-only sequence metadata. Positions are one-based; raw_position indexes
- * UTF-16 code units in raw_text, position counts non-whitespace record characters.
- * length includes ambiguous and invalid characters. gc_fraction is in [0, 1].
- */
-export function previewSequence(source) {
-  const { raw_text: rawText } = source || {}
-  const format = ['plain', 'sequence'].includes(source?.format) ? 'text' : source?.format
-  if (typeof rawText !== 'string' || !['text', 'fasta'].includes(format)) {
-    throw new Error('Expected a text or FASTA source with raw_text.')
+/** One self-reported experiment record. Only filled fields are sent; the server
+ * normalizes names and rejects anything it cannot map or compare. */
+export function createExperimentSource(form = {}) {
+  const text = (key) => (typeof form[key] === 'string' ? form[key].trim() : '')
+  const source = {}
+  const gene = text('target_gene')
+  if (gene) source.target_gene = gene
+  const pest = text('target_pest')
+  if (pest) source.target_pest = pest
+  if (form.rna_type) {
+    if (!['siRNA', 'dsRNA', 'unclassified'].includes(form.rna_type))
+      throw new Error('Choose siRNA, dsRNA or unclassified as the RNA type.')
+    source.rna_type = form.rna_type
   }
-  if (rawText.length > IMPORT_LIMITS.textChars)
-    throw new Error('Sequence preview is limited to 200,000 characters.')
-  const records = []
-  let current
-  function newRecord(header = '') {
-    current = {
-      record: records.length + 1,
-      header,
-      normalized_sequence: '',
-      length: 0,
-      canonical_count: 0,
-      gc_count: 0,
-      gc_fraction: null,
-      ambiguity_chars: [],
-      invalid_chars: [],
-    }
-    records.push(current)
+  const sequence = text('sequence')
+  if (sequence) {
+    if (sequence.includes('>'))
+      throw new Error('Enter one sequence record; add each FASTA record as a separate experiment.')
+    const letters = sequence.replace(/\s+/g, '').toUpperCase()
+    if (!letters) throw new Error('The sequence contains no nucleotides.')
+    if (letters.length > EXPERIMENT_SEQUENCE_LIMIT)
+      throw new Error('The sequence is limited to 200,000 nucleotides.')
+    if (!/^[ACGTURYSWKMBDHVN]+$/.test(letters))
+      throw new Error('The sequence may contain only A, C, G, T, U, R, Y, S, W, K, M, B, D, H, V and N.')
+    source.sequence = sequence
   }
-  for (const line of rawText.matchAll(/([^\r\n]*)(?:\r\n|\r|\n|$)/g)) {
-    const text = line[1]
-    if (format === 'fasta' && /^\s*>/.test(text)) {
-      newRecord(text.slice(text.indexOf('>') + 1))
-      continue
-    }
-    let offset = line.index
-    for (const original of text) {
-      const rawPosition = offset + 1
-      offset += original.length
-      if (/\s/u.test(original)) continue
-      if (!current) newRecord()
-      // Only ASCII letters are case-normalized; invalid Unicode is not expanded.
-      const char = /[a-z]/.test(original) ? original.toUpperCase() : original
-      current.normalized_sequence += char
-      current.length++
-      if ('ACGTU'.includes(char)) {
-        current.canonical_count++
-        if ('GC'.includes(char)) current.gc_count++
-      } else {
-        const location = { char, position: current.length, raw_position: rawPosition }
-        if ('RYSWKMBDHVN'.includes(char)) current.ambiguity_chars.push(location)
-        else current.invalid_chars.push(location)
-      }
-    }
+  const delivery = text('delivery')
+  if (delivery) source.delivery = delivery
+  const efficacy = form.efficacy || {}
+  const rawValue = efficacy.value
+  const filledValue = rawValue !== '' && rawValue !== null && rawValue !== undefined
+  // The unit defaults to "%", so it alone never counts as filling the group.
+  if (filledValue || efficacy.endpoint) {
+    const endpoint = String(efficacy.endpoint || '')
+    if (!EXPERIMENT_ENDPOINTS.some((item) => item.value === endpoint))
+      throw new Error('Choose the efficacy endpoint.')
+    if (!filledValue) throw new Error('Enter the efficacy value.')
+    const value = Number(rawValue)
+    if (!Number.isFinite(value) || value < 0)
+      throw new Error('The efficacy value must be a non-negative number.')
+    const unit = String(efficacy.unit ?? '').trim() || '%'
+    if (unit === '%' && value > 100) throw new Error('A percentage cannot exceed 100.')
+    source.efficacy = { endpoint, value, unit }
   }
-  if (!records.length) newRecord()
-  for (const record of records) {
-    record.gc_fraction = record.canonical_count ? record.gc_count / record.canonical_count : null
-  }
-  return {
-    format,
-    raw_text: rawText,
-    normalization: {
-      whitespace: 'removed_for_display',
-      case: 'ASCII_uppercase_for_display',
-      u_t_conversion: false,
-      note: 'Whitespace is removed and ASCII lowercase letters are converted to uppercase in the preview only. U and T are not converted; the original text is unchanged.',
-    },
-    records,
-  }
+  if (!Object.keys(source).length) throw new Error('Fill in at least one field.')
+  const label = [source.target_gene, source.target_pest].filter(Boolean).join(' · ')
+  return { kind: 'experiment', title: label || 'My experiment', source }
 }
 
 export function createPaperMaterial(title, submissionId) {

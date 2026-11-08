@@ -108,7 +108,6 @@ def search_sequences(conn, query, databases, *, match_score=2, mismatch_penalty=
     """Return the legacy /api/blastn list, including its uncalibrated evalue.
 
     Preserves literal-symbol scoring, traceback, rounded-score sorting and
-    slicing. Use sequence_similarity_search for bounded report computations.
     The caller closes conn.
     """
     query = _normalize_sequence(query)
@@ -127,117 +126,6 @@ def search_sequences(conn, query, databases, *, match_score=2, mismatch_penalty=
         results.append({**candidate, 'sequence': subject, **result, 'evalue': f'{evalue:.2e}'})
     results.sort(key=lambda result: result['score'], reverse=True)
     return results[:results_count]
-
-
-def _report_sequence(value, max_length):
-    if not isinstance(value, str) or len(value) > MAX_RAW_LENGTH:
-        raise ValueError('sequence must be a bounded string')
-    sequence = _normalize_sequence(value).replace('U', 'T')
-    if not sequence or len(sequence) > max_length:
-        raise ValueError('sequence length outside report bounds')
-    if set(sequence) - set('ACGTRYSWKMBDHVN'):
-        raise ValueError('sequence contains non-IUPAC nucleotide symbols')
-    return sequence
-
-
-def sequence_similarity_search(query, candidates=None, *, conn=None, databases=None,
-                               sequence_target='rna_pesticide', match_score=2,
-                               mismatch_penalty=-0.5, gap_open=-2, gap_extend=-1,
-                               results_count=5, max_candidates=MAX_CANDIDATES,
-                               max_dp_cells=MAX_DP_CELLS, rna_class=None):
-    """Bounded report computation over already-authorized candidate mappings.
-
-    Choose explicit candidates OR a caller-owned connection and database list.
-    Returns results, method and scope; no statistical significance is estimated.
-    Coordinates are 1-based inclusive; coverage and identity are percentages.
-    Invalid sequences fail explicitly; budget exhaustion is reported in scope.
-    """
-    for name, value, ceiling in (
-        ('results_count', results_count, 200),
-        ('max_candidates', max_candidates, MAX_CANDIDATES),
-        ('max_dp_cells', max_dp_cells, MAX_DP_CELLS),
-    ):
-        if type(value) is not int or not 1 <= value <= ceiling:
-            raise ValueError(f'{name} outside report bounds')
-    parameters = dict(match_score=match_score, mismatch_penalty=mismatch_penalty,
-                      gap_open=gap_open, gap_extend=gap_extend)
-    for name, low, high in (('match_score', 0, 20), ('mismatch_penalty', -20, 0),
-                            ('gap_open', -50, 0), ('gap_extend', -20, 0)):
-        value = parameters[name]
-        if (isinstance(value, bool) or not isinstance(value, (int, float))
-                or not math.isfinite(value) or not low <= value <= high
-                or (name == 'match_score' and value == 0)
-                or (name in ('gap_open', 'gap_extend') and value == 0)):
-            raise ValueError(f'invalid {name}')
-    if sequence_target not in VALID_SEQUENCE_TARGETS:
-        raise ValueError('invalid sequence target')
-    if rna_class not in (None, 'siRNA', 'dsRNA'):
-        raise ValueError('invalid RNA class filter')
-    if candidates is not None:
-        if conn is not None or databases is not None:
-            raise ValueError('choose explicit candidates or database scope')
-        source = iter(candidates)
-        tables = []
-    else:
-        if conn is None or not isinstance(databases, (list, tuple)) or not databases:
-            raise ValueError('database scope and connection required')
-        if any(table not in VALID_TABLES for table in databases):
-            raise ValueError('invalid database scope')
-        tables = list(dict.fromkeys(databases))
-        source = _iter_database_sequences(conn, tables, sequence_target, limit=max_candidates + 1,
-                                          rna_class=rna_class)
-    query = _report_sequence(query, MAX_QUERY_LENGTH)
-    results, examined, cells, truncated = [], 0, 0, False
-    stop_reason = None
-    for candidate in source:
-        if examined >= max_candidates:
-            truncated, stop_reason = True, 'max_candidates'
-            break
-        if not isinstance(candidate, Mapping):
-            raise ValueError('candidate must be a mapping')
-        subject = _report_sequence(candidate.get('sequence'), MAX_SUBJECT_LENGTH)
-        required = len(query) * len(subject)
-        if required > MAX_ALIGNMENT_CELLS or cells + required > max_dp_cells:
-            truncated, stop_reason = True, 'dp_cell_budget'
-            break
-        examined += 1
-        cells += required
-        result = _alignment_result(query, subject,
-                                   {**parameters, 'canonical_only': True},
-                                   affine_traceback=True)
-        if result is not None:
-            provenance = deepcopy(dict(candidate))
-            provenance.pop('evalue', None)
-            results.append({**provenance, **result, 'sequence': subject,
-                            'direction': 'forward',
-                            'query_coverage': round((result['query_end'] - result['query_start'] + 1) / len(query) * 100, 2),
-                            'subject_coverage': round((result['subject_end'] - result['subject_start'] + 1) / len(subject) * 100, 2)})
-    results.sort(key=lambda result: result['score'], reverse=True)
-    return {
-        'results': results[:results_count],
-        'method': {
-            'algorithm': 'Smith-Waterman', 'parameters': parameters,
-            'gap_cost': 'gap_open + length * gap_extend',
-            'direction': 'forward', 'coordinates': '1-based inclusive',
-            'normalization': 'remove whitespace; uppercase; U -> T',
-            'ambiguity': 'IUPAC ambiguity symbols always score as mismatches',
-            'identity': 'canonical matches / alignment columns * 100',
-            'coverage': 'aligned ungapped span / full normalized sequence length * 100',
-            'significance': 'not estimated; no calibrated evalue',
-        },
-        'scope': {
-            'databases': tables, 'sequence_target': sequence_target,
-            'rna_class_filter': rna_class,
-            'candidates_examined': examined, 'dp_cells': cells,
-            'max_candidates': max_candidates, 'max_dp_cells': max_dp_cells,
-            'max_alignment_cells': MAX_ALIGNMENT_CELLS,
-            'max_query_length': MAX_QUERY_LENGTH, 'max_subject_length': MAX_SUBJECT_LENGTH,
-            'truncated': truncated, 'stop_reason': stop_reason,
-            'results_truncated': len(results) > results_count,
-            'limitations': ['Forward-only local alignment; reverse complement not searched.',
-                            'No whole-genome scan or dedicated off-target assessment.'],
-        },
-    }
 
 
 def smith_waterman(query, subject, match_score=2, mismatch_penalty=-0.5,

@@ -7,11 +7,45 @@ from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 import json
 
+from services.fact_graph.schema import variant_node_id
 from services.workbench.contracts import WorkbenchEvidenceRow, WorkbenchToolFacts
 from services.workbench.materials import content_hash
+from .graph_tools import node_label
 from .workbench_tool_contracts import (
     MaterialEvidenceParams, TableSummaryParams, validate_workbench_access,
 )
+
+# Relations a Reader variant already carries in its published graph. Source
+# locators stay in ``source_locators`` and are never drawn as objects.
+_RECORD_PREDICATES = frozenset({
+    "VARIANT_TARGETS_GENE", "VARIANT_TARGETS_PEST", "VARIANT_USES_SEQUENCE",
+    "VARIANT_HAS_CONDITION", "VARIANT_REPORTS_OUTCOME",
+})
+
+
+def record_relations(graph, variant_id):
+    """The relations published for one Reader record, never inferred from its fields."""
+    if graph is None:
+        return []
+    source = graph.nodes.get(variant_id)
+    relations = []
+    for edge in sorted(
+        (edge for edge in graph.edges
+         if edge.get("subject_id") == variant_id and edge.get("predicate") in _RECORD_PREDICATES),
+        key=lambda edge: (str(edge.get("predicate")), str(edge.get("object_id"))),
+    ):
+        target = graph.nodes.get(edge.get("object_id"))
+        if target is None:
+            continue
+        relations.append({
+            "source": {"object_type": "evidence_variant", "object_id": variant_id},
+            "target": {"object_type": target["node_type"], "object_id": target["node_id"]},
+            "relation": str(edge["predicate"]),
+            "claim_type": "reported_result",
+            "source_label": node_label(source) if source else variant_id,
+            "target_label": node_label(target),
+        })
+    return relations
 
 
 def _row(context, material, key, data, *, source_kind="user_material", locators=(),
@@ -28,14 +62,9 @@ def _row(context, material, key, data, *, source_kind="user_material", locators=
     )
 
 
-def _material_rows(context, material):
+def _material_rows(context, material, graph_snapshot=None):
     normalized = material.normalized
     base = {"material_id": normalized.get("origin_material_id", material.id)}
-    if material.kind == "sequence":
-        return [_row(context, material, ["record", r["record_id"]], r,
-                     locators=({**base, "record_id": r["record_id"], "start": 1, "end": r["length"]},),
-                     limitations=("Sequence and labels are user supplied; no experimental effect is established.",))
-                for r in normalized["records"]]
     if material.kind == "text":
         text = normalized["raw_text"]
         return [_row(context, material, ["text", start], {"text": text[start:start + 4000]},
@@ -47,6 +76,12 @@ def _material_rows(context, material):
                      locators=({**base, "sheet": normalized["sheet"], "row": number,
                                 "column_start": 1, "column_end": len(values)},))
                 for number, values in zip(normalized["row_numbers"], normalized["rows"])]
+    if material.kind == "experiment":
+        record = dict(normalized["record"])
+        return [_row(context, material, ["experiment"], record,
+                     locators=tuple({"material_id": material.id, "field": key}
+                                    for key in normalized.get("provided_fields") or ()),
+                     limitations=("Recorded by the user; no database or model check establishes the reported effect.",))]
     if material.kind == "database_case":
         locator = {"table_name": normalized["table"], "row_id": normalized["row_id"]}
         return [_row(context, material, locator, normalized["record"], source_kind="database",
@@ -68,10 +103,17 @@ def _material_rows(context, material):
                          for page in record.get("source_pages", ())) or (
                           {"submission_id": entities["submission_id"], "entry_id": record["entry_id"],
                            "evidence_variant_id": record["evidence_variant_id"], "locator_status": "page_missing"},)
+        variant_id = variant_node_id(entities["submission_id"], record["evidence_variant_id"])
+        relations = record_relations(graph_snapshot, variant_id)
+        limitations = ["Reader validation status is not a confirmed positive-effect label."]
+        if graph_snapshot is None:
+            limitations.append("The published fact graph for this submission was unavailable; the record carries no graph relations.")
+        elif not relations:
+            limitations.append("The published fact graph has no relations for this record.")
         rows.append(_row(context, material, record["evidence_variant_id"], data, source_kind="reader",
                          locators=locators, conditions=(record.get("record") or {},),
-                         subject={"object_type": "evidence_variant", "object_id": record["evidence_variant_id"]},
-                         limitations=("Reader validation status is not a confirmed positive-effect label.",)))
+                         subject={"object_type": "evidence_variant", "object_id": variant_id},
+                         relations=relations, limitations=tuple(limitations)))
     return rows
 
 
@@ -102,11 +144,11 @@ def _field_columns():
     return columns
 
 
-def _materials(params, context):
+def _materials(params, context, graph_snapshot=None):
     rows, warnings = [], []
     for material_id in params.material_ids:
         material = _read(context, material_id)
-        generated = _material_rows(context, material)
+        generated = _material_rows(context, material, graph_snapshot)
         if material.kind == "paper" and material.normalized["reader_entities"].get("has_more"):
             warnings.append(f"{material_id}: Reader snapshot is limited to the first 200 persisted variants.")
         if params.field_concepts:
@@ -119,9 +161,6 @@ def _materials(params, context):
                         if candidate in row.data:
                             data[key] = row.data[candidate]
                             break
-                if getattr(context, "sequence_chat", False) and material.kind == "sequence":
-                    data.update({key: row.data[key] for key in
-                                 ("length", "length_class", "rna_class", "class_source") if key in row.data})
                 missing = tuple(f"Requested field not present: {key}" for key in params.field_concepts if key not in data)
                 projected.append(row.model_copy(update={"data": data, "limitations": (*row.limitations, *missing)}))
             generated = projected
@@ -194,68 +233,10 @@ def _table(params, context):
                  warnings=("Non-numeric or missing values were excluded; never substituted with zero.",) if excluded else ())
 
 
-def _sequence(params, context, evidence):
-    from services.sequence_service import sequence_similarity_search
-    from .catalog import TABLE_GROUPS
-    def unit(eid, uid):
-        return next(r for r in evidence[eid].facts["rows"] if r["evidence_unit_id"] == uid)
-    query = unit(params.query_evidence_id, params.query_unit_id)
-    for mid in query["material_ids"]:
-        _read(context, mid)  # Current authorization, even for already-read evidence.
-    options = {key: getattr(params, key) for key in ("match_score", "mismatch_penalty", "gap_open", "gap_extend")}
-    options.update(results_count=params.limit, sequence_target=params.sequence_target)
-    if params.candidate_refs:
-        candidates = []
-        for ref in params.candidate_refs:
-            row = unit(ref.evidence_id, ref.evidence_unit_id)
-            for mid in row["material_ids"]:
-                _read(context, mid)
-            candidates.append({"sequence": row["data"]["sequence"], "evidence_unit_id": ref.evidence_unit_id,
-                               "source_locators": row["source_locators"], "subject_ref": row.get("subject_ref"),
-                               "material_ids": row["material_ids"]})
-        result = sequence_similarity_search(query["data"]["sequence"], candidates, **options)
-    else:
-        from database import get_db
-        from .resource_budget import RESOURCE_BUDGET
-        if getattr(context, "sequence_chat", False) and context.selected_rna_class != "unclassified":
-            options["rna_class"] = context.selected_rna_class
-        with RESOURCE_BUDGET.acquire("db"):
-            conn = get_db()
-            try:
-                result = sequence_similarity_search(query["data"]["sequence"], conn=conn,
-                    databases=TABLE_GROUPS[params.table_group], **options)
-            finally:
-                conn.close()
-    method = {**result["method"], "implementation_version": "workbench-sw/1", "search_scope": result["scope"],
-              "report_id": context.report_id, "query_evidence_id": params.query_evidence_id,
-              "query_unit_id": params.query_unit_id, "table_group": params.table_group,
-              "source_domain": "database_public" if params.table_group else "selected_materials",
-              "execution_complete": not result["scope"]["truncated"]}
-    rows = []
-    for index, alignment in enumerate(result["results"]):
-        subject = alignment.get("subject_ref") or {"object_type": "database_record",
-                        "object_id": f"{alignment.get('database')}:{alignment.get('row_id')}"}
-        subject_locators = alignment.get("source_locators") or [{"table_name": alignment.get("database"),
-                           "row_id": alignment.get("row_id"), "field": alignment.get("sequence_field")}]
-        material_ids = tuple(dict.fromkeys((*query["material_ids"], *alignment.get("material_ids", ()))))
-        rows.append(WorkbenchEvidenceRow(
-            evidence_unit_id="wu:" + content_hash([context.report_id, params.model_dump(mode="json"), index, subject])[:32],
-            source_kind="computation", material_ids=material_ids, source_locators=(*query["source_locators"], *subject_locators),
-            data=alignment, parameters=method, subject_ref=query.get("subject_ref"),
-            relations=({"source": query["subject_ref"], "target": subject, "relation": "该区间序列相似",
-                        "claim_type": "computed_relation"},) if query.get("subject_ref") else (),
-            limitations=tuple(result["scope"]["limitations"]), retrieved_at=context.snapshot.created_at))
-    # Counts describe returned computed alignments, never an unsearched database.
-    warnings = tuple(result["scope"]["limitations"])
-    if result["scope"]["truncated"] or result["scope"]["results_truncated"]:
-        warnings += ("Bounded search/result selection was truncated; counts are not database totals.",)
-    return _page(rows, params, warnings=warnings, parameters=method)
-
-
-def execute_workbench_tool(call, params, analysis_context, evidence_by_id):
+def execute_workbench_tool(call, params, analysis_context, evidence_by_id, graph_snapshot=None):
     validate_workbench_access(params, analysis_context, evidence_by_id)
     if isinstance(params, MaterialEvidenceParams):
-        return _materials(params, analysis_context)
+        return _materials(params, analysis_context, graph_snapshot)
     if isinstance(params, TableSummaryParams):
         return _table(params, analysis_context)
-    return _sequence(params, analysis_context, evidence_by_id)
+    raise ValueError("unsupported_workbench_tool")

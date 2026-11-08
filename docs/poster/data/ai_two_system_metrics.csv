@@ -1,0 +1,11 @@
+system,metric,value_pct,numerator,denominator,definition,source_file,note
+AI Reader (DeepSeek + harness),precision,89.78,290,323,"TP / (TP + FP); denominator is returned facts",docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/SUITE_EVALUATION.json,"10 papers; TP 290, FP 33"
+AI Reader (DeepSeek + harness),recall,90.91,290,319,"TP / scored gold facts; denominator is scored_gold_fact_count",docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/SUITE_EVALUATION.json,"scored gold 319 (standard_excluded 10)"
+AI Reader (DeepSeek + harness),f1,90.34,,,"harmonic mean of precision and recall",docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/SUITE_EVALUATION.json,"2TP / (2TP + FP + FN)"
+AI Reader (DeepSeek + harness),tp,290,,,true positives,docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/SUITE_EVALUATION.json,
+AI Reader (DeepSeek + harness),fp,33,,,false positives,docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/SUITE_EVALUATION.json,
+AI Reader (DeepSeek + harness),fn,29,,,false negatives,docs/paper_evaluation/ai_reader_deepseek_v4/full10_real_llm_v4r2_20260728/SUITE_EVALUATION.json,
+AI Assistant (V16, DeepSeek + harness),answer_success_rate,46.00,23,50,"cases scoring >= 0.75 on a five-level rubric",docs/paper_evaluation/initial-v1.0.0/ai_assistant/assistant_user_accuracy_metrics.json,"answer-level, NOT precision/recall/F1"
+AI Assistant (V16, DeepSeek + harness),fully_correct_rate,26.00,13,50,"cases scoring 1.0",docs/paper_evaluation/initial-v1.0.0/ai_assistant/assistant_user_accuracy_metrics.json,"answer-level, NOT precision/recall/F1"
+AI Assistant (V16, DeepSeek + harness),mean_user_score,53.00,,,"mean of five-level scores, expressed here as percent of maximum",docs/paper_evaluation/initial-v1.0.0/ai_assistant/assistant_user_accuracy_metrics.json,"raw value 0.530"
+AI Assistant (V16, DeepSeek + harness),unusable_rate,28.00,14,50,"cases scoring 0.00",docs/paper_evaluation/initial-v1.0.0/ai_assistant/assistant_user_accuracy_metrics.json,"answer-level, NOT precision/recall/F1"

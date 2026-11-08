@@ -7,14 +7,14 @@ from typing import Any
 from .contracts import EvidenceItem
 from .tool_specs import TOOL_SPEC_REGISTRY
 
-WORKBENCH_TOOLS = frozenset({"material_evidence_query", "sequence_similarity_search", "table_summary"})
+WORKBENCH_TOOLS = frozenset({"material_evidence_query", "table_summary"})
 
 
 def evidence_unit_metadata(item: EvidenceItem, value: Any, suffix: str) -> dict[str, Any]:
     """Stable unit identity plus full provenance; no scientific inference."""
     row = value if isinstance(value, dict) else {}
     source_kind = row.get("source_kind") or (
-        "computation" if item.tool in {"sequence_similarity_search", "table_summary"} else
+        "computation" if item.tool == "table_summary" else
         "user_material" if item.tool == "material_evidence_query" else "database"
     )
     unit_id = row.get("evidence_unit_id")

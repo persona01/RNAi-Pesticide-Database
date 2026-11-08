@@ -9,6 +9,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { chartColors } from './chartTheme.js'
 import * as echarts from 'echarts'
 
 const props = defineProps({
@@ -123,10 +124,10 @@ const initChart = () => {
         label: {
           show: index === i, // Only the matching slice shows the label
           position: 'outside',
-          color: '#333',
+          color: chartColors.text,
           formatter: `{b|${item.name}}`,
           rich: {
-            b: { fontSize: 12, color: '#333', fontWeight: 'bold' },
+            b: { fontSize: 12, color: chartColors.text, fontWeight: 'bold' },
           }
         }
       }))

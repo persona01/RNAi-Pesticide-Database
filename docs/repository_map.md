@@ -85,7 +85,7 @@
 
 | 之前 | 之后 | 内容 | 使用者 |
 |---|---|---|---|
-| `test/AI_reader_test/` | `data/fixtures/ai_reader/` | 18 个 PDF + `frozen_ai_reader_v8_manifest.json` | `tools/paper_evaluation/*`、`tests/requests/*`、`scripts/testing/check_workbench_submit.mjs` |
+| `test/AI_reader_test/` | `data/fixtures/ai_reader/` | 18 个 PDF + `frozen_ai_reader_v8_manifest.json` | `tools/paper_evaluation/*`、`tests/requests/*` |
 | `test/backend_operator/` | `data/reference_caches/` | `species_alias_cache.json`、`ncbi_cache.json` 等 7 个 | `scripts/maintenance/build_ai_indexes.py`、`build_species_alias_cache.py`、`fill_chinese_names.py` **直接读写** |
 | `test/error_reports/` | `data/artifacts/error_reports/` | 旧错误报告 2 个 | 无（仅存档） |
 | `test/uploads/` | `data/fixtures/uploads/` | 历史上传样例 2 个 | 无 |

@@ -1,0 +1,50 @@
+{
+  "answer": "查询结果显示，数据库中 \"fall armyworm\" 对应的存储物种名为 **Spodoptera frugiperda**（草地贪夜蛾）。各表记录数如下：\n\n| 表 | 目标害虫 | 记录数 |\n|---|---|---|\n| sigs | Spodoptera frugiperda | 35 |\n| higs | Spodoptera frugiperda | 1 |\n| migs | Spodoptera frugiperda | 20 |\n| vigs | Spodoptera frugiperda | 12 |\n| vigs | Spodoptera frugiperda, Rhopalosiphum maidis（混合标注） | 1 |\n| others | Spodoptera frugiperda | 139 |\n| **合计** | | **208** |\n\n说明：合计 208 条中，有 1 条（vigs 表）记录的 \"Target Pest\" 字段同时标注了 Spodoptera frugiperda 和 Rhopalosiphum maidis（玉米蚜），该条已计入。若需严格排除混合标注记录，则为 207 条。",
+  "sql_trace": [
+    "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\""
+  ],
+  "final_sql": "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS tbl, \"Target Pest\", count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%frugiperda%' OR \"Target Pest\" ILIKE '%armyworm%' GROUP BY \"Target Pest\"",
+    "columns": [
+      "tbl",
+      "Target Pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        "Spodoptera frugiperda",
+        35
+      ],
+      [
+        "higs",
+        "Spodoptera frugiperda",
+        1
+      ],
+      [
+        "migs",
+        "Spodoptera frugiperda",
+        20
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda",
+        12
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda, Rhopalosiphum maidis",
+        1
+      ],
+      [
+        "others",
+        "Spodoptera frugiperda",
+        139
+      ]
+    ],
+    "row_count": 6
+  },
+  "number": 207,
+  "wall_s": 6.3
+}

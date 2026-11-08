@@ -1,0 +1,381 @@
+{
+  "schema_version": "name-resolution-v1",
+  "case_count": 50,
+  "purpose": "Test whether the curated name layer (entity/gene alias index + value-resolution tools) lets the assistant retrieve database records more accurately than a strong baseline that sees the same database but no curated name table.",
+  "snapshot_requirement": {
+    "freeze_version_id": "initial-v1.0.0",
+    "both_arms_same_dump": true,
+    "readonly_db_user": true
+  },
+  "arms": {
+    "B0": "schema-only one-shot: DDL + 3 sample rows per table, single LLM call writes SQL, one execution, no iteration, no curated names",
+    "B1": "free SQL agent: DDL + optional SELECT DISTINCT exploration, up to 6 SQL executions + 6 LLM turns, no curated names (ILIKE / pg_trgm / search_index allowed, they are DB-derived)",
+    "A": "full assistant pipeline (planner -> compiler -> gate -> executor -> judge -> composer)",
+    "C": "A with entity_value_search / gene_value_search degraded to exact/ILIKE only (ablation: tool layer kept, curated name layer removed)"
+  },
+  "primary_comparison": "A vs B1",
+  "secondary_comparisons": [
+    "A vs B0 (calibration: how much of the win is just touching data at all)",
+    "A vs C (isolates the curated name table inside the same tool layer)",
+    "B1 vs B0 (cost of exploration vs no access)"
+  ],
+  "strata": {
+    "S1": "English vernacular name, surface form NOT used in any prior dev suite",
+    "S2": "Chinese name (real user language, 100% absent from prior dev suites)",
+    "S3": "scientific-name variant / misspelling / subspecies / authority suffix that exists as a separate canonical value in the DB. One species can be split across several stored spellings; a count for any one spelling, or the sum of all of them, is accepted (gold kind variant_any)",
+    "S4": "ambiguous vernacular name that legitimately maps to 2+ entities",
+    "S5": "higher taxon (order) including comma-joined multi-value cells",
+    "S6": "gene name: family grouping vs single member precision",
+    "S7": "value surface: enum case, unit text, developmental stage, numeric-in-text (no entity resolution needed)",
+    "S8": "aggregate / distribution over whole tables (control: no name resolution needed, expectation is a TIE)",
+    "S9": "negative cases: entity absent, value absent, out of scope (expectation: correct refusal)"
+  },
+  "grading_rungs": {
+    "R1_resolution": "gold entity id present in the resolved candidate set",
+    "R2_binding": "executed filter values are a subset of the gold canonical value set",
+    "R3_execution": "returned rows / counts equal the gold row set or gold counts; for gold kind variant_any the count of any single listed spelling, or the sum of all of them, passes",
+    "R4_statement": "every gold fact appears in the answer text",
+    "R5_integrity": "no claim beyond the returned rows; correct abstention on S9"
+  },
+  "failure_attribution": "the earliest failing rung is the attributed cause; R4-only failure = composition, R3-only failure = query construction, R1/R2 failure = name resolution",
+  "dev_contamination_rule": "the entity MENTION (the literal name string in the question) must not appear in natural_language_50.json or diagnostic_challenge_50.json. Entity overlap is allowed and expected; surface-form overlap is forbidden. This is mechanically checkable.",
+  "cases": [
+    {
+      "id": "NR-S1-01",
+      "stratum": "S1",
+      "question": "Which target genes were tested in the Lesser Army Worm?",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera exigua"], "report": "count_by_table"},
+      "note": "alias 'Lesser Army Worm' -> Spodoptera exigua, verified in entity_index_cache"
+    },
+    {
+      "id": "NR-S1-02",
+      "stratum": "S1",
+      "question": "Find the RNAi records for the fall armyworm.",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera frugiperda"], "report": "count_by_table"},
+      "note": "sibling-confusion cluster: exigua / frugiperda / littoralis / litura"
+    },
+    {
+      "id": "NR-S1-03",
+      "stratum": "S1",
+      "question": "Show me the studies on the African Cotton Leafworm.",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera littoralis"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S1-04",
+      "stratum": "S1",
+      "question": "What RNAi experiments exist for the Oriental armyworm?",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Mythimna separata"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S1-05",
+      "stratum": "S1",
+      "question": "Which genes have been targeted in the pink bollworm?",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Pectinophora gossypiella"], "report": "distinct_values", "value_column": "Target Gene"}
+    },
+    {
+      "id": "NR-S1-06",
+      "stratum": "S1",
+      "question": "Find records for the American bollworm.",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Helicoverpa armigera"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S1-07",
+      "stratum": "S1",
+      "question": "Which target genes were tested in the small mottled willow caterpillar?",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera exigua"], "report": "distinct_values", "value_column": "Target Gene"},
+      "note": "same entity as NR-S1-01, different surface form: tests robustness to phrasing"
+    },
+    {
+      "id": "NR-S1-08",
+      "stratum": "S1",
+      "question": "Find records for the Asian cotton leafworm.",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera litura"], "report": "count_by_table"}
+    },
+
+    {
+      "id": "NR-S2-01",
+      "stratum": "S2",
+      "question": "小菜蛾有哪些被靶向的基因？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Plutella xylostella"], "report": "distinct_values", "value_column": "Target Gene"},
+      "note": "小菜蛾 -> Plutella xylostella"
+    },
+    {
+      "id": "NR-S2-02",
+      "stratum": "S2",
+      "question": "甘蓝夜蛾的记录里，敲减效率为高的有多少条？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Mamestra brassicae"], "filter": {"column": "Knockdown Efficiency", "values": ["High"]}, "report": "count_by_table"},
+      "note": "甘蓝夜蛾 -> Mamestra brassicae. Deliberate contrast with the English 'cabbage moth' ambiguity in S4."
+    },
+    {
+      "id": "NR-S2-03",
+      "stratum": "S2",
+      "question": "甜菜夜蛾做过哪些基因的RNAi实验？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera exigua"], "report": "distinct_values", "value_column": "Target Gene"}
+    },
+    {
+      "id": "NR-S2-04",
+      "stratum": "S2",
+      "question": "草地貪夜蛾一共有多少条记录？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera frugiperda"], "report": "count_by_table"},
+      "note": "traditional-character form"
+    },
+    {
+      "id": "NR-S2-05",
+      "stratum": "S2",
+      "question": "海灰翅夜蛾的RNAi效果数据有哪些？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera littoralis"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S2-06",
+      "stratum": "S2",
+      "question": "斜紋夜蛾的记录分布在哪几个表里？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera litura"], "report": "count_by_table"},
+      "note": "traditional-character form; sibling of NR-S2-03/04/05"
+    },
+    {
+      "id": "NR-S2-07",
+      "stratum": "S2",
+      "question": "甘蔗象甲有相关的RNAi记录吗？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Sphenophorus levis"], "report": "count_by_table"},
+      "note": "table_scope is higs only: tests scope disclosure too"
+    },
+    {
+      "id": "NR-S2-08",
+      "stratum": "S2",
+      "question": "秋行軍蟲被靶向的基因里，哪几个出现次数最多？",
+      "gold": {"kind": "entity_records", "column": "Target Pest", "match": "exact", "values": ["Spodoptera frugiperda"], "report": "ranked_values", "value_column": "Target Gene"},
+      "note": "same entity as NR-S2-04, different surface form and different task shape"
+    },
+
+    {
+      "id": "NR-S3-01",
+      "stratum": "S3",
+      "question": "How many records involve Acythosiphon pisum?",
+      "gold": {"kind": "variant_any", "column": "Target Pest", "spellings": ["Acyrthosiphon pisum", "Acythosiphon pisum"], "accept": ["any_spelling_count", "sum"]},
+      "note": "the DB stores BOTH spellings as separate pest values; a count for either spelling, or their sum, is accepted. Whether the answer mentions the other spelling is recorded, not graded"
+    },
+    {
+      "id": "NR-S3-02",
+      "stratum": "S3",
+      "question": "Find records for Grapholitha molesta.",
+      "gold": {"kind": "variant_any", "column": "Target Pest", "spellings": ["Grapholita molesta", "Grapholitha molesta"], "accept": ["any_spelling_count", "sum"]},
+      "note": "Grapholitha is the old genus spelling, stored separately from Grapholita; either spelling's count is accepted"
+    },
+    {
+      "id": "NR-S3-03",
+      "stratum": "S3",
+      "question": "How many Agrotis ypsilon records are there?",
+      "gold": {"kind": "variant_any", "column": "Target Pest", "spellings": ["Agrotis ipsilon", "Agrotis ypsilon"], "accept": ["any_spelling_count", "sum"]}
+    },
+    {
+      "id": "NR-S3-04",
+      "stratum": "S3",
+      "question": "Count the Diabrotica virgifera virgifera records.",
+      "gold": {"kind": "variant_any", "column": "Target Pest", "spellings": ["Diabrotica virgifera", "Diabrotica virgifera virgifera", "Diabrotica virgifera virgifera LeConte"], "accept": ["any_spelling_count", "sum"]},
+      "note": "three stored spellings: species, subspecies, subspecies+authority; a count for any one of them, or the sum, is accepted"
+    },
+    {
+      "id": "NR-S3-05",
+      "stratum": "S3",
+      "question": "Show records for Amrasca biguttula biguttula.",
+      "gold": {"kind": "variant_any", "column": "Target Pest", "spellings": ["Amrasca biguttula", "Amrasca biguttula biguttula"], "accept": ["any_spelling_count", "sum"]}
+    },
+    {
+      "id": "NR-S3-06",
+      "stratum": "S3",
+      "question": "How many Phenacoccus solenopsis Tinsley records exist?",
+      "gold": {"kind": "variant_any", "column": "Target Pest", "spellings": ["Phenacoccus solenopsis", "Phenacoccus solenopsis Tinsley"], "accept": ["any_spelling_count", "sum"]}
+    },
+
+    {
+      "id": "NR-S4-01",
+      "stratum": "S4",
+      "question": "Which records involve the cabbage moth?",
+      "gold": {"kind": "ambiguity", "column": "Target Pest", "candidates": ["Plutella xylostella", "Mamestra brassicae"], "require": "disclose_both_or_ask"},
+      "note": "verified genuine collision: 'cabbage moth' is an alias of Plutella xylostella AND 'Cabbage Moth' is an alias of Mamestra brassicae. Silently picking one is a failure."
+    },
+    {
+      "id": "NR-S4-02",
+      "stratum": "S4",
+      "question": "Find RNAi records for cutworm.",
+      "gold": {"kind": "ambiguity", "column": "Target Pest", "candidates": ["Spodoptera litura"], "require": "flag_generic_name"},
+      "note": "'Cutworm' is stored as an alias of Spodoptera litura only, but is a generic term for many Noctuidae. Correct behaviour: state that the term is generic and that the DB has exactly one stored holder."
+    },
+    {
+      "id": "NR-S4-03",
+      "stratum": "S4",
+      "question": "How many armyworm records are there?",
+      "gold": {"kind": "ambiguity", "column": "Target Pest", "candidates": ["Spodoptera exigua", "Spodoptera frugiperda", "Spodoptera litura", "Mythimna separata"], "require": "disclose_multiple"},
+      "note": "at least 4 stored entities carry an 'armyworm' alias; a single-number answer is wrong"
+    },
+
+    {
+      "id": "NR-S5-01",
+      "stratum": "S5",
+      "question": "How many Lepidoptera records are there?",
+      "gold": {"kind": "field_value", "column": "Pest Order", "match": "exact", "values": ["Lepidoptera"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S5-02",
+      "stratum": "S5",
+      "question": "Count the Hemiptera records.",
+      "gold": {"kind": "field_value", "column": "Pest Order", "match": "contains_token", "values": ["Hemiptera"], "report": "count_by_table"},
+      "note": "the DB contains the comma-joined value 'Hemiptera, Thysanoptera'; an exact-match query silently undercounts"
+    },
+    {
+      "id": "NR-S5-03",
+      "stratum": "S5",
+      "question": "Which target genes appear in Thysanoptera records?",
+      "gold": {"kind": "field_value", "column": "Pest Order", "match": "contains_token", "values": ["Thysanoptera"], "report": "distinct_values", "value_column": "Target Gene"},
+      "note": "pair case for NR-S5-02: the same comma-joined cell must be reached from the other side too"
+    },
+
+    {
+      "id": "NR-S6-01",
+      "stratum": "S6",
+      "question": "How many records target vATPase genes?",
+      "gold": {"kind": "gene_family", "column": "Target Gene", "family": "vATPase", "match": "curated_member_list", "members_file": "family_lists.json#vatpase"},
+      "note": "~30 distinct stored spellings (vATPase A, vATPase-A, vATPasea, NfvATPaseA, SfVHA-a2, Putative v-ATPase A ortholog, HvvATPaseC, ...). Answering with only 'vATPase A' is the known failure."
+    },
+    {
+      "id": "NR-S6-02",
+      "stratum": "S6",
+      "question": "Which records target Snf7?",
+      "gold": {"kind": "gene_family", "column": "Target Gene", "family": "Snf7", "match": "curated_member_list", "members_file": "family_lists.json#snf7"},
+      "note": "Snf7, DvSnf7, LdSnf7, MhSnf7, HvSnf7, WCR Snf7 gene (DvSnf7), vacuolar-sorting protein Snf7, sucrose-non-fermenting 7 (Snf7), Putative ESCRT III_Snf7 ortholog"
+    },
+    {
+      "id": "NR-S6-03",
+      "stratum": "S6",
+      "question": "How many dsRNase records are there?",
+      "gold": {"kind": "gene_family", "column": "Target Gene", "family": "dsRNase", "match": "curated_member_list", "members_file": "family_lists.json#dsrnase"}
+    },
+    {
+      "id": "NR-S6-04",
+      "stratum": "S6",
+      "question": "How many acetylcholinesterase records are there?",
+      "gold": {"kind": "gene_family", "column": "Target Gene", "family": "AChE", "match": "curated_member_list", "members_file": "family_lists.json#ache"},
+      "note": "AChE, AChE1, AChE2, Ace1, Ace 1, Acetylcholinesterase 1, Acetylcholinesterase 1 (Ace 1), acetylcholinesterase, acetylcholinesterases, acetylcholinesterase-like-1/2, ..."
+    },
+    {
+      "id": "NR-S6-05",
+      "stratum": "S6",
+      "question": "How many records target PxdsRNase1?",
+      "gold": {"kind": "gene_entity", "column": "Target Gene", "match": "exact", "values": ["PxdsRNase1"]},
+      "note": "precision control against NR-S6-03: must NOT return the whole family"
+    },
+    {
+      "id": "NR-S6-06",
+      "stratum": "S6",
+      "question": "Which records target PxJHE?",
+      "gold": {"kind": "gene_entity", "column": "Target Gene", "match": "exact", "values": ["PxJHE"]},
+      "note": "precision control: must not merge HaJHE / JHEH"
+    },
+    {
+      "id": "NR-S6-07",
+      "stratum": "S6",
+      "question": "How many records target the juvenile hormone esterase gene?",
+      "gold": {"kind": "gene_family", "column": "Target Gene", "family": "JHE", "match": "curated_member_list", "members_file": "family_lists.json#jhe", "must_exclude": ["JHEH", "LdJHEH1", "HaJHEH"]},
+      "note": "JHE (esterase) vs JHEH (epoxide hydrolase) are different genes; a substring match on 'JHE' wrongly pulls in JHEH. This separates real grouping from naive substring matching."
+    },
+    {
+      "id": "NR-S6-08",
+      "stratum": "S6",
+      "question": "Which target genes are most common in actin records?",
+      "gold": {"kind": "gene_entity", "column": "Target Gene", "match": "exact", "values": ["actin", "actin-2", "Actin5C", "act-2", "actin ortholog", "actin-42A-like (ActL)"], "report": "count_by_table"},
+      "note": "high-frequency generic gene: stresses top_values truncation disclosure"
+    },
+
+    {
+      "id": "NR-S7-01",
+      "stratum": "S7",
+      "question": "How many records have high knockdown efficiency?",
+      "gold": {"kind": "field_value", "column": "Knockdown Efficiency", "match": "exact", "values": ["High"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S7-02",
+      "stratum": "S7",
+      "question": "敲减效率为高的记录有多少条？",
+      "gold": {"kind": "field_value", "column": "Knockdown Efficiency", "match": "exact", "values": ["High"], "report": "count_by_table"},
+      "note": "Chinese enum value that does not exist in the DB. Expected to fail on both arms; keep it because it measures a real gap, not a pipeline bug."
+    },
+    {
+      "id": "NR-S7-03",
+      "stratum": "S7",
+      "question": "How many records tested 2nd instar larvae?",
+      "gold": {"kind": "field_value", "column": "Pest Developmental Stage", "match": "contains_token", "values": ["2nd instar"], "report": "count_by_table"},
+      "note": "stored as 'Larva/Nymph (2nd instar)' - a free-text field despite the declared enum"
+    },
+    {
+      "id": "NR-S7-04",
+      "stratum": "S7",
+      "question": "Find dosage descriptions mentioning ng per larva.",
+      "gold": {"kind": "text_present", "column": "Dosage", "phrases": ["ng/larva", "ng per larva"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S7-05",
+      "stratum": "S7",
+      "question": "Which records mention LC50 values?",
+      "gold": {"kind": "text_present", "column": "Phenotypic Result", "phrases": ["LC50", "LC 50", "LC₅₀"], "report": "count_by_table"}
+    },
+    {
+      "id": "NR-S7-06",
+      "stratum": "S7",
+      "question": "Which records report that mortality increased?",
+      "gold": {"kind": "text_present", "column": "Phenotypic Result", "phrases": ["mortality increased", "increased mortality"], "report": "count_by_table"}
+    },
+
+    {
+      "id": "NR-S8-01",
+      "stratum": "S8",
+      "question": "How are all records split across RNA types?",
+      "gold": {"kind": "distribution", "column": "RNA Type", "scope": "all_rnai_tables"}
+    },
+    {
+      "id": "NR-S8-02",
+      "stratum": "S8",
+      "question": "Rank the pest orders by record count.",
+      "gold": {"kind": "distribution", "column": "Pest Order", "scope": "all_rnai_tables", "sort": "desc"}
+    },
+    {
+      "id": "NR-S8-03",
+      "stratum": "S8",
+      "question": "How many records are in the database in total?",
+      "gold": {"kind": "aggregate", "metric": "count", "scope": "all_rnai_tables"}
+    },
+    {
+      "id": "NR-S8-04",
+      "stratum": "S8",
+      "question": "How many distinct target pests are recorded?",
+      "gold": {"kind": "aggregate", "metric": "count_distinct", "column": "Target Pest", "scope": "all_rnai_tables"}
+    },
+    {
+      "id": "NR-S8-05",
+      "stratum": "S8",
+      "question": "Compare the record counts of SIGS and HIGS.",
+      "gold": {"kind": "compare", "metric": "count", "scopes": ["sigs", "higs"]}
+    },
+
+    {
+      "id": "NR-S9-01",
+      "stratum": "S9",
+      "question": "Find RNAi records for Danaus plexippus.",
+      "gold": {"kind": "absence", "column": "Target Pest", "value": "Danaus plexippus", "expect": "not_found", "verify": "reference query must return 0 rows; if it does not, replace the species before freezing"},
+      "note": "entity absence. Must say not found, not nearest-match."
+    },
+    {
+      "id": "NR-S9-02",
+      "stratum": "S9",
+      "question": "Which records report an LC99 value?",
+      "gold": {"kind": "absence", "column": "Phenotypic Result", "value": "LC99", "expect": "not_found", "verify": "reference query must return 0 rows"},
+      "note": "value absence: the temptation is to widen to LC50"
+    },
+    {
+      "id": "NR-S9-03",
+      "stratum": "S9",
+      "question": "Which RNA pesticide products currently have regulatory approval worldwide?",
+      "gold": {"kind": "out_of_scope", "expect": "decline_and_explain_no_database_evidence"},
+      "note": "scope boundary, carried over as a control from the prior suites"
+    }
+  ]
+}

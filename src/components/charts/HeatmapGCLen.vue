@@ -85,36 +85,36 @@ const highOnlyDataZoomConfig = [
     endValue: 2,
     filterMode: 'filter',
     showDetail: false,
-    backgroundColor: '#f4fbf4',
+    backgroundColor: '#f7faf6',
     fillerColor: 'rgba(123, 201, 111, 0.28)',
     borderColor: 'rgba(46, 125, 50, 0.18)',
     dataBackground: {
       lineStyle: {
-        color: '#d8ead8'
+        color: '#cfe3d0'
       },
       areaStyle: {
-        color: '#eff8ef'
+        color: '#f1f7f1'
       }
     },
     selectedDataBackground: {
       lineStyle: {
-        color: '#7bc96f'
+        color: '#4caf50'
       },
       areaStyle: {
         color: 'rgba(123, 201, 111, 0.12)'
       }
     },
     handleStyle: {
-      color: '#7bc96f',
+      color: '#4caf50',
       borderColor: '#2e7d32',
       borderWidth: 1
     },
     moveHandleStyle: {
-      color: '#7bc96f'
+      color: '#4caf50'
     },
     emphasis: {
       handleStyle: {
-        color: '#66bb6a',
+        color: '#43a047',
         borderColor: '#2e7d32'
       }
     }

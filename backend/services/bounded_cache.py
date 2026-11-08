@@ -19,16 +19,23 @@ class BoundedLRUDict(OrderedDict):
 
     ``dict``-style access keeps working, so callers may keep using ``in``,
     ``cache[key]`` and ``cache[key] = value`` without rewrites.
+
+    Gunicorn runs several request threads per worker and the stats warm-up runs
+    in a background thread, so reads and writes overlap. Without the lock a
+    reader can lose its key to an eviction between the lookup and
+    ``move_to_end`` and raise ``KeyError`` from a cache hit.
     """
 
     def __init__(self, max_entries: int = 128):
         super().__init__()
         self.max_entries = max(1, int(max_entries))
+        self._lock = threading.RLock()
 
     def __getitem__(self, key):
-        value = super().__getitem__(key)
-        self.move_to_end(key)
-        return value
+        with self._lock:
+            value = super().__getitem__(key)
+            self.move_to_end(key)
+            return value
 
     def get(self, key, default=None):
         try:
@@ -37,16 +44,18 @@ class BoundedLRUDict(OrderedDict):
             return default
 
     def __setitem__(self, key, value):
-        super().__setitem__(key, value)
-        self.move_to_end(key)
-        while len(self) > self.max_entries:
-            self.popitem(last=False)
+        with self._lock:
+            super().__setitem__(key, value)
+            self.move_to_end(key)
+            while len(self) > self.max_entries:
+                self.popitem(last=False)
 
     def setdefault(self, key, default=None):
-        if key in self:
-            return self[key]
-        self[key] = default
-        return default
+        with self._lock:
+            if key in self:
+                return self[key]
+            self[key] = default
+            return default
 
 
 class BoundedTTLCache:

@@ -62,7 +62,7 @@ export function useAiChatStream() {
     activeController?.abort(new DOMException('Assistant request cancelled', 'AbortError'))
   }
 
-  async function sendMessage(messages, { sessionId, onMessage, workbenchContext, reportFollowup, paperFollowup, sequenceContext, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+  async function sendMessage(messages, { sessionId, onMessage, reportFollowup, paperFollowup, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
     const streamSessionId = String(sessionId || '')
     activeController?.abort()
     const controller = new AbortController()
@@ -90,12 +90,10 @@ export function useAiChatStream() {
     try {
       const response = await fetch('/api/ai/chat/stream', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...((workbenchContext || reportFollowup || paperFollowup || sequenceContext) ? workbenchHeaders() : {}) },
-        body: JSON.stringify({ messages, session_id: sessionId, ...(workbenchContext ? {
-          workbench_context: { workspace_id: workbenchContext.workspace_id, report_id: workbenchContext.report_id },
-        } : {}), ...(reportFollowup ? { report_followup: reportFollowup } : {}),
-        ...(paperFollowup ? { paper_followup: paperFollowup } : {}),
-        ...(sequenceContext ? { sequence_context: sequenceContext } : {}) }),
+        headers: { 'Content-Type': 'application/json', ...((reportFollowup || paperFollowup) ? workbenchHeaders() : {}) },
+        body: JSON.stringify({ messages, session_id: sessionId,
+          ...(reportFollowup ? { report_followup: reportFollowup } : {}),
+          ...(paperFollowup ? { paper_followup: paperFollowup } : {}) }),
         signal: controller.signal,
       })
       if (!response.ok) throw new Error(`Stream request failed with HTTP ${response.status}`)
@@ -135,7 +133,6 @@ export function useAiChatStream() {
             break
           case 'complete':
             finalMessage = buildAssistantMessage(payload)
-            if (workbenchContext) finalMessage.metadata = payload.metadata || {}
             if (lastUsefulSummary) finalMessage.streamSummary = lastUsefulSummary
             updateStreamStatus({ completed: true })
             break

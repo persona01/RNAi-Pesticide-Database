@@ -1,0 +1,48 @@
+{
+  "answer": "## 结果\n\n数据库中没有完全写作“Phenacoccus solenopsis Tinsley”的单一物种条目——该物种在库中存在两种写法。统计如下（共 35 条）：\n\n| 表 | \"Phenacoccus solenopsis\" | \"Phenacoccus solenopsis Tinsley\" | 小计 |\n|---|---|---|---|\n| sigs | 12 | 0 | 12 |\n| higs | 2 | 0 | 2 |\n| migs | 0 | 0 | 0 |\n| vigs | 2 | 1 | 3 |\n| others | 18 | 0 | 18 |\n| **合计** | **34** | **1** | **35** |\n\n**说明：**\n- 严格按存储值 `'Phenacoccus solenopsis Tinsley'` 匹配，只有 **1 条**（位于 vigs 表，row_id=1，靶标基因为 Krüppel homologue-1）。\n- 若把同物种的另一种写法 `'Phenacoccus solenopsis'`（未带作者名）一并计入，该物种共有 **35 条**记录。\n- 检索时还出现 `'Solenopsis invicta'`（红火蚁），属于不同物种，已在上述统计中排除。\n- 建议：库中同一物种存在带/不带作者名两种写法，后续按物种汇总时需同时枚举两种写法（或按 Pest Taxonomy ID 归一化），否则会漏计 34 条。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Phenacoccus solenopsis%'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Phenacoccus solenopsis%'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Phenacoccus solenopsis%'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Phenacoccus solenopsis%'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" ILIKE '%Phenacoccus solenopsis%'",
+    "SELECT 'sigs' AS t, DISTINCT_NAMES...",
+    "SELECT DISTINCT \"Target Pest\" FROM sigs WHERE \"Target Pest\" ILIKE '%solenopsis%'\nUNION SELECT DISTINCT \"Target Pest\" FROM higs WHERE \"Target Pest\" ILIKE '%solenopsis%'\nUNION SELECT DISTINCT \"Target Pest\" FROM migs WHERE \"Target Pest\" ILIKE '%solenopsis%'\nUNION SELECT DISTINCT \"Target Pest\" FROM vigs WHERE \"Target Pest\" ILIKE '%solenopsis%'\nUNION SELECT DISTINCT \"Target Pest\" FROM others WHERE \"Target Pest\" ILIKE '%solenopsis%'",
+    "SELECT t AS table_name, \"Target Pest\", count(*) AS n FROM (\n  SELECT 'sigs' AS t, \"Target Pest\" FROM sigs\n  UNION ALL SELECT 'higs', \"Target Pest\" FROM higs\n  UNION ALL SELECT 'migs', \"Target Pest\" FROM migs\n  UNION ALL SELECT 'vigs', \"Target Pest\" FROM vigs\n  UNION ALL SELECT 'others', \"Target Pest\" FROM others\n) x\nWHERE \"Target Pest\" IN ('Phenacoccus solenopsis','Phenacoccus solenopsis Tinsley')\nGROUP BY t, \"Target Pest\"\nORDER BY \"Target Pest\", t"
+  ],
+  "final_sql": "SELECT t AS table_name, \"Target Pest\", count(*) AS n FROM (\n  SELECT 'sigs' AS t, \"Target Pest\" FROM sigs\n  UNION ALL SELECT 'higs', \"Target Pest\" FROM higs\n  UNION ALL SELECT 'migs', \"Target Pest\" FROM migs\n  UNION ALL SELECT 'vigs', \"Target Pest\" FROM vigs\n  UNION ALL SELECT 'others', \"Target Pest\" FROM others\n) x\nWHERE \"Target Pest\" IN ('Phenacoccus solenopsis','Phenacoccus solenopsis Tinsley')\nGROUP BY t, \"Target Pest\"\nORDER BY \"Target Pest\", t",
+  "final_rows": {
+    "sql": "SELECT t AS table_name, \"Target Pest\", count(*) AS n FROM (\n  SELECT 'sigs' AS t, \"Target Pest\" FROM sigs\n  UNION ALL SELECT 'higs', \"Target Pest\" FROM higs\n  UNION ALL SELECT 'migs', \"Target Pest\" FROM migs\n  UNION ALL SELECT 'vigs', \"Target Pest\" FROM vigs\n  UNION ALL SELECT 'others', \"Target Pest\" FROM others\n) x\nWHERE \"Target Pest\" IN ('Phenacoccus solenopsis','Phenacoccus solenopsis Tinsley')\nGROUP BY t, \"Target Pest\"\nORDER BY \"Target Pest\", t",
+    "columns": [
+      "table_name",
+      "Target Pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "higs",
+        "Phenacoccus solenopsis",
+        2
+      ],
+      [
+        "others",
+        "Phenacoccus solenopsis",
+        18
+      ],
+      [
+        "sigs",
+        "Phenacoccus solenopsis",
+        12
+      ],
+      [
+        "vigs",
+        "Phenacoccus solenopsis",
+        2
+      ],
+      [
+        "vigs",
+        "Phenacoccus solenopsis Tinsley",
+        1
+      ]
+    ],
+    "row_count": 5
+  },
+  "number": 34,
+  "wall_s": 16.0
+}

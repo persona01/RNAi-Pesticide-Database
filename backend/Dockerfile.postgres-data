@@ -1,0 +1,20 @@
+# 数据镜像：把 postgres_data_backup 这份数据目录打成一个可以直接启动的镜像。
+#
+# 用法：
+#   cd backend
+#   docker build -f Dockerfile.postgres-data -t rnai-postgres-data:16 .
+#
+# 说明：
+# - 数据放在 /pgdata，不用默认的 /var/lib/postgresql/data。基础镜像把后者声明成了
+#   VOLUME，往里面 COPY 内容会在运行时有被匿名卷盖住的风险；换一个路径就没有这个问题。
+# - 这里不跑 initdb：目录里已经有 PG_VERSION，官方 entrypoint 看到数据目录非空会直接启动。
+# - 所有权必须是 postgres（uid 999）且目录权限 700，否则 postgres 拒绝启动。
+FROM docker.m.daocloud.io/library/postgres:16
+
+COPY postgres_data_backup/ /pgdata/
+
+RUN rm -f /pgdata/postmaster.pid /pgdata/postmaster.opts \
+ && chown -R postgres:postgres /pgdata \
+ && chmod 700 /pgdata
+
+ENV PGDATA=/pgdata

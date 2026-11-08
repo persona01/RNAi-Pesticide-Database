@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from typing import Any, Literal
 
@@ -22,7 +23,7 @@ class InputModel(BaseModel):
 
 class MaterialInput(InputModel):
     id: StrictStr = Field(min_length=1)
-    kind: Literal["paper", "sequence", "table", "text", "database_case"]
+    kind: Literal["paper", "table", "text", "database_case", "experiment"]
     title: StrictStr = Field(default="")
     source: dict[str, Any]
     # Round-tripped derived fields are discarded and recomputed by the server.
@@ -69,59 +70,6 @@ def _text(value):
     if not isinstance(value, str) or not value.strip():
         raise WorkbenchError("Material text must be nonempty")
     return value
-
-
-def normalize_sequence(source):
-    _source_keys(source, {"format", "raw_text", "species", "gene", "record_types"}, {"raw_text"})
-    raw = _text(source["raw_text"])
-    fmt = source.get("format", "fasta" if raw.lstrip().startswith(">") else "plain")
-    if fmt not in {"fasta", "plain", "sequence", "text"}:
-        raise WorkbenchError("Unsupported sequence format")
-    records = []
-    if fmt == "fasta":
-        current = None
-        for line in raw.splitlines():
-            if line.startswith(">"):
-                if current is not None:
-                    records.append(current)
-                current = {"label": line[1:].strip(), "parts": []}
-            elif line.strip():
-                if current is None:
-                    raise WorkbenchError("FASTA sequence must follow a header")
-                current["parts"].append(line)
-        if current is not None:
-            records.append(current)
-    else:
-        records = [{"label": "sequence", "parts": [raw]}]
-    if not records:
-        raise WorkbenchError("Expected at least one sequence record")
-    overrides = source.get("record_types", {})
-    if not isinstance(overrides, dict) or any(
-        not isinstance(key, str) or re.fullmatch(r"[1-9][0-9]*", key) is None
-        or not isinstance(value, str) or value not in {"siRNA", "dsRNA", "unclassified"}
-        for key, value in overrides.items()
-    ):
-        raise WorkbenchError("Invalid sequence type overrides")
-    if any(int(key) > len(records) for key in overrides):
-        raise WorkbenchError("Sequence type override references a missing record")
-    normalized = []
-    for index, record in enumerate(records, 1):
-        sequence = re.sub(r"\s+", "", "".join(record["parts"])).upper()
-        if not sequence or set(sequence) - set("ACGTURYSWKMBDHVN"):
-            raise WorkbenchError("Sequence contains unsupported nucleotide characters")
-        denominator = sum(sequence.count(c) for c in "ACGTU")
-        length = len(sequence)
-        inferred = "siRNA" if 18 <= length <= 50 else "dsRNA" if length > 100 else "unclassified"
-        chosen = overrides.get(str(index))
-        normalized.append({"record_id": str(index), "label": record["label"],
-                           "sequence": sequence, "length": length,
-                           "length_class": inferred, "rna_class": chosen or inferred,
-                           "class_source": "user_selected" if chosen else "length_estimate",
-                           "gc": (sequence.count("G") + sequence.count("C")) / denominator if denominator else None,
-                           "gc_denominator": denominator, "gc_denominator_definition": "unambiguous A/C/G/T/U bases",
-                           "ambiguous_count": len(sequence) - denominator})
-    return {"records": normalized, "transformations": ["remove whitespace", "uppercase"],
-            "ut_conversion": False, "labels_status": "user_provided"}
 
 
 def normalize_table(source):
@@ -187,6 +135,93 @@ def normalize_table(source):
             "formulas_executed": False, "missing_values_are_zero": False}
 
 
+_EXPERIMENT_KEYS = {"target_gene", "target_pest", "rna_type", "sequence", "delivery", "efficacy"}
+_EXPERIMENT_SEQUENCE = re.compile(r"[ACGTURYSWKMBDHVN]+")
+EXPERIMENT_ENDPOINTS = ("Mortality", "Survival rate", "Knockdown efficiency")
+# Canonical metric spellings read by services.workbench.efficacy_analysis.metrics.
+_EXPERIMENT_ENDPOINT_FIELDS = {
+    "Mortality": ("Mortality", "{value:g}%"),
+    "Survival rate": ("Survival rate", "{value:g}%"),
+    "Knockdown efficiency": ("Knockdown Efficiency", "{value:g}%"),
+}
+
+
+def normalize_experiment(source):
+    """Validate a self-reported record; only filled fields are stored and named canonically."""
+    _source_keys(source, _EXPERIMENT_KEYS)
+    record, provided = {}, []
+
+    def text_field(key, limit):
+        value = source.get(key)
+        if value is None:
+            return ""
+        if not isinstance(value, str) or not value.strip():
+            raise WorkbenchError(f"{key.replace('_', ' ')} must be nonempty text")
+        if len(value.strip()) > limit:
+            raise WorkbenchError(f"{key.replace('_', ' ')} is too long")
+        return value.strip()
+
+    gene = text_field("target_gene", 200)
+    if gene:
+        record["target_gene"] = gene
+        provided.append("target_gene")
+    pest = text_field("target_pest", 200)
+    if pest:
+        record["target_pest"] = pest
+        provided.append("target_pest")
+    if source.get("rna_type") is not None:
+        rna_type = source["rna_type"]
+        if rna_type not in {"siRNA", "dsRNA", "unclassified"}:
+            raise WorkbenchError("Unsupported RNA type")
+        record["rna_type"] = rna_type
+        provided.append("rna_type")
+    if source.get("sequence") is not None:
+        sequence = source["sequence"]
+        if not isinstance(sequence, str):
+            raise WorkbenchError("Sequence must be text")
+        letters = re.sub(r"\s+", "", sequence).upper()
+        if not letters or not _EXPERIMENT_SEQUENCE.fullmatch(letters):
+            raise WorkbenchError("Sequence contains unsupported nucleotide characters")
+        if len(letters) > 200000:
+            raise WorkbenchError("Sequence is too long")
+        record["sequence"] = letters
+        record["sequence_length"] = len(letters)
+        provided.append("sequence")
+    delivery = text_field("delivery", 300)
+    if delivery:
+        record["delivery_material"] = delivery
+        provided.append("delivery")
+    if source.get("efficacy") is not None:
+        efficacy = source["efficacy"]
+        if not isinstance(efficacy, dict):
+            raise WorkbenchError("Invalid efficacy entry")
+        _source_keys(efficacy, {"endpoint", "value", "unit"}, {"endpoint", "value"})
+        endpoint = efficacy["endpoint"]
+        if endpoint not in EXPERIMENT_ENDPOINTS:
+            raise WorkbenchError("Unsupported efficacy endpoint")
+        value = efficacy["value"]
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or value < 0):
+            raise WorkbenchError("Efficacy value must be a finite non-negative number")
+        unit = efficacy.get("unit", "%")
+        if not isinstance(unit, str) or not unit.strip():
+            raise WorkbenchError("Invalid efficacy unit")
+        unit = unit.strip()
+        if unit == "%" and value > 100:
+            raise WorkbenchError("A percentage cannot exceed 100")
+        record["efficacy_endpoint"] = endpoint
+        record["efficacy_value"] = float(value)
+        record["efficacy_unit"] = unit
+        field, template = _EXPERIMENT_ENDPOINT_FIELDS[endpoint]
+        record[field] = template.format(value=value)
+        provided.append("efficacy")
+    if not provided:
+        raise WorkbenchError("Enter at least one experiment field")
+    return {"record": record, "provided_fields": provided,
+            "transformations": ["remove whitespace", "uppercase"] if "sequence" in provided else [],
+            "unit_conversion": False}
+
+
 def normalize_reader_status(status):
     """Adapt Reader completion at the workbench boundary without requiring stage."""
     return "completed" if status == "done" else status
@@ -195,15 +230,15 @@ def normalize_reader_status(status):
 def normalize_material(material, owner, reader_lookup, case_lookup):
     value = material.model_dump(exclude={"normalized", "content_hash"})
     source, kind = value["source"], value["kind"]
-    if kind == "sequence":
-        normalized = normalize_sequence(source)
-    elif kind == "table":
+    if kind == "table":
         normalized = normalize_table(source)
     elif kind == "text":
         _source_keys(source, {"format", "raw_text", "labels"}, {"raw_text"})
         if source.get("format", "text") != "text":
             raise WorkbenchError("Unsupported text format")
         normalized = {"raw_text": _text(source["raw_text"]), "labels_status": "user_provided"}
+    elif kind == "experiment":
+        normalized = normalize_experiment(source)
     elif kind == "paper":
         _source_keys(source, {"submission_id"}, {"submission_id"})
         submission_id = source["submission_id"]

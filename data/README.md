@@ -4,7 +4,7 @@
 
 | 子目录 | 内容 | 谁在用 |
 |---|---|---|
-| `fixtures/ai_reader/` | Reader 评测用 PDF（`1.pdf`…`9.pdf` 等 18 个）与 `frozen_ai_reader_v8_manifest.json` | `tools/paper_evaluation/prepare_reader_review.py`、`tools/paper_evaluation/run_ai_reader_deepseek_v4_benchmark.py`、`tests/requests/*`、`scripts/testing/check_workbench_submit.mjs` |
+| `fixtures/ai_reader/` | Reader 评测用 PDF（`1.pdf`…`9.pdf` 等 18 个）与 `frozen_ai_reader_v8_manifest.json` | `tools/paper_evaluation/prepare_reader_review.py`、`tools/paper_evaluation/run_ai_reader_deepseek_v4_benchmark.py`、`tests/requests/*` |
 | `fixtures/uploads/` | 历史上传样例 | 仅保留，代码不读取 |
 | `reference_caches/species_alias_cache.json` | 物种别名缓存（NCBI + 中文名 CSV 合并结果） | `scripts/maintenance/build_ai_indexes.py`、`build_species_alias_cache.py`、`fill_chinese_names.py` **直接读写** |
 | `reference_caches/ncbi_cache.json` | NCBI 名称查询缓存 | `scripts/maintenance/build_species_alias_cache.py` |

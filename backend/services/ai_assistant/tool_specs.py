@@ -265,14 +265,6 @@ TOOL_SPECS: dict[str, ToolSpec] = {
             optional=("field_concepts",), defaults={"offset": 0, "limit": 20}),
         output_slots={"evidence_units": OutputSlotSpec("rows", "many")},
     ),
-    "sequence_similarity_search": ToolSpec(
-        name="sequence_similarity_search", purpose="Compare referenced sequences in an explicit candidate scope",
-        capabilities=("graph_evidence",),
-        argument_slots=argument_slots(required=("query_evidence_id", "query_unit_id"),
-            optional=("candidate_refs", "table_group", "sequence_target", "match_score",
-                      "mismatch_penalty", "gap_open", "gap_extend"), defaults={"limit": 20}),
-        output_slots={"evidence_units": OutputSlotSpec("rows", "many")},
-    ),
     "table_summary": ToolSpec(
         name="table_summary", purpose="Count, range or group confirmed columns of a selected table",
         capabilities=("graph_evidence",),
@@ -678,7 +670,6 @@ TOOL_SPECS: dict[str, ToolSpec] = {
 
 TOOL_RESULT_SHAPES: dict[str, str] = {
     "material_evidence_query": "workbench_evidence_page",
-    "sequence_similarity_search": "workbench_evidence_page",
     "table_summary": "workbench_evidence_page",
     "graph_evidence_query": "graph_evidence_page",
     "entity_value_search": "canonical_candidates",

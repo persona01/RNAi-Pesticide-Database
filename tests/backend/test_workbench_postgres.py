@@ -322,3 +322,169 @@ def test_expired_run_is_interrupted_and_late_result_cannot_overwrite(repo, isola
     assert repo.get_report(OWNER, wid, rid) == interrupted
     next_report = report(repo, saved)
     assert repo.start_report(OWNER, wid, next_report["id"])["status"] == "running"
+
+# --- report job queue (HTTP -> worker hand-off) -----------------------------
+
+
+def test_queue_request_is_idempotent_and_claim_starts_the_deadline(repo):
+    saved = workspace(repo)
+    item = report(repo, saved)
+    wid, rid = saved["id"], item["id"]
+
+    first = repo.request_run(OWNER, wid, rid)
+    assert first["status"] == "pending" and first["run_requested_at"]
+    assert first["queue_position"] == 1
+    again = repo.request_run(OWNER, wid, rid)
+    assert again["run_requested_at"] == first["run_requested_at"]
+
+    claimed = repo.claim_next_report("worker-1", 600)
+    assert claimed["id"] == rid and claimed["status"] == "running"
+    assert claimed["owner_session_id"] == OWNER
+    assert claimed["worker_id"] == "worker-1" and claimed["stage"] == "starting"
+    assert (datetime.fromisoformat(claimed["deadline_at"]) -
+            datetime.fromisoformat(claimed["started_at"])).total_seconds() == 600
+    assert repo.claim_next_report("worker-2") is None
+    assert repo.request_run(OWNER, wid, rid)["status"] == "running"
+
+
+def test_claim_serializes_one_running_report_per_workspace(repo):
+    saved = workspace(repo)
+    first, second = report(repo, saved), report(repo, saved)
+    wid = saved["id"]
+    repo.request_run(OWNER, wid, first["id"])
+    queued = repo.request_run(OWNER, wid, second["id"])
+    assert queued["queue_position"] == 2
+
+    claimed = repo.claim_next_report("worker-1")
+    assert claimed["id"] == first["id"]
+    assert repo.claim_next_report("worker-2") is None
+    repo.finish_report(OWNER, wid, claimed["id"], "completed", result={"ok": True})
+    assert repo.claim_next_report("worker-2")["id"] == second["id"]
+
+
+def test_cancel_pending_finishes_it_and_cancel_running_only_flags(repo):
+    saved = workspace(repo)
+    wid = saved["id"]
+    pending = report(repo, saved)
+    repo.request_run(OWNER, wid, pending["id"])
+    cancelled = repo.request_cancel(OWNER, wid, pending["id"])
+    assert cancelled["status"] == "cancelled" and cancelled["finished_at"]
+    assert cancelled["run_requested_at"] is None
+    assert repo.claim_next_report("worker-1") is None
+
+    running = report(repo, saved)
+    repo.start_report(OWNER, wid, running["id"])
+    flagged = repo.request_cancel(OWNER, wid, running["id"])
+    assert flagged["status"] == "running" and flagged["cancel_requested"] is True
+    assert repo.cancel_requested(running["id"]) is True
+    assert repo.get_report(OWNER, wid, running["id"])["status"] == "running"
+    assert repo.finish_report(OWNER, wid, running["id"], "cancelled")["status"] == "cancelled"
+    assert repo.request_cancel(OWNER, wid, running["id"])["status"] == "cancelled"
+
+
+def test_progress_updates_the_heartbeat_and_stale_runs_expire(repo, isolated_database):
+    saved = workspace(repo)
+    item = report(repo, saved)
+    wid, rid = saved["id"], item["id"]
+    repo.request_run(OWNER, wid, rid)
+    repo.claim_next_report("worker-1")
+
+    assert repo.update_progress(rid, stage="drafting", detail="collecting evidence",
+                                worker_id="worker-1") is True
+    stored = isolated_database.execute(
+        "SELECT stage, stage_detail, heartbeat_at FROM ai_analysis_reports WHERE id = %s",
+        (rid,)).fetchone()
+    assert stored["stage"] == "drafting" and stored["stage_detail"] == "collecting evidence"
+    assert stored["heartbeat_at"] is not None
+
+    isolated_database.execute("""UPDATE ai_analysis_reports
+        SET heartbeat_at = clock_timestamp() - INTERVAL '10 minutes' WHERE id = %s""", (rid,))
+    repo.expire_stale_runs(90)
+    expired = repo.get_report(OWNER, wid, rid)
+    assert expired["status"] == "interrupted"
+    assert expired["error"]["code"] == "heartbeat_lost"
+
+
+def test_expire_stale_runs_keeps_a_live_report(repo):
+    saved = workspace(repo)
+    item = report(repo, saved)
+    wid, rid = saved["id"], item["id"]
+    repo.request_run(OWNER, wid, rid)
+    repo.claim_next_report("worker-1")
+    repo.expire_stale_runs(90)
+    assert repo.get_report(OWNER, wid, rid)["status"] == "running"
+
+
+# --- worker liveness and queue supervision ---------------------------------
+
+
+def test_worker_heartbeat_round_trip(repo, isolated_database):
+    repo.touch_worker_heartbeat("w-live")
+    assert repo.active_workers(120) == ["w-live"]
+    repo.touch_worker_heartbeat("w-live")
+    assert repo.active_workers(120) == ["w-live"]
+    isolated_database.execute("""UPDATE ai_report_worker_heartbeat
+        SET seen_at = clock_timestamp() - INTERVAL '10 minutes' WHERE worker_id = 'w-live'""")
+    assert repo.active_workers(120) == []
+
+
+def test_orphan_run_is_interrupted_only_when_its_worker_is_gone(repo, isolated_database):
+    saved = workspace(repo)
+    item = report(repo, saved)
+    wid, rid = saved["id"], item["id"]
+    repo.request_run(OWNER, wid, rid)
+    assert repo.claim_next_report("w-live")["id"] == rid
+    repo.touch_worker_heartbeat("w-live")
+
+    repo.expire_orphan_runs(120, 90)
+    assert repo.get_report(OWNER, wid, rid)["status"] == "running"
+
+    isolated_database.execute("""UPDATE ai_report_worker_heartbeat
+        SET seen_at = clock_timestamp() - INTERVAL '10 minutes'""")
+    isolated_database.execute("""UPDATE ai_analysis_reports
+        SET heartbeat_at = clock_timestamp() - INTERVAL '10 minutes' WHERE id = %s""", (rid,))
+    assert repo.expire_orphan_runs(120, 90) == 1
+    stored = repo.get_report(OWNER, wid, rid)
+    assert stored["status"] == "interrupted"
+    assert stored["error"]["code"] == "worker_lost"
+
+
+def test_queued_reports_fail_only_when_no_worker_is_alive(repo, isolated_database):
+    saved = workspace(repo)
+    item = report(repo, saved)
+    wid, rid = saved["id"], item["id"]
+    repo.request_run(OWNER, wid, rid)
+    isolated_database.execute("""UPDATE ai_analysis_reports
+        SET run_requested_at = clock_timestamp() - INTERVAL '10 minutes' WHERE id = %s""", (rid,))
+
+    repo.touch_worker_heartbeat("w-live")
+    assert repo.expire_queued_without_worker(300, 120) == 0
+
+    isolated_database.execute("""UPDATE ai_report_worker_heartbeat
+        SET seen_at = clock_timestamp() - INTERVAL '10 minutes'""")
+    assert repo.expire_queued_without_worker(300, 120) == 1
+    stored = repo.get_report(OWNER, wid, rid)
+    assert stored["status"] == "failed"
+    assert stored["error"]["code"] == "no_worker"
+    assert stored["error"]["waited_seconds"] >= 600
+
+
+def test_queue_status_counts_queue_and_workers(repo):
+    saved = workspace(repo)
+    item = report(repo, saved)
+    repo.request_run(OWNER, saved["id"], item["id"])
+    repo.touch_worker_heartbeat("w-live")
+    status = repo.queue_status()
+    assert status["queued"] == 1
+    assert status["running"] == 0
+    assert status["workers_alive"] == 1
+    assert status["oldest_queue_seconds"] >= 0
+
+
+def test_heartbeat_rows_are_pruned_after_retention(repo, isolated_database):
+    repo.touch_worker_heartbeat("w-old")
+    repo.touch_worker_heartbeat("w-new")
+    isolated_database.execute("""UPDATE ai_report_worker_heartbeat
+        SET seen_at = clock_timestamp() - INTERVAL '2 days' WHERE worker_id = 'w-old'""")
+    assert repo.prune_worker_heartbeats(86400) == 1
+    assert repo.active_workers(86400) == ["w-new"]

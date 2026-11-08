@@ -12,6 +12,7 @@ from .contracts import (
 from .evidence_index import accepted_packet, build_evidence_index
 from .network import project_network, referenced_evidence_closure
 from .paper_analysis import PaperAnalysis, build_effect_charts, extracted_report_data, METHOD_LABELS
+from .experiment_analysis import ExperimentAnalysis
 
 
 def validate_report_draft(
@@ -187,7 +188,8 @@ def assemble_report(snapshot: InputSnapshot | dict, result: WorkflowResult) -> A
     no_results = (
         not index or result.terminal == "insufficient"
         or (draft is not None and not draft.overview.conclusions and not draft.findings
-            and not draft.positive_references and not draft.implications and draft.paper_analysis is None)
+            and not draft.positive_references and not draft.implications
+            and draft.paper_analysis is None and draft.experiment_analysis is None)
     )
     if no_results:
         if draft is not None:
@@ -212,6 +214,10 @@ def assemble_report(snapshot: InputSnapshot | dict, result: WorkflowResult) -> A
         used = validate_report_draft(draft, index, snapshot)
         if draft.paper_analysis is not None:
             used.update(uid for uid, entry in index.items() if entry.source_kind == 'reader')
+        # An experiment report is built from the submitted record itself, so its
+        # own evidence entries belong in the index even when no finding cites them.
+        if draft.experiment_analysis is not None:
+            used.update(uid for uid, entry in index.items() if entry.source_kind == 'user_material')
         selected_index = referenced_evidence_closure(index, used)
         status = "partial" if draft.overview.unresolved_questions or result.judge.uncovered_question_parts or any(
             not t.enough for t in result.judge.tasks
@@ -248,6 +254,8 @@ def assemble_report(snapshot: InputSnapshot | dict, result: WorkflowResult) -> A
         paper_analysis=(PaperAnalysis(**draft.paper_analysis.model_dump(),
             charts=build_effect_charts(extracted_report_data(snapshot)))
             if draft.paper_analysis is not None and not no_results else None),
+        experiment_analysis=(ExperimentAnalysis(**draft.experiment_analysis.model_dump())
+            if draft.experiment_analysis is not None and not no_results else None),
     )
 
 
@@ -260,16 +268,26 @@ def evidence_drawer(report: AnalysisReport, unit_id: str) -> dict[str, Any]:
             "edge_ids": [e.id for e in report.network.edges if unit_id in e.evidence_unit_ids]}
 
 
+def paper_overview_title(paper: PaperAnalysis) -> str:
+    """The section only promises charts when the server could build one."""
+    return 'Paper overview and effect charts' if paper.charts else 'Paper overview'
+
+
 def report_sections(report: AnalysisReport) -> list[dict]:
     """Five reusable UI sections; scientific metadata is read from the index."""
     if report.paper_analysis is not None:
         paper = report.paper_analysis
         return [
-            {'id': 'paper_overview', 'title': 'Paper overview and effect charts',
+            {'id': 'paper_overview', 'title': paper_overview_title(paper),
              'summary': paper.summary, 'charts': [chart.model_dump(mode='json') for chart in paper.charts]},
             {'id': 'paper_methods', 'title': 'Experimental methods and assessment',
-             'methods': [item.model_dump(mode='json') for item in paper.methods], 'assessment': paper.assessment},
+             'methods': [item.model_dump(mode='json') for item in paper.methods],
+             'conclusion': paper.conclusion, 'gaps': paper.gaps},
         ]
+    if report.experiment_analysis is not None:
+        experiment = report.experiment_analysis
+        return [{'id': 'experiment_overview', 'title': 'Experiment overview and assessment',
+                 'summary': experiment.summary, 'conclusion': experiment.conclusion, 'gaps': experiment.gaps}]
     cases = [{**c.model_dump(mode="json"),
               "evidence": [evidence_drawer(report, uid) for uid in c.evidence_unit_ids]}
              for c in report.positive_references]
@@ -294,7 +312,7 @@ def render_markdown(report: AnalysisReport) -> str:
     if report.paper_analysis is not None:
         paper = report.paper_analysis
         cell = lambda value: _text(value).replace('|', '\\|').replace('\n', ' ')
-        lines = ['# RNA Pesticide Paper Analysis', '', '## 1. Paper overview and effect charts', '', _text(paper.summary)]
+        lines = ['# RNA Pesticide Paper Analysis', '', '## 1. ' + paper_overview_title(paper), '', _text(paper.summary)]
         for chart in paper.charts:
             lines.extend(['', f'### {chart.title}', '', _text(chart.treatment),
                           _text(chart.conditions), _text(chart.caption), '',
@@ -303,7 +321,15 @@ def render_markdown(report: AnalysisReport) -> str:
         lines.extend(['', '## 2. Experimental methods and assessment', '', '| Aspect | Methods | Assessment |', '| --- | --- | --- |'])
         lines.extend(f'| {METHOD_LABELS[row.aspect]} | {cell(row.description)} | {cell(row.evaluation)} |'
                      for row in paper.methods)
-        lines.extend(['', _text(paper.assessment), ''])
+        lines.extend(['', '### Supported conclusion', '', _text(paper.conclusion),
+                      '', '### Not established', '', _text(paper.gaps), ''])
+        return '\n'.join(lines)
+    if report.experiment_analysis is not None:
+        experiment = report.experiment_analysis
+        lines = ['# RNA Pesticide Experiment Analysis', '',
+                 '## 1. Experiment overview and assessment', '', _text(experiment.summary),
+                 '', '### Supported conclusion', '', _text(experiment.conclusion),
+                 '', '### Not established', '', _text(experiment.gaps), '']
         return '\n'.join(lines)
     lines = ["# RNA 农药分析报告", "", f"报告：{_text(report.report_id)} · 状态：{report.status}",
              "", "## 1. 分析对象与关键结论", "", _text(report.overview.scope_summary),

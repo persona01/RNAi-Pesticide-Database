@@ -473,7 +473,7 @@ class TextSearchFacts(PageRowsFacts):
 
 TOOL_FACT_MODELS: dict[str, type[BaseModel]] = {
     "material_evidence_query": WorkbenchToolFacts,
-    "sequence_similarity_search": WorkbenchToolFacts,
+
     "table_summary": WorkbenchToolFacts,
     "rows_by_entity": PageRowsFacts,
     "rows_by_filters": PageRowsFacts,
@@ -515,7 +515,7 @@ class EvidenceItem(AssistantModel):
     @classmethod
     def freeze_graph_facts(cls, value, info):
         tool = info.data.get("tool")
-        if tool in {"graph_evidence_query", "material_evidence_query", "sequence_similarity_search", "table_summary"}:
+        if tool in {"graph_evidence_query", "material_evidence_query", "table_summary"}:
             from .graph_tools import freeze_json
             if tool != "graph_evidence_query" and info.data.get("status") in {"ok", "empty", "page_out_of_range"}:
                 value = validate_tool_facts(tool, value)
@@ -525,7 +525,7 @@ class EvidenceItem(AssistantModel):
     @field_validator("source_params", mode="after")
     @classmethod
     def freeze_workbench_parameters(cls, value, info):
-        if info.data.get("tool") in {"graph_evidence_query", "material_evidence_query", "sequence_similarity_search", "table_summary"}:
+        if info.data.get("tool") in {"graph_evidence_query", "material_evidence_query", "table_summary"}:
             from .graph_tools import freeze_json
             return freeze_json(value)
         return value

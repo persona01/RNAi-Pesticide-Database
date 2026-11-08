@@ -36,14 +36,14 @@ class _ResponseMeter(httpx.AsyncByteStream):
 
 
 class DeepSeekV4FlashLLM:
-    def __init__(self, api_key=None, base_url=None, model=None, timeout=180.0):
+    def __init__(self, api_key=None, base_url=None, model=None, timeout=600.0):
         self.api_key = api_key or DEEPSEEK_API_KEY
         self.base_url = (base_url or DEEPSEEK_API_BASE).rstrip('/')
         self.model = model or DEEPSEEK_MODEL
         self.thinking_mode = os.getenv('AI_READER_THINKING', 'disabled').strip().lower()
         if self.thinking_mode not in {'enabled', 'disabled'}:
             raise ValueError('AI_READER_THINKING must be enabled or disabled')
-        self.timeout = float(timeout if timeout is not None else 180.0)
+        self.timeout = float(timeout if timeout is not None else 600.0)
         if not self.api_key:
             raise ValueError('DEEPSEEK_API_KEY environment variable is not set')
 

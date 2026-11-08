@@ -1,0 +1,43 @@
+{
+  "answer": "数据库中共有 **178 条** *Spodoptera exigua* 记录，分布在 5 张表中：\n\n| 表 | 记录数 |\n|---|---|\n| sigs | 15 |\n| higs | 2 |\n| migs | 18 |\n| vigs | 1 |\n| others | 142 |\n| **合计** | **178** |\n\n其中绝大部分（142 条）来自 `others` 表。",
+  "sql_trace": [
+    "WITH counts AS (\n  SELECT 'sigs' AS table_name, count(*) AS n\n  FROM sigs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'higs', count(*)\n  FROM higs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'migs', count(*)\n  FROM migs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'vigs', count(*)\n  FROM vigs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'others', count(*)\n  FROM others\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n)\nSELECT table_name, n FROM counts\nUNION ALL\nSELECT 'TOTAL', sum(n) FROM counts"
+  ],
+  "final_sql": "WITH counts AS (\n  SELECT 'sigs' AS table_name, count(*) AS n\n  FROM sigs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'higs', count(*)\n  FROM higs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'migs', count(*)\n  FROM migs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'vigs', count(*)\n  FROM vigs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'others', count(*)\n  FROM others\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n)\nSELECT table_name, n FROM counts\nUNION ALL\nSELECT 'TOTAL', sum(n) FROM counts",
+  "final_rows": {
+    "sql": "WITH counts AS (\n  SELECT 'sigs' AS table_name, count(*) AS n\n  FROM sigs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'higs', count(*)\n  FROM higs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'migs', count(*)\n  FROM migs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'vigs', count(*)\n  FROM vigs\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n  UNION ALL\n  SELECT 'others', count(*)\n  FROM others\n  WHERE lower(trim(\"Target Pest\")) = 'spodoptera exigua'\n)\nSELECT table_name, n FROM counts\nUNION ALL\nSELECT 'TOTAL', sum(n) FROM counts",
+    "columns": [
+      "table_name",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        "15"
+      ],
+      [
+        "higs",
+        "2"
+      ],
+      [
+        "migs",
+        "18"
+      ],
+      [
+        "vigs",
+        "1"
+      ],
+      [
+        "others",
+        "142"
+      ],
+      [
+        "TOTAL",
+        "178"
+      ]
+    ],
+    "row_count": 6
+  },
+  "number": 142,
+  "wall_s": 10.4
+}

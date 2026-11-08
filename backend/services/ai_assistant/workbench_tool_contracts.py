@@ -6,14 +6,12 @@ from typing import Annotated, Any, Literal
 
 from pydantic import Field, model_validator
 
-from .contracts import (
-    EvidenceItem, TOOL_PARAM_MODELS, AssistantModel,
-)
+from .contracts import TOOL_PARAM_MODELS, AssistantModel
 
 
 Identifier = Annotated[str, Field(min_length=1, max_length=512, strict=True)]
 WORKBENCH_TOOLS = frozenset({
-    "material_evidence_query", "sequence_similarity_search", "table_summary",
+    "material_evidence_query", "table_summary",
 })
 
 
@@ -22,30 +20,6 @@ class MaterialEvidenceParams(AssistantModel):
     field_concepts: tuple[Identifier, ...] = ()
     offset: int = Field(default=0, ge=0)
     limit: int = Field(default=20, ge=1)
-
-
-class CandidateEvidenceRef(AssistantModel):
-    evidence_id: Identifier
-    evidence_unit_id: Identifier
-
-
-class SequenceSimilarityParams(AssistantModel):
-    query_evidence_id: Identifier
-    query_unit_id: Identifier
-    candidate_refs: tuple[CandidateEvidenceRef, ...] = ()
-    table_group: str | None = None
-    sequence_target: Literal["rna_pesticide", "target_mrna", "both"] = "rna_pesticide"
-    match_score: float = Field(default=2, gt=0, le=20, allow_inf_nan=False, strict=True)
-    mismatch_penalty: float = Field(default=-0.5, ge=-20, le=0, allow_inf_nan=False, strict=True)
-    gap_open: float = Field(default=-2, ge=-50, lt=0, allow_inf_nan=False, strict=True)
-    gap_extend: float = Field(default=-1, ge=-20, lt=0, allow_inf_nan=False, strict=True)
-    limit: int = Field(default=20, ge=1)
-
-    @model_validator(mode="after")
-    def one_candidate_scope(self):
-        if bool(self.candidate_refs) == bool(self.table_group):
-            raise ValueError("choose candidate_refs or table_group")
-        return self
 
 
 class TableSummaryParams(AssistantModel):
@@ -68,9 +42,10 @@ class TableSummaryParams(AssistantModel):
 
 WORKBENCH_PARAM_MODELS = {
     "material_evidence_query": MaterialEvidenceParams,
-    "sequence_similarity_search": SequenceSimilarityParams,
     "table_summary": TableSummaryParams,
 }
+
+
 def register_workbench_tool_contracts():
     """Explicit parameter registration; C owns all facts models."""
     TOOL_PARAM_MODELS.update(WORKBENCH_PARAM_MODELS)
@@ -105,24 +80,8 @@ def context_materials(context) -> dict[str, Any]:
     return {mid: materials[mid] for mid in selected}
 
 
-def referenced_evidence_ids(params) -> tuple[str, ...]:
-    if not isinstance(params, SequenceSimilarityParams):
-        return ()
-    return tuple(dict.fromkeys((params.query_evidence_id, *(ref.evidence_id for ref in params.candidate_refs))))
-
-
 def workbench_source_sets(params, evidence_by_id=None):
-    if not isinstance(params, SequenceSimilarityParams):
-        return {"selected_materials"}
-    if params.table_group:
-        return {"database_public"}
-    sources = set()
-    for ref in params.candidate_refs:
-        item = (evidence_by_id or {}).get(ref.evidence_id)
-        for row in item.facts.get("rows", ()) if item else ():
-            if row.get("evidence_unit_id") == ref.evidence_unit_id:
-                sources.add("selected_materials" if row.get("material_ids") else "database_public")
-    return sources
+    return {"selected_materials"}
 
 
 def validate_workbench_access(params, analysis_context, evidence_by_id=None):
@@ -143,41 +102,7 @@ def validate_workbench_access(params, analysis_context, evidence_by_id=None):
         mapping = mappings.get(params.material_id, {})
         if any(name not in mapping for name in (params.field, params.group_by) if name):
             raise ValueError("workbench_unconfirmed_column_mapping")
-    if not isinstance(params, SequenceSimilarityParams):
-        return {}
-    known = evidence_by_id if evidence_by_id is not None else context_value(analysis_context, "evidence_by_id", {})
-    report_id = str(context_value(analysis_context, "report_id"))
-    resolved = {}
-    refs = (CandidateEvidenceRef(evidence_id=params.query_evidence_id, evidence_unit_id=params.query_unit_id),
-            *params.candidate_refs)
-    for index, ref in enumerate(refs):
-        item = known.get(ref.evidence_id)
-        if (not isinstance(item, EvidenceItem) or not item.is_valid or item.status != "ok"
-                or item.origin != "executed" or not item.id.startswith(f"{report_id}:")
-                or item.facts.get("report_id", report_id) != report_id):
-            raise ValueError("workbench_invalid_evidence_reference")
-        rows = item.facts.get("rows") or ()
-        matches = [row for row in rows if row.get("evidence_unit_id") == ref.evidence_unit_id]
-        if len(matches) != 1:
-            raise ValueError("workbench_invalid_unit_reference")
-        row = matches[0]
-        material_ids = set(row.get("material_ids") or ())
-        if not material_ids.issubset(selected):
-            raise ValueError("workbench_material_not_selected")
-        if index == 0 and (not material_ids or not (
-                row.get("source_kind") == "reader" or
-                all(context_value(selected[mid], "kind") == "sequence" for mid in material_ids))):
-            raise ValueError("workbench_query_requires_selected_sequence")
-        if not material_ids and row.get("source_kind") != "database":
-            raise ValueError("workbench_unscoped_evidence_reference")
-        version = row.get("material_version")
-        if version and len(material_ids) == 1 and version != context_value(selected[next(iter(material_ids))], "content_hash"):
-            raise ValueError("workbench_material_version_mismatch")
-        sequence = row.get("data", {}).get("sequence")
-        if not isinstance(sequence, str) or not sequence.strip():
-            raise ValueError("workbench_sequence_missing")
-        resolved[item.id] = item
-    return resolved
+    return {}
 
 
 def validate_workbench_result(tool, params, facts, analysis_context):
@@ -192,7 +117,7 @@ def validate_workbench_result(tool, params, facts, analysis_context):
             raise ValueError("workbench_result_unit_id_missing")
         if isinstance(params, (MaterialEvidenceParams, TableSummaryParams)) and not ids:
             raise ValueError("workbench_result_scope_mismatch")
-        if isinstance(params, (SequenceSimilarityParams, TableSummaryParams)) and row["source_kind"] != "computation":
+        if isinstance(params, TableSummaryParams) and row["source_kind"] != "computation":
             row["source_kind"] = "computation"
         version = row.get("material_version")
         if version and len(ids) == 1:

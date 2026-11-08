@@ -1,94 +1,99 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    
-    <q-header
-      elevated
-      class="bg-white text-dark fixed-top"
-      :class="{ 'toolbar-hidden': !toolbarVisible }"
-    >
-      <q-toolbar>
-        
+
+    <q-header class="app-header fixed-top" :class="{ 'toolbar-hidden': !toolbarVisible }">
+      <q-toolbar class="app-toolbar">
+
         <q-toolbar-title class="toolbar-title">
-          <span class="full-title">RNA Pesticide Database</span>
+          <span class="full-title">
+            <span class="brand">PESTAID</span><span class="tagline">: LLM-driven RNA Pesticide Co-Scientist</span>
+          </span>
         </q-toolbar-title>
 
         <q-space />
 
-        
-        <div class="row q-gutter-x-lg" style="margin-right: 20px">
-          <q-btn
-            flat
-            label="Home"
-            to="/"
-          />
-          <q-btn
-            flat
-            label="Browse"
-            @mouseenter="handleSearchMouseEnter"
-            @mouseleave="handleSearchMouseLeave"
-          >
-            <q-icon name="arrow_drop_down" size="sm" class="q-ml-xs" />
-            <q-menu
-              v-model="searchMenuOpen"
-              auto-close
-              transition-show="jump-down"
-              @mouseenter="handleMenuMouseEnter"
-              @mouseleave="handleMenuMouseLeave"
+        <nav class="nav-row" aria-label="Main navigation">
+          <template v-for="item in navItems" :key="item.label">
+            <q-btn
+              v-if="item.children"
+              flat
+              class="nav-btn"
+              :label="item.label"
+              :class="{ 'nav-active': isNavActive(item) }"
+              @mouseenter="handleSearchMouseEnter"
+              @mouseleave="handleSearchMouseLeave"
             >
-              <q-list style="min-width: 100px">
-                <q-item clickable to="/sigs">
-                  <q-item-section>SIGS</q-item-section>
-                </q-item>
-                <q-item clickable to="/higs">
-                  <q-item-section>HIGS</q-item-section>
-                </q-item>
-                <q-item clickable to="/migs">
-                  <q-item-section>MIGS</q-item-section>
-                </q-item>
-                <q-item clickable to="/vigs">
-                  <q-item-section>VIGS</q-item-section>
-                </q-item>
-                <q-item clickable to="/others">
-                  <q-item-section>Others</q-item-section>
-                </q-item>
-              </q-list>
-            </q-menu>
-          </q-btn>
-          <q-btn
-            flat
-            label="Workbench"
-            to="/ai-workbench"
-          />
-          <q-btn
-            flat
-            label="BLAST"
-            to="/blast"
-          />
-          <q-btn
-            flat
-            label="Timeline"
-            to="/history"
-          />
-          <q-btn
-            flat
-            label="Help"
-            to="/help"
-          />
-          <q-btn
-            flat
-            label="About"
-            to="/about"
-          />
-          <q-btn
-            v-if="downloadsEnabled"
-            flat
-            label="Download"
-            to="/download"
-          />
-        </div>
+              <q-icon name="arrow_drop_down" size="sm" class="q-ml-xs" />
+              <q-menu
+                v-model="searchMenuOpen"
+                auto-close
+                transition-show="jump-down"
+                @mouseenter="handleMenuMouseEnter"
+                @mouseleave="handleMenuMouseLeave"
+              >
+                <q-list style="min-width: 120px">
+                  <q-item
+                    v-for="child in item.children"
+                    :key="child.to"
+                    clickable
+                    :to="child.to"
+                    :class="{ 'nav-active': route.path === child.to }"
+                  >
+                    <q-item-section>{{ child.label }}</q-item-section>
+                  </q-item>
+                </q-list>
+              </q-menu>
+            </q-btn>
+            <q-btn
+              v-else-if="!item.requiresDownloads || downloadsEnabled"
+              flat
+              class="nav-btn"
+              :label="item.label"
+              :to="item.to"
+              :class="{ 'nav-active': isNavActive(item) }"
+            />
+          </template>
+        </nav>
 
-
-
+        <q-btn
+          flat
+          class="nav-toggle"
+          icon="menu"
+          aria-label="Open navigation"
+          :class="{ 'nav-active': navMenuOpen }"
+        >
+          <q-menu v-model="navMenuOpen" fit>
+            <q-list class="nav-menu-list">
+              <template v-for="item in navItems" :key="`m-${item.label}`">
+                <q-expansion-item
+                  v-if="item.children"
+                  :label="item.label"
+                  expand-separator
+                >
+                  <q-item
+                    v-for="child in item.children"
+                    :key="child.to"
+                    clickable
+                    v-close-popup
+                    :to="child.to"
+                    :class="{ 'nav-active': route.path === child.to }"
+                  >
+                    <q-item-section class="q-pl-md">{{ child.label }}</q-item-section>
+                  </q-item>
+                </q-expansion-item>
+                <q-item
+                  v-else-if="!item.requiresDownloads || downloadsEnabled"
+                  clickable
+                  v-close-popup
+                  :to="item.to"
+                  :class="{ 'nav-active': isNavActive(item) }"
+                >
+                  <q-item-section>{{ item.label }}</q-item-section>
+                </q-item>
+              </template>
+            </q-list>
+          </q-menu>
+        </q-btn>
       </q-toolbar>
     </q-header>
 
@@ -101,7 +106,7 @@
         </router-view>
       </q-page-container>
     </div>
-    
+
     <!-- Chat Widget AI Assistant -->
     <button
       v-if="!route.meta.hideChatWidget && !chatWidgetRequested"
@@ -110,7 +115,7 @@
       @click="openChatWidget"
       aria-label="Open AI Assistant"
     >
-      <q-icon name="smart_toy" size="24px" />
+      <q-icon name="smart_toy" size="22px" />
     </button>
     <ChatWidget
       v-else-if="!route.meta.hideChatWidget && chatWidgetRequested"
@@ -134,6 +139,7 @@ const ChatWidget = timedAsyncComponent('ChatWidget', () => import('src/component
 const toolbarVisible = ref(true)
 const route = useRoute()
 const chatWidgetRequested = ref(false)
+const navMenuOpen = ref(false)
 
 const lastScrollPosition = ref(0)
 
@@ -142,6 +148,31 @@ const searchMenuOpen = ref(false)
 const isMouseOverMenu = ref(false)
 const isMouseOverButton = ref(false)
 const menuCloseTimer = ref(null)
+
+const navItems = [
+  { label: 'Home', to: '/' },
+  {
+    label: 'Browse',
+    children: [
+      { label: 'SIGS', to: '/sigs' },
+      { label: 'HIGS', to: '/higs' },
+      { label: 'MIGS', to: '/migs' },
+      { label: 'VIGS', to: '/vigs' },
+      { label: 'Others', to: '/others' },
+    ],
+  },
+  { label: 'Workbench', to: '/ai-workbench' },
+  { label: 'BLAST', to: '/blast' },
+  { label: 'Timeline', to: '/history' },
+  { label: 'Help', to: '/help' },
+  { label: 'About', to: '/about' },
+  { label: 'Download', to: '/download', requiresDownloads: true },
+]
+
+const isNavActive = (item) => {
+  const targets = item.children ? item.children.map((child) => child.to) : [item.to]
+  return targets.some((target) => target === '/' ? route.path === '/' : route.path === target || route.path.startsWith(`${target}/`))
+}
 
 const handleScroll = () => {
   const currentScrollPosition = window.scrollY || document.documentElement.scrollTop
@@ -209,7 +240,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-
 @font-face {
   font-family: 'Outfit';
   src: url('/fonts/Outfit-400.ttf') format('truetype');
@@ -225,15 +255,16 @@ onBeforeUnmount(() => {
   font-display: swap;
 }
 
-
-.q-header {
+.app-header {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-bottom: 1px solid var(--ui-border);
   transition: transform 0.3s ease-in-out;
 }
 
 .toolbar-hidden {
   transform: translateY(-100%);
 }
-
 
 .q-page-container {
   transition: margin-top 0.3s ease-in-out;
@@ -243,125 +274,123 @@ onBeforeUnmount(() => {
   position: relative;
 }
 
+.toolbar-title {
+  display: flex;
+  /* Quasar 给 .q-toolbar-title 设的是 flex: 1 1 0%，标题只会分到剩余空间的一半，
+     标题再长也会被截断；这里改成按内容宽度排，把多余空间让给 q-space */
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  font-family: 'Outfit', var(--ui-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.full-title {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand {
+  letter-spacing: 0.01em;
+}
+
+
+.tagline {
+  color: var(--ui-text-muted);
+}
+
+.nav-row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.nav-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.nav-btn:hover {
+  background: transparent;
+  color: var(--ui-primary-dark);
+}
+
+.nav-active,
+.nav-btn.nav-active:hover {
+  background: var(--ui-primary-tint);
+  color: var(--ui-primary-dark);
+  font-weight: 600;
+}
+
+.nav-toggle {
+  display: none;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-text-muted);
+}
+
+.nav-menu-list {
+  min-width: 200px;
+}
+
 .chat-launcher {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  border: none;
-  background: radial-gradient(circle at 30% 30%, #a2d149, #4a7c2c);
-  color: white;
-  box-shadow:
-    0 10px 20px rgba(0, 0, 0, 0.15),
-    inset 0 -5px 15px rgba(0, 0, 0, 0.2),
-    inset 0 5px 10px rgba(255, 255, 255, 0.4);
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--ui-surface);
+  border-radius: 50%;
+  background: var(--ui-primary);
+  color: #fff;
   cursor: pointer;
-  z-index: 2000;
+  box-shadow: 0 6px 16px rgba(27, 94, 32, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .chat-launcher:hover {
-  transform: scale(1.06);
-  box-shadow:
-    0 12px 24px rgba(0, 0, 0, 0.18),
-    inset 0 -5px 15px rgba(0, 0, 0, 0.2),
-    inset 0 5px 10px rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(27, 94, 32, 0.32);
 }
 
-
-.row .q-btn {
-  position: relative;
-}
-
-.row .q-btn::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, #2e7d32, #4caf50);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease-in-out;
-}
-
-.row .q-btn:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-
-.q-item {
-  position: relative;
-}
-
-.q-item::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, #2e7d32, #4caf50);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease-in-out;
-}
-
-.q-item:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-
-.blast-menu-item {
-  color: #000 !important;
-}
-
-.toolbar-title {
-  font-family: 'Outfit', sans-serif; /* Applied Outfit font */
-  font-size: 1.25rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.full-title {
-  display: inline-block;
-  white-space: nowrap;
-  font-weight: bold;
-}
-
-
-@media (max-width: 1200px) {
-  .toolbar-title {
-    font-size: 1.1rem;
+/* 标题在 24px 下约 550px 宽，加上导航后 1240 以下就会挤到截断，
+   所以在这个宽度就换成折叠菜单 */
+@media (max-width: 1240px) {
+  .nav-row {
+    display: none;
   }
-}
 
-@media (max-width: 992px) {
-  .toolbar-title {
-    font-size: 1rem;
+  .nav-toggle {
+    display: inline-flex;
   }
 }
 
 @media (max-width: 768px) {
-  .toolbar-title {
-    font-size: 0.9rem;
+  .app-toolbar {
+    padding-left: 16px;
+    padding-right: 12px;
   }
-}
 
-@media (max-width: 576px) {
   .toolbar-title {
-    font-size: 0.8rem; 
+    font-size: 1.3rem;
   }
 }
 </style>

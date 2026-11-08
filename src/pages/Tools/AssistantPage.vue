@@ -355,18 +355,18 @@ const handleSearch = async () => {
 
 <style scoped>
 .assistant-page {
-  min-height: 100vh;
-  background: #ffffff;
-  color: #111827;
-  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: calc(100vh - 50px);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
 }
 
 .assistant-shell {
   display: grid;
   grid-template-columns: 276px minmax(0, 1fr);
-  height: 100vh;
+  height: calc(100vh - 50px);
   overflow: hidden;
-  background: #ffffff;
+  background: var(--ui-bg);
 }
 
 .assistant-workspace {
@@ -374,7 +374,7 @@ const handleSearch = async () => {
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--ui-bg);
 }
 
 .assistant-workspace.is-hero-mode {
@@ -387,7 +387,7 @@ const handleSearch = async () => {
   align-items: center;
   justify-items: center;
   padding: 28px 28px 64px;
-  background: #ffffff;
+  background: var(--ui-bg);
 }
 
 .hero-composer-wrap {
@@ -419,8 +419,8 @@ const handleSearch = async () => {
   padding: 8px 8px;
   border: 1px solid #d9e1e3;
   border-radius: 999px;
-  background: #ffffff;
-  color: #1f2937;
+  background: var(--ui-bg);
+  color: var(--ui-text);
   cursor: pointer;
   font: inherit;
   font-size: 0.86rem;
@@ -440,7 +440,7 @@ const handleSearch = async () => {
 
 .hero-suggestion-chip:hover {
   transform: translateY(-1px);
-  border-color: #147c82;
+  border-color: var(--ui-primary);
   background: #f4fbfa;
 }
 
@@ -456,9 +456,9 @@ const handleSearch = async () => {
 }
 
 .workspace-eyebrow {
-  color: #6b7280;
+  color: var(--ui-text-soft);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -481,14 +481,14 @@ const handleSearch = async () => {
   margin: 2px 0 0;
   color: #101815;
   font-size: clamp(1.1rem, 2vw, 1.55rem);
-  font-weight: 800;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: text;
 }
 
 .workspace-title-edit {
-  color: #6b7280;
+  color: var(--ui-text-soft);
 }
 
 .workspace-title-input {
@@ -505,7 +505,7 @@ const handleSearch = async () => {
   min-height: unset;
   padding: 0;
   font-size: clamp(1.1rem, 2vw, 1.55rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   color: #101815;
 }
@@ -518,7 +518,7 @@ const handleSearch = async () => {
 
 .workspace-title-save,
 .workspace-title-cancel {
-  color: #6b7280;
+  color: var(--ui-text-soft);
 }
 
 .workspace-status {
@@ -528,7 +528,7 @@ const handleSearch = async () => {
   padding: 8px 12px;
   border: 1px solid #d9e1e3;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--ui-bg);
   color: #374151;
   font-size: 0.86rem;
   white-space: nowrap;
@@ -538,7 +538,7 @@ const handleSearch = async () => {
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: #147c82;
+  background: var(--ui-primary);
   box-shadow: 0 0 0 5px rgba(20, 124, 130, 0.09);
 }
 

@@ -7,6 +7,7 @@ from hashlib import sha256
 from uuid import uuid4
 
 from backend_operator.ai_workbench_repository import WorkbenchRepository, RepositoryConflict
+from services.fact_graph.schema import variant_node_id
 from .contracts import AnalysisContext, InputSnapshot, Material
 from .materials import (
     WorkbenchError, WorkspaceInput, check_size, normalize_state, validate_selection,
@@ -267,12 +268,13 @@ class WorkbenchService:
                 if not (data.get("Reference") or data.get("reference")):
                     document = public.get("document") or {}
                     data["reference"] = document.get("doi") or document.get("title") or ""
+                graph_id = variant_node_id(material["source"]["submission_id"], variant)
                 sources.append({"evidence_unit_id": f"paper:{material['id']}:{variant}", "source_kind": "reader",
                     "report_evidence_unit_ids": [uid for uid, entry in index.items()
                         if isinstance(entry, dict) and entry.get("source_kind") == "reader"
-                        and (entry.get("subject_ref") or {}).get("object_id") == variant
+                        and (entry.get("subject_ref") or {}).get("object_id") == graph_id
                         and (not entry.get("material_ids") or material["id"] in entry["material_ids"])],
-                    "subject_ref": {"object_type": "evidence_variant", "object_id": variant,
+                    "subject_ref": {"object_type": "evidence_variant", "object_id": graph_id,
                                     "submission_id": material["source"]["submission_id"], "material_id": material["id"]},
                     "content": {"data": data}})
         if not sources:
@@ -303,7 +305,7 @@ class WorkbenchService:
         network = build_combined_network(sources, candidates)
         network["analysis"] = build_efficacy_analysis(sources, candidates, network)
         del network["matches"]
-        network["content_hash"] = content_hash({"version": 5, "sources": sources, "candidates": candidates})
+        network["content_hash"] = content_hash({"version": 6, "sources": sources, "candidates": candidates})
         saved = self.repository.network_analysis(owner, workspace_id, report_id, network["content_hash"])
         if saved:
             network["analysis"] = saved
@@ -325,11 +327,13 @@ class WorkbenchService:
         return _require(self.repository.network_analysis(owner, workspace_id, report_id,
                                                          network["content_hash"], analysis))
 
-    def prepare_run(self, owner, workspace_id, report_id):
-        row = _require(self.repository.get_report(owner, workspace_id, report_id))
+    def _snapshot_for(self, row):
         snapshot = InputSnapshot.model_validate(row["input_snapshot"])
-        if snapshot.workspace_id != workspace_id or snapshot.report_id != report_id:
+        if snapshot.workspace_id != row["workspace_id"] or snapshot.report_id != row["id"]:
             raise WorkbenchError("Report snapshot binding mismatch", 409, "SNAPSHOT_MISMATCH")
+        return snapshot
+
+    def _authorized_submissions(self, snapshot, owner):
         submissions = []
         for material in snapshot.materials:
             if material.kind == "paper":
@@ -337,11 +341,68 @@ class WorkbenchService:
                 if self.reader_lookup(sid, owner) is None:
                     raise WorkbenchError("Material not found", 404, "NOT_FOUND")
                 submissions.append(sid)
-        row = _require(self.repository.start_report(owner, workspace_id, report_id, self.deadline_seconds))
-        deadline = datetime.fromisoformat(row["deadline_at"])
+        return tuple(submissions)
+
+    def _runtime(self, row, snapshot, owner, submissions):
         return AnalysisRuntime(snapshot=snapshot, owner_session_id=owner,
-                               authorized_submission_ids=tuple(submissions), material_reader=self.read_material,
-                               deadline_at=deadline)
+                               authorized_submission_ids=submissions,
+                               material_reader=self.read_material,
+                               deadline_at=datetime.fromisoformat(row["deadline_at"]))
+
+    def prepare_run(self, owner, workspace_id, report_id):
+        row = _require(self.repository.get_report(owner, workspace_id, report_id))
+        snapshot = self._snapshot_for(row)
+        submissions = self._authorized_submissions(snapshot, owner)
+        row = _require(self.repository.start_report(owner, workspace_id, report_id, self.deadline_seconds))
+        return self._runtime(row, snapshot, owner, submissions)
+
+    def resume_run(self, row, owner):
+        """Build the runtime for a report the worker already claimed."""
+        snapshot = self._snapshot_for(row)
+        submissions = self._authorized_submissions(snapshot, owner)
+        return self._runtime(row, snapshot, owner, submissions)
+
+    def request_run(self, owner, workspace_id, report_id):
+        return _require(self.repository.request_run(owner, workspace_id, report_id))
+
+    def cancel_run(self, owner, workspace_id, report_id):
+        return _require(self.repository.request_cancel(owner, workspace_id, report_id))
+
+    def claim_one(self, worker_id):
+        return self.repository.claim_next_report(worker_id, self.deadline_seconds)
+
+    def record_progress(self, report_id, *, stage=None, detail=None, worker_id=None):
+        return self.repository.update_progress(report_id, stage=stage, detail=detail, worker_id=worker_id)
+
+    def cancel_requested(self, report_id):
+        return self.repository.cancel_requested(report_id)
+
+    def expire_stale_runs(self, heartbeat_timeout_seconds=90):
+        return self.repository.expire_stale_runs(heartbeat_timeout_seconds)
+
+    def touch_worker_heartbeat(self, worker_id):
+        return self.repository.touch_worker_heartbeat(worker_id)
+
+    def active_workers(self, window_seconds=120):
+        return self.repository.active_workers(window_seconds)
+
+    def expire_orphan_runs(self, window_seconds=120, heartbeat_seconds=90):
+        return self.repository.expire_orphan_runs(window_seconds, heartbeat_seconds)
+
+    def expire_queued_without_worker(self, queue_seconds=300, window_seconds=120):
+        return self.repository.expire_queued_without_worker(queue_seconds, window_seconds)
+
+    def queue_status(self, window_seconds=120):
+        return self.repository.queue_status(window_seconds)
+
+    def prune_worker_heartbeats(self, max_age_seconds=86400):
+        return self.repository.prune_worker_heartbeats(max_age_seconds)
+
+    def fail_run(self, owner, workspace_id, report_id, status="failed", error=None):
+        try:
+            return self.repository.finish_report(owner, workspace_id, report_id, status, error=error)
+        except RepositoryConflict:
+            return None
 
     def read_material(self, context, material_id):
         material = context.materials.get(material_id)

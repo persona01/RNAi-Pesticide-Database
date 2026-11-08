@@ -2,8 +2,8 @@
   <q-page class="help-page">
     <section class="help-hero">
       <div>
-        <div class="eyebrow">Help Center</div>
-        <h1>RNA Pesticide Database User Guide</h1>
+        <div class="ui-eyebrow">Help Center</div>
+        <h1 class="ui-display">RNA Pesticide Database User Guide</h1>
         <p>
           This guide introduces the RNA Pesticide Database, explains how the data are
           organized across SIGS, HIGS, MIGS, VIGS, and OTHERS, and shows how to browse,
@@ -39,7 +39,7 @@
           <div class="section-heading">
             <q-icon name="info" size="26px" />
             <div>
-              <div class="eyebrow">Introduction</div>
+              <div class="ui-eyebrow">Introduction</div>
               <h2>Overview, data sources, citation, and contact</h2>
             </div>
           </div>
@@ -54,7 +54,6 @@
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  aspect-ratio="16 / 9"
                 />
               </div>
             </div>
@@ -63,7 +62,7 @@
           <div class="section-heading">
             <q-icon name="table_view" size="26px" />
             <div>
-              <div class="eyebrow">Browse Page User Tutorial</div>
+              <div class="ui-eyebrow">Browse Page User Tutorial</div>
               <h2>Use SIGS as the example for all browse pages</h2>
             </div>
           </div>
@@ -81,7 +80,6 @@
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  aspect-ratio="16 / 9"
                 />
               </div>
             </article>
@@ -90,7 +88,7 @@
           <div class="section-heading">
             <q-icon name="construction" size="26px" />
             <div>
-              <div class="eyebrow">Function Module User Tutorial</div>
+              <div class="ui-eyebrow">Function Module User Tutorial</div>
               <h2>Use BLAST, AI Reader, and AI Assistant</h2>
             </div>
           </div>
@@ -105,7 +103,6 @@
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  aspect-ratio="16 / 9"
                 />
               </div>
             </article>
@@ -114,7 +111,7 @@
           <div class="section-heading">
             <q-icon name="manage_search" size="26px" />
             <div>
-              <div class="eyebrow">Search & Download</div>
+              <div class="ui-eyebrow">Search & Download</div>
               <h2>Search from different entry points and export data</h2>
             </div>
           </div>
@@ -129,7 +126,6 @@
                   :src="img.src"
                   :alt="img.alt"
                   class="help-image"
-                  aspect-ratio="16 / 9"
                 />
               </div>
             </div>
@@ -138,11 +134,11 @@
           <div class="section-heading">
             <q-icon name="quiz" size="26px" />
             <div>
-              <div class="eyebrow">FAQ</div>
+              <div class="ui-eyebrow">FAQ</div>
               <h2>Common questions</h2>
             </div>
           </div>
-          <q-list bordered separator class="faq-list">
+          <q-list separator class="faq-list">
             <q-expansion-item v-for="item in faqs" :key="item.question" :label="item.question">
               <div class="faq-answer">{{ item.answer }}</div>
             </q-expansion-item>
@@ -153,7 +149,7 @@
           <div class="section-heading">
             <q-icon name="newspaper" size="26px" />
             <div>
-              <div class="eyebrow">Update & News</div>
+              <div class="ui-eyebrow">Update & News</div>
               <h2>Database development milestones</h2>
             </div>
           </div>
@@ -324,61 +320,39 @@ const scrollTo = (id) => {
 <style scoped>
 .help-page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #f8faf7 0%, #f3f6f2 100%);
-  color: #111827;
+  color: var(--ui-text);
 }
 
 .help-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 28px;
-  max-width: 1240px;
+  max-width: var(--ui-max);
   margin: 0 auto;
-  padding: 52px 32px 28px;
+  padding: 52px var(--ui-gutter) 28px;
 }
 
-.eyebrow {
-  color: #2e7d32;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-h1,
 h2,
 h3,
 p {
   margin: 0;
 }
 
-h1 {
-  max-width: 820px;
-  margin-top: 10px;
-  color: #111827;
-  font-size: clamp(2.1rem, 3.7vw, 3.8rem);
-  line-height: 1.08;
-}
-
 .help-hero p {
-  max-width: 760px;
-  margin-top: 18px;
-  color: #4b5563;
-  font-size: 1.06rem;
+  max-width: 720px;
+  margin-top: 16px;
+  color: var(--ui-text-muted);
+  font-size: 1rem;
   line-height: 1.75;
 }
 
 .support-card,
 .toc-panel,
-.guide-section,
-.workflow-card,
-.module-guide-card,
-.tool-item,
-.content-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 14px 34px rgba(17, 24, 39, 0.06);
+.guide-section {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .support-card {
@@ -387,18 +361,19 @@ h1 {
 }
 
 .support-card .q-icon {
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
 }
 
 .support-card h2 {
   margin-top: 14px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .support-card a {
   display: inline-block;
   margin-top: 14px;
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
   font-weight: 700;
   text-decoration: none;
 }
@@ -407,42 +382,42 @@ h1 {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 24px;
-  max-width: 1240px;
+  max-width: var(--ui-max);
   margin: 0 auto;
-  padding: 18px 32px 56px;
+  padding: 18px var(--ui-gutter) 56px;
 }
 
 .toc-panel {
   position: sticky;
-  top: 20px;
+  top: 72px;
   align-self: start;
   padding: 16px;
 }
 
 .toc-title {
   margin-bottom: 10px;
-  color: #111827;
-  font-weight: 800;
+  color: var(--ui-text);
+  font-weight: 700;
 }
 
 .toc-link {
   display: block;
   width: 100%;
-  min-height: 40px;
-  padding: 9px 10px;
+  min-height: 38px;
+  padding: 8px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ui-radius-sm);
   background: transparent;
-  color: #4b5563;
+  color: var(--ui-text-muted);
   cursor: pointer;
   font: inherit;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   text-align: left;
 }
 
 .toc-link:hover {
-  background: #e8f5e9;
-  color: #1b5e20;
+  background: var(--ui-primary-tint);
+  color: var(--ui-primary-dark);
 }
 
 .help-content {
@@ -450,8 +425,19 @@ h1 {
   gap: 22px;
 }
 
+/* 内层内容块只留浅底，不再叠第二层边框和阴影 */
+.content-card,
+.module-guide-card,
+.workflow-card,
+.tool-item {
+  padding: 20px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: #f8faf8;
+}
+
 .guide-section {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 72px;
   padding: 24px;
 }
 
@@ -460,44 +446,42 @@ h1 {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  color: #1b5e20;
+  color: var(--ui-primary-dark);
 }
 
 .section-heading h2 {
   margin-top: 4px;
-  color: #111827;
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
-}
-
-.workflow-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  color: var(--ui-text);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .module-guide-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
-.workflow-card,
-.module-guide-card,
-.content-card {
-  padding: 20px;
+.sub-section h5 {
+  margin: 20px 0 6px;
+  color: var(--ui-text);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.workflow-card .q-icon {
-  color: #1b5e20;
-  margin-bottom: 12px;
+.sub-section:first-child h5 {
+  margin-top: 0;
 }
 
 .workflow-card h3,
 .module-guide-card h3,
 .tool-item h3,
 .step-list h3 {
-  color: #111827;
-  font-size: 1.03rem;
+  color: var(--ui-text);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .workflow-card p,
@@ -507,90 +491,20 @@ h1 {
 .step-list p,
 .faq-answer {
   margin-top: 8px;
-  color: #4b5563;
-  font-size: 0.97rem;
+  max-width: 78ch;
+  color: var(--ui-text-muted);
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
-.step-list {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding-left: 22px;
-}
-
-.step-list li {
-  padding-left: 6px;
-}
-
-.example-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.example-item {
-  border: 1px solid #dceadd;
-  border-radius: 8px;
-  background: #f8fbf8;
-  padding: 12px;
-}
-
-.example-label {
-  color: #6b7280;
-  font-size: 0.82rem;
-}
-
-.example-query {
-  margin-top: 4px;
-  color: #1b5e20;
-  font-weight: 800;
-}
-
-.module-subtitle {
-  color: #2e7d32 !important;
-  font-weight: 700;
-}
-
-.tool-list {
-  display: grid;
-  gap: 12px;
-}
-
-.tool-item {
-  display: flex;
-  gap: 14px;
-  padding: 18px;
-}
-
-.tool-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border-radius: 8px;
-  background: #e8f5e9;
-  color: #1b5e20;
-}
-
-.plain-list {
-  margin: 0;
-  padding-left: 20px;
-  color: #4b5563;
-  line-height: 1.85;
-}
-
 .faq-list {
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   overflow: hidden;
-  background: #ffffff;
+  background: var(--ui-surface);
 }
 
 .faq-answer {
-  padding: 0 16px 18px;
+  padding: 0 16px 16px;
 }
 
 .news-section {
@@ -601,15 +515,15 @@ h1 {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-left: 3px solid #2e7d32;
+  border-left: 2px solid var(--ui-primary-line);
 }
 
 .news-list li {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  padding: 12px 0 12px 18px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 10px 0 10px 16px;
+  border-bottom: 1px solid var(--ui-border);
 }
 
 .news-list li:last-child {
@@ -618,17 +532,34 @@ h1 {
 
 .news-date {
   flex: 0 0 110px;
-  color: #2e7d32;
-  font-weight: 700;
-  font-size: 0.9rem;
+  color: var(--ui-primary-dark);
+  font-weight: 600;
+  font-size: 0.88rem;
   white-space: nowrap;
 }
 
 .news-text {
-  color: #4b5563;
-  font-size: 0.97rem;
+  color: var(--ui-text-muted);
+  font-size: 0.95rem;
   line-height: 1.6;
 }
+
+.help-image-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.help-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+}
+
 @media (max-width: 1024px) {
   .help-hero,
   .help-shell {
@@ -647,32 +578,8 @@ h1 {
     padding-right: 18px;
   }
 
-  .workflow-grid,
-  .module-guide-grid,
-  .example-grid {
-    grid-template-columns: 1fr;
-  }
-
   .tool-item {
     flex-direction: column;
   }
 }
-
-.help-image-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.help-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  background: #fafafa;
-}
-
 </style>

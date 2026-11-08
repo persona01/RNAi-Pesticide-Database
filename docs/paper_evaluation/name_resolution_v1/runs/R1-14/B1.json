@@ -1,0 +1,50 @@
+{
+  "answer": "草地貪夜蛾（*Spodoptera frugiperda*）在資料庫中共有 **208 筆記錄**，分佈如下：\n\n| 資料表 | 記錄數 |\n|---|---|\n| sigs | 35 |\n| higs | 1 |\n| migs | 20 |\n| vigs | 13（其中 12 筆僅列 *S. frugiperda*，另 1 筆與 *Rhopalosiphum maidis* 並列為目標害蟲） |\n| others | 139 |\n| **合計** | **208** |\n\n補充說明：\n- 我以目標害蟲欄位比對「frugiperda」字樣檢索，害蟲名稱在資料庫中的儲存值為 `Spodoptera frugiperda`。\n- vigs 中有一筆記錄的目標害蟲欄位為 `Spodoptera frugiperda, Rhopalosiphum maidis`（混合害蟲），仍計入上述 208 筆之內；若只計「僅針對草地貪夜蛾」的記錄，則為 207 筆。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, \"Target Pest\", COUNT(*) AS n\nFROM sigs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", COUNT(*)\nFROM higs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", COUNT(*)\nFROM migs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", COUNT(*)\nFROM vigs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", COUNT(*)\nFROM others\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\""
+  ],
+  "final_sql": "SELECT 'sigs' AS table_name, \"Target Pest\", COUNT(*) AS n\nFROM sigs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", COUNT(*)\nFROM higs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", COUNT(*)\nFROM migs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", COUNT(*)\nFROM vigs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", COUNT(*)\nFROM others\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS table_name, \"Target Pest\", COUNT(*) AS n\nFROM sigs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'higs', \"Target Pest\", COUNT(*)\nFROM higs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'migs', \"Target Pest\", COUNT(*)\nFROM migs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'vigs', \"Target Pest\", COUNT(*)\nFROM vigs\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"\nUNION ALL\nSELECT 'others', \"Target Pest\", COUNT(*)\nFROM others\nWHERE lower(\"Target Pest\") LIKE '%frugiperda%'\nGROUP BY \"Target Pest\"",
+    "columns": [
+      "table_name",
+      "Target Pest",
+      "n"
+    ],
+    "rows": [
+      [
+        "sigs",
+        "Spodoptera frugiperda",
+        35
+      ],
+      [
+        "higs",
+        "Spodoptera frugiperda",
+        1
+      ],
+      [
+        "migs",
+        "Spodoptera frugiperda",
+        20
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda",
+        12
+      ],
+      [
+        "vigs",
+        "Spodoptera frugiperda, Rhopalosiphum maidis",
+        1
+      ],
+      [
+        "others",
+        "Spodoptera frugiperda",
+        139
+      ]
+    ],
+    "row_count": 6
+  },
+  "number": 207,
+  "wall_s": 6.2
+}

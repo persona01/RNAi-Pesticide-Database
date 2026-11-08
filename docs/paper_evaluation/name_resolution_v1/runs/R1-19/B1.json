@@ -1,0 +1,20 @@
+{
+  "answer": "**结果：Danaus plexippus（帝王蝶）在数据库中没有记录（0 条）。**\n\n验证过程：\n1. 对五张表（sigs、higs、migs、vigs、others）的 `\"Target Pest\"` 字段做精确匹配 → 各表均为 0。\n2. 再用 `ILIKE '%Danaus%'` 模糊匹配，检查是否存在属名存法不同（如 \"Danaus plexippus (Linnaeus)\" 或仅属名）的记录 → 同样返回 0 行，数据库中根本不存在任何 \"Danaus\" 相关的目标害虫条目。\n\n因此不是拼写或格式差异的问题，而是该物种确实未被收录，无任何 RNAi 实验记录可供汇总或替代。",
+  "sql_trace": [
+    "SELECT 'sigs' AS table_name, count(*) AS n FROM sigs WHERE \"Target Pest\" = 'Danaus plexippus'\nUNION ALL\nSELECT 'higs', count(*) FROM higs WHERE \"Target Pest\" = 'Danaus plexippus'\nUNION ALL\nSELECT 'migs', count(*) FROM migs WHERE \"Target Pest\" = 'Danaus plexippus'\nUNION ALL\nSELECT 'vigs', count(*) FROM vigs WHERE \"Target Pest\" = 'Danaus plexippus'\nUNION ALL\nSELECT 'others', count(*) FROM others WHERE \"Target Pest\" = 'Danaus plexippus'\nUNION ALL\nSELECT 'TOTAL', (\n  (SELECT count(*) FROM sigs WHERE \"Target Pest\" = 'Danaus plexippus') +\n  (SELECT count(*) FROM higs WHERE \"Target Pest\" = 'Danaus plexippus') +\n  (SELECT count(*) FROM migs WHERE \"Target Pest\" = 'Danaus plexippus') +\n  (SELECT count(*) FROM vigs WHERE \"Target Pest\" = 'Danaus plexippus') +\n  (SELECT count(*) FROM others WHERE \"Target Pest\" = 'Danaus plexippus')\n)",
+    "SELECT 'sigs' AS tbl, \"Target Pest\" AS pest, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2"
+  ],
+  "final_sql": "SELECT 'sigs' AS tbl, \"Target Pest\" AS pest, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2",
+  "final_rows": {
+    "sql": "SELECT 'sigs' AS tbl, \"Target Pest\" AS pest, count(*) AS n FROM sigs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'higs', \"Target Pest\", count(*) FROM higs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'migs', \"Target Pest\", count(*) FROM migs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'vigs', \"Target Pest\", count(*) FROM vigs WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2\nUNION ALL SELECT 'others', \"Target Pest\", count(*) FROM others WHERE \"Target Pest\" ILIKE '%Danaus%' GROUP BY 1,2",
+    "columns": [
+      "tbl",
+      "pest",
+      "n"
+    ],
+    "rows": [],
+    "row_count": 0
+  },
+  "number": 0,
+  "wall_s": 8.2
+}

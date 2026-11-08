@@ -1,6 +1,8 @@
 services:
   postgres:
-    image: docker.m.daocloud.io/library/postgres:16
+    # 数据已打进镜像，见 Dockerfile.postgres-data。容器里 /pgdata 就是镜像里那份数据，
+    # 不再挂宿主机目录；容器重建会回到镜像里的状态，写入容器本地层的改动会丢失。
+    image: rnai-postgres-data:16
     container_name: rnai-postgres
     restart: unless-stopped
     # Only the database parameters are passed here: the API key must not reach
@@ -11,8 +13,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env}
     ports:
       - "127.0.0.1:5432:5432"
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
@@ -51,6 +51,9 @@ services:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?set DEEPSEEK_API_KEY in backend/.env}
       DEEPSEEK_API_BASE: ${DEEPSEEK_API_BASE:-https://api.deepseek.com/v1}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-flash}
+      # Data-extraction engine for the AI reader worker:
+      #   legacy (windowed AIArticleSearchProcessor) or paper_extraction (whole paper).
+      PAPER_EXTRACTION_ENGINE: ${PAPER_EXTRACTION_ENGINE:-legacy}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?set CORS_ALLOWED_ORIGINS in backend/.env}
       # Data exposure is deliberately open on this deployment; keep it explicit
       # so it cannot be flipped by an unnoticed .env edit.
@@ -70,6 +73,9 @@ services:
       POSTGRES_LOCK_TIMEOUT_MS: "5000"
       V16_MAX_REQUESTS_INFLIGHT: "4"
       V16_LLM_MAX_INFLIGHT: "3"
+      # Live SSE streams are the only requests that stay open for minutes; this
+      # caps them per worker so ordinary page requests keep a free thread.
+      SSE_MAX_INFLIGHT: "6"
       V16_DB_MAX_INFLIGHT: "4"
       V16_TOOL_MAX_INFLIGHT: "4"
     volumes:

@@ -683,7 +683,7 @@ const sendMessage = async (override: {
 .assistant-empty-title {
   color: #101815;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
